@@ -36,5 +36,8 @@ test("illustrated furniture stays on the paving and out of the openings", () => 
     [[r[i], r[i + 1], r[(i + 2) % r.length], r[(i + 3) % r.length]].map(v => v / 10)])));
   assert.ok(items.length > 10 && posts.length > 10 && people.length > 5);
   for (const { x, y } of items) assert.ok(inside(edges, x, y));
+  assert.equal(data.service_lanes.length, 3);
+  for (const lane of data.service_lanes) for (const [a, b] of lane.line)
+    for (const [x, y] of [...items.map(i => [i.x, i.y]), ...posts, ...people]) assert.ok(Math.hypot(x - a, y - b) > lane.feet / 2 + 1, "lane is clear");
   for (const { x, y } of items) for (const p of posts) assert.ok(Math.hypot(p[0] - x, p[1] - y) > 25);
 });

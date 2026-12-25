@@ -1,5 +1,7 @@
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { placeView } from "./place-view.js";
+import { addHarvardSquare, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe } from "./harvard-square.js";
+import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
 import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
   isFoundry, oldVestibule } from "./foundry.mjs";
@@ -330,13 +332,18 @@ async function loadBlock(force = false) {
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
   groundMats = detail ? surfaces.mats : mats;
-  drawGround(g, streets, water, x, y, groundMats);
+  const harvard = !state.plain && nearHarvard(x, y);
+  drawGround(g, streets, water, x, y, groundMats, harvard ? twinGlobe : undefined);
+  if (harvard) {
+    paveSquare(g, x, y);
+    squareLamps(g, streets.lights);
+  }
   const plaza = square && nearSquare(x, y, 1700) ? square : null;
   if (plaza) pavePlaza(g, plaza, groundMats);
   if (detail) surfaces.bake(g, group, x, y);
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, mats, foundry ? oldFence : null);
+  if (!state.plain) streetscape(g, streets, x, y, mats, (...run) => (foundry && oldFence(...run)) || oldPlaza(...run));
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -348,7 +355,8 @@ async function loadBlock(force = false) {
     }
   }
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
-  houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y, study);
+  const rest = addLandmarks(h, group, state.plain);
+  houses(h, state.plain ? rest : addHarvardSquare(h, rest, x, y, groundMats), pilot, groundMats, state.plain, streets, x, y, study);
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -358,6 +366,7 @@ async function loadBlock(force = false) {
     const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
     points.sort((a, b) => distance(a) - distance(b));
     for (const p of points.slice(0, maxTrees)) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+    if (harvard) for (const [east, north] of squareTrees()) flora.tree(east, -north, 8);
     if (plaza) for (const [east, north] of furnishPlaza(h, plaza, group)) flora.tree(east, -north, 9);
     flora.finish();
     lighting.tintTrees(t);
@@ -1092,16 +1101,19 @@ function describe(b) {
   const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
   const landmark = !state.plain && landmarkFor(b);
   const foundry = !state.plain && isFoundry(b) && matched;
+  const redrawn = !state.plain && squareBuilding(b);
   const notes = foundry ? "Illustrated Rogers Street entrance. Choose Geometry for the 2018 city model."
-    : landmark ? "Illustrative architecture. Choose Geometry for the city model." : pilot
+    : landmark ? "Illustrative architecture. Choose Geometry for the city model."
+    : redrawn ? redrawn.note + " Choose Geometry for the city model." : pilot
     ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
     : matched
       ? ""
       : "A registered city mesh is unavailable here.";
   let html =
     "<h2>" +
-    clean(foundry ? "The Foundry · " + site : landmark ? landmark.title : site) +
+    clean(foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
     "</h2>" +
+    (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
       ' in 3D →</a>' + (landmark.id === "668-32" ?
       ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +

@@ -123,8 +123,51 @@ function base(view) {
         z > 0.11 ? "#a8bbad" : null,
         0.75,
       );
+  const square = z > 0.34 ? squareDrawing() : null;
+  if (square) squareGround();
   for (const b of B)
-    if (visible(b.box, view)) paths(b[3], "#c4c2b6", z > 0.28 ? "#918977" : null, 0.72);
+    if (visible(b.box, view)) {
+      const known = square?.atlasColor(b);
+      paths(b[3], known ? "#" + known : "#c4c2b6", z > 0.28 ? "#918977" : null, 0.72);
+    }
+  if (square) squareNames(square.names);
+}
+// Brick paving and place names at Harvard Square on the vector map (walk/HARVARD-SQUARE.md).
+let brick, drawing, drawingLoading;
+function squareDrawing() {
+  if (Math.hypot(x + 1960, y + 1600) > 2600) return null;
+  drawingLoading ??= Promise.all([
+    import("./harvard-square-data.mjs"),
+    fetch("walk/harvard-square.json").then((r) => (r.ok ? r.json() : null)),
+  ]).then(([module, paving]) => {
+    [drawing, brick] = [module, paving];
+    paint();
+  }).catch(() => {});
+  return drawing;
+}
+function squareGround() {
+  for (const poly of brick ? [...brick.brick, ...brick.crossing] : []) paths([poly], "#dfa793");
+}
+function squareNames(names) {
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  for (const [name, east, north, angle] of names) {
+    const road = angle !== undefined;
+    if (!road && z < 0.6) continue;
+    ctx.save();
+    ctx.translate(W / 2 + (east - x) * z, H / 2 - (north - y) * z);
+    if (road) ctx.rotate((angle * Math.PI) / 180);
+    ctx.font = (road ? "600 12px" : "700 11px") + " system-ui";
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = "#fffdf4ee";
+    ctx.fillStyle = road ? "#345658" : "#6d2a19";
+    ctx.strokeText(name, 0, 0);
+    ctx.fillText(name, 0, 0);
+    ctx.restore();
+  }
+  ctx.restore();
 }
 function placeRaster(asset) {
   const [l, s, r, n] = asset.view;

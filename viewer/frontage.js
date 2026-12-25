@@ -101,7 +101,7 @@ export function frontageStyle(b, key) {
   return { wall, trim, accent, kind, seed, year: b[7]?.[3] || 0, style: b[7]?.[1] || "" };
 }
 const surfaces = new Map();
-function finish(mat) {
+export function finish(mat) {
   if (!surfaces.has(mat)) {
     const m = mat.clone();
     m.vertexColors = false;

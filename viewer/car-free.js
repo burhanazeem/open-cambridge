@@ -68,6 +68,26 @@ export async function carFreeLayer() {
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
+    if (state.view === "car-free")
+      for (const lane of data.service_lanes || []) {
+        ctx.beginPath();
+        trace(lane.line);
+        ctx.lineCap = "butt";
+        ctx.strokeStyle = "#2b2b30";
+        ctx.lineWidth = Math.max(2, lane.feet * z);
+        ctx.stroke();
+        if (z < 0.4) continue;
+        const pts = lane.line.map(screen), gap = Math.max(1, Math.round(pts.length / 4));
+        ctx.fillStyle = "#fffefa";
+        for (let i = gap >> 1; i + 1 < pts.length; i += gap) {
+          const [[a, b], [c, d]] = [pts[i], pts[i + 1]], r = lane.feet * z * 0.34, t = Math.atan2(d - b, c - a);
+          ctx.beginPath();
+          for (const [f, side] of [[1.3, 0], [-0.9, 0.95], [-0.9, -0.95]])
+            ctx.lineTo((a + c) / 2 + r * (f * Math.cos(t) - side * Math.sin(t)), (b + d) / 2 + r * (f * Math.sin(t) + side * Math.cos(t)));
+          ctx.fill();
+        }
+      }
+    ctx.lineCap = "round";
     shown = [];
     const pen = data.streets.map(s => [s, streetStyle(s, state.view)]);
     for (const halo of [true, false])
