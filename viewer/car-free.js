@@ -1,6 +1,7 @@
 // A car-free Harvard Square, drawn over the map as a what-if. Outline and modeled flows come from
 // data/car-free-harvard-square.json (study: examples/car-free-harvard-square/README.md). Every
-// number is a model estimate for a weekday morning peak hour, "today" included. Not a City plan.
+// "today" and "scenario" number is a model estimate for a weekday morning peak hour. Streets with a
+// published count also carry it in "counts", with its date and source. Not a City plan.
 export const DATA = "data/car-free-harvard-square.json";
 export const CENTER = [-1960, -1600];
 const MIN_CHANGE = 40;   // vehicles an hour, both directions. Smaller changes are not drawn.
@@ -37,7 +38,8 @@ export function streetCard(street, view) {
   lines.push("Model estimate, weekday morning peak");
   // Real counts on this street, kept apart from the model's own figure for today.
   for (const c of street.counts || [])
-    lines.push("Counted " + c.when + ": " + number(c.vehicles) + " " + c.toward + (c.where ? " " + c.where : ""));
+    lines.push((c.older ? "Older City count, " : "City count, ") + c.when + ": " + number(c.vehicles) + " " + c.toward +
+      (c.older ? ", reduced before the model used it" : "") + (c.note ? ". " + c.note : ""));
   return { title: street.name, lines };
 }
 

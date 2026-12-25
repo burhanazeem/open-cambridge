@@ -5,7 +5,6 @@ import { change, streetCard, streetStyle, viewName } from "./car-free.js";
 import { furnish, inside } from "./walk-car-free.js";
 
 const data = JSON.parse(await readFile(new URL("../data/car-free-harvard-square.json", import.meta.url)));
-const flows = (await readFile(new URL("../examples/car-free-harvard-square/flows.csv", import.meta.url), "utf8")).split("\n");
 
 test("closed streets carry no cars in the scenario", () => {
   const closed = data.streets.filter(s => s.closed);
@@ -13,11 +12,26 @@ test("closed streets carry no cars in the scenario", () => {
   for (const s of closed) assert.equal((s.scenario[0] || 0) + (s.scenario[1] || 0), 0, s.name);
 });
 
-test("the layer repeats the figures published with the study", () => {
-  const row = flows.find(l => l.startsWith("Hawthorn St,southbound,morning")).split(",");
-  const found = data.streets.some(s => s.name === "Hawthorn Street" && s.toward.some((to, i) =>
-    to === "south" && s.today[i] === +row[4] && s.scenario[i] === +row[7]));
-  assert.ok(found, "Hawthorn Street southbound");
+test("the layer holds the corrected figures of December 25, 2026", () => {
+  const has = (name, to, today, scenario) => assert.ok(data.streets.some(s => s.name === name &&
+    s.toward.some((t, i) => t === to && s.today[i] === today && s.scenario[i] === scenario)), name);
+  has("Hawthorn Street", "south", 285, 415);
+  has("Turnaround at Garden Street", "east", 925, 1190);
+  has("Plympton Street", "north", 140, 265);
+  has("Broadway", "west", 370, 480);
+});
+
+test("every count has a date, a City source and a label that sets it apart from the model", () => {
+  const counts = data.streets.flatMap(s => s.counts || []);
+  assert.equal(counts.length, 41);
+  for (const c of counts) {
+    assert.ok(c.when && c.vehicles > 0 && c.toward && c.source);
+    assert.match(c.url, /^https:\/\/(data|www)\.cambridgema\.gov\//);
+    assert.equal(Boolean(c.older), +c.when.match(/\d{4}/)[0] < 2022);
+  }
+  const s = { name: "Test", toward: ["north", null], today: [140, null], scenario: [265, null],
+    counts: [{ when: "1998", vehicles: 174, toward: "northbound", older: true }] };
+  assert.match(streetCard(s, "today").lines.at(-1), /^Older City count, 1998: 174 northbound, reduced/);
 });
 
 test("the card labels estimates and says when a street is closed", () => {
