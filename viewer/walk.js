@@ -28,6 +28,8 @@ import { walkTrains } from "./walk-trains.js";
 import { trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
 import { busCard } from "./bus.js";
+import { carFreeData, viewName } from "./car-free.js";
+import { furnishPlaza, nearSquare, pavePlaza } from "./walk-car-free.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
   mini = $("mini"),
@@ -124,6 +126,9 @@ function busAt(x, y) {
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   return buses.pick(ray);
 }
+// The car-free Harvard Square what-if (viewer/walk-car-free.js). Null shows the streets as mapped.
+let square = null,
+  squareRequest = 0;
 // A train car or a bus under the pointer, trains first.
 const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y);
 function showTrainCard(info, x, y) {
@@ -197,6 +202,20 @@ async function showBuses(on) {
     $("trainTip").hidden = true;
   }
   dirty = true;
+}
+async function showSquare(view) {
+  const request = ++squareRequest, on = view === "car-free";
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("square", "car-free");
+  else url.searchParams.delete("square");
+  history.replaceState(null, "", url);
+  for (const b of $("squareBar").querySelectorAll("button"))
+    b.setAttribute("aria-pressed", String(b.dataset.square === view));
+  $("squareNote").hidden = !on;
+  const next = on ? await carFreeData() : null;
+  if (request !== squareRequest) return;
+  square = next;
+  await loadBlock(true);
 }
 async function showTrains(on) {
   const request = ++trainRequest;
@@ -312,6 +331,8 @@ async function loadBlock(force = false) {
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
   groundMats = detail ? surfaces.mats : mats;
   drawGround(g, streets, water, x, y, groundMats);
+  const plaza = square && nearSquare(x, y, 1700) ? square : null;
+  if (plaza) pavePlaza(g, plaza, groundMats);
   if (detail) surfaces.bake(g, group, x, y);
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
@@ -337,6 +358,7 @@ async function loadBlock(force = false) {
     const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
     points.sort((a, b) => distance(a) - distance(b));
     for (const p of points.slice(0, maxTrees)) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+    if (plaza) for (const [east, north] of furnishPlaza(h, plaza, group)) flora.tree(east, -north, 9);
     flora.finish();
     lighting.tintTrees(t);
   }
@@ -518,6 +540,7 @@ function parcelOverlay() {
 let localView=null,placeBusy=false,nearby=null;
 const placeHash=p=>"#place="+placeKey(p);
 function syncPlaces(s){
+  $("squareBar").hidden=!!localView||!nearSquare(s.x,s.y);
   const p=localView?.place;
   const next=p||nearbyPlace(s);
   if(nearby===next)return;
@@ -1571,6 +1594,14 @@ function controls() {
     dirty = true;
   };
   if ($("trains").checked) $("trains").onchange({ target: $("trains") });
+  for (const b of $("squareBar").querySelectorAll("button"))
+    b.onclick = () => showSquare(b.dataset.square).catch((err) => {
+      console.error(err);
+      showSquare("today").catch(error);
+      notice("The car-free view could not load.");
+    });
+  if (viewName(new URLSearchParams(location.search).get("square")) === "car-free")
+    $("squareBar").querySelector("[data-square=car-free]").click();
   $("buses").checked = new URLSearchParams(location.search).get("buses") === "1";
   $("buses").onchange = (e) =>
     showBuses(e.target.checked).catch((err) => {

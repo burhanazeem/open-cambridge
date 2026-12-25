@@ -183,6 +183,46 @@ async function enableBus(route) {
   busText();
   paint();
 }
+// A what-if for Harvard Square (viewer/car-free.js), kept apart from the mapped streets.
+let squareLayer, squareLoading, squareRequest = 0;
+const squareView = () => document.querySelector("#squareKey [aria-pressed=true]")?.dataset.square || "car-free";
+function setSquare(view) {
+  document.querySelectorAll("#squareKey [data-square]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.square === view)));
+  $("squareFlows").hidden = view !== "car-free";
+  $("squareNow").hidden = view === "car-free";
+  $("squarePick").textContent = "";
+  $("railTip").hidden = true;
+  if (squareLayer) squareLayer.state.view = view;
+  paint();
+}
+async function enableSquare(moveCamera = true) {
+  const request = ++squareRequest;
+  $("squareKey").hidden = !$("square").checked;
+  $("squareError").hidden = true;
+  if (!$("square").checked) {
+    $("railTip").hidden = true;
+    return paint();
+  }
+  try {
+    squareLoading ??= import("./car-free.js").then(m => m.carFreeLayer());
+    const loaded = await squareLoading;
+    if (request !== squareRequest || !$("square").checked) return;
+    squareLayer = loaded;
+  } catch {
+    if (request !== squareRequest) return;
+    squareLoading = undefined;
+    $("square").checked = false;
+    $("squareKey").hidden = true;
+    $("squareError").hidden = false;
+    return;
+  }
+  setSquare(squareView());
+  if (moveCamera) {
+    select(-1, null);
+    $("where").value = "custom";
+    move(-1900, -1530, Math.max(2500, (2350 * W) / H));
+  }
+}
 const railMeaning = {
   live: "Live MBTA trains, updated every 15 seconds.",
   history: "Lines and stations open in the chosen year.",
@@ -270,7 +310,8 @@ async function enableRail(mode) {
 function railHover(e) {
   const tip = $("railTip");
   const found = e.pointerType === "mouse" && (($("rail").checked && railLayer?.hit(e.offsetX, e.offsetY)) ||
-    ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)));
+    ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)) ||
+    ($("square").checked && squareLayer?.hit(e.offsetX, e.offsetY)));
   if (!found) return void (tip.hidden = true);
   const card = found.card || { title: found.text.split(". ")[0], lines: [found.text.split(". ").slice(1).join(". ")] };
   tip.replaceChildren();
@@ -354,6 +395,7 @@ function draw() {
   if (foot) paths(foot[3], "#fff6", "#fffbef", 2.15);
   if ($("evidence").checked) drawEvidence(view);
   if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
+  if ($("square").checked) squareLayer?.draw(ctx, W, H, x, y, z);
   if ($("bus").checked) busLayer?.draw(ctx, W, H, x, y, z);
   if ($("rail").checked) railLayer?.draw(ctx, W, H, x, y, z);
   if (compare) {
@@ -396,6 +438,7 @@ function share() {
   if ($("evidence").checked) qs.set("evidence", "1");
   if ($("transit").checked) qs.set("transit", transitKey || "1");
   if ($("bus").checked) qs.set("bus", $("busRoute").value || busWanted || "all");
+  if ($("square").checked) qs.set("square", squareView());
   if ($("rail").checked) {
     qs.set("rail", railMode());
     if (railMode() === "history") qs.set("ry", railYear());
@@ -818,6 +861,12 @@ function pick(a, b) {
       return;
     }
   }
+  const street = $("square").checked && squareLayer?.hit(a, b);
+  if (street) {
+    $("squarePick").textContent = street.text;
+    if (innerWidth <= 730) $("squareKey").scrollIntoView({ block: "nearest" });
+    return;
+  }
   if ($("transit").checked && transitLayer) {
     const key = transitLayer.hit(a, b);
     if (key) {
@@ -907,6 +956,8 @@ function bind() {
   $("transit").onchange = () => enableTransit();
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
+  $("square").onchange = () => { enableSquare(); share(); };
+  document.querySelectorAll("#squareKey [data-square]").forEach(b => (b.onclick = () => { setSquare(b.dataset.square); share(); }));
   $("busRoute").onchange = () => {
     $("busPick").textContent = "";
     if (busLayer) busLayer.state.route = $("busRoute").value;
@@ -1114,6 +1165,11 @@ async function init() {
   if (params.has("bus")) {
     $("bus").checked = true;
     enableBus(params.get("bus") === "all" ? "" : params.get("bus"));
+  }
+  if (params.has("square")) {
+    $("square").checked = true;
+    setSquare(params.get("square") === "today" ? "today" : "car-free");
+    enableSquare(!params.has("x"));
   }
   if (params.has("rail")) {
     $("rail").checked = true;

@@ -58,6 +58,11 @@
       "kind": "scenario", "status": "published", "depends": ["streets", "counts"],
       "files": ["viewer/scenario.mjs", "walk/STREETS-PILOT.md", "streets.html"]
     },
+    "car-free-harvard-square": {
+      "kind": "scenario", "status": "probe", "optional": true, "depends": ["streets"],
+      "files": ["data/car-free-harvard-square.json", "viewer/car-free.js", "viewer/walk-car-free.js", "examples/car-free-harvard-square/README.md"],
+      "scope": "A hypothetical closure at Harvard Square with modeled weekday morning peak traffic. Estimates, not counts. Paving and furniture in the street view are illustrations. Off by default and separate from the mapped streets."
+    },
     "walk": {
       "kind": "presentation", "status": "published", "depends": ["overlaps", "buildings", "streets"],
       "files": ["walk.html", "viewer/walk.js", "walk/FACADES.md"]

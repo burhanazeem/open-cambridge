@@ -197,6 +197,15 @@
       #busKey #busDetail { color: var(--ink); font-weight: 550; }
       #busVariants { margin: 6px 0; padding-left: 16px; }
       #busKey #busPick:empty { display: none; }
+      #squareKey { width: 100%; margin: 10px 0 2px; background: #f7edd0; border-radius: 10px; padding: 11px 12px; }
+      #squareKey p, #squareKey a, #squareKey button { font-size: 12px; }
+      #squareKey button { padding: 5px 9px; }
+      #squareKey .line { flex-wrap: wrap; gap: 6px; }
+      #squareKey strong { font: 21px/1.1 Georgia, serif; }
+      #squareKey i { display: inline-block; width: 18px; height: 7px; border-radius: 3px; margin: 0 7px 1px 0; }
+      #squareKey p i + i, #squareKey p i:not(:first-child) { margin-left: 10px; }
+      #squareKey #squarePick { color: var(--ink); font-weight: 550; }
+      #squareKey #squarePick:empty { display: none; }
       #railTip {
         position: absolute; z-index: 5; max-width: 300px; pointer-events: none;
         background: #fffdf4f2; border: 1px solid #c9c2ad; border-radius: 9px; padding: 9px 11px;
@@ -718,6 +727,27 @@ dialog{background:#fcf4e5}
             <p id="transitDetail" aria-live="polite">Loading outlines…</p>
             <a href="data/central-transit.json" target="_blank" rel="noopener">Coordinates and sources ↗</a>
           </div>
+          <label><input type="checkbox" id="square" />Car-free Harvard Square</label>
+          <p id="squareError" role="alert" hidden>Car-free layer unavailable. Select it again to retry.</p>
+          <div id="squareKey" hidden>
+            <div class="line">
+              <strong>What if?</strong>
+              <div role="group" aria-label="Harvard Square version">
+                <button type="button" data-square="today" aria-pressed="false">Today</button>
+                <button type="button" data-square="car-free" aria-pressed="true">Car-free</button>
+              </div>
+            </div>
+            <p id="squareNow" hidden><i style="background:#52708a"></i>Wider lines carry more cars today.</p>
+            <div id="squareFlows">
+              <p><i style="background:#f5c542"></i>Closed to cars</p>
+              <p><i style="background:#c8402f"></i>More traffic <i style="background:#2f75b5"></i>Less traffic</p>
+              <p><i style="background:#1c2430"></i>Southbound buses, dashed in the tunnel</p>
+            </div>
+            <p id="squarePick" aria-live="polite"></p>
+            <p>An idea to discuss, not a City plan. Traffic is a model estimate for a weekday morning peak hour, not a count.</p>
+            <a href="walk.html?square=car-free#street=harvard">Walk the car-free Square →</a> ·
+            <a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/car-free-harvard-square" target="_blank" rel="noopener">Read the study ↗</a>
+          </div>
           <label><input type="checkbox" id="rail" />Trains</label>
           <p id="railError" role="alert" hidden>Train layer unavailable. Select it again to retry.</p>
           <div id="railKey" hidden>
@@ -845,6 +875,6 @@ dialog{background:#fcf4e5}
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261225n" defer></script>
+    <script src="viewer/baseline.js?v=20261225o" defer></script>
   </body>
 </html>

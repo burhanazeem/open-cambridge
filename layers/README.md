@@ -115,6 +115,14 @@ python3 -m unittest layers.test_bus
 node --test viewer/bus.test.mjs viewer/walk-buses.test.mjs
 ```
 
+## A car-free Harvard Square
+
+**Car-free Harvard Square** on the [parcel map](../baseline.html#place=harvard&square=car-free&air=0) switches between today and a hypothetical closure. Yellow is closed to cars, red streets gain traffic, blue streets lose it, and black is the southbound bus route, dashed in the tunnel. Point at a street for its figures. In the [street view](../walk.html?square=car-free#street=harvard), **Today** and **Car-free** appear near the Square.
+
+This is a scenario to discuss, not a City plan. Every traffic figure, including today's, is a model estimate for a weekday morning peak hour from the [traffic study](../examples/car-free-harvard-square/README.md), option `outline_buses_in_tunnel`. Changes under 40 vehicles an hour are not drawn. The paving follows the City's roadway polygons inside the study outline. Posts, tables, trees and people are illustrations. The switch is off by default and leaves the mapped streets unchanged.
+
+To try another outline, replace `area`, `paving`, `openings` and the modeled `streets` in [the scenario file](../data/car-free-harvard-square.json), then run `node --test viewer/car-free.test.mjs`.
+
 ## Build the next layer
 
 | Question | Evidence and implementation |

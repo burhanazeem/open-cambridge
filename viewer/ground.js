@@ -41,7 +41,7 @@ function nearby(items, kind, x, y, radius, draw) {
   }
 }
 
-class Batch {
+export class Batch {
   constructor(finish) {
     this.f = finish;
     this.pos = [];
@@ -101,7 +101,7 @@ class Batch {
 // bevels are illustrative. Clipped tile edges never become vertical walls.
 const curbTop = new T.Color(0xc3bdb2),
   curbSide = new T.Color(0x9d978e);
-function curb(batch, line) {
+export function curb(batch, line) {
   let ax = line[0] / 10,
     ay = line[1] / 10;
   let vx = 0,
