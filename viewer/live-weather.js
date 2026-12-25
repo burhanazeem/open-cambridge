@@ -61,7 +61,7 @@ export function resolveLiveLook({ elevation, azimuth, offset }, weather) {
 
 const nws = "https://api.weather.gov/stations/KBOS/observations/latest";
 const meteo = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
-  "&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m";
+  "&timezone=GMT&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m";
 const fahrenheit = c => Number.isFinite(c) ? Math.round(c * 1.8 + 32) : null;
 
 // Wind bearings say where the wind comes from. Return downwind east/south
@@ -85,10 +85,18 @@ function nwsCover(layers, summary) {
   return null;
 }
 
+// Allow an hourly station report plus 30 minutes for publication and transit.
+function fresh(weather, now) {
+  const age = now - weather?.reportedAt;
+  return age >= 0 && age <= 90 * 60000;
+}
+
 export function parseNWS(data) {
   const p = data?.properties;
   const summary = p?.textDescription?.trim();
-  if (!summary || /^(unknown|unavailable)$/i.test(summary)) return null;
+  const reportedAt = typeof p?.timestamp === "string" && /(?:Z|[+-]\d\d:\d\d)$/.test(p.timestamp)
+    ? Date.parse(p.timestamp) : NaN;
+  if (!Number.isFinite(reportedAt) || !summary || /^(unknown|unavailable)$/i.test(summary)) return null;
   // A past hour accumulation can remain positive long after a shower ends.
   const conditions = [summary, ...(p.presentWeather ?? []).map(w => w.weather)].join(" ");
   const precipitation = /snow|flurr/i.test(conditions) ? "snow"
@@ -96,7 +104,7 @@ export function parseNWS(data) {
   const wet = precipitation !== null;
   const cloudCover = nwsCover(p.cloudLayers, summary) ?? (wet ? 95 : null);
   return {
-    source: "NWS KBOS", temperatureF: fahrenheit(p.temperature?.value), summary, wet,
+    source: "NWS KBOS", reportedAt, temperatureF: fahrenheit(p.temperature?.value), summary, wet,
     overcast: cloudCover >= 75, cloudCover, precipitation,
     wind: wind(p.windSpeed?.value, p.windDirection?.value, p.windSpeed?.unitCode),
   };
@@ -106,7 +114,10 @@ export function parseNWS(data) {
 export function parseOpenMeteo(data) {
   const current = data?.current;
   const code = current?.weather_code;
-  if (!Number.isInteger(code)) return null;
+  // Open-Meteo returns local ISO minutes without an offset. We explicitly request GMT.
+  const reportedAt = typeof current?.time === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(current.time)
+    ? Date.parse(current.time + "Z") : NaN;
+  if (!Number.isFinite(reportedAt) || !Number.isInteger(code)) return null;
   let summary = ["Clear", "Mainly clear", "Partly cloudy", "Overcast"][code];
   if (code === 45 || code === 48) summary = "Fog";
   if ([51, 53, 55, 56, 57].includes(code)) summary = "Drizzle";
@@ -120,7 +131,7 @@ export function parseOpenMeteo(data) {
     ? Math.max(0, Math.min(100, current.cloud_cover))
     : [0, 19, 44][code] ?? 100;
   return {
-    source: "Open-Meteo", temperatureF: fahrenheit(current.temperature_2m), summary, wet,
+    source: "Open-Meteo", reportedAt, temperatureF: fahrenheit(current.temperature_2m), summary, wet,
     overcast: code >= 3 || cloudCover >= 75, cloudCover,
     precipitation: wet ? (summary === "Snow" ? "snow" : "rain") : null,
     wind: wind(current.wind_speed_10m, current.wind_direction_10m),
@@ -136,7 +147,7 @@ export async function fetchWeather(signal = new AbortController().signal, reques
       });
       if (!response.ok) continue;
       const weather = parse(await response.json());
-      if (weather) return weather;
+      if (fresh(weather, Date.now())) return weather;
     } catch {
       // A timeout, network error or malformed observation can use the next source.
     }
@@ -149,8 +160,13 @@ export function liveStatus(date, weather) {
   const time = date.toLocaleTimeString("en-US", {
     timeZone: "America/New_York", hour: "numeric", minute: "2-digit", timeZoneName: "short",
   });
-  const temperature = weather?.temperatureF;
-  return [temperature == null ? null : temperature + " F", weather?.summary, time].filter(Boolean).join(" · ");
+  if (!weather) return time;
+  const reported = new Date(weather.reportedAt).toLocaleTimeString("en-US", {
+    timeZone: "America/New_York", hour: "numeric", minute: "2-digit",
+  });
+  const temperature = weather.temperatureF;
+  return [time, temperature == null ? null : temperature + "°F", weather.summary,
+    weather.source + " at " + reported].filter(Boolean).join(" · ");
 }
 
 // Paint the solar sky immediately, including while either weather service is pending.
@@ -159,6 +175,7 @@ export function watchLiveWeather(update, request = fetch) {
   let weather;
   function paint() {
     const now = new Date();
+    if (weather && !fresh(weather, now.getTime())) weather = null;
     update(resolveLiveLook(solarPosition(now), weather), liveStatus(now, weather), weather?.source);
   }
   async function refresh() {

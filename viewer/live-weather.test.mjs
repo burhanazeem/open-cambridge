@@ -51,15 +51,15 @@ test("Live palettes separate dawn from dusk, morning from day and cloud from pre
 });
 
 const observation = (textDescription, fields) => ({
-  properties: { textDescription, temperature: { value: 1.1, unitCode: "wmoUnit:degC" }, ...fields },
+  properties: { timestamp: new Date().toISOString(), textDescription, temperature: { value: 1.1, unitCode: "wmoUnit:degC" }, ...fields },
 });
-const forecast = (weather_code, fields) => ({ current: { weather_code, temperature_2m: -5, ...fields } });
+const forecast = (weather_code, fields) => ({ current: { time: new Date().toISOString().slice(0, 16), weather_code, temperature_2m: -5, ...fields } });
 const json = data => ({ ok: true, json: async () => data });
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
 test("NWS uses current weather and cloud layers, ignoring old rain accumulations", () => {
-  assert.deepEqual(parseNWS(observation("Clear", { precipitationLastHour: { value: 1 } })), {
-    source: "NWS KBOS", temperatureF: 34, summary: "Clear", wet: false, overcast: false,
+  assert.deepEqual(parseNWS(observation("Clear", { timestamp: "2026-12-25T20:30:00+00:00", precipitationLastHour: { value: 1 } })), {
+    source: "NWS KBOS", reportedAt: Date.parse("2026-12-25T20:30Z"), temperatureF: 34, summary: "Clear", wet: false, overcast: false,
     cloudCover: 0, precipitation: null, wind: [0, 0],
   });
   assert.equal(parseNWS(observation("Cloudy", { cloudLayers: [{ amount: "BKN" }] })).overcast, true);
@@ -73,8 +73,8 @@ test("NWS uses current weather and cloud layers, ignoring old rain accumulations
 });
 
 test("Open-Meteo maps WMO groups, cloud cover, temperature and precipitation", () => {
-  assert.deepEqual(parseOpenMeteo(forecast(2, { cloud_cover: 80 })), {
-    source: "Open-Meteo", temperatureF: 23, summary: "Partly cloudy", overcast: true, wet: false,
+  assert.deepEqual(parseOpenMeteo(forecast(2, { time: "2026-12-25T20:30", cloud_cover: 80 })), {
+    source: "Open-Meteo", reportedAt: Date.parse("2026-12-25T20:30Z"), temperatureF: 23, summary: "Partly cloudy", overcast: true, wet: false,
     cloudCover: 80, precipitation: null, wind: [0, 0],
   });
   for (const code of [51, 57, 61, 67, 73, 77, 80, 85, 95, 99]) assert.ok(parseOpenMeteo(forecast(code)).wet);
@@ -123,10 +123,34 @@ test("A stalled provider times out and cannot prevent the offline fallback", asy
   assert.equal(weather, null);
 });
 
-test("The chip always uses Cambridge local time with daylight saving", () => {
-  const sky = parseNWS(observation("Clear"));
-  assert.equal(liveStatus(new Date("2026-12-25T20:45Z"), sky), "34 F · Clear · 3:45 PM EST");
-  assert.equal(liveStatus(new Date("2026-06-25T19:45Z"), sky), "34 F · Clear · 3:45 PM EDT");
+test("Show Cambridge time separately from the station observation or model time", () => {
+  const sky = parseNWS(observation("Clear", { timestamp: "2026-12-25T20:30Z" }));
+  assert.equal(liveStatus(new Date("2026-12-25T20:45Z"), sky), "3:45 PM EST · 34°F · Clear · NWS KBOS at 3:30 PM");
+  const model = parseOpenMeteo(forecast(0, { time: "2026-06-25T19:30" }));
+  assert.equal(liveStatus(new Date("2026-06-25T19:45Z"), model), "3:45 PM EDT · 23°F · Clear · Open-Meteo at 3:30 PM");
+});
+
+test("Missing, invalid, old and future observations fall back in order", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-06-21T16:46Z") });
+  for (const stamp of [undefined, "bad", "2026-06-21T15:15", "2026-06-21T16:47"]) {
+    const request = fallback => url => json(url.includes("KBOS")
+      ? observation("Rain", { timestamp: stamp && stamp + "Z" }) : fallback);
+    assert.equal((await fetchWeather(undefined, request(forecast(0)))).source, "Open-Meteo");
+    assert.equal(await fetchWeather(undefined, request(forecast(0, { time: stamp }))), null);
+  }
+});
+
+test("An aging report stops driving rain before the next poll", async t => {
+  t.mock.timers.enable({ apis: ["setInterval", "Date"], now: Date.parse("2026-06-21T16:46Z") });
+  const paints = [];
+  const stop = watchLiveWeather((...args) => paints.push(args), async () =>
+    json(observation("Rain", { timestamp: "2026-06-21T15:16Z" })));
+  await flush();
+  assert.equal(paints.at(-1)[0].precipitation, "rain");
+  t.mock.timers.tick(60000);
+  assert.equal(paints.at(-1)[0].precipitation, null);
+  assert.equal(paints.at(-1)[1], "Solar time only (weather offline)");
+  stop();
 });
 
 test("Offline sky paints immediately, retries after ten minutes and stops with the selection", async t => {
