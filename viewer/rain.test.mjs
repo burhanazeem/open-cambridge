@@ -71,3 +71,36 @@ test("An evening pass restores the main view and releases its extra lights and m
   assert.equal(city.children.length, 0);
   assert.equal(mesh.material, source);
 });
+
+test("rain reuses the reflection size and lamp order while looking around", (t) => {
+  const city = new T.Scene(), ground = new T.Group(), cam = new T.PerspectiveCamera();
+  const heads = ground.userData.lampHeads = [10, -10, 40, 50, 60].map(x => new T.Vector3(x, 20, 0));
+  const distances = t.mock.method(heads[0], "distanceToSquared");
+  let width = 900, target;
+  const renderer = {
+    getDrawingBufferSize: size => size.set(width, 600),
+    setRenderTarget(value) { if (value) target = value; },
+    render: t.mock.fn(),
+  };
+  const rain = afterRain(city, renderer, ground, new T.Group(), {}, new T.Object3D());
+  rain.beforeDraw(cam);
+  const resize = t.mock.method(target, "setSize");
+  distances.mock.resetCalls();
+  cam.rotation.y = Math.PI;
+  rain.beforeDraw(cam);
+  assert.equal(distances.mock.callCount(), 0);
+  assert.equal(resize.mock.callCount(), 0);
+  assert.equal(renderer.render.mock.callCount(), 2);
+
+  const first = city.children.find(c => c.isPointLight);
+  cam.position.x = -20;
+  width = 1200;
+  rain.beforeDraw(cam);
+  assert.equal(first.position.x, -10);
+  assert.equal(resize.mock.callCount(), 1);
+  assert.equal(target.width, 600);
+  cam.position.x = 0;
+  rain.beforeDraw(cam);
+  assert.equal(first.position.x, 10, "equal distances keep the original fixture order");
+  rain.dispose();
+});

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BUS, badgeText, glide, headingFor } from "./walk-buses.js";
+import { Group } from "three";
+import { local } from "./rail.js";
+import { BUS, badgeText, glide, headingFor, onStreet, walkBuses } from "./walk-buses.js";
 import { carGeometry } from "./walk-trains.js";
 
 test("bearings become headings clockwise from north", () => {
@@ -37,7 +39,6 @@ test("badges show the route's public name", () => {
   assert.equal(badgeText(undefined, { route: "77" }), "77");
 });
 
-import { onStreet } from "./walk-buses.js";
 import { createNavigator } from "./navigation.mjs";
 
 // An L of two streets: north along x = 0, then east along y = 1000.
@@ -69,4 +70,60 @@ test("at a corner the bus keeps to the street that runs its way", () => {
   const kept = onStreet(nav, [14, 992], 0);   // 8 ft from Cross St, 14 ft from Main St
   assert.ok(Math.abs(kept.heading) < 1e-9, "heading north, got " + kept.heading);
   assert.ok(Math.abs(kept.at[0] - 6) < 1e-9);
+});
+
+test("live buses reuse snaps, refresh picking data and redraw only visible changes", async (t) => {
+  const attributes = { longitude: -71.12, latitude: 42.37, bearing: 0, updated_at: new Date().toISOString() };
+  const [x, y] = local(attributes.longitude, attributes.latitude);
+  const routes = [{ id: "1", patterns: [{ line: [[x, y - 100], [x, y + 100]] }] }];
+  const vehicle = { id: "bus", attributes, relationships: { route: { data: { id: "1" } } } };
+  t.mock.method(globalThis, "fetch", async url =>
+    Response.json(url === "data/bus-routes.json" ? { routes } : { data: [vehicle] }));
+  let poll;
+  t.mock.method(globalThis, "setTimeout", fn => { poll = fn; });
+  const noop = () => {};
+  const ctx = { beginPath: noop, roundRect: noop, fill: noop, stroke: noop, fillText: noop };
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  t.after(() => { delete globalThis.document; });
+
+  const street = createNavigator([["Main", [x * 10, (y - 500) * 10, x * 10, (y + 500) * 10], 1, 1, 2]]);
+  const nearest = t.mock.fn(street.nearest);
+  const buses = await walkBuses(new Group(), { ...street, nearest });
+  buses.visible = true;
+  await new Promise(resolve => setImmediate(resolve));
+  t.after(() => { buses.visible = false; });
+  assert.equal(buses.update(x, y), 1);
+  assert.equal(buses.changed, true);
+  const initial = nearest.mock.callCount();
+  assert.ok(initial > 0);
+  const mesh = buses.group.children[0], version = mesh.instanceMatrix.version;
+  for (let i = 0; i < 60; i++) buses.update(x, y);
+  attributes.label = "new label";
+  await poll();
+  buses.update(x, y);
+  assert.equal(buses.pick({ intersectObject: () => [{ instanceId: 0 }] }).vehicle.label, "new label");
+  assert.equal(buses.changed, false);
+  assert.equal(mesh.instanceMatrix.version, version);
+  assert.equal(nearest.mock.callCount(), initial);
+
+  assert.equal(buses.update(x + 3000, y), 0);
+  assert.equal(buses.changed, true);
+  assert.equal(buses.update(x, y), 1);
+  assert.equal(buses.changed, true);
+  assert.equal(nearest.mock.callCount(), initial);
+  attributes.bearing = 180;
+  await poll();
+  buses.update(x, y);
+  const turned = nearest.mock.callCount();
+  assert.ok(turned > initial);
+  attributes.longitude += 0.0005; // outside street range but still near the route
+  await poll();
+  assert.equal(buses.update(x, y), 0);
+  assert.equal(buses.changed, true);
+  const missed = nearest.mock.callCount();
+  assert.ok(missed > turned);
+  await poll();
+  assert.equal(buses.update(x, y), 0);
+  assert.equal(buses.changed, false);
+  assert.equal(nearest.mock.callCount(), missed);
 });
