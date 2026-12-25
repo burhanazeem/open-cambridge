@@ -100,11 +100,17 @@
       "scope": "Red, Green D and E, Fitchburg and Lowell service shapes in use on one date, clipped to the City boundary plus 800 ft. No trips or times.",
       "vertical": "None. A service shape is a drawing aid, not a surveyed track."
     },
+    "bus-routes": {
+      "kind": "geometry", "status": "probe", "optional": true,
+      "depends": [], "files": ["layers/bus.py", "data/bus-routes.json", "viewer/bus.js"],
+      "scope": "MBTA bus routes with a stop in Cambridge, by route pattern and direction: typicality, days of the week, stops in order inside the City boundary and the service shape clipped to the boundary plus 800 ft. No trips or times. Detours and rail replacement shuttles are left out.",
+      "vertical": "None. A service shape is a drawing aid, not a surveyed lane."
+    },
     "vehicle-positions": {
       "kind": "observation", "status": "probe", "optional": true,
-      "depends": [], "files": ["viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json"],
+      "depends": [], "files": ["viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json", "viewer/walk-buses.js"],
       "time": "Vehicle measurement time, feed generation time and retrieval time kept separately",
-      "scope": "Requested from the browser only while Live is selected. The map draws reported points; the street view lays cars along the nearest service shape in the reported direction."
+      "scope": "Requested from the browser only while live trains or buses are shown. The map draws reported points; the street view lays train cars along the nearest service shape in the reported direction and draws each bus at its reported point and bearing."
     },
     "vehicle-playback": {
       "kind": "presentation", "status": "planned", "optional": true,

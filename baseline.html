@@ -190,6 +190,13 @@
       #transitKey .shelter { color: #994506; }
       #transitKey .rail { border-bottom: 3px dashed #c52e3e; display: inline-block; width: 18px; vertical-align: middle; }
       #transitKey #transitDetail { color: var(--ink); font-weight: 550; }
+      #busKey { width: 100%; margin: 10px 0 2px; background: #f6f1df; border-radius: 10px; padding: 11px 12px; }
+      #busKey p, #busKey a, #busKey li, #busKey select { font-size: 12px; }
+      #busKey .line { flex-wrap: wrap; gap: 6px; }
+      #busKey strong { font: 21px/1.1 Georgia, serif; }
+      #busKey #busDetail { color: var(--ink); font-weight: 550; }
+      #busVariants { margin: 6px 0; padding-left: 16px; }
+      #busKey #busPick:empty { display: none; }
       #railTip {
         position: absolute; z-index: 5; max-width: 300px; pointer-events: none;
         background: #fffdf4f2; border: 1px solid #c9c2ad; border-radius: 9px; padding: 9px 11px;
@@ -725,13 +732,27 @@ dialog{background:#fcf4e5}
               <input type="range" id="railYearIn" min="1835" max="2026" step="1" value="1912" aria-label="Year" />
               <output id="railYearOut" for="railYearIn">1912</output>
             </div>
-            <p id="railMeaning">Live asks the MBTA's public API for vehicle positions every 15 seconds while selected. Your browser contacts api-v3.mbta.com directly.</p>
+            <p id="railMeaning">Live MBTA trains, updated every 15 seconds.</p>
             <p id="railDetail" aria-live="polite">Loading…</p>
             <ul id="railEvents" hidden></ul>
             <p id="railPick" aria-live="polite"></p>
             <a href="data/service-shapes.json" target="_blank" rel="noopener">Track shapes ↗</a> ·
             <a href="data/rail-history.json" target="_blank" rel="noopener">Dated records and sources ↗</a> ·
             <a href="layers/README.md#trains-on-the-map" target="_blank" rel="noopener">How this works ↗</a>
+          </div>
+          <label><input type="checkbox" id="bus" />Buses</label>
+          <p id="busError" role="alert" hidden>Bus layer unavailable. Select it again to retry.</p>
+          <div id="busKey" hidden>
+            <div class="line">
+              <strong>Buses</strong>
+              <select id="busRoute" aria-label="Bus route"><option value="">All routes</option></select>
+            </div>
+            <p>Every MBTA bus route through Cambridge, with live buses updated every 15 seconds. Dashed lines are occasional variants.</p>
+            <p id="busDetail" aria-live="polite">Loading…</p>
+            <ul id="busVariants" hidden></ul>
+            <p id="busPick" aria-live="polite"></p>
+            <a href="data/bus-routes.json" target="_blank" rel="noopener">Routes, variants and stops ↗</a> ·
+            <a href="layers/README.md#buses-on-the-map" target="_blank" rel="noopener">How this works ↗</a>
           </div>
           <div id="colorKey" hidden></div>
           <div id="guide" hidden></div>
@@ -824,6 +845,6 @@ dialog{background:#fcf4e5}
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261225b" defer></script>
+    <script src="viewer/baseline.js?v=20261225j" defer></script>
   </body>
 </html>
