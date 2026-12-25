@@ -21,6 +21,7 @@ import { alongPath, bearing, createWalls, look, rejoin } from "./roam.mjs";
 import {
   BIKE_EYE_HEIGHT,
   WALK_EYE_HEIGHT,
+  bikeInput,
   cameraRoll,
   createBikeState,
   resetBike,
@@ -734,7 +735,15 @@ function updateBikeUI() {
     $("bikeTread").setAttribute("d", treadPath(bike.wheelPhase));
   }
 }
+function pauseRide() {
+  if (!bikeActive()) return;
+  held.clear();
+  clearBike();
+  dirty = true;
+}
 function clearBike() {
+  held.delete("pedal");
+  held.delete("brake");
   bike = resetBike();
   bikeMouseYaw = 0;
   lastMph = -1;
@@ -755,7 +764,9 @@ function setBike(on, announce = true) {
   history.replaceState(null, "", url);
   if (on && announce) {
     canvas.focus({ preventScroll: true });
-    notice("W/S to pedal and brake · Shift to sprint · A/D to steer · B for bell", 4200);
+    notice($("pedal").offsetWidth
+      ? "Hold Pedal to ride · Drag to steer · Hold Brake to stop"
+      : "W/S to pedal and brake · Shift to sprint · A/D to steer · B for bell", 4200);
   }
   dirty = true;
 }
@@ -808,6 +819,7 @@ function step(feet) {
     const result = rejoin(walls, foot, nav.sample(pos), feet);
     if (result.blocked) {
       setWalk(false);
+      pauseRide();
       notice("Building in the way. Use WASD to go around it or tap the map to return to the street.");
       return;
     }
@@ -872,6 +884,8 @@ function frame() {
   if(placeBusy){requestAnimationFrame(frame);return}
   if(localView?.animate(dt))dirty=true;
   if (bikeActive()) {
+    // Pedal along the selected route until the junction. Steering takes over immediately.
+    if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
     const s = at(),
       prevYaw = state.yaw,
       out = stepBike(bike, {
@@ -881,12 +895,14 @@ function frame() {
         x: s.x,
         y: s.y,
         turnDelta: bikeMouseYaw,
-        walls,
+        walls: pendingTurn ? null : walls,
       });
     bikeMouseYaw = 0;
     bike = out.state;
     state.yaw = out.yaw;
-    if (out.moved > 1e-5) {
+    if (pendingTurn && out.moved > 1e-5) {
+      step(out.moved);
+    } else if (out.moved > 1e-5) {
       const next = [out.x, out.y];
       const road = nav.nearest(...next, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
       if (road.dist <= farthest || road.dist <= nav.nearest(s.x, s.y).dist) {
@@ -1125,6 +1141,7 @@ async function jump(i, initial = false, targetRow, address) {
     focusB = [p[3], p[4]];
     notice("Large site. The closest mapped street may be outside this view.");
   }
+  if (initial && bikeActive() && !location.hash) turnToPath();
   $("atlas").href = "Cambridge.html#" + p[2];
   showMode();
   if (!initial) updateLink();
@@ -1509,6 +1526,7 @@ function controls() {
     if (captured()) {
       if (e.button === 0) {
         setWalk(false);
+        pauseRide();
         pick(innerWidth / 2, innerHeight / 2);
         if (chosen) notice("Press Esc to use the building panel.");
       }
@@ -1530,7 +1548,9 @@ function controls() {
     }
     const dx = e.clientX - pointer[0],
       dy = e.clientY - pointer[1];
+    const prevYaw = state.yaw;
     state.yaw = pointer[2] - dx * 0.005;
+    if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     if (state.roof) state.angle = clamp(pointer[3] + dy * 0.004, 16 * rad, 84 * rad);
     else state.tilt = clamp(pointer[3] + dy * 0.004, -1.05, 1.32);
     dirty = true;
@@ -1538,6 +1558,7 @@ function controls() {
   canvas.onpointerup = (e) => {
     if (pointer && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
+      pauseRide();
       const car = vehicleAt(e.clientX, e.clientY);
       if (car) showTrainCard(car, e.clientX, e.clientY);
       else {
@@ -1596,7 +1617,7 @@ function controls() {
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "a", "s", "w", "d"].includes(key(e))) {
       e.preventDefault();
       setWalk(false);
-      held.add(key(e));
+      if (!bikeActive() || !e.repeat) held.add(key(e));
     }
     if (bikeActive() && key(e) === "b" && !e.repeat) {
       e.preventDefault();
@@ -1646,6 +1667,27 @@ function controls() {
     setWalk(!state.auto);
   };
   $("bike").onclick = () => setBike(!state.bike);
+  for (const action of ["pedal", "brake"]) {
+    const button = $(action);
+    button.onpointerdown = (e) => {
+      if (e.button !== 0 || !bikeActive()) return;
+      button.setPointerCapture(e.pointerId);
+      held.add(action);
+    };
+    const release = () => held.delete(action);
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = release;
+    button.onkeydown = (e) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      e.stopPropagation();
+      held.add(action);
+    };
+    button.onkeyup = (e) => {
+      if (e.key === " " || e.key === "Enter") release();
+    };
+    button.onblur = release;
+    button.oncontextmenu = (e) => e.preventDefault();
+  }
   $("bikeBell").onclick = (e) => {
     e.stopPropagation();
     soundBell();
@@ -1775,6 +1817,7 @@ function controls() {
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
     if (!$("turns").hidden) return closeTurnMenu();
+    pauseRide();
     setWalk(false);
     held.clear();
     releasePlace();
@@ -1802,7 +1845,10 @@ function controls() {
           pendingTurn = item;
           turnToPath();
           lastUI = 0;
-          setWalk(true);
+          if (bikeActive()) {
+            closeTurnMenu();
+            notice("Pedal to follow your turn · Steer to cancel", 2400);
+          } else setWalk(true);
           $("nextTurn").focus();
         });
       }

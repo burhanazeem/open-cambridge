@@ -51,8 +51,8 @@ export function speedMph(speed) {
 export function bikeInput(held) {
   const has = (k) => held?.has?.(k) || false;
   return {
-    pedal: has("w") || has("ArrowUp"),
-    brake: has("s") || has("ArrowDown") || has(" "),
+    pedal: has("pedal") || has("w") || has("ArrowUp"),
+    brake: has("brake") || has("s") || has("ArrowDown") || has(" "),
     sprint: has("Shift"),
     steer: (has("d") || has("ArrowRight") ? 1 : 0) - (has("a") || has("ArrowLeft") ? 1 : 0),
   };

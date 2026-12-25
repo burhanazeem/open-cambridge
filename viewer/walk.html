@@ -396,6 +396,20 @@
         background: #dfe9db;
       }
       #nav #faster:hover { background: #b4d3c8; }
+      #nav :is(#pedal,#brake) { display:none }
+      @media (any-pointer:coarse), (max-width:790px) {
+        #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
+        #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
+          display:inline-flex;min-height:44px;min-width:55px;padding:8px;font-size:14px;
+          background:#f3dcd2;color:#762f1f;-webkit-touch-callout:none
+        }
+        #nav:has(#bikeSpeed:not([hidden])) #pedal { background:var(--pine); color:white }
+        #nav :is(#pedal,#brake):active { filter:brightness(.82) }
+      }
+      @media (max-width:370px) {
+        #nav:has(#bikeSpeed:not([hidden])) #bike svg { display:none }
+        #nav:has(#bikeSpeed:not([hidden])) :is(#walk,#bike) { min-width:0; padding-inline:6px }
+      }
       #bikeSpeed {
         display: inline-flex;
         align-items: center;
@@ -715,6 +729,7 @@
         #bikeRig { width: min(520px, 70vw); bottom: 22px; }
       }
       @media (max-width: 370px) {
+        #bikeBell { transform: translateX(-118px); }
         #nav button { min-width: 31px; padding-inline: 4px; }
         #nav #walk { min-width: 76px; padding-inline: 7px; }
         #nav #faster { min-width: 80px; font-size: 12px; padding-inline: 5px; }
@@ -1093,6 +1108,7 @@
     </div>
     <div id="nav">
       <div class="card">
+        <button id="brake" title="Hold to brake">Brake</button>
         <button id="reverse" title="Reverse direction" aria-label="Reverse direction">↶</button
         ><button id="prev" title="Step back" aria-label="Step back">−</button>
         <button id="walk">▶ &nbsp; Walk</button
@@ -1106,6 +1122,7 @@
         ><button id="center" title="Look ahead" aria-label="Look ahead">◎</button>
         <button id="faster">Faster · 1×</button>
         <span id="bikeSpeed" aria-live="off" hidden>0 mph</span>
+        <button id="pedal" title="Hold to pedal, release to coast">Pedal</button>
       </div>
     </div>
     <div id="junction">

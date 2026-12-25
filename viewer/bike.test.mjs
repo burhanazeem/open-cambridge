@@ -347,3 +347,18 @@ test("tread marks climb the tire as it rolls and repeat without a jump", () => {
   assert.equal(treadPath(repeat), treadPath(0));
   assert.equal(treadPath(1.234), treadPath(1.234));
 });
+
+test("touch controls pedal, coast and brake independently of keyboard input", () => {
+  const held = keys("pedal");
+  const tick = state => stepBike(state, { held, dt: 0.1 }).state;
+  const moving = tick(createBikeState());
+  assert.ok(moving.speed > 0);
+  held.delete("pedal");
+  const coasting = tick(moving);
+  assert.ok(coasting.speed > 0 && coasting.speed < moving.speed);
+  held.add("brake");
+  held.add("w");
+  assert.equal(tick(coasting).speed, 0);
+  held.delete("brake");
+  assert.equal(tick(createBikeState()).speed, moving.speed);
+});
