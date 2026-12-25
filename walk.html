@@ -783,6 +783,18 @@
           #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
       #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
       #trainTip p {margin:3px 0 0;color:#4d5a5b}
+      .storeKicker {display:block;font-size:12px;font-weight:600;color:var(--pine)}
+      .storeBadge {display:inline-block;margin:0 0 12px;padding:4px 11px;border-radius:99px;font-weight:700;font-size:13px;background:#f6d691;color:var(--ink)}
+      .storeBadge.open {background:var(--pine);color:white}
+      .storeBadge.closed {background:#d9dbe1}
+      #detail .storeRows dd {text-align:right}
+      #parcel h3 {font-size:12px;margin:14px 0 4px;color:var(--pine)}
+      #parcel ul {margin:0;padding:0;list-style:none;font-size:12.5px;overflow-wrap:anywhere}
+      .storeNote {font-size:12px;border-left:3px solid var(--pine);padding-left:9px}
+      .storeLinks {display:flex;flex-wrap:wrap;gap:4px 12px}
+      .storeLinks a {padding:0;font-size:12.5px;color:var(--pine);text-decoration:underline;text-underline-offset:2px}
+      .storeOthers {display:flex;flex-wrap:wrap;gap:5px}
+      .storeOthers button {font-size:12px;padding:6px 9px;background:#e3efea;white-space:normal;text-align:left}
 </style>
   </head>
   <body>
@@ -864,6 +876,7 @@
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+              <label title="City food permits near you. Click a sign for its sources."><input id="shops" type="checkbox"> Food &amp; shops</label>
             </div>
             <div id="sceneSettings">
             <label>Quality <select id="placeQuality">
@@ -931,6 +944,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=3e0cb80d37"></script>
+    <script defer src="walk/app.js?v=954265483f"></script>
   </body>
 </html>

@@ -140,6 +140,74 @@ function busText() {
   list.replaceChildren(...(r ? busLayer.routeSummary(r) : []).map(t => Object.assign(document.createElement("li"), { textContent: t })));
   list.hidden = !r;
 }
+// Food and shop permits (viewer/storefronts.js). ?at=2026-12-28T13:00 previews another time.
+let shopLayer, shopModule, shopLoading, shopItems = null, shopTick;
+let shopRequest = 0;
+function closeShopCard() {
+  $("shopCard").hidden = true;
+  shopItems = null;
+  if (shopLayer) shopLayer.state.selected = null;
+}
+function shopText() {
+  if (!shopLayer) return;
+  const count = shopLayer.counts(), when = shopModule.cambridgeTime(shopLayer.now());
+  const day = shopModule.holiday(when);
+  const parts = [shopLayer.state.openOnly
+    ? count.open + " open by their listed hours."
+    : shopLayer.data.places.length + " permit holders and " + shopLayer.data.trucks.length + " food trucks. " +
+      count.open + " open, " + count.closed + " closed, " + count.unknown + " without usable hours."];
+  if (day?.major) parts.push(day.name + ": regular weekly hours are not assumed, so few places show as open.");
+  if (shopLayer.state.date) parts.push("Previewing " + shopModule.DAY_NAMES[when.weekday] + " " +
+    shopModule.timeText(when.minutes) + ", not the current time.");
+  $("shopDetail").textContent = parts.join(" ");
+}
+function openShopCard(items) {
+  shopItems = items;
+  shopLayer.state.selected = items[0].key;
+  shopModule.showPlaces($("shopCardBody"), items, shopLayer.data, { date: shopLayer.now(),
+    preview: !!shopLayer.state.date,
+    links: (item) => item.lot
+      ? [["Street view", "walk.html?shops=1#" + item.lot + (item.row ? "~row-" + item.row : "")]] : [] });
+  $("shopCard").hidden = false;
+  $("shopCard").scrollTop = 0;
+  paint();
+}
+async function enableShops() {
+  const request = ++shopRequest;
+  $("shopKey").hidden = !$("shops").checked;
+  clearInterval(shopTick);
+  if (!$("shops").checked) {
+    closeShopCard();
+    $("railTip").hidden = true;
+    return paint();
+  }
+  try {
+    shopLoading ??= import("./storefronts.js").then(async (m) => {
+      const layer = await m.storefrontLayer();
+      layer.state.date = m.fromCambridge(new URLSearchParams(location.search).get("at"));
+      return [m, layer];
+    });
+    const loaded = await shopLoading;
+    if (request !== shopRequest || !$("shops").checked) return;
+    [shopModule, shopLayer] = loaded;
+  } catch {
+    if (request !== shopRequest) return;
+    shopLoading = undefined;
+    $("shops").checked = false;
+    $("shopKey").hidden = true;
+    $("shopError").hidden = false;
+    return;
+  }
+  $("shopError").hidden = true;
+  shopLayer.state.openOnly = $("shopsOpen").checked;
+  // Open and closed change with the clock.
+  shopTick = setInterval(() => {
+    shopText();
+    paint();
+  }, 60000);
+  shopText();
+  paint();
+}
 let busRequest = 0;
 async function enableBus(route) {
   const request = ++busRequest;
@@ -266,11 +334,18 @@ async function enableRail(mode) {
   railText();
   paint();
 }
+function shopHover(a, b) {
+  const items = $("shops").checked && shopLayer?.hit(a, b);
+  if (!items) return null;
+  const [first] = items, more = items.length - 1;
+  return { card: { title: first.name + (more ? " and " + more + " more" : ""),
+    lines: [more ? "Select to see each one." : shopModule.stateOf(first, shopLayer.now()).label] } };
+}
 // Hovering a train or station shows its card next to the pointer (desktop pointers only).
 function railHover(e) {
   const tip = $("railTip");
   const found = e.pointerType === "mouse" && (($("rail").checked && railLayer?.hit(e.offsetX, e.offsetY)) ||
-    ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)));
+    ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)) || shopHover(e.offsetX, e.offsetY));
   if (!found) return void (tip.hidden = true);
   const card = found.card || { title: found.text.split(". ")[0], lines: [found.text.split(". ").slice(1).join(". ")] };
   tip.replaceChildren();
@@ -354,6 +429,7 @@ function draw() {
   if (foot) paths(foot[3], "#fff6", "#fffbef", 2.15);
   if ($("evidence").checked) drawEvidence(view);
   if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
+  if ($("shops").checked) shopLayer?.draw(ctx, W, H, x, y, z);
   if ($("bus").checked) busLayer?.draw(ctx, W, H, x, y, z);
   if ($("rail").checked) railLayer?.draw(ctx, W, H, x, y, z);
   if (compare) {
@@ -400,6 +476,7 @@ function share() {
     qs.set("rail", railMode());
     if (railMode() === "history") qs.set("ry", railYear());
   }
+  if ($("shops").checked) qs.set("shops", $("shopsOpen").checked ? "open" : "1");
   if (P[selected]) qs.set("lot", P[selected][2]);
   if (foot) qs.set("row", foot[4]);
   if ($("age").checked) qs.set("dates", "1");
@@ -818,6 +895,11 @@ function pick(a, b) {
       return;
     }
   }
+  if ($("shops").checked && shopLayer) {
+    const items = shopLayer.hit(a, b);
+    if (items) return openShopCard(items);
+    closeShopCard();
+  }
   if ($("transit").checked && transitLayer) {
     const key = transitLayer.hit(a, b);
     if (key) {
@@ -905,6 +987,21 @@ function bind() {
   };
   $("evidenceNext").onclick = () => evidenceFocus(evidenceRows[(evidenceRows.indexOf(foot) + 1) % evidenceRows.length]);
   $("transit").onchange = () => enableTransit();
+  $("shops").onchange = () => { enableShops(); share(); };
+  $("shopsOpen").onchange = () => {
+    if (shopLayer) shopLayer.state.openOnly = $("shopsOpen").checked;
+    closeShopCard();
+    shopText();
+    paint();
+    share();
+  };
+  $("shopClose").onclick = () => {
+    closeShopCard();
+    paint();
+  };
+  $("shopCard").onkeydown = (e) => {
+    if (e.key === "Escape") $("shopClose").click();
+  };
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
   $("busRoute").onchange = () => {
@@ -1114,6 +1211,11 @@ async function init() {
   if (params.has("bus")) {
     $("bus").checked = true;
     enableBus(params.get("bus") === "all" ? "" : params.get("bus"));
+  }
+  if (params.has("shops")) {
+    $("shops").checked = true;
+    $("shopsOpen").checked = params.get("shops") === "open";
+    enableShops();
   }
   if (params.has("rail")) {
     $("rail").checked = true;

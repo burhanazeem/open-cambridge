@@ -115,6 +115,33 @@ python3 -m unittest layers.test_bus
 node --test viewer/bus.test.mjs viewer/walk-buses.test.mjs
 ```
 
+## Food and shops
+
+**Food & shops** on the [parcel map](../baseline.html#place=central&shops=1&air=0) and under **Display** in the [street view](../walk.html?shops=1) show businesses that hold a City food permit: restaurants, cafes, bakeries, grocers, convenience and package stores, pharmacies and food trucks. A shop without a food permit is not included. Select a marker or sign for the permit ID and issue date, a link to the City record, listed and filed hours and any website.
+
+| Field | Source and rule |
+| --- | --- |
+| Which places | [Food Establishment Permits](https://data.cambridgema.gov/d/iect-ma2e) and [Mobile Food Truck Permits](https://data.cambridgema.gov/d/qweb-m8r8), PDDL. Every row reads "Complete", which is the application status, so "current" means issued in the 15 months before the check date: one yearly renewal and three months of lag. The newest filing under a permit ID replaces older ones, then one record is kept per business name and street address. |
+| Left out | Daycare, institution and wholesale permit types, and by name or land use: schools, child care, meal programs, places of worship, care homes, workplace and campus food service and private clubs. The rules can miss cases and can be wrong. The record counts what they removed. |
+| Parcel and building | The permit's parcel number (`mbl`) or the City address list, only when the coordinates agree with that lot. A footprint only when the address list names it, the point falls in it or the lot has one building. Otherwise `lot` and `row` are null. |
+| Open or closed | OpenStreetMap `opening_hours` (ODbL, © OpenStreetMap contributors) where the name and position of exactly one listing agree with the permit. Without one, or with a form the reader does not cover, the state is unknown. |
+| Filed hours | What the applicant wrote on the permit. Shown on the card as written and never used for open or closed. It often differs from OpenStreetMap, and neither has been checked at the door. |
+
+Limits. A permit is an approval on one date, not proof that a business is open. A closed business can keep a recent permit. OpenStreetMap hours may be old, and the card gives the date they were checked when the listing records one. On Christmas, Thanksgiving and New Year's Day, hours are unknown unless the listing has a holiday rule. Most food trucks file places such as "MIT" or "various", so only a filed street address that the City lists is drawn, and trucks have no open or closed state. A street view sign stands on the side of the matched footprint facing the address's street. It is not a surveyed entrance.
+
+Add `?at=2026-12-28T13:00` before the `#` in either page to read open and closed as of another Cambridge time. The card and map say that it is a preview.
+
+Rebuild. The first command downloads the two permit tables with only the columns used, the City boundary and one Overpass query. Applicant names and food truck business addresses are not requested. Keep the inputs outside the repository. Without Overpass the build still runs and every `opening_hours` is null.
+
+```sh
+python3 -m layers.storefronts --fetch /path/to/inputs
+python3 -m layers.storefronts /path/to/inputs --checked 2026-12-25 --write data/storefronts.json
+python3 -m unittest layers.test_storefronts
+node --test viewer/storefronts.test.mjs
+```
+
+The OpenStreetMap fields in `data/storefronts.json` (`opening_hours`, `website`, `osm`) stay under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), not this repository's MIT license.
+
 ## Build the next layer
 
 | Question | Evidence and implementation |
