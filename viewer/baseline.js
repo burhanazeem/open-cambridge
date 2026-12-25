@@ -132,10 +132,72 @@ function placeRaster(asset) {
 }
 let transitLayer, transitLoading, transitKey;
 let railLayer, railLoading;
+let busLayer, busLoading, busWanted = "";   // the route from the link, until the route list loads
+function busText() {
+  if (!busLayer) return;
+  $("busDetail").textContent = busLayer.details();
+  const r = busLayer.routes.get($("busRoute").value), list = $("busVariants");
+  list.replaceChildren(...(r ? busLayer.routeSummary(r) : []).map(t => Object.assign(document.createElement("li"), { textContent: t })));
+  list.hidden = !r;
+}
+let busRequest = 0;
+async function enableBus(route) {
+  const request = ++busRequest;
+  if (route) busWanted = route;
+  $("busKey").hidden = !$("bus").checked;
+  if (!$("bus").checked) {
+    busLayer?.stop();
+    $("busPick").textContent = "";
+    $("railTip").hidden = true;
+    return paint();
+  }
+  try {
+    busLoading ??= import("./bus.js").then(m => m.busLayer());
+    const loaded = await busLoading;
+    if (request !== busRequest || !$("bus").checked) return;
+    busLayer = loaded;
+  } catch {
+    if (request !== busRequest) return;
+    busLoading = undefined;
+    $("bus").checked = false;
+    $("busKey").hidden = true;
+    $("busError").hidden = false;
+    return;
+  }
+  $("busError").hidden = true;
+  if ($("busRoute").options.length < 2)
+    for (const r of busLayer.data.routes)
+      $("busRoute").append(new Option(r.name + " · " + r.long_name, r.id));
+  if (busWanted && busLayer.routes.has(busWanted)) $("busRoute").value = busWanted;
+  busWanted = "";
+  busLayer.state.route = $("busRoute").value;
+  busLayer.state.onchange = () => {
+    if (busLayer.state.error) {
+      $("busPick").textContent = "";
+      $("railTip").hidden = true;
+    }
+    busText();
+    paint();
+  };
+  busLayer.start();
+  busText();
+  paint();
+}
 const railMeaning = {
-  live: "Live asks the MBTA's public API for vehicle positions every 15 seconds while selected. Your browser contacts api-v3.mbta.com directly. Positions are drawn as reported.",
-  history: "History shows lines and stations open in the chosen year. Today's service shapes stand in for older alignments. Dashed points are estimated places.",
+  live: "Live MBTA trains, updated every 15 seconds.",
+  history: "Lines and stations open in the chosen year.",
 };
+// Keep all event years and preserve exact years in shared links, even between events.
+let railYears = [], railWanted = 1912;
+const railYear = () => (railYears.length ? railYears[+$("railYearIn").value] : railWanted);
+function railYearsFrom(events) {
+  if (railYears.length) return;
+  const input = $("railYearIn");
+  const first = +input.min, last = +input.max;
+  const requested = Number.isInteger(railWanted) ? Math.max(first, Math.min(last, railWanted)) : 1912;
+  railYears = [...new Set([first, last, requested, ...events.map(e => e.year)])].sort((a, b) => a - b);
+  Object.assign(input, { min: 0, max: railYears.length - 1, step: 1, value: railYears.indexOf(requested) });
+}
 function railMode() {
   return document.querySelector("#railKey [aria-pressed=true]")?.dataset.rail || "live";
 }
@@ -144,10 +206,11 @@ function railText() {
   const mode = railMode();
   $("railMeaning").textContent = railMeaning[mode];
   $("railYear").hidden = mode !== "history";
-  $("railYearOut").textContent = $("railYearIn").value;
+  $("railYearOut").textContent = railYear();
+  $("railYearIn").setAttribute("aria-valuetext", railYear());
   $("railDetail").textContent = railLayer.details();
   // The chosen year's events, each with its sources.
-  const list = $("railEvents"), events = mode === "history" ? (railLayer.history.events || []).filter(e => e.year === +$("railYearIn").value) : [];
+  const list = $("railEvents"), events = mode === "history" ? (railLayer.history.events || []).filter(e => e.year === railYear()) : [];
   list.replaceChildren();
   for (const e of events) {
     const item = document.createElement("li");
@@ -159,12 +222,6 @@ function railText() {
       link.rel = "noopener";
       link.textContent = (source.publisher || new URL(source.url).hostname) + " ↗";
       item.append(link, " ");
-    }
-    if (e.limits) {
-      const note = document.createElement("span");
-      note.className = "limits";
-      note.textContent = e.limits;
-      item.append(note);
     }
     list.append(item);
   }
@@ -203,7 +260,8 @@ async function enableRail(mode) {
     railText();
     paint();
   };
-  railLayer.state.year = +$("railYearIn").value;
+  railYearsFrom(railLayer.history.events || []);
+  railLayer.state.year = railYear();
   railLayer.setMode(railMode());
   railText();
   paint();
@@ -211,7 +269,8 @@ async function enableRail(mode) {
 // Hovering a train or station shows its card next to the pointer (desktop pointers only).
 function railHover(e) {
   const tip = $("railTip");
-  const found = e.pointerType === "mouse" && $("rail").checked && railLayer?.hit(e.offsetX, e.offsetY);
+  const found = e.pointerType === "mouse" && (($("rail").checked && railLayer?.hit(e.offsetX, e.offsetY)) ||
+    ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)));
   if (!found) return void (tip.hidden = true);
   const card = found.card || { title: found.text.split(". ")[0], lines: [found.text.split(". ").slice(1).join(". ")] };
   tip.replaceChildren();
@@ -295,6 +354,7 @@ function draw() {
   if (foot) paths(foot[3], "#fff6", "#fffbef", 2.15);
   if ($("evidence").checked) drawEvidence(view);
   if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
+  if ($("bus").checked) busLayer?.draw(ctx, W, H, x, y, z);
   if ($("rail").checked) railLayer?.draw(ctx, W, H, x, y, z);
   if (compare) {
     ctx.save();
@@ -335,9 +395,10 @@ function share() {
   }
   if ($("evidence").checked) qs.set("evidence", "1");
   if ($("transit").checked) qs.set("transit", transitKey || "1");
+  if ($("bus").checked) qs.set("bus", $("busRoute").value || busWanted || "all");
   if ($("rail").checked) {
     qs.set("rail", railMode());
-    if (railMode() === "history") qs.set("ry", $("railYearIn").value);
+    if (railMode() === "history") qs.set("ry", railYear());
   }
   if (P[selected]) qs.set("lot", P[selected][2]);
   if (foot) qs.set("row", foot[4]);
@@ -738,10 +799,11 @@ function pick(a, b) {
     note("Select a lot on the 2026 side.");
     return;
   }
-  if ($("rail").checked && railLayer) {
-    const found = railLayer.hit(a, b);
+  if (($("rail").checked && railLayer) || ($("bus").checked && busLayer)) {
+    const trainHit = $("rail").checked && railLayer?.hit(a, b);
+    const found = trainHit || ($("bus").checked && busLayer?.hit(a, b));
     if (found) {
-      const pick = $("railPick");
+      const pick = $(trainHit ? "railPick" : "busPick");
       pick.textContent = found.text + " ";
       for (const source of found.sources) {
         const url = source.url || source;
@@ -752,7 +814,7 @@ function pick(a, b) {
         link.textContent = new URL(url).hostname + " ↗";
         pick.append(link, " ");
       }
-      if (innerWidth <= 730) $("railKey").scrollIntoView({ block: "nearest" });
+      if (innerWidth <= 730) $(pick.id === "busPick" ? "busKey" : "railKey").scrollIntoView({ block: "nearest" });
       return;
     }
   }
@@ -844,9 +906,17 @@ function bind() {
   $("evidenceNext").onclick = () => evidenceFocus(evidenceRows[(evidenceRows.indexOf(foot) + 1) % evidenceRows.length]);
   $("transit").onchange = () => enableTransit();
   $("rail").onchange = () => { enableRail(); share(); };
+  $("bus").onchange = () => { enableBus(); share(); };
+  $("busRoute").onchange = () => {
+    $("busPick").textContent = "";
+    if (busLayer) busLayer.state.route = $("busRoute").value;
+    busText();
+    paint();
+    share();
+  };
   document.querySelectorAll("#railKey [data-rail]").forEach(b => (b.onclick = () => setRailMode(b.dataset.rail)));
   $("railYearIn").oninput = () => {
-    if (railLayer) railLayer.state.year = +$("railYearIn").value;
+    if (railLayer) railLayer.state.year = railYear();
     railText();
     paint();
   };
@@ -1041,9 +1111,13 @@ async function init() {
       B.find((b) => b[4] === +params.get("row") && b[5].some((q) => q[0] === i)),
     );
   else place(Object.hasOwn(plan, params.get("place")) ? params.get("place") : "central");
+  if (params.has("bus")) {
+    $("bus").checked = true;
+    enableBus(params.get("bus") === "all" ? "" : params.get("bus"));
+  }
   if (params.has("rail")) {
     $("rail").checked = true;
-    if (params.has("ry")) $("railYearIn").value = params.get("ry");
+    if (params.has("ry")) railWanted = +params.get("ry") || railWanted;
     enableRail(params.get("rail") === "history" ? "history" : "live");
   }
   if (params.has("transit")) {

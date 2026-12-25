@@ -55,12 +55,15 @@ export const LIVE_NEAR_FT = 600;
 export const LIVE_EVERY_MS = 15000;
 
 // One request to the MBTA. Each vehicle gains its local position in feet.
-export async function fetchLive(signal) {
+export async function fetchLive(signal, url = LIVE_URL) {
   const retrieved = Date.now();
-  const r = await fetch(LIVE_URL, { cache: "no-store", signal });
+  const r = await fetch(url, { cache: "no-store", signal });
   if (!r.ok) throw Error("MBTA returned " + r.status);
   return parseVehicles(await r.json(), retrieved).map(v => ({ ...v, at: local(v.lon, v.lat) }));
 }
+// The same request for any list of routes (buses use it).
+export const vehiclesUrl = routes => "https://api-v3.mbta.com/vehicles?filter[route]=" + routes.join(",") +
+  "&fields[vehicle]=label,latitude,longitude,bearing,current_status,direction_id,updated_at";
 
 // One polling session per viewer. Invalidate previous responses even if a request
 // completes after the user switches layers or reopens Live.
@@ -143,12 +146,12 @@ export function classForLabel(fleet, routeId, label) {
   return fleetFor(fleet, routeId).find(c => (c.numbers || []).some(([a, b]) => n >= a && n <= b)) || null;
 }
 
-const time = ms => (ms ? new Date(ms).toLocaleTimeString() : "at an unknown time");
+const time = ms => (ms ? new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "");
 // The card shown on hover or click: what the train is, where its position comes from, and sources.
-export function trainCard({ fleet, vehicle, routeName, where = "", car = null, drawnOnTrack = false }) {
+export function trainCard({ fleet, vehicle, routeName, where = "", car = null }) {
   const v = vehicle, lines = [], sources = ["https://www.mbta.com/developers/v3-api"];
-  lines.push("Reported " + time(v.measured) + (v.label ? " · car " + v.label : "") +
-    (v.status ? " · " + v.status.toLowerCase().replaceAll("_", " ") : "") + ". Retrieved " + time(v.retrieved) + ".");
+  lines.push([v.label && "Car " + v.label, v.status && v.status.toLowerCase().replaceAll("_", " "), time(v.measured)]
+    .filter(Boolean).join(" · "));
   const match = classForLabel(fleet, v.route, v.label);
   if (match) {
     lines.push([match.name, match.builder && "built by " + match.builder, match.builtYears && "built " + match.builtYears,
@@ -156,12 +159,8 @@ export function trainCard({ fleet, vehicle, routeName, where = "", car = null, d
       match.status && match.status !== "active" && match.status].filter(Boolean).join(" · "));
     if (match.facts?.[0]) lines.push(match.facts[0]);
     sources.push(...(match.sources || []));
-  } else {
-    const all = fleetFor(fleet, v.route);
-    if (all.length) lines.push("Cars on this line: " + all.map(c => c.name).join(", ") + ". The reported car number matches none of these ranges.");
   }
   if (car) lines.push("Car " + (car.car + 1) + " of " + car.of + (car.lead ? ", the locomotive" : ""));
-  if (drawnOnTrack) lines.push("Cars are laid along the nearest track in the direction reported; the MBTA reports one point per train.");
   if (where) lines.push(where.trim());
   return { title: routeName, lines, sources: [...new Set(sources.filter(u => /^https?:\/\//.test(u)))] };
 }
@@ -189,8 +188,8 @@ export async function railLayer() {
     let k = shape.cum.findIndex(c => c >= hit.d);
     if (k < 0) k = shape.cum.length - 1;
     const grade = shape.depth.grade[k], z = shape.depth.depth_ft[k], h = shape.depth.height_ft?.[k];
-    if (grade === 7 && z != null) return "Underground here, about " + Math.round(z) + " ft below the street (estimated from MBTA stair counts, not surveyed).";
-    if (grade === 4) return "Elevated here" + (h ? ", about " + Math.round(h) + " ft above the street (estimated from MBTA stair counts)" : "") + ".";
+    if (grade === 7 && z != null) return "Underground, about " + Math.round(z) + " ft down";
+    if (grade === 4) return "Elevated" + (h ? ", about " + Math.round(h) + " ft up" : "");
     return "";
   }
 
@@ -213,17 +212,13 @@ export async function railLayer() {
 
   function details() {
     if (state.mode === "live") {
-      if (state.liveError) return "Live positions unavailable (" + state.liveError + "). Retrying automatically.";
-      if (!state.liveAt) return "Contacting the MBTA…";
-      const ages = state.live.filter(v => v.measured).map(v => (Date.now() - v.measured) / 1000);
-      const stale = state.live.filter(v => staleReport(v)).length;
-      return state.live.length + " trains reported near Cambridge. Retrieved " +
-        new Date(state.liveAt).toLocaleTimeString() + (ages.length ? "; oldest report " + Math.round(Math.max(...ages)) + " s" : "") +
-        (stale ? "; " + stale + " stale or undated (hollow)" : "") + ". Drawn where reported.";
+      if (state.liveError) return "Live trains unavailable. Retrying.";
+      if (!state.liveAt) return "Loading live trains…";
+      return state.live.length + " trains near Cambridge · updated " + time(state.liveAt);
     }
     const open = history.records.filter(r => openIn(r.periods, state.year));
     const lines = open.filter(r => r.kind === "line").length, stations = open.filter(r => r.kind === "station").length;
-    return state.year + ": " + lines + " lines and " + stations + " stations open. Gray shows what closed earlier.";
+    return state.year + " · " + lines + " lines, " + stations + " stations";
   }
 
   function draw(ctx, W, H, x, y, z) {
@@ -292,7 +287,7 @@ export async function railLayer() {
     if (!found) return null;
     if (found.rec) {
       const rec = found.rec, span = rec.periods.map(([o, c]) => o + "–" + (c ?? "today")).join(", ");
-      return { text: nameIn(rec.names, state.year) + " · open " + span + ". " + rec.limits, sources: rec.sources };
+      return { text: nameIn(rec.names, state.year) + " · " + span, sources: rec.sources };
     }
     const v = found.vehicle;
     const card = trainCard({ fleet, vehicle: v, routeName: routes.find(r => r.id === v.route)?.name || v.route, where: whereAt(v) });
