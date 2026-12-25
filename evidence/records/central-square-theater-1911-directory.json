@@ -1,11 +1,11 @@
 {
   "place": "Central Square, theater listed at 639 Massachusetts Avenue",
   "period": "1911",
-  "claim": "In the 1911 Cambridge city directory, the Central Square theater is listed under Theatres as Central Theatre 639 Mass av, confirming the Central Theatre name in 1910–1911 before the 1912–1913 Cambridge Theatre and 1914–1916 Cambridge Olympia listings.",
+  "claim": "The 1911 Cambridge Directory lists “Central Theatre 639 Mass av” under Theatres.",
   "source": "https://archive.org/details/cambridgedirecto1911unse/page/n578",
   "credit": "W. A. Greenough & Co., The Cambridge Directory (1911)",
   "source_date": "1911",
-  "locator": "Classified business directory, page 571, Theatres list, line Central Theatre 639 Mass av. Alphabetical page 228, under Central Square, line Theatre 639 Mass av.",
+  "locator": "Classified business directory, page 571, Theatres. The alphabetical listing on page 228 also gives “Theatre 639 Mass av”.",
   "checked": "2026-12-25",
-  "limits": "The directory publication year bounds the name in use and does not give the exact date of any rename. No directory line prints both 639 Mass av and Western av cor River, so tying 639 Mass av to the Western Ave / River St wedge is an inference from the Central Square location and the name sequence."
+  "limits": "This entry identifies the theater at 639 Massachusetts Avenue. It does not establish a connection to the flatiron theater at Western Avenue and River Street or a later change of name."
 }
