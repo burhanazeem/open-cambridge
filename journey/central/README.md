@@ -21,7 +21,7 @@ The [City of Cambridge Bromley 1916 map service](https://gisserver.cambridgema.g
 
 In the southwest view, the theater tip lies near (415, 462), the church tower near (550, 510), and the Central Building corner near (767, 269). These readings constrain where the landmarks sit, including the long view down River Street. The atlas labels the theater Olympia. The standing models simplify irregular walls into rectangles and wedges. The storefronts along the intervening blocks represent the period and do not claim exact shop occupancy. Atlas registration error, changes in curbs, and uncertain heights limit direct comparison. No atlas pixels are bundled.
 
-Use Split to compare the two eras through the same camera. Drag the divider or use arrow keys on the slider. Share preserves its position with ?split=50 (18–82 percent). The two passes use separate fog and shadow state. Narrow screens cap split resolution at one device pixel per CSS pixel.
+Use Split to compare the two eras through the same camera. Drag the divider or use arrow keys on the slider. Share preserves its position with ?split=50 (18–82 percent). Each year has its own scene, with separate light, fog and shadows. Narrow screens cap split resolution at one device pixel per CSS pixel.
 
 Modern street detail is interpretive. frontage.mjs adds recessed doors and display bays to eligible faces near mapped sidewalks. Their positions and contents are illustrative. glass.mjs approximates sky reflections. weathering.mjs adds surface variation without changing the mapped markings.
 
@@ -38,3 +38,9 @@ The touring car uses [1916 Model T specifications](https://fordmodelt.net/1916.h
 The tile is 160 pixels square, or 80 on phones, and covers 2.03 by 2.16 m of roof. Only the nave and ell roof steps and the three portico roofs use it. The spire, cupola and clock gables stay untextured. [SAH Archipedia](https://archipediavm.upress.virginia.edu/buildings/MA-01-CS16) describes the steeple as copper-clad, and its 1916 covering is unverified. The stepped roof means the courses read on the step risers. On the flat treads they are not aligned to the eaves. Run `node --test slate.test.mjs` from this folder.
 
 The modern curb faces follow 35 lines from the city’s BASEMAP_Curbs layer in [the street extract](../../walk/streets.json.gz) at revision 97dbf90. Lines were clipped within three metres of the modeled walks and simplified to two centimetres. Width (15 cm) and rise (11 cm) illustrate the edge of the flat sidewalk. The model does not establish accessible routes or ramp slopes. Historical chimney caps and pots are illustrative.
+
+## Light and surfaces in today's view
+
+`daylight.mjs` places the sun where it stands over 42.37° N, 71.10° W on October 14 around 3:20 pm. The sky, its reflections in the glass and the shadows all follow that sun. The date and the weather are illustrative. The 1916 view keeps its own light.
+
+`surfaces.mjs` lays photographs of brick, concrete and asphalt over the same shapes. Nine buildings get brick and three get concrete, following the wall material in the City's FY2027 assessment as recorded in [facades.json](../../walk/tiles/facades.json). Buildings with no recorded material, or a material we have no photograph for, keep their plain color. The photographs show typical materials, not the actual walls or pavement of Central Square. They are CC0, with sources in [surfaces/README.md](surfaces/README.md). They add about 0.8 MB, loaded the first time Now is on screen.

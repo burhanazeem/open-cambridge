@@ -1,38 +1,47 @@
 import {shareLink,withoutPose,deliverLink,announce,MESSAGES} from './share.mjs'
-import {drawSplit,splitPixelRatio,splitValueText} from './split.mjs'
+import {drawSplit,drawWorld,splitPixelRatio,splitValueText} from './split.mjs'
 import {addSky} from './environment.mjs'
 import {createViewController} from './controller.mjs'
 import {badge} from './photo-badge.mjs'
 import * as T from '../../viewer/node_modules/three/build/three.module.js'
 import {makeWorld} from './world.mjs'
+import {daylight} from './daylight.mjs'
+import {surfaces} from './surfaces.mjs'
+import data from './modern.json'
 const el=id=>document.getElementById(id),canvas=document.querySelector('canvas')
 const renderer=new T.WebGLRenderer({canvas,antialias:true})
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(62,1,.075,400)
-scene.background=new T.Color(0xb6d6e7)
-scene.fog=new T.FogExp2(0xf8e7cd,.009)
-scene.add(new T.HemisphereLight(0xfffaff,0xd6c4bb,1.7))
+const camera=new T.PerspectiveCamera(62,1,.075,400),lite=innerWidth<700
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+renderer.shadowMap.autoUpdate=false
+// Each year has its own scene, so its sky, sun and shadows never touch the other year.
+const scenes={now:new T.Scene(),then:new T.Scene()}
+const past=scenes.then
+past.background=new T.Color(0xb6d6e7)
+past.fog=new T.FogExp2(0xf8e7cd,.0065)
+past.add(new T.HemisphereLight(0xfffaff,0xd6c4bb,1.7))
 const sun=new T.DirectionalLight(0xffe4bc,2.3)
 sun.position.set(-44,58,36)
 sun.castShadow=true
 Object.assign(sun.shadow.camera,{left:-58,right:58,top:58,bottom:-58,near:1,far:170})
 sun.shadow.mapSize.set(2048,2048)
 sun.shadow.normalBias=.035
-scene.add(sun)
-addSky(T,scene,{lite:innerWidth<700})
-renderer.shadowMap.enabled=true
-renderer.shadowMap.type=T.PCFSoftShadowMap
-renderer.shadowMap.autoUpdate=false
-const worlds={now:makeWorld(scene,'now'),then:makeWorld(scene,'then')}
+past.add(sun)
+addSky(T,past,{lite})
+const worlds={now:makeWorld(scenes.now,'now'),then:makeWorld(past,'then')}
+for(const k in worlds)worlds[k].userData={scene:scenes[k],shadowStale:true}
+const present=worlds.now.userData
+present.toneMapping=daylight(renderer,scenes.now,worlds.now,{lite}).toneMapping
+// The photos load the first time Now is on screen. Without them the walls and street keep their plain colors.
+let photos
+function loadPhotos(){
+ photos??=surfaces(worlds.now,data.buildings.map(b=>b[1]),{lite}).then(()=>{present.shadowStale=dirty=true}).catch(error=>console.warn('Surface photos did not load',error))
+}
 const ctrl=createViewController({era:'then',startT:4/7.75,segment:{a:{east:-4,north:-16.5},b:{east:3.75,north:-16.5}}})
 canvas.addEventListener('pointerdown',()=>canvas.focus({preventScroll:true}))
 ctrl.attach(canvas,canvas)
 let dirty=true,current,comparing=false
-for(const k in worlds){
- const fog=scene.fog.clone()
- fog.density=k==='then'?.0065:.009
- worlds[k].userData.fog=fog
-}
 function setSplit(on){
  comparing=on
  // Turning the split off also clears it from the address, so a reload does not bring it back.
@@ -57,10 +66,9 @@ function refresh(){
  const p=ctrl.getPose()
  if(current!==p.era){
   current=p.era
-  scene.fog.density=current==="then"?.0065:.009
   for(const key in worlds){worlds[key].visible=key===current;el(key).setAttribute('aria-pressed',!comparing&&key===current)}
-  renderer.shadowMap.needsUpdate=true
  }
+ if(comparing||current==='now')loadPhotos()
  // OC194: the link names the photo's date and direction and how far the view is turned from it.
  const b=badge(p.heading)
  if(el('photo').dataset.ref!==b.ref)el('photo').dataset.ref=b.ref,el('photo').href=b.href
@@ -115,4 +123,4 @@ addEventListener('hashchange',()=>{ctrl.stopCircle();ctrl.applyShareURL(location
 const cut=new URL(location.href).searchParams.get('split')
 if(cut){el('slide').value=cut;el('slide').oninput();setSplit(true)}
 let prev=0
-renderer.setAnimationLoop(t=>{ctrl.update((t-prev)/1000);prev=t;if(dirty){ctrl.applyToCamera(camera);if(comparing)drawSplit(renderer,scene,camera,worlds,el("slide").value/100);else renderer.render(scene,camera);dirty=false}})
+renderer.setAnimationLoop(t=>{ctrl.update((t-prev)/1000);prev=t;if(dirty){ctrl.applyToCamera(camera);dirty=false;if(comparing)drawSplit(renderer,camera,worlds,el("slide").value/100);else drawWorld(renderer,camera,worlds[current])}})
