@@ -191,19 +191,25 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
     { length: Math.min(heads.length, 4) },
     () => new T.PointLight(0xffb260, 0, 77, 2),
   );
+  const ordered = heads.slice(), lastPosition = new T.Vector3(NaN, NaN, NaN);
+  const byDistance = (a, b) => a.distanceToSquared(lastPosition) - b.distanceToSquared(lastPosition);
   city.add(glow, ...lights);
   return {
     beforeDraw(camera) {
       renderer.getDrawingBufferSize(size);
       const scale = Math.min(0.5, 760 / Math.max(size.x, size.y));
-      target.setSize(Math.max(1, Math.round(size.x * scale)), Math.max(1, Math.round(size.y * scale)));
-      const ordered = heads
-        .slice()
-        .sort((a, b) => a.distanceToSquared(camera.position) - b.distanceToSquared(camera.position));
-      for (let i = 0; i < lights.length; i++) {
-        lights[i].position.copy(ordered[i]);
-        const fade = T.MathUtils.smoothstep(ordered[i].distanceTo(camera.position), 62, 125);
-        lights[i].intensity = 990 * (1 - fade);
+      const w = Math.max(1, Math.round(size.x * scale)), h = Math.max(1, Math.round(size.y * scale));
+      if (target.width !== w || target.height !== h) target.setSize(w, h);
+      if (!lastPosition.equals(camera.position)) {
+        lastPosition.copy(camera.position);
+        // Keep the original tie order for equidistant lamps.
+        for (let i = 0; i < heads.length; i++) ordered[i] = heads[i];
+        ordered.sort(byDistance);
+        for (let i = 0; i < lights.length; i++) {
+          lights[i].position.copy(ordered[i]);
+          const fade = T.MathUtils.smoothstep(ordered[i].distanceTo(lastPosition), 62, 125);
+          lights[i].intensity = 990 * (1 - fade);
+        }
       }
       reflectCamera(camera, mirror, dir);
       for (const mesh of surfaces) mesh.visible = false;
