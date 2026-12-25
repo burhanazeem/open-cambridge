@@ -73,7 +73,8 @@ ctrl.onChange(refresh)
 canvas.addEventListener('keydown',e=>{if(comparing&&e.code==='KeyT'&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.target.closest?.('input,textarea,select,[contenteditable]'))setSplit(false)})
 for(const k in worlds)el(k).onclick=()=>{if(comparing)setSplit(false);ctrl.setEra(k)}
 el('reset').onclick=()=>{const era=ctrl.getEra();ctrl.reset();ctrl.setEra(era)}
-el('tower').onclick=()=>{if(comparing)setSplit(false);ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:229,pitch:15})}
+// The church stands in both years, so the split stays open; the heading puts the steeple at the center of the view.
+el('tower').onclick=()=>{ctrl.stopCircle();ctrl.setPose({t:0,era:'then',heading:231,pitch:15})}
 el('turn').onclick=()=>ctrl.isCircling()?ctrl.stopCircle():ctrl.startCircle()
 for(const [id,step] of [['left',-1],['right',1]])el(id).onclick=()=>{
  const p=ctrl.getPose()
