@@ -1,0 +1,11 @@
+{
+  "place": "20 Hubbard Ave, Cambridge, MA (cambridge-2026-12-23, row 11919, building 114-15, map-lot 202-56, parcel F_757066_2966745)",
+  "period": "Master Addresses List rows updated 2026-12-21",
+  "claim": "Cambridge's Master Addresses List has one address on map-lot 202-56: 20 Hubbard Ave, address_id 278, building_id 114-15.",
+  "source": "https://data.cambridgema.gov/resource/vup6-kpwv.json?address_id=278&$select=address_id,full_addr,maplot,building_id,type",
+  "credit": "City of Cambridge GIS Department, Master Addresses List",
+  "source_date": "2026-12-21",
+  "locator": "Dataset vup6-kpwv, record address_id 278: full_addr 20 Hubbard Ave, maplot 202-56, building_id 114-15, type BUILDING. A maplot=202-56 query on the same dataset returns only this address. The list has no row for 16 Hubbard Ave.",
+  "checked": "2026-12-25",
+  "limits": "FY2027 assessing records list this lot as 16 Hubbard Ave. This address list does not establish the number posted on the building or the official street number."
+}

@@ -21,14 +21,6 @@ const bands = [
   ["#9b9d96", "No 3D match"],
   ["#f03758", "Review date"],
 ];
-const norm = (s) =>
-  String(s || "")
-    .toLowerCase()
-    .replace(/street\b/g, "st")
-    .replace(/avenue\b/g, "ave")
-    .replace(/massachusetts\b/g, "mass")
-    .replace(/road\b/g, "rd")
-    .replace(/[^a-z0-9]/g, "");
 const box = (polys) => {
   let l = Infinity,
     r = -Infinity,
@@ -65,6 +57,25 @@ let W,
   zoomReady = false;
 let conflicts = [],
   reviewIndex = -1;
+let mapSearch = () => [],
+  doors = new Map(),
+  found = [],
+  addressUi = null;
+const escapeHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+async function unpack(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw Error("Missing " + url);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  if (bytes[0] !== 31) return JSON.parse(new TextDecoder().decode(bytes));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+}
+function showLotAddresses(p) {
+  const el = $("lotAddresses");
+  el.replaceChildren();
+  if (!p || !addressUi) return;
+  el.innerHTML = addressUi.addressList(doors.get(p[2]), p[0], escapeHtml);
+}
 const layers = {},
   flight = Object.create(null),
   params = new URLSearchParams(location.hash.slice(1));
@@ -845,6 +856,7 @@ function select(i, b) {
   if (!p && !b) {
     $("sub").textContent = "City inventory";
     $("parcel").textContent = "12,920 parcel polygons";
+    showLotAddresses(null);
     row("Footprint features", format(B.length));
     row("Matched 3D records", "13,567");
     row("From 2010", "11,706");
@@ -854,6 +866,7 @@ function select(i, b) {
   }
   $("sub").textContent = p ? "Map–lot · " + p[1] : "No parcel match";
   $("parcel").textContent = p?.[0] || b?.[9]?.name || p?.[2] || "Unlabeled footprint";
+  showLotAddresses(p);
   if (p) {
     row("Mapped area", format(p.area) + " ft²");
     row("City land area", p[5] ? format(p[5]) + " ft²" : "Unknown");
@@ -891,6 +904,23 @@ function focus(i, b) {
   move((l + r) / 2, (s + n) / 2, Math.max(380, (r - l) * 1.7, (((n - s) * W) / H) * 1.6));
   $("search").value = "";
   $("suggest").hidden = true;
+}
+function openHit(hit) {
+  if (!hit) return;
+  if (hit.point) {
+    select(-1, null);
+    $("where").value = "custom";
+    $("parcel").textContent = hit.label;
+    $("sub").textContent = "Map location";
+    $("explain").textContent = "This City address has no linked parcel. The map is centered on the City's point.";
+    move(hit.point[0], hit.point[1], 380);
+    $("search").value = "";
+    $("suggest").hidden = true;
+    return;
+  }
+  const p = P[hit.lot];
+  const building = hit.building && B.find((b) => b[0] === hit.building && b[5][0]?.[0] === hit.lot);
+  focus(hit.lot, hit.landmark || building || addressUi?.matchingLandmark(p, $("search").value));
 }
 function pick(a, b) {
   if (compare && a < W * split) {
@@ -1127,34 +1157,31 @@ function bind() {
     list = $("suggest");
   q.oninput = () => {
     list.replaceChildren();
-    const s = norm(q.value);
-    if (!s) {
+    found = [];
+    if (!q.value.trim()) {
       list.hidden = true;
       return;
     }
-    const rank = [];
-    P.forEach((p, i) => {
-      const a = p.terms;
-      if (a.some((t) => t.includes(s)))
-        rank.push([a.includes(s) ? 0 : a.some((t) => t.startsWith(s)) ? 1 : 2, i]);
-    });
-    rank.sort((a, b) => a[0] - b[0]);
-    for (const [, i] of rank.slice(0, 10)) {
-      const p = P[i],
+    found = mapSearch(q.value, 10);
+    for (const [n, hit] of found.entries()) {
+      const p = P[hit.lot],
         b = document.createElement("button");
-      b.textContent = (p[0] || p[2]) + " · " + p[1];
-      const landmark = p.landmarks?.find((t) =>
-        [t[9].name, t[9].address].some((v) => norm(v).includes(s)),
-      );
-      if (landmark) b.textContent = landmark[9].name + " · " + (landmark[9].address || p[0]);
-      b.onclick = () => focus(i, landmark);
+      b.dataset.hit = n;
+      const landmark = hit.landmark || addressUi?.matchingLandmark(p, q.value);
+      b.textContent = landmark
+        ? landmark[9].name + " · " + (landmark[9].address || p[0])
+        : (hit.label || p?.[0] || p?.[2] || "") + " · " + (hit.point ? "Map location" : p[1]);
+      b.onclick = () => openHit(hit);
       list.append(b);
     }
-    if (!rank.length) list.textContent = "No matching parcel";
+    if (!found.length) list.textContent = "No matching parcel";
     list.hidden = false;
   };
   q.onkeydown = (e) => {
-    if (e.key === "Enter") list.querySelector("button")?.click();
+    if (!list.hidden && !e.isComposing && e.key === "Enter") {
+      const btn = list.querySelector("button");
+      if (!found[btn?.dataset.hit]?.elsewhere) btn?.click();
+    }
   };
   // Classic script: load the shared helper without turning this file into a module.
   import("./search-keys.mjs").then(({ bindSearchKeys }) => {
@@ -1186,18 +1213,13 @@ async function init() {
   for (const poly of water) poly.box = box([poly]);
   for (const p of P) {
     p.box = box(p[8]);
-    p.terms = [p[0], p[1], p[2]].map(norm);
     p.area = p[9];
   }
   for (const b of B) {
     b.box = box(b[3]);
     const p = P[b[5][0]?.[0]];
     if (!p) continue;
-    if (b[9]?.name) {
-      p.terms.push(norm(b[9].name));
-      if (b[9]?.address) p.terms.push(norm(b[9].address));
-      (p.landmarks ??= []).push(b);
-    }
+    if (b[9]?.name) (p.landmarks ??= []).push(b);
     const score = (b[2] === "BLDG" ? 1e8 : 0) + (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]);
     if (!p.main || score > p.score) {
       p.main = b;
@@ -1207,6 +1229,15 @@ async function init() {
   conflicts = B.filter((b) => band(b) === 5 && b[5]?.length).sort(
     (a, b) => (b[9]?.completed || 0) - (a[9]?.completed || 0) || a[4] - b[4],
   );
+  addressUi = await import("./baseline-search.mjs");
+  mapSearch = addressUi.createMapSearch(P, B);
+  addressUi.placeAddressTip();
+  unpack("walk/addresses.json.gz").then((addresses) => {
+    mapSearch = addressUi.createMapSearch(P, B, addresses);
+    doors = addressUi.addressesByLot(addresses);
+    showLotAddresses(P[selected]);
+    if (document.activeElement === $("search") && $("search").value) $("search").oninput();
+  }).catch((e) => console.warn("Address list unavailable", e));
   resize();
   bind();
   zoomReady = true;
