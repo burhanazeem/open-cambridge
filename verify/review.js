@@ -23,6 +23,18 @@ function matches(r,key){
   if(key==="demo")return !!r.demo;
   return r.flags.includes(key);
 }
+const fold=s=>String(s||"").toLowerCase().replace(/street\b/g,"st").replace(/avenue\b/g,"ave").replace(/road\b/g,"rd").replace(/massachusetts\b/g,"mass").replace(/\s+/g," ").trim();
+function whole(text,number){return new RegExp("(?:^|\\D)"+number+"(?!\\d)").test(String(text||""))}
+function found(r,needle){
+  const q=fold(needle),number=/^(\d+)/.exec(needle);
+  const fields=[r.street,r.parcel,r.building,r.map_lot,...r.notes.map(e=>e.description)];
+  if(fields.some(v=>{const t=String(v||"").toLowerCase();return t.includes(needle)||fold(t).includes(q)}))return true;
+  return r.labels.some(label=>{
+    if(number&&!whole(label,number[1]))return false;
+    const t=String(label).toLowerCase();
+    return t.includes(needle)||fold(t).includes(q);
+  });
+}
 function url(r){return "https://burhanazeem.github.io/open-cambridge/baseline.html#lot="+encodeURIComponent(r.parcel)+"&row="+r.row+"&dates=1";}
 // Opening an issue draft is a separate, explicit action from local research.
 function correction(r){
@@ -68,7 +80,7 @@ function link(title,href){
 }
 function paint(){
   const filter=$("filter").value,q=$("q").value.trim().toLowerCase(),needle=q.replace(/\s+/g," ");
-  selected=rows.filter(r=>matches(r,filter)&&(q.startsWith("#")?String(r.row)===q.slice(1):r.terms.includes(needle)));
+  selected=rows.filter(r=>matches(r,filter)&&(q.startsWith("#")?String(r.row)===q.slice(1):!needle||found(r,needle)));
   const offset=page*size;
   $("count").textContent=selected.length?(offset+1)+"–"+Math.min(offset+size,selected.length)+" of "+selected.length.toLocaleString("en-US")+" footprints":"No matching buildings. Try a street name or clear the filter.";
   $("prev").disabled=!page;$("next").disabled=offset+size>=selected.length;
@@ -106,10 +118,12 @@ async function start(){
   const res=await fetch("buildings.json");
   if(!res.ok)throw Error("Review index missing");
   const data=await res.json();digest=data.inputs["data/building-dates.csv"];
+  const city=data.addresses||{};
   rows=data.rows.map(vals=>{
     const r=Object.fromEntries(data.columns.map((c,i)=>[c,vals[i]]));
     r.notes=data.notes?.[r.row]||[];
-    r.terms=[r.address,r.street,r.parcel,r.building,r.map_lot,...r.notes.map(e=>e.description)].join(" ").toLowerCase();return r;
+    r.labels=[...new Set([r.address,...(city[r.parcel]||[])].filter(Boolean))];
+    return r;
   });
   rows.sort((a,b)=>Number(b.flags.includes("later_date"))-Number(a.flags.includes("later_date"))||
     Number(!a.address)-Number(!b.address)||a.street.localeCompare(b.street)||parseInt(a.address)-parseInt(b.address)||a.row-b.row);
