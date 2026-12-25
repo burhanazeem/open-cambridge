@@ -8,6 +8,11 @@ export const SPRINT_SPEED = 17 * MPH_TO_FPS; // ~24.93 ft/s (~17 mph)
 export const WALK_EYE_HEIGHT = 5.75; // ft
 export const BIKE_EYE_HEIGHT = 4.9; // ft seated commuter cyclist eye level
 export const MAX_LEAN = (3.5 * Math.PI) / 180; // 3.5 deg clamped corner lean
+export const WHEEL_RADIUS = 1.12; // ft, a 700c commuter tire
+export const MAX_STEER_ANGLE = (16 * Math.PI) / 180; // drawn fork angle at walking pace
+// The drawn tread repeats a few times per turn. Real tread pitch would alias at
+// 60 frames a second and appear to roll backwards.
+export const TREADS_PER_TURN = 4;
 
 const CRUISE_ACCEL = 7.5; // ft/s^2
 const SPRINT_ACCEL = 10.5; // ft/s^2
@@ -21,7 +26,18 @@ const MAX_BOB = 0.05; // ft (~0.6 in) subtle pedal cadence bob
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 export function createBikeState() {
-  return { speed: 0, steer: 0, lean: 0, phase: 0, bob: 0 };
+  return {
+    speed: 0,
+    steer: 0,
+    lean: 0,
+    phase: 0, // pedal crank angle
+    bob: 0,
+    wheelPhase: 0, // front wheel angle, from distance actually rolled
+    steerAngle: 0, // drawn handlebar and fork angle
+    brakeDip: 0, // 0 to 1 fork compression
+    effort: 0, // 0 to 1 pedaling effort, zero while coasting
+    sway: 0,
+  };
 }
 
 export function resetBike() {
@@ -122,24 +138,61 @@ export function stepBike(
     }
   }
 
-  // 5. Gentle pedal cadence bob proportional to rolling speed.
+  // 5. Fork angle from keys or mouse. A faster bike needs less bar to turn.
+  const barTarget =
+    clamp(steerInput + mouseSteer, -1, 1) *
+    MAX_STEER_ANGLE *
+    (1 - 0.45 * Math.min(1, speed / SPRINT_SPEED));
+  let steerAngle = bike.steerAngle + (barTarget - bike.steerAngle) * Math.min(1, 10 * step);
+  if (Math.abs(steerAngle) < 1e-4 && barTarget === 0) steerAngle = 0;
+
+  // 6. The fork dips quickly under braking and rebounds more slowly.
+  const dipTarget = brake ? Math.min(1, speed / (7 * MPH_TO_FPS)) : 0;
+  const dipRate = dipTarget > bike.brakeDip ? 12 : 6;
+  let brakeDip = bike.brakeDip + (dipTarget - bike.brakeDip) * Math.min(1, dipRate * step);
+  if (brakeDip < 1e-4 && dipTarget === 0) brakeDip = 0;
+
+  // 7. The wheel turns with the ground covered, so a blocked bike does not roll.
+  const wheelPhase = (bike.wheelPhase + moved / WHEEL_RADIUS) % (2 * Math.PI);
+
+  // 8. Pedal cadence: firm while picking up speed, light at cruise, none coasting.
+  const accelerating = speed < (sprint ? SPRINT_SPEED : CRUISE_SPEED) - 0.5;
+  const effortTarget = pedal && !brake ? (accelerating ? 1 : 0.45) : 0;
+  let effort = bike.effort + (effortTarget - bike.effort) * Math.min(1, 5 * step);
+  if (effort < 1e-4 && effortTarget === 0) effort = 0;
   let phase = bike.phase;
   let bob = bike.bob;
   if (speed > 0.35) {
     const cadence = 0.8 + (speed / CRUISE_SPEED) * 0.65;
     phase = (phase + step * cadence * 2 * Math.PI) % (2 * Math.PI);
-    bob = Math.sin(phase) * MAX_BOB * Math.min(1, speed / (6 * MPH_TO_FPS));
+    bob = Math.sin(phase) * MAX_BOB * Math.min(1, speed / (6 * MPH_TO_FPS)) * effort;
   } else {
     bob = bob * Math.max(0, 1 - 10 * step);
     if (Math.abs(bob) < 1e-4) bob = 0;
   }
 
-  const nextState = { speed, steer, lean, phase, bob };
+  const sway = Math.cos(phase) * effort * Math.min(1, speed / (3 * MPH_TO_FPS));
+
+  const nextState = {
+    speed,
+    steer,
+    lean,
+    phase,
+    bob,
+    wheelPhase,
+    steerAngle,
+    brakeDip,
+    effort,
+    sway,
+  };
   const active =
     speed > 0 ||
     Math.abs(steer) > 1e-4 ||
     Math.abs(lean) > 1e-4 ||
     Math.abs(bob) > 1e-4 ||
+    Math.abs(steerAngle) > 1e-4 ||
+    brakeDip > 1e-4 ||
+    effort > 1e-4 ||
     moved > 1e-6;
 
   return {
@@ -153,6 +206,45 @@ export function stepBike(
     eyeHeight: BIKE_EYE_HEIGHT + bob,
     active,
   };
+}
+
+// Camera roll for a lean. The wet pavement mirror in rain.js assumes a level
+// camera, so a wet street keeps the horizon flat and only the handlebars lean.
+export function cameraRoll(lean, wet) {
+  return wet || !lean ? 0 : -lean;
+}
+
+// Screen pose of the drawn cockpit: CSS pixels and degrees.
+export function rigPose(bike) {
+  const bars = (bike.steerAngle * 180) / Math.PI;
+  const lean = (bike.lean * 180) / Math.PI;
+  return {
+    x: -bike.steer * 9 - bike.lean * 90 + bike.sway * 3.5,
+    y: bike.bob * 48 + bike.brakeDip * 7,
+    roll: bars * 0.22 + lean * 0.65 + bike.sway * 0.7,
+    scale: 1 + bike.brakeDip * 0.012,
+    wheel: bars * 0.75, // extra turn of the fork and wheel under the bars
+  };
+}
+
+// Chevron tread on the exposed tire, in the cockpit SVG's units. The top of a
+// rolling wheel travels away from the rider, so marks climb the screen and
+// bunch up as the tire curves out of sight.
+export function treadPath(wheelPhase) {
+  const near = 120;
+  const far = 62;
+  const count = 6;
+  const shift = ((wheelPhase * TREADS_PER_TURN) / (2 * Math.PI)) % 1;
+  let d = "";
+  for (let i = 0; i < count; i++) {
+    const u = (i + shift) / count;
+    const y = near - (near - far) * Math.sin((u * Math.PI) / 2);
+    const half = 12.5 * (1 - 0.3 * u * u);
+    const rise = 7 * (1 - 0.7 * u);
+    const at = (v) => v.toFixed(1);
+    d += `M${at(420 - half)} ${at(y + rise)}L420 ${at(y)}L${at(420 + half)} ${at(y + rise)}`;
+  }
+  return d;
 }
 
 let bellCtx = null;

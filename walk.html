@@ -691,7 +691,6 @@
         }
         #bikeRig {
           width: min(680px, 108vw);
-          bottom: -4px;
         }
         #nav #walk {
           padding: 9px 14px;
@@ -701,6 +700,19 @@
           padding: 4px;
           border-radius: 13px;
         }
+      }
+      /* Ride above the toolbar where it would otherwise hide the front wheel. */
+      @media (max-width: 500px) {
+        #bikeRig { width: 135vw; bottom: 32px; }
+        /* Inboard of the junction card, so the bell stays in reach of a thumb. */
+        #bikeBell { transform: translateX(-70px); }
+        body:has(#bikeRig:not([hidden])) #junction > .card:last-child {
+          display: flex;
+          flex-direction: column;
+        }
+      }
+      @media (max-height: 530px) {
+        #bikeRig { width: min(520px, 70vw); bottom: 22px; }
       }
       @media (max-width: 370px) {
         #nav button { min-width: 31px; padding-inline: 4px; }
@@ -1004,18 +1016,36 @@
       <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
     </div>
     <div id="bikeRig" hidden>
-      <svg viewBox="0 0 840 156" fill="none" aria-hidden="false" role="group" aria-label="Bicycle handlebar and brass bell">
-        <!-- Soft curved brake cables sweeping to head tube -->
-        <path d="M 212 64 Q 302 106 398 128" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
-        <path d="M 628 64 Q 538 106 442 128" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+      <svg viewBox="0 0 840 200" fill="none" role="group" aria-label="Bicycle handlebar, front wheel and brass bell">
+        <defs>
+          <linearGradient id="treadFade" gradientUnits="userSpaceOnUse" x1="420" y1="62" x2="420" y2="96">
+            <stop offset="0" stop-color="#d4ded6" stop-opacity="0" />
+            <stop offset="1" stop-color="#d4ded6" stop-opacity="0.9" />
+          </linearGradient>
+        </defs>
+        <!-- Front fork, tire and painted fender. Turns under the handlebar. -->
+        <g id="bikeWheel" aria-hidden="true">
+          <path d="M 396 52 C 393 108, 390 160, 386 236 M 444 52 C 447 108, 450 160, 454 236" stroke="#263752" stroke-width="10" stroke-linecap="round" />
+          <path d="M 394 72 C 392 112, 389 160, 385 232 M 442 72 C 445 112, 448 160, 452 232" stroke="#4f6a8c" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Gum-wall tire curving away from the rider -->
+          <path d="M 401 236 L 403 90 C 404 68, 411 58, 420 58 C 429 58, 436 68, 437 90 L 439 236 Z" fill="#c7956a" stroke="#263752" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M 406 236 L 407 89 C 408 70, 413 62, 420 62 C 427 62, 432 70, 433 89 L 434 236 Z" fill="#1f2a3f" />
+          <path id="bikeTread" d="" stroke="url(#treadFade)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Fender stays -->
+          <path d="M 388 170 L 403 115 M 452 170 L 437 115" stroke="#d4ded6" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Pine-teal mudguard with a hand-drawn cream pinstripe -->
+          <path d="M 398 236 L 401 113 Q 420 100 439 113 L 442 236 Z" fill="#176e7b" stroke="#263752" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M 405 232 L 407 115 Q 420 108 433 115 L 435 232" stroke="#fcf4e5" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+          <path d="M 415 232 L 416 117" stroke="#b4d3c8" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+        </g>
+        <!-- Soft curved brake cables dropping to the fork crown -->
+        <path d="M 212 64 Q 300 118 386 184" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+        <path d="M 628 64 Q 540 118 454 184" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
         <!-- Inner brake levers -->
         <path d="M 196 67 Q 158 84 122 96" stroke="#263752" stroke-width="6.5" stroke-linecap="round" />
         <path d="M 196 67 Q 158 84 122 96" stroke="#d4ded6" stroke-width="2.5" stroke-linecap="round" />
         <path d="M 644 67 Q 682 84 718 96" stroke="#263752" stroke-width="6.5" stroke-linecap="round" />
         <path d="M 644 67 Q 682 84 718 96" stroke="#d4ded6" stroke-width="2.5" stroke-linecap="round" />
-        <!-- Headset stem column -->
-        <path d="M 406 156 L 409 64 L 431 64 L 434 156 Z" fill="#324867" stroke="#263752" stroke-width="2.4" stroke-linejoin="round" />
-        <line x1="414" y1="70" x2="413" y2="152" stroke="#dceae3" stroke-width="2" stroke-linecap="round" opacity="0.55" />
         <!-- Swept Cambridge commuter handlebar tube -->
         <path d="M 28 118 C 74 96, 122 77, 175 64 C 242 48, 340 54, 420 55 C 500 54, 598 48, 665 64 C 718 77, 766 96, 812 118" stroke="#263752" stroke-width="16.5" stroke-linecap="round" />
         <path d="M 28 118 C 74 96, 122 77, 175 64 C 242 48, 340 54, 420 55 C 500 54, 598 48, 665 64 C 718 77, 766 96, 812 118" stroke="#3b5372" stroke-width="11.5" stroke-linecap="round" />
@@ -1040,6 +1070,7 @@
         <!-- Interactive spun-brass bicycle bell -->
         <g id="bikeBell" role="button" tabindex="0" aria-label="Ring bike bell (B)">
           <title>Ring bell (B)</title>
+          <circle cx="588" cy="36" r="30" fill="transparent" />
           <g id="bikeBellWaves" aria-hidden="true">
             <path d="M 569 19 Q 590 7 611 19" stroke="#176e7b" stroke-width="2.2" stroke-linecap="round" />
             <path d="M 562 12 Q 590 -3 618 12" stroke="#f6d691" stroke-width="2" stroke-linecap="round" />
@@ -1104,6 +1135,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=17384b3dfe"></script>
+    <script defer src="walk/app.js?v=112c3ae97e"></script>
   </body>
 </html>

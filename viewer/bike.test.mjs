@@ -4,13 +4,19 @@ import {
   BIKE_EYE_HEIGHT,
   CRUISE_SPEED,
   MAX_LEAN,
+  MAX_STEER_ANGLE,
   SPRINT_SPEED,
+  TREADS_PER_TURN,
   WALK_EYE_HEIGHT,
+  WHEEL_RADIUS,
+  cameraRoll,
   createBikeState,
   resetBike,
+  rigPose,
   ringBell,
   speedMph,
   stepBike,
+  treadPath,
 } from "./bike.mjs";
 import { createWalls } from "./roam.mjs";
 
@@ -208,7 +214,8 @@ test("walls block head-on collisions, allow smooth angled slides, and never clip
 
 test("resetBike clears all kinematics and ringBell guards missing or working AudioContext", () => {
   const clean = resetBike();
-  assert.deepEqual(clean, { speed: 0, steer: 0, lean: 0, phase: 0, bob: 0 });
+  assert.deepEqual(clean, createBikeState());
+  assert.ok(Object.values(clean).every((v) => v === 0));
 
   assert.equal(ringBell(null), false);
 
@@ -243,4 +250,100 @@ test("resetBike clears all kinematics and ringBell guards missing or working Aud
   }
   assert.equal(ringBell(FakeAudioContext), true);
   assert.equal(started, 8, "two strikes x four brass partials");
+});
+
+const ride = (bike, held, ticks, extra = {}) => {
+  for (let i = 0; i < ticks; i++) bike = stepBike(bike, { held, dt: 0.05, ...extra }).state;
+  return bike;
+};
+
+test("front wheel turns in proportion to ground covered and halts at 0 mph", () => {
+  let bike = createBikeState();
+  let turned = 0,
+    travelled = 0;
+  for (let i = 0; i < 120; i++) {
+    const out = stepBike(bike, { held: keys(i < 80 ? "w" : "s"), dt: 0.05 });
+    const delta = (out.state.wheelPhase - bike.wheelPhase + 2 * Math.PI) % (2 * Math.PI);
+    assert.ok(Math.abs(delta - out.moved / WHEEL_RADIUS) < 1e-9);
+    turned += delta;
+    travelled += out.moved;
+    bike = out.state;
+  }
+  assert.ok(travelled > 40);
+  assert.ok(Math.abs(turned - travelled / WHEEL_RADIUS) < 1e-6);
+  assert.equal(speedMph(bike.speed), 0);
+  assert.equal(ride(bike, keys("s"), 10).wheelPhase, bike.wheelPhase);
+  assert.equal(ride(bike, keys(), 10).wheelPhase, bike.wheelPhase);
+});
+
+test("a bike stopped against a wall does not spin its wheel", () => {
+  const walls = createWalls([block(square)]);
+  let bike = createBikeState(),
+    x = 7.99;
+  for (let i = 0; i < 20; i++) {
+    const out = stepBike(bike, { held: keys("w"), dt: 0.05, yaw: Math.PI / 2, x, walls });
+    bike = out.state;
+    x = out.x;
+  }
+  const again = stepBike(bike, { held: keys("w"), dt: 0.05, yaw: Math.PI / 2, x, walls });
+  assert.ok(again.moved < 1e-3);
+  assert.ok(Math.abs(again.state.wheelPhase - bike.wheelPhase) < 1e-3);
+});
+
+test("handlebar angle eases toward keys or mouse, then settles straight", () => {
+  const first = stepBike(createBikeState(), { held: keys("d"), dt: 0.05 }).state.steerAngle;
+  assert.ok(first > 0 && first < MAX_STEER_ANGLE, "eases in rather than snapping");
+  const held = ride(createBikeState(), keys("d"), 40);
+  assert.ok(Math.abs(held.steerAngle - MAX_STEER_ANGLE) < 1e-3, "full turn when parked");
+  assert.ok(ride(createBikeState(), keys("a"), 40).steerAngle < 0);
+  const mouse = stepBike(createBikeState(), { dt: 0.05, turnDelta: 0.05 }).state;
+  assert.ok(mouse.steerAngle > 0, "mouse turning moves the bars too");
+  const fast = ride({ ...createBikeState(), speed: SPRINT_SPEED }, keys("w", "Shift", "d"), 40);
+  assert.ok(fast.steerAngle < held.steerAngle, "less bar at speed");
+  assert.equal(ride(held, keys(), 60).steerAngle, 0);
+});
+
+test("braking dips the fork, then it rebounds once stopped or released", () => {
+  const rolling = { ...createBikeState(), speed: SPRINT_SPEED };
+  for (const key of ["s", " "]) {
+    const dipped = ride(rolling, keys(key), 6);
+    assert.ok(dipped.brakeDip > 0.6 && dipped.brakeDip <= 1);
+    assert.ok(rigPose(dipped).y > 3 && rigPose(dipped).scale > 1);
+    assert.equal(ride(dipped, keys(key), 80).brakeDip, 0, "no dip left at a standstill");
+    assert.ok(ride(dipped, keys(), 3).brakeDip < dipped.brakeDip);
+  }
+  assert.equal(ride(createBikeState(), keys("s"), 10).brakeDip, 0);
+  assert.equal(ride(rolling, keys("w"), 10).brakeDip, 0);
+});
+
+test("pedaling sways the bars and coasting glides level", () => {
+  let bike = createBikeState();
+  let low = 0,
+    high = 0;
+  for (let i = 0; i < 60; i++) {
+    bike = ride(bike, keys("w"), 1);
+    low = Math.min(low, bike.sway);
+    high = Math.max(high, bike.sway);
+  }
+  assert.ok(low < -0.3 && high > 0.3 && low >= -1 && high <= 1);
+  const coast = ride(bike, keys(), 30);
+  assert.ok(coast.speed > 0);
+  assert.ok(Math.abs(coast.sway) < 0.01 && Math.abs(coast.bob) < 0.001);
+});
+
+test("a wet street keeps the camera level while the handlebars still lean", () => {
+  const turning = ride({ ...createBikeState(), speed: CRUISE_SPEED }, keys("w", "d"), 20);
+  assert.ok(turning.lean > 0);
+  assert.equal(cameraRoll(turning.lean, false), -turning.lean);
+  assert.equal(cameraRoll(turning.lean, true), 0);
+  assert.equal(cameraRoll(0, false), 0);
+  assert.ok(rigPose(turning).roll > 0 && rigPose(turning).wheel > 0);
+});
+
+test("tread marks climb the tire as it rolls and repeat without a jump", () => {
+  const firstTip = (phase) => Number(treadPath(phase).split("L420 ")[1].split("L")[0]);
+  const repeat = (2 * Math.PI) / TREADS_PER_TURN;
+  assert.ok(firstTip(repeat * 0.5) < firstTip(repeat * 0.25), "up the screen, away from the rider");
+  assert.equal(treadPath(repeat), treadPath(0));
+  assert.equal(treadPath(1.234), treadPath(1.234));
 });

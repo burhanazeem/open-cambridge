@@ -21,11 +21,14 @@ import { alongPath, bearing, createWalls, look, rejoin } from "./roam.mjs";
 import {
   BIKE_EYE_HEIGHT,
   WALK_EYE_HEIGHT,
+  cameraRoll,
   createBikeState,
   resetBike,
+  rigPose,
   ringBell,
   speedMph,
   stepBike,
+  treadPath,
 } from "./bike.mjs";
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
@@ -680,8 +683,10 @@ function draw() {
     const eyeY = riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT;
     cam.up.set(0, 1, 0);
     cam.position.set(s.x, eyeY, -s.y);
-    cam.lookAt(s.x + dx, eyeY + Math.tan(state.tilt), -s.y - dy);
-    if (riding && bike.lean) cam.rotateZ(-bike.lean);
+    const dip = riding ? bike.brakeDip * 0.012 : 0;
+    cam.lookAt(s.x + dx, eyeY + Math.tan(state.tilt - dip), -s.y - dy);
+    const roll = riding ? cameraRoll(bike.lean, !state.plain && state.light === "rain") : 0;
+    if (roll) cam.rotateZ(roll);
   }
   lighting.setFog(state.plain, state.roof);
   skybox.position.copy(cam.position);
@@ -721,11 +726,12 @@ function updateBikeUI() {
       lastMph = mph;
       $("bikeSpeed").textContent = mph + " mph";
     }
-    const shiftX = (-bike.steer * 14 - bike.lean * 90).toFixed(1);
-    const rotDeg = (bike.steer * 2.1 + ((bike.lean * 180) / pi) * 0.65).toFixed(2);
-    const bobY = (bike.bob * 48).toFixed(1);
+    const pose = rigPose(bike);
     $("bikeRig").style.transform =
-      "translate3d(calc(-50% + " + shiftX + "px), " + bobY + "px, 0) rotate(" + rotDeg + "deg)";
+      `translate3d(calc(-50% + ${pose.x.toFixed(1)}px), ${pose.y.toFixed(1)}px, 0) ` +
+      `rotate(${pose.roll.toFixed(2)}deg) scale(${pose.scale.toFixed(4)})`;
+    $("bikeWheel").setAttribute("transform", `rotate(${pose.wheel.toFixed(2)} 420 196)`);
+    $("bikeTread").setAttribute("d", treadPath(bike.wheelPhase));
   }
 }
 function clearBike() {
