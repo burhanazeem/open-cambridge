@@ -82,3 +82,49 @@ film.addEventListener('error',()=>{
   poster.removeEventListener('click',showFilm);
   play.removeEventListener('click',showFilm);
 });
+
+// Keep both peak hours tied to the contributor's published scenario.
+async function trafficComparison() {
+  const response = await fetch('examples/car-free-harvard-square/flows.csv');
+  if (!response.ok) return;
+  // The current file has plain, unquoted fields. Fall back to the study links if that changes.
+  const csv = await response.text();
+  if (csv.includes('"')) return;
+  const [head,...rows] = csv.trim().split(/\r?\n/).map(line => line.split(','));
+  const roads = new Map();
+  for (const row of rows) {
+    const get = key => row[head.indexOf(key)];
+    const street = get('street'), direction = get('direction'), peak = get('peak');
+    if (!street || !direction || !['morning','evening'].includes(peak)) return;
+    const pair = [get('today'),get('outline_buses_in_tunnel')];
+    if (!pair.every(v => /^\d+$/.test(v))) return;
+    const key = street + ' · ' + direction;
+    if (!roads.has(key)) roads.set(key, {});
+    roads.get(key)[peak] = pair.map(Number);
+  }
+  const select = byId('road');
+  for (const [name,peaks] of roads) {
+    if (!peaks.morning || !peaks.evening) return;
+    select.add(new Option(name.replace('Turnaround by the Old Burying Ground','Garden St turnaround'), name, false, name === 'Mason St · eastbound'));
+  }
+  if (!select.length) return;
+  function compare() {
+    const peaks = roads.get(select.value);
+    byId('units').textContent = select.value + ' · Modeled vehicles per hour';
+    byId('estimates').replaceChildren();
+    for (const [label,[today,plan]] of [['AM',peaks.morning],['PM',peaks.evening]]) {
+      const row = byId('estimates').insertRow(), th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = label;
+      row.append(th);
+      for (const n of [today,plan,plan-today]) {
+        const cell = row.insertCell();
+        cell.textContent = (cell.cellIndex === 3 && n > 0 ? '+' : '') + n.toLocaleString('en-US');
+      }
+    }
+  }
+  select.addEventListener('change', compare);
+  compare();
+  byId('flows').hidden = false;
+}
+trafficComparison().catch(() => { byId('flows').hidden = true; });
