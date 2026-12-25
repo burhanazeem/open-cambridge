@@ -49,6 +49,21 @@ const looks = {
     low: 0x8f87a0,
     halo: 0x542821,
   },
+  autumn: {
+    offset: [186, 145, 179],
+    sun: 0xffe8c8,
+    strength: 3.0,
+    sky: 0xc6defa,
+    ground: 0xd1bdaf,
+    fill: 1.44,
+    haze: 0xbccbd8,
+    density: .00148,
+    foliage: 0xfff2db,
+    high: 0x2167a8,
+    low: 0xc6d9e6,
+    halo: 0xffdeac,
+    mobile: { background: 0xabcbe5, strength: 1.85, fill: 1.62 },
+  },
   morning: {
     offset: [251, 120, 78],
     sun: 0xffdea9,
@@ -224,6 +239,8 @@ export function createLighting(sun, fill, dome, fog, background) {
       // The canopy cards carry their own shading in the vertex colors.
       for (const mesh of group.children) {
         mesh.material.color.setHex(look.foliage);
+        const autumn = mesh.material.userData?.autumn;
+        if (autumn) autumn.value = look === looks.autumn;
         if (u.nightFactor.value) mesh.material.color.lerp(midnight.setHex(0x414576), u.nightFactor.value);
         mesh.material.userData?.crownSun?.fromArray(look.offset).normalize();
       }

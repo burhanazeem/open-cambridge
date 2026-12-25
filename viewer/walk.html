@@ -1025,6 +1025,7 @@
       <details id="views">
         <summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Views</summary>
         <nav id="destinations" class="card" aria-label="Walk Cambridge destinations">
+          <a href="?light=autumn#street=central" id="massAve">Walk Mass Ave <span>→</span></a>
           <div id="places"></div>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
@@ -1043,6 +1044,7 @@
             <option value="morning">Morning</option>
             <option value="springAfterRain" selected>Spring mist</option>
             <option value="day">Daylight</option>
+            <option value="autumn">Autumn sun</option>
             <option value="golden">Golden hour</option>
             <option value="blueHourEmber">Blue hour</option>
             <option value="rain">After rain</option>
@@ -1060,6 +1062,7 @@
             <div id="citySettings">
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
+              <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
               <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>

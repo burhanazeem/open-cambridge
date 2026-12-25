@@ -1,3 +1,5 @@
+import { photoLinks } from "./avenue-sources.mjs";
+import { onAvenue, avenueLayer } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { placeView } from "./place-view.js";
 import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
@@ -65,6 +67,7 @@ const city = new T.Scene(),
   cam = new T.PerspectiveCamera(61, 1, 0.35, 1450),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
+let avenue;
 let renderer,
   lighting,
   liveLook,
@@ -103,6 +106,7 @@ let state = {
   pace: readPace(new URLSearchParams(location.search).get("pace")),
   grade: (new URLSearchParams(location.search).get("grade") ?? "film") === "film",
   textures: trialTextures(location.search),
+  avenue: new URLSearchParams(location.search).get("avenue") !== "0",
   textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
   light: lightName(new URLSearchParams(location.search).get("light")),
   auto: false,
@@ -392,7 +396,15 @@ async function loadBlock(force = false) {
     }
   }
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
-  houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y, study);
+  const street = !state.plain && state.avenue && onAvenue(streets, x, y)
+    ? avenueLayer({
+        all: B, near: group, streets, x, y, ground: g, group: h, mats: groundMats,
+        sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail,
+      })
+    : null;
+  houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y, study, street);
+  street?.finish();
+  if (street) groundMats = street.mats;
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -407,6 +419,8 @@ async function loadBlock(force = false) {
   }
   evening?.dispose();
   evening = null;
+  avenue?.field.texture.dispose();
+  avenue = street;
   dispose(ground);
   dispose(solids);
   dispose(trees);
@@ -749,6 +763,19 @@ function draw() {
     if (roll) cam.rotateZ(roll);
   }
   lighting.setFog(state.plain, state.roof);
+  if (avenue) {
+    avenue.life.visible = !state.roof;
+    if (avenue.skyline) avenue.skyline.visible = !state.roof;
+  }
+  const longView = avenue && !state.roof;
+  if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
+    city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00066;
+  }
+  const far = longView ? 2200 : 1450;
+  if (cam.far !== far) {
+    cam.far = far;
+    cam.updateProjectionMatrix();
+  }
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
   if (Math.hypot(cx - shadowCenter[0], cy - shadowCenter[1]) > 86) {
@@ -1157,6 +1184,7 @@ function showMode() {
   syncLighting();
   $("light").value = state.light;
   $("lightPicker").hidden = state.plain;
+  $("avenue").disabled = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
   $("raw").classList.toggle("on", state.plain);
@@ -1319,6 +1347,13 @@ async function reportEvidence(panel, b, p) {
     source.target = "_blank";
     source.rel = "noopener noreferrer";
   }
+  for (const photo of photoLinks(b)) {
+    const link = append("a", photo.name + " ↗");
+    link.href = photo.url;
+    link.title = photo.description;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
   if (!panel.childElementCount && !b[9]?.source) {
     append("small", "This footprint still needs a building-specific source.");
   }
@@ -1344,7 +1379,12 @@ function describe(b) {
   const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
   const landmark = !state.plain && landmarkFor(b);
   const foundry = !state.plain && isFoundry(b) && matched;
-  const notes = foundry ? "Illustrated Rogers Street entrance. Choose Geometry for the 2018 city model."
+  const facade = !state.plain && avenue?.affected.get(b[4]);
+  const notes = facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :
+    "Mass Ave illustration. Shop names span different dates. Signs, windows and interiors are approximate. ") +
+    (facade.estimate ? "Illustrated height " + fmt(facade.estimate) + " ft. " : "") +
+    "Choose Geometry to see the source shape."
+    : foundry ? "Illustrated Rogers Street entrance. Choose Geometry for the 2018 city model."
     : landmark ? "Illustrative architecture. Choose Geometry for the city model." : pilot
     ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
     : matched
@@ -1940,6 +1980,15 @@ function controls() {
     });
   if ($("shops").checked) $("shops").onchange({ target: $("shops") });
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
+  $("avenue").checked = state.avenue;
+  $("avenue").onchange = (e) => {
+    state.avenue = e.target.checked;
+    const url = new URL(location.href);
+    if (state.avenue) url.searchParams.delete("avenue");
+    else url.searchParams.set("avenue", "0");
+    history.replaceState(null, "", url);
+    loadBlock(true).catch(error);
+  };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);
