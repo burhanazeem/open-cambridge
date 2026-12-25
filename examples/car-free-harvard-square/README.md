@@ -32,7 +32,7 @@ The model estimates that about 1,400 to 1,900 vehicles pass through the Square i
 | --- | ---: | ---: | ---: | --- |
 | Hawthorn Street, southbound | 295 | 435 | 350 | Over |
 | Turnaround at Garden Street, into Peabody Street | 955 | 1,235 | 1,100 | Over |
-| Plympton Street near the river, northbound | 460 | 620 | 600 | At its limit |
+| Plympton Street near the river, northbound | 460 | 620 | 600 | Slightly over, and in the evening too |
 | Ash Street, northbound | 195 | 325 | 350 | Nearly full, and over in the evening |
 | Mason Street, eastbound | 510 | 645 | 700 | Nearly full |
 | Memorial Drive west of JFK Street, northbound | 415 | 675 | 1,700 | Has room |
