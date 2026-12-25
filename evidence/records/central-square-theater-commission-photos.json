@@ -1,0 +1,11 @@
+{
+  "place": "Central Square, flatiron theater pictured in Remembering Cambridge",
+  "period": "1910–1954, as dated in the captions",
+  "claim": "The Cambridge Historical Commission labels the pictured theater The Cambridge for 1910–1912 and The Olympia for 1913–1954.",
+  "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/slideshows/ss_remembering_part1.pdf#page=24",
+  "credit": "Cambridge Historical Commission, Remembering Cambridge, Part I: Central Square",
+  "source_date": "PDF created September 7, 2016. Photographs dated 1912 and circa 1940s.",
+  "locator": "PDF page 24 of 33, captions above the two photographs of the flatiron theater. The Cambridge is on the left and The Olympia on the right.",
+  "checked": "2026-12-25",
+  "limits": "History Cambridge gives the earlier name as Central in central-square-theater-names.json. This slide gives no exact date for a name change and no street address tying the pictured building to 639 Massachusetts Avenue."
+}
