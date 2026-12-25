@@ -765,7 +765,10 @@
         #search:not(:focus)::-webkit-search-cancel-button {display:none}
         #level button {padding-inline:6px}
       }
-    </style>
+          #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
+      #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
+      #trainTip p {margin:3px 0 0;color:#4d5a5b}
+</style>
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -790,6 +793,7 @@
       tabindex="0"
       aria-label="Three-dimensional Cambridge. Drag to look around. Use W and S to move along a street. Click a building to inspect its sources."
     ></canvas>
+    <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
     <header>
       <div class="card" id="searchbox">
@@ -840,6 +844,8 @@
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
               <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <label title="Live positions from the MBTA, requested every 15 seconds while shown; your browser contacts api-v3.mbta.com. The Red Line is underground in most of Cambridge. Trains sit on the level ground plane."><input id="trains" type="checkbox"> Live trains</label>
+              <label title="Shows Red Line trains under the street, through the ground. Depth is estimated from MBTA stair counts between platform and street and is not a survey."><input id="xray" type="checkbox"> Underground trains (X-ray, estimated depth)</label>
             </div>
             <div id="sceneSettings">
             <label>Quality <select id="placeQuality">
@@ -907,6 +913,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=8cb7331702"></script>
+    <script defer src="walk/app.js?v=7c6d45ce72"></script>
   </body>
 </html>

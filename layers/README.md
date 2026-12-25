@@ -52,6 +52,53 @@ python3 layers/mbta.py /path/to/MBTA_GTFS.zip --graph
 
 The checked ZIP had SHA-256 `bee8924689aa0f81f77815fd9b16ffbd524f3a926d42748fa6d3310929fffa28`. The current URL changes. Compare the digest and the feed version before comparing counts. The reader uses the MBTA municipality tag and includes related station records. It retains separate boundary connections. This selection can miss untagged standalone stops. For cross-city service, keep complete trips across the municipal boundary and clip only the displayed view.
 
+## Trains on the map
+
+Trains have two views. They never mix, and neither uses a timetable.
+
+| View | What it shows | What it cannot show |
+| --- | --- | --- |
+| [Live](../baseline.html#place=city&rail=live&air=0) | Positions the MBTA reports for Red, Green D and E, Fitchburg and Lowell trains near Cambridge. The parcel map draws each report where it was made; reports older than two minutes are hollow. | Where on the track a train is. Selecting Live makes the browser ask `api-v3.mbta.com` every 15 seconds, without a key, until another view is chosen. |
+| [History](../baseline.html#place=city&rail=history&ry=1912&air=0) | Lines and stations open in a chosen year, and that year's events, from [dated records](rail_history_records.json). | Older alignments. Today's service shapes stand in for them. Estimated stations are dashed. |
+
+Hover over a train or station, or select it, for its card. A live train's card names its fleet class when the reported car number falls in a class's range in the [fleet records](../data/train-fleet.json): builder, years, length, power and sources. These records come from the Railwayback fleet data. Some cite an unofficial enthusiast roster and say so.
+
+### In 3D and underground
+
+The [street view](../walk.html?trains=1) has two options under **Display**. **Live trains** draws each train the MBTA reports. It contacts the same service, only while the option is on. The MBTA reports one point per train, so the cars are laid behind that point along the nearest service shape of the train's route, in the direction of its reported bearing, and they glide toward each new report. Each car uses Railwayback's profile: underframe, body, line-color stripe, glass band with pillars, and roof, with a nose on the end cars. Sizes and colors come from the fleet records: 21.3-meter Red Line cars, 21.9-meter Green Line Type 9 cars, and commuter trains of a 21.6-meter locomotive and 25.9-meter coaches. No photographs, logos or car numbers are drawn. **Underground trains (X-ray, estimated depth)** shows Red Line cars under the street, through the ground, with a faint tunnel line and a line up to the street from each car. On elevated stretches, such as the Lechmere viaduct and the Longfellow Bridge approach, cars ride at an estimated height on a plain gray deck with posts. The deck is schematic: neither structure is modeled.
+
+The [depth record](../data/rail-depth.json) marks each vertex of a service shape with its grade from the MassGIS MBTA rapid transit layer (edition 2025-11, the same file `central-transit.json` cites). Grade 7 is underground subway and grade 4 is elevated. The schedule feed gives every station level a relative index but no elevation, so depth is an estimate. For each platform, the builder follows walkways and stairs up to a street-level node and sums the recorded step counts. Escalators and elevators record none, so they are skipped. Steps times an assumed 7-inch riser give the platform's rise. An assumed platform height above the rails, 4 feet on the Red Line and 8 inches on the Green Line, gives the rails. Elevated platforms count steps up instead of down: Charles/MGH 44 (about 22 feet to the rails), Science Park 53 and Lechmere 54 (about 31 feet). Between platforms the estimate is interpolated, and it falls to zero where the grade changes, at a portal or a ramp. A platform just past the end of a clipped shape, such as Charles/MGH, still counts, measured from that end.
+
+| Platform | Steps to the street | Estimated depth of the rails |
+| --- | ---: | ---: |
+| Alewife | 53 | 35 ft |
+| Porter, Alewife platform | 200 | 121 ft |
+| Porter, Ashmont/Braintree platform | 178 | 108 ft |
+| Harvard, Alewife platform | 48 | 32 ft |
+| Harvard, Ashmont/Braintree platform | 73 | 47 ft |
+| Central | 33 to 40 | 23 to 27 ft |
+| Kendall/MIT | 28 to 32 | 20 to 23 ft |
+
+A tunnel between stations need not follow a straight line in depth. Use a published profile or survey to replace the interpolation. Keep its datum and date.
+
+### Shapes, history and sources
+
+The [service shapes](../data/service-shapes.json) record the feed version, its SHA-256, the service date they were in use and the City boundary used for clipping. Lines are kept within 800 feet of the boundary so a train can be seen entering and leaving. No trips or times are kept. The Red Line runs underground through most of Cambridge. Its drawn position is the service shape, not a tunnel centerline.
+
+The [history records](rail_history_records.json), also [as a readable page](RAIL-HISTORY.md), were first assembled for Railwayback and then checked against primary and contemporary sources: Boston Elevated Railway and Boston Transit Commission annual reports, almanacs and directories of the period, The Harvard Crimson, The Tech and MBTA notices. Each source lists its kind, a short quote and the date it was checked. Wikipedia remains only where no primary source was found, marked secondary. Dates the sources imply rather than print, such as "last Saturday", say so. A closing year counts as closed, so a station listed as 1912 to 1967 appears through 1966. The file also lists what is not yet covered, including the Harvard Branch Railroad, the Grand Junction and the street railways.
+
+Rebuild from a local feed, the [City boundary](https://github.com/cambridgegis/cambridgegis_data/tree/main/Boundary/City_Boundary) (PDDL 1.0) and the MassGIS rapid transit ZIP. Keep the inputs outside the repository.
+
+```sh
+python3 -m layers.shapes /path/to/MBTA_GTFS.zip /path/to/BOUNDARY_CityBoundary.geojson --write data/service-shapes.json
+python3 -m layers.history /path/to/MBTA_GTFS.zip /path/to/BOUNDARY_CityBoundary.geojson --write data/rail-history.json
+python3 -m layers.underground /path/to/MBTA_GTFS.zip /path/to/mbta_rapid_transit.zip --write data/rail-depth.json
+python3 -m unittest layers.test_shapes layers.test_underground
+node --test viewer/rail.test.mjs viewer/walk-trains.test.mjs
+```
+
+The default service date is the first Wednesday in the feed. Pass `--date YYYY-MM-DD` for another day inside the feed's coverage. The checked feed was Winter 2027 version D, published December 24, 2026, SHA-256 `9f5e3a6b599dfb446a2491711e000ac7cba736e47a892de255cdd7afcc126e01`. The projection to EPSG:2249 uses the standard library and matches City centerline vertices to 0.1 foot.
+
 ## Build the next layer
 
 | Question | Evidence and implementation |

@@ -94,15 +94,35 @@
       "depends": ["mbta-stations"], "files": [],
       "time": "Agency service date, service calendar and scheduled times"
     },
+    "service-shapes": {
+      "kind": "geometry", "status": "probe", "optional": true,
+      "depends": ["mbta-stations"], "files": ["layers/shapes.py", "data/service-shapes.json"],
+      "scope": "Red, Green D and E, Fitchburg and Lowell service shapes in use on one date, clipped to the City boundary plus 800 ft. No trips or times.",
+      "vertical": "None. A service shape is a drawing aid, not a surveyed track."
+    },
     "vehicle-positions": {
-      "kind": "observation", "status": "planned", "optional": true,
-      "depends": [], "files": [],
-      "time": "Vehicle measurement time, feed generation time and retrieval time kept separately"
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": [], "files": ["viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json"],
+      "time": "Vehicle measurement time, feed generation time and retrieval time kept separately",
+      "scope": "Requested from the browser only while Live is selected. The map draws reported points; the street view lays cars along the nearest service shape in the reported direction."
     },
     "vehicle-playback": {
       "kind": "presentation", "status": "planned", "optional": true,
       "depends": ["scheduled-service", "vehicle-positions"], "files": [],
       "scope": "Show the provenance of observed, predicted and interpolated motion"
+    },
+    "rail-history": {
+      "kind": "geometry", "status": "probe", "optional": true,
+      "depends": ["mbta-stations"],
+      "files": ["layers/history.py", "layers/rail_history_records.json", "data/rail-history.json"],
+      "time": "Years and dates of passenger service, one record per line or station, with dated events; each source marked primary or secondary and the date checked",
+      "vertical": "None. Today's service shapes stand in for older alignments."
+    },
+    "rail-depth": {
+      "kind": "geometry", "status": "probe", "optional": true,
+      "depends": ["mbta-stations"],
+      "files": ["layers/underground.py", "data/rail-depth.json"],
+      "vertical": "MassGIS grade per shape vertex. Track depth ESTIMATED from MBTA pathway stair counts at platforms, interpolated between stations and zero at portals. Not a survey or datum."
     }
   }
 }

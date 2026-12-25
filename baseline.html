@@ -190,6 +190,31 @@
       #transitKey .shelter { color: #994506; }
       #transitKey .rail { border-bottom: 3px dashed #c52e3e; display: inline-block; width: 18px; vertical-align: middle; }
       #transitKey #transitDetail { color: var(--ink); font-weight: 550; }
+      #railTip {
+        position: absolute; z-index: 5; max-width: 300px; pointer-events: none;
+        background: #fffdf4f2; border: 1px solid #c9c2ad; border-radius: 9px; padding: 9px 11px;
+        box-shadow: 0 6px 22px #0002; font-size: 12px; line-height: 1.35; color: var(--ink);
+      }
+      #railTip strong { display: block; font-size: 13px; margin-bottom: 3px; }
+      #railTip p { margin: 3px 0 0; color: var(--quiet); font-size: 12px; }
+      #railKey {
+        width: 100%;
+        margin: 10px 0 2px;
+        background: #f4eeee;
+        border-radius: 10px;
+        padding: 11px 12px;
+      }
+      #railKey p, #railKey a, #railKey button, #railKey output { font-size: 12px; }
+      #railKey button { padding: 5px 9px; }
+      #railKey button[aria-pressed="true"] { background: #173a3c; color: #fff; }
+      #railKey .line { flex-wrap: wrap; gap: 6px; }
+      #railKey strong { font: 21px/1.1 Georgia, serif; }
+      #railKey input[type="range"] { flex: 1; min-width: 140px; }
+      #railKey #railDetail { color: var(--ink); font-weight: 550; }
+      #railKey #railPick:empty { display: none; }
+      #railEvents { margin: 6px 0; padding-left: 16px; font-size: 12px; }
+      #railEvents li { margin: 4px 0; }
+      #railEvents .limits { display: block; color: var(--quiet); }
       #evidenceKey {
         margin: 8px 0;
         width: 100%;
@@ -686,6 +711,28 @@ dialog{background:#fcf4e5}
             <p id="transitDetail" aria-live="polite">Loading outlines…</p>
             <a href="data/central-transit.json" target="_blank" rel="noopener">Coordinates and sources ↗</a>
           </div>
+          <label><input type="checkbox" id="rail" />Trains</label>
+          <p id="railError" role="alert" hidden>Train layer unavailable. Select it again to retry.</p>
+          <div id="railKey" hidden>
+            <div class="line">
+              <strong>Trains</strong>
+              <div role="group" aria-label="Train view">
+                <button type="button" data-rail="live" aria-pressed="true">Live</button>
+                <button type="button" data-rail="history" aria-pressed="false">History</button>
+              </div>
+            </div>
+            <div id="railYear" class="line" hidden>
+              <input type="range" id="railYearIn" min="1835" max="2026" step="1" value="1912" aria-label="Year" />
+              <output id="railYearOut" for="railYearIn">1912</output>
+            </div>
+            <p id="railMeaning">Live asks the MBTA's public API for vehicle positions every 15 seconds while selected. Your browser contacts api-v3.mbta.com directly.</p>
+            <p id="railDetail" aria-live="polite">Loading…</p>
+            <ul id="railEvents" hidden></ul>
+            <p id="railPick" aria-live="polite"></p>
+            <a href="data/service-shapes.json" target="_blank" rel="noopener">Track shapes ↗</a> ·
+            <a href="data/rail-history.json" target="_blank" rel="noopener">Dated records and sources ↗</a> ·
+            <a href="layers/README.md#trains-on-the-map" target="_blank" rel="noopener">How this works ↗</a>
+          </div>
           <div id="colorKey" hidden></div>
           <div id="guide" hidden></div>
           <button id="review" hidden style="margin: 8px 0 0; width: 100%; font-size: 12px">
@@ -722,6 +769,7 @@ dialog{background:#fcf4e5}
         <div class="tag card" id="left" hidden></div>
         <div class="tag card" id="right"></div>
         <div class="tag card" id="transitTag" hidden>2018 · Transit</div>
+        <div id="railTip" role="tooltip" hidden></div>
         <button
           id="splitter"
           role="slider"
@@ -776,6 +824,6 @@ dialog{background:#fcf4e5}
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261225a" defer></script>
+    <script src="viewer/baseline.js?v=20261225b" defer></script>
   </body>
 </html>

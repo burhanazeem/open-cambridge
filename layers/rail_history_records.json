@@ -1,0 +1,1215 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-25",
+  "scope": "Passenger rail lines and stations inside the Cambridge boundary, by year of opening and closing.",
+  "compiled_from": "Dated records first assembled for the Railwayback rail history map (railwayback.com). Each date was then checked against primary or contemporary sources: railroad and transit company annual reports, almanacs and directories of the period, The Harvard Crimson, The Tech and MBTA notices. Each source lists its kind and the date it was checked. Wikipedia remains only where no primary source was found, marked secondary.",
+  "meaning": "periods hold [first year open, first year closed]. A null closing year means still open. Years mark passenger service, not construction or the first trial run. Where a source gives a full date it appears in dates.",
+  "records": [
+    {
+      "id": "boston-lowell",
+      "kind": "line",
+      "name": "Boston and Lowell Railroad (now the Lowell Line)",
+      "route": "CR-Lowell",
+      "periods": [
+        [
+          1835,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/sim_american-almanac-and-repository-of-useful-knowledge_1836",
+          "title": "The American Almanac and Repository of Useful Knowledge for the Year 1836",
+          "publisher": "Charles Bowen, Boston",
+          "published": "1835",
+          "locator": "Chronicle of Events, June 1835",
+          "quote": "27. The Boston and Lowell Railroad completed, and opened for passengers.",
+          "kind": "contemporary almanac",
+          "checked": "2026-12-25"
+        }
+      ],
+      "limits": "The almanac's chronicle gives June 27, 1835; other accounts give June 24. The present Lowell Line shape stands in for the 1835 alignment, which shifted at its Boston end over time. The line clips the city's eastern edge; check the crossing against the 1916 Bromley atlas.",
+      "dates": {
+        "opened": "1835-06-27"
+      }
+    },
+    {
+      "id": "fitchburg",
+      "kind": "line",
+      "name": "Fitchburg Railroad (now the Fitchburg Line)",
+      "route": "CR-Fitchburg",
+      "periods": [
+        [
+          1843,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/bostonalmanacfor1844dick",
+          "title": "The Boston Almanac for the Year 1844",
+          "publisher": "Thomas Groom & Co., Boston",
+          "published": "1843 or 1844",
+          "locator": "Fitchburg town entry, printed p. 76",
+          "quote": "It has been completed to Waltham",
+          "kind": "contemporary almanac",
+          "checked": "2026-12-25",
+          "note": "Confirms the line was built to Waltham by the time the almanac went to press. It gives no passenger opening date."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Fitchburg_Railroad",
+          "title": "Fitchburg Railroad",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null,
+          "note": "Secondary. Kept as a lead where no primary source was found."
+        }
+      ],
+      "limits": "A contemporary almanac confirms the road was built to Waltham by early 1844; the 1843 opening year rests on a secondary source until a railroad report or newspaper notice confirms it. The present service shape stands in for the 1843 alignment. Grade crossings and sidings are not drawn."
+    },
+    {
+      "id": "porters",
+      "kind": "station",
+      "names": [
+        [
+          1845,
+          "Porter's"
+        ],
+        [
+          1984,
+          "Porter"
+        ]
+      ],
+      "stop": "place-portr",
+      "route": "CR-Fitchburg",
+      "periods": [
+        [
+          1845,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/environsofboston1848adam",
+          "title": "Environs of Boston: an almanac and business directory of Roxbury, Charlestown and Cambridge, 1848",
+          "publisher": "Sampson & Murdock",
+          "published": "1848",
+          "locator": "Railroads and Omnibuses, printed p. 122",
+          "quote": "Porter's Hotel, per Waltham and Watertown Trains",
+          "kind": "contemporary directory",
+          "checked": "2026-12-25",
+          "note": "Shows Fitchburg Railroad trains serving Porter's by 1848. It does not establish 1845."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Porter_station",
+          "title": "Porter station",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null,
+          "note": "Secondary. Kept as a lead where no primary source was found."
+        }
+      ],
+      "limits": "An 1848 directory confirms trains served Porter's that year. The 1845 start rests on a secondary source. Whether the stop closed in the 1958 inner-station cuts is not confirmed, so no gap is drawn. The point is today's MBTA station."
+    },
+    {
+      "id": "cambridge-subway",
+      "kind": "line",
+      "name": "Cambridge subway, Harvard to Park Street (now the Red Line)",
+      "route": "Red",
+      "from": "place-harsq",
+      "to": "place-pktrm",
+      "periods": [
+        [
+          1912,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/annualreporto18981917bost",
+          "title": "Fifteenth Annual Report of the Directors of the Boston Elevated Railway Co. (in the bound reports, 1898 to 1917)",
+          "publisher": "Boston Elevated Railway Co.",
+          "published": "1912-10-31",
+          "locator": "Directors' letter to stockholders, first paragraph",
+          "quote": "The Cambridge Subway ... was opened for business on March 23, 1912.",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://archive.org/details/firsttwentyfourt1912bost",
+          "title": "Eighteenth Annual Report of the Boston Transit Commission, year ending June 30, 1912",
+          "publisher": "Boston Transit Commission",
+          "published": "1912",
+          "locator": "Section on the tunnel under Beacon Hill for the Cambridge connection",
+          "quote": "The Beacon Hill Tunnel was opened for public travel March 23, 1912.",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1912/3/15/subway-to-open-march-23-pthe/",
+          "title": "Subway to Open March 23",
+          "publisher": "The Harvard Crimson",
+          "published": "1912-03-15",
+          "locator": "web article",
+          "quote": "The subway will be opened on March 23, according to an official announcement made by the Elevated Railway Company yesterday.",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        }
+      ],
+      "limits": "Drawn on today's Red Line service shape. The line runs underground under Massachusetts Avenue and Main Street, then crosses the Longfellow Bridge; depth and individual tracks are unknown.",
+      "dates": {
+        "opened": "1912-03-23"
+      }
+    },
+    {
+      "id": "harvard",
+      "kind": "station",
+      "names": [
+        [
+          1912,
+          "Harvard"
+        ]
+      ],
+      "stop": "place-harsq",
+      "route": "Red",
+      "periods": [
+        [
+          1912,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/firsttwentyfourt1912bost",
+          "title": "Eighteenth Annual Report of the Boston Transit Commission, year ending June 30, 1912",
+          "publisher": "Boston Transit Commission",
+          "published": "1912",
+          "locator": "Appendix A, Cambridge Main Street Subway, list of stations",
+          "quote": "Harvard (Mass. ave. and Harvard Sq. from Holyoke st. to Palmer st. and to Church st.)",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1983/9/15/a-new-look-pbhbarvard-square-became/",
+          "title": "A New Look",
+          "publisher": "The Harvard Crimson",
+          "published": "1983-09-15",
+          "locator": "web article",
+          "quote": "The first train at the new station picked up passengers at 5:24 a.m. September 6",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1980/9/8/the-red-line-will-the-mbtas/",
+          "title": "The Red Line: Will the MBTA's Troubles Never Cease?",
+          "publisher": "The Harvard Crimson",
+          "published": "1980-09-08",
+          "locator": "web article",
+          "quote": "The temporary station that sprouted opposite Belgian Fudge this summer will be used for passengers disembarking from trains outbound from Boston",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        }
+      ],
+      "limits": "Opened with the subway in 1912. During the Northwest Extension, temporary stations served the square from 1980; the rebuilt station opened on September 6, 1983. No primary source was found for the exact date the original station closed. The point is today's station.",
+      "dates": {
+        "opened": "1912-03-23",
+        "reopened": "1983-09-06"
+      }
+    },
+    {
+      "id": "central",
+      "kind": "station",
+      "names": [
+        [
+          1912,
+          "Central"
+        ]
+      ],
+      "stop": "place-cntsq",
+      "route": "Red",
+      "periods": [
+        [
+          1912,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/firsttwentyfourt1912bost",
+          "title": "Eighteenth Annual Report of the Boston Transit Commission, year ending June 30, 1912",
+          "publisher": "Boston Transit Commission",
+          "published": "1912",
+          "locator": "Appendix A, Cambridge Main Street Subway, list of stations",
+          "quote": "Central (Mass. ave. from Pearl st. to Prospect st.)",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        }
+      ],
+      "limits": "Opened with the subway in 1912. The point is today's station. Entrances and platforms have been rebuilt since.",
+      "dates": {
+        "opened": "1912-03-23"
+      }
+    },
+    {
+      "id": "kendall",
+      "kind": "station",
+      "names": [
+        [
+          1912,
+          "Kendall"
+        ],
+        [
+          1978,
+          "Kendall/MIT"
+        ],
+        [
+          1982,
+          "Cambridge Center/MIT"
+        ],
+        [
+          1985,
+          "Kendall/MIT"
+        ]
+      ],
+      "stop": "place-knncl",
+      "route": "Red",
+      "periods": [
+        [
+          1912,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/firsttwentyfourt1912bost",
+          "title": "Eighteenth Annual Report of the Boston Transit Commission, year ending June 30, 1912",
+          "publisher": "Boston Transit Commission",
+          "published": "1912",
+          "locator": "Appendix A, Cambridge Main Street Subway, list of stations",
+          "quote": "Kendall (Main street from Third st. to Pioneer st.)",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "http://tech.mit.edu/V98/PDF/V98-N29.pdf",
+          "title": "T station renamed (news brief), The Tech, Vol. 98 No. 29",
+          "publisher": "The Tech (MIT)",
+          "published": "1978-09-01",
+          "locator": "p. 3",
+          "quote": "The Kendall Square subway stop presently known as Kendall will soon have its name changed to Kendall/MIT.",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://omeka.cambridgema.gov/s/city-council-records-collection/item/45883",
+          "title": "Cambridge City Council record FINANCE_1984_0070",
+          "publisher": "City of Cambridge, City Clerk",
+          "published": "1984-03-19",
+          "locator": "Catalog description",
+          "quote": "whether or not the Kendall Square Station has in fact been renamed the Cambridge Center/M.I.T. Station",
+          "kind": "government record",
+          "checked": null,
+          "note": "Catalog description only; the scanned order was not read. Shows the Cambridge Center/MIT name was in question by March 1984."
+        }
+      ],
+      "limits": "Opened as Kendall in 1912. The Tech reported in September 1978 that a rename to Kendall/MIT was coming. The 1982 rename to Cambridge Center/MIT and the 1985 return to Kendall/MIT rest on secondary sources; a 1984 City Council order shows the name was then in question.",
+      "dates": {
+        "opened": "1912-03-23"
+      }
+    },
+    {
+      "id": "stadium",
+      "kind": "station",
+      "names": [
+        [
+          1912,
+          "Stadium"
+        ]
+      ],
+      "point_lonlat": [
+        -71.1235,
+        42.3706
+      ],
+      "estimated": true,
+      "periods": [
+        [
+          1912,
+          1967
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1912/10/26/subway-stadium-station-pthe-new-stadium/",
+          "title": "Subway Stadium Station: Especially Built for Use at Big Games",
+          "publisher": "The Harvard Crimson",
+          "published": "1912-10-26",
+          "locator": "web article",
+          "quote": "The new Stadium station will be open and in use today for about an hour before and after the Brown game",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://archive.org/details/fiftyyearsofunif00bost",
+          "title": "Fifty Years of Unified Transportation in Metropolitan Boston",
+          "publisher": "Boston Elevated Railway",
+          "published": "1938",
+          "locator": "Cambridge subway chapter",
+          "quote": "a loop track and Stadium Station, designed to facilitate handling of the crowds attending football games at the Harvard Stadium",
+          "kind": "operator history",
+          "checked": null,
+          "note": "Operator's own history, written later. Found by the research pass; the scanned text could not be opened on 2026-12-25 to re-check the quote."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Harvard_station",
+          "title": "Harvard station",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null,
+          "note": "Secondary. Kept as a lead where no primary source was found."
+        }
+      ],
+      "limits": "Opened for the Brown game on October 26, 1912, for crowds at Harvard Stadium; not a regular stop. Location estimated near the former Eliot yard by the river. No primary source was found for the 1967 closing year.",
+      "dates": {
+        "opened": "1912-10-26"
+      }
+    },
+    {
+      "id": "harvard-brattle",
+      "kind": "station",
+      "names": [
+        [
+          1979,
+          "Harvard/Brattle"
+        ]
+      ],
+      "point_lonlat": [
+        -71.1212,
+        42.3723
+      ],
+      "estimated": true,
+      "periods": [
+        [
+          1979,
+          1983
+        ]
+      ],
+      "dates": {
+        "closed": "1983-09-01"
+      },
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1980/8/15/subway-line-extension-brings-changes-to/",
+          "title": "Subway Line Extension Brings Changes to Square",
+          "publisher": "The Harvard Crimson",
+          "published": "1980-08-15",
+          "locator": "web article",
+          "quote": "the \"T\" has built a temporary station (Harvard/Brattle), which will close once the new station in the Square is completed",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1983/9/15/a-new-look-pbhbarvard-square-became/",
+          "title": "A New Look",
+          "publisher": "The Harvard Crimson",
+          "published": "1983-09-15",
+          "locator": "web article",
+          "quote": "shut down the Harvard/Holyoke stations along Mass, Ave, and the Harvard/Brattle station near the K School",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "Places the closing on the weekend before the new station opened on September 6, 1983."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "title": "Red Line (MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null,
+          "note": "Secondary. Kept as a lead where no primary source was found."
+        }
+      ],
+      "limits": "A temporary terminal during the Northwest Extension. The Crimson shows it in use by August 1980 and closed when the rebuilt Harvard station opened; the September 1, 1983 closing is inferred from its account. The March 24, 1979 opening rests on a secondary source. Location estimated. A second temporary stop, Harvard/Holyoke, is not mapped."
+    },
+    {
+      "id": "lechmere-viaduct",
+      "kind": "line",
+      "name": "Lechmere Viaduct and the line to Lechmere (now the Green Line)",
+      "route": "Green-E",
+      "periods": [
+        [
+          1912,
+          2020
+        ],
+        [
+          2022,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://archive.org/details/annualreporto18981917bost",
+          "title": "Fifteenth Annual Report of the Directors of the Boston Elevated Railway Co. (in the bound reports, 1898 to 1917)",
+          "publisher": "Boston Elevated Railway Co.",
+          "published": "1912-10-31",
+          "locator": "Directors' letter to stockholders, first paragraph",
+          "quote": "over the Charles River Viaduct to Lechmere Square, Cambridge, was opened to the public on June 1, 1912.",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.mbta.com/news/2020-05-20/reminder-year-long-green-line-closure-between-lechmere-and-north-stations-glx-and",
+          "title": "Reminder: Year-Long Green Line Closure between Lechmere and North Stations",
+          "publisher": "MBTA",
+          "published": "2020-05-20",
+          "locator": "press release",
+          "quote": "replaced with shuttle buses every day beginning at the start of service on Sunday, May 24",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.mbta.com/projects/capital-transformation/update/capital-transformation-programs-2022-year-review",
+          "title": "Capital Transformation Programs 2022 Year in Review",
+          "publisher": "MBTA",
+          "published": "2022-12-21",
+          "locator": "Lechmere Viaduct Rehabilitation section",
+          "quote": "Service between Science Park and Lechmere Stations resumed in March",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        }
+      ],
+      "limits": "Today's Green Line shape from Science Park to Lechmere stands in for the 1912 line, which ended at the old surface terminal a short way east. Service stopped on May 24, 2020 and resumed in March 2022; the gap is drawn as closed for 2020 and 2021.",
+      "from": "place-spmnl",
+      "to": "place-lech",
+      "dates": {
+        "opened": "1912-06-01",
+        "suspended": "2020-05-24",
+        "resumed": "2022-03"
+      }
+    },
+    {
+      "id": "lechmere-1922",
+      "kind": "station",
+      "names": [
+        [
+          1922,
+          "Lechmere"
+        ]
+      ],
+      "point_lonlat": [
+        -71.0771,
+        42.3709
+      ],
+      "estimated": true,
+      "periods": [
+        [
+          1922,
+          2020
+        ]
+      ],
+      "dates": {
+        "opened": "1922-07-10",
+        "closed": "2020-05-24"
+      },
+      "sources": [
+        {
+          "url": "https://archive.org/details/fiftyyearsofunif00bost",
+          "title": "Fifty Years of Unified Transportation in Metropolitan Boston",
+          "publisher": "Boston Elevated Railway",
+          "published": "1938",
+          "locator": "Table of rapid transit facilities with dates opened",
+          "quote": "East Cambridge Viaduct ... Lechmere Sq. Station ... July 10, 1922",
+          "kind": "operator history",
+          "checked": null,
+          "note": "Operator's own history, written later. Found by the research pass; the scanned text could not be opened on 2026-12-25 to re-check the quote."
+        },
+        {
+          "url": "https://www.mbta.com/news/2020-05-20/reminder-year-long-green-line-closure-between-lechmere-and-north-stations-glx-and",
+          "title": "Reminder: Year-Long Green Line Closure between Lechmere and North Stations",
+          "publisher": "MBTA",
+          "published": "2020-05-20",
+          "locator": "press release",
+          "quote": "GLX crews will remove the existing Lechmere Station, reconstructing a brand new Lechmere in a new location in Cambridge.",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        }
+      ],
+      "limits": "Surface transfer station bounded by Cambridge, Bridge and Second Streets. The July 10, 1922 opening comes from the operator's 1938 history, which could not be re-checked on 2026-12-25. Location estimated from the description."
+    },
+    {
+      "id": "lechmere",
+      "kind": "station",
+      "names": [
+        [
+          2022,
+          "Lechmere"
+        ]
+      ],
+      "stop": "place-lech",
+      "route": "Green-E",
+      "periods": [
+        [
+          2022,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.mbta.com/projects/green-line-extension-glx/update/green-line-extension-glx-union-square-branch-opens-march",
+          "title": "Green Line Extension (GLX) Union Square Branch Opens March 21",
+          "publisher": "MBTA",
+          "published": "2022-03-18",
+          "locator": "project update",
+          "quote": "The Union Square Branch of the Green Line Extension (GLX) will open for service on March 21, 2022.",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        }
+      ],
+      "limits": "The relocated elevated station across O'Brien Highway. The point is today's station.",
+      "dates": {
+        "opened": "2022-03-21"
+      }
+    },
+    {
+      "id": "northwest-extension-1984",
+      "kind": "line",
+      "name": "Northwest Extension, Harvard to Davis",
+      "route": "Red",
+      "from": "place-harsq",
+      "to": "place-davis",
+      "periods": [
+        [
+          1984,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1984/12/11/red-line-extends-to-somerville-pthere/",
+          "title": "Red Line Extends to Somerville: Porter, Davis Square Stations Open",
+          "publisher": "The Harvard Crimson",
+          "published": "1984-12-11",
+          "locator": "web article",
+          "quote": "ribbon-cutting ceremonies for the opening of the Massachusetts Bay Transit Authority's (MBTA) new Davis and Porter Square subway stations",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "Describes the openings 'last Saturday', which was December 8, 1984. The date is inferred; the article does not print it."
+        }
+      ],
+      "limits": "Davis is in Somerville. The drawing stops at the city boundary. Underground; depth unknown.",
+      "dates": {
+        "opened": "1984-12-08"
+      }
+    },
+    {
+      "id": "porter",
+      "kind": "station",
+      "names": [
+        [
+          1984,
+          "Porter"
+        ]
+      ],
+      "stop": "place-portr",
+      "route": "Red",
+      "periods": [
+        [
+          1984,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1984/12/11/red-line-extends-to-somerville-pthere/",
+          "title": "Red Line Extends to Somerville: Porter, Davis Square Stations Open",
+          "publisher": "The Harvard Crimson",
+          "published": "1984-12-11",
+          "locator": "web article",
+          "quote": "ribbon-cutting ceremonies for the opening of the Massachusetts Bay Transit Authority's (MBTA) new Davis and Porter Square subway stations",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "Describes the openings 'last Saturday', which was December 8, 1984. The date is inferred; the article does not print it."
+        }
+      ],
+      "limits": "Red Line platforms, in the same station complex as the Fitchburg Line stop. The point is today's station.",
+      "dates": {
+        "opened": "1984-12-08"
+      }
+    },
+    {
+      "id": "northwest-extension-1985",
+      "kind": "line",
+      "name": "Northwest Extension, Davis to Alewife",
+      "route": "Red",
+      "from": "place-davis",
+      "to": "place-alfcl",
+      "periods": [
+        [
+          1985,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1985/4/1/parade-hoopla-mark-charles-square-debut/",
+          "title": "Parade, Hoopla Mark Charles Square Debut",
+          "publisher": "The Harvard Crimson",
+          "published": "1985-04-01",
+          "locator": "web article",
+          "quote": "The Alewife Station began service Saturday, marking the end of the 3.2 mile, $574 million Red Line extension",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "The Saturday before Monday, April 1, 1985 was March 30. The date is inferred."
+        }
+      ],
+      "limits": "Only the part inside Cambridge is drawn.",
+      "dates": {
+        "opened": "1985-03-30"
+      }
+    },
+    {
+      "id": "alewife",
+      "kind": "station",
+      "names": [
+        [
+          1985,
+          "Alewife"
+        ]
+      ],
+      "stop": "place-alfcl",
+      "route": "Red",
+      "periods": [
+        [
+          1985,
+          null
+        ]
+      ],
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1985/4/1/parade-hoopla-mark-charles-square-debut/",
+          "title": "Parade, Hoopla Mark Charles Square Debut",
+          "publisher": "The Harvard Crimson",
+          "published": "1985-04-01",
+          "locator": "web article",
+          "quote": "The Alewife Station began service Saturday, marking the end of the 3.2 mile, $574 million Red Line extension",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "The Saturday before Monday, April 1, 1985 was March 30. The date is inferred."
+        }
+      ],
+      "limits": "The point is today's station.",
+      "dates": {
+        "opened": "1985-03-30"
+      }
+    }
+  ],
+  "not_yet_covered": [
+    "Harvard Branch Railroad, a short Fitchburg Railroad branch to Harvard Square in the mid-1800s",
+    "Grand Junction Railroad through Cambridgeport and Kendall",
+    "Horse car and electric street railway lines, including Massachusetts Avenue",
+    "Commuter rail stops closed in Cambridge before 1958"
+  ],
+  "events": [
+    {
+      "year": 1843,
+      "text": "The Fitchburg Railroad opens from Charlestown to Waltham on December 20.",
+      "record": "fitchburg",
+      "sources": [
+        {
+          "url": "https://archive.org/details/bostonalmanacfor1844dick",
+          "title": "The Boston Almanac for the Year 1844",
+          "publisher": "Thomas Groom & Co., Boston",
+          "published": "1843 or 1844",
+          "locator": "Fitchburg town entry, printed p. 76",
+          "quote": "It has been completed to Waltham",
+          "kind": "contemporary almanac",
+          "checked": "2026-12-25",
+          "note": "Confirms the line was built to Waltham by the time the almanac went to press. It gives no passenger opening date."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Fitchburg_Railroad",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ],
+      "limits": "A contemporary almanac confirms the line was built to Waltham by early 1844. The December 20 date rests on a secondary source."
+    },
+    {
+      "year": 1849,
+      "text": "The Watertown Branch opens to Watertown with stops at Mount Auburn and Fresh Pond.",
+      "record": null,
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Watertown_Branch_Railroad",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ],
+      "limits": "Secondary source only. Check against a primary record."
+    },
+    {
+      "year": 1900,
+      "text": "The Boston & Maine leases the Fitchburg Railroad on July 1, controlling every north-side line.",
+      "record": null,
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Fitchburg_Railroad",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Boston_and_Maine_Railroad",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://www.loc.gov/resource/sn83016025/1900-07-02/ed-1/?sp=4",
+          "title": "The Portland Daily Press (Portland, Me.)",
+          "published": "1900-07-02",
+          "kind": "newspaper clipping (Library of Congress, Chronicling America)",
+          "checked": null,
+          "caption": "The Boston & Maine leases the Fitchburg Railroad on July 1, controlling every north-side line."
+        }
+      ],
+      "limits": "Secondary source only. Check against a primary record."
+    },
+    {
+      "year": 1912,
+      "text": "The Cambridge subway opens from Harvard to Park Street on March 23.",
+      "record": "cambridge-subway",
+      "sources": [
+        {
+          "url": "https://archive.org/details/annualreporto18981917bost",
+          "title": "Fifteenth Annual Report of the Directors of the Boston Elevated Railway Co. (in the bound reports, 1898 to 1917)",
+          "publisher": "Boston Elevated Railway Co.",
+          "published": "1912-10-31",
+          "locator": "Directors' letter to stockholders, first paragraph",
+          "quote": "The Cambridge Subway ... was opened for business on March 23, 1912.",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://archive.org/details/firsttwentyfourt1912bost",
+          "title": "Eighteenth Annual Report of the Boston Transit Commission, year ending June 30, 1912",
+          "publisher": "Boston Transit Commission",
+          "published": "1912",
+          "locator": "Section on the tunnel under Beacon Hill for the Cambridge connection",
+          "quote": "The Beacon Hill Tunnel was opened for public travel March 23, 1912.",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1912/3/15/subway-to-open-march-23-pthe/",
+          "title": "Subway to Open March 23",
+          "publisher": "The Harvard Crimson",
+          "published": "1912-03-15",
+          "locator": "web article",
+          "quote": "The subway will be opened on March 23, according to an official announcement made by the Elevated Railway Company yesterday.",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://www.loc.gov/resource/sn92070417/1912-03-23/ed-1/?sp=1",
+          "title": "Las Vegas Optic (East Las Vegas, N.M.)",
+          "published": "1912-03-23",
+          "kind": "newspaper clipping (Library of Congress, Chronicling America)",
+          "checked": null,
+          "caption": null
+        }
+      ]
+    },
+    {
+      "year": 1912,
+      "text": "The Lechmere Viaduct and Causeway Street elevated open on June 1.",
+      "record": "lechmere-viaduct",
+      "sources": [
+        {
+          "url": "https://archive.org/details/annualreporto18981917bost",
+          "title": "Fifteenth Annual Report of the Directors of the Boston Elevated Railway Co. (in the bound reports, 1898 to 1917)",
+          "publisher": "Boston Elevated Railway Co.",
+          "published": "1912-10-31",
+          "locator": "Directors' letter to stockholders, first paragraph",
+          "quote": "over the Charles River Viaduct to Lechmere Square, Cambridge, was opened to the public on June 1, 1912.",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.mbta.com/news/2020-05-20/reminder-year-long-green-line-closure-between-lechmere-and-north-stations-glx-and",
+          "title": "Reminder: Year-Long Green Line Closure between Lechmere and North Stations",
+          "publisher": "MBTA",
+          "published": "2020-05-20",
+          "locator": "press release",
+          "quote": "replaced with shuttle buses every day beginning at the start of service on Sunday, May 24",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.mbta.com/projects/capital-transformation/update/capital-transformation-programs-2022-year-review",
+          "title": "Capital Transformation Programs 2022 Year in Review",
+          "publisher": "MBTA",
+          "published": "2022-12-21",
+          "locator": "Lechmere Viaduct Rehabilitation section",
+          "quote": "Service between Science Park and Lechmere Stations resumed in March",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lechmere_Viaduct",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Canal_Street_incline",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "year": 1912,
+      "text": "Stadium station opens on October 26 for crowds at Harvard Stadium, in time for the Brown game.",
+      "record": "stadium",
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1912/10/26/subway-stadium-station-pthe-new-stadium/",
+          "title": "Subway Stadium Station: Especially Built for Use at Big Games",
+          "publisher": "The Harvard Crimson",
+          "published": "1912-10-26",
+          "locator": "web article",
+          "quote": "The new Stadium station will be open and in use today for about an hour before and after the Brown game",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://archive.org/details/fiftyyearsofunif00bost",
+          "title": "Fifty Years of Unified Transportation in Metropolitan Boston",
+          "publisher": "Boston Elevated Railway",
+          "published": "1938",
+          "locator": "Cambridge subway chapter",
+          "quote": "a loop track and Stadium Station, designed to facilitate handling of the crowds attending football games at the Harvard Stadium",
+          "kind": "operator history",
+          "checked": null,
+          "note": "Operator's own history, written later. Found by the research pass; the scanned text could not be opened on 2026-12-25 to re-check the quote."
+        }
+      ]
+    },
+    {
+      "year": 1922,
+      "text": "Lechmere transfer station opens on July 10.",
+      "record": "lechmere-1922",
+      "sources": [
+        {
+          "url": "https://archive.org/details/fiftyyearsofunif00bost",
+          "title": "Fifty Years of Unified Transportation in Metropolitan Boston",
+          "publisher": "Boston Elevated Railway",
+          "published": "1938",
+          "locator": "Table of rapid transit facilities with dates opened",
+          "quote": "East Cambridge Viaduct ... Lechmere Sq. Station ... July 10, 1922",
+          "kind": "operator history",
+          "checked": null,
+          "note": "Operator's own history, written later. Found by the research pass; the scanned text could not be opened on 2026-12-25 to re-check the quote."
+        },
+        {
+          "url": "https://www.mbta.com/news/2020-05-20/reminder-year-long-green-line-closure-between-lechmere-and-north-stations-glx-and",
+          "title": "Reminder: Year-Long Green Line Closure between Lechmere and North Stations",
+          "publisher": "MBTA",
+          "published": "2020-05-20",
+          "locator": "press release",
+          "quote": "GLX crews will remove the existing Lechmere Station, reconstructing a brand new Lechmere in a new location in Cambridge.",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lechmere_station",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "year": 1979,
+      "text": "The Red Line reaches temporary Harvard/Brattle station during Northwest Extension work.",
+      "record": "harvard-brattle",
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1980/8/15/subway-line-extension-brings-changes-to/",
+          "title": "Subway Line Extension Brings Changes to Square",
+          "publisher": "The Harvard Crimson",
+          "published": "1980-08-15",
+          "locator": "web article",
+          "quote": "the \"T\" has built a temporary station (Harvard/Brattle), which will close once the new station in the Square is completed",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1983/9/15/a-new-look-pbhbarvard-square-became/",
+          "title": "A New Look",
+          "publisher": "The Harvard Crimson",
+          "published": "1983-09-15",
+          "locator": "web article",
+          "quote": "shut down the Harvard/Holyoke stations along Mass, Ave, and the Harvard/Brattle station near the K School",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "Places the closing on the weekend before the new station opened on September 6, 1983."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ],
+      "limits": "Primary sources confirm the station was in use by August 1980 and closed in September 1983. The 1979 opening rests on a secondary source."
+    },
+    {
+      "year": 1981,
+      "text": "The original Harvard station closes permanently on Jan 31 for demolition and a temporary Harvard-Holyoke station opens.",
+      "record": null,
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ],
+      "limits": "No primary source found for the January 31 date. The Crimson shows temporary stations in use from the summer of 1980."
+    },
+    {
+      "year": 1983,
+      "text": "The rebuilt Harvard station opens on September 6.",
+      "record": "harvard",
+      "sources": [
+        {
+          "url": "https://archive.org/details/firsttwentyfourt1912bost",
+          "title": "Eighteenth Annual Report of the Boston Transit Commission, year ending June 30, 1912",
+          "publisher": "Boston Transit Commission",
+          "published": "1912",
+          "locator": "Appendix A, Cambridge Main Street Subway, list of stations",
+          "quote": "Harvard (Mass. ave. and Harvard Sq. from Holyoke st. to Palmer st. and to Church st.)",
+          "kind": "primary",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1983/9/15/a-new-look-pbhbarvard-square-became/",
+          "title": "A New Look",
+          "publisher": "The Harvard Crimson",
+          "published": "1983-09-15",
+          "locator": "web article",
+          "quote": "The first train at the new station picked up passengers at 5:24 a.m. September 6",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://www.thecrimson.com/article/1980/9/8/the-red-line-will-the-mbtas/",
+          "title": "The Red Line: Will the MBTA's Troubles Never Cease?",
+          "publisher": "The Harvard Crimson",
+          "published": "1980-09-08",
+          "locator": "web article",
+          "quote": "The temporary station that sprouted opposite Belgian Fudge this summer will be used for passengers disembarking from trains outbound from Boston",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "year": 1984,
+      "text": "The Red Line is extended to Porter and Davis on Dec 8.",
+      "record": "northwest-extension-1984",
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1984/12/11/red-line-extends-to-somerville-pthere/",
+          "title": "Red Line Extends to Somerville: Porter, Davis Square Stations Open",
+          "publisher": "The Harvard Crimson",
+          "published": "1984-12-11",
+          "locator": "web article",
+          "quote": "ribbon-cutting ceremonies for the opening of the Massachusetts Bay Transit Authority's (MBTA) new Davis and Porter Square subway stations",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "Describes the openings 'last Saturday', which was December 8, 1984. The date is inferred; the article does not print it."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://thecrimson.com/article/1984/12/11/red-line-extends-to-somerville-pthere",
+          "publisher": "Harvard Crimson",
+          "published": "1984-12-11",
+          "kind": "news report",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "year": 1985,
+      "text": "Alewife opens on March 30.",
+      "record": "alewife",
+      "sources": [
+        {
+          "url": "https://www.thecrimson.com/article/1985/4/1/parade-hoopla-mark-charles-square-debut/",
+          "title": "Parade, Hoopla Mark Charles Square Debut",
+          "publisher": "The Harvard Crimson",
+          "published": "1985-04-01",
+          "locator": "web article",
+          "quote": "The Alewife Station began service Saturday, marking the end of the 3.2 mile, $574 million Red Line extension",
+          "kind": "contemporary newspaper",
+          "checked": "2026-12-25",
+          "note": "The Saturday before Monday, April 1, 1985 was March 30. The date is inferred."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Alewife_station",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "year": 1985,
+      "text": "Rush-hour Braintree trains are extended to Alewife on Dec 26 once the Alewife yard is complete.",
+      "record": null,
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ],
+      "limits": "Secondary source only. Check against a primary record."
+    },
+    {
+      "year": 2008,
+      "text": "On Oct 2 the state announces an agreement with CSX to buy the Framingham-Worcester tracks, the Grand Junction Branch and South Coast Rail lines.",
+      "record": null,
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Framingham/Worcester_Line",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ],
+      "limits": "Secondary source only. Check against a primary record."
+    },
+    {
+      "year": 2013,
+      "text": "A $255 million rehabilitation of the Longfellow Bridge begins in spring and requires Red Line weekend shutdowns; it finishes in May 2018.",
+      "record": null,
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        }
+      ],
+      "limits": "Secondary source only. Check against a primary record."
+    },
+    {
+      "year": 2020,
+      "text": "The old Lechmere station closes on May 24 for the Green Line Extension.",
+      "record": "lechmere-1922",
+      "sources": [
+        {
+          "url": "https://archive.org/details/fiftyyearsofunif00bost",
+          "title": "Fifty Years of Unified Transportation in Metropolitan Boston",
+          "publisher": "Boston Elevated Railway",
+          "published": "1938",
+          "locator": "Table of rapid transit facilities with dates opened",
+          "quote": "East Cambridge Viaduct ... Lechmere Sq. Station ... July 10, 1922",
+          "kind": "operator history",
+          "checked": null,
+          "note": "Operator's own history, written later. Found by the research pass; the scanned text could not be opened on 2026-12-25 to re-check the quote."
+        },
+        {
+          "url": "https://www.mbta.com/news/2020-05-20/reminder-year-long-green-line-closure-between-lechmere-and-north-stations-glx-and",
+          "title": "Reminder: Year-Long Green Line Closure between Lechmere and North Stations",
+          "publisher": "MBTA",
+          "published": "2020-05-20",
+          "locator": "press release",
+          "quote": "GLX crews will remove the existing Lechmere Station, reconstructing a brand new Lechmere in a new location in Cambridge.",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Green_Line_E_branch",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Lechmere_station",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://www.boston.com/news/local-news/2020/05/21/green-line-lechmere-closure-bus-lanes/",
+          "publisher": "Boston.com",
+          "published": "2020-05-21",
+          "kind": "news report",
+          "checked": null
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "text": "The relocated Lechmere station opens on March 21 with the Green Line Extension's Union Square branch.",
+      "record": "lechmere",
+      "sources": [
+        {
+          "url": "https://www.mbta.com/projects/green-line-extension-glx/update/green-line-extension-glx-union-square-branch-opens-march",
+          "title": "Green Line Extension (GLX) Union Square Branch Opens March 21",
+          "publisher": "MBTA",
+          "published": "2022-03-18",
+          "locator": "project update",
+          "quote": "The Union Square Branch of the Green Line Extension (GLX) will open for service on March 21, 2022.",
+          "kind": "operator notice",
+          "checked": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "text": "A Green Line Extension train derails near Lechmere on Oct 1, injuring seven people.",
+      "record": null,
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
+          "publisher": "Wikipedia",
+          "kind": "secondary",
+          "checked": null
+        },
+        {
+          "url": "https://www.nbcboston.com/news/local/green-line-train-derails-near-cambridge-mbta-station-injuries-reported/3506328/",
+          "publisher": "NBC Boston",
+          "published": "2024-10-01",
+          "kind": "news report",
+          "checked": null
+        }
+      ],
+      "limits": "Secondary source only. Check against a primary record."
+    }
+  ]
+}

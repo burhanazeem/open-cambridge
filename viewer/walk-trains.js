@@ -1,0 +1,370 @@
+// Live trains in the street view. Positions come from the MBTA V3 API, requested from the browser
+// every 15 seconds only while trains are shown (rail.js fetchLive). The MBTA reports one point per
+// train; each train is drawn with its cars laid behind that point along the nearest service shape
+// of its route in the direction reported (rail.js matchTrack), and glides between reports.
+//
+// What is drawn, and what is not:
+// - Trains appear where the line is open to view. data/rail-depth.json marks each shape vertex
+//   with its MassGIS grade; grade 7 (underground subway) is hidden unless X-ray is on. Without
+//   that file, the Red Line shows only where it crosses mapped water (the Longfellow Bridge).
+// - X-ray is a cutaway: the ground turns see-through and underground cars are drawn solid at an ESTIMATED
+//   depth: steps from platform to street in the MBTA pathways times an assumed riser, plus an
+//   assumed platform height, interpolated between stations. Not a survey or tunnel profile.
+// - The walk is a level plane. On elevated stretches (MassGIS grade 4) cars ride at an ESTIMATED
+//   height from the same stair counts, on a plain schematic deck; the bridge and viaduct themselves
+//   are not modeled. Everywhere else trains sit on the ground plane.
+// - Car lengths, widths, heights and colors are rounded public figures for each fleet, built
+//   from boxes. No photographs, logos or numbers. Cars follow the service shape, which is a
+//   drawing aid rather than a surveyed track.
+import * as T from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { measure, along, fetchLive, matchTrack, LIVE_EVERY_MS, LIVE_STALE_MS } from "./rail.js";
+
+// Feet, from Railwayback's fleet records (railwayback.com, data/fleet.json): red-4-crrc 21.28 x 3.05 m,
+// green-type9 21.95 x 2.64 m, cr-btc4d-rotem coach 25.91 x 3.05 m, cr-hsp46 locomotive 21.64 x 3.05 x 4.69 m,
+// with each fleet's body and stripe colors. "tall" scales the standard car profile (see carGeometry).
+const FT = 3.28084;
+export const CONSISTS = {
+  Red: { cars: 6, length: 21.28 * FT, width: 3.05 * FT, body: "#C4C8CC", stripe: "#DA291C", tall: 1 },
+  "Green-D": { cars: 2, length: 21.95 * FT, width: 2.64 * FT, body: "#F2F2F0", stripe: "#00843D", tall: 1.12, pantograph: true },
+  "Green-E": { cars: 2, length: 21.95 * FT, width: 2.64 * FT, body: "#F2F2F0", stripe: "#00843D", tall: 1.12, pantograph: true },
+  "CR-Fitchburg": { cars: 6, length: 25.91 * FT, width: 3.05 * FT, body: "#C4C8CC", stripe: "#80276C", tall: 1.33,
+    lead: { length: 21.64 * FT, body: "#80276C", stripe: "#FFD100", tall: 1.36 } },
+  "CR-Lowell": { cars: 6, length: 25.91 * FT, width: 3.05 * FT, body: "#C4C8CC", stripe: "#80276C", tall: 1.33,
+    lead: { length: 21.64 * FT, body: "#80276C", stripe: "#FFD100", tall: 1.36 } },
+};
+const GAP = 3, RANGE = 2600, MAX = 220;
+
+export function inWater(e, n, water) {
+  const x = e * 10, y = n * 10;
+  for (const polygon of water) {
+    let hit = false;
+    for (const ring of polygon)
+      for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+        const xi = ring[i], yi = ring[i + 1], xj = ring[j], yj = ring[j + 1];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+      }
+    if (hit) return true;
+  }
+  return false;
+}
+
+// Car centers and headings for a train whose head is at distance d along a shape.
+export function carsAt(line, cum, d, spec) {
+  const out = [];
+  let back = 0;
+  for (let i = 0; i < spec.cars + (spec.lead ? 1 : 0); i++) {
+    const length = spec.lead && i === 0 ? spec.lead.length : spec.length;
+    const front = d - back, rear = front - length;
+    back += length + GAP;
+    if (rear < 0) break;
+    const a = along(line, cum, front), b = along(line, cum, rear);
+    out.push({ center: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], heading: Math.atan2(a[0] - b[0], a[1] - b[1]),
+      length, mid: front - length / 2, lead: Boolean(spec.lead) && i === 0 });
+  }
+  return out;
+}
+
+// Rotation about the vertical axis that turns a box's local +z toward a heading measured
+// clockwise from north. The scene's z axis points south, so +z turned by theta faces
+// (east sin theta, south cos theta), and north-facing needs theta = pi - heading.
+export const yawFor = heading => Math.PI - heading;
+
+
+// One car in feet, built the way Railwayback draws its trains (railwayback.com, app.js emitTrain):
+// stacked slabs along the car (underframe, body, line-color stripe, glass band, roof) in units of
+// u = width / 3, an end tapered to a nose where the car leads or trails the train, body-colored window
+// pillars, and a pantograph box on light rail cars. Rails at y = 0, length along local +z (front).
+// variant: "car", "head" (nose at +z), "tail" (nose at -z), "single" (both) or "loco".
+const GLASS = "#18212c", ROOF = "#d6dae0", UNDER = "#282c34", PANTO = "#3a3f47";
+export function carGeometry(spec, variant = "car") {
+  const loco = variant === "loco", look = loco ? { ...spec, ...spec.lead } : spec;
+  const L = look.length, W = spec.width, u = (W / 3) * (look.tall || 1);
+  const z = a => a * u, parts = [], color = new T.Color();
+  const front = variant === "head" || variant === "single" || loco, back = variant === "tail" || variant === "single";
+  const taper = Math.min(W * 0.55, L * 0.2) / L;
+  // Footprint samples, front (q = 0) to back (q = 1), with Railwayback's nose taper.
+  const samples = [...(front ? [[0, 0.6], [taper, 1]] : [[0, 1]]), [1 / 3, 1], [2 / 3, 1],
+    ...(back ? [[1 - taper, 1], [1, 0.6]] : [[1, 1]])];
+  const tint = (geometry, hex) => {
+    const n = geometry.attributes.position.count, c = new Float32Array(n * 3);
+    color.set(hex);
+    for (let i = 0; i < n; i++) c.set([color.r, color.g, color.b], i * 3);
+    geometry.setAttribute("color", new T.BufferAttribute(c, 3));
+    parts.push(geometry.index ? geometry.toNonIndexed() : geometry);
+  };
+  // A slab between heights z0 and z1 over the part of the footprint from q0 to q1.
+  const slab = (q0, q1, shrink, z0, z1, hex) => {
+    const widthAt = qq => {
+      for (let i = 1; i < samples.length; i++)
+        if (qq <= samples[i][0]) {
+          const [qa, wa] = samples[i - 1], [qb, wb] = samples[i];
+          return wa + (wb - wa) * (qq - qa) / (qb - qa || 1);
+        }
+      return samples.at(-1)[1];
+    };
+    const pts = samples.filter(([q]) => q > q0 + 1e-9 && q < q1 - 1e-9);
+    pts.unshift([q0, widthAt(q0)]);
+    pts.push([q1, widthAt(q1)]);
+    const shape = new T.Shape();
+    const left = pts.map(([q, w]) => [(W / 2) * shrink * w, L / 2 - q * L]);
+    const right = pts.map(([q, w]) => [-(W / 2) * shrink * w, L / 2 - q * L]).reverse();
+    [...left, ...right].forEach(([x, along], i) => (i ? shape.lineTo(x, -along) : shape.moveTo(x, -along)));
+    const g = new T.ExtrudeGeometry(shape, { depth: z1 - z0, bevelEnabled: false });
+    g.rotateX(-Math.PI / 2);
+    g.translate(0, z0, 0);
+    tint(g, hex);
+  };
+  slab(0, 1, 0.82, z(0.25), z(0.95), UNDER);
+  if (loco) {
+    slab(0, 1, 1, z(0.95), z(3.1), look.body);
+    slab(0, 1, 1.01, z(2.0), z(2.35), look.stripe);
+    slab(0, 1, 0.9, z(3.1), z(3.45), ROOF);
+    slab(0.02, 0.16, 1.01, z(2.45), z(2.95), GLASS);   // cab windows
+  } else {
+    slab(0, 1, 1, z(0.95), z(2.05), look.body);
+    slab(0, 1, 1.01, z(2.05), z(2.4), look.stripe);
+    slab(0, 1, 0.985, z(2.4), z(3.15), GLASS);
+    slab(0, 1, 0.92, z(3.15), z(3.5), ROOF);
+    const n = Math.max(3, Math.min(8, Math.round(L / FT / 4.5)));
+    for (let k = 1; k < n; k++) slab(k / n - 0.015, k / n + 0.015, 1.0, z(2.4), z(3.15), look.body);
+    if (spec.pantograph) slab(0.42, 0.58, 0.45, z(3.5), z(3.95), PANTO);
+  }
+  const merged = mergeGeometries(parts);
+  merged.computeVertexNormals();
+  return merged;
+}
+
+// Value of a per-vertex series at distance d along a measured line, interpolated.
+export function seriesAt(values, cum, d) {
+  if (d <= 0) return values[0];
+  if (d >= cum.at(-1)) return values.at(-1);
+  let k = 1;
+  while (cum[k] < d) k++;
+  const a = values[k - 1], b = values[k];
+  if (a == null || b == null) return a ?? b;
+  return a + (b - a) * (d - cum[k - 1]) / (cum[k] - cum[k - 1] || 1);
+}
+
+export async function walkTrains(scene, water) {
+  const [response, depthResponse, fleetResponse] = await Promise.all([fetch("data/service-shapes.json"),
+    fetch("data/rail-depth.json").catch(() => null), fetch("data/train-fleet.json").catch(() => null)]);
+  if (!response.ok) throw Error("Missing timetable data");
+  const data = await response.json();
+  const depthData = depthResponse?.ok ? await depthResponse.json() : null;
+  const fleet = fleetResponse?.ok ? await fleetResponse.json() : null;
+  const byId = new Map((depthData?.shapes || []).map(s => [s.id, s]));
+  const shapes = data.shapes.map(s => ({ route: s.route, direction: s.direction, line: s.line, cum: measure(s.line),
+    depth: byId.get(s.id) }));
+  // Underground stretches: MassGIS grade 7 where known; otherwise Red Line away from mapped water.
+  const under = data.shapes.map((s, i) => {
+    const known = shapes[i].depth?.grade;
+    if (known) return known.map(g => g === 7);
+    return s.line.map(([e, n]) => s.route === "Red" && !inWater(e, n, water));
+  });
+  const undergroundAt = (i, d) => {
+    const { cum } = shapes[i];
+    let k = cum.findIndex(c => c >= d);
+    if (k < 0) k = cum.length - 1;
+    return under[i][k] || under[i][Math.max(0, k - 1)];
+  };
+  const heightAt = (i, d) => {
+    const h = shapes[i].depth?.height_ft;
+    return h ? Math.max(0, seriesAt(h, shapes[i].cum, d) ?? 0) : 0;
+  };
+  const depthAt = (i, d) => {
+    const z = shapes[i].depth?.depth_ft;
+    return z ? seriesAt(z, shapes[i].cum, d) ?? null : null;
+  };
+
+  const group = new T.Group();
+  group.name = "Scheduled trains";
+  const PER = 90;
+  const solidMaterial = new T.MeshLambertMaterial({ vertexColors: true });
+  // Underground cars use the same solid material at their estimated depth. X-ray works as a cutaway:
+  // the street view makes the ground see-through (walk.js xrayGround), so buildings still hide a train
+  // behind them and nothing is drawn through a building.
+  // A slight glow keeps them readable in the shadow and haze below the street.
+  const ghostMaterial = new T.MeshLambertMaterial({ vertexColors: true, emissive: "#5a5f66", fog: false });
+  const kinds = new Map();
+  function kind(route, variant) {
+    const key = route + ":" + variant;
+    if (!kinds.has(key)) {
+      const geometry = carGeometry(CONSISTS[route], variant);
+      const solid = new T.InstancedMesh(geometry, solidMaterial, PER), ghost = new T.InstancedMesh(geometry, ghostMaterial, PER);
+      for (const mesh of [solid, ghost]) {
+        mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+        mesh.frustumCulled = false;
+        mesh.count = 0;
+        mesh.userData.cars = [];
+        group.add(mesh);
+      }
+      kinds.set(key, { solid, ghost, n: 0, g: 0 });
+    }
+    return kinds.get(key);
+  }
+  // A thin line from the street down to each underground car, so depth reads at a glance.
+  const box = new T.BoxGeometry(1, 1, 1);
+  const stems = new T.InstancedMesh(box, new T.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.6,
+    depthWrite: false }), MAX);
+  stems.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  stems.frustumCulled = false;
+  group.add(stems);
+  // Tunnel lines at the estimated depth, shown with X-ray only.
+  const tunnelPoints = [];
+  data.shapes.forEach((s, i) => {
+    const z = shapes[i].depth?.depth_ft;
+    if (!z) return;
+    for (let k = 1; k < s.line.length; k++) {
+      if (!under[i][k] || !under[i][k - 1] || z[k] == null || z[k - 1] == null) continue;
+      const [a, b] = s.line[k - 1], [c, d] = s.line[k];
+      tunnelPoints.push(a, -z[k - 1], -b, c, -z[k], -d);
+    }
+  });
+  const tunnelGeometry = new T.BufferGeometry();
+  tunnelGeometry.setAttribute("position", new T.Float32BufferAttribute(tunnelPoints, 3));
+  const tunnels = new T.LineSegments(tunnelGeometry, new T.LineBasicMaterial({ color: "#da291c", transparent: true,
+    opacity: 0.6, depthWrite: false }));
+  tunnels.visible = false;
+  group.add(tunnels);
+  // Earth below the cutaway, beneath the deepest tunnel, so underground cars stand out.
+  const earth = new T.Mesh(new T.PlaneGeometry(30000, 30000), new T.MeshBasicMaterial({ color: "#3a3129", fog: false }));
+  earth.rotation.x = -Math.PI / 2;
+  earth.position.y = -150;
+  earth.visible = false;
+  group.add(earth);
+  let xray = false;
+  // Along the stretches open to view: a ballast strip at street level, and on elevated stretches
+  // (MassGIS grade 4) a plain deck on posts at the estimated height. Schematic: neither the bridge nor
+  // the viaduct is modeled, only where the rails run and roughly how high.
+  const strip = [], deckParts = [];
+  data.shapes.forEach((s, i) => {
+    const h = shapes[i].depth?.height_ft;
+    let sincePost = 0;
+    for (let k = 1; k < s.line.length; k++) {
+      if (under[i][k] || under[i][k - 1]) continue;
+      const [a, b] = s.line[k - 1], [c, d] = s.line[k], len = Math.hypot(c - a, d - b) || 1;
+      const lift = h ? ((h[k - 1] || 0) + (h[k] || 0)) / 2 : 0;
+      if (lift > 1) {
+        const slab = new T.BoxGeometry(15, 2.5, len + 0.5);
+        slab.rotateY(yawFor(Math.atan2(c - a, d - b)));
+        slab.translate((a + c) / 2, lift - 1.25, -(b + d) / 2);
+        deckParts.push(slab.toNonIndexed());
+        for (sincePost += len; sincePost > 110; sincePost -= 110) {
+          const t = 1 - (sincePost - 110) / len, post = new T.BoxGeometry(2.2, lift - 2.5, 2.2);
+          post.translate(a + (c - a) * t, (lift - 2.5) / 2, -(b + (d - b) * t));
+          deckParts.push(post.toNonIndexed());
+        }
+        continue;
+      }
+      const nx = (-(d - b) / len) * 5.5, ny = ((c - a) / len) * 5.5;
+      strip.push(a + nx, 0.95, -(b + ny), a - nx, 0.95, -(b - ny), c + nx, 0.95, -(d + ny),
+        a - nx, 0.95, -(b - ny), c - nx, 0.95, -(d - ny), c + nx, 0.95, -(d + ny));
+    }
+  });
+  const ballast = new T.BufferGeometry();
+  ballast.setAttribute("position", new T.Float32BufferAttribute(strip, 3));
+  ballast.computeVertexNormals();
+  const bed = new T.Mesh(ballast, new T.MeshLambertMaterial({ color: "#6f675d", side: T.DoubleSide }));
+  bed.renderOrder = -1;
+  group.add(bed);
+  if (deckParts.length) {
+    const deck = new T.Mesh(mergeGeometries(deckParts), new T.MeshLambertMaterial({ color: "#9a9890" }));
+    deck.name = "Schematic elevated deck";
+    group.add(deck);
+  }
+  group.visible = false;
+  scene.add(group);
+
+  const m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), sc = new T.Vector3();
+  let count = 0, ghostCount = 0;
+
+  function place(mesh, i, [e, n], yaw, y, size = [1, 1, 1]) {
+    q.setFromAxisAngle(up, yaw);
+    m.compose(v.set(e, y, -n), q, sc.set(size[0], size[1], size[2]));
+    mesh.setMatrixAt(i, m);
+  }
+
+  // Place every scheduled train near (x, y) at service second s. Returns how many are in range.
+  // Live positions: polled only while visible. Each train keeps the distance it is drawn at, which
+  // eases toward the latest report so trains glide rather than jump every 15 seconds.
+  let vehicles = [], timer = 0, retrieved = 0, error = null;
+  const drawn = new Map();
+  async function poll() {
+    clearTimeout(timer);
+    if (!group.visible) return;
+    try {
+      vehicles = await fetchLive();
+      retrieved = Date.now();
+      error = null;
+    } catch (e) {
+      error = e.message || "unavailable";
+    }
+    timer = setTimeout(poll, LIVE_EVERY_MS);
+  }
+  let last = performance.now();
+  // Place every reported train near (x, y). Returns how many are in range.
+  function update(x, y) {
+    const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
+    last = now;
+    count = ghostCount = 0;
+    for (const k of kinds.values()) { k.n = k.g = 0; k.solid.userData.cars.length = k.ghost.userData.cars.length = 0; }
+    let near = 0;
+    for (const vehicle of vehicles) {
+      if (Math.hypot(vehicle.at[0] - x, vehicle.at[1] - y) > RANGE) continue;
+      const spec = CONSISTS[vehicle.route], match = spec && matchTrack(vehicle, shapes);
+      if (!match) continue;
+      const shape = shapes[match.index];
+      let shown = drawn.get(vehicle.id);
+      if (!shown || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500) shown = { index: match.index, d: match.d };
+      shown.d += Math.sign(match.d - shown.d) * Math.min(Math.abs(match.d - shown.d), 90 * dt);
+      drawn.set(vehicle.id, shown);
+      const stale = !vehicle.measured || retrieved - vehicle.measured > LIVE_STALE_MS;
+      const cars = carsAt(shape.line, shape.cum, shown.d, spec), final = spec.cars + (spec.lead ? 1 : 0) - 1;
+      cars.forEach((car, i) => {
+        const variant = car.lead ? "loco" : final === 0 ? "single" : i === 0 ? "head" : i === final ? "tail" : "car";
+        const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead, stale };
+        if (undergroundAt(match.index, car.mid)) {
+          const z = depthAt(match.index, car.mid);
+          if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
+          place(stems, ghostCount++, car.center, yawFor(car.heading), -z / 2 + 0.5, [0.7, z, 0.7]);
+          place(k.ghost, k.g++, car.center, yawFor(car.heading), -z);
+          k.ghost.userData.cars.push({ ...info, depth: z });
+          return;
+        }
+        if (k.n >= PER) return;
+        const lift = heightAt(match.index, car.mid);
+        place(k.solid, k.n++, car.center, yawFor(car.heading), lift);
+        k.solid.userData.cars.push(lift > 1 ? { ...info, height: lift } : info);
+        count++;
+      });
+      near++;
+    }
+    for (const k of kinds.values()) {
+      k.solid.count = k.n;
+      k.ghost.count = k.g;
+      k.solid.instanceMatrix.needsUpdate = k.ghost.instanceMatrix.needsUpdate = true;
+    }
+    stems.count = ghostCount;
+    stems.instanceMatrix.needsUpdate = true;
+    return near;
+  }
+
+  // The car under a ray, for hover and click: { trip, route, car, of, lead, depth? }.
+  function pick(raycaster) {
+    const meshes = [...kinds.values()].flatMap(k => xray ? [k.solid, k.ghost] : [k.solid]).filter(mesh => mesh.count);
+    const hit = raycaster.intersectObjects(meshes, false)[0];
+    return hit ? hit.object.userData.cars[hit.instanceId] || null : null;
+  }
+
+  return {
+    group, update, pick, data, fleet, depth: depthData,
+    get retrieved() { return retrieved; },
+    get error() { return error; },
+    set visible(on) { group.visible = on; if (on) poll(); else clearTimeout(timer); },
+    get visible() { return group.visible; },
+    set xray(on) { xray = on; tunnels.visible = earth.visible = on; },
+    get xray() { return xray; },
+    get count() { return count + ghostCount; },
+  };
+}

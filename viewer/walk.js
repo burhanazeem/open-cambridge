@@ -19,6 +19,8 @@ import { houses, ensureTiles, hasModel } from "./houses.js";
 import { greenery } from "./green.js";
 import { addPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
+import { walkTrains } from "./walk-trains.js";
+import { trainCard } from "./rail.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
   mini = $("mini"),
@@ -97,6 +99,73 @@ let anchor = [Infinity, Infinity],
   lastUI = 0,
   shownMap;
 const at = () => nav.sample(pos);
+// Live trains (viewer/walk-trains.js). Loaded the first time the option is turned on.
+let trains = null,
+  trainsLoading = null,
+  trainWait = 0,
+  trainCount = 0;
+// The card for the train car under the pointer, as on the parcel map (viewer/rail.js trainCard).
+function trainAt(x, y) {
+  if (!trains?.visible || localView) return null;
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  return trains.pick(ray);
+}
+function showTrainCard(info, x, y) {
+  const tip = $("trainTip");
+  if (!info) return void (tip.hidden = true);
+  const route = trains.data.routes.find((r) => r.id === info.route);
+  const card = trainCard({ fleet: trains.fleet, vehicle: info.vehicle, routeName: route?.name || info.route, car: info,
+    drawnOnTrack: true,
+    where: info.depth != null ? "Underground, about " + Math.round(info.depth) + " ft below the street (estimated from MBTA stair counts, not surveyed)."
+      : info.height != null ? "Elevated, about " + Math.round(info.height) + " ft above the street (estimated from MBTA stair counts; the structure is drawn schematically)." : "" });
+  tip.replaceChildren();
+  const title = document.createElement("strong");
+  title.textContent = card.title;
+  tip.append(title);
+  for (const line of card.lines) {
+    const p = document.createElement("p");
+    p.textContent = line;
+    tip.append(p);
+  }
+  tip.hidden = false;
+  tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.min(y + 14, innerHeight - tip.offsetHeight - 8) + "px";
+}
+// X-ray cutaway: see-through copies of the ground materials, so underground trains show below the
+// street while buildings keep hiding what is behind them. Ground materials are shared with buildings,
+// so each mesh gets its own copy, and the original comes back when X-ray turns off.
+function xrayGround(on, g = ground) {
+  g?.traverse((o) => {
+    if (!o.isMesh) return;
+    if (on && !o.userData.solidMaterial) {
+      o.userData.solidMaterial = o.material;
+      const see = (m) => Object.assign(m.clone(), { transparent: true, opacity: 0.16, depthWrite: false });
+      o.material = Array.isArray(o.material) ? o.material.map(see) : see(o.material);
+    } else if (!on && o.userData.solidMaterial) {
+      for (const m of [o.material].flat()) m.dispose();
+      o.material = o.userData.solidMaterial;
+      delete o.userData.solidMaterial;
+    }
+  });
+  dirty = true;
+}
+async function showTrains(on) {
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("trains", "1");
+  else url.searchParams.delete("trains");
+  history.replaceState(null, "", url);
+  if (on) {
+    trainsLoading ??= walkTrains(city, water);
+    trains = await trainsLoading;
+    trains.xray = $("xray").checked;
+    xrayGround($("xray").checked);
+    const s = at();
+    trainCount = trains.update(s.x, s.y);
+  }
+  if (trains) trains.visible = on;
+  if (!on) xrayGround(false);
+  dirty = true;
+}
 function setup() {
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
@@ -217,6 +286,7 @@ async function loadBlock(force = false) {
   trees.visible = !state.roof;
   ids = pilot;
   city.add(g, h, t);
+  if (trains?.visible && trains.xray) xrayGround(true, g);
   anchor = [x, y];
   building = false;
   shadowAt(x, y);
@@ -613,6 +683,12 @@ function frame() {
     held.has("ArrowUp") || held.has("w") ? 1 : held.has("ArrowDown") || held.has("s") ? -1 : 0;
   if (drive || state.auto)
     step(dt * walkRate(state, drive));
+  if (trains?.visible && !localView && (trainWait += dt) > 0.1) {
+    trainWait = 0;
+    const s = at(), n = trains.update(s.x, s.y);
+    if (n || trainCount) dirty = true;
+    trainCount = n;
+  }
   if (dirty) draw();
   requestAnimationFrame(frame);
 }
@@ -1066,8 +1142,15 @@ function controls() {
     canvas.setPointerCapture(e.pointerId);
     pointer = [e.clientX, e.clientY, state.yaw, state.roof ? state.angle : state.tilt];
   };
+  let hoverWait = 0;
   canvas.onpointermove = (e) => {
-    if (!pointer) return;
+    if (!pointer) {
+      if (e.pointerType === "mouse" && trains?.visible && performance.now() - hoverWait > 80) {
+        hoverWait = performance.now();
+        showTrainCard(trainAt(e.clientX, e.clientY), e.clientX, e.clientY);
+      }
+      return;
+    }
     const dx = e.clientX - pointer[0],
       dy = e.clientY - pointer[1];
     state.yaw = pointer[2] - dx * 0.005;
@@ -1078,7 +1161,12 @@ function controls() {
   canvas.onpointerup = (e) => {
     if (pointer && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
-      pick(e.clientX, e.clientY);
+      const car = trainAt(e.clientX, e.clientY);
+      if (car) showTrainCard(car, e.clientX, e.clientY);
+      else {
+        $("trainTip").hidden = true;
+        pick(e.clientX, e.clientY);
+      }
     }
     pointer = null;
   };
@@ -1217,6 +1305,28 @@ function controls() {
   }
   showPace();
   $("faster").onclick = () => setPace(faster(state.pace));
+  $("trains").checked = new URLSearchParams(location.search).get("trains") === "1";
+  $("trains").onchange = (e) =>
+    showTrains(e.target.checked).catch((err) => {
+      console.error(err);
+      e.target.checked = false;
+      notice("Live trains could not load.");
+    });
+  $("xray").checked = new URLSearchParams(location.search).get("xray") === "1";
+  $("xray").onchange = async (e) => {
+    const url = new URL(location.href);
+    if (e.target.checked) url.searchParams.set("xray", "1");
+    else url.searchParams.delete("xray");
+    history.replaceState(null, "", url);
+    if (e.target.checked && !$("trains").checked) {
+      $("trains").checked = true;
+      await $("trains").onchange({ target: $("trains") });
+    }
+    if (trains) trains.xray = e.target.checked;
+    xrayGround(e.target.checked && $("trains").checked);
+    dirty = true;
+  };
+  if ($("trains").checked) $("trains").onchange({ target: $("trains") });
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;

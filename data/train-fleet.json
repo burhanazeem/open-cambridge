@@ -1,0 +1,652 @@
+{
+ "schema_version": 1,
+ "layer": "train-fleet",
+ "checked": "2026-12-25",
+ "compiled_from": "Railwayback fleet records (railwayback.com, data/fleet.json, December 2026), limited to MBTA Red Line, Green Line and commuter rail classes in service or being retired. Each record keeps its own sources. Some cite an unofficial enthusiast roster, and say so.",
+ "meaning": "numbers are car-number ranges in service. A live MBTA vehicle label (the lead car number) falls in one range. The timetable does not say which cars a scheduled trip uses.",
+ "classes": [
+  {
+   "id": "red-1-pullman",
+   "name": "Red Line #1 (\"Silverbirds\")",
+   "kind": "rapid transit car",
+   "routes": [
+    "Red"
+   ],
+   "builder": "Pullman-Standard",
+   "builtYears": "1969–1970",
+   "inServiceSince": 1969,
+   "lengthFt": "69 ft 6 in",
+   "widthFt": "10 ft 2 in (122 in)",
+   "seats": 63,
+   "power": "Third rail, 600 V DC",
+   "consist": "Married pairs; run in 6-car trains (4-car sets also used)",
+   "carbody": "Aluminum",
+   "status": "being retired",
+   "numbers": [
+    [
+     1500,
+     1523
+    ],
+    [
+     1600,
+     1651
+    ]
+   ],
+   "facts": [
+    "Built 1969–70, these are the oldest heavy-rail cars still carrying MBTA riders in 2026: 18 of 76 remain active.",
+    "The CRRC #4 order was originally sized to replace this fleet; delivery delays have kept the survivors running."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "red-2-utdc",
+   "name": "Red Line #2",
+   "kind": "rapid transit car",
+   "routes": [
+    "Red"
+   ],
+   "builder": "UTDC (Urban Transportation Development Corporation)",
+   "builtYears": "1987–1989",
+   "inServiceSince": 1988,
+   "widthFt": "10 ft (120 in)",
+   "seats": 62,
+   "power": "Third rail, 600 V DC",
+   "consist": "Built as single units with one cab, operated as pairs; 6-car trains",
+   "carbody": "Aluminum",
+   "status": "active",
+   "numbers": [
+    [
+     1700,
+     1757
+    ]
+   ],
+   "facts": [
+    "Uses the same DC traction motors and Westinghouse controls as the #1 cars, so the two fleets can run coupled together.",
+    "Has headlights on the non-cab end as well as the cab end."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "red-3-bombardier",
+   "name": "Red Line #3",
+   "kind": "rapid transit car",
+   "routes": [
+    "Red"
+   ],
+   "builder": "Bombardier (assembled in Barre, Vermont)",
+   "builtYears": "1993–1994",
+   "inServiceSince": 1993,
+   "lengthFt": "69 ft 6 in",
+   "widthFt": "10 ft (120 in)",
+   "seats": 50,
+   "power": "Third rail, 600 V DC",
+   "consist": "Married pairs, 6-car trains; cannot couple with #1/#2 cars",
+   "carbody": "Stainless steel",
+   "status": "active",
+   "numbers": [
+    [
+     1800,
+     1885
+    ]
+   ],
+   "facts": [
+    "Their arrival in 1994 retired the last 1963 Pullman 01400-series cars.",
+    "Cars 1802–1803 ran seatless as \"Big Red\" standing-room cars from 2008; seats were reinstalled by 2012."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "red-4-crrc",
+   "name": "Red Line #4 (CRRC)",
+   "kind": "rapid transit car",
+   "routes": [
+    "Red"
+   ],
+   "builder": "CRRC MA (CRRC Massachusetts), Springfield MA final assembly; shells from Changchun, China",
+   "builtYears": "2019–present (completion now expected after 2027)",
+   "inServiceSince": 2020,
+   "lengthFt": "69 ft 9.75 in",
+   "widthFt": "10 ft (120 in)",
+   "seats": 32,
+   "power": "Third rail, 600 V DC",
+   "consist": "A-car (cab) + B-car (no cab) married pairs; 6-car trains",
+   "carbody": "Stainless steel",
+   "status": "active",
+   "numbers": [
+    [
+     1900,
+     1967
+    ],
+    [
+     1976,
+     1977
+    ]
+   ],
+   "facts": [
+    "Built at CRRC's Springfield, MA plant on the former New England Westinghouse site; final assembly in Massachusetts was a contract requirement.",
+    "As of December 2026 only 70 of 252 cars have been delivered: customs holds on car shells and supply problems pushed completion past 2027."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Red_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://www.masstransitmag.com/rail/vehicles/article/21037765/crrc-debuts-new-orange-line-rail-cars",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "green-type7",
+   "name": "Type 7",
+   "kind": "light rail vehicle",
+   "routes": [
+    "Green-B",
+    "Green-C",
+    "Green-D",
+    "Green-E"
+   ],
+   "builder": "Kinki Sharyo (Osaka, Japan)",
+   "builtYears": "1986–1988",
+   "inServiceSince": 1986,
+   "lengthFt": "74 ft 0 in",
+   "widthFt": "8 ft 8 in (104 in)",
+   "seats": 46,
+   "power": "Overhead line, 600 V DC (pantograph)",
+   "consist": "Runs coupled with a Type 8 in 2-car trains",
+   "status": "being retired",
+   "numbers": [
+    [
+     3600,
+     3699
+    ]
+   ],
+   "facts": [
+    "First rail vehicles Kinki Sharyo built for an American transit agency.",
+    "Since 1999 they run coupled to Type 8s; after a February 2025 crash the state DPU questioned their crashworthiness."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Kinki_Sharyo_Type_7",
+    "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "green-type7-3700",
+   "name": "Type 7 (3700 series)",
+   "kind": "light rail vehicle",
+   "routes": [
+    "Green-B",
+    "Green-C",
+    "Green-D",
+    "Green-E"
+   ],
+   "builder": "Kinki Sharyo (Osaka, Japan)",
+   "inServiceSince": 1997,
+   "lengthFt": "74 ft 0 in",
+   "widthFt": "8 ft 8 in (104 in)",
+   "seats": 46,
+   "power": "Overhead line, 600 V DC (pantograph)",
+   "consist": "Runs coupled with a Type 8 in 2-car trains",
+   "status": "being retired",
+   "numbers": [
+    [
+     3700,
+     3719
+    ]
+   ],
+   "facts": [
+    "A follow-on batch ordered in 1995 when the Type 8 program was late.",
+    "Uses Adtranz electrical gear instead of the original Westinghouse equipment."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Kinki_Sharyo_Type_7",
+    "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "green-type8",
+   "name": "Type 8",
+   "kind": "light rail vehicle",
+   "routes": [
+    "Green-B",
+    "Green-C",
+    "Green-D",
+    "Green-E"
+   ],
+   "builder": "Breda / AnsaldoBreda (Italy)",
+   "builtYears": "1998–2007",
+   "inServiceSince": 1999,
+   "lengthFt": "74 ft 0 in",
+   "widthFt": "8 ft 8 in (104 in)",
+   "seats": 44,
+   "power": "Overhead line, 600 V DC (pantograph)",
+   "consist": "Leads 2-car trains coupled with a Type 7",
+   "status": "being retired",
+   "numbers": [
+    [
+     3800,
+     3894
+    ]
+   ],
+   "facts": [
+    "The Green Line's first low-floor cars, needed for accessible boarding.",
+    "Pulled from service several times for braking and derailment problems; could not run on the D branch until its track was rebuilt in 2007."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_AnsaldoBreda_Type_8",
+    "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "green-type9",
+   "name": "Type 9",
+   "kind": "light rail vehicle",
+   "routes": [
+    "Green-B",
+    "Green-C",
+    "Green-D",
+    "Green-E"
+   ],
+   "builder": "CAF USA (assembled in Elmira, NY; shells from Spain)",
+   "builtYears": "2017–2019",
+   "inServiceSince": 2018,
+   "lengthFt": "72 ft 0 in",
+   "widthFt": "104 in",
+   "seats": 44,
+   "power": "Overhead line, 600 V DC (pantograph)",
+   "consist": "1- or 2-car trains of Type 9s only",
+   "status": "active",
+   "numbers": [
+    [
+     3900,
+     3923
+    ]
+   ],
+   "facts": [
+    "First US light rail vehicles built with crash energy management (crumple zones).",
+    "Bought for the Green Line Extension to Union Square and Medford/Tufts, for $118 million ($4.92M per car)."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_CAF_USA_Type_9",
+    "https://en.wikipedia.org/wiki/Green_Line_(MBTA)",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "cr-ctc4-kawasaki",
+   "name": "Kawasaki bilevel cab car (CTC-4)",
+   "kind": "cab car",
+   "routes": [
+    "CR"
+   ],
+   "builder": "Kawasaki",
+   "builtYears": "1990–1991",
+   "inServiceSince": 1990,
+   "lengthFt": "85 ft",
+   "widthFt": "10 ft (120 in)",
+   "seats": 175,
+   "power": "None (unpowered; head-end power from locomotive)",
+   "status": "active",
+   "numbers": [
+    [
+     1700,
+     1724
+    ]
+   ],
+   "facts": [
+    "The MBTA's first bilevel coaches.",
+    "Operator's cab at one end lets the train run push-pull without turning the locomotive."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)"
+   ]
+  },
+  {
+   "id": "cr-btc4-kawasaki",
+   "name": "Kawasaki bilevel coach (BTC-4/4A/4B/4C)",
+   "kind": "coach",
+   "routes": [
+    "CR"
+   ],
+   "builder": "Kawasaki",
+   "builtYears": "1990–2006",
+   "inServiceSince": 1990,
+   "lengthFt": "85 ft",
+   "widthFt": "10 ft (120 in)",
+   "seats": 185,
+   "power": "None (unpowered; head-end power from locomotive)",
+   "status": "active",
+   "numbers": [
+    [
+     700,
+     781
+    ],
+    [
+     900,
+     932
+    ]
+   ],
+   "facts": [
+    "Bought in four batches over 15 years.",
+    "The 700s seat 185, the most of any MBTA coach."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+   ]
+  },
+  {
+   "id": "cr-ctc5-rotem",
+   "name": "Hyundai Rotem bilevel cab car (CTC-5)",
+   "kind": "cab car",
+   "routes": [
+    "CR"
+   ],
+   "builder": "Hyundai Rotem (fully assembled in South Korea for the 2022–24 batch)",
+   "builtYears": "2012–2014, 2022–2024 (1400–1409 due 2027–2028)",
+   "inServiceSince": 2012,
+   "lengthFt": "85 ft",
+   "widthFt": "10 ft (120 in)",
+   "seats": 173,
+   "power": "None (unpowered; head-end power from locomotive)",
+   "status": "active",
+   "numbers": [
+    [
+     1800,
+     1870
+    ],
+    [
+     1400,
+     1409
+    ]
+   ],
+   "facts": [
+    "The most common cab car on the system and the most common live API label.",
+    "The 2019 follow-on order was a $345M sole-source buy, funded entirely by the state."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://api-v3.mbta.com/vehicles (live labels observed 2026-12-21)",
+    "https://en.wikipedia.org/wiki/Hyundai_Rotem"
+   ]
+  },
+  {
+   "id": "cr-btc4d-rotem",
+   "name": "Hyundai Rotem bilevel coach (BTC-4D)",
+   "kind": "coach",
+   "routes": [
+    "CR"
+   ],
+   "builder": "Hyundai Rotem",
+   "builtYears": "2012–2014, 2022–2024, 2026–2028",
+   "inServiceSince": 2012,
+   "lengthFt": "85 ft",
+   "widthFt": "10 ft (120 in)",
+   "seats": 179,
+   "power": "None (unpowered; head-end power from locomotive)",
+   "status": "active",
+   "numbers": [
+    [
+     800,
+     886
+    ],
+    [
+     400,
+     405
+    ]
+   ],
+   "facts": [
+    "The 400-series option orders (2024) are meant to let the MBTA retire every remaining single-level coach."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://en.wikipedia.org/wiki/Hyundai_Rotem"
+   ]
+  },
+  {
+   "id": "cr-bombardier-single",
+   "name": "Bombardier single-level coach (BTC-1A/1B, CTC-1B)",
+   "kind": "coach",
+   "routes": [
+    "CR"
+   ],
+   "builder": "Bombardier",
+   "builtYears": "1987–1990",
+   "inServiceSince": 1987,
+   "lengthFt": "85 ft",
+   "widthFt": "10 ft 6 in (126 in)",
+   "seats": 122,
+   "power": "None (unpowered; head-end power from locomotive)",
+   "status": "being retired",
+   "numbers": [
+    [
+     350,
+     389
+    ],
+    [
+     600,
+     653
+    ],
+    [
+     1600,
+     1652
+    ]
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+   ]
+  },
+  {
+   "id": "cr-pullman-btc1c",
+   "name": "Pullman single-level coach (BTC-1C)",
+   "kind": "coach",
+   "routes": [
+    "CR"
+   ],
+   "builder": "Pullman-Standard (rebuilt by Amerail 1996)",
+   "builtYears": "1978–1979",
+   "inServiceSince": 1978,
+   "lengthFt": "85 ft",
+   "widthFt": "10 ft 6 in (126 in)",
+   "seats": 114,
+   "power": "None (unpowered; head-end power from locomotive)",
+   "status": "being retired",
+   "numbers": [
+    [
+     200,
+     258
+    ]
+   ],
+   "facts": [
+    "The oldest coaches still carrying MBTA riders, built 1978–79.",
+    "Several were sold in 2025 to US and Mexican railroads."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+   ]
+  },
+  {
+   "id": "cr-mbb-single",
+   "name": "MBB single-level coach (BTC-3, CTC-3)",
+   "kind": "coach",
+   "routes": [
+    "CR"
+   ],
+   "builder": "Messerschmitt-Bölkow-Blohm (MBB), Germany",
+   "builtYears": "1987–1988",
+   "inServiceSince": 1987,
+   "lengthFt": "85 ft",
+   "widthFt": "10 ft (120 in)",
+   "seats": 94,
+   "power": "None (unpowered; head-end power from locomotive)",
+   "status": "being retired",
+   "numbers": [
+    [
+     500,
+     542
+    ],
+    [
+     1500,
+     1533
+    ]
+   ],
+   "facts": [
+    "Built by the German aerospace firm MBB.",
+    "Cars 533 and 534 were modified as track-geometry cars that can run in revenue trains."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+   ]
+  },
+  {
+   "id": "cr-hsp46",
+   "name": "MPI HSP46",
+   "kind": "locomotive",
+   "routes": [
+    "CR"
+   ],
+   "builder": "MotivePower (MPI, Wabtec), Boise ID",
+   "builtYears": "2013–2014",
+   "inServiceSince": 2014,
+   "lengthFt": "71 ft 0 in",
+   "widthFt": "10 ft 0 in",
+   "power": "Diesel-electric, 4,650 hp at alternator; 600 kW inverter head-end power",
+   "status": "active",
+   "numbers": [
+    [
+     2000,
+     2039
+    ]
+   ],
+   "facts": [
+    "The newest and most powerful MBTA locomotives.",
+    "Early bearing and turbocharger failures cut availability to 27 of 40 in 2017."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MPI_HSP46",
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+   ]
+  },
+  {
+   "id": "cr-f40ph3c",
+   "name": "EMD F40PH-3C",
+   "kind": "locomotive",
+   "routes": [
+    "CR"
+   ],
+   "builder": "EMD (1050–1075, built 1987–88) and Morrison-Knudsen (1025–1036, built 1991–93); rebuilt by MPI",
+   "builtYears": "1987–1993",
+   "inServiceSince": 1987,
+   "power": "Diesel-electric, 3,000 hp, separate head-end power generator",
+   "status": "active",
+   "numbers": [
+    [
+     1025,
+     1036
+    ],
+    [
+     1050,
+     1075
+    ]
+   ],
+   "facts": [
+    "The rebuilt F40s carry four heritage liveries honoring Boston & Maine, New York Central and New Haven.",
+    "Planned Siemens Charger orders could eventually replace them."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/EMD_F40PH",
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+   ]
+  },
+  {
+   "id": "cr-gp40mc",
+   "name": "GMD GP40MC",
+   "kind": "locomotive",
+   "routes": [
+    "CR"
+   ],
+   "builder": "General Motors Diesel (GMD), London ON; rebuilt by AMF 1997",
+   "builtYears": "1973–1975",
+   "inServiceSince": 1997,
+   "power": "Diesel-electric, 3,000 hp, separate head-end power generator",
+   "status": "being retired",
+   "numbers": [
+    [
+     1115,
+     1139
+    ],
+    [
+     1776,
+     1776
+    ]
+   ],
+   "facts": [
+    "Built 1973–75 as Canadian National freight units, rebuilt for passenger service.",
+    "The ten Siemens diesel Chargers ordered in October 2026 are meant to retire this fleet."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)"
+   ]
+  },
+  {
+   "id": "cr-f40ph4c-leased",
+   "name": "F40PH-4C (leased)",
+   "kind": "locomotive",
+   "routes": [
+    "CR"
+   ],
+   "builder": "EMD (ex-Amtrak F40PH), rebuilt for Rolling Stock Solutions",
+   "inServiceSince": 2026,
+   "power": "Diesel-electric",
+   "status": "active (leased, some in testing)",
+   "numbers": [
+    [
+     1001,
+     1003
+    ],
+    [
+     1005,
+     1006
+    ],
+    [
+     1008,
+     1008
+    ]
+   ],
+   "facts": [
+    "Former Amtrak F40s leased to cover locomotive shortages; RSTX 1002 entered service March 2026."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/MBTA_Commuter_Rail",
+    "https://roster.transithistory.org/ (NETransit MBTA Vehicle Inventory, unofficial enthusiast compilation, 12/18/26 version)",
+    "https://en.wikipedia.org/wiki/EMD_F40PH"
+   ]
+  }
+ ]
+}
