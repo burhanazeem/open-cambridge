@@ -13,7 +13,7 @@ export const permitsFor = (all, parcel) =>
 // Find a record named in a link, such as walk.html?permit=1406551.
 export function permitNamed(all, record) {
   for (const [parcel, list] of Object.entries(all || {})) {
-    const found = list.find((r) => r.model && r.record === record);
+    const found = list.find((r) => r.record === record);
     if (found) return { ...found, parcel };
   }
 }

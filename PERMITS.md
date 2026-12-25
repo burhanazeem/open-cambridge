@@ -1,6 +1,6 @@
 # Building permits
 
-The walk's building card lists the City's new construction permits for the selected parcel. For a few of them you can also swap today's buildings for the approved design.
+The walk's building card lists the City's new construction permits for the selected parcel. Permits issued since 2026 can also show a simple massing when the data allows it. For 235 Third St you can swap today's buildings for the approved design.
 
 ## Permit list
 
@@ -16,6 +16,18 @@ python3 street_build.py
 ```
 
 If Python can't verify the City's certificate on your computer, save the address printed by `python3 permits.py --url` as a CSV and run `python3 permits.py --fetch --file saved.csv`.
+
+## Massing
+
+A massing is a see-through block that shows how big a permitted building is. It isn't the design. [massing.mjs](viewer/massing.mjs) makes it from the permit's height, stories and floor area and the City's lot outline:
+
+1. Divide the floor area by the stories to get one floor.
+2. Shrink the lot's outline until it has that area. If one floor is larger than the lot, use the whole lot.
+3. Raise it to the listed height, with a line at each story.
+
+The permit doesn't say where the building sits, so the block goes near the middle of the lot and today's buildings stay in view. Floor area can include a basement, which makes the block too wide. Values are drawn as the applicant reported them. At 96 Jackson St the listed 55 ft for 3 stories may be a mistake, and the card says so.
+
+On December 25, 2026 there were 46 permits issued in 2026 with a height. We couldn't place two on a parcel, one has a measured model, and 38 have a massing. The other five would cover less than a fifth of their lots, so any position would be a guess. Their cards say why nothing is drawn.
 
 ## Approved buildings
 

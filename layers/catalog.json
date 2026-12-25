@@ -136,6 +136,12 @@
       "time": "Application and issue dates from the City. An issued permit is not proof of construction or occupancy",
       "scope": "New construction permits since 2018, placed on a parcel by map-lot or address. No names, licenses or costs."
     },
+    "permit-massing": {
+      "kind": "presentation", "status": "probe", "optional": true,
+      "depends": ["building-permits", "lots"], "files": ["viewer/massing.mjs", "viewer/massing-model.mjs"],
+      "scope": "See-through blocks sized from the height, stories and floor area on permits issued since 2026. Centered on the lot because permits give no position. Not a design, a setback study or a record of what was built.",
+      "vertical": "Permit height drawn from the walk's flat ground"
+    },
     "approved-buildings": {
       "kind": "presentation", "status": "probe", "optional": true,
       "depends": ["building-permits"], "files": ["data/permit-models/1406551.json", "viewer/permit-shape.mjs", "viewer/permit-model.mjs"],

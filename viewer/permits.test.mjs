@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { permitLines, permitNamed, permitsFor, permitURL } from "./permits.mjs";
+import { massingFor, massingNotes, outside } from "./massing.mjs";
 import { openingsOf, permitShape, wallsOf } from "./permit-shape.mjs";
 
 const at = (name) => new URL("../" + name, import.meta.url);
@@ -26,9 +27,11 @@ test("a permit without a height or home count leaves those lines out", () => {
   assert.deepEqual(permitLines({ status: "Active", issued: "", stories: null, height: null, homes: 0 }), [["Status", "Active"]]);
 });
 
-test("only a permit with a measured model opens from a link", () => {
+test("a link names a known permit and nothing else", () => {
   assert.equal(permitNamed(permits, "1406551").parcel, "F_769180_2959123");
-  assert.equal(permitNamed(permits, "1357880"), undefined);
+  assert.equal(permitNamed(permits, "1406551").model, true);
+  assert.equal(permitNamed(permits, "1357880").model, false);
+  assert.equal(permitNamed(permits, "0"), undefined);
   assert.equal(permitNamed(permits, "../x"), undefined);
 });
 
@@ -92,4 +95,45 @@ test("235 Third St keeps the lengths written on the drawings", () => {
   // The Third St wall is one straight line on every floor above the ground.
   const south = walls.find((w) => w.name === "east-south"), north = walls.find((w) => w.name === "east-north");
   assert.ok(Math.abs(south.along[0] * north.along[1] - south.along[1] * north.along[0]) < 0.01);
+});
+
+const square = [[[0, 0, 1000, 0, 1000, 1000, 0, 1000]]];
+const plain = { model: false, issued: "2026-05-01", height: 40, stories: 4, area: 10000 };
+
+test("a massing holds the listed floor area at the listed height", () => {
+  const { shape } = massingFor(plain, square);
+  assert.deepEqual(shape.ring.map((p) => p.map(Math.round)), [[25, 25], [75, 25], [75, 75], [25, 75]]);
+  assert.equal(shape.height, 40);
+  assert.equal(shape.storyHeight, 10);
+  assert.equal(massingFor({ ...plain, area: 60000 }, square).shape.capped, true);
+});
+
+test("a massing needs a 2026 permit, a height, a floor area and a clear place on the lot", () => {
+  for (const off of [{ model: true }, { issued: "2025-12-31" }, { issued: "" }, { height: null }])
+    assert.deepEqual(massingFor({ ...plain, ...off }, square), {});
+  for (const off of [{ area: null }, { stories: null }, { area: 1000 }]) {
+    const { shape, reason } = massingFor({ ...plain, ...off }, square);
+    assert.ok(!shape && reason);
+  }
+  assert.ok(massingFor(plain, [square[0], square[0]]).reason);
+});
+
+test("every 2026 permit with a height has a model, a massing or a reason, and stays on its lot", () => {
+  const lots = new Map(P.map((p) => [p[2], p])), tally = { model: 0, shape: 0, reason: 0 };
+  for (const [parcel, list] of Object.entries(permits)) for (const r of list) {
+    if (!(r.issued >= "2026") || !r.height) continue;
+    const polygons = lots.get(parcel)[8], { shape, reason } = massingFor(r, polygons);
+    tally[r.model ? "model" : shape ? "shape" : "reason"]++;
+    assert.ok(r.model || shape || reason, r.record);
+    if (!shape) continue;
+    const flat = polygons[0][0], lot = Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i] / 10, flat[2 * i + 1] / 10]);
+    const size = Math.abs(shape.ring.reduce((n, [a, b], i) => {
+      const [c, d] = shape.ring[(i + 1) % shape.ring.length];
+      return n + (a - lot[0][0]) * (d - lot[0][1]) - (c - lot[0][0]) * (b - lot[0][1]);
+    }, 0)) / 2;
+    if (!shape.capped) assert.ok(Math.abs(size * r.stories - r.area) < 1, r.address);
+    for (const p of shape.ring) assert.ok(outside(lot, p) < 0.06, r.address);
+    assert.equal(massingNotes(shape).some((n) => n.includes("near the middle")), !shape.capped);
+  }
+  assert.ok(tally.model >= 1 && tally.shape > tally.reason, JSON.stringify(tally));
 });

@@ -13,6 +13,8 @@ import { addressesByLot, addressList, createSearch, norm, placeAddressTip, split
 import { linkedBuilding, lotLink, searchedBuilding } from "./links.mjs";
 import { permitLines, permitNamed, permitsFor, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
+import { massingFor, massingNotes } from "./massing.mjs";
+import { massingModel } from "./massing-model.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
@@ -326,7 +328,7 @@ async function loadBlock(force = false) {
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
   houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y);
   if (approved && !state.plain && near([approved.placement.east, approved.placement.north, approved.placement.east, approved.placement.north], x, y, 760))
-    h.add(permitModel(approved, finishGlass));
+    h.add(approved.shape ? massingModel(approved.shape, approved.lot) : permitModel(approved, finishGlass));
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -362,6 +364,7 @@ async function loadBlock(force = false) {
   lastUI = 0;
   if (missing) notice("Some city models could not load. Showing footprint volumes here.");
   if (!$("detail").hidden && chosen) describe(chosen);
+  else if (!$("detail").hidden) showPermits();
 }
 function updateMap(s) {
   const size = 344,
@@ -514,7 +517,7 @@ function parcelOverlay() {
   if(mark)mark.visible = state.roof;
 }
 // New construction permits from permits.py. A permit with measured drawings can stand in for
-// today's buildings. It shows the approved design, never a record of what was built.
+// today's buildings. Other 2026 permits can add a see-through massing. Neither records what was built.
 let permits = null,
   permitsLoading = null,
   permitsOpen = false,
@@ -528,7 +531,12 @@ function loadPermits() {
   return permitsLoading;
 }
 async function loadApproved(record) {
-  if (!permitNamed(await loadPermits(), record)) return null;
+  const permit = permitNamed(await loadPermits(), record), lot = P.findIndex((p) => p[2] === permit?.parcel);
+  if (lot < 0) return null;
+  if (!permit.model) {
+    const { shape } = massingFor(permit, P[lot][8]);
+    return shape ? { id: record, lot, shape, replaces: [], placement: { east: shape.center[0], north: shape.center[1] } } : null;
+  }
   const res = await fetch("data/permit-models/" + record + ".json");
   if (!res.ok) throw Error("Missing permit drawing " + record);
   return res.json();
@@ -545,12 +553,15 @@ function showPermits() {
   if (!list.length) return void (el.innerHTML = "");
   el.innerHTML = '<button class="pine" id="permitsToggle" aria-expanded="' + permitsOpen + '" aria-controls="permitList">Building permits (' +
     list.length + ')</button><div id="permitList"' + (permitsOpen ? "" : " hidden") + ">" + list.map((r) => {
-      const shown = approved?.id === r.record && !state.plain;
+      const shown = approved?.id === r.record && !state.plain, massing = massingFor(r, p[8]);
+      const name = r.model ? "approved building" : "massing";
       return "<section><h3>New construction" + (r.address !== p[0] ? " at " + clean(r.address) : "") + "</h3><dl>" +
         permitLines(r).map(([a, v]) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>").join("") + "</dl>" +
-        (r.model ? '<button data-permit="' + r.record + '" aria-pressed="' + shown + '">' +
-          (shown ? "Hide approved building" : "Show approved building") + "</button>" : "") +
-        (shown ? "<p><small>We measured this from the stamped permit drawings. It’s the approved design, and it may differ from what gets built. " +
+        (r.model || massing.shape ? '<button data-permit="' + r.record + '" aria-pressed="' + shown + '">' +
+          (shown ? "Hide " : "Show ") + name + "</button>" : "") +
+        (massing.reason ? "<p><small>" + clean(massing.reason) + "</small></p>" : "") +
+        (shown && massing.shape ? massingNotes(massing.shape).map((n) => "<p><small>" + clean(n) + "</small></p>").join("") : "") +
+        (shown && r.model ? "<p><small>We measured this from the stamped permit drawings. It’s the approved design, and it may differ from what gets built. " +
           "The panel joints and exact colors are our best reading.</small></p>" : "") +
         '<p><a href="' + permitURL(r) + '" target="_blank" rel="noopener">City permit record ↗</a></p></section>';
     }).join("") + "<small>These are the City’s new construction permits since 2018. Renovations and demolitions aren’t included.</small></div>";
@@ -562,11 +573,11 @@ function showPermits() {
   for (const b of el.querySelectorAll("[data-permit]"))
     b.onclick = () => chooseApproved(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.permit).catch((e) => {
       console.warn(e);
-      notice("The approved building could not load.");
+      notice("That building could not load.");
     });
 }
 async function chooseApproved(record) {
-  const turn = ++approving, next = record ? await loadApproved(record) : null;
+  const was = approved?.id, turn = ++approving, next = record ? await loadApproved(record) : null;
   if (turn !== approving) return;
   approved = next;
   const url = new URL(location.href);
@@ -581,7 +592,7 @@ async function chooseApproved(record) {
   updateLink();
   await loadBlock(true);
   showPermits();
-  $("permits")?.querySelector("[data-permit]")?.focus({ preventScroll: true });
+  $("permits")?.querySelector('[data-permit="' + (record || was) + '"]')?.focus({ preventScroll: true });
 }
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
@@ -1066,6 +1077,9 @@ async function jump(i, initial = false, targetRow, address) {
   trees.visible = !state.roof;
   if (!initial && dist <= 470)
     notice((address || p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
+  if (!p.main) loadPermits().then((all) => {
+    if (selected === i && !chosen && permitsFor(all, p[2]).length) describeLot(i);
+  }, (e) => console.warn("Building permits unavailable", e));
   dirty = true;
 }
 // Every selection gets its own destination node. A slow fetch for a previous
@@ -1218,6 +1232,24 @@ function describe(b) {
   focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
   dirty = true;
 }
+// A lot without a building still has permits to read.
+function describeLot(i) {
+  const p = P[i];
+  chosen = null;
+  selected = i;
+  setWalk(false);
+  $("parcel").innerHTML = "<h2>" + clean(p[0] || "Lot " + p[1]) + '</h2><div id="permits"></div><dl><dt>Map–lot</dt><dd>' +
+    clean(p[1]) + "</dd><dt>Land area</dt><dd>" + (p[5] ? fmt(p[5]) + " ft²" : "Unknown") + "</dd><dt>Base districts</dt><dd>" +
+    clean(p[6] || "None") + '</dd></dl><p><small>No building is mapped on this lot.</small></p><div id="refs"><a href="Cambridge.html#' +
+    p[2] + '">Parcel details →</a></div>';
+  showPermits();
+  $("detail").hidden = false;
+  $("detail").scrollTop = 0;
+  $("atlas").href = "Cambridge.html#" + p[2];
+  focusB = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2];
+  updateLink();
+  dirty = true;
+}
 function pick(x, y) {
   if(localView){
     notice("Choose City streets to select buildings and inspect parcels.",2100);
@@ -1225,8 +1257,9 @@ function pick(x, y) {
   }
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   for (let hit of ray.intersectObject(solids, true)) {
-    const d = hit.object.userData,
-      b = d.bldgID
+    const d = hit.object.userData;
+    if (d.permitLot >= 0) return P[d.permitLot].main ? describe(P[d.permitLot].main) : describeLot(d.permitLot);
+    const b = d.bldgID
         ? byId.get(d.bldgID)
         : byRow.get(d.landmarkRow ?? d.instances?.[hit.instanceId] ?? d.rows?.[hit.faceIndex]);
     if (b) {
