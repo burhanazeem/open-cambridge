@@ -2052,5 +2052,31 @@
     "source": "https://data.cambridgema.gov/resource/ddej-349p.json?$select=id,full_address,mbl,issue_date,status,siding_work_description&id=171480",
     "checked": "2026-12-24",
     "event_date": "2022-04-26"
+  },
+  {
+    "row": 14586,
+    "building": "569-3",
+    "parcel": "F_768942_2958957",
+    "address": "101 Rogers St",
+    "event_date": "September 2022",
+    "kind": "Occupancy",
+    "description": "The renovated Foundry reached full occupancy. The ground floor serves community programs and the two floors above contain offices.",
+    "qualification": "The CRA distinguishes full occupancy from the October public opening. The April 2018 model predates the renovation.",
+    "publisher": "Cambridge Redevelopment Authority",
+    "source": "https://www.cambridgeredevelopment.org/foundry",
+    "checked": "2026-12-25"
+  },
+  {
+    "row": 17900,
+    "building": "607-2",
+    "parcel": "F_769633_2958333",
+    "address": "90 Binney St",
+    "event_date": "Fall 2025",
+    "kind": "Opening",
+    "description": "The multimodal transportation hub opened at 90 Binney Street. The project pairs a renovated brick building with a glass entrance.",
+    "qualification": "The project presentation dates the opening to fall 2025. The 2023 model predates the opening. The photos do not establish the extent of the addition on this footprint.",
+    "publisher": "Alexandria Real Estate Equities, Cambridge Affordable Housing Trust packet, slides 7–8",
+    "source": "https://www.cambridgema.gov/-/media/files/cdd/housing/trust/2026/9242026/trustpacket9242026_revised.pdf#page=42",
+    "checked": "2026-12-25"
   }
 ]
