@@ -48,3 +48,13 @@ test("a live bus is drawn on its path, along it, whatever its reported bearing",
   assert.deepEqual(layover.at, [600, 0]);
   assert.ok(Math.abs(layover.heading - Math.PI / 2) < 1e-9, "faces east, the way direction 0 runs");
 });
+
+test("a bus off its own route is laid along the route line it is on, never across it", () => {
+  const own = { patterns: [{ direction: 0, line: [[0, 0], [1000, 0]] }] };
+  const other = [{ direction: 0, line: [[2000, -500], [2000, 500]] }];   // a north-south street elsewhere
+  const north = placeOnRoute(own, { at: [2010, 0], direction: 0, bearing: 10 }, other);
+  assert.deepEqual(north.at, [2000, 0]);
+  assert.ok(Math.abs(north.heading) < 1e-9, "faces north along the other line");
+  const south = placeOnRoute(own, { at: [2010, 0], direction: 0, bearing: 170 }, other);
+  assert.ok(Math.abs(Math.abs(south.heading) - Math.PI) < 1e-9, "faces south, as its bearing says");
+});

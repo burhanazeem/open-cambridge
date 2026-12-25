@@ -19,13 +19,14 @@ export function variantFor(route, vehicle) {
 
 // Where to draw a live bus on the map: on the nearest of its route's paths, preferring variants in
 // its reported direction, turned along that path in its direction of travel, so a bus never lies
-// across its street. A bus more than ON_PATH_FT from every path stays where reported but is still
-// turned along the nearest path; only with no path at all does it fall back to its bearing.
+// across its street. A bus more than ON_PATH_FT from its own route (deadheading or on a detour) goes
+// on the nearest path of any route instead, turned the way its bearing points. Farther than that
+// from every path, it stays where reported, still turned along the nearest path.
 const ON_PATH_FT = 150, OTHER_DIRECTION_FT = 60;
-export function placeOnRoute(route, vehicle) {
+function nearestOn(patterns, vehicle, own) {
   let best = null;
-  for (const p of route?.patterns || []) {
-    const other = vehicle.direction != null && p.direction !== vehicle.direction;
+  for (const p of patterns) {
+    const other = own && vehicle.direction != null && p.direction !== vehicle.direction;
     const line = p.line;
     for (let i = 1; i < line.length; i++) {
       const [ax, ay] = line[i - 1], ux = line[i][0] - ax, uy = line[i][1] - ay, L2 = ux * ux + uy * uy;
@@ -37,9 +38,18 @@ export function placeOnRoute(route, vehicle) {
       if (!best || score < best.score) best = { at, gap, score, heading: Math.atan2(ux, uy) + (other ? Math.PI : 0) };
     }
   }
-  if (best && best.gap <= ON_PATH_FT) return { at: best.at, heading: best.heading, onPath: true };
+  return best;
+}
+export function placeOnRoute(route, vehicle, allPatterns = []) {
+  const own = nearestOn(route?.patterns || [], vehicle, true);
+  if (own && own.gap <= ON_PATH_FT) return { at: own.at, heading: own.heading, onPath: true };
+  const any = nearestOn(allPatterns, vehicle, false);
   const bearing = Number.isFinite(vehicle.bearing) ? (vehicle.bearing * Math.PI) / 180 : null;
-  return { at: vehicle.at, heading: best ? best.heading : bearing, onPath: false };
+  const best = any && (!own || any.gap < own.gap) ? any : own;
+  if (!best) return { at: vehicle.at, heading: bearing, onPath: false };
+  let heading = best.heading;
+  if (best === any && bearing != null && Math.cos(heading - bearing) < 0) heading += Math.PI;
+  return best.gap <= ON_PATH_FT ? { at: best.at, heading, onPath: true } : { at: vehicle.at, heading, onPath: false };
 }
 
 // The card for a live bus, shared by the map and the street view.
@@ -65,6 +75,7 @@ export async function busLayer() {
   const routes = new Map(data.routes.map(r => [r.id, r]));
   const stops = new Map(data.stops.map(s => [s.id, s]));
   const lines = data.routes.flatMap(r => r.patterns.map(p => p.line));
+  const allPatterns = data.routes.flatMap(r => r.patterns);
   const state = { route: "", live: [], liveAt: 0, error: null };
   let targets = [];
   const url = vehiclesUrl([...routes.keys()]);
@@ -128,7 +139,7 @@ export async function busLayer() {
     ctx.textBaseline = "middle";
     for (const v of state.live) {
       if (pick && v.route !== pick) continue;
-      const place = placeOnRoute(routes.get(v.route), v);
+      const place = placeOnRoute(routes.get(v.route), v, allPatterns);
       const [a, b] = screen(place.at), stale = staleReport(v), name = routes.get(v.route)?.name || v.route;
       const turn = place.heading ?? 0;
       ctx.save();
