@@ -233,3 +233,22 @@ test("search still finds buildings by ID, map-lot, street and parcel address", a
   const assessing = await openIndex("?q=" + encodeURIComponent("815 Massachusetts Ave"));
   assert.equal(rowsOnPage(assessing.ids).includes(5030), true);
 });
+
+test("notes cannot turn a longer house number into a matching address", async () => {
+  const { ids } = await openIndex("");
+  for (const [text, row] of [
+    ["124 Massachusetts Ave", 5941],
+    ["161 Mass Ave", 18015],
+    ["22 Jacobs St", 17875],
+  ]) {
+    ids.q.value = text;
+    ids.q.oninput();
+    assert.ok(!rowsOnPage(ids).includes(row), text);
+  }
+  ids.q.value = "222 Jacobs Street";
+  ids.q.oninput();
+  assert.ok(rowsOnPage(ids).includes(17875));
+  ids.q.value = "North American headquarters";
+  ids.q.oninput();
+  assert.ok(rowsOnPage(ids).includes(17875));
+});
