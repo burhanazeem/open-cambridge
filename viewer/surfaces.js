@@ -3,13 +3,15 @@
 import * as T from "three";
 import { sidewalk } from "../journey/central/sidewalk.mjs";
 import { grainMaps } from "./grain.js";
+import { shadeArchitecture } from "./architecture.js";
 
-export function streetMaterials(source, pixels) {
+export function streetMaterials(source, pixels, anisotropy = 4) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = pixels;
   const field = new T.CanvasTexture(canvas);
   field.channel = 1;
-  field.anisotropy = 4;
+  // Soft shade and fine grain gain nothing visible from long samples. Color takes them instead.
+  field.anisotropy = 2;
   const ctx = canvas.getContext("2d");
   const mats = { ...source };
   for (const key of ["pave", "walk", "grass"]) {
@@ -18,14 +20,26 @@ export function streetMaterials(source, pixels) {
       key === "grass"
         ? original.mat.clone()
         : new T.MeshStandardMaterial({
-            map: key === "walk" ? sidewalk(T, { size: 256, anisotropy: 4 }) : original.mat.map,
+            map: key === "walk" ? sidewalk(T, { size: 256, anisotropy }) : original.mat.map,
             side: T.DoubleSide,
             vertexColors: true,
             ...grainMaps(key === "walk"),
           });
+    for (const map of [mat.normalMap, mat.roughnessMap]) if (map) map.anisotropy = 2;
     mat.aoMap = field;
     mat.userData.shared = true;
-    mats[key] = { ...original, mat };
+    mats[key] = { ...original, mat: shadeArchitecture(mat, "ground") };
+  }
+  // Curbs, lane paint and water sit in the street, clear of the shade that gathers on walls.
+  const curb = source.solid.mat.clone();
+  curb.userData.shared = true;
+  mats.curb = { ...source.solid, mat: shadeArchitecture(curb, "ground") };
+  // Walls and trim keep their textures and take the shared light. The plain originals stay
+  // untouched for Geometry view.
+  for (const key of ["solid", "boards", "shingle", "brick"]) {
+    const mat = source[key].mat.clone();
+    mat.userData.shared = true;
+    mats[key] = { ...source[key], mat: shadeArchitecture(mat) };
   }
 
   function bake(group, buildings, x, y) {
@@ -60,11 +74,11 @@ export function streetMaterials(source, pixels) {
         }
     }
     for (const [w, a] of [
-      [12, 0.055],
-      [8, 0.08],
-      [5, 0.13],
-      [3, 0.2],
-      [1.55, 0.35],
+      [15, 0.07],
+      [10, 0.1],
+      [6.4, 0.16],
+      [3.6, 0.24],
+      [1.7, 0.42],
     ])
       stroke(walls, w, a);
     const curbs = new Path2D();

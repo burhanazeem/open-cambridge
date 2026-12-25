@@ -34,7 +34,8 @@ import {
 } from "./bike.mjs";
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { houses, ensureTiles, hasModel } from "./houses.js";
+import { houses, ensureTiles, hasModel, setFacadeSharpness } from "./houses.js";
+import { art } from "./architecture.js";
 import { dispose } from "./dispose.js";
 import { greenery } from "./green.js";
 import { addPilot } from "./pilot.js";
@@ -113,7 +114,8 @@ let bike = createBikeState(),
   bikeMouseYaw = 0,
   lastMph = -1,
   bellTimer;
-let anchor = [Infinity, Infinity],
+let sharpness = 4,
+  anchor = [Infinity, Infinity],
   stamp = 0,
   building = false,
   dirty = true,
@@ -335,6 +337,10 @@ function setup() {
   sun.shadow.normalBias = 0.08;
   sun.shadow.bias = -0.00046;
   mats = materials();
+  // Oblique views down a street are the common case here. Eight samples keep slabs and siding crisp.
+  sharpness = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  setFacadeSharpness(sharpness);
+  for (const { mat } of Object.values(mats)) if (mat.map) mat.map.anisotropy = sharpness;
   for (const v of Object.values(mats)) v.mat.userData.shared = true;
   function size() {
     renderer.setSize(innerWidth, innerHeight, false);
@@ -361,6 +367,13 @@ let shadowCenter = [Infinity, Infinity];
 function blockCenter(s) {
   return state.roof && focusB ? focusB : [s.x, s.y];
 }
+// Trees and trim hide the glass, glass hides the walls and buildings hide the ground. Drawing in
+// that order skips shading for anything already covered. The picture is the same.
+function nearestFirst(ground, buildings) {
+  for (const mesh of buildings.children)
+    mesh.renderOrder = mesh.name === "Glazing" || mesh.userData.pilotGlass ? 1 : mesh.userData.rows ? 2 : 0;
+  for (const mesh of ground.children) mesh.renderOrder = 3;
+}
 async function loadBlock(force = false) {
   const s = at(),
     [x, y] = blockCenter(s);
@@ -374,13 +387,14 @@ async function loadBlock(force = false) {
     t = new T.Group();
   const group = B.filter((b) => near(b.box, x, y, 760));
   const detail = !state.plain && state.textured;
-  if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
+  if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
   groundMats = detail ? surfaces.mats : mats;
+  art.on.value = detail ? 1 : 0;
   drawGround(g, streets, water, x, y, groundMats);
   if (detail) surfaces.bake(g, group, x, y);
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, mats, foundry ? oldFence : null);
+  if (!state.plain) streetscape(g, streets, x, y, groundMats, foundry ? oldFence : null);
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -391,7 +405,7 @@ async function loadBlock(force = false) {
       surfaces.mats.glass = { ...mats.glass, mat: glass };
     }
   }
-  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
+  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass, sharpness);
   houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y, study);
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
@@ -405,6 +419,7 @@ async function loadBlock(force = false) {
     flora.finish();
     lighting.tintTrees(t);
   }
+  if (detail) nearestFirst(g, h);
   evening?.dispose();
   evening = null;
   dispose(ground);

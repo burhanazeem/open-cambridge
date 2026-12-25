@@ -4,6 +4,8 @@
 // Local Three.js frame in US survey feet [E - 761000, height above ground, 2963000 - N].
 // The four street frames are pre-rotated into this common frame in sites[].at.
 import * as T from 'three';
+import { shadeArchitecture } from './architecture.js';
+import { paneRooms } from './rooms.js';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const pi=Math.PI,half=pi/2,cos=Math.cos,sin=Math.sin;
 let seed=7809;
@@ -77,7 +79,7 @@ function tint(value,f){return col(value).clone().multiplyScalar(f)}
  * Returns the exact City building IDs included, for excluding duplicate context geometry.
  * Each mesh carries userData.bldgID and materials are shared within a single invocation.
  */
-export function addPilot(scene,x,y,radius=450,finishGlass){
+export function addPilot(scene,x,y,radius=450,finishGlass,anisotropy=4){
  const drawn=new Set();
  const selected=sites.filter(b=>{
    const [l,f,r,d]=b.limit;
@@ -88,6 +90,8 @@ export function addPilot(scene,x,y,radius=450,finishGlass){
  seed=7809;
  const mats=materials(),bins=new Map();
  finishGlass?.(mats.glass.mat);
+ for(const [k,m] of Object.entries(mats))if(k!=='glass')shadeArchitecture(m.mat);
+ for(const m of Object.values(mats))if(m.mat.map)m.mat.map.anisotropy=anisotropy;
  let ox=0,oz=0,a=0,cs=1,sn=0;
  function origin(x=0,z=0,ang=0){ox=x;oz=z;a=ang;cs=cos(a);sn=sin(a)}
  function point(x,y,z){return [ox+cs*x+sn*z,y,oz-sn*x+cs*z]}
@@ -126,9 +130,15 @@ export function addPilot(scene,x,y,radius=450,finishGlass){
    }
  }
  function flush(id){
+  // The cornice line comes from the tallest cladding. Lower wings and porches read as no eave.
+  let eave=0;
+  for(const k of ['boards','brick','tan'])for(let i=1,p=bins.get(k)?.pos;p&&i<p.length;i+=3)eave=Math.max(eave,p[i]);
   for(let b of bins.values()){
    let g=new T.BufferGeometry();
    for(let [k,att,n] of [['position',b.pos,3],['color',b.col,3],['uv',b.uv,2]])g.setAttribute(k,new T.Float32BufferAttribute(att,n));
+   const walls=b.mat===mats.boards.mat||b.mat===mats.brick.mat||b.mat===mats.tan.mat;
+   if(walls)g.setAttribute('wallInfo',new T.Float32BufferAttribute(Array.from({length:b.pos.length*2/3},(_,i)=>i%2?0:eave),2));
+   if(b.mat===mats.glass.mat)for(const [k,a] of Object.entries(paneRooms(g.attributes.position)))g.setAttribute(k,a);
    g.setIndex(b.ind);g.computeVertexNormals();g.computeBoundingSphere();
    const mesh=new T.Mesh(g,b.mat);mesh.receiveShadow=true;mesh.castShadow=(b.mat===mats.solid.mat||b.mat===mats.boards.mat||b.mat===mats.brick.mat||b.mat===mats.tan.mat||b.mat===mats.shingle.mat);mesh.userData.bldgID=id;mesh.userData.pilotGlass=b.mat===mats.glass.mat;mesh.name='Pilot '+id;scene.add(mesh)
   }bins.clear()

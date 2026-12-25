@@ -546,9 +546,11 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
         g.setAttribute("crownOffset", new T.Float32BufferAttribute(crownVectors, 3));
         const light = new T.Vector3(205,150,90).normalize();
         m.userData.crownSun = light;
+        const dim = (m.userData.crownDim = { value: 0 });
         m.onBeforeCompile = (shader) => {
           shader.uniforms.crownSun = {value:light};
-          shader.vertexShader = "attribute vec3 crownOffset; uniform vec3 crownSun;\n" +
+          shader.uniforms.crownDim = dim;
+          shader.vertexShader = "attribute vec3 crownOffset; uniform vec3 crownSun; uniform float crownDim;\n" +
             shader.vertexShader.replace("#include <color_vertex>", `
               #include <color_vertex>
               float radius = length(crownOffset);
@@ -557,9 +559,18 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
                 float edge = smoothstep(.24,1.05,radius);
                 float sunward = max(dot(outward,crownSun),0.);
                 vec3 sight = normalize(cameraPosition - (modelMatrix * vec4(position,1.)).xyz);
-                float scatter = pow(max(dot(-sight,crownSun),0.),3.);
-                vColor.rgb *= vec3(.59 + edge * (.30 + sunward * .51))
-                  + vec3(.52,.42,.12) * edge * (scatter + .23 * sunward);
+                // Deep pine beneath, clear leaf green through the middle, golden olive on top.
+                float height = smoothstep(-.62,.95,crownOffset.y + .34*sunward);
+                vec3 body = mix(mix(vec3(.26,.41,.38),vec3(.74,.80,.62),smoothstep(0.,.55,height)),
+                                vec3(1.30,1.10,.66),smoothstep(.45,1.,height));
+                // Light coming through the leaves when the sun is behind the crown.
+                float through = pow(clamp(dot(-sight,crownSun),0.,1.),3.);
+                float thin = edge*(.35+.65*height);
+                vec3 lit = body*(.62+edge*(.20+sunward*.34))
+                  + vec3(1.05,.74,.10)*thin*(1.15*through+.16*sunward);
+                // After dark the crowns flatten, or their undersides would close up to black.
+                vec3 dark = vec3(.59+edge*(.30+sunward*.51)) + vec3(.52,.42,.12)*edge*(through+.23*sunward);
+                vColor.rgb *= mix(lit,dark,crownDim);
               }`);
         };
       }

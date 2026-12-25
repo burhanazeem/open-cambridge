@@ -2,6 +2,7 @@
 // The static presets are visual comparisons. Live Cambridge supplies its own offset.
 import { liveSkyGLSL, streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
+import { setMood } from "./architecture.js";
 
 const looks = {
   springAfterRain: {
@@ -117,7 +118,8 @@ function skyMaterial(texture) {
       void main(){
         ray = position;
         cloudUV = vec2(uv.x, uv.y * 2.0 - .85);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        // Drawn last at the far plane, so clouds are only worked out where sky is in view.
+        gl_Position = (projectionMatrix * modelViewMatrix * vec4(position, 1.)).xyww;
       }`,
     fragmentShader: `
       varying vec3 ray;
@@ -189,6 +191,7 @@ export function createLighting(sun, fill, dome, fog, background) {
       fog.color.setHex(look.haze);
       dome.visible = !plain;
       dome.material = current ? liveDome : look === looks.day ? daylight : tinted;
+      dome.renderOrder = dome.material === daylight ? -10 : 10;
       u.cloudBias.value = current?.cloudBias ?? 0;
       u.nightFactor.value = current?.nightFactor ?? 0;
       if (current) {
@@ -214,6 +217,7 @@ export function createLighting(sun, fill, dome, fog, background) {
         sun.intensity *= 1 - .86 * night;
         fill.intensity = T.MathUtils.lerp(fill.intensity, 1.05, night);
       }
+      setMood(preset, u, compact, night);
       return sun.castShadow;
     },
     setFog(plain, roof) {
@@ -226,6 +230,8 @@ export function createLighting(sun, fill, dome, fog, background) {
         mesh.material.color.setHex(look.foliage);
         if (u.nightFactor.value) mesh.material.color.lerp(midnight.setHex(0x414576), u.nightFactor.value);
         mesh.material.userData?.crownSun?.fromArray(look.offset).normalize();
+        const dim = mesh.material.userData?.crownDim;
+        if (dim) dim.value = Math.max(u.nightFactor.value, 0.6 * u.dusk.value);
       }
     },
     aim(x, y) {

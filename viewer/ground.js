@@ -273,7 +273,7 @@ export function drawGround(group, streets, water, x, y, mats) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
-    solid = new Batch(mats.solid),
+    solid = new Batch(mats.curb ?? mats.solid),
     hardware = new Batch(mats.solid);
   const radius = 690;
   const surface = (items, batch, height, color = white) =>

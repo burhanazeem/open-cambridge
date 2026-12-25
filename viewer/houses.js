@@ -4,6 +4,7 @@ import * as T from "three";
 import { facadeCanvas, FACADE_KINDS } from "./facades.js";
 import { relief, frontageStyle } from "./frontage.js";
 import { addEntry, planEntry } from "./entry.js";
+import { shadeArchitecture } from "./architecture.js";
 import earcut from "earcut";
 import manifest from "../walk/tiles/index.json";
 const tiles = new Map(),
@@ -54,6 +55,10 @@ export async function ensureTiles(x, y) {
 }
 export const hasModel = (row) => models.has(row);
 const cache = new Map();
+let sharpness = 4;
+export function setFacadeSharpness(n) {
+  sharpness = n;
+}
 function wallMaterial(key, variant, plain) {
   let id = key + variant + plain;
   if (cache.has(id)) return cache.get(id);
@@ -61,9 +66,10 @@ function wallMaterial(key, variant, plain) {
   const map = new T.CanvasTexture(c);
   map.colorSpace = T.SRGBColorSpace;
   map.wrapS = map.wrapT = T.RepeatWrapping;
-  map.anisotropy = 4;
+  map.anisotropy = sharpness;
   const mat = new T.MeshLambertMaterial({ map, side: T.DoubleSide, vertexColors: true });
   mat.userData.shared = true;
+  shadeArchitecture(mat, plain ? "wall" : "facade");
   cache.set(id, mat);
   return mat;
 }
@@ -101,14 +107,17 @@ class Batch {
     this.uv = [];
     this.cols = [];
     this.owners = [];
+    this.info = [];
   }
-  face(points, row, colors, uv) {
+  // eave is the wall height above the street, or 0 for roofs. room picks the interiors behind it.
+  face(points, row, colors, uv, eave = 0, room = 0) {
     for (let i = 0; i < 3; i++) {
       const [x, y, z] = points[i],
         c = colors[i];
       this.xyz.push(x, z, -y);
       this.cols.push(c[0], c[1], c[2]);
       this.uv.push(...uv[i]);
+      this.info.push(eave, room);
     }
     this.owners.push(row);
   }
@@ -118,6 +127,7 @@ class Batch {
     g.setAttribute("position", new T.Float32BufferAttribute(this.xyz, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(this.cols, 3));
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
+    if (this.mat !== neutral) g.setAttribute("wallInfo", new T.Float32BufferAttribute(this.info, 2));
     g.computeVertexNormals();
     const m = new T.Mesh(g, this.mat);
     m.userData.rows = new Uint32Array(this.owners);
@@ -195,6 +205,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study) {
           : wallMaterial(key, row % 4, true)
       : null;
     const baseTint = wood || b[9]?.wall ? new T.Color(style.wall) : new T.Color(0xfefefe);
+    const interior = (b.residential ? 0 : 2) + ((row * 0.618) % 1) * 0.4;
     const roof = plain ? neutral : mats.shingle.mat;
     const levels =
       rec?.[2] && rec[2] > 0
@@ -307,6 +318,8 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study) {
               : rgb(l);
           }),
           uv,
+          reg.cut,
+          interior,
         );
       }
       if (plain || blank || aux || reg.cut >= reg.hi) {

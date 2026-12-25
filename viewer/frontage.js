@@ -5,6 +5,8 @@ import * as T from "three";
 import { detailBay, belt } from "./details.js";
 import { storefront } from "./shop.js";
 import { streetDirection, wallSupports, shopClearance } from "./entry.js";
+import { keepShader } from "./window-sky.js";
+import { HOME, SHOP, OFFICE, instanceRooms } from "./rooms.js";
 import { deepBay, entryReveal, depthLimits } from "./depth.js";
 
 // A parcel use alone does not identify a shop. Require a matching assessment
@@ -103,7 +105,7 @@ export function frontageStyle(b, key) {
 const surfaces = new Map();
 function finish(mat) {
   if (!surfaces.has(mat)) {
-    const m = mat.clone();
+    const m = keepShader(mat.clone(), mat);
     m.vertexColors = false;
     m.side = T.FrontSide;
     m.userData.shared = true;
@@ -139,6 +141,12 @@ export function relief(group, mats, opts = {}) {
         mesh.setColorAt(i, isGlass ? color(c).clone().lerp(color("#eaf1f2"), 0.67) : color(c));
         rows[i] = row;
       }
+      if (isGlass) {
+        // Every pane knows which room it looks into. Both sashes of a window share one.
+        const { room, pane } = instanceRooms(items.map((q) => q[10]), items.map((q) => q[11]));
+        mesh.geometry.setAttribute("room", room);
+        mesh.geometry.setAttribute("pane", pane);
+      }
       mesh.instanceMatrix.needsUpdate = true;
       mesh.castShadow = !isGlass;
       mesh.receiveShadow = true;
@@ -173,7 +181,8 @@ export function relief(group, mats, opts = {}) {
         const nx = -0.344,
           ny = -0.939;
         const draw = (a, z, k, u, v, dep, c, arr = blocks) =>
-          arr.push([row, X - ny * a + nx * k, Y + nx * a + ny * k, 31.52 + z, nx, ny, u, v, dep, c]);
+          arr.push([row, X - ny * a + nx * k, Y + nx * a + ny * k, 31.52 + z, nx, ny, u, v, dep, c,
+            [9, 8.5, X, HOME], [a, z + 4.4, u, v]]);
         draw(0, 0, 0.15, 3.85, 4.95, 0.33, style.trim);
         for (const t of [-1, 1]) {
           draw(0, t * 1.07, 0.354, 3.18, 2.11, 1, "#314954", glass);
@@ -217,6 +226,8 @@ export function relief(group, mats, opts = {}) {
         });
       let mid = (r.min + r.max) / 2,
         bottom = low;
+      const kind = style.kind === "glass" || style.kind === "metal" || !b.residential ? OFFICE : HOME;
+      let room = null;
       function put(arr, a, h, depth, width, height, thick, c) {
         if (
           width <= 0 ||
@@ -237,6 +248,7 @@ export function relief(group, mats, opts = {}) {
           height,
           thick,
           c,
+          ...(arr === glass ? [room ?? [width + 4.5, bh, row + mid, kind], [room ? a : 0, h, width, height]] : []),
         ]);
       }
       const box = (a, z, k, u, v, w, c) => put(blocks, a, z, k, u, v, w, c);
@@ -294,6 +306,7 @@ export function relief(group, mats, opts = {}) {
           const start = glass.length;
           for (let j = 0; j < n; j++) {
             mid = center - side * (j + 0.5 - n * 0.5) * slot;
+            room = [slot - 0.1, height, (style.seed % 997) + j * 7.3, SHOP];
             storefront(
               {
                 ...p,
@@ -306,6 +319,7 @@ export function relief(group, mats, opts = {}) {
               pane,
             );
           }
+          room = null;
           b.shop = { bays: n, panes: glass.length - start, doors: 1 };
           continue;
         }
@@ -337,9 +351,11 @@ export function relief(group, mats, opts = {}) {
             )
               continue;
             p.seed = (style.seed + level * 109 + i * 31) >>> 0;
+            room = [Math.max(slot - 0.3, p.width), bh, (p.seed % 9973) * 0.37, kind];
             const deep = p.quality && dist < lim.bayFt ? deepBay(box, pane, lim) : null;
             detailBay(p, deep ? deep.box : box, deep ? deep.pane : pane);
             deep?.flush();
+            room = null;
             placed++;
           }
         }
