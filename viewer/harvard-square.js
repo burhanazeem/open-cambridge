@@ -9,9 +9,11 @@ import { nearHarvard, squareBuilding, specHeight, dark } from "./harvard-square-
 import { finish } from "./frontage.js";
 import { storefront } from "./shop.js";
 import { createActor, poseActor } from "./vehicles.js";
+export { yieldTraffic } from "./harvard-square-now.js";
+import { bankSign, construction, insideSite, lehmanHall, parkTraffic, patch } from "./harvard-square-now.js";
 
-// Only the wall material changes. The mapped shapes stay as they are.
-const finishes = { 16992: ["345-5", "brick"], 7603: ["345-3", "brick"], 16976: ["357-3", "stone"], 16977: ["357-11", "stone"] };
+// Only the wall material changes. The mapped shapes stay as they are. The Yard halls are brick in the 2019 aerial view.
+const finishes = { 7623: ["318-20", "brick"], 7604: ["318-21", "brick"], 16992: ["345-5", "brick"], 7603: ["345-3", "brick"], 16976: ["357-3", "stone"], 16977: ["357-11", "stone"] };
 const KIOSK = { row: 945, id: "357-1" }, PAVILION = { row: 932, id: "999-878" };
 
 // The mapped fences and walls on the island predate the present plaza project.
@@ -365,14 +367,15 @@ function brickPaving() {
   return map;
 }
 let brickMat;
-export function paveSquare(group, x, y) {
+// idea: the car-free view, which shows the plaza finished. Today's crossing is temporary asphalt.
+export function paveSquare(group, x, y, idea = false) {
   if (!nearHarvard(x, y)) return;
   if (!brickMat) {
     brickMat = new T.MeshLambertMaterial({ map: brickPaving(), side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     brickMat.userData.shared = true;
   }
   const xyz = [], uv = [], ix = [];
-  for (const [polys, h] of [[paving.brick, 0.405], [paving.crossing, 0.03]]) for (const poly of polys) {
+  for (const [polys, h] of [[paving.brick, 0.405], [idea ? paving.crossing : [], 0.03]]) for (const poly of polys) {
     const flat = [], holes = [], base = xyz.length / 3;
     for (const r of poly) {
       if (flat.length) holes.push(flat.length / 2);
@@ -404,7 +407,7 @@ function lathe(group, x, y, profile, color, row, sides = 24) {
   group.add(m);
 }
 
-// The kiosk: four pairs of brick and limestone piers under crossing copper vaults. Bay spacing and
+// The kiosk: four pairs of brick and limestone piers under crossing vaults, dark bronze in the 2025 and 2026 photographs. Bay spacing and
 // roof curves follow the detailed study in tour/harvard.mjs, converted from meters.
 function kiosk(group, k) {
   const row = KIOSK.row, M = 3.2808, ground = 0.4;
@@ -447,10 +450,10 @@ function kiosk(group, k) {
     for (let i = 0; i <= 5; i++) box(s * 5.46, 2.05, -2.1 + i * 0.84, 0.13, 1.6, 0.07, "#26282a");
   }
   // Roof. The long vault runs the length of the building and a short one crosses at the doors.
-  const roof = new T.Group(), green = new T.MeshLambertMaterial({ color: 0x7fae97, side: T.DoubleSide }), under = new T.MeshLambertMaterial({ color: 0xcdb892, side: T.DoubleSide });
+  const roof = new T.Group(), bronze = new T.MeshLambertMaterial({ color: 0x4d423a, side: T.DoubleSide }), under = new T.MeshLambertMaterial({ color: 0xcdb892, side: T.DoubleSide });
   const long = d => 3.6 - 0.55 * (d / 4.57) ** 2, cross = a => 3.85 - 0.8 * ((a - 0.45) / 1.45) ** 2;
-  for (const [lift, mat] of [[0, green], [-0.09, under]]) {
-    const g = new T.PlaneGeometry(1, 1, 64, 40), p = g.attributes.position;
+  for (const [lift, mat] of [[0, bronze], [-0.09, under]]) {
+    const g = new T.PlaneGeometry(1, 1, 128, 40), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const a = p.getX(i) * 13.76, d = p.getY(i) * 9.4;
       const x = Math.min(4.57, Math.max(-4.57, d)), [e, n] = spot(a, d);
@@ -464,13 +467,13 @@ function kiosk(group, k) {
     roof.add(mesh);
   }
   for (const s of [-1, 1]) {
-    for (let i = 0; i < 48; i++) {
-      const a = -6.88 + 13.76 * (i + 0.5) / 48, h = Math.max(long(4.57), Math.abs(a - 0.45) < 1.45 ? cross(a) : 0);
-      box(a, h - 0.12, s * 4.7, 0.3, 0.24, 0.12, "#4c4a3c");
+    for (let i = 0; i < 128; i++) {
+      const a = -6.88 + 13.76 * (i + 0.5) / 128, h = Math.max(long(4.57), Math.abs(a - 0.45) < 1.45 ? cross(a) : 0);
+      box(a, h - 0.12, s * 4.7, 0.13, 0.24, 0.12, "#39302b");
     }
     for (let i = 0; i < 28; i++) {
       const d = -4.7 + 9.4 * (i + 0.5) / 28;
-      box(s * 6.9, long(Math.min(4.57, Math.max(-4.57, d))) - 0.12, d, 0.12, 0.26, 0.36, "#4c4a3c");
+      box(s * 6.9, long(Math.min(4.57, Math.max(-4.57, d))) - 0.12, d, 0.12, 0.26, 0.36, "#39302b");
     }
   }
   const c = document.createElement("canvas"), g = c.getContext("2d");
@@ -495,7 +498,7 @@ function kiosk(group, k) {
   const map = new T.CanvasTexture(c);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
-  const sign = new T.Mesh(new T.PlaneGeometry(2.85 * M, 0.84 * M), new T.MeshLambertMaterial({ map, alphaTest: 0.4 }));
+  const sign = new T.Mesh(new T.PlaneGeometry(2.85 * M, 0.84 * M), new T.MeshLambertMaterial({ map, alphaTest: 0.4, emissive: 0xa01c12, emissiveMap: map }));
   const [e, n] = spot(0.45, 4.8);
   sign.position.set(e, 3.4 * M + ground, -n);
   sign.rotation.y = Math.atan2(west[0], -west[1]);
@@ -518,7 +521,7 @@ function pavilion(group, k) {
   lathe(group, x, y, [[5.2, 11], [5.2, 12.2], [4.9, 12.7], [3.7, 14.2], [1.9, 15.3], [0.5, 15.8], [0.35, 17], [0.12, 17.4], [0.08, 23]], 0x57594c, row, 32);
 }
 
-function furniture(group, k) {
+function furniture(group, k, idea) {
   // Station entrance: a glass shelter on posts, on the footprint in the 2019 site plan.
   const c = plan(27, -69), across = [UP[1], -UP[0]], half = [11.2, 14];
   const spot = (u, v) => plan(27 + u, -69 + v);
@@ -540,6 +543,8 @@ function furniture(group, k) {
   for (let i = 0; i < 7; i++) box(-7 + i * 2, 0, 0.68, 1.2, 0.06, 20, i % 2 ? "#2f2f2f" : "#777570");
   for (const v of [-10.4, 10.4]) box(-2, v, 3.1, 17, 0.14, 0.14, "#b9bec0");
 
+  patch(group, plan, [[-17, -27], [17, -27], [17, 27], [-17, 27]], 0.41, idea ? 0x9a6a58 : 0x5b5c5d);
+  if (!idea) return construction(group, k, plan, planters);
   // Planting beds behind granite seat walls.
   const soil = [];
   for (const { edge } of planters) {
@@ -576,12 +581,14 @@ const shrub = new T.IcosahedronGeometry(1, 1), leaf = new T.MeshLambertMaterial(
 leaf.userData.shared = leafLight.userData.shared = true;
 
 // People standing and walking on the brick, away from walls and furniture. Same places every visit.
-export function squarePeople(limit = 46) {
+const planAt = (x, y) => [(x - O[0]) * UP[1] - (y - O[1]) * UP[0], (x - O[0]) * UP[0] + (y - O[1]) * UP[1]];
+export function squarePeople(limit = 46, idea = false) {
   const out = [], blocked = [[...O, 26], [-1906, -1657, 12], [...plan(27, -69), 22]];
   for (let x = -2190; x < -1770; x += 6.5) for (let y = -1860; y < -1420; y += 6.5) {
     const n = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
     if (n > 0.16 || blocked.some(b => Math.hypot(x - b[0], y - b[1]) < b[2])) continue;
     if (![[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].every(([u, v]) => paving.brick.some(p => pointIn(p, x + u, y + v)))) continue;
+    if (!idea && insideSite(...planAt(x, y), 5)) continue;
     if (planters.some(p => p.edge.some(q => Math.hypot(plan(...q)[0] - x, plan(...q)[1] - y) < 9))) continue;
     if (out.every(p => Math.hypot(p.x - x, p.y - y) > 11)) out.push({ x, y, heading: n * 40, phase: (n * 57) % 1 });
   }
@@ -613,7 +620,7 @@ export function squareLamps(group, lights) {
 export const squareTrees = () => planters.flatMap(p => p.trees.map(q => plan(...q)));
 
 // Adds the illustrated Square and returns the rows still to be drawn from the City's shapes.
-export function addHarvardSquare(group, rows, x, y, mats) {
+export function addHarvardSquare(group, rows, x, y, mats, idea = false) {
   if (!nearHarvard(x, y)) return rows;
   const k = kit(group, mats), done = new Set();
   for (const b of rows) {
@@ -621,6 +628,7 @@ export function addHarvardSquare(group, rows, x, y, mats) {
     if (spec) {
       erect(k, b, spec, rows);
       if (b[4] === 7213) penthouse(k, b[4]);
+      if (b[4] === 16981) bankSign(group, b[4], [-1869.5, -1718.5], [0.334, 0.943], specHeight(spec) + (spec.parapet || 0));
       done.add(b);
     } else if (b[4] === KIOSK.row && b[0] === KIOSK.id) {
       kiosk(group, k);
@@ -631,8 +639,11 @@ export function addHarvardSquare(group, rows, x, y, mats) {
     }
   }
   if (nearHarvard(x, y, 700)) {
-    furniture(group, k);
-    squarePeople(globalThis.innerWidth < 650 ? 24 : 46).forEach((p, i) =>
+    const phone = globalThis.innerWidth < 650;
+    furniture(group, k, idea);
+    if (!idea) parkTraffic(group, phone ? 8 : 15);
+    if (rows.some(b => b[4] === 7399 && b[0] === "318-25")) lehmanHall(k, wallFront);
+    squarePeople(phone ? 24 : 46, idea).forEach((p, i) =>
       group.add(poseActor(createActor("ped", "harvard-" + i), { ...p, elevation: 0.4 }, p.phase)));
   }
   k.flush();
@@ -640,7 +651,7 @@ export function addHarvardSquare(group, rows, x, y, mats) {
     const [id, material] = finishes[b[4]] || [];
     if (id !== b[0]) return b;
     const copy = Object.create(b);
-    copy[9] = { ...b[9], material };
+    copy[9] = { ...b[9], material, tone: material === "brick" ? 0 : undefined };
     return copy;
   });
 }

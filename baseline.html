@@ -201,6 +201,8 @@
       #squareKey p, #squareKey a, #squareKey button { font-size: 12px; }
       #squareKey button { padding: 5px 9px; }
       #squareKey .line { flex-wrap: wrap; gap: 6px; }
+      #squareKey summary, #squareKey li { font-size: 12px; }
+      #squareKey ul { margin: 4px 0 8px; padding-left: 16px; }
       #squareKey strong { font: 21px/1.1 Georgia, serif; }
       #squareKey i { display: inline-block; width: 18px; height: 7px; border-radius: 3px; margin: 0 7px 1px 0; }
       #squareKey p i + i, #squareKey p i:not(:first-child) { margin-left: 10px; }
@@ -746,6 +748,15 @@ dialog{background:#fcf4e5}
             </div>
             <p id="squarePick" aria-live="polite"></p>
             <p>An idea to discuss, not a City plan. Traffic is a model estimate for a weekday morning peak hour, not a count.</p>
+            <details id="squareSources"><summary>Where the numbers come from</summary>
+              <p>Counts feed a traffic model. Streets without a count, and every car-free figure, are estimates.</p>
+              <ul>
+                <li><a href="https://data.cambridgema.gov/d/jwtp-n65u" target="_blank" rel="noopener">City traffic sensors</a>, September and October 2026</li>
+                <li><a href="https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf" target="_blank" rel="noopener">Mount Auburn Street study</a>, 2022</li>
+                <li><a href="https://www.cambridgema.gov/-/media/files/traffic/2022/gardenst/postinstallationdata/033023gardenstreetsafetyimprovementprojcetlocaltrafficanalysis.pdf" target="_blank" rel="noopener">Garden Street study</a>, 2023</li>
+                <li><a href="https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf" target="_blank" rel="noopener">Quincy and Kirkland study</a>, 2024</li>
+              </ul>
+            </details>
             <a href="walk.html?square=car-free#street=harvard">Walk the car-free Square →</a> ·
             <a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/car-free-harvard-square" target="_blank" rel="noopener">Read the study ↗</a>
           </div>
@@ -876,6 +887,6 @@ dialog{background:#fcf4e5}
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261225p" defer></script>
+    <script src="viewer/baseline.js?v=20261225q" defer></script>
   </body>
 </html>

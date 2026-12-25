@@ -184,7 +184,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study) {
       key !== "glass";
     const style = frontageStyle(b, key);
     b.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
-    let wall = plain ? neutral : wallMaterial(key, row % 4, aux);
+    let wall = plain ? neutral : wallMaterial(key, b[9]?.tone ?? row % 4, aux);
     const wood = key === "wood",
       brick = key === "brick";
     const body = b.detailed

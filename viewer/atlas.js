@@ -377,7 +377,7 @@ function build(water) {
     }
   }
   for (const p of water) mesh(ground, p, 1, 0.025, false);
-  for (const p of [...square.brick, ...square.crossing]) mesh(ground, p, 3, 0.05, false);
+  for (const p of square.brick) mesh(ground, p, 3, 0.05, false);
   ground.send();
   strokes.send();
   B.forEach((b, i) => {

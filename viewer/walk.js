@@ -1,6 +1,6 @@
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { placeView } from "./place-view.js";
-import { addHarvardSquare, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe } from "./harvard-square.js";
+import { addHarvardSquare, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
 import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
 import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
@@ -334,11 +334,11 @@ async function loadBlock(force = false) {
   groundMats = detail ? surfaces.mats : mats;
   const harvard = !state.plain && nearHarvard(x, y);
   drawGround(g, streets, water, x, y, groundMats, harvard ? twinGlobe : undefined);
+  const plaza = square && nearSquare(x, y, 1700) ? square : null;
   if (harvard) {
-    paveSquare(g, x, y);
+    paveSquare(g, x, y, !!plaza);
     squareLamps(g, streets.lights);
   }
-  const plaza = square && nearSquare(x, y, 1700) ? square : null;
   if (plaza) pavePlaza(g, plaza, groundMats);
   if (detail) surfaces.bake(g, group, x, y);
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
@@ -356,7 +356,7 @@ async function loadBlock(force = false) {
   }
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
   const rest = addLandmarks(h, group, state.plain);
-  houses(h, state.plain ? rest : addHarvardSquare(h, rest, x, y, groundMats), pilot, groundMats, state.plain, streets, x, y, study);
+  houses(h, state.plain ? rest : addHarvardSquare(h, rest, x, y, groundMats, !!plaza), pilot, groundMats, state.plain, streets, x, y, study);
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -366,7 +366,7 @@ async function loadBlock(force = false) {
     const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
     points.sort((a, b) => distance(a) - distance(b));
     for (const p of points.slice(0, maxTrees)) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
-    if (harvard) for (const [east, north] of squareTrees()) flora.tree(east, -north, 8);
+    if (harvard && plaza) for (const [east, north] of squareTrees()) flora.tree(east, -north, 8);
     if (plaza) for (const [east, north] of furnishPlaza(h, plaza, group)) flora.tree(east, -north, 9);
     flora.finish();
     lighting.tintTrees(t);
@@ -693,6 +693,7 @@ function draw() {
     cam.position.set(s.x, 5.75, -s.y);
     cam.lookAt(s.x + dx, 5.75 + Math.tan(state.tilt), -s.y - dy);
   }
+  yieldTraffic(state.roof ? null : s);
   lighting.setFog(state.plain, state.roof);
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);

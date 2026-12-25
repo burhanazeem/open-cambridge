@@ -35,6 +35,9 @@ export function streetCard(street, view) {
     });
   if (!lines.length) lines.push("No car traffic in the model");
   lines.push("Model estimate, weekday morning peak");
+  // Real counts on this street, kept apart from the model's own figure for today.
+  for (const c of street.counts || [])
+    lines.push("Counted " + c.when + ": " + number(c.vehicles) + " " + c.toward + (c.where ? " " + c.where : ""));
   return { title: street.name, lines };
 }
 
@@ -130,7 +133,7 @@ export async function carFreeLayer() {
       }
     if (!best) return null;
     const card = streetCard(best, state.view);
-    return { card, text: card.title + ": " + card.lines.join(". "), sources: [] };
+    return { card, text: card.title + ": " + card.lines.join(". "), sources: [...new Map((best.counts || []).map(c => [c.url, [c.url, c.source]])).values()] };
   }
   return { data, state, draw, hit };
 }

@@ -146,7 +146,7 @@ function squareDrawing() {
   return drawing;
 }
 function squareGround() {
-  for (const poly of brick ? [...brick.brick, ...brick.crossing] : []) paths([poly], "#dfa793");
+  for (const poly of brick?.brick || []) paths([poly], "#dfa793");
 }
 function squareNames(names) {
   ctx.save();
@@ -906,7 +906,12 @@ function pick(a, b) {
   }
   const street = $("square").checked && squareLayer?.hit(a, b);
   if (street) {
-    $("squarePick").textContent = street.text;
+    $("squarePick").textContent = street.text + " ";
+    for (const [url, name] of street.sources) {
+      const link = document.createElement("a");
+      Object.assign(link, { href: url, target: "_blank", rel: "noopener", textContent: name + " ↗" });
+      $("squarePick").append(link, " ");
+    }
     if (innerWidth <= 730) $("squareKey").scrollIntoView({ block: "nearest" });
     return;
   }
