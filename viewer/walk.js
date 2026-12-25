@@ -11,6 +11,7 @@ import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { linkedBuilding, lotLink, searchedBuilding } from "./links.mjs";
+import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
@@ -84,6 +85,7 @@ let state = {
   textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
   light: lightName(new URLSearchParams(location.search).get("light")),
   auto: false,
+  envelope: ["allowed", "compare"].find((v) => v === new URLSearchParams(location.search).get("envelope")) ?? "",
 };
 let anchor = [Infinity, Infinity],
   stamp = 0,
@@ -305,7 +307,7 @@ async function loadBlock(force = false) {
   const g = new T.Group(),
     h = new T.Group(),
     t = new T.Group();
-  const group = B.filter((b) => near(b.box, x, y, 760));
+  const group = B.filter((b) => near(b.box, x, y, 760) && !(cleared >= 0 && b[5][0]?.[0] === cleared));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
   groundMats = detail ? surfaces.mats : mats;
@@ -322,6 +324,7 @@ async function loadBlock(force = false) {
     }
   }
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
+  for (const m of [...h.children]) if (cleared >= 0 && byId.get(m.userData.bldgID)?.[5][0]?.[0] === cleared) h.remove(m);
   houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y);
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
@@ -509,6 +512,82 @@ function parcelOverlay() {
   }
   if(mark)mark.visible = state.roof;
 }
+// What zoning allows on the open lot, from envelopes.py. "allowed" clears today's buildings
+// off the lot. "compare" draws the same shape see-through around them.
+let envelopes = null,
+  envelopesLoading = null,
+  envelope,
+  envelopeShown = "",
+  cleared = -1;
+const envelopeLot = () => (envelopes && state.envelope && !$("detail").hidden && P[selected]?.[2]) || "";
+function envelopeOverlay() {
+  const loc = envelopeLot(), key = loc && loc + state.envelope;
+  if (key === envelopeShown) return;
+  dispose(envelope);
+  envelope = null;
+  envelopeShown = key;
+  if (loc && envelopes.lots[loc]) city.add((envelope = envelopeMesh(envelopes.lots[loc][0], state.envelope === "compare")));
+}
+async function clearLot() {
+  const loc = envelopeLot();
+  const next = loc && state.envelope === "allowed" && envelopeNotes(envelopes, loc).drawn ? selected : -1;
+  dirty = true;
+  if (next === cleared) return;
+  cleared = next;
+  await loadBlock(true);
+}
+function showEnvelope() {
+  const el = $("envelope"), p = P[selected];
+  if (state.envelope && !envelopes)
+    envelopesLoading ??= dataFile("walk/envelopes.json.gz?v=@@ENVELOPES@@").then((data) => {
+      envelopes = data;
+      showEnvelope();
+    }).catch((e) => {
+      console.warn("Zoning envelopes unavailable", e);
+      envelopesLoading = null;
+      state.envelope = "";
+      showEnvelope();
+      notice("The zoning envelopes could not load.");
+    });
+  if (el && p) {
+    const button = (mode, label) => '<button data-envelope="' + mode + '"' + (mode ? ' aria-pressed="' +
+      (state.envelope === mode) + '"' + (state.envelope === mode ? ' class="on"' : "") : "") + ">" + label + "</button>";
+    if (!state.envelope) el.innerHTML = '<button class="pine" data-envelope="allowed">Show what zoning allows</button>';
+    else if (!envelopes) el.innerHTML = "<small>Loading zoning rules…</small>";
+    else {
+      const notes = envelopeNotes(envelopes, p[2], p.main && chosen ? chosen[1] : 0),
+        { sections, links } = envelopeSources(envelopes, p[2]);
+      el.innerHTML = '<div class="envelopeModes" role="group" aria-label="Zoning envelope">' + button("allowed", "What’s allowed") +
+        button("compare", p.main ? "With today’s building" : "See-through") + button("", "Hide") + "</div>" +
+        (notes.conditional ? '<p class="envelopeKey"><i></i>Allowed outright <i></i>With a condition</p>' : "") +
+        notes.lines.map((line) => "<p>" + clean(line) + "</p>").join("") +
+        (links.length ? "<small>Estimate from City maps and ordinances adopted through " + envelopes.through + ". Not a permit decision. § " +
+          clean(sections.join("; ")) + " · " + links.map(([name, url]) => '<a href="' + clean(url) +
+          '" target="_blank" rel="noopener">' + clean(name) + " ↗</a>").join(" ") +
+          ' <a href="https://github.com/burhanazeem/open-cambridge/blob/main/ZONING.md" target="_blank" rel="noopener">Method ↗</a></small>' : "");
+    }
+    for (const b of el.querySelectorAll("button")) b.onclick = () => chooseEnvelope(b.dataset.envelope).catch(error);
+  }
+  clearLot().catch(error);
+}
+async function chooseEnvelope(mode) {
+  const opening = !state.envelope;
+  state.envelope = mode;
+  const url = new URL(location.href);
+  if (mode) url.searchParams.set("envelope", mode);
+  else url.searchParams.delete("envelope");
+  history.replaceState(null, "", url);
+  if (opening) {
+    const box = P[selected].box;
+    focusB = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+    state.range = clamp(Math.max(box[2] - box[0], box[3] - box[1]) * 2, 240, 480);
+    changeView(true);
+  }
+  showEnvelope();
+  await envelopesLoading;
+  await clearLot();
+  $("envelope")?.querySelector(mode ? "[aria-pressed=true]" : "button")?.focus({ preventScroll: true });
+}
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
 const placeHash=p=>"#place="+placeKey(p);
@@ -640,6 +719,7 @@ function draw() {
     return;
   }
   parcelOverlay();
+  envelopeOverlay();
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
@@ -808,6 +888,7 @@ function frame() {
 }
 function closeDetails() {
   $("detail").hidden = true;
+  clearLot().catch(error);
   if (!chosen) return;
   chosen = null;
   updateLink();
@@ -931,6 +1012,7 @@ async function jump(i, initial = false, targetRow, address) {
   const p = P[i];
   selected = i;
   chosen = null;
+  cleared = -1;
   matched = targetRow || null;
   let x = p[3],
     y = p[4];
@@ -992,6 +1074,7 @@ async function jump(i, initial = false, targetRow, address) {
   trees.visible = !state.roof;
   if (!initial && dist <= 470)
     notice((address || p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
+  if (!p.main && (!initial || state.envelope)) describeLot(i);
   dirty = true;
 }
 // Every selection gets its own destination node. A slow fetch for a previous
@@ -1063,6 +1146,7 @@ function describe(b) {
       ' in 3D →</a>' + (landmark.id === "668-32" ?
       ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
     '<div id="lotAddresses"></div>' +
+    (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
     (landmark ? line("Parcel address",site) : "") +
@@ -1140,7 +1224,35 @@ function describe(b) {
   if (changedBuilding) $("detail").scrollTop = 0;
   if ($("walkEvidence")) reportEvidence($("walkEvidence"), b, p);
   focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
+  showEnvelope();
   dirty = true;
+}
+// An empty lot has no building to select, but zoning may still allow one.
+function describeLot(i) {
+  const p = P[i];
+  chosen = null;
+  selected = i;
+  setWalk(false);
+  $("parcel").innerHTML = "<h2>" + clean(p[0] || "Lot " + p[1]) + '</h2><div id="envelope"></div><dl><dt>Map–lot</dt><dd>' +
+    clean(p[1]) + "</dd><dt>Land area</dt><dd>" + (p[5] ? fmt(p[5]) + " ft²" : "Unknown") + "</dd><dt>Base districts</dt><dd>" +
+    clean(p[6] || "None") + '</dd></dl><p><small>No building is mapped on this lot.</small></p><div id="refs"><a href="Cambridge.html#' +
+    p[2] + '">Parcel details →</a></div>';
+  $("detail").hidden = false;
+  $("detail").scrollTop = 0;
+  $("atlas").href = "Cambridge.html#" + p[2];
+  focusB = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2];
+  updateLink();
+  showEnvelope();
+  dirty = true;
+}
+// Even-odd test, so a ring inside a polygon counts as a hole. Lots use tenths of a foot.
+function covers(p, x, y) {
+  let inside = false;
+  if (near(p.box, x / 10, y / 10, 0))
+    for (const r of p[8].flat())
+      for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2)
+        if (r[i + 1] > y !== r[j + 1] > y && x < ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) inside = !inside;
+  return inside;
 }
 function pick(x, y) {
   if(localView){
@@ -1148,7 +1260,9 @@ function pick(x, y) {
     return;
   }
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
   for (let hit of ray.intersectObject(solids, true)) {
+    if (hit.distance > wall) return;
     const d = hit.object.userData,
       b = d.bldgID
         ? byId.get(d.bldgID)
@@ -1158,6 +1272,10 @@ function pick(x, y) {
       return;
     }
   }
+  if (wall !== undefined) return;
+  const ground = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0)), new T.Vector3());
+  const lot = ground ? P.findIndex((p) => !p.main && covers(p, ground.x * 10, -ground.z * 10)) : -1;
+  if (state.roof && lot >= 0) return describeLot(lot);
   closeDetails();
 }
 function controls() {

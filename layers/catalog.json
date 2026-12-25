@@ -58,6 +58,14 @@
       "kind": "scenario", "status": "published", "depends": ["streets", "counts"],
       "files": ["viewer/scenario.mjs", "walk/STREETS-PILOT.md", "streets.html"]
     },
+    "zoning-envelopes": {
+      "kind": "scenario", "status": "published", "depends": ["lots", "streets"],
+      "files": ["data/zoning-rules.csv", "walk/envelopes.json.gz", "envelopes.py", "viewer/envelope.mjs", "ZONING.md"],
+      "sources": ["Base zoning districts", "Zoning overlay districts", "TRANS_Centerlines"],
+      "key": "loc_id within the parcel snapshot",
+      "time": "Ordinances adopted through September 14, 2026. data/zoning-rules.csv names the ordinance and date for each district.",
+      "scope": "Estimated housing height and yards per assessing parcel. Not a zoning lot determination."
+    },
     "walk": {
       "kind": "presentation", "status": "published", "depends": ["overlaps", "buildings", "streets"],
       "files": ["walk.html", "viewer/walk.js", "walk/FACADES.md"]
