@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/walk/layers-rain.jpg">
 <meta property="og:description" content="Walk Cambridge and help us recreate it.">
 <link rel="icon" href="home/block.svg">
-<link rel="stylesheet" href="home/style.css">
-<script defer src="home/home.js"></script>
+<link rel="stylesheet" href="home/style.css?v=rail1">
+<script defer src="home/home.js?v=rail1"></script>
 </head>
 <body>
 <header class="wrap">
@@ -96,6 +96,37 @@
 <a class="film-credit" href="https://github.com/burhanazeem/open-cambridge/tree/main/film">Film credits ↗</a>
 </div>
 <div class="projects wrap">
+<section id="trains" class="contribution" aria-labelledby="rail-title">
+<video controls playsinline preload="none" width="800" height="800" poster="home/trains.jpg" src="home/trains.mp4" aria-label="14-second silent replay of trains at Lechmere and Central Square, then a map of the subway reaching Harvard, Porter and Alewife"></video>
+<div>
+<p class="byline">Built by <a href="https://github.com/burhanazeem/open-cambridge/pull/46">Saketh Sundar</a> of <a href="https://railwayback.com/">Railwayback</a></p>
+<h2 id="rail-title">Where’s the T right now?</h2>
+<p>Follow a Green Line train into Lechmere or look under Mass Ave for the Red Line. Then turn the clock back to 1912, when the subway first reached Harvard Square.</p>
+<div class="links"><a class="go" href="baseline.html#x=800&amp;y=-260&amp;w=26400&amp;rail=live">See live trains →</a><a href="walk.html?trains=1&amp;xray=1#street=central">X-ray Central Square</a><a href="baseline.html#x=3300&amp;y=-3350&amp;w=16100&amp;rail=history&amp;ry=1912">Explore rail history</a></div>
+<p class="limits">Live views check the MBTA every 15 seconds. The clip replays recorded positions. Car placement and tunnel depth are estimates.</p>
+</div>
+</section>
+<section id="harvard-square" class="contribution" aria-labelledby="square-title">
+<video controls playsinline preload="none" width="800" height="800" poster="home/harvard.jpg" src="home/harvard.mp4" aria-label="Silent tour of a proposed car-free center, with projected traffic on Mason Street and at the Garden Street turnaround"></video>
+<div>
+<p class="byline">Modeled by <a href="https://github.com/burhanazeem/open-cambridge/pull/42">sacohen11</a></p>
+<h2 id="square-title">A car-free Harvard Square?</h2>
+<p>If the center closed to cars and southbound buses used the tunnel, where would traffic go?</p>
+<div id="flows" hidden>
+<label for="road">Choose a street</label>
+<select id="road"></select>
+<div aria-live="polite" aria-atomic="true">
+<table>
+<caption id="units"></caption>
+<thead><tr><th scope="col">Peak</th><th scope="col">Today</th><th scope="col">Car-free</th><th scope="col">Change</th></tr></thead>
+<tbody id="estimates"></tbody>
+</table>
+</div>
+</div>
+<p class="limits">A preliminary community study. The model assumes every driver still makes the trip and leaves out signals and queues.</p>
+<div class="links"><a class="go" href="examples/car-free-harvard-square/scenario.jpg">Open the map →</a><a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/car-free-harvard-square">Read the study ↗</a><a href="examples/car-free-harvard-square/flows.csv" download>Get the data</a></div>
+</div>
+</section>
 <section>
 <img src="tour/compare.jpg" loading="lazy" alt="Central Square in 1916 and today, side by side">
 <div><h2>Central Square, then and now</h2>

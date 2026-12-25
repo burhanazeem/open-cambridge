@@ -122,7 +122,7 @@ h3{font:700 25px/1.15 Unbounded,Arial,sans-serif}
 .foundation a:not(.go){text-decoration:underline}
 .foundation textarea{color:var(--ink)}
 .projects section{border:none;position:relative}
-.projects section+section:before{position:absolute;content:'';width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 14px)}
+.projects section+section:before{position:absolute;top:0;left:0;content:'';width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 14px)}
 .projects img{border-radius:6px;box-shadow:0 3px 0 var(--ink)}
 .next{text-align:center;padding:85px 0;background:var(--teal) url(closing.webp) center/100% 100%}
 .next p{margin:27px auto;max-width:57ch}
@@ -216,3 +216,17 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 @media(max-width:520px){.opening .skyline{aspect-ratio:1.69}.opening .skyline img{height:auto}.opening .skyline strong{bottom:5%}}
 
 .film-credit{display:inline-block;margin-top:10px;font-size:15px;color:var(--teal)}
+
+/* Community demos keep a square viewport and wait for a click to play. */
+.projects .contribution video{display:block;width:100%;max-width:510px;height:auto;aspect-ratio:1;margin:auto;border-radius:8px;box-shadow:0 3px 0 var(--ink)}
+@media(min-width:801px){.projects .contribution:nth-child(even) video{order:1}}
+.contribution>div{min-width:0}
+.contribution .byline{font-weight:600;font-size:17px;margin:0 0 12px}
+.contribution .limits{font-size:16px;margin:17px 0;color:#394d68}
+#flows label{display:block;font-weight:700;font-size:16px;margin-bottom:5px}
+#flows select{width:100%;min-width:0;border:2px solid var(--ink);background:white;color:var(--ink);font:600 17px Instrument,Arial,sans-serif;padding:10px;border-radius:7px;text-overflow:ellipsis}
+#flows table{width:100%;font-variant-numeric:tabular-nums;font-size:clamp(16px,1.5vw,20px);text-align:right;border-collapse:collapse}
+#flows caption{text-align:left;font-size:15px;margin:11px 0 4px}
+#flows :is(td,th){padding:6px 2px;border-bottom:1px solid var(--line)}
+#flows th:first-child{text-align:left}
+#flows tbody td:last-child{font-weight:700;color:var(--teal)}
