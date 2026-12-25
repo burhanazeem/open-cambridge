@@ -762,7 +762,33 @@
         #views summary svg{display:block;width:14px}
       }
       #scene.film { filter: url("#filmCurve"); }
+      #light:has(option[value="live"]:checked) {width:177px}
+      #liveWeather {
+        position:absolute;
+        right:0;
+        top:calc(100% + 8px);
+        max-width:100%;
+        border-radius:12px;
+        padding:6px 11px;
+        font-size:12px;
+        color:var(--ink);
+        background:var(--paper);
+        box-shadow:var(--shade);
+        text-align:center;
+        text-wrap:balance;
+      }
+      #liveWeather strong {color:var(--pine)}
+      header:has(details[open],#results:not(:empty)) #liveWeather {display:none}
+      @media(max-width:1120px){
+        #light:has(option[value="live"]:checked) {width:161px}
+      }
+      @media(min-width:791px) and (max-width:1000px){
+        #liveWeather {top:118px}
+      }
       @media(max-width:790px){
+        #liveWeather {font-size:11.5px}
+        body:has(#liveWeather:not([hidden])) #placeBar {top:158px}
+        body:has(#detail:not([hidden])) #liveWeather {display:none}
         header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
         #searchbox,[data-place] #searchbox {width:100%;grid-column:1;grid-row:1}
         #views {grid-column:2;grid-row:1}
@@ -882,6 +908,7 @@
             <option value="golden">Golden hour</option>
             <option value="blueHourEmber">Blue hour</option>
             <option value="rain">After rain</option>
+            <option value="live">Live Cambridge</option>
           </select>
         </label>
         <div class="card" id="style">
@@ -912,6 +939,9 @@
             </div>
           </div>
         </details>
+      </div>
+      <div id="liveWeather" role="status" hidden>
+        <strong>Cambridge now</strong> · <span id="liveConditions"></span>
       </div>
     </header>
 
@@ -967,6 +997,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=76b86499b8"></script>
+    <script defer src="walk/app.js?v=62ea8fad02"></script>
   </body>
 </html>
