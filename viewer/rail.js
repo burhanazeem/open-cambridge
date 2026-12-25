@@ -55,11 +55,42 @@ export const LIVE_NEAR_FT = 600;
 export const LIVE_EVERY_MS = 15000;
 
 // One request to the MBTA. Each vehicle gains its local position in feet.
-export async function fetchLive() {
+export async function fetchLive(signal) {
   const retrieved = Date.now();
-  const r = await fetch(LIVE_URL, { cache: "no-store" });
+  const r = await fetch(LIVE_URL, { cache: "no-store", signal });
   if (!r.ok) throw Error("MBTA returned " + r.status);
   return parseVehicles(await r.json(), retrieved).map(v => ({ ...v, at: local(v.lon, v.lat) }));
+}
+
+// One polling session per viewer. Invalidate previous responses even if a request
+// completes after the user switches layers or reopens Live.
+export function liveSession(receive, request = fetchLive) {
+  let current, timer;
+  function stop() {
+    clearTimeout(timer);
+    current?.abort();
+    current = null;
+  }
+  async function poll() {
+    const controller = current = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), LIVE_EVERY_MS);
+    let vehicles = [], error = null;
+    try {
+      vehicles = await request(controller.signal);
+    } catch (e) {
+      error = e.message || "unavailable";
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (controller !== current) return;
+    timer = setTimeout(poll, LIVE_EVERY_MS);
+    receive(vehicles, error);
+  }
+  return { stop, start() { stop(); return poll(); } };
+}
+
+export function staleReport(vehicle, now = Date.now()) {
+  return !vehicle.measured || now - vehicle.measured > LIVE_STALE_MS;
 }
 
 // Distance in feet from a point to the nearest of several lines.
@@ -147,7 +178,7 @@ export async function railLayer() {
   const shapes = service.shapes.map(s => ({ ...s, cum: measure(s.line), depth: depthById.get(s.id) }));
   const routes = service.routes;
   const colorOf = id => routes.find(r => r.id === id)?.color || "#555";
-  const state = { mode: "live", year: 1912, live: [], liveError: null, liveAt: 0, timer: 0 };
+  const state = { mode: "live", year: 1912, live: [], liveError: null, liveAt: 0 };
   let targets = [];
 
   // Grade and estimated depth near a reported position (see layers/underground.py).
@@ -163,34 +194,32 @@ export async function railLayer() {
     return "";
   }
 
-  async function poll() {
-    if (state.mode !== "live") return;
-    try {
-      state.live = (await fetchLive()).filter(v => distanceToLines(v.at, shapes.map(s => s.line)) <= LIVE_NEAR_FT);
-      state.liveAt = Date.now();
-      state.liveError = null;
-    } catch (e) {
-      state.liveError = e.message || "unavailable";
-    }
+  const feed = liveSession((vehicles, error) => {
+    state.live = vehicles.filter(v => distanceToLines(v.at, shapes.map(s => s.line)) <= LIVE_NEAR_FT);
+    state.liveAt = Date.now();
+    state.liveError = error;
     state.onchange?.();
-    state.timer = setTimeout(poll, LIVE_EVERY_MS);
-  }
+  });
 
   function setMode(mode) {
-    clearTimeout(state.timer);
+    feed.stop();
     state.mode = mode;
-    if (mode === "live") poll();
+    state.live = [];
+    state.liveAt = 0;
+    state.liveError = null;
+    targets = [];
+    if (mode === "live") feed.start();
   }
 
   function details() {
     if (state.mode === "live") {
-      if (state.liveError) return "Live positions unavailable (" + state.liveError + "). Try again in a minute.";
+      if (state.liveError) return "Live positions unavailable (" + state.liveError + "). Retrying automatically.";
       if (!state.liveAt) return "Contacting the MBTA…";
-      const ages = state.live.filter(v => v.measured).map(v => (state.liveAt - v.measured) / 1000);
-      const stale = state.live.filter(v => v.measured && state.liveAt - v.measured > LIVE_STALE_MS).length;
+      const ages = state.live.filter(v => v.measured).map(v => (Date.now() - v.measured) / 1000);
+      const stale = state.live.filter(v => staleReport(v)).length;
       return state.live.length + " trains reported near Cambridge. Retrieved " +
         new Date(state.liveAt).toLocaleTimeString() + (ages.length ? "; oldest report " + Math.round(Math.max(...ages)) + " s" : "") +
-        (stale ? "; " + stale + " older than 2 min (hollow)" : "") + ". Drawn where reported.";
+        (stale ? "; " + stale + " stale or undated (hollow)" : "") + ". Drawn where reported.";
     }
     const open = history.records.filter(r => openIn(r.periods, state.year));
     const lines = open.filter(r => r.kind === "line").length, stations = open.filter(r => r.kind === "station").length;
@@ -250,7 +279,7 @@ export async function railLayer() {
         label(st.point, st.name);
       }
       for (const v of state.live) {
-        const p = screen(v.at), stale = !v.measured || state.liveAt - v.measured > LIVE_STALE_MS;
+        const p = screen(v.at), stale = staleReport(v);
         dot(p, r, colorOf(v.route), "#fffefa", stale);
         targets.push({ vehicle: v, a: p[0], b: p[1], radius: Math.max(11, r + 3) });
       }
@@ -272,5 +301,5 @@ export async function railLayer() {
   }
 
   return { state, setMode, details, draw, hit, service, history, fleet,
-    stop() { clearTimeout(state.timer); state.mode = "off"; } };
+    stop() { setMode("off"); } };
 }

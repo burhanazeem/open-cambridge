@@ -61,3 +61,38 @@ test("a car number picks its fleet class for the card", () => {
 test("distance to the nearest line", () => {
   assert.equal(distanceToLines([50, 30], [[[0, 0], [100, 0]], [[0, 100], [100, 100]]]), 30);
 });
+
+import { liveSession, staleReport, LIVE_STALE_MS } from "./rail.js";
+
+test("stopping a live request aborts it and ignores a late reply after restarting", async () => {
+  const received = [], requests = [];
+  const session = liveSession(v => received.push(v), signal => new Promise(resolve => requests.push({ signal, resolve })));
+  try {
+    const first = session.start();
+    session.stop();
+    assert.equal(requests[0].signal.aborted, true);
+    const second = session.start();
+    requests[1].resolve(["current"]);
+    await second;
+    requests[0].resolve(["late"]);
+    await first;
+    assert.deepEqual(received, [["current"]]);
+  } finally { session.stop(); }
+});
+
+test("failed polls clear previous positions and stale reports age without another fetch", async () => {
+  const updates = [];
+  const session = liveSession((...v) => updates.push(v), async () => {
+    if (updates.length) throw Error("offline");
+    return [{ measured: 1000 }];
+  });
+  try {
+    await session.start();
+    const [v] = updates[0][0];
+    assert.equal(staleReport(v, 1000), false);
+    assert.equal(staleReport(v, 1001 + LIVE_STALE_MS), true);
+    assert.equal(staleReport({ measured: null }), true);
+    await session.start();
+    assert.deepEqual(updates[1], [[], "offline"]);
+  } finally { session.stop(); }
+});

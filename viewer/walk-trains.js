@@ -18,7 +18,7 @@
 //   drawing aid rather than a surveyed track.
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { measure, along, fetchLive, matchTrack, LIVE_EVERY_MS, LIVE_STALE_MS } from "./rail.js";
+import { measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
 
 // Feet, from Railwayback's fleet records (railwayback.com, data/fleet.json): red-4-crrc 21.28 x 3.05 m,
 // green-type9 21.95 x 2.64 m, cr-btc4d-rotem coach 25.91 x 3.05 m, cr-hsp46 locomotive 21.64 x 3.05 x 4.69 m,
@@ -285,23 +285,14 @@ export async function walkTrains(scene, water) {
     mesh.setMatrixAt(i, m);
   }
 
-  // Place every scheduled train near (x, y) at service second s. Returns how many are in range.
-  // Live positions: polled only while visible. Each train keeps the distance it is drawn at, which
-  // eases toward the latest report so trains glide rather than jump every 15 seconds.
-  let vehicles = [], timer = 0, retrieved = 0, error = null;
+  let vehicles = [], retrieved = 0, error = null;
   const drawn = new Map();
-  async function poll() {
-    clearTimeout(timer);
-    if (!group.visible) return;
-    try {
-      vehicles = await fetchLive();
-      retrieved = Date.now();
-      error = null;
-    } catch (e) {
-      error = e.message || "unavailable";
-    }
-    timer = setTimeout(poll, LIVE_EVERY_MS);
-  }
+  const feed = liveSession((next, failure) => {
+    vehicles = next;
+    error = failure;
+    if (error) drawn.clear();
+    else retrieved = Date.now();
+  });
   let last = performance.now();
   // Place every reported train near (x, y). Returns how many are in range.
   function update(x, y) {
@@ -310,7 +301,9 @@ export async function walkTrains(scene, water) {
     count = ghostCount = 0;
     for (const k of kinds.values()) { k.n = k.g = 0; k.solid.userData.cars.length = k.ghost.userData.cars.length = 0; }
     let near = 0;
+    const nowMs = Date.now();
     for (const vehicle of vehicles) {
+      if (staleReport(vehicle, nowMs)) continue;
       if (Math.hypot(vehicle.at[0] - x, vehicle.at[1] - y) > RANGE) continue;
       const spec = CONSISTS[vehicle.route], match = spec && matchTrack(vehicle, shapes);
       if (!match) continue;
@@ -319,11 +312,10 @@ export async function walkTrains(scene, water) {
       if (!shown || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500) shown = { index: match.index, d: match.d };
       shown.d += Math.sign(match.d - shown.d) * Math.min(Math.abs(match.d - shown.d), 90 * dt);
       drawn.set(vehicle.id, shown);
-      const stale = !vehicle.measured || retrieved - vehicle.measured > LIVE_STALE_MS;
       const cars = carsAt(shape.line, shape.cum, shown.d, spec), final = spec.cars + (spec.lead ? 1 : 0) - 1;
       cars.forEach((car, i) => {
         const variant = car.lead ? "loco" : final === 0 ? "single" : i === 0 ? "head" : i === final ? "tail" : "car";
-        const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead, stale };
+        const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
         if (undergroundAt(match.index, car.mid)) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
@@ -361,7 +353,17 @@ export async function walkTrains(scene, water) {
     group, update, pick, data, fleet, depth: depthData,
     get retrieved() { return retrieved; },
     get error() { return error; },
-    set visible(on) { group.visible = on; if (on) poll(); else clearTimeout(timer); },
+    set visible(on) {
+      if (group.visible === on) return;
+      group.visible = on;
+      if (on) feed.start();
+      else {
+        feed.stop();
+        vehicles = [];
+        error = null;
+        drawn.clear();
+      }
+    },
     get visible() { return group.visible; },
     set xray(on) { xray = on; tunnels.visible = earth.visible = on; },
     get xray() { return xray; },

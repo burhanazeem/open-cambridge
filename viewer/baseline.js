@@ -170,7 +170,9 @@ function railText() {
   }
   list.hidden = !events.length;
 }
+let railRequest = 0;
 async function enableRail(mode) {
+  const request = ++railRequest;
   $("railKey").hidden = !$("rail").checked;
   if (!$("rail").checked) {
     railLayer?.stop();
@@ -181,8 +183,11 @@ async function enableRail(mode) {
   if (mode) setRailMode(mode, false);
   try {
     railLoading ??= import("./rail.js").then(m => m.railLayer());
-    railLayer = await railLoading;
+    const loaded = await railLoading;
+    if (request !== railRequest || !$("rail").checked) return;
+    railLayer = loaded;
   } catch {
+    if (request !== railRequest) return;
     railLoading = undefined;
     $("rail").checked = false;
     $("railKey").hidden = true;
@@ -190,7 +195,14 @@ async function enableRail(mode) {
     return;
   }
   $("railError").hidden = true;
-  railLayer.state.onchange = () => { railText(); paint(); };
+  railLayer.state.onchange = () => {
+    if (railLayer.state.liveError) {
+      $("railTip").hidden = true;
+      $("railPick").textContent = "";
+    }
+    railText();
+    paint();
+  };
   railLayer.state.year = +$("railYearIn").value;
   railLayer.setMode(railMode());
   railText();

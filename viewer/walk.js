@@ -144,21 +144,35 @@ function xrayGround(on, g = ground) {
   });
   dirty = true;
 }
+let trainRequest = 0, trainFailure = false;
 async function showTrains(on) {
+  const request = ++trainRequest;
   const url = new URL(location.href);
   if (on) url.searchParams.set("trains", "1");
   else url.searchParams.delete("trains");
   history.replaceState(null, "", url);
   if (on) {
     trainsLoading ??= walkTrains(city, water);
-    trains = await trainsLoading;
+    try {
+      const loaded = await trainsLoading;
+      if (request !== trainRequest || !$("trains").checked) return;
+      trains = loaded;
+    } catch (err) {
+      if (request !== trainRequest) return;
+      trainsLoading = null;
+      throw err;
+    }
     trains.xray = $("xray").checked;
     xrayGround($("xray").checked);
     const s = at();
     trainCount = trains.update(s.x, s.y);
   }
   if (trains) trains.visible = on;
-  if (!on) xrayGround(false);
+  if (!on) {
+    trainFailure = false;
+    $("trainTip").hidden = true;
+    xrayGround(false);
+  }
   dirty = true;
 }
 function setup() {
@@ -681,6 +695,9 @@ function frame() {
   if (trains?.visible && !localView && (trainWait += dt) > 0.1) {
     trainWait = 0;
     const s = at(), n = trains.update(s.x, s.y);
+    if (trains.error && !trainFailure) notice("Live trains unavailable. Retrying automatically.");
+    trainFailure = !!trains.error;
+    if (!n || trainFailure) $("trainTip").hidden = true;
     if (n || trainCount) dirty = true;
     trainCount = n;
   }
