@@ -6,6 +6,10 @@ In Walk, choose **Views → Walk Mass Ave**. The starting point is the street at
 - **Geometry** restores the source view, including the original fallback heights. The parcel inspector keeps the City values in both modes.
 - **Central Square** in Views still opens the separate camera study, including the 1916 comparison. No current business or street fixture is evidence for the historical model.
 
+![Mass Ave at Prospect in morning light, with the previous street view on the left and the new illustration on the right](mass-ave-comparison.jpg)
+
+*Same camera, facing City Hall. The left side shows the earlier Walk build and the right side shows the new illustration. Both views use Morning light. This screenshot documents the rendering. For photographic evidence, see the [photo guide](AVENUE-REFERENCES.md).*
+
 ## Scope and sources
 
 The [photo guide](AVENUE-REFERENCES.md) ties the 43 entries in the [drawing schedule](../viewer/avenue-catalog.mjs) to the December 23, 2026 snapshot. These are studies of specific frontages between about 424 and 765 Massachusetts Avenue. They mix dates. Do not use the drawn signs as a current business directory. At 567 and 605, the permit and business names disagree. The renderer uses the names on the businesses’ sites.
