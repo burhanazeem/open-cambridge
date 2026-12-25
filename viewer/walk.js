@@ -7,8 +7,9 @@ import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish, trialTextures } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
-import { afterRain } from "./rain.js";
+import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
+import { watchLiveWeather } from "./live-weather.js";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
@@ -51,6 +52,9 @@ const city = new T.Scene(),
   ray = new T.Raycaster();
 let renderer,
   lighting,
+  liveLook,
+  stopWeather,
+  drops,
   evening,
   skybox,
   mats,
@@ -592,6 +596,7 @@ async function goPlace(place,onStreet=false,initial=false){
     if(place.model&&!onStreet){
       try{
         localView=await placeView(renderer,place,()=>{dirty=true});
+        syncLighting();
         document.body.dataset.place=place.model;
         $("localBar").hidden=false;
         $("localName").textContent=place.title;
@@ -666,12 +671,15 @@ function draw() {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
-  if (!state.plain && state.light === "rain") {
-    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox);
-    evening.beforeDraw(cam);
-  } else if (evening) {
+  const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
+  const glow = wet || liveLook?.nightFactor > 0;
+  if (evening && (!glow || evening.wet !== wet)) {
     evening.dispose();
     evening = null;
+  }
+  if (glow) {
+    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, wet);
+    evening.beforeDraw(cam);
   }
   renderer.render(city, cam);
   refreshHUD(s);
@@ -771,6 +779,24 @@ function roam(dir, feet) {
   if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
   dirty = true;
 }
+let weatherElapsed = 0;
+function animateWeather(dt) {
+  const wind = liveLook.wind;
+  const drifting = lighting.drift(wind, dt);
+  if (!drops && !drifting) return false;
+  if (drops) {
+    const u = drops.material.uniforms;
+    u.time.value += dt;
+    u.drift.value.x += wind[0] * dt;
+    u.drift.value.y += wind[1] * dt;
+  }
+  // Follow every navigation frame. At rest reuse the mirror, shadows and HUD.
+  weatherElapsed += dt;
+  const interval = drops ? 1 / 30 : 1 / 8;
+  if (!dirty && weatherElapsed < interval) return false;
+  weatherElapsed = dirty ? 0 : weatherElapsed % interval;
+  return true;
+}
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
   if(placeBusy){requestAnimationFrame(frame);return}
@@ -803,8 +829,12 @@ function frame() {
     if (buses.changed) dirty = true;
     busCount = n;
   }
+  const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
-  else if (pendingHUD) refreshHUD(pendingHUD);
+  else {
+    if (pendingHUD) refreshHUD(pendingHUD);
+    if (weatherFrame) renderer.render(city, cam);
+  }
   requestAnimationFrame(frame);
 }
 function closeDetails() {
@@ -861,9 +891,48 @@ function targetPos(x, y, name) {
   }
   return winner && winner.dist < Math.max(250, defaultPos.dist * 2) ? winner : defaultPos;
 }
+function syncPrecipitation(kind) {
+  if (drops && drops.name !== kind) {
+    dispose(drops);
+    cam.layers.disable(1);
+    drops = null;
+  }
+  if (kind && !drops) {
+    drops = precipitation(kind, renderer.getPixelRatio());
+    // Keep falling particles out of the pavement mirror.
+    drops.layers.set(1);
+    cam.layers.enable(1);
+    city.add(drops);
+  }
+}
 function applyLighting() {
-  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700);
+  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
+  if (trees) {
+    lighting.tintTrees(trees);
+    lighting.aim(...shadowCenter);
+  }
   renderer.shadowMap.needsUpdate = true;
+  dirty = true;
+}
+function syncLighting() {
+  const chip = $("liveWeather");
+  chip.hidden = state.light !== "live" || state.plain || !!localView;
+  if (chip.hidden) {
+    stopWeather?.();
+    stopWeather = liveLook = null;
+    syncPrecipitation(null);
+  } else if (!stopWeather) {
+    stopWeather = watchLiveWeather((look, status, source) => {
+      liveLook = look;
+      syncPrecipitation(look.precipitation);
+      if (drops) drops.material.uniforms.wind.value.fromArray(look.wind);
+      $("liveConditions").textContent = status;
+      chip.title = source ?? "Cambridge solar time";
+      applyLighting();
+    });
+    return;
+  }
+  if (!localView) applyLighting();
 }
 function showFinishes() {
   for (const name of ["textures", "grade"]) {
@@ -878,7 +947,7 @@ function showMode() {
   showFinishes();
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
-  applyLighting();
+  syncLighting();
   $("light").value = state.light;
   $("lightPicker").hidden = state.plain;
   $("surfaces").checked = state.textured;
@@ -1085,7 +1154,7 @@ function describe(b) {
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
-      line("Map–lot", p[1]) +
+      line("Map-lot", p[1]) +
       line("Land area", p[5] ? fmt(p[5]) + " ft²" : "Unknown") +
       line("Base districts", p[6] || "None");
   if (b[1]) html += line("Footprint peak", fmt(b[1]) + " ft");
@@ -1240,7 +1309,7 @@ function controls() {
     // A named place is a real match. Skip spelling suggestions, such as State St for Stata.
     if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length)) hits = [];
     found = hits;
-    if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map–lot.</span>";
+    if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map-lot.</span>";
     else
       list.innerHTML =
         (!query ? "<span>Explore a street</span>" : "") +
@@ -1597,10 +1666,7 @@ function controls() {
     if (state.light === "springAfterRain") url.searchParams.delete("light");
     else url.searchParams.set("light", state.light);
     history.replaceState(null, "", url);
-    applyLighting();
-    lighting.tintTrees(trees);
-    shadowAt(...shadowCenter);
-    dirty = true;
+    syncLighting();
   };
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
