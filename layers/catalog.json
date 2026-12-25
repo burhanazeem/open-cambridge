@@ -109,7 +109,7 @@
     "storefronts": {
       "kind": "observation", "status": "probe", "optional": true,
       "depends": [], "files": ["layers/storefronts.py", "data/storefronts.json", "viewer/storefronts.js", "viewer/walk-storefronts.js"],
-      "scope": "City food establishment and food truck permits issued in the 15 months before the check date, with a parcel and footprint where City records agree, and OpenStreetMap opening_hours and website where one listing clearly matches. Other shops without a food permit are not included.",
+      "scope": "City food establishment and food truck permits issued in the 15 months before the check date, with a parcel and footprint where City records agree, and OpenStreetMap opening_hours and website where one listing clearly matches. Shops, bookstores and arts venues without a food permit come from OpenStreetMap alone and are kept apart in listings.",
       "time": "Permit issue date, date the sources were read and, where OpenStreetMap records it, the date the hours were checked"
     },
     "vehicle-positions": {

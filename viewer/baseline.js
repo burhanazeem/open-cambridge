@@ -140,7 +140,7 @@ function busText() {
   list.replaceChildren(...(r ? busLayer.routeSummary(r) : []).map(t => Object.assign(document.createElement("li"), { textContent: t })));
   list.hidden = !r;
 }
-// Food and shop permits (viewer/storefronts.js). ?at=2026-12-28T13:00 previews another time.
+// Local places (viewer/storefronts.js). ?at=2026-12-28T13:00 previews another time.
 let shopLayer, shopModule, shopLoading, shopItems = null, shopTick;
 let shopRequest = 0;
 function closeShopCard() {
@@ -148,18 +148,38 @@ function closeShopCard() {
   shopItems = null;
   if (shopLayer) shopLayer.state.selected = null;
 }
+const shopGroup = () => document.querySelector("#shopKey [data-shops][aria-pressed=true]")?.dataset.shops || "all";
+const shopOpenOnly = () => $("shopsOpen").getAttribute("aria-pressed") === "true";
+function setShopFilter(group, openOnly) {
+  document.querySelectorAll("#shopKey [data-shops]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.shops === group)));
+  $("shopsOpen").setAttribute("aria-pressed", String(openOnly));
+}
+function changeShopFilter(group, openOnly) {
+  setShopFilter(group, openOnly);
+  if (shopLayer) Object.assign(shopLayer.state, { group, openOnly });
+  closeShopCard();
+  shopText();
+  paint();
+  share();
+}
 function shopText() {
   if (!shopLayer) return;
-  const count = shopLayer.counts(), when = shopModule.cambridgeTime(shopLayer.now());
-  const day = shopModule.holiday(when);
-  const parts = [shopLayer.state.openOnly
-    ? count.open + " open by their listed hours."
-    : shopLayer.data.places.length + " permit holders and " + shopLayer.data.trucks.length + " food trucks. " +
-      count.open + " open, " + count.closed + " closed, " + count.unknown + " without usable hours."];
-  if (day?.major) parts.push(day.name + ": regular weekly hours are not assumed, so few places show as open.");
-  if (shopLayer.state.date) parts.push("Previewing " + shopModule.DAY_NAMES[when.weekday] + " " +
-    shopModule.timeText(when.minutes) + ", not the current time.");
-  $("shopDetail").textContent = parts.join(" ");
+  const count = shopLayer.counts(), when = shopModule.cambridgeTime(shopLayer.now()), day = shopModule.holiday(when);
+  const { group, openOnly, date } = shopLayer.state;
+  $("shopDetail").textContent = openOnly ? count.open + " open by their listed hours"
+    : count.total + " places, " + count.open + " open now";
+  const notes = [];
+  if (day?.major) notes.push("Few places list their " + day.name + " hours, so most show no status.");
+  if (date) notes.push("Preview for " + shopModule.DAY_NAMES[when.weekday] + " " + shopModule.timeText(when.minutes) + ".");
+  $("shopNote").textContent = notes.join(" ");
+  $("shopNote").hidden = !notes.length;
+  $("shopLegend").replaceChildren(...Object.entries(shopModule.CATEGORIES).map(([key, c]) => {
+    const row = document.createElement("li"), number = document.createElement("span");
+    number.textContent = count.category[key] || 0;
+    row.append(shopModule.icon(key, 22), c.name, number);
+    row.classList.toggle("off", group !== "all" && c.group !== group);
+    return row;
+  }));
 }
 function openShopCard(items) {
   shopItems = items;
@@ -199,7 +219,7 @@ async function enableShops() {
     return;
   }
   $("shopError").hidden = true;
-  shopLayer.state.openOnly = $("shopsOpen").checked;
+  Object.assign(shopLayer.state, { group: shopGroup(), openOnly: shopOpenOnly() });
   // Open and closed change with the clock.
   shopTick = setInterval(() => {
     shopText();
@@ -476,7 +496,8 @@ function share() {
     qs.set("rail", railMode());
     if (railMode() === "history") qs.set("ry", railYear());
   }
-  if ($("shops").checked) qs.set("shops", $("shopsOpen").checked ? "open" : "1");
+  if ($("shops").checked) qs.set("shops",
+    [shopGroup() === "all" ? "" : shopGroup(), shopOpenOnly() ? "open" : ""].filter(Boolean).join(".") || "1");
   if (P[selected]) qs.set("lot", P[selected][2]);
   if (foot) qs.set("row", foot[4]);
   if ($("age").checked) qs.set("dates", "1");
@@ -988,13 +1009,10 @@ function bind() {
   $("evidenceNext").onclick = () => evidenceFocus(evidenceRows[(evidenceRows.indexOf(foot) + 1) % evidenceRows.length]);
   $("transit").onchange = () => enableTransit();
   $("shops").onchange = () => { enableShops(); share(); };
-  $("shopsOpen").onchange = () => {
-    if (shopLayer) shopLayer.state.openOnly = $("shopsOpen").checked;
-    closeShopCard();
-    shopText();
-    paint();
-    share();
-  };
+  document.querySelectorAll("#shopKey [data-shops]").forEach(b => {
+    b.onclick = () => changeShopFilter(b.dataset.shops, shopOpenOnly());
+  });
+  $("shopsOpen").onclick = () => changeShopFilter(shopGroup(), !shopOpenOnly());
   $("shopClose").onclick = () => {
     closeShopCard();
     paint();
@@ -1214,7 +1232,8 @@ async function init() {
   }
   if (params.has("shops")) {
     $("shops").checked = true;
-    $("shopsOpen").checked = params.get("shops") === "open";
+    const wanted = params.get("shops").split(".");
+    setShopFilter(["food", "shops"].find(g => wanted.includes(g)) || "all", wanted.includes("open"));
     enableShops();
   }
   if (params.has("rail")) {

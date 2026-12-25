@@ -1,9 +1,12 @@
-"""Food and shop permits in Cambridge: City establishment and food truck permits, placed on the
-map, with OpenStreetMap opening hours and websites where one listing clearly matches.
+"""Local places in Cambridge: City food establishment and food truck permits placed on the map,
+with OpenStreetMap opening hours and websites where one listing clearly matches, plus shops,
+bookstores, cinemas and theaters that need no food permit and come from OpenStreetMap alone.
 
 Fetch once into a folder outside the repository, then build from those files. The build makes
 no requests. A permit says the City approved a business to serve or sell food on a date. It does
-not show that the business is open today. Hours are never filled in from a guess.
+not show that the business is open today. Hours are never filled in from a guess. A food place
+found only in OpenStreetMap is left out and counted: a food business needs a City permit, and many
+of those listings repeat a permit holder under another name. Some open places can be missing.
 
     python -m layers.storefronts --fetch /path/to/inputs
     python -m layers.storefronts /path/to/inputs --checked 2026-12-25 --write data/storefronts.json
@@ -12,6 +15,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from datetime import date
+from difflib import SequenceMatcher
 import gzip
 from hashlib import sha256
 import json
@@ -69,6 +73,69 @@ RESIDENT_ONLY = "Boarding House/Assisted Living"
 NOT_FOOD = {"tailor", "hairdresser", "beauty", "clothes", "shoes", "laundry", "dry_cleaning", "optician",
             "mobile_phone", "bicycle", "car_repair", "car", "estate_agent", "massage", "tattoo", "jewelry",
             "furniture", "copyshop", "travel_agency"}
+
+# Everyday categories and the short label a card shows, by OpenStreetMap kind.
+LABELS = {
+    "cafe": {"cafe": "Cafe", "bakery": "Bakery", "pastry": "Bakery", "ice_cream": "Ice cream", "tea": "Tea shop",
+             "confectionery": "Sweets", "chocolate": "Chocolate shop"},
+    "food": {"restaurant": "Restaurant", "fast_food": "Quick bites", "bar": "Bar", "pub": "Pub",
+             "food_court": "Food hall", "biergarten": "Beer garden", "nightclub": "Nightclub", "hotel": "Hotel dining"},
+    "grocery": {"convenience": "Convenience store", "supermarket": "Supermarket", "grocery": "Grocery",
+                "alcohol": "Wine & spirits", "wine": "Wine & spirits", "deli": "Deli", "cheese": "Cheese shop",
+                "butcher": "Butcher", "seafood": "Fish market", "spices": "Spice shop", "health_food": "Health food",
+                "fuel": "Gas station shop"},
+    "books": {"books": "Bookstore"},
+    "shop": {"pharmacy": "Pharmacy", "chemist": "Pharmacy", "department_store": "Department store",
+             "clothes": "Clothing", "shoes": "Shoes", "jewelry": "Jewelry", "watches": "Watches",
+             "fashion_accessories": "Accessories", "leather": "Leather goods", "gift": "Gifts",
+             "stationery": "Stationery", "florist": "Florist", "toys": "Toys", "games": "Games",
+             "music": "Records & music", "musical_instrument": "Musical instruments", "hifi": "Audio",
+             "craft": "Craft supplies", "art": "Art gallery", "frame": "Framing", "photo": "Photo shop",
+             "antiques": "Antiques", "second_hand": "Secondhand", "charity": "Thrift store",
+             "bicycle": "Bike shop", "outdoor": "Outdoor gear", "sports": "Sporting goods",
+             "electronics": "Electronics", "computer": "Computers", "mobile_phone": "Phone shop",
+             "optician": "Eyewear", "cosmetics": "Cosmetics", "houseware": "Home goods",
+             "interior_decoration": "Home goods", "furniture": "Furniture", "bed": "Bedding", "carpet": "Rugs",
+             "hardware": "Hardware", "doityourself": "Hardware", "paint": "Paint", "garden_centre": "Garden center",
+             "pet": "Pet supplies", "variety_store": "Variety store", "general": "General store"},
+    "arts": {"cinema": "Cinema", "theatre": "Theater", "arts_centre": "Arts center"},
+}
+BY_KIND = {kind: (category, label) for category, kinds in LABELS.items() for kind, label in kinds.items()}
+# Categories that need no food permit, so OpenStreetMap is the only source for them here.
+LISTED = ("books", "shop", "arts")
+# For a permit with no matched listing, words in the business name, first hit wins. Without one the
+# permit type decides. This only picks an icon and a label.
+BY_NAME = [(re.compile(rf"\b({words})\b", re.I), found) for words, found in (
+    (r"coop|bookstore|bookshop", ("books", "Bookstore")),
+    (r"diner|taqueria", ("food", "Restaurant")),
+    (r"cinemas?", ("arts", "Cinema")),
+    (r"theat(?:er|re)s?|comedy studio|arts?|museum", ("arts", "Arts & culture")),
+    (r"cvs|walgreens|pharmacy|apothecary", ("shop", "Pharmacy")),
+    (r"gift shop", ("shop", "Gifts")),
+    (r"staples|t\.?j\.? ?maxx", ("shop", "Shop")),
+    (r"ice cream|licks|ben & jerry'?s", ("cafe", "Ice cream")),
+    (r"baker(?:y|ies)|boulangerie|bread|bagels?|donuts?|doughnuts?|cookies|macaron|dough", ("cafe", "Bakery")),
+    (r"chocolates?|confections?", ("cafe", "Sweets")),
+    (r"tea|teazzi|matcha|wantea|bestea|gong cha", ("cafe", "Tea shop")),
+    (r"cafes?|caf\u00e9|caffe|coffee(?:house)?|starbucks|dunkin", ("cafe", "Cafe")),
+    (r"sushi|genji|kikka", ("food", "Sushi counter")),
+    (r"restaurant|taqueria|pizza|ramen|grille?|kitchen|bistro|diner|tacos?", ("food", "Restaurant")),
+    (r"mobil|drive shell", ("grocery", "Gas station shop")),
+    (r"convenience|markets?|marts?", ("grocery", "Market")),
+)]
+BY_TYPE = {"Food service, no alcohol": ("food", "Food & drink"), "Food and alcohol service": ("food", "Food & drink"),
+           "Food retail": ("grocery", "Market"), "Package store": ("grocery", "Wine & spirits"),
+           "Bakery": ("cafe", "Bakery")}
+
+
+def category_of(permit_type, name, kind=None):
+    """(category, label) from the matched listing, else the name, else the permit type."""
+    if kind in BY_KIND:
+        return BY_KIND[kind]
+    for pattern, found in BY_NAME:
+        if pattern.search(name):
+            return found
+    return BY_TYPE[permit_type]
 
 
 def months_before(day, months):
@@ -158,7 +225,7 @@ class City:
     """Parcels, footprints and the City address list, as the map already ships them."""
 
     def __init__(self, parcels, buildings, addresses):
-        self.parcels, self.buildings = parcels, buildings
+        self.parcels, self.buildings, self.boxes = parcels, buildings, None
         codes = Counter(p[1] for p in parcels)
         self.lot_of = {p[1]: i for i, p in enumerate(parcels) if codes[p[1]] == 1 and p[1].strip("- ")}
         self.doors = defaultdict(list)
@@ -215,6 +282,20 @@ class City:
         if building is not None and polygon_gap(point, building[3]) > 150:
             building = None
         return lot, building[4] if building is not None else None
+
+    def under(self, point):
+        """The one footprint a point falls in and its only lot, for a listing with no usable address."""
+        if self.boxes is None:
+            self.boxes = []
+            for b in (b for same in self.by_id.values() for b in same):
+                ring = [v / 10 for rings in b[3] for v in rings[0]]
+                self.boxes.append((min(ring[::2]), min(ring[1::2]), max(ring[::2]), max(ring[1::2]), b))
+        x, y = point
+        found = [b for west, south, east, north, b in self.boxes
+                 if west <= x <= east and south <= y <= north and polygon_gap(point, b[3]) == 0]
+        if len(found) != 1 or len(found[0][5]) != 1:
+            return None, None
+        return found[0][5][0][0], found[0][4]
 
 
 def filed_hours(row, prefix):
@@ -378,7 +459,8 @@ def build_places(rows, listings, city, ring, since, counts):
         hours = None if tags.get("tourism") == "hotel" else clean(tags.get("opening_hours")) or None
         if hours and len(hours) > 255:
             hours = None
-        record = {"id": p["id"], "name": p["name"], "type": p["type"], "address": p["address"], "issued": p["issued"],
+        category, label = category_of(p["type"], p["name"], o and o["kind"])
+        record = {"id": p["id"], "name": p["name"], "category": category, "label": label, "type": p["type"], "address": p["address"], "issued": p["issued"],
                   "point": rounded(p["point"]),
                   "lot": city.parcels[p["lot_index"]][2] if p["lot_index"] is not None else None,
                   "row": p["row"], "opening_hours": hours, "website": website(tags), "osm": None, "filed": p["filed"]}
@@ -386,6 +468,63 @@ def build_places(rows, listings, city, ring, since, counts):
             record["osm"] = {"ref": o["ref"], "name": clean(tags["name"], 80), "kind": o["kind"],
                              "hours_checked": clean(tags.get("check_date:opening_hours"), 10) or None}
         out.append(record)
+    return out
+
+
+def same_business(place, name, addresses, gap, reach):
+    """True when a listing is a place already on the map, allowing for reordered words
+    (Harvard Law Coop, The COOP Harvard Law) and small spelling differences at one door."""
+    distinct = lambda text: [w for w in words(text) if w not in FILLER and not w.isdigit()]
+    a, b = distinct(place["name"]), distinct(name)
+    door = bool(place["address"]) and any(street_key(x) in door_keys(place["address"]) for x in addresses)
+    if not door and gap > reach:
+        return False
+    if name_score(place["name"], name) or (a and set(a) == set(b)):
+        return True
+    return door and bool(a and b) and (
+        a[0] == b[0] and len(a[0]) > 3 or SequenceMatcher(None, " ".join(a), " ".join(b)).ratio() > 0.85)
+
+
+def build_listings(listings, places, city, ring, counts):
+    """Shops, bookstores and arts venues that only OpenStreetMap records, one per name and spot."""
+    used = {p["osm"]["ref"] for p in places if p["osm"]}
+    out = []
+    for o in sorted(listings, key=lambda o: o["ref"]):
+        category, label = BY_KIND.get(o["kind"], (None, None))
+        tags = o["tags"]
+        if o["ref"] in used or category is None or tags.get("access") in ("private", "no"):
+            continue
+        if category not in LISTED:
+            counts["excluded_osm_food_unmatched"] += 1
+            continue
+        if not inside(o["point"], ring):
+            continue
+        street = clean(str(tags.get("addr:street", "")).split(";")[0], 50)
+        numbers = [clean(n, 12) for n in str(tags.get("addr:housenumber", "")).split(";") if n.strip()]
+        addresses = [f"{n} {street}" for n in numbers] if street else []
+        address = addresses[0] if addresses else None
+        hours, site = clean(tags.get("opening_hours")) or None, website(tags)
+        if hours and len(hours) > 255:
+            hours = None
+        # A bare name on a dot is too little to send someone to.
+        if not (address or hours or site):
+            counts["excluded_osm_bare_name"] += 1
+            continue
+        name = clean(tags["name"], 80)
+        gap = lambda p: math.hypot(p["point"][0] - o["point"][0], p["point"][1] - o["point"][1])
+        # A venue whose concession holds the permit under another name is one venue.
+        if any(same_business(p, name, addresses, gap(p), 600) for p in places) or any(
+                same_business(p, name, addresses, gap(p), 150) for p in out) or (
+                category == "arts" and any(p["category"] == "arts" and gap(p) <= 150 for p in places)):
+            counts["excluded_osm_duplicate"] += 1
+            continue
+        lot, row = city.match(o["point"], address, None) if address else (None, None)
+        if lot is None:
+            lot, row = city.under(o["point"])
+        out.append({"id": o["ref"], "name": name, "category": category, "label": label, "address": address,
+                    "point": rounded(o["point"]), "lot": city.parcels[lot][2] if lot is not None else None, "row": row,
+                    "opening_hours": hours, "website": site, "kind": o["kind"],
+                    "checked": clean(tags.get("check_date:opening_hours") or tags.get("check_date"), 10) or None})
     return out
 
 
@@ -439,7 +578,10 @@ def build(food, trucks, osm, boundary, checked, city=None):
     since = months_before(date.fromisoformat(checked), CURRENT_MONTHS).isoformat()
     listings = read(osm) if osm else None
     counts = Counter(excluded_not_public=0, excluded_no_location=0)
-    places = build_places(read(food), osm_places(listings or {}), city, ring, since, counts)
+    found = osm_places(listings or {})
+    places = build_places(read(food), found, city, ring, since, counts)
+    counts.update(excluded_osm_food_unmatched=0, excluded_osm_bare_name=0, excluded_osm_duplicate=0)
+    shops = build_listings(found, places, city, ring, counts)
     vans = build_trucks(read(trucks), city, ring, since)
     counts.update(places=len(places), matched_lot=sum(p["lot"] is not None for p in places),
                   matched_building=sum(p["row"] is not None for p in places),
@@ -447,6 +589,8 @@ def build(food, trucks, osm, boundary, checked, city=None):
                   with_opening_hours=sum(p["opening_hours"] is not None for p in places),
                   with_website=sum(p["website"] is not None for p in places),
                   with_filed_hours=sum(p["filed"] is not None for p in places),
+                  listings=len(shops), listings_with_hours=sum(s["opening_hours"] is not None for s in shops),
+                  listings_matched_building=sum(s["row"] is not None for s in shops),
                   trucks=len(vans), trucks_on_map=sum(any(s["point"] for s in t["stops"]) for t in vans))
     source = lambda ident, name, path: {"dataset": ident, "name": name, "publisher": "City of Cambridge Open Data",
                                         "url": f"{PORTAL}/d/{ident}", "license": "PDDL 1.0", "sha256": digest(path)}
@@ -457,7 +601,10 @@ def build(food, trucks, osm, boundary, checked, city=None):
         "current_since": since,
         "meaning": ("Food establishment and mobile food truck permits issued since current_since, one record per "
                     "business and street address. A permit is the City's approval on its issued date, not proof the "
-                    "business is open. opening_hours and website come from a matched OpenStreetMap listing and are "
+                    "business is open. places and trucks are City permits. listings are shops, bookstores and arts "
+                    "venues found only in OpenStreetMap, which no City record here confirms. category and label come "
+                    "from the OpenStreetMap kind, else from words in the name or the permit type, and only choose an "
+                    "icon and a heading. opening_hours and website come from a matched OpenStreetMap listing and are "
                     "null without one. filed is the hours text the applicant wrote on the permit, unverified. lot "
                     "and row are null unless the City's parcel number or address list agrees with the coordinates. "
                     "Schools, child care, meal programs, care homes, workplace and campus food service and private "
@@ -470,12 +617,14 @@ def build(food, trucks, osm, boundary, checked, city=None):
             "osm": {"name": "OpenStreetMap", "publisher": "OpenStreetMap contributors",
                     "url": "https://www.openstreetmap.org/copyright", "license": "ODbL 1.0",
                     "base": listings.get("osm3s", {}).get("timestamp_osm_base"), "sha256": digest(osm),
-                    "fields": "opening_hours, website, osm"} if listings else None,
+                    "fields": "all of listings; opening_hours, website and osm in places"} if listings else None,
             "boundary": {"url": BOUNDARY_URL, "publisher": "City of Cambridge GIS", "license": "PDDL 1.0",
                          "commit": BOUNDARY_COMMIT[0], "sha256": boundary_digest},
         },
         "counts": dict(sorted(counts.items())),
+        "categories": dict(sorted(Counter([p["category"] for p in places + shops] + ["truck"] * len(vans)).items())),
         "places": places,
+        "listings": shops,
         "trucks": vans,
     }
 

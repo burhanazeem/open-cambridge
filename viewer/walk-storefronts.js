@@ -1,4 +1,4 @@
-// Food and shop signs in the street view, from data/storefronts.json.
+// Local place signs in the street view, from data/storefronts.json.
 //
 // A sign stands above ground-floor height on the side of the matched footprint that faces the
 // address's street. That is a drawing position, not a surveyed door. A place with no matched
@@ -6,10 +6,10 @@
 // truck is drawn only on the weekdays its permit filed for that spot. Signs appear within
 // walking range and only with a clear line past the footprints, so the skyline stays open.
 import * as T from "three";
-import { cambridgeTime, COLORS, DAY_NAMES, evaluateHours, loadStorefronts, mapItems } from "./storefronts.js";
+import { cambridgeTime, COLORS, DAY_NAMES, drawIcon, loadStorefronts, mapItems, stateOf } from "./storefronts.js";
 
 export const RANGE = 240;
-const MAX = 14, MERGE_FT = 11, OUT_FT = 2, SIGN_FT = 9.5, HEIGHT = 10.2;
+const MAX = 14, MERGE_FT = 11, OUT_FT = 2, BOARD = 132, FT_PER_PX = 0.027, HEIGHT = 10.2;
 
 // The point on a footprint's outer rings (tenth-foot, flat) nearest to p, in feet.
 export function nearestEdge(polygons, [x, y]) {
@@ -81,78 +81,74 @@ export function placeSigns(items, byRow, streetPoint, inside, cache = new Map())
 export const onSchedule = (item, date) => !item.truck || item.days.includes(DAY_NAMES[cambridgeTime(date).weekday]);
 
 export function signText(items, date) {
-  const states = items.map((i) => ({ item: i, ...evaluateHours(i.spec, date) }));
+  const states = items.map((i) => ({ item: i, ...stateOf(i, date) }));
   const rank = { open: 0, unknown: 1, closed: 2 };
   states.sort((a, b) => rank[a.state] - rank[b.state] || a.item.name.localeCompare(b.item.name));
   const [first] = states, more = states.length - 1;
-  return { name: first.item.name, more, state: first.state,
-    status: first.label.replace(/ \(holiday.*\)$/, ""), ordered: states.map((s) => s.item) };
+  return { name: first.item.name, category: first.item.category, more, state: first.state,
+    status: first.label, ordered: states.map((s) => s.item) };
 }
 
+// A plain cream board as wide as its name: the category disc, the name and one status line.
 function paint(sign) {
   const c = document.createElement("canvas"), g = c.getContext("2d");
-  c.width = 384;
-  c.height = 176;
-  g.lineJoin = "round";
-  // Board.
-  g.fillStyle = "#fcf4e5";
-  g.strokeStyle = "#263752";
+  const big = "700 38px Instrument, system-ui, sans-serif", small = "600 27px Instrument, system-ui, sans-serif";
+  const suffix = sign.more ? "  +" + sign.more : "";
+  g.font = big;
+  let name = sign.name;
+  while (name.length > 4 && g.measureText(name + suffix).width > 350) name = name.replace(/…$/, "").slice(0, -1).trimEnd() + "…";
+  const nameWide = g.measureText(name + suffix).width;
+  g.font = small;
+  const text = Math.ceil(Math.max(nameWide, Math.min(350, g.measureText(sign.status).width + 26)));
+  c.width = 122 + text + 34;
+  c.height = BOARD + 30;
+  // Stem, then board.
+  g.strokeStyle = g.fillStyle = "#263752";
   g.lineWidth = 6;
   g.beginPath();
-  g.roundRect(8, 18, 368, 132, 18);
-  g.fill();
+  g.moveTo(c.width / 2, BOARD - 4);
+  g.lineTo(c.width / 2, c.height);
   g.stroke();
-  // Stem.
   g.beginPath();
-  g.moveTo(192, 150);
-  g.lineTo(192, 172);
+  g.roundRect(4, 4, c.width - 8, BOARD - 8, 26);
+  g.fillStyle = "#fcf4e5";
+  g.fill();
+  g.lineWidth = 4;
   g.stroke();
-  // Striped awning with a scalloped hem.
-  for (let i = 0; i < 8; i++) {
-    g.fillStyle = i % 2 ? "#b4d3c8" : "#176e7b";
-    const x = 8 + i * 46;
-    g.beginPath();
-    g.moveTo(x, 6);
-    g.lineTo(x + 46, 6);
-    g.lineTo(x + 46, 36);
-    g.quadraticCurveTo(x + 23, 62, x, 36);
-    g.closePath();
-    g.fill();
-  }
-  g.fillStyle = "#263752";
-  g.textAlign = "center";
+  g.save();
+  g.translate(64, BOARD / 2);
+  drawIcon(g, sign.category, 40);
+  g.restore();
   g.textBaseline = "middle";
-  const font = (size) => "700 " + size + "px Instrument, system-ui, sans-serif";
-  const suffix = sign.more ? "  +" + sign.more : "";
-  g.font = font(36);
-  let name = sign.name;
-  while (name.length > 4 && g.measureText(name + suffix).width > 344) name = name.slice(0, -2).trimEnd() + "…";
-  g.fillText(name + suffix, 192, 84);
-  g.font = "600 25px Instrument, system-ui, sans-serif";
-  const width = Math.min(320, g.measureText(sign.status).width);
-  g.fillStyle = COLORS[sign.state];
-  g.beginPath();
-  g.arc(192 - width / 2 - 13, 122, 9, 0, Math.PI * 2);
-  g.fill();
   g.fillStyle = "#263752";
-  g.fillText(sign.status, 202, 123, 320);
+  g.font = big;
+  g.fillText(name + suffix, 122, 47);
+  g.beginPath();
+  g.arc(131, 91, 8, 0, Math.PI * 2);
+  g.fillStyle = COLORS[sign.state];
+  g.fill();
+  g.font = small;
+  g.fillStyle = sign.state === "open" ? COLORS.open : "#4a5a70";
+  g.fillText(sign.status, 148, 92, 324);
   const map = new T.CanvasTexture(c);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
-  return new T.SpriteMaterial({ map, fog: false, toneMapped: false, depthTest: false, depthWrite: false });
+  const material = new T.SpriteMaterial({ map, fog: false, toneMapped: false, depthTest: false, depthWrite: false });
+  material.userData.size = [c.width * FT_PER_PX, c.height * FT_PER_PX];
+  return material;
 }
 
 export async function walkStorefronts(scene, { byRow, buildings, streetPoint, inside, date = () => new Date() }) {
   const data = await loadStorefronts();
   const items = mapItems(data), positions = new Map();
   const group = new T.Group();
-  group.name = "Food and shop signs";
+  group.name = "Local place signs";
   group.visible = false;
   scene.add(group);
   const pool = [];
   const materials = new Map();
   function material(text) {
-    const key = [text.name, text.more, text.state, text.status].join("|");
+    const key = [text.name, text.category, text.more, text.state, text.status].join("|");
     if (!materials.has(key)) materials.set(key, paint(text));
     return materials.get(key);
   }
@@ -183,8 +179,8 @@ export async function walkStorefronts(scene, { byRow, buildings, streetPoint, in
       }
       sprite.material = material(text);
       // Roughly steady on screen: smaller up close, a little larger down the block.
-      const wide = SIGN_FT * Math.max(0.5, Math.min(1.7, gap / 48));
-      sprite.scale.set(wide, (wide * 176) / 384, 1);
+      const grow = Math.max(0.5, Math.min(1.7, gap / 48)), [wide, high] = sprite.material.userData.size;
+      sprite.scale.set(wide * grow, high * grow, 1);
       sprite.position.set(sign.at[0], HEIGHT, -sign.at[1]);
       sprite.renderOrder = 1000 - Math.round(gap);
       sprite.userData.items = text.ordered;

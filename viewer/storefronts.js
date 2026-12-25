@@ -1,5 +1,5 @@
-// Food and shop permits from data/storefronts.json: opening hours, map markers and the evidence
-// card shared by the parcel map and the street view. No dependencies and no live requests.
+// Local places from data/storefronts.json: opening hours, category icons, map markers and the card
+// shared by the parcel map and the street view. No dependencies and no live requests.
 //
 // Hours come only from a matched OpenStreetMap opening_hours value. Without one, or with a form
 // this reader does not understand, the state is "unknown". Hours are never guessed, and the free
@@ -7,8 +7,29 @@
 
 const DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
 export const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const FULL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ZONE = "America/New_York";
+
+// One muted ink per category and one line glyph on a 24 by 24 grid, drawn the same way on the map,
+// the street signs and the card.
+export const CATEGORIES = {
+  cafe: { name: "Cafes & bakeries", group: "food", color: "#80503b",
+    glyph: "M5 9.5h11.5v5a4.5 4.5 0 0 1-4.5 4.5H9.5A4.5 4.5 0 0 1 5 14.5z M16.5 11h1a2.4 2.4 0 0 1 0 4.8h-1.2 M8.7 4v2.5 M12.7 4v2.5" },
+  food: { name: "Restaurants & bars", group: "food", color: "#b05c3c",
+    glyph: "M8 4v16 M5 4v4a3 3 0 0 0 6 0V4 M16.5 20V4c-2.3 1.3-3.2 4.3-3.2 7.8V14h3.2" },
+  truck: { name: "Food trucks", group: "food", color: "#a77a2c",
+    glyph: "M5.3 17H3V6.5h11.5V17H9.7 M14.5 10h3.3l3.2 3.3V17h-1.8 M6 10h5.5 M5.3 17.3a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0 M14.8 17.3a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0-4.4 0" },
+  grocery: { name: "Markets & groceries", group: "shops", color: "#667f5c",
+    glyph: "M3.5 10h17l-1.9 9.5H5.4z M8 10l3-5.5 M16 10l-3-5.5 M9.7 13.5V16 M14.3 13.5V16" },
+  shop: { name: "Shops & clothing", group: "shops", color: "#5b6890",
+    glyph: "M5.5 8.5h13l1 11.5h-15z M8.8 11.5V7.2a3.2 3.2 0 0 1 6.4 0v4.3" },
+  books: { name: "Bookstores", group: "shops", color: "#4c5a72",
+    glyph: "M12 7C10 5.5 7.3 5 3.5 5v13c3.8 0 6.5.5 8.5 2c2-1.5 4.7-2 8.5-2V5C16.7 5 14 5.5 12 7z M12 7v13" },
+  arts: { name: "Arts & cinemas", group: "arts", color: "#8a5f74",
+    glyph: "M3.5 6.5h17v3.3a2.2 2.2 0 0 0 0 4.4v3.3h-17v-3.3a2.2 2.2 0 0 0 0-4.4z M14.5 9.5v5" },
+};
+export const GROUPS = { all: "All", food: "Food & drink", shops: "Shops" };
 
 let formatter;
 // The wall clock in Cambridge for an instant. weekday 0 is Monday.
@@ -132,14 +153,21 @@ function nthMatches({ month, weekday, n }, day) {
   return n > 0 ? Math.ceil(day.day / 7) === n : Math.ceil((length - day.day + 1) / 7) === -n;
 }
 
+// The usual ranges for a weekday, leaving out holiday and date rules.
+function weekdayRanges(rules, weekday) {
+  let ranges = [];
+  for (const rule of rules) {
+    if (rule.date || rule.nth || (rule.days && !rule.days.has(weekday))) continue;
+    ranges = rule.added ? ranges.concat(rule.ranges) : rule.ranges;
+  }
+  return ranges;
+}
+
 // The opening ranges for one calendar day. explicit means the value says something about this
 // holiday or date in particular.
 function dayRanges(rules, day) {
   let ranges = [], explicit = false;
-  for (const rule of rules) {
-    if (rule.date || rule.nth || (rule.days && !rule.days.has(day.weekday))) continue;
-    ranges = rule.added ? ranges.concat(rule.ranges) : rule.ranges;
-  }
+  ranges = weekdayRanges(rules, day.weekday);
   if (holiday(day)) {
     for (const rule of rules) if (rule.ph) { ranges = rule.ranges; explicit = true; }
   }
@@ -159,22 +187,47 @@ export function timeText(minutes) {
   return ((h + 11) % 12 + 1) + ":" + String(m % 60).padStart(2, "0") + (h < 12 ? " AM" : " PM");
 }
 
+function rangesText(ranges) {
+  if (!ranges.length) return "Closed";
+  return ranges.map(([a, b]) => b - a >= 1440 ? "Open 24 hours" : timeText(a) + " to " + timeText(b)).join(", ");
+}
+
+// { title, text } for the day of date, or null without readable hours. On a major holiday with no
+// rule of its own the usual hours are named as usual, not as today's.
+export function todayHours(spec, date = new Date()) {
+  const rules = spec ? parseHours(spec) : null;
+  if (!rules) return null;
+  const now = cambridgeTime(date), day = holiday(now), own = dayRanges(rules, now);
+  if (rules.length > 1 || !rules[0].always) {
+    if (day?.major && !own.explicit) return { title: "Usual " + FULL_DAYS[now.weekday], text: rangesText(own.ranges) };
+  }
+  return { title: "Today", text: rangesText(own.ranges) };
+}
+
+// Monday to Sunday as [day, hours], or null without readable hours.
+export function weekHours(spec) {
+  const rules = spec ? parseHours(spec) : null;
+  return rules && FULL_DAYS.map((name, i) => [name, rangesText(weekdayRanges(rules, i))]);
+}
+
+// label is the one status line. note is present only on a holiday.
 export function evaluateHours(spec, date = new Date()) {
   if (!spec || !String(spec).trim()) return { state: "unknown", label: "Hours not listed" };
   const rules = parseHours(spec);
-  if (!rules) return { state: "unknown", label: "Listed hours cannot be read here" };
+  if (!rules) return { state: "unknown", label: "See listed hours" };
   if (rules.length === 1 && rules[0].always) return { state: "open", label: "Open 24 hours" };
 
   const now = cambridgeTime(date), today = holiday(now), own = dayRanges(rules, now);
   if (today?.major && !own.explicit) return { state: "unknown", label: today.name + " hours not listed" };
-  const note = !today ? "" : own.explicit ? " (holiday hours)" : " (holiday, check first)";
+  const found = (state, label) => !today ? { state, label }
+    : { state, label, note: own.explicit ? "Holiday hours" : today.name + ", check first" };
 
   // Minutes counted from today's midnight, from yesterday (for late closings) to a week ahead.
   const spans = [], unsure = [];
   for (let k = -1; k <= 8; k++) {
-    const day = dayInfo(now.year, now.month, now.day + k), found = dayRanges(rules, day);
-    if (k > 0 && holiday(day)?.major && !found.explicit) { unsure.push(k); continue; }
-    for (const [a, b] of found.ranges) spans.push([a + k * 1440, b + k * 1440]);
+    const day = dayInfo(now.year, now.month, now.day + k), listed = dayRanges(rules, day);
+    if (k > 0 && holiday(day)?.major && !listed.explicit) { unsure.push(k); continue; }
+    for (const [a, b] of listed.ranges) spans.push([a + k * 1440, b + k * 1440]);
   }
   spans.sort((a, b) => a[0] - b[0]);
   const merged = [];
@@ -188,30 +241,33 @@ export function evaluateHours(spec, date = new Date()) {
   const dayName = (k) => DAY_NAMES[((now.weekday + k) % 7 + 7) % 7];
   if (current) {
     const end = current[1];
-    if (end - now.minutes >= 6 * 1440) return { state: "open", label: "Open 24 hours" + note };
+    if (end - now.minutes >= 6 * 1440) return found("open", "Open 24 hours");
     const far = end - now.minutes > 1440 ? dayName(Math.floor((end - 1) / 1440)) + " " : "";
-    return { state: "open", label: "Open until " + far + timeText(end) + note };
+    return found("open", "Open until " + far + timeText(end));
   }
   const next = merged.find(([a]) => a > now.minutes);
   const days = next ? Math.floor(next[0] / 1440) : 0;
-  if (!next || unsure.some((k) => k <= days)) return { state: "closed", label: "Closed" + note };
+  if (!next || unsure.some((k) => k <= days)) return found("closed", "Closed");
   const when = days === 0 ? "" : days === 1 ? "tomorrow " : dayName(days) + " ";
-  return { state: "closed", label: "Closed, opens " + when + timeText(next[0]) + note };
+  return found("closed", "Opens " + when + timeText(next[0]));
 }
 
-// One item per place, and one per truck and place it files a schedule for. Records without a
-// point are not drawn.
+// One item per permit holder and listing, and one per truck and place it files a schedule for.
+// Records without a point are not drawn.
 export function mapItems(data) {
-  const items = data.places.map((p) => ({ key: "p" + p.id, truck: false, name: p.name, at: p.point,
-    lot: p.lot, row: p.row, address: p.address, spec: p.opening_hours, record: p }));
+  const item = (key, source, r) => ({ key, source, truck: false, category: r.category, label: r.label, name: r.name,
+    at: r.point, lot: r.lot, row: r.row, address: r.address, spec: r.opening_hours, record: r });
+  const items = [...data.places.map((p) => item("p" + p.id, "food", p)),
+    ...(data.listings || []).map((p) => item("o" + p.id, "osm", p))];
   for (const t of data.trucks) {
     const seen = new Map();
     for (const stop of t.stops) {
       if (!stop.point) continue;
       const at = stop.point.join(",");
       if (!seen.has(at)) {
-        seen.set(at, { key: "t" + t.id + "@" + at, truck: true, name: t.name, at: stop.point, lot: null,
-          row: null, address: stop.address, spec: null, days: [], record: t });
+        seen.set(at, { key: "t" + t.id + "@" + at, source: "trucks", truck: true, category: "truck",
+          label: "Food truck", name: t.name, at: stop.point, lot: null, row: null, address: stop.address,
+          spec: null, days: [], record: t });
       }
       seen.get(at).days.push(...stop.days);
     }
@@ -220,82 +276,143 @@ export function mapItems(data) {
   return items;
 }
 
-export const stateOf = (item, date) => evaluateHours(item.spec, date);
+// ["Mon", "Tue", "Wed", "Fri"] reads "Mon to Wed, Fri".
+export function dayList(days) {
+  const runs = [];
+  for (const i of [...new Set(days.map((d) => DAY_NAMES.indexOf(d)))].sort((a, b) => a - b)) {
+    const last = runs[runs.length - 1];
+    if (last && last[1] === i - 1) last[1] = i;
+    else runs.push([i, i]);
+  }
+  return runs.map(([a, b]) => DAY_NAMES[a] + (b === a ? "" : (b === a + 1 ? ", " : " to ") + DAY_NAMES[b])).join(", ");
+}
 
-// openOnly keeps only places whose listed hours say they are open at date. Unknown is left out.
-export function filterItems(items, { openOnly = false, date = new Date() } = {}) {
-  return openOnly ? items.filter((i) => stateOf(i, date).state === "open") : items;
+// A truck has no listed hours, only the days its permit filed for a spot.
+export const stateOf = (item, date) => item.truck
+  ? { state: "unknown", label: "Permit lists " + dayList(item.days) } : evaluateHours(item.spec, date);
+
+// group is a key of GROUPS. openOnly keeps only places whose listed hours say they are open at
+// date. Unknown is left out.
+export function filterItems(items, { group = "all", openOnly = false, date = new Date() } = {}) {
+  return items.filter((i) => (group === "all" || CATEGORIES[i.category].group === group) &&
+    (!openOnly || stateOf(i, date).state === "open"));
 }
 
 const safeLink = (url) => /^https?:\/\/[^\s"'<>\\]+$/.test(url || "");
 
-// Plain data for the evidence card. Every value is written with textContent.
+// Plain data for the card. The top holds what a passerby needs. more holds the full week and
+// every source, in a drawer that starts closed. Every value is written with textContent.
 export function cardFor(item, data, date = new Date()) {
-  const r = item.record, hours = stateOf(item, date);
-  const dataset = data.sources[item.truck ? "trucks" : "food"];
-  const query = item.truck ? "id,mobile_food_truck_name,issue_date,status" : "id,dba,full_address,issue_date,status";
-  const links = [["City permit record", "https://data.cambridgema.gov/resource/" + dataset.dataset + ".json?id=" +
-    encodeURIComponent(r.id) + "&$select=" + query + "&$order=issue_date%20DESC"], ["City dataset", dataset.url]];
-  const rows = [["Permit", (item.truck ? "Mobile food truck" : r.type) + ", ID " + r.id], ["Issued", r.issued]];
-  const sections = [];
-  if (item.truck) {
-    if (r.sells) rows.push(["Sells", r.sells]);
-    sections.push({ title: "Schedule filed with the City permit, unverified",
-      lines: r.stops.map((s) => [s.days.join(", "), s.where, s.hours].filter(Boolean).join(" · ")) });
-  } else {
-    rows.unshift(["Address", r.address]);
-    if (r.opening_hours) {
-      const checked = r.osm?.hours_checked;
-      sections.push({ title: "Listed hours, OpenStreetMap" + (checked ? ", checked " + checked : ""),
-        lines: r.opening_hours.split(";").map((s) => s.trim()).filter(Boolean) });
-    }
-    if (r.filed) sections.push({ title: "Filed with the City permit, unverified", lines: r.filed.split("; ") });
-    if (r.osm) links.push(["OpenStreetMap listing", "https://www.openstreetmap.org/" + r.osm.ref]);
-    if (safeLink(r.website)) links.push(["Website", r.website]);
+  const r = item.record, status = stateOf(item, date), listing = item.source === "osm";
+  const osm = listing ? { ref: r.id, hours_checked: r.checked } : r.osm;
+  const week = weekHours(item.spec), rows = [], sections = [], links = [];
+  const today = todayHours(item.spec, date);
+  if (item.spec) {
+    const rules = parseHours(item.spec);
+    // Unreadable values and dated exceptions are kept exactly as listed.
+    if (!rules || rules.some((x) => x.date || x.nth || x.ph))
+      sections.push({ title: week ? "Holidays and exceptions, as listed" : "Hours, as listed",
+        lines: item.spec.split(";").map((s) => s.trim())
+          .filter((s) => s && (!week || /PH|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/.test(s))) });
+    rows.push(["Hours from", "OpenStreetMap" + (osm?.hours_checked ? ", checked " + osm.hours_checked : "")]);
   }
+  if (item.truck) {
+    sections.push({ title: "Schedule filed with the permit, unverified",
+      lines: r.stops.map((s) => [dayList(s.days), s.where, s.hours].filter(Boolean).join(" · ")) });
+    if (r.sells) rows.push(["Sells", r.sells]);
+  } else if (r.filed) sections.push({ title: "Filed with the permit, unverified", lines: r.filed.split("; ") });
+  if (listing) rows.push(["Listed as", r.label + " (" + r.kind + ")"]);
+  else {
+    const dataset = data.sources[item.source];
+    const query = item.truck ? "id,mobile_food_truck_name,issue_date,status" : "id,dba,full_address,issue_date,status";
+    rows.push(["City permit", (item.truck ? "Mobile food truck" : r.type) + ", ID " + r.id], ["Issued", r.issued]);
+    links.push(["City permit record", "https://data.cambridgema.gov/resource/" + dataset.dataset + ".json?id=" +
+      encodeURIComponent(r.id) + "&$select=" + query + "&$order=issue_date%20DESC"], ["City dataset", dataset.url]);
+  }
+  if (osm) links.push(["OpenStreetMap listing", "https://www.openstreetmap.org/" + osm.ref]);
   return {
-    kicker: item.truck ? "Food truck" : "Food and shops",
-    title: item.name,
-    state: hours.state,
-    label: hours.label,
-    rows,
-    sections,
-    note: "A permit is the City's approval on its issue date. It does not show the business is open today.",
-    links,
-    footer: "Sources read " + data.checked + (r.osm ? ". OpenStreetMap data © OpenStreetMap contributors, ODbL." : "."),
+    category: item.category, kicker: item.label, title: item.name, state: status.state, label: status.label,
+    today, note: status.note || null, address: item.address,
+    pills: safeLink(r.website) ? [["Website", r.website]] : [],
+    more: {
+      title: listing ? "Hours & source" : item.truck ? "Schedule & City record" : "Hours & City record",
+      week, weekday: cambridgeTime(date).weekday, sections, rows, links,
+      note: listing ? "This place comes from OpenStreetMap volunteers. No City record here confirms it."
+        : "A permit is the City's approval on its issue date. It does not show the business is open today.",
+      footer: "Sources read " + data.checked + (osm ? ". OpenStreetMap data © OpenStreetMap contributors, ODbL." : ". City data, PDDL."),
+    },
   };
 }
 
+function put(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text != null) el.textContent = text;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+// The category disc as SVG, for the card and the map key.
+export function icon(category, size = 26) {
+  const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+  const disc = document.createElementNS(ns, "circle"), path = document.createElementNS(ns, "path");
+  const set = (el, values) => { for (const [k, v] of Object.entries(values)) el.setAttribute(k, v); };
+  set(svg, { viewBox: "0 0 40 40", width: size, height: size, "aria-hidden": "true", class: "storeIcon" });
+  set(disc, { cx: 20, cy: 20, r: 20, fill: CATEGORIES[category].color });
+  set(path, { d: CATEGORIES[category].glyph, transform: "translate(8 8)", fill: "none", stroke: CREAM,
+    "stroke-width": 1.9, "stroke-linecap": "round", "stroke-linejoin": "round" });
+  svg.append(disc, path);
+  return svg;
+}
+
+function pill(parent, [text, href]) {
+  const a = put(parent, "a", text);
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+}
+
 export function renderCard(box, card) {
-  const add = (parent, tag, text, className) => {
-    const el = document.createElement(tag);
-    if (text != null) el.textContent = text;
-    if (className) el.className = className;
-    parent.append(el);
-    return el;
-  };
-  add(box, "span", card.kicker, "storeKicker");
-  add(box, "h2", card.title);
-  add(box, "p", card.label, "storeBadge " + card.state);
-  const list = add(box, "dl", null, "storeRows");
-  for (const [k, v] of card.rows) {
-    add(list, "dt", k);
-    add(list, "dd", v);
+  const head = put(box, "p", null, "storeKind");
+  head.append(icon(card.category));
+  put(head, "span", card.kicker);
+  put(box, "h2", card.title);
+  put(box, "p", card.label, "storeStatus " + card.state);
+  if (card.today) {
+    const line = put(box, "p", null, "storeToday");
+    put(line, "b", card.today.title);
+    line.append(" · " + card.today.text);
   }
-  for (const section of card.sections) {
-    add(box, "h3", section.title);
-    const lines = add(box, "ul");
-    for (const line of section.lines) add(lines, "li", line);
+  for (const text of [card.note, card.preview]) if (text) put(box, "p", text, "storeQuiet");
+  if (card.address) put(box, "p", card.address, "storeAddress");
+  const pills = put(box, "div", null, "storePills");
+  for (const link of card.pills) pill(pills, link);
+  const others = put(box, "div", null, "storeOthers"), more = put(box, "details", null, "storeMore"), m = card.more;
+  put(more, "summary", m.title);
+  if (m.week) {
+    const list = put(more, "dl", null, "storeWeek");
+    m.week.forEach(([day, text], i) => {
+      const today = i === m.weekday ? "today" : "";
+      put(list, "dt", day, today);
+      put(list, "dd", text, today);
+    });
   }
-  add(box, "p", card.note, "storeNote");
-  const links = add(box, "p", null, "storeLinks");
-  for (const [text, href] of card.links) {
-    const a = add(links, "a", text + " ↗");
-    a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
+  for (const section of m.sections) {
+    put(more, "h3", section.title);
+    const lines = put(more, "ul");
+    for (const line of section.lines) put(lines, "li", line);
   }
-  add(box, "small", card.footer);
+  put(more, "h3", "Sources");
+  const list = put(more, "dl", null, "storeRows");
+  for (const [k, v] of m.rows) {
+    put(list, "dt", k);
+    put(list, "dd", v);
+  }
+  const links = put(more, "p", null, "storeLinks");
+  for (const link of m.links) pill(links, link);
+  put(more, "p", m.note, "storeQuiet");
+  put(more, "small", m.footer);
+  return others;
 }
 
 // The card for the chosen item, with buttons for the others at the same marker or sign.
@@ -303,27 +420,33 @@ export function renderCard(box, card) {
 export function showPlaces(box, items, data, { date = new Date(), preview = false, links = () => [] } = {}, index = 0) {
   box.replaceChildren();
   const item = items[index], card = cardFor(item, data, date);
-  card.links.unshift(...links(item));
+  card.pills.push(...links(item));
   if (preview) {
-    const t = cambridgeTime(date);
-    card.note = "Preview for " + DAY_NAMES[t.weekday] + " " + MONTHS[t.month - 1] + " " + t.day + ", " +
-      timeText(t.minutes) + ", not the current time. " + card.note;
+    const t = cambridgeTime(date), day = DAY_NAMES[t.weekday] + " " + MONTHS[t.month - 1] + " " + t.day;
+    if (card.today?.title === "Today") card.today.title = "Preview " + day;
+    else card.preview = "Preview for " + day + ", " + timeText(t.minutes);
   }
-  renderCard(box, card);
+  let others = renderCard(box, card);
   if (items.length < 2) return;
-  const title = document.createElement("h3");
-  title.textContent = "Also here (" + (items.length - 1) + ")";
-  const others = document.createElement("div");
-  others.className = "storeOthers";
+  // A few neighbors show at once. A food hall's worth waits behind one line.
+  if (items.length > 5) {
+    const all = document.createElement("details");
+    all.className = "storeMore";
+    put(all, "summary", (items.length - 1) + " more places here");
+    others.replaceWith(all);
+    others = put(all, "div", null, "storeOthers");
+  } else put(others, "span", "Also here", "storeQuiet");
   items.forEach((other, i) => {
     if (i === index) return;
-    const button = document.createElement("button");
+    const button = put(others, "button");
     button.type = "button";
-    button.textContent = other.name;
-    button.onclick = () => showPlaces(box, items, data, { date, preview, links }, i);
-    others.append(button);
+    button.append(icon(other.category, 20));
+    put(button, "span", other.name);
+    button.onclick = () => {
+      showPlaces(box, items, data, { date, preview, links }, i);
+      box.querySelector("h2")?.scrollIntoView({ block: "nearest" });
+    };
   });
-  box.append(title, others);
 }
 
 export async function loadStorefronts(path = "data/storefronts.json") {
@@ -335,126 +458,152 @@ export async function loadStorefronts(path = "data/storefronts.json") {
   return data;
 }
 
-export const COLORS = { open: "#176e7b", closed: "#8a8f9e", unknown: "#e3a53c" };
+export const COLORS = { open: "#176e7b", closed: "#8a8f9e", unknown: "#c9b48c" };
 const NAVY = "#263752", CREAM = "#fcf4e5";
+const paths = new Map();
 
-// A small shop front with a scalloped awning, or a truck, centered on (0, 0), about 18 px wide.
-export function drawMarker(g, color, truck) {
-  g.lineJoin = "round";
-  g.strokeStyle = NAVY;
-  g.lineWidth = 1.3;
-  g.fillStyle = CREAM;
-  if (truck) {
-    g.beginPath();
-    g.roundRect(-10, -7, 13, 11, 2);
-    g.fill();
-    g.stroke();
-    g.fillStyle = color;
-    g.beginPath();
-    g.roundRect(3, -3, 7, 7, 2);
-    g.fill();
-    g.stroke();
-    g.fillRect(-9, -3, 11, 3);
-    g.fillStyle = NAVY;
-    for (const wheel of [-6, 6]) {
-      g.beginPath();
-      g.arc(wheel, 5, 2.4, 0, Math.PI * 2);
-      g.fill();
-    }
-    return;
-  }
-  g.fillRect(-7.5, -2, 15, 11);
-  g.strokeRect(-7.5, -2, 15, 11);
-  g.fillStyle = NAVY;
-  g.fillRect(-2.5, 2, 5, 7);
-  g.fillStyle = color;
+// A category disc centered on (0, 0). Closed places are drawn hollow. Open ones get a teal dot.
+export function drawIcon(g, category, r, state = "unknown") {
+  const { color, glyph } = CATEGORIES[category], closed = state === "closed";
+  if (!paths.has(category)) paths.set(category, new Path2D(glyph));
+  g.save();
   g.beginPath();
-  g.moveTo(-7.5, -9);
-  g.lineTo(7.5, -9);
-  g.lineTo(9, -3);
-  for (let x = 6; x >= -6; x -= 6) g.quadraticCurveTo(x, 1.5, x - 3, -3);
-  g.closePath();
-  g.fill();
-  g.stroke();
+  g.arc(0, 0, r + r * 0.14, 0, Math.PI * 2);
   g.fillStyle = CREAM;
-  g.fillRect(-4, -8.4, 2.4, 5);
-  g.fillRect(1.8, -8.4, 2.4, 5);
+  g.fill();
+  g.beginPath();
+  g.arc(0, 0, closed ? r - r * 0.06 : r, 0, Math.PI * 2);
+  g.fillStyle = closed ? CREAM : color;
+  g.fill();
+  if (closed) {
+    g.lineWidth = r * 0.13;
+    g.strokeStyle = color;
+    g.stroke();
+  }
+  g.save();
+  g.scale(r / 20, r / 20);
+  g.translate(-12, -12);
+  g.lineWidth = 2;
+  g.lineCap = g.lineJoin = "round";
+  g.strokeStyle = closed ? color : CREAM;
+  g.stroke(paths.get(category));
+  g.restore();
+  if (state === "open") {
+    g.beginPath();
+    g.arc(r * 0.72, r * 0.72, r * 0.36, 0, Math.PI * 2);
+    g.fillStyle = COLORS.open;
+    g.fill();
+    g.lineWidth = r * 0.14;
+    g.strokeStyle = CREAM;
+    g.stroke();
+  }
+  g.restore();
+}
+
+// Which groups get a full icon when icons would overlap: the first of any crowd, in order. The rest
+// are drawn as dots until the map is closer. reach is the least distance between icons, in feet.
+export function spread(groups, reach) {
+  const cells = new Map(), full = new Set();
+  for (const group of groups) {
+    const [x, y] = group.at, i = Math.floor(x / reach), j = Math.floor(y / reach);
+    let clear = true;
+    for (let a = i - 1; a <= i + 1 && clear; a++) for (let b = j - 1; b <= j + 1 && clear; b++)
+      clear = !(cells.get(a + "," + b) || []).some((p) => Math.hypot(p[0] - x, p[1] - y) < reach);
+    if (!clear) continue;
+    full.add(group);
+    const key = i + "," + j;
+    if (cells.has(key)) cells.get(key).push(group.at);
+    else cells.set(key, [group.at]);
+  }
+  return full;
 }
 
 // The parcel map's layer. Places at one point share a marker.
 export async function storefrontLayer() {
   const data = await loadStorefronts();
   const items = mapItems(data);
-  const state = { openOnly: false, date: null, selected: null };
+  const state = { group: "all", openOnly: false, date: null, selected: null };
   let cache = { key: "", groups: [] }, shown = [];
   const now = () => state.date || new Date();
+  const rank = { open: 0, unknown: 1, closed: 2 };
   function groups() {
-    const key = state.openOnly + ":" + (state.date ? state.date.getTime() : Math.floor(Date.now() / 60000));
+    const key = [state.group, state.openOnly, state.date ? state.date.getTime() : Math.floor(Date.now() / 60000)].join(":");
     if (key === cache.key) return cache.groups;
     const date = now(), found = new Map();
-    for (const item of filterItems(items, { openOnly: state.openOnly, date })) {
+    for (const item of filterItems(items, { group: state.group, openOnly: state.openOnly, date })) {
       const at = item.at.join(",");
-      if (!found.has(at)) found.set(at, { at: item.at, items: [], state: "closed", truck: true });
+      if (!found.has(at)) found.set(at, { at: item.at, items: [], state: "closed", category: null });
       const group = found.get(at), s = stateOf(item, date).state;
       group.items.push(item);
-      group.truck &&= item.truck;
-      if (s === "open" || (s === "unknown" && group.state === "closed")) group.state = s;
+      if (!group.category || rank[s] < rank[group.state]) {
+        group.state = s;
+        group.category = item.category;
+      }
     }
-    cache = { key, groups: [...found.values()].sort((a, b) => b.at[1] - a.at[1]) };
+    cache = { key, groups: [...found.values()].sort((a, b) => rank[a.state] - rank[b.state] ||
+      b.items.length - a.items.length || b.at[1] - a.at[1] || a.at[0] - b.at[0]) };
     return cache.groups;
   }
   return {
     data, items, state, now,
     counts() {
-      const date = now(), count = { total: items.length, open: 0, unknown: 0, closed: 0 };
-      for (const item of items) count[stateOf(item, date).state]++;
+      const date = now(), count = { total: 0, open: 0, unknown: 0, closed: 0, category: {} };
+      for (const item of filterItems(items, { group: state.group })) {
+        count.total++;
+        count[stateOf(item, date).state]++;
+      }
+      for (const item of items) count.category[item.category] = (count.category[item.category] || 0) + 1;
       return count;
     },
     draw(ctx, W, H, x, y, z) {
       shown = [];
-      for (const group of groups()) {
+      const all = groups(), r = z < 0.6 ? 9 : 11.5;
+      const chosen = (group) => group.items.some((i) => i.key === state.selected);
+      const full = z < 0.3 ? new Set() : spread([...all].sort((a, b) => chosen(b) - chosen(a)), (r * 1.9) / z);
+      for (const group of all) {
         const u = W / 2 + (group.at[0] - x) * z, v = H / 2 - (group.at[1] - y) * z;
         if (u < -20 || v < -20 || u > W + 20 || v > H + 20) continue;
-        shown.push({ u, v, group });
+        shown.push({ u, v, group, full: full.has(group) });
+      }
+      // Dots first, then icons with the most useful on top.
+      shown.sort((a, b) => a.full - b.full);
+      for (const { u, v, group, full: large } of shown) {
         ctx.save();
         ctx.translate(u, v);
-        if (z < 0.3) {
+        if (chosen(group)) {
           ctx.beginPath();
-          ctx.arc(0, 0, z < 0.08 ? 2.3 : 3.8, 0, Math.PI * 2);
-          ctx.fillStyle = COLORS[group.state];
+          ctx.arc(0, 0, (large ? r : 4) + 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffb533";
           ctx.fill();
-          ctx.lineWidth = 1;
-          ctx.strokeStyle = z < 0.08 ? CREAM : NAVY;
-          ctx.stroke();
-        } else {
-          const size = z < 0.6 ? 0.75 : 1;
-          ctx.scale(size, size);
-          drawMarker(ctx, COLORS[group.state], group.truck);
+        }
+        if (large) {
+          drawIcon(ctx, group.category, r, group.state);
           if (group.items.length > 1 && z >= 0.6) {
-            ctx.fillStyle = NAVY;
             ctx.beginPath();
-            ctx.arc(9, -9, 7, 0, Math.PI * 2);
+            ctx.arc(r * 0.8, -r * 0.8, 7, 0, Math.PI * 2);
+            ctx.fillStyle = NAVY;
             ctx.fill();
             ctx.fillStyle = CREAM;
-            ctx.font = "700 9px system-ui";
+            ctx.font = "700 9px Instrument, system-ui";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText(String(Math.min(group.items.length, 99)), 9, -8.6);
+            ctx.fillText(String(Math.min(group.items.length, 99)), r * 0.8, -r * 0.8 + 0.5);
           }
-        }
-        ctx.restore();
-        if (group.items.some((i) => i.key === state.selected)) {
+        } else {
           ctx.beginPath();
-          ctx.arc(u, v, 15, 0, Math.PI * 2);
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = "#ffb533";
+          ctx.arc(0, 0, z < 0.08 ? 2.2 : 3.6, 0, Math.PI * 2);
+          ctx.fillStyle = CATEGORIES[group.category].color;
+          ctx.fill();
+          ctx.lineWidth = 1.2;
+          ctx.strokeStyle = CREAM;
           ctx.stroke();
         }
+        ctx.restore();
       }
     },
     // The places under a point on the canvas, or null.
     hit(a, b) {
-      let best = null, distance = 13;
+      let best = null, distance = 14;
       for (const { u, v, group } of shown) {
         const d = Math.hypot(u - a, v - b);
         if (d <= distance) {
@@ -462,7 +611,9 @@ export async function storefrontLayer() {
           distance = d;
         }
       }
-      return best && [...best.items].sort((a, b) => a.name.localeCompare(b.name));
+      // The place whose icon is showing comes first.
+      return best && [...best.items].sort((a, b) => rank[stateOf(a, now()).state] - rank[stateOf(b, now()).state] ||
+        (b.category === best.category) - (a.category === best.category) || a.name.localeCompare(b.name));
     },
   };
 }

@@ -115,15 +115,18 @@ python3 -m unittest layers.test_bus
 node --test viewer/bus.test.mjs viewer/walk-buses.test.mjs
 ```
 
-## Food and shops
+## Local places
 
-**Food & shops** on the [parcel map](../baseline.html#place=central&shops=1&air=0) and under **Display** in the [street view](../walk.html?shops=1) show businesses that hold a City food permit: restaurants, cafes, bakeries, grocers, convenience and package stores, pharmacies and food trucks. A shop without a food permit is not included. Select a marker or sign for the permit ID and issue date, a link to the City record, listed and filed hours and any website.
+**Local places** on the [parcel map](../baseline.html#place=central&shops=1&air=0) and under **Display** in the [street view](../walk.html?shops=1) show cafes, restaurants, food trucks, markets, shops, bookstores, cinemas and theaters. Everything that serves or sells food comes from a City permit. Shops and arts venues without one come from OpenStreetMap alone. Select a marker or sign for today's hours. **Hours & City record** on the card opens the full week, the permit ID and issue date, the hours filed with the permit and a link to each source. The filters are in the address, as `shops=food`, `shops=shops` or `shops=food.open`.
 
 | Field | Source and rule |
 | --- | --- |
-| Which places | [Food Establishment Permits](https://data.cambridgema.gov/d/iect-ma2e) and [Mobile Food Truck Permits](https://data.cambridgema.gov/d/qweb-m8r8), PDDL. Every row reads "Complete", which is the application status, so "current" means issued in the 15 months before the check date: one yearly renewal and three months of lag. The newest filing under a permit ID replaces older ones, then one record is kept per business name and street address. |
+| Food places | [Food Establishment Permits](https://data.cambridgema.gov/d/iect-ma2e) and [Mobile Food Truck Permits](https://data.cambridgema.gov/d/qweb-m8r8), PDDL. Every row reads "Complete", which is the application status, so "current" means issued in the 15 months before the check date: one yearly renewal and three months of lag. The newest filing under a permit ID replaces older ones, then one record is kept per business name and street address. |
+| Shops and arts | `listings`: named OpenStreetMap shops, bookstores, cinemas, theaters and arts centers (ODbL) with an address, hours or a website. No City record confirms them, and the card says so. A listing that repeats a permit holder is dropped. OpenStreetMap food places that match no current permit are also left out and counted. Of the 146 on 2026-12-25, 42 share a name and place with a permit holder already shown. The others have only an older permit or one elsewhere (50), or none under that name (54), so some open places can be missing. |
+| Category | `category` and `label` choose the icon and heading only. They come from the matched OpenStreetMap kind, else words in the name, else the permit type. With nothing to go on the label is the broad "Food & drink". |
+| Not included | Services such as hair, repair, laundry and storage, and shops for cannabis, tobacco or adult goods. |
 | Left out | Daycare, institution and wholesale permit types, and by name or land use: schools, child care, meal programs, places of worship, care homes, workplace and campus food service and private clubs. The rules can miss cases and can be wrong. The record counts what they removed. |
-| Parcel and building | The permit's parcel number (`mbl`) or the City address list, only when the coordinates agree with that lot. A footprint only when the address list names it, the point falls in it or the lot has one building. Otherwise `lot` and `row` are null. |
+| Parcel and building | The permit's parcel number (`mbl`) or the City address list, only when the coordinates agree with that lot. A footprint only when the address list names it, the point falls in it or the lot has one building. Otherwise `lot` and `row` are null. An OpenStreetMap listing without an address takes the one footprint it stands in. |
 | Open or closed | OpenStreetMap `opening_hours` (ODbL, © OpenStreetMap contributors) where the name and position of exactly one listing agree with the permit. Without one, or with a form the reader does not cover, the state is unknown. |
 | Filed hours | What the applicant wrote on the permit. Shown on the card as written and never used for open or closed. It often differs from OpenStreetMap, and neither has been checked at the door. |
 
@@ -140,7 +143,7 @@ python3 -m unittest layers.test_storefronts
 node --test viewer/storefronts.test.mjs
 ```
 
-The OpenStreetMap fields in `data/storefronts.json` (`opening_hours`, `website`, `osm`) stay under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), not this repository's MIT license.
+The OpenStreetMap parts of `data/storefronts.json` (all of `listings`, and `opening_hours`, `website` and `osm` in `places`) stay under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), not this repository's MIT license.
 
 ## Build the next layer
 

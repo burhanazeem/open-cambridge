@@ -171,7 +171,7 @@ function xrayGround(on, g = ground) {
   });
   dirty = true;
 }
-// Food and shop signs (viewer/walk-storefronts.js), loaded the first time the option is turned on.
+// Local place signs (viewer/walk-storefronts.js), loaded the first time the option is turned on.
 // ?at=2026-12-28T13:00 shows open and closed as of another Cambridge time.
 const shopPreview = fromCambridge(new URLSearchParams(location.search).get("at"));
 const shopDate = () => shopPreview || new Date();
@@ -1432,7 +1432,7 @@ function controls() {
         const sign = shopAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
         else pick(innerWidth / 2, innerHeight / 2);
-        if (sign || chosen) notice("Press Esc to use the building panel.");
+        if (sign || chosen) notice("Press Esc to use the panel.");
       }
       return;
     }
@@ -1644,7 +1644,7 @@ function controls() {
     showShops(e.target.checked).catch((err) => {
       console.error(err);
       e.target.checked = false;
-      notice("Food and shops could not load.");
+      notice("Local places could not load.");
     });
   if ($("shops").checked) $("shops").onchange({ target: $("shops") });
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
