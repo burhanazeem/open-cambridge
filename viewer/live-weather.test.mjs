@@ -1,0 +1,198 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as T from "three";
+import { createLighting, lightName } from "./lighting.js";
+import {
+  fetchWeather, liveStatus, parseNWS, parseOpenMeteo, resolveLiveLook, solarPosition, watchLiveWeather,
+} from "./live-weather.js";
+
+const sunAt = time => solarPosition(new Date(time));
+const near = (actual, expected, tolerance) =>
+  assert.ok(Math.abs(actual - expected) < tolerance, `${actual} should be near ${expected}`);
+
+test("Cambridge solar noon, geometric sunrise, sunset and midnight use east, up, south in feet", () => {
+  for (const [time, altitude, bearing, axis, sign] of [
+    ["2026-06-21T16:46Z", 71, 180, 2, 1],
+    ["2026-06-21T09:13Z", 0, 57, 0, 1],
+    ["2026-06-22T00:19Z", 0, 303, 0, -1],
+    ["2026-06-21T04:46Z", -24, 0, 2, -1],
+    ["2026-12-21T16:43Z", 24, 180, 2, 1],
+  ]) {
+    const { elevation, azimuth, offset } = sunAt(time);
+    near(elevation, altitude, 0.3);
+    near((azimuth - bearing + 540) % 360, 180, 1);
+    near(Math.hypot(...offset), 300, 1e-8);
+    near(offset[1], 300 * Math.sin(elevation * Math.PI / 180), 1e-8);
+    assert.equal(Math.sign(offset[axis]), sign);
+  }
+  assert.deepEqual(sunAt("2026-06-21T12:46-04:00"), sunAt("2026-06-21T16:46Z"));
+});
+
+test("The sky keeps the true bearing below the horizon without inverting the light", () => {
+  for (const time of ["2026-06-21T04:46Z", "2026-12-21T01:00Z", "2026-12-21T09:40Z"]) {
+    const solar = sunAt(time);
+    const { name, offset: [x, y, z] } = resolveLiveLook(solar, null);
+    assert.equal(name, "blueHourEmber");
+    assert.ok(solar.offset[1] < 0 && y > 0 && y < 10);
+    near((Math.atan2(x, -z) * 180 / Math.PI + 360) % 360, solar.azimuth, 1e-8);
+  }
+});
+
+test("Live palettes separate dawn from dusk, morning from day and cloud from precipitation", () => {
+  const look = (elevation, azimuth, weather) => resolveLiveLook({ elevation, azimuth }, weather).name;
+  assert.equal(look(-3, 250), "blueHourEmber");
+  assert.equal(look(3, 95), "blueHourEmber");
+  assert.equal(look(3, 265), "golden");
+  assert.equal(look(15, 110), "morning");
+  assert.equal(look(40, 165), "day");
+  assert.equal(look(40, 165, { overcast: true }), "springAfterRain");
+  assert.equal(look(-20, 320, { overcast: true }), "blueHourEmber");
+  assert.equal(look(-20, 320, { overcast: true, wet: true }), "rain");
+});
+
+const observation = (textDescription, fields) => ({
+  properties: { textDescription, temperature: { value: 1.1, unitCode: "wmoUnit:degC" }, ...fields },
+});
+const forecast = (weather_code, fields) => ({ current: { weather_code, temperature_2m: -5, ...fields } });
+const json = data => ({ ok: true, json: async () => data });
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+test("NWS uses current weather and cloud layers, ignoring old rain accumulations", () => {
+  assert.deepEqual(parseNWS(observation("Clear", { precipitationLastHour: { value: 1 } })), {
+    source: "NWS KBOS", temperatureF: 34, summary: "Clear", wet: false, overcast: false,
+  });
+  assert.equal(parseNWS(observation("Cloudy", { cloudLayers: [{ amount: "BKN" }] })).overcast, true);
+  assert.equal(parseNWS(observation("Overcast", { temperature: { value: null } })).temperatureF, null);
+  const wet = parseNWS(observation("Mostly Cloudy", { presentWeather: [{ weather: "rain" }] }));
+  assert.ok(wet.wet && wet.overcast);
+  for (const summary of ["Light Rain", "Freezing Drizzle", "Snow", "Showers in Vicinity"]) {
+    assert.equal(resolveLiveLook(sunAt("2026-06-21T16:46Z"), parseNWS(observation(summary))).name, "rain");
+  }
+  assert.equal(parseNWS({ properties: {} }), null);
+});
+
+test("Open-Meteo maps WMO groups, cloud cover, temperature and precipitation", () => {
+  assert.deepEqual(parseOpenMeteo(forecast(2, { cloud_cover: 80 })), {
+    source: "Open-Meteo", temperatureF: 23, summary: "Partly cloudy", overcast: true, wet: false,
+  });
+  for (const code of [51, 57, 61, 67, 73, 77, 80, 85, 95, 99]) assert.ok(parseOpenMeteo(forecast(code)).wet);
+  assert.ok(parseOpenMeteo(forecast(2, { precipitation: 0.2 })).wet);
+  assert.equal(parseOpenMeteo(forecast(0)).overcast, false);
+  assert.equal(parseOpenMeteo(forecast(3)).overcast, true);
+  assert.equal(parseOpenMeteo(forecast(null)), null);
+  assert.equal(parseOpenMeteo(forecast(110)), null);
+});
+
+test("The first valid response wins, with Open-Meteo only after KBOS failure", async () => {
+  const { signal } = new AbortController();
+  const valid = json(observation("Clear"));
+  for (const primary of [valid, { ok: false }, json({}), json(null)]) {
+    const calls = [];
+    const result = await fetchWeather(signal, async url => {
+      calls.push(url);
+      return calls.length === 1 ? primary : json(forecast(61));
+    });
+    assert.equal(calls[0], "https://api.weather.gov/stations/KBOS/observations/latest");
+    if (primary === valid) {
+      assert.equal(result.source, "NWS KBOS");
+      assert.equal(calls.length, 1);
+      assert.equal(result.summary, "Clear");
+    } else {
+      assert.equal(result.source, "Open-Meteo");
+      assert.equal(calls.length, 2);
+      assert.match(calls[1], /^https:\/\/api\.open-meteo\.com\/v1\/forecast\?latitude=42\.3736&longitude=-71\.1097&/);
+      assert.equal(result.summary, "Rain");
+    }
+  }
+});
+
+test("A stalled provider times out and cannot prevent the offline fallback", async t => {
+  const deadlines = [];
+  t.mock.method(AbortSignal, "timeout", ms => {
+    deadlines.push(ms);
+    return AbortSignal.abort();
+  });
+  const weather = await fetchWeather(new AbortController().signal, async (url, { signal }) => {
+    signal.throwIfAborted();
+    return json(observation("Clear"));
+  });
+  assert.deepEqual(deadlines, [5000, 5000]);
+  assert.equal(weather, null);
+});
+
+test("The chip always uses Cambridge local time with daylight saving", () => {
+  const sky = parseNWS(observation("Clear"));
+  assert.equal(liveStatus(new Date("2026-12-25T20:45Z"), sky), "34 F · Clear · 3:45 PM EST");
+  assert.equal(liveStatus(new Date("2026-06-25T19:45Z"), sky), "34 F · Clear · 3:45 PM EDT");
+});
+
+test("Offline sky paints immediately, retries after ten minutes and stops with the selection", async t => {
+  t.mock.timers.enable({ apis: ["setInterval", "Date"], now: Date.parse("2026-06-21T16:46Z") });
+  let calls = 0;
+  const paints = [];
+  const stop = watchLiveWeather((...args) => paints.push(args), async () => {
+    if (++calls <= 2) throw new Error("offline");
+    return json(observation("Rain"));
+  });
+  assert.equal(paints[0][0].name, "day");
+  await flush();
+  assert.equal(calls, 2);
+  assert.equal(paints.at(-1)[1], "Solar time only (weather offline)");
+  t.mock.timers.tick(9 * 60000);
+  assert.notDeepEqual(paints.at(-1)[0].offset, paints[0][0].offset);
+  assert.equal(calls, 2);
+  t.mock.timers.tick(60000);
+  await flush();
+  assert.equal(calls, 3);
+  assert.equal(paints.at(-1)[0].name, "rain");
+  assert.equal(paints.at(-1)[2], "NWS KBOS");
+  stop();
+  const count = paints.length;
+  t.mock.timers.tick(1200000);
+  assert.equal(paints.length, count);
+  assert.equal(calls, 3);
+});
+
+test("Switching away cancels an in-flight request and prevents late updates or fallback", async () => {
+  const signals = [];
+  let paints = 0;
+  const stop = watchLiveWeather(() => paints++, async (url, { signal }) => {
+    signals.push(signal);
+    return { ok: false };
+  });
+  stop();
+  await flush();
+  assert.equal(signals.length, 1);
+  assert.ok(signals[0].aborted);
+  assert.equal(paints, 1);
+});
+
+test("Live daylight and rain share the light, sky and tree vector, then restore static looks", () => {
+  assert.equal(lightName("live"), "live");
+  const sun = new T.DirectionalLight(), dome = new T.Mesh(), tree = new T.Mesh();
+  const trees = new T.Group().add(tree);
+  const crown = tree.material.userData.crownSun = new T.Vector3();
+  const daylight = dome.material;
+  const lighting = createLighting(sun, new T.HemisphereLight(), dome, new T.FogExp2());
+  const solar = sunAt("2026-06-21T16:46Z");
+  for (const wet of [false, true]) {
+    const look = resolveLiveLook(solar, { wet });
+    lighting.set("live", false, false, look);
+    lighting.aim(5855, -2447);
+    lighting.tintTrees(trees);
+    const offset = sun.position.clone().sub(sun.target.position);
+    assert.ok(offset.distanceTo(new T.Vector3(...solar.offset)) < 1e-8);
+    assert.ok(offset.normalize().distanceTo(dome.material.uniforms.towardSun.value) < 1e-8);
+    assert.ok(offset.distanceTo(crown) < 1e-8);
+    assert.equal(dome.material.uniforms.dusk.value, Number(wet));
+    lighting.set("live", true, false, look);
+    assert.equal(dome.material, daylight);
+    assert.equal(dome.visible, false);
+  }
+  lighting.set("springAfterRain", false);
+  lighting.aim(0, 0);
+  assert.deepEqual(sun.position.toArray(), [205, 160, 90]);
+  assert.equal(dome.material.uniforms.dusk.value, 0);
+  lighting.set("day", false);
+  assert.equal(dome.material, daylight);
+});

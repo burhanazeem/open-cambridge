@@ -1,5 +1,5 @@
 // Art direction for Illustrated mode. Offsets use local feet (east, up, south).
-// These are visual comparisons, with no implied date or solar calculation.
+// The static presets are visual comparisons. Live Cambridge supplies its own offset.
 import { streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
 
@@ -89,7 +89,7 @@ const looks = {
 
 export function lightName(value) {
   if (value == null) return "springAfterRain";
-  return Object.hasOwn(looks, value) ? value : "day";
+  return value === "live" || Object.hasOwn(looks, value) ? value : "day";
 }
 
 // Reuse the daytime cloud pattern. Only the skydome needs an extra shader.
@@ -151,8 +151,12 @@ export function createLighting(sun, fill, dome, fog, background) {
   let look = looks.day;
   return {
     windowSky: tinted.uniforms,
-    set(name, plain, compact = false) {
-      look = looks[plain ? "day" : lightName(name)];
+    set(name, plain, compact = false, live) {
+      const current = name === "live" && !plain ? live : null;
+      const preset = current?.name ?? (plain || name === "live" ? "day" : lightName(name));
+      look = looks[preset];
+      // The textured daytime sky has no movable halo. Use the shared shader for live days.
+      if (current) look = { ...look, offset: current.offset };
       // Keep the sky on phones while saving the cost of a shadow pass.
       const mobile = compact ? look.mobile : undefined;
       if (mobile) background?.setHex(mobile.background);
@@ -169,7 +173,7 @@ export function createLighting(sun, fill, dome, fog, background) {
       {
         const u = tinted.uniforms;
         u.lite.value = compact;
-        u.dusk.value = name === "rain" ? 1 : 0;
+        u.dusk.value = preset === "rain" ? 1 : 0;
         u.mist.value = look.mist ?? 0;
         u.towardSun.value.fromArray(look.offset).normalize();
         for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key] ?? (key === "high" ? 0x86b8e2 : look.haze));

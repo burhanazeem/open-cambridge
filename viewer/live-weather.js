@@ -1,0 +1,135 @@
+// Cambridge, MA. Longitude is positive east of Greenwich.
+const latitude = 42.3736;
+const longitude = -71.1097;
+const rad = Math.PI / 180;
+const sunDistance = 300; // Feet from the shadow target, inside the 650 ft shadow camera.
+
+function sunOffset(elevation, azimuth) {
+  const horizontal = sunDistance * Math.cos(elevation * rad);
+  return [
+    horizontal * Math.sin(azimuth * rad),
+    sunDistance * Math.sin(elevation * rad),
+    -horizontal * Math.cos(azimuth * rad),
+  ];
+}
+
+// US Naval Observatory approximation, https://aa.usno.navy.mil/faq/sun_approx
+// Geometric elevation (no refraction), azimuth clockwise from true north.
+// Use UTC throughout so the visitor's time zone cannot move the sun.
+export function solarPosition(date) {
+  const days = (date.getTime() - Date.UTC(2000, 0, 1, 12)) / 86400000;
+  const anomaly = (357.529 + 0.98560028 * days) * rad;
+  const mean = (280.459 + 0.98564736 * days) * rad;
+  const ecliptic = mean + rad * (1.915 * Math.sin(anomaly) + 0.02 * Math.sin(2 * anomaly));
+  const tilt = (23.439 - 0.00000036 * days) * rad;
+  const ascension = Math.atan2(Math.cos(tilt) * Math.sin(ecliptic), Math.cos(ecliptic));
+  const declination = Math.asin(Math.sin(tilt) * Math.sin(ecliptic));
+  const hour = (360 * (days % 1) + longitude) * rad + mean - ascension;
+  const lat = latitude * rad;
+  const meridian = Math.cos(declination) * Math.cos(hour);
+  const east = -Math.cos(declination) * Math.sin(hour);
+  const up = Math.sin(lat) * Math.sin(declination) + Math.cos(lat) * meridian;
+  const south = Math.sin(lat) * meridian - Math.cos(lat) * Math.sin(declination);
+  const elevation = Math.asin(up) / rad;
+  const azimuth = (Math.atan2(east, -south) / rad + 360) % 360;
+  return { elevation, azimuth, offset: [east, up, south].map(component => component * sunDistance) };
+}
+
+export function resolveLiveLook({ elevation, azimuth, offset }, weather) {
+  const rising = azimuth < 180;
+  let name = "day";
+  if (weather?.wet) name = "rain";
+  else if (elevation < -2) name = "blueHourEmber";
+  else if (weather?.overcast) name = "springAfterRain";
+  else if (elevation <= 6) name = rising ? "blueHourEmber" : "golden";
+  else if (rising && elevation < 22) name = "morning";
+
+  // Keep the illustrated halo just above the horizon at night, at the true bearing.
+  if (elevation < 1 || !offset) offset = sunOffset(Math.max(elevation, 1), azimuth);
+  return { name, offset };
+}
+
+const nws = "https://api.weather.gov/stations/KBOS/observations/latest";
+const meteo = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+  "&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,is_day";
+const fahrenheit = c => Number.isFinite(c) ? Math.round(c * 1.8 + 32) : null;
+
+export function parseNWS(data) {
+  const p = data?.properties;
+  const summary = p?.textDescription?.trim();
+  if (!summary || /^(unknown|unavailable)$/i.test(summary)) return null;
+  const precipitation = /rain|drizzle|snow|shower|sleet|hail|ice pellets|thunderstorm/i;
+  // A past hour accumulation can remain positive long after a shower ends.
+  const wet = precipitation.test(summary) ||
+    !!p.presentWeather?.some(w => precipitation.test(w.weather));
+  const overcast = /overcast|mostly cloudy|fog/i.test(summary) ||
+    !!p.cloudLayers?.some(layer => ["BKN", "OVC", "VV"].includes(layer.amount));
+  return { source: "NWS KBOS", temperatureF: fahrenheit(p.temperature?.value), summary, wet, overcast };
+}
+
+// WMO current weather groups used by Open-Meteo.
+export function parseOpenMeteo(data) {
+  const current = data?.current;
+  const code = current?.weather_code;
+  if (!Number.isInteger(code)) return null;
+  let summary = ["Clear", "Mainly clear", "Partly cloudy", "Overcast"][code];
+  if (code === 45 || code === 48) summary = "Fog";
+  if ([51, 53, 55, 56, 57].includes(code)) summary = "Drizzle";
+  if ([61, 63, 65, 66, 67].includes(code)) summary = "Rain";
+  if ([71, 73, 75, 77, 85, 86].includes(code)) summary = "Snow";
+  if ([80, 81, 82].includes(code)) summary = "Showers";
+  if ([95, 96, 99].includes(code)) summary = "Thunderstorm";
+  if (!summary) return null;
+  const wet = code >= 51 || current.precipitation > 0;
+  const overcast = code >= 3 || current.cloud_cover >= 75;
+  return { source: "Open-Meteo", temperatureF: fahrenheit(current.temperature_2m), summary, wet, overcast };
+}
+
+export async function fetchWeather(signal = new AbortController().signal, request = fetch) {
+  for (const [url, parse] of [[nws, parseNWS], [meteo, parseOpenMeteo]]) {
+    if (signal.aborted) break;
+    try {
+      const response = await request(url, {
+        signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
+      });
+      if (!response.ok) continue;
+      const weather = parse(await response.json());
+      if (weather) return weather;
+    } catch {
+      // A timeout, network error or malformed observation can use the next source.
+    }
+  }
+  return null;
+}
+
+export function liveStatus(date, weather) {
+  if (weather === null) return "Solar time only (weather offline)";
+  const time = date.toLocaleTimeString("en-US", {
+    timeZone: "America/New_York", hour: "numeric", minute: "2-digit", timeZoneName: "short",
+  });
+  const temperature = weather?.temperatureF;
+  return [temperature == null ? null : temperature + " F", weather?.summary, time].filter(Boolean).join(" · ");
+}
+
+// Paint the solar sky immediately, including while either weather service is pending.
+export function watchLiveWeather(update, request = fetch) {
+  const controller = new AbortController();
+  let weather;
+  function paint() {
+    const now = new Date();
+    update(resolveLiveLook(solarPosition(now), weather), liveStatus(now, weather), weather?.source);
+  }
+  async function refresh() {
+    weather = await fetchWeather(controller.signal, request);
+    if (!controller.signal.aborted) paint();
+  }
+  paint();
+  refresh();
+  const clock = setInterval(paint, 60000);
+  const observations = setInterval(refresh, 600000);
+  return () => {
+    controller.abort();
+    clearInterval(clock);
+    clearInterval(observations);
+  };
+}
