@@ -1,0 +1,390 @@
+id,viewpoint_id,full_address,mbl,status,applicant_submit_date,issue_date,stories_above_grade,building_height,proposed_count_of_dwelling,gross_square_footage,proposed_building_use
+18345,18345,"213 Third St, Cambridge, MA 02141",27-52,Complete,2018-08-02,2021-09-23,,,1,,One or Two Family Dwelling
+19116,19116,"111 First St, Cambridge, MA 02141",10-67,Active,2018-08-17,2019-09-03,6,64,,185710,Commercial / Mixed Use
+19126,19126,"29 Charles St, Cambridge, MA 02141",10-33,Active,2018-08-17,2019-12-23,4,44,18,22287,Multi Family (3 or more dwelling units)
+19314,19314,"137 Mt Auburn St, Cambridge, MA 02138",167-23,Active,2018-08-21,2018-09-28,,,2,,One or Two Family Dwelling
+21038,21038,"100 North First St, Cambridge, MA 02141",1A-189,Active,2018-09-18,2019-04-05,2,36,,10648,Commercial / Mixed Use
+21042,21042,"100 North First St, Cambridge, MA 02141",1A-189,Active,2018-09-18,2019-04-05,2,35,,6911,Commercial / Mixed Use
+21099,21099,"114 Clay St, Cambridge, MA 02140",190-63,Complete,2018-09-21,2022-03-28,,,2,,One or Two Family Dwelling
+22027,22027,"50 Rogers St, Cambridge, MA 02142",16-29,Complete,2018-11-30,2019-04-24,6,65,136,193000,Multi Family (3 or more dwelling units)
+23702,23702,"555 Technology Sq, Cambridge, MA 02142",43A-24,Active,2018-10-17,2018-12-11,1,1,,1,Commercial / Mixed Use
+24168,24168,"118-R Industrial Park Rd, Cambridge, MA 02141",1A-67,Active,2018-10-23,2019-01-23,2,20,,1100,Commercial / Mixed Use
+25148,25148,"110 North First Street, Cambridge, MA 02141",,Complete,2018-11-08,2019-04-02,12,220,,736818,Commercial / Mixed Use
+25696,25696,"15 Reed St, Cambridge, MA 02140",192-21,Complete,2018-11-05,2018-11-21,,,0,,One or Two Family Dwelling
+26076,26076,"450 Water St, Cambridge, MA 02141",1A-200,Active,2018-11-08,2019-03-22,11,150,,639262,Commercial / Mixed Use
+26122,26122,"22 Berkshire St, Cambridge, MA 02141",40-143,Active,2018-11-15,2018-12-20,3,35,6,7235,Multi Family (3 or more dwelling units)
+27282,27282,"232 Chestnut St, Cambridge, MA 02139",100-52,Active,2018-11-20,2019-03-11,,,2,,One or Two Family Dwelling
+29107,29107,"3 Hancock St, Cambridge, MA 02139",120-11,Complete,2018-12-12,2019-01-10,,,2,,One or Two Family Dwelling
+29626,29158,"55 Wheeler St, Cambridge, MA 02138",267F-286,Complete,2018-12-19,2019-06-20,7,78,525,563609,Multi Family (3 or more dwelling units)
+29694,29936,"68 Sparks St, Cambridge, MA 02138",223-19,Active,2018-12-20,2019-01-18,,,0,,One or Two Family Dwelling
+29758,30053,"111 First St, Cambridge, MA 02141",10-67,Active,2018-12-24,2019-05-06,6,64,118,185710,Multi Family (3 or more dwelling units)
+29917,26520,"45 Granite St, Cambridge, MA 02139",99-18,Active,2018-12-30,2019-04-19,,,2,,One or Two Family Dwelling
+30659,31433,"78 Holworthy St, Cambridge, MA 02138",254-31,Complete,2019-01-16,2019-05-29,,,1,,One or Two Family Dwelling
+31056,32061,"23 May St, Cambridge, MA 02138",256-34,Complete,2019-01-25,2019-08-16,,,1,,One or Two Family Dwelling
+31495,32791,"160 Norfolk St, Unit 3, Cambridge, MA 02139",88-50,Active,2019-02-05,2019-04-26,,,1,,One or Two Family Dwelling
+31496,32793,"160 Norfolk St, Unit 4, Cambridge, MA 02139",88-50,Complete,2019-02-05,2019-04-26,,,1,,One or Two Family Dwelling
+31497,32794,"160 Norfolk St, Unit 5, Cambridge, MA 02139",88-50,Active,2019-02-05,2019-04-26,,,1,,One or Two Family Dwelling
+31499,32796,"160 Norfolk St, Unit 6, Cambridge, MA 02139",88-50,Complete,2019-02-05,2019-04-26,,,1,,One or Two Family Dwelling
+31512,30881,"28 Berkshire St, Cambridge, MA 02141",40-141,Complete,2019-02-05,2019-04-11,3,34,3,4667,Multi Family (3 or more dwelling units)
+31694,33057,"15 Lambert St, Cambridge, MA 02141",,Active,2019-02-08,2019-02-26,1,14,,2130,Commercial / Mixed Use
+31917,33219,"31 Winslow St, Unit 1, Cambridge, MA 02138",206-48,Complete,2019-02-13,2019-07-31,,,2,,One or Two Family Dwelling
+31918,33225,"31 Winslow St, Unit 3, Cambridge, MA 02138",206-48,Complete,2019-02-13,2019-07-31,,,1,,One or Two Family Dwelling
+31988,33505,"30 Berkshire St, Cambridge, MA 02141",40-140,Active,2019-02-14,2022-03-24,3,35,3,3100,Multi Family (3 or more dwelling units)
+32295,33662,"54 Market St, Cambridge, MA 02139",76-116,Complete,2019-02-22,2019-04-02,4,42,14,8200,Multi Family (3 or more dwelling units)
+32298,34071,"265 Broadway, Cambridge, MA 02139",76-116,Active,2019-02-22,2019-04-02,3,33,6,5500,Multi Family (3 or more dwelling units)
+32364,33641,"14 Jackson St, Cambridge, MA 02140",193-15,Active,2019-02-25,2019-04-25,,,2,,One or Two Family Dwelling
+32582,34537,"110 North First Street, Cambridge, MA 02141",,Complete,2019-02-28,2019-03-01,14,240,,736818,Commercial / Mixed Use
+32583,34560,"110 North First Street, Cambridge, MA 02141",,Active,2019-02-28,2019-03-01,11,150,,639262,Commercial / Mixed Use
+32623,34218,"14 Jackson St, Cambridge, MA 02140",193-15,Active,2019-03-01,2019-04-22,,,1,,Townhouse
+32628,34626,"100 North First St, Cambridge, MA 02141",1A-189,Active,2019-03-01,2019-03-06,2,35,,6911,Commercial / Mixed Use
+32670,34725,"100 North First St, Cambridge, MA 02141",1A-189,Active,2019-03-04,2019-03-06,2,36,,10648,Commercial / Mixed Use
+32901,35100,"94 Howard St, Cambridge, MA 02139",123-57,Active,2019-03-08,2019-05-15,,,1,,One or Two Family Dwelling
+32902,32113,"92 Howard St, Cambridge, MA 02139",123-57,Active,2019-03-08,2019-05-15,,,1,,One or Two Family Dwelling
+33028,35361,"13 Vincent St, Cambridge, MA 02140",201.5-36,Complete,2019-03-11,2020-07-15,,,2,,One or Two Family Dwelling
+33043,35392,"15 Vincent St, Cambridge, MA 02140",201.5-36,Complete,2019-03-12,2019-05-06,,,2,,One or Two Family Dwelling
+33115,31718,"144 Smith Pl, Cambridge, MA 02138",267.4-295,Active,2019-03-13,2019-03-29,2,28,,4800,Commercial / Mixed Use
+33495,36101,"50 Cambridgepark Dr, Cambridge, MA 02140",,Active,2019-03-20,2022-08-25,8,84,,374238,Commercial / Mixed Use
+33918,36256,"1789 Massachusetts Ave, Cambridge, Ma 02140",,Complete,2019-03-26,2019-06-04,5,56,28,35786,Multi Family (3 or more dwelling units)
+34030,37543,"1791 Massachusetts Ave, Cambridge, MA 02140",,Complete,2019-03-27,2019-06-04,3,35,4,2128,Multi Family (3 or more dwelling units)
+34111,37698,"16 Kennedy Rd, Cambridge, MA 02138",238-83,Active,2019-03-28,2019-05-22,,,1,,One or Two Family Dwelling
+43776,48273,"181 Morgan Ave, Cambridge, MA 02141",,Active,2019-04-03,2019-06-26,2,41,,19648,Commercial / Mixed Use
+44086,49478,"325 Main St, Cambridge, MA 02142",44-99,Active,2019-04-05,2019-06-20,18,272,,460000,Commercial / Mixed Use
+44302,37435,"43 Brookford St, Cambridge, MA 02140",189-16,Active,2019-04-09,2019-08-01,1,18.17,,2398,Commercial / Mixed Use
+45061,49852,"95 Elmwood St, Cambridge, MA 02140",183-130,Complete,2019-04-18,2020-07-02,4,53,34,36274,Multi Family (3 or more dwelling units)
+45428,52188,"88 Highland Ave, Cambridge, MA 02139",,Active,2019-04-24,2019-07-31,,,1,,One or Two Family Dwelling
+45431,52201,"1498 Cambridge St, Cambridge, MA 02139",112-89,Active,2019-04-24,2019-07-31,,,1,,One or Two Family Dwelling
+45986,53156,"227 Prospect St, Cambridge, MA 02139",110-67,Active,2019-05-02,2019-10-25,,,2,,One or Two Family Dwelling
+45992,53207,"227 Prospect St, Cambridge, MA 02139",110-67,Complete,2019-05-02,2019-10-25,,,6,,One or Two Family Dwelling
+45996,53218,"227 Prospect St, Cambridge, MA 02139",110-67,Complete,2019-05-02,2019-10-25,,,2,,One or Two Family Dwelling
+46828,51237,"90 Jackson St, Cambridge, MA 02140",190-46,Active,2019-05-14,2019-07-17,,,2,,One or Two Family Dwelling
+47047,55012,"35 Berkshire St, Cambridge, MA 02141",40-96,Complete,2019-05-16,2019-09-11,3,34,4,4719.8,Multi Family (3 or more dwelling units)
+47542,55928,"151 North First St, Cambridge, MA 02141",1A-210,Active,2019-05-22,2020-08-24,21,219.5,,545000,Commercial / Mixed Use
+47699,56036,"17 Donnell St, Cambridge, MA 02138",229-137,Active,2019-05-24,2019-09-18,,,1,,One or Two Family Dwelling
+47700,56218,"19 Donnell St, Cambridge, MA 02138",229-136,Active,2019-05-24,2019-09-18,,,1,,One or Two Family Dwelling
+49025,58466,"2 Chetwynd Rd, Cambridge, MA 02140",205-86,Active,2019-06-12,2020-04-15,,,2,,One or Two Family Dwelling
+49343,58791,"2 Chetwynd Rd, Cambridge, MA 02140",205-86,Active,2019-06-17,2020-04-15,,,2,,One or Two Family Dwelling
+49584,58467,"325 Main St, Cambridge, MA 02142",44-99,Active,2019-06-18,2020-03-09,17,288.5,,410000,Commercial / Mixed Use
+49880,62861,"165 Main St, Cambridge, MA 02142",14-59,Complete,2019-06-21,2019-12-20,25,294,,429636,Commercial / Mixed Use
+51497,65455,"238 Pearl St, Cambridge, MA 02139",97-27,Complete,2019-07-15,2019-09-19,,,1,,One or Two Family Dwelling
+52204,66167,"199 Pemberton St, Cambridge, MA 02140",195-86,Complete,2019-07-24,2019-11-20,,,2,,One or Two Family Dwelling
+52742,66669,"50 Cambridgepark Dr, Cambridge, MA 02140",,Active,2019-07-30,2019-08-23,8,84,,374238,Commercial / Mixed Use
+53100,67977,"17 Ellsworth Ave, Cambridge, MA 02139",139-62,Complete,2019-08-05,2019-11-04,,,2,,One or Two Family Dwelling
+53935,69296,"2 North First Street, Cambridge, MA 02141",,Active,2019-08-14,2019-08-28,21,219.5,,545000,Commercial / Mixed Use
+54185,69652,"362 Broadway, Cambridge, MA 02139",108-70,Complete,2019-08-19,2020-01-30,3,31.75,,2677,Commercial / Mixed Use
+55012,70808,"1 One Kendall Square Complex, Cambridge, MA 02142",39-174,Active,2019-08-28,2019-10-29,1,12,,5000,Commercial / Mixed Use
+55194,71292,"11 Buckingham St, Cambridge, MA 02138",223-65,Complete,2019-08-30,2020-03-16,,,1,,One or Two Family Dwelling
+55622,70403,"605 Concord Ave, Cambridge, MA 02138",267F-299,Complete,2019-09-06,2021-12-09,6,85,49,57665,Multi Family (3 or more dwelling units)
+56241,72979,"10 Norumbega St, Cambridge, MA 02138",255-61,Active,2019-09-16,2020-02-06,,,2,,One or Two Family Dwelling
+59204,78007,"112 Holworthy St, Cambridge, MA 02138",254-24,Complete,2019-10-28,2020-09-21,,,1,,One or Two Family Dwelling
+59924,79378,"27 Tremont St, Cambridge, MA 02139",87-17,Active,2019-11-06,2020-08-18,,,2,,One or Two Family Dwelling
+60381,80216,"88 Sidney St, Cambridge, MA 02139",69-183,Active,2019-11-12,2020-01-03,1,10,,480,Commercial / Mixed Use
+61424,81023,"55 Wheeler St, Cambridge, MA 02138",267F-286,Complete,2019-11-26,2021-03-16,7,77.25,525,133450,Multi Family (3 or more dwelling units)
+61585,82100,"156 Thorndike St, Cambridge, MA 02141",33-32,Active,2019-12-03,2019-12-03,,,3,,One or Two Family Dwelling
+61888,80219,"71 Rogers St, Cambridge, MA 02142",16-30,Active,2019-12-06,2020-02-20,0,12,,360,Commercial / Mixed Use
+61926,83100,"53 Wheeler St, Cambridge, MA 02138",267F-286,Complete,2019-12-06,2021-03-16,7,77.25,120,177891,Multi Family (3 or more dwelling units)
+62906,84690,"45 Webster Ave, Cambridge, MA 02141",40-253,Active,2019-12-22,2020-07-22,,,1,,One or Two Family Dwelling
+62907,84691,"45 Webster Ave, Cambridge, MA 02141",40-253,Active,2019-12-22,2020-07-23,,,2,,One or Two Family Dwelling
+63868,86325,"60 Stearns St, Cambridge, MA 02138",205-23,Complete,2020-01-09,2020-03-02,,,1,,One or Two Family Dwelling
+67947,92368,"57 Jfk St, Cambridge, MA 02138",162-54,Complete,2020-02-25,2020-06-28,2,24,,204,Commercial / Mixed Use
+70879,99967,"699 Green St, Cambridge, MA 02138",132-103,Complete,2020-04-08,2021-01-12,,,2,,One or Two Family Dwelling
+71137,100697,"159 Allston St, Cambridge, MA 02139",97-124,Complete,2020-04-13,2021-04-15,3,31,3,9785,Multi Family (3 or more dwelling units)
+72187,99494,"41 Tremont St, Cambridge, MA 02139",87-53,Active,2020-04-23,2020-11-10,,,1,,One or Two Family Dwelling
+72259,104004,"41 Tremont St, Cambridge, MA 02139",87-53,Complete,2020-04-23,2022-04-04,,,1,,One or Two Family Dwelling
+73804,86978,"9 Pine St, Cambridge, MA 02139",75-15,Complete,2020-05-15,2020-07-29,,,2,,One or Two Family Dwelling
+73953,108479,"8 Van Norden St, Unit 2, Cambridge, MA 02140",195-77,Complete,2020-05-19,2020-07-02,,,2,,One or Two Family Dwelling
+75207,108738,"314 Main St, Cambridge, MA 02142",48-157,Complete,2020-06-04,2021-02-16,1,31,0,2932,Commercial / Mixed Use
+75287,111240,"25 Normandy Terrace Ext, Cambridge, MA 02138",267A-257,Complete,2020-06-04,2021-04-27,,,2,,One or Two Family Dwelling
+77856,115859,"198 Pearl, Cambridge, MA 02139",,Complete,2020-06-22,2020-10-20,,,1,,One or Two Family Dwelling
+77860,115874,"174 Erie St, Cambridge, MA 02139",97-67,Active,2020-06-22,2020-10-20,,,1,,One or Two Family Dwelling
+79529,111547,"62 Reed St, Cambridge, MA 02140",193-123,Active,2020-07-01,2021-01-26,,,0,,One or Two Family Dwelling
+80314,119921,"71 Rogers St, Cambridge, MA 02142",16-30,Complete,2020-07-20,2020-09-01,1,9,0,1675,Commercial / Mixed Use
+82476,118949,"71 Rogers St, Cambridge, MA 02142",16-30,Complete,2020-07-20,2020-09-01,0,9,0,270,Commercial / Mixed Use
+83194,124711,"71 Rogers St, Cambridge, MA 02142",16-30,Complete,2020-07-23,2020-09-01,0,9,0,270,Commercial / Mixed Use
+83199,124718,"71 Rogers St, Cambridge, MA 02142",16-30,Complete,2020-07-23,2020-09-01,0,9,0,270,Commercial / Mixed Use
+89338,127965,"89 Cambridgepark Dr, Cambridge, MA 02140",267.4-291,Active,2020-08-27,2020-12-21,5,114,0,205685,Commercial / Mixed Use
+89419,135105,"89 Cambridgepark Dr, Cambridge, MA 02140",267.4-291,Active,2020-08-27,2020-10-06,5,114,0,205685,Commercial / Mixed Use
+89878,135831,"60 Stearns St, Cambridge, MA 02138",205-23,Complete,2020-08-31,2020-10-15,,,0,,One or Two Family Dwelling
+90704,114159,"25 Berkshire St, Cambridge, MA 02141",40-97,Complete,2020-09-04,2021-05-04,3,35,3,4383,Multi Family (3 or more dwelling units)
+90849,137505,"15 Gurney St, Cambridge, MA 02138",236-109,Active,2020-09-04,2021-01-11,,,1,,One or Two Family Dwelling
+92189,139436,"314 Main St, Cambridge, MA 02142",48-157,Active,2020-09-15,2021-01-28,0,16,0,2700,Commercial / Mixed Use
+94937,140524,"400 Cardinal Medeiros Ave, Cambridge, MA 02141",37-126,Active,2020-10-05,2020-12-08,2,22.0208333,0,705,Commercial / Mixed Use
+96872,145192,"244 Pearl St, Cambridge, MA 02139",97-26,Complete,2020-10-20,2023-07-27,,,1,,One or Two Family Dwelling
+96886,147392,"303 Binney St, Cambridge, MA 02142",31-20,Complete,2020-10-20,2020-11-13,1,1,1,1,Commercial / Mixed Use
+97896,149017,"19 Florence St, Cambridge, MA 02139",100-36,Complete,2020-10-28,2021-01-26,,,1,,One or Two Family Dwelling
+98505,149316,"514 Franklin St, Cambridge, MA 02139",120-3,Active,2020-11-03,2020-12-23,,,0,,One or Two Family Dwelling
+102464,156408,"17 Clay St, Cambridge, MA 02140",193-102,Complete,2020-12-14,2021-01-05,,,1,,One or Two Family Dwelling
+102796,154043,"121 Walden St, Cambridge, MA 02140",202-95,Active,2020-12-16,2021-03-09,,,1,,One or Two Family Dwelling
+104671,160201,"503 Concord Ave, Cambridge, MA 02138",273-1,Active,2021-01-06,2021-02-22,0,0,0,838,Commercial / Mixed Use
+106270,162999,"303 Binney St, Cambridge, MA 02142",31-20,Complete,2021-01-21,2021-05-27,6,115,0,650000,Commercial / Mixed Use
+106555,163575,"441 Morgan Ave, Cambridge, MA 02141",,Complete,2021-01-26,2021-05-18,12,149.5,12,491194,Commercial / Mixed Use
+106773,163915,"201 Amherst St, Cambridge, MA 02139",57-173,Complete,2021-01-27,2021-03-02,3,50,0,30000,Commercial / Mixed Use
+107682,160203,"75 Smith Pl, Cambridge, MA 02138",267.3-267,Complete,2021-02-09,2021-12-13,3,52.75,0,142153,Commercial / Mixed Use
+108655,166256,"191 Alewife Brook Pkwy, Cambridge, MA 02138",265B-60,Active,2021-02-18,2021-03-24,0,0,0,27000,Commercial / Mixed Use
+109498,166433,"56 Walden St, Cambridge, MA 02140",201-1,Complete,2021-02-25,2021-05-19,,,1,,One or Two Family Dwelling
+109724,170061,"201-1/2 Lakeview Ave, Cambridge, MA 02138",234-185,Complete,2021-02-26,2021-08-12,,,2,,Townhouse
+111369,172895,"51 Vassar St, Cambridge, MA 02142",52A-31,Active,2021-03-12,2021-04-30,8,117,0,197000,Commercial / Mixed Use
+111756,174855,"201 Amherst St, Cambridge, MA 02139",57-173,Complete,2021-03-16,2021-05-27,0,0,0,60000,Commercial / Mixed Use
+112290,176158,"150 Cambridgepark Dr, Cambridge, MA 02140",267.4-319,Active,2021-03-19,2022-08-23,1,20,0,900,Commercial / Mixed Use
+112914,177357,"255 Grove St, Cambridge, MA 02138",266-2,Active,2021-03-24,2021-05-12,,,1,,One or Two Family Dwelling
+113554,177790,"101 Montgomery St, Cambridge, MA 02140",190-200,Complete,2021-03-29,2021-05-10,,,1,,One or Two Family Dwelling
+113584,177974,"8 Ellery St, Cambridge, MA 02138",116-14,Active,2021-03-29,2021-07-01,,,1,,One or Two Family Dwelling
+115234,180313,"156 Thorndike St, Cambridge, MA 02141",33-32,Complete,2021-04-08,2021-07-19,,,3,,One or Two Family Dwelling
+115390,177971,"747 Cambridge St, Cambridge, MA 02141",36-116,Complete,2021-04-09,2021-10-18,3,35,6,11451,Commercial / Mixed Use
+117060,184660,"48 Jay St, Cambridge, MA 02139",123-22,Complete,2021-04-21,2021-07-14,,,2,,One or Two Family Dwelling
+117277,183742,"1755 Massachusetts Ave, Unit 1, Cambridge, MA 02140",154-111-1,Active,2021-04-22,2021-06-08,1,8,0,336,Commercial / Mixed Use
+117977,184471,"9 Jackson St, Cambridge, MA 02140",193-54,Complete,2021-04-27,2021-07-23,,,2,,One or Two Family Dwelling
+117980,184195,"7 Jackson St, Cambridge, MA 02140",,Active,2021-04-27,2021-07-27,,,2,,One or Two Family Dwelling
+118178,186502,"117 Walden St, Cambridge, MA 02140",202-95,Complete,2021-04-28,2021-06-21,,,1,,One or Two Family Dwelling
+118209,183719,"1166 Cambridge St, Cambridge, MA 02139",85-66,Active,2021-04-29,2021-05-06,1,18,0,3800,Commercial / Mixed Use
+118935,165082,"152 Columbia St, Cambridge, MA 02139",75-32,Complete,2021-05-03,2022-03-08,3,31.75,2,10529,Commercial / Mixed Use
+119715,189033,"450 Massachusetts Ave, Cambridge, MA 02139",92-131,Active,2021-05-07,2021-05-07,2,35,0,11000,Commercial / Mixed Use
+120020,189562,"207 Lakeview Ave, Cambridge, MA 02138",234-25,Complete,2021-05-10,2021-06-22,,,1,,One or Two Family Dwelling
+122779,193998,"116 Holworthy St, Cambridge, MA 02138",254-23,Complete,2021-05-24,2021-10-01,,,2,,One or Two Family Dwelling
+123753,193656,"82 Larch Rd, Cambridge, MA 02138",249-60,Active,2021-05-29,2022-01-24,,,0,,One or Two Family Dwelling
+124253,195689,"17 Rockwell St, Cambridge, MA 02139",127-107,Active,2021-06-01,2021-07-19,,,0,,One or Two Family Dwelling
+126386,199507,"197 Vassal Ln, Cambridge, MA 02138",260-80,Complete,2021-06-10,2021-09-02,4,57,0,350000,Commercial / Mixed Use
+127289,199644,"51 Vassar St, Cambridge, MA 02142",52A-31,Active,2021-06-16,2021-08-16,8,119,0,195000,Commercial / Mixed Use
+132151,208966,"44 Fulkerson St, Cambridge, MA 02141",34-87,Complete,2021-07-12,2021-07-22,,,1,,One or Two Family Dwelling
+133594,210406,"101 Smith Pl, Cambridge, MA 02138",,Complete,2021-07-19,2021-07-30,3,52.75,0,142153,Commercial / Mixed Use
+134968,213440,"600 Main St, Cambridge, MA 02139",71-46,Complete,2021-07-26,2021-08-31,5,119,1,0,Commercial / Mixed Use
+140513,223091,"12 Fayette St, Cambridge, MA 02139",114-4,Complete,2021-08-23,2022-03-01,,,1,,One or Two Family Dwelling
+141137,220846,"1 Cedar St, Cambridge, MA 02140",191-4E,Complete,2021-08-25,2022-01-05,3,34.9,8,12095,Commercial / Mixed Use
+141637,224027,"51 Vassar St, Cambridge, MA 02142",52A-31,Active,2021-08-27,2022-01-11,8,119,0,184500,Commercial / Mixed Use
+142565,226145,"95 Pearl St, Cambridge, MA 02139",106-97,Complete,2021-09-02,2021-12-14,,,2,,One or Two Family Dwelling
+142711,226558,"23 Jackson St, Cambridge, MA 02140",193-57,Complete,2021-09-02,2022-05-27,,,2,,One or Two Family Dwelling
+143133,225705,"4 William St, Cambridge, MA 02139",106-8,Complete,2021-09-07,2021-12-14,,,1,,One or Two Family Dwelling
+143689,228097,"87 Pearl St, Cambridge, MA 02139",106-9,Complete,2021-09-09,2023-06-13,,,1,,One or Two Family Dwelling
+145074,228868,"301 Vassar St, Cambridge, MA 02139",62-30,Active,2021-09-17,2022-04-19,10,105,351,328050,Multi Family (3 or more dwelling units)
+147167,233365,"48 Quincy St, Cambridge, MA 02138",143-20,Active,2021-09-30,2021-11-16,1,15,0,0,Commercial / Mixed Use
+147217,226218,"364 Third Street, Unit R, Cambridge, MA 02141",,Complete,2021-09-30,2022-01-25,2,26,0,1564,Commercial / Mixed Use
+147283,233621,"201 Amherst St, Cambridge, MA 02139",57-173,Complete,2021-09-30,2022-03-10,5,100,0,34000,Commercial / Mixed Use
+148371,150216,"145 WILLOW ST, Unit 1, Cambridge, MA 02141",36-14-1,Complete,2021-10-06,2022-02-22,3,35,3,4248,Multi Family (3 or more dwelling units)
+149353,228474,"600 Main St, Cambridge, MA 02139",71-46,Complete,2021-10-14,2022-02-09,6,111,0,240000,Commercial / Mixed Use
+149821,236433,"55 Spinelli Pl, Cambridge, MA 02138",,Complete,2021-10-18,2022-01-20,3,35,0,0,Commercial / Mixed Use
+150071,235811,"23 Kelley St, Cambridge, MA 02138",,Complete,2021-10-19,2022-01-18,,,1,,One or Two Family Dwelling
+150090,237462,"58 Magoun St, Cambridge, MA 02140",189-20,Complete,2021-10-19,2022-09-12,,,1,,One or Two Family Dwelling
+150581,238534,"30 Hampshire St, Cambridge, MA 02139",42-99,Complete,2021-10-21,2022-02-07,4,64,0,15834,Commercial / Mixed Use
+151307,240301,"301 Vassar St, Cambridge, MA 02139",62-30,Complete,2021-10-26,2022-02-22,10,105,351,170000,Multi Family (3 or more dwelling units)
+152069,229249,"25 Jackson St, Cambridge, MA 02140",193-57,Complete,2021-11-01,2022-02-14,,,2,,One or Two Family Dwelling
+152842,242973,"1055 Cambridge St, Cambridge, MA 02139",81-107,Complete,2021-11-08,2022-07-11,4,45,18,29215,Multi Family (3 or more dwelling units)
+153247,243318,"1611 Cambridge St, Cambridge, MA 02138",140-157,Active,2021-11-10,2022-01-20,2,35,,40562,Commercial / Mixed Use
+155467,248769,"1055 Cambridge St, Cambridge, MA 02139",81-107,Active,2021-12-01,2022-01-13,,,18,,Multi Family (3 or more dwelling units)
+156643,250723,"55 Raymond St, Cambridge, MA 02138",209-46,Complete,2021-12-11,2022-03-10,,,2,,One or Two Family Dwelling
+157686,252521,"162 Holworthy St, Cambridge, MA 02138",258-56,Active,2021-12-21,2021-12-21,,,1,,One or Two Family Dwelling
+158329,244704,"432 Rindge Ave, Cambridge, MA 02140",268B-45,Active,2021-12-29,2022-06-17,6,68.3,24,67700,Commercial / Mixed Use
+160650,257506,"9 Oakland St, Cambridge, MA 02139",,Active,2022-01-24,2022-03-22,,,1,,One or Two Family Dwelling
+160976,258083,"301 Vassar St, Cambridge, MA 02139",62-30,Active,2022-01-27,2022-02-03,0,0,0,0,Multi Family (3 or more dwelling units)
+161477,256553,"110 Hampshire St, Cambridge, MA 02139",77-84,Complete,2022-02-01,2022-04-04,,,1,,One or Two Family Dwelling
+162015,259981,"95 Griswold St, Cambridge, MA 02138",267B-203,Complete,2022-02-07,2022-02-24,,,1,,One or Two Family Dwelling
+165210,268652,"21 Sunset Rd, Cambridge, MA 02138",267B-202,Complete,2022-03-08,2022-04-13,,,2,,One or Two Family Dwelling
+166479,268767,"124 Morgan Ave, Cambridge, MA 02141",1A-211,Complete,2022-03-16,2022-07-20,1,21.8,0,2164,Commercial / Mixed Use
+166482,263825,"144 Morgan Ave, Cambridge, MA 02141",1A-211,Complete,2022-03-16,2022-07-20,1,22.1,0,4463,Commercial / Mixed Use
+167704,273579,"116 Henry St, Cambridge, MA 02139",98-88,Complete,2022-03-24,2022-07-25,,,0,,One or Two Family Dwelling
+169934,265965,"21 Water St, Cambridge, MA 02141",,Active,2022-04-07,2022-05-03,0,0,0,0,Commercial / Mixed Use
+170545,280772,"47 Bay State Rd, Cambridge, MA 02138",273-48,Complete,2022-04-13,2022-09-14,,,3,,Townhouse
+171360,283111,"35 Webster Ave, Cambridge, MA 02141",40-14,Complete,2022-04-19,2022-06-24,,,1,,One or Two Family Dwelling
+172643,285183,"35 Tremont St, Cambridge, MA 02139",87-154,Complete,2022-04-28,2022-09-26,,,1,,One or Two Family Dwelling
+172806,284962,"2344 Massachusetts Ave, Cambridge, MA 02140",192-166,Complete,2022-04-29,2022-06-17,1,15,1,2358,Commercial / Mixed Use
+172820,283617,"213 Harvard St, Cambridge, MA 02139",88-63,Complete,2022-04-29,2022-05-26,3,34.3,8,12378,Multi Family (3 or more dwelling units)
+172915,285273,"49 Bay State Rd, Cambridge, MA 02138",273-48,Complete,2022-04-29,2022-09-15,,,3,,Townhouse
+176000,283714,"585 Third St, Cambridge, MA 02142",14-46,Complete,2022-05-18,2022-07-15,0,0,0,47000,Commercial / Mixed Use
+177234,292283,"197 Vassal Ln, Cambridge, MA 02138",260-80,Complete,2022-05-24,2022-07-18,4,57,0,350000,Commercial / Mixed Use
+183451,301125,"49 Sargent St, Cambridge, MA 02140",194-38,Complete,2022-07-05,2022-08-18,,,1,,One or Two Family Dwelling
+184555,304037,"155 Harvard St, Cambridge, MA 02139",76-89,Active,2022-07-12,2023-05-31,1,18,0,4000,Commercial / Mixed Use
+185582,305026,"197 Vassal Ln, Cambridge, MA 02138",260-80,Complete,2022-07-18,2022-09-20,4,57,0,359100,Commercial / Mixed Use
+187191,305683,"52 Park Ave, Cambridge, MA 02138",253-135,Complete,2022-07-27,2022-09-19,,,1,,One or Two Family Dwelling
+187986,308976,"73 Whittemore Ave, Cambridge, MA 02140",188-141,Complete,2022-08-02,2022-09-22,1,14,0,7008,Commercial / Mixed Use
+190095,312651,"286 Broadway, Cambridge, MA 02139",88-29,Complete,2022-08-16,2022-12-07,,,2,,Townhouse
+192350,315380,"62 Whittemore Ave, Cambridge, MA 02140",269-131,Complete,2022-08-26,2022-11-18,0,0,0,141000,Commercial / Mixed Use
+192359,316018,"2 Alewife Pk, Cambridge, MA 02140",269-135,Active,2022-08-26,2022-11-18,0,0,0,124000,Commercial / Mixed Use
+192381,316055,"4 Alewife Pk, Cambridge, MA 02140",269-131,Active,2022-08-26,2022-11-18,0,0,0,136000,Commercial / Mixed Use
+192460,316100,"6 Alewife Pk, Cambridge, MA 02140",269-135,Complete,2022-08-26,2022-11-18,0,0,0,107932,Commercial / Mixed Use
+192693,316141,"62 Whittemore Ave, Cambridge, MA 02140",269-131,Complete,2022-08-29,2023-07-31,3,50,0,141000,Commercial / Mixed Use
+192754,316614,"2 Alewife Pk, Cambridge, MA 02140",269-135,Active,2022-08-29,2023-07-31,3,50,0,124000,Commercial / Mixed Use
+192769,316684,"4 Alewife Pk, Cambridge, MA 02140",269-131,Active,2022-08-29,2023-08-07,3,49,0,136000,Commercial / Mixed Use
+192779,316700,"6 Alewife Pk, Cambridge, MA 02140",269-135,Complete,2022-08-29,2023-08-07,4.5,53,0,121000,Commercial / Mixed Use
+192953,316874,"2615 Massachusetts Ave, Cambridge, MA 02140",186-96,Complete,2022-08-30,2022-11-18,1,15,1,2112,Commercial / Mixed Use
+194094,312419,"205 Pearl Street, Cambridge, MA 02139",,Complete,2022-09-08,2022-12-08,,,1,,One or Two Family Dwelling
+195282,313124,"290 Binney St, Cambridge, MA 02142",30-44,Complete,2022-09-17,2023-02-02,19,305.5,0,872786,Commercial / Mixed Use
+195283,319814,"290 Binney St, Cambridge, MA 02142",30-44,Active,2022-09-17,2023-02-02,4,65,0,135528,Commercial / Mixed Use
+195497,318338,"1 Jackson Pl, Unit Building 5, Cambridge, MA 02140",,Active,2022-09-20,2023-12-20,4,46,39,51900,Multi Family (3 or more dwelling units)
+195498,319839,"1 Jackson Pl, Unit Building 6, Cambridge, MA 02140",,Active,2022-09-20,2023-12-20,4,46,48,60000,Multi Family (3 or more dwelling units)
+195499,319849,"1 Jackson Pl, Unit building 4, Cambridge, MA 02140",,Active,2022-09-20,2023-12-20,4,46,58,69600,Multi Family (3 or more dwelling units)
+195500,319858,"1 Jackson Pl, Unit building 3, Cambridge, MA 02140",,Active,2022-09-20,2023-12-20,4,46,50,66800,Multi Family (3 or more dwelling units)
+195502,319865,"1 Jackson Pl, Unit building 2, Cambridge, MA 02140",,Active,2022-09-20,2023-12-20,4,46,49,66800,Multi Family (3 or more dwelling units)
+195503,319868,"1 Jackson Pl, Unit Building 1, Cambridge, MA 02140",,Active,2022-09-20,2023-12-20,4,46,34,53000,Multi Family (3 or more dwelling units)
+195504,321024,"1 Jackson Pl, Unit building 7, Cambridge, MA 02140",,Active,2022-09-20,2023-12-20,1,25,0,2620,Commercial / Mixed Use
+195936,299731,"200 Main St, Cambridge, MA 02142",47-97,Active,2022-09-22,2022-12-14,0,0,0,0,Commercial / Mixed Use
+195992,320895,"245 Monsignor Obrien Hwy, Cambridge, MA 02141",7-35,Active,2022-09-22,2023-01-11,1,10,1,160,Commercial / Mixed Use
+196010,321941,"320 Third St, Cambridge, MA 02142",14-39,Complete,2022-09-22,2023-04-19,16,250,0,500000,Commercial / Mixed Use
+196401,321073,"290 Binney St, Cambridge, MA 02142",30-44,Active,2022-09-26,2023-02-02,39,455,448,487600,Commercial / Mixed Use
+197640,324842,"121 Morgan Ave, Cambridge, MA 02141",1A-213,Active,2022-10-05,2022-12-01,0,0,0,0,Commercial / Mixed Use
+200714,330071,"121 Hancock St, Cambridge, MA 02139",116-31,Complete,2022-10-31,2022-12-22,,,1,,One or Two Family Dwelling
+204071,334781,"70 Sparks St, Cambridge, MA 02138",226-65,Active,2022-12-01,2023-02-28,,,1,,One or Two Family Dwelling
+204527,336454,"85 Griswold St, Unit 2, Cambridge, MA 02138",267B-204,Complete,2022-12-06,2023-03-10,,,2,,One or Two Family Dwelling
+204528,336436,"85 Griswold St, Unit 1, Cambridge, MA 02138",267B-204,Complete,2022-12-06,2023-03-10,,,2,,One or Two Family Dwelling
+205429,338253,"178 Coolidge Hill, Cambridge, MA 02138",242-38,Complete,2022-12-15,2023-01-09,0,0,0,0,Commercial / Mixed Use
+206184,339627,"121 Morgan Ave, Cambridge, MA 02141",1A-213,Active,2022-12-27,2024-06-13,7,118.25,0,267383,Commercial / Mixed Use
+208704,339483,"356 Western Ave, Cambridge, MA 02139",129-20,Complete,2023-01-24,2023-06-13,,,2,,One or Two Family Dwelling
+209931,333840,"200 Main St, Cambridge, MA 02142",47-97,Active,2023-02-06,2023-07-07,14,200,0,302355,Commercial / Mixed Use
+209977,346971,"490 Putnam Ave, Cambridge, MA 02139",102-121,Complete,2023-02-06,2023-03-15,,,1,,One or Two Family Dwelling
+210216,347404,"2 Soden St, Cambridge, MA 02139",124-24,Complete,2023-02-08,2023-05-01,,,1,,One or Two Family Dwelling
+210217,347437,"4 Soden St, Cambridge, MA 02139",124-24,Complete,2023-02-08,2023-05-01,,,1,,One or Two Family Dwelling
+214340,351148,"123 Broadway, Cambridge, MA 02142",30-46,Active,2023-03-10,2023-05-31,4,55,0,138185,Commercial / Mixed Use
+215216,357243,"5 Kinnaird St, Unit 2, Cambridge, MA 02139",125-30,Complete,2023-03-20,2023-12-07,,,1,,One or Two Family Dwelling
+215450,353330,"125 Cambridgepark Dr, Cambridge, MA 02140",267.4-288,Complete,2023-03-21,2023-07-14,7,85,0,50000,Commercial / Mixed Use
+222345,365430,"290 Binney St, Cambridge, MA 02142",30-44,Complete,2023-05-09,2024-01-11,19,250,0,807817,Commercial / Mixed Use
+222469,366706,"121 Broadway, Cambridge, MA 02142",30-46,Active,2023-05-10,2024-03-21,39,456,439,489643,Multi Family (3 or more dwelling units)
+222741,366010,"15 Hovey Ave, Cambridge, MA 02138",140-61,Complete,2023-05-11,2023-06-23,1,20,0,8575,Commercial / Mixed Use
+222978,370120,"168 Alewife Brook Pkwy, Cambridge, MA 02138",265C-25,Complete,2023-05-12,2023-05-24,1,15,0,4836,Commercial / Mixed Use
+224770,372521,"23 Reed St, Cambridge, MA 02140",192-23,Complete,2023-05-23,2023-11-09,,,2,,One or Two Family Dwelling
+227134,375954,"18 Pleasant St, Cambridge, MA 02139",105-56,Active,2023-06-06,2024-01-16,4,45,6,8798,Multi Family (3 or more dwelling units)
+229454,380328,"19 Cottage Park Ave, Cambridge, MA 02140",189-39,Complete,2023-06-21,2023-10-13,,,1,,One or Two Family Dwelling
+230922,381680,"52 New St, Cambridge, MA 02138",273-47,Active,2023-06-29,2024-01-03,6,69,106,129230,Commercial / Mixed Use
+230923,382721,"22 White St, Cambridge, MA 02140",152-9,Complete,2023-06-29,2023-10-27,5,55,4,6114,Multi Family (3 or more dwelling units)
+230989,382678,"10 Hazel St, Cambridge, MA 02138",262-31,Active,2023-06-30,2024-07-24,,,1,,One or Two Family Dwelling
+230991,371667,"244 Pearl St, Cambridge, MA 02139",97-26,Complete,2023-06-30,2023-08-15,,,1,,One or Two Family Dwelling
+231318,383304,"42 Roberts Rd, Cambridge, MA 02138",141-73,Active,2023-07-03,2023-08-10,1,15,0,183,Multi Family (3 or more dwelling units)
+237825,389864,"238 Main St, Cambridge, MA 02142",47-94,Complete,2023-08-14,2023-09-12,5,60,0,2347,Commercial / Mixed Use
+238120,392198,"64 Highland St, Cambridge, MA 02138",238-72,Complete,2023-08-15,2023-11-01,,,1,,One or Two Family Dwelling
+246156,403179,"11 Mellen St, Cambridge, MA 02138",156-53,Complete,2023-10-12,2023-11-14,,,2,,One or Two Family Dwelling
+247448,408176,"133 Fayerweather St, Cambridge, MA 02138",263-130,Complete,2023-10-24,2024-05-15,,,2,,One or Two Family Dwelling
+248041,409466,"55 Raymond St, Cambridge, MA 02138",209-46,Complete,2023-10-31,2023-12-13,,,0,,One or Two Family Dwelling
+248615,411097,"56 Creighton St, Cambridge, MA 02140",200-66,Complete,2023-11-06,2024-01-09,3,32.5,3,8885,Multi Family (3 or more dwelling units)
+249506,412750,"64 Highland St, Cambridge, MA 02138",238-72,Complete,2023-11-14,2024-03-20,,,0,,One or Two Family Dwelling
+249565,412770,"9 Watson St, Unit 2, Cambridge, MA 02139",93-27,Complete,2023-11-15,2023-12-07,3,35,3,3588,Multi Family (3 or more dwelling units)
+249600,410416,"8 Winter Street, Cambridge, MA 02141",,Active,2023-11-15,2024-10-18,5,45,19,16921,Multi Family (3 or more dwelling units)
+252270,417329,"22 Highland St, Cambridge, MA 02138",223-38,Complete,2023-12-14,2024-03-28,,,0,,One or Two Family Dwelling
+255282,421788,"19 Hubbard Ave, Cambridge, MA 02140",202-32,Complete,2024-01-20,2024-03-01,,,1,,One or Two Family Dwelling
+255811,423061,"95 Irving St, Cambridge, MA 02138",146-81,Complete,2024-01-25,2024-03-18,,,1,,One or Two Family Dwelling
+255934,423109,"11 Mellen St, Cambridge, MA 02138",156-53,Complete,2024-01-26,2024-04-29,,,2,,One or Two Family Dwelling
+258030,428202,"32 Wendell St, Cambridge, MA 02138",156-36,Active,2024-02-12,2024-06-05,,,1,,One or Two Family Dwelling
+258823,429776,"142 Amory St, Cambridge, MA 02139",110-51,Complete,2024-02-20,2024-05-22,,,2,,One or Two Family Dwelling
+259230,430529,"55 Museum St, Cambridge, MA 02138",149-38,Complete,2024-02-22,2024-04-12,,,1,,One or Two Family Dwelling
+259235,430553,"57 Museum St, Cambridge, MA 02138",149-38,Complete,2024-02-22,2024-04-12,,,1,,One or Two Family Dwelling
+262932,436722,"5 Alewife Pk, Cambridge, MA 02140",269-138,Complete,2024-03-22,2024-04-11,1,19,0,12600,Commercial / Mixed Use
+263673,439290,"21 Cottage Park Ave, Cambridge, MA 02140",189-40,Complete,2024-03-29,2024-07-12,,,1,,One or Two Family Dwelling
+264914,435824,"2067 Massachusetts Ave, Cambridge, MA 02140",181-88,Complete,2024-04-09,2024-06-11,2,28,0,2200,Commercial / Mixed Use
+268432,446463,"88 Holworthy St, Cambridge, MA 02138",254-29,Active,2024-04-30,2024-10-02,,,2,,One or Two Family Dwelling
+270022,449514,"55 Washburn Ave, Cambridge, MA 02140",184-44,Complete,2024-05-09,2025-01-02,,,1,,One or Two Family Dwelling
+272002,451952,"315 Rindge Ave, Cambridge, MA 02140",269-27,Active,2024-05-21,2024-09-19,,,2,,One or Two Family Dwelling
+275187,457293,"35 Market St, Cambridge, MA 02139",77-33,Complete,2024-06-07,2024-11-19,,,1,,One or Two Family Dwelling
+275205,431176,"1103 Cambridge St, Cambridge, MA 02139",82-79,Active,2024-06-07,2025-02-24,3,32.8,2,1.55,Commercial / Mixed Use
+275268,457452,"14 CONCORD AVE, Unit 406, Cambridge, MA 02138",216-4-406,Complete,2024-06-08,2024-07-02,,,1,,One or Two Family Dwelling
+276498,459416,"64 Highland St, Cambridge, MA 02138",238-72,Complete,2024-06-17,2024-07-29,,,0,,One or Two Family Dwelling
+279259,460015,"51 Kelley St, Cambridge, MA 02138",229-44,Active,2024-07-07,2024-09-05,,,1,,One or Two Family Dwelling
+282788,468711,"3 Gerrys Landing Rd, Cambridge, MA 02138",242B-49,Active,2024-07-30,2024-08-27,,,1,,One or Two Family Dwelling
+283517,469797,"70 Sparks St, Cambridge, MA 02138",226-65,Active,2024-08-05,2024-11-21,,,1,,One or Two Family Dwelling
+285081,464069,"175 Cambridge St, Cambridge, MA 02141",20-71,Complete,2024-08-14,2024-09-23,4,126,0,2000,Commercial / Mixed Use
+287420,407336,"39 Saville St, Cambridge, MA 02138",263-57,Active,2024-08-28,2024-10-07,,,0,,One or Two Family Dwelling
+287609,476000,"390 Washington St, Cambridge, MA 02139",91-117,Active,2024-08-29,2024-10-28,,,1,,One or Two Family Dwelling
+287610,476008,"390 Washington St, Cambridge, MA 02139",91-117,Active,2024-08-29,2024-10-28,,,2,,One or Two Family Dwelling
+287615,476011,"390 Washington St, Cambridge, MA 02139",91-117,Active,2024-08-29,2024-10-28,,,2,,One or Two Family Dwelling
+288094,476742,"70 Thorndike St, Cambridge, MA 02141",24-44,Complete,2024-09-03,2024-10-15,,,1,,One or Two Family Dwelling
+288617,464950,"125 Jackson St, Cambridge, MA 02140",190-78,Complete,2024-09-07,2025-01-06,,,1,,One or Two Family Dwelling
+290017,479432,"4 Holworthy Ter, Cambridge, MA 02138",254-67,Complete,2024-09-19,2025-01-24,,,2,,One or Two Family Dwelling
+290418,480660,"47 Eighth St, Cambridge, MA 02141",33-96,Active,2024-09-23,2025-01-02,,,2,,One or Two Family Dwelling
+769361,959838,"12 Florence St, Unit 1, Cambridge, MA 02139",100-88,Complete,2024-09-26,2024-10-28,2,32,3,3000,Multi Family (3 or more dwelling units)
+1139237,1330385,"138 Irving St, Cambridge, MA 02138",147-39,Complete,2024-10-10,2025-01-13,,,0,,One or Two Family Dwelling
+1139878,1331048,"4 Mellen St, Cambridge, MA 02138",157-1,Active,2024-10-16,2025-05-13,6,69,29,34707,Multi Family (3 or more dwelling units)
+1140369,476985,"106 Inman St, Unit 3, Cambridge, MA 02139",110-8,Complete,2024-10-21,2024-12-11,,,1,,One or Two Family Dwelling
+1144160,1338207,"75 Broadway, Cambridge, MA 02142",29-39,Active,2024-11-22,2024-12-17,0,0,0,0,Commercial / Mixed Use
+1145170,1340819,"8 Thingvalla Ave, Cambridge, MA 02138",255-13,Complete,2024-12-05,2025-03-26,,,1,,One or Two Family Dwelling
+1145171,1338385,"8 Thingvalla Ave, Cambridge, MA 02138",255-13,Complete,2024-12-05,2025-03-26,,,1,,One or Two Family Dwelling
+1145216,1340669,"6 Holworthy Ter, Cambridge, MA 02138",254-68,Active,2024-12-06,2025-01-13,,,1,,One or Two Family Dwelling
+1151009,1349943,"17 Fifth St, Cambridge, MA 02141",22-33,Active,2025-02-05,2025-07-16,,,1,,One or Two Family Dwelling
+1152040,1348389,"75 Broadway, Cambridge, MA 02142",29-39,Active,2025-02-13,2025-06-09,19,317,0,776514,Commercial / Mixed Use
+1152492,1354021,"360 Rindge Ave, Cambridge, MA 02140",268B-47,Complete,2025-02-19,2025-03-14,1,10,0,2816,Commercial / Mixed Use
+1153789,1356042,"10 Hilliard Pl, Cambridge, MA 02138",167-107,Active,2025-02-28,2026-01-20,,,1,,One or Two Family Dwelling
+1154587,1357536,"1807 Cambridge St, Cambridge, MA 02138",157-69,Active,2025-03-04,2025-05-23,8,111,0,110000,Commercial / Mixed Use
+1154751,1357880,"75 First St, Cambridge, MA 02141",18-64,Active,2025-03-05,2026-11-09,6,65,90,86000,Multi Family (3 or more dwelling units)
+1156443,1362396,"309 Broadway, Cambridge, MA 02139",87-136,Active,2025-03-19,2026-03-17,3,33.5,8,9150,Multi Family (3 or more dwelling units)
+1159835,1368345,"13 Hubbard Ave, Cambridge, MA 02140",202-30,Complete,2025-04-14,2025-05-09,,,1,,One or Two Family Dwelling
+1161364,959827,"24 Newell St, Cambridge, MA 02138",205-88,Active,2025-04-22,2025-07-24,,,1,,One or Two Family Dwelling
+1167135,1379471,"50 Washburn Ave, Cambridge, MA 02140",184-89,Active,2025-05-28,2025-09-30,,,0,,One or Two Family Dwelling
+1168894,1382169,"1807 Cambridge St, Cambridge, MA 02138",157-69,Active,2025-06-06,2025-07-16,1,12,0,606,Commercial / Mixed Use
+1169041,1381648,"46-48 FAYETTE ST, Unit 48/1, Cambridge, MA 02139",114A-13-48/1,Active,2025-06-08,2026-01-28,,,1,,One or Two Family Dwelling
+1169521,1383086,"50 Washburn Ave, Cambridge, MA 02140",184-89,Active,2025-06-11,2025-08-21,,,2,,One or Two Family Dwelling
+1169835,1381525,"4 Griswold St, Cambridge, MA 02138",267B-164,Active,2025-06-12,2025-12-15,,,1,,One or Two Family Dwelling
+1169838,1381451,"4 Griswold St, Cambridge, MA 02138",267B-164,Active,2025-06-12,2025-12-15,,,1,,One or Two Family Dwelling
+1169849,1383613,"4 Griswold St, Unit 1, Cambridge, MA 02138",267B-164,Active,2025-06-12,2025-12-15,,,1,,One or Two Family Dwelling
+1169861,1383626,"4 Griswold St, Cambridge, MA 02138",267B-164,Active,2025-06-12,2025-12-15,,,1,,One or Two Family Dwelling
+1170350,1384317,"1807 Cambridge St, Cambridge, MA 02138",157-69,Active,2025-06-16,2025-08-18,9,112,0,107545,Commercial / Mixed Use
+1173758,1388909,"102 Sciarappa St, Cambridge, MA 02141",24-3,Active,2025-07-11,2026-06-05,4,45,4,5040,Multi Family (3 or more dwelling units)
+1173818,1389553,"26 Jay St, Cambridge, MA 02139",123-15,Active,2025-07-12,2025-10-02,3,35,3,9700,Multi Family (3 or more dwelling units)
+1174042,1389850,"54 Hayes St, Cambridge, MA 02139",122-100,Active,2025-07-14,2025-10-29,3,38.75,9,9881,Multi Family (3 or more dwelling units)
+1177893,1395582,"85 Tremont St, Cambridge, MA 02139",84-25,Active,2025-08-07,2025-09-03,,,2,,One or Two Family Dwelling
+1182616,1402990,"11 Ivy St, Cambridge, MA 02138",262-24,Active,2025-09-07,2026-01-23,4,35,8,9900,Multi Family (3 or more dwelling units)
+1184955,1405905,"12 Hubbard Park Rd, Cambridge, MA 02138",222-15,Active,2025-09-24,2026-02-03,,,1,,One or Two Family Dwelling
+1185584,1406551,"235 Third St, Cambridge, MA 02141",27-102,Active,2025-09-30,2026-12-07,6,66.85,55,33713,Multi Family (3 or more dwelling units)
+1186734,1409168,"35 Cherry St, Cambridge, MA 02139",75-118,Active,2025-10-10,2026-02-17,3,40,10,14508,Multi Family (3 or more dwelling units)
+1187106,1407423,"18 Thingvalla Ave, Cambridge, MA 02138",255-12,Active,2025-10-15,2026-04-27,3,35,7,11327,Multi Family (3 or more dwelling units)
+1187446,1410320,"35 Cherry St, Cambridge, MA 02139",75-118,Active,2025-10-17,2026-02-17,3,40,10,4358,Multi Family (3 or more dwelling units)
+1187491,1410348,"35 Cherry St, Cambridge, MA 02139",75-118,Active,2025-10-17,2026-02-17,3,40,10,4602,Multi Family (3 or more dwelling units)
+1188566,1412115,"34 Wendell St, Cambridge, MA 02138",156-36,Active,2025-10-28,2026-06-15,6,68,43,28655,Multi Family (3 or more dwelling units)
+1188795,1412594,"33 Thingvalla Ave, Cambridge, MA 02138",255-96,Active,2025-10-30,2026-07-13,4,46,8,11281,Multi Family (3 or more dwelling units)
+1188836,1412424,"21 Acorn St, Cambridge, MA 02139",97-10,Active,2025-10-30,2025-12-11,,,1,,One or Two Family Dwelling
+1188939,1412829,"5 Craigie Cir, Cambridge, MA 02138",224-42,Active,2025-10-31,2026-06-24,3,34,12,11987,Multi Family (3 or more dwelling units)
+1189243,1413466,"158 Putnam Ave, Cambridge, MA 02139",122-6,Active,2025-11-04,2026-02-25,3,35,3,9900,Multi Family (3 or more dwelling units)
+1189479,1413713,"91 Cushing St, Cambridge, MA 02138",254-65,Active,2025-11-05,2026-06-30,3,34.5,3,6561,Multi Family (3 or more dwelling units)
+1189541,1414031,"96 Jackson St, Cambridge, MA 02140",190-45,Active,2025-11-05,2026-05-13,3,55,9,9995,Multi Family (3 or more dwelling units)
+1189953,1412575,"181 Grove St, Cambridge, MA 02138",266-12,Active,2025-11-10,2026-07-16,,,4,,One or Two Family Dwelling
+1189961,1412570,"181 Grove St, Cambridge, MA 02138",266-12,Active,2025-11-10,2026-07-16,,,4,,One or Two Family Dwelling
+1189962,1412562,"181 Grove St, Cambridge, MA 02138",266-12,Active,2025-11-10,2026-07-16,,,4,,One or Two Family Dwelling
+1189964,1411197,"181 Grove St, Cambridge, MA 02138",266-12,Active,2025-11-10,2026-07-16,,,4,,One or Two Family Dwelling
+1190046,1414966,"68 Francis Ave, Cambridge, MA 02138",147-33,Active,2025-11-11,2026-01-27,,,1,,One or Two Family Dwelling
+1192195,1419135,"194 Lakeview Ave, Cambridge, MA 02138",234-135,Active,2025-12-03,2026-08-31,,,3,,Townhouse
+1192253,1419233,"194 Lakeview Ave, Cambridge, MA 02138",234-135,Active,2025-12-04,2026-08-31,,,1,,One or Two Family Dwelling
+1192290,1410100,"385-401 Rindge Ave, Cambridge, MA 02140",,Active,2025-12-04,2026-04-03,1,6,0,21800,Commercial / Mixed Use
+1192624,1415405,"66 Kinnaird St, Cambridge, MA 02139",124-43,Active,2025-12-08,2026-06-18,4,41.7,5,8613,Multi Family (3 or more dwelling units)
+1192874,1399810,"16 Worcester St, Cambridge, MA 02139",89-34,Active,2025-12-10,2026-09-25,3,35,9,5000,Multi Family (3 or more dwelling units)
+1194289,1418296,"48 Park Ave, Cambridge, MA 02138",253-136,Active,2025-12-30,2026-03-06,,,2,,One or Two Family Dwelling
+1194918,1423522,"214 Allston St, Cambridge, MA 02139",102-32,Active,2026-01-08,2026-06-18,,,2,,One or Two Family Dwelling
+1194920,1423524,"23 Montague St, Cambridge, MA 02139",126-130,Active,2026-01-08,2026-06-18,,,2,,One or Two Family Dwelling
+1195006,1423598,"47 Jay St, Cambridge, MA 02139",123-30,Active,2026-01-08,2026-07-07,4,45,2,8425,One or Two Family Dwelling
+1195244,1422531,"55 Murray Hill Rd, Cambridge, MA 02140",185-43,Active,2026-01-12,2026-08-13,3,37.83,9,8310,Multi Family (3 or more dwelling units)
+1195363,1424181,"45 Cherry St, Cambridge, MA 02139",75-67,Active,2026-01-13,2026-03-16,3,35,3,1599,Multi Family (3 or more dwelling units)
+1196045,1424863,"29 Follen St, Cambridge, MA 02138",172-16,Active,2026-01-20,2026-06-30,4,45,3,11582,Multi Family (3 or more dwelling units)
+1197987,1429433,"98 Clay St, Cambridge, MA 02140",190-203,Active,2026-02-06,2026-12-07,4,45,9,9898,Multi Family (3 or more dwelling units)
+1198060,1427348,"75 First St, Cambridge, MA 02141",18-64,Active,2026-02-06,2026-05-22,6,65,90,85793,Commercial / Mixed Use
+1198100,1429546,"87-101 BLANCHARD RD, Unit CCC, Cambridge, MA",267.3-28-CCC,Active,2026-02-06,2026-05-21,6,68,110,96302,Multi Family (3 or more dwelling units)
+1198295,1429294,"550 Franklin St, Cambridge, MA 02139",121-58,Active,2026-02-09,2026-03-16,,,1,,One or Two Family Dwelling
+1199493,1432699,"241 Grove St, Cambridge, MA 02138",266-4,Complete,2026-02-19,2026-03-18,,,0,,One or Two Family Dwelling
+1199682,1433089,"9 Copley St, Cambridge, MA 02138",262-98,Active,2026-02-23,2026-07-08,3,35,6,8479,Multi Family (3 or more dwelling units)
+1200369,1434327,"288 Columbia St, Cambridge, MA 02141",79-99,Active,2026-03-01,2026-07-20,4,45,3,5436,Multi Family (3 or more dwelling units)
+1201715,1436326,"79 Rice St, Cambridge, MA 02140",192-131,Active,2026-03-10,2026-09-25,3,34,7,6210,Multi Family (3 or more dwelling units)
+1202375,1437801,"37 Plymouth St, Cambridge, MA 02141",40-182,Active,2026-03-16,2026-08-11,4,44.75,4,7952,Multi Family (3 or more dwelling units)
+1202417,1438023,"15 Forest St, Cambridge, MA 02140",153-38,Active,2026-03-16,2026-06-03,4,45,10,11157,Multi Family (3 or more dwelling units)
+1202812,1437899,"307 Columbia St, Cambridge, MA 02139",79-15,Active,2026-03-18,2026-06-17,3,35,9,9995,Multi Family (3 or more dwelling units)
+1203565,1439901,"73 Kirkland St, Cambridge, MA 02138",146A-94,Active,2026-03-24,2026-06-17,3.5,44,4,9775,Multi Family (3 or more dwelling units)
+1203958,1440191,"202 Garden St, Cambridge, MA 02138",262-23,Active,2026-03-27,2026-10-05,4,39,3,7555,Multi Family (3 or more dwelling units)
+1204446,1441923,"55 Crescent St, Cambridge, MA 02138",150-103,Active,2026-04-01,2026-05-14,,,1,,One or Two Family Dwelling
+1204814,1442131,"15 Fairmont St, Cambridge, MA 02139",104-14,Active,2026-04-02,2026-06-08,4,45,9,11291.92,Multi Family (3 or more dwelling units)
+1205562,1443140,"30 Dudley St, Cambridge, MA 02140",192-34,Active,2026-04-08,2026-12-09,4,39,4,9856,Multi Family (3 or more dwelling units)
+1205969,1444374,"44 Russell St, Cambridge, MA 02140",180-14,Active,2026-04-10,2026-10-19,,,1,,One or Two Family Dwelling
+1206072,1444562,"44 Russell St, Cambridge, MA 02140",180-14,Active,2026-04-13,2026-10-19,,,1,,One or Two Family Dwelling
+1206088,1444579,"44 Russell St, Cambridge, MA 02140",180-14,Active,2026-04-13,2026-10-19,,,1,,One or Two Family Dwelling
+1206113,1444617,"44 Russell St, Cambridge, MA 02140",180-14,Active,2026-04-13,2026-10-19,,,1,,One or Two Family Dwelling
+1206119,1444640,"44 Russell St, Cambridge, MA 02140",180-14,Active,2026-04-13,2026-10-19,,,1,,One or Two Family Dwelling
+1206292,1440687,"78 Bolton St, Cambridge, MA 02140",203A-33,Active,2026-04-13,2026-12-07,4,45,8,5232,Multi Family (3 or more dwelling units)
+1206917,1431854,"109 Lakeview Ave, Unit 2, Cambridge, MA 02138",236-127,Active,2026-04-16,2026-06-03,,,1,,One or Two Family Dwelling
+1207052,1446064,"85 Normandy Ave, Cambridge, MA 02138",267A-237,Active,2026-04-16,2026-08-21,3,35,5,13088,Multi Family (3 or more dwelling units)
+1207339,1446460,"210 Hamilton St, Cambridge, MA 02139",102-58,Active,2026-04-18,2026-08-14,,,3,,Townhouse
+1207343,1446464,"174 Hamilton St, Cambridge, MA 02139",102-64,Active,2026-04-18,2026-08-27,,,3,,Townhouse
+1208061,1441890,"44 Callender St, Cambridge, MA 02139",122-19,Active,2026-04-24,2026-06-12,4,45,5,5565,Multi Family (3 or more dwelling units)
+1208740,1448051,"15 Mt Auburn St, Cambridge, MA 02138",133-36,Active,2026-04-28,2026-05-08,0,0,0,0,Commercial / Mixed Use
+1211655,1453043,"58 Cedar St, Cambridge, MA 02140",192-165,Active,2026-05-14,2026-10-28,3,40,4,10180,Multi Family (3 or more dwelling units)
+1211957,1453594,"168 Allston St, Cambridge, MA 02139",97-28,Active,2026-05-18,2026-09-01,,,1,,One or Two Family Dwelling
+1211959,1453601,"170 Allston St, Cambridge, MA 02139",97-28,Active,2026-05-18,2026-09-01,,,1,,Townhouse
+1213857,1416292,"51 Porter St, Cambridge, MA 02141",36-241,Active,2026-06-01,2026-09-14,3,36.5,9,9998,Multi Family (3 or more dwelling units)
+1213926,1456616,"3 Gerrys Lndg, Cambridge, MA 02138",274-1J,Active,2026-06-01,2026-07-07,,,0,,One or Two Family Dwelling
+1216481,1460553,"15 Mt Auburn St, Cambridge, MA 02138",133-36,Active,2026-06-16,2026-10-19,3,38,0,5799,Commercial / Mixed Use
+1218590,1463784,"47 Jay St, Cambridge, MA 02139",123-30,Active,2026-06-29,2026-07-30,,,1,,One or Two Family Dwelling
+1219919,1465784,"77 Lakeview Ave, Cambridge, MA 02138",236-7,Active,2026-07-08,2026-09-25,,,0,,One or Two Family Dwelling
+1223920,1469041,"135 Oxford St, Cambridge, MA 02140",153-86,Active,2026-08-01,2026-09-15,3,35,6,13519,Multi Family (3 or more dwelling units)
+1224769,1475689,"452 Franklin St, Cambridge, MA 02139",124-3,Active,2026-08-06,2026-11-13,4,44,5,7455,Multi Family (3 or more dwelling units)
+1225032,1450428,"66 Holworthy St, Cambridge, MA 02138",254-89,Active,2026-08-07,2026-11-23,4,44,3,8034,Multi Family (3 or more dwelling units)
+1227385,1479814,"65 Fresh Pond Pkwy, Cambridge, MA 02138",249-48,Active,2026-08-21,2026-10-19,,,1,,One or Two Family Dwelling
+1227907,1480663,"110 Harvey St, Cambridge, MA 02140",190-82,Active,2026-08-25,2026-10-28,,,1,,One or Two Family Dwelling
+1227912,1480638,"108 Harvey St, Cambridge, MA 02140",190-82,Active,2026-08-25,2026-10-29,,,1,,One or Two Family Dwelling
+1232792,1488161,"162 Otis St, Cambridge, MA 02141",34-79,Active,2026-10-01,2026-10-19,3,35,3,3900,Multi Family (3 or more dwelling units)

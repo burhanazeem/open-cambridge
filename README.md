@@ -64,7 +64,7 @@ Run `python3 atlas.py --ui-only` after changing the viewer if the intermediate a
 
 To run the street viewer locally, serve the project root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [walk.html](http://127.0.0.1:8000/walk.html). It requires HTTP, WebGL 2 and support for gzip via DecompressionStream. The atlas HTML remains self-contained. Its Street view and Rooftops links use the public site when opened from a local file.
 
-After the first full build, edit the street viewer and run `python3 street_build.py`. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
+After the first full build, edit the street viewer and run `python3 street_build.py`. [PERMITS.md](PERMITS.md) covers building permits and approved buildings. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
 
 </details>
 

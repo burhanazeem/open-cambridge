@@ -11,6 +11,8 @@ import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { linkedBuilding, lotLink, searchedBuilding } from "./links.mjs";
+import { permitLines, permitNamed, permitsFor, permitURL } from "./permits.mjs";
+import { permitModel } from "./permit-model.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
@@ -305,7 +307,7 @@ async function loadBlock(force = false) {
   const g = new T.Group(),
     h = new T.Group(),
     t = new T.Group();
-  const group = B.filter((b) => near(b.box, x, y, 760));
+  const group = B.filter((b) => near(b.box, x, y, 760) && !(approved && !state.plain && approved.replaces.includes(b[4])));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
   groundMats = detail ? surfaces.mats : mats;
@@ -323,6 +325,8 @@ async function loadBlock(force = false) {
   }
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
   houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y);
+  if (approved && !state.plain && near([approved.placement.east, approved.placement.north, approved.placement.east, approved.placement.north], x, y, 760))
+    h.add(permitModel(approved, finishGlass));
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -508,6 +512,76 @@ function parcelOverlay() {
     }
   }
   if(mark)mark.visible = state.roof;
+}
+// New construction permits from permits.py. A permit with measured drawings can stand in for
+// today's buildings. It shows the approved design, never a record of what was built.
+let permits = null,
+  permitsLoading = null,
+  permitsOpen = false,
+  approved = null,
+  approving = 0;
+function loadPermits() {
+  permitsLoading ??= dataFile("walk/permits.json.gz?v=@@PERMITS@@").then((data) => (permits = data)).catch((e) => {
+    permitsLoading = null;
+    throw e;
+  });
+  return permitsLoading;
+}
+async function loadApproved(record) {
+  if (!permitNamed(await loadPermits(), record)) return null;
+  const res = await fetch("data/permit-models/" + record + ".json");
+  if (!res.ok) throw Error("Missing permit drawing " + record);
+  return res.json();
+}
+function showPermits() {
+  const el = $("permits"), p = P[selected];
+  if (!el || !p) return;
+  if (!permits) {
+    el.innerHTML = "";
+    loadPermits().then(showPermits, (e) => console.warn("Building permits unavailable", e));
+    return;
+  }
+  const list = permitsFor(permits, p[2]);
+  if (!list.length) return void (el.innerHTML = "");
+  el.innerHTML = '<button class="pine" id="permitsToggle" aria-expanded="' + permitsOpen + '" aria-controls="permitList">Building permits (' +
+    list.length + ')</button><div id="permitList"' + (permitsOpen ? "" : " hidden") + ">" + list.map((r) => {
+      const shown = approved?.id === r.record && !state.plain;
+      return "<section><h3>New construction" + (r.address !== p[0] ? " at " + clean(r.address) : "") + "</h3><dl>" +
+        permitLines(r).map(([a, v]) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>").join("") + "</dl>" +
+        (r.model ? '<button data-permit="' + r.record + '" aria-pressed="' + shown + '">' +
+          (shown ? "Hide approved building" : "Show approved building") + "</button>" : "") +
+        (shown ? "<p><small>We measured this from the stamped permit drawings. It’s the approved design, and it may differ from what gets built. " +
+          "The panel joints and exact colors are our best reading.</small></p>" : "") +
+        '<p><a href="' + permitURL(r) + '" target="_blank" rel="noopener">City permit record ↗</a></p></section>';
+    }).join("") + "<small>These are the City’s new construction permits since 2018. Renovations and demolitions aren’t included.</small></div>";
+  $("permitsToggle").onclick = () => {
+    permitsOpen = !permitsOpen;
+    showPermits();
+    $("permitsToggle").focus({ preventScroll: true });
+  };
+  for (const b of el.querySelectorAll("[data-permit]"))
+    b.onclick = () => chooseApproved(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.permit).catch((e) => {
+      console.warn(e);
+      notice("The approved building could not load.");
+    });
+}
+async function chooseApproved(record) {
+  const turn = ++approving, next = record ? await loadApproved(record) : null;
+  if (turn !== approving) return;
+  approved = next;
+  const url = new URL(location.href);
+  if (approved) {
+    url.searchParams.set("permit", approved.id);
+    if (state.plain) {
+      state.plain = false;
+      showMode();
+    }
+  } else url.searchParams.delete("permit");
+  history.replaceState(null, "", url);
+  updateLink();
+  await loadBlock(true);
+  showPermits();
+  $("permits")?.querySelector("[data-permit]")?.focus({ preventScroll: true });
 }
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
@@ -1063,6 +1137,7 @@ function describe(b) {
       ' in 3D →</a>' + (landmark.id === "668-32" ?
       ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
     '<div id="lotAddresses"></div>' +
+    (p ? '<div id="permits"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
     (landmark ? line("Parcel address",site) : "") +
@@ -1136,6 +1211,7 @@ function describe(b) {
     '<a href="https://www.cambridgema.gov/gis/3d/3ddata" target="_blank" rel="noopener">City GIS ↗</a></div>';
   $("parcel").innerHTML = html;
   showAddresses();
+  showPermits();
   $("detail").hidden = false;
   if (changedBuilding) $("detail").scrollTop = 0;
   if ($("walkEvidence")) reportEvidence($("walkEvidence"), b, p);
@@ -1673,6 +1749,11 @@ async function start() {
   nav = createNavigator(streets.paths);
   walls = createWalls(B);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
+  const requested = new URLSearchParams(location.search).get("permit");
+  if (requested) {
+    approved = await loadApproved(requested).catch((e) => (console.warn("Permit drawing unavailable", e), null));
+    permitsOpen = !!approved;
+  }
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
     const requestedHash = location.hash;

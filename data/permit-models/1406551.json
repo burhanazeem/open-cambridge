@@ -1,0 +1,721 @@
+{
+ "id": "1406551",
+ "title": "235 Third St",
+ "parcel": "F_769180_2959123",
+ "maplot": "27-102",
+ "replaces": [14602, 14616, 15317],
+ "source": {
+  "title": "235 Third Street permit set, stamped",
+  "author": "Anderson Porter Design",
+  "drawn": "2026-09-11",
+  "revised": "2026-09-09",
+  "url": "https://cambridgema.portal.opengov.com/records/1406551",
+  "checked": "2026-12-25",
+  "sheets": {
+   "A1.1": "Ground floor outline",
+   "A1.2": "Upper floor outline",
+   "A1.7": "Roof screen, green roof and parapets",
+   "A2.1": "East elevation",
+   "A2.2": "South elevation",
+   "A2.3": "West elevation",
+   "A2.4": "North elevation"
+  }
+ },
+ "notes": [
+  "Lengths were read from the drawings at 1/4 inch to the foot. Outlines and heights are good to about 0.2 ft.",
+  "Colors are chosen from the product names on the elevations. The cover rendering shows red strips on Bent St where sheet A2.2 names a white panel, so the white panel is drawn.",
+  "Panel joints and board widths are illustrative. Rooftop equipment is left out."
+ ],
+ "units": "feet",
+ "datum": "City of Cambridge",
+ "grade": 23.15,
+ "base": 22.2,
+ "placement": {
+  "east": 8130.85,
+  "north": -3902.39,
+  "turn": -8.951,
+  "method": "The surveyed lot corners on the plan were fitted to the FY2027 parcel by rotation and shift, without scaling. The corners differ by 0.1 to 1.7 ft."
+ },
+ "levels": {
+  "1": 24.0,
+  "2": 35.02,
+  "3": 46.02,
+  "4": 57.02,
+  "5": 68.02,
+  "6": 79.02
+ },
+ "roof": 90.0,
+ "elevations": {
+  "south": {
+   "origin": [0, 0],
+   "toward": [1, 0]
+  },
+  "north": {
+   "origin": [0, 60.35],
+   "toward": [1, 0]
+  },
+  "west": {
+   "origin": [0, 0],
+   "toward": [0, 1]
+  },
+  "east": {
+   "origin": [79.17, 0],
+   "toward": [14.08, 60.35]
+  }
+ },
+ "volumes": [
+  {
+   "name": "West side, levels 1 to 3",
+   "bottom": 22.2,
+   "top": 57.4,
+   "outline": [
+    [0, 0, "panel", "south-west-bay"],
+    [37.95, 0, "panel", ""],
+    [37.95, 8.95, "boardwalk", "south-recess"],
+    [50, 8.95, null],
+    [50, 60.35, "panel", "north-center-bay"],
+    [27.2, 60.35, "boardwalk", ""],
+    [27.2, 58.2, "boardwalk", ""],
+    [23.0, 58.2, "boardwalk", ""],
+    [23.0, 60.35, "panel", "north-west-bay"],
+    [0, 60.35, "cement", ""],
+    [0, 31.4, "boardwalk", ""],
+    [3.73, 31.4, "boardwalk", "west-recess"],
+    [3.73, 17.65, "boardwalk", ""],
+    [0, 17.65, "cement", ""]
+   ]
+  },
+  {
+   "name": "West side, levels 4 to 6",
+   "bottom": 57.4,
+   "top": 90,
+   "outline": [
+    [0, 0, "panel", "south-west-bay", 94.45],
+    [37.95, 0, "panel", "", 94.45],
+    [37.95, 8.95, "boardwalk", "south-recess", 90],
+    [50, 8.95, null],
+    [50, 60.35, "panel", "north-center-bay", 93],
+    [27.2, 60.35, "boardwalk", "", 93],
+    [27.2, 58.2, "boardwalk", "", 90.35],
+    [20.6, 58.2, "boardwalk", "", 94.45],
+    [20.6, 60.35, "panel", "north-west-bay", 94.45],
+    [0, 60.35, "cement", "", 94.45],
+    [0, 31.4, "boardwalk", "", 94.45],
+    [3.73, 31.4, "boardwalk", "west-recess", 94],
+    [3.73, 17.65, "boardwalk", "", 94.45],
+    [0, 17.65, "cement", "", 94.45]
+   ]
+  },
+  {
+   "name": "East side, ground floor",
+   "bottom": 22.2,
+   "top": 32.85,
+   "outline": [
+    [50, 8.95, "boardwalk", "bike-parking"],
+    [69.2, 8.95, "boardwalk", ""],
+    [69.2, 2.5, "boardwalk", "office-south"],
+    [77.1, 2.5, "boardwalk", "office-east"],
+    [80.5, 17.5, "boardwalk", ""],
+    [80.1, 17.5, "storefront", "entry"],
+    [80.1, 25.5, "boardwalk", ""],
+    [82.4, 25.5, "boardwalk", "ground-east"],
+    [90.5, 60.35, "boardwalk", "north-east-ground"],
+    [64.3, 60.35, "boardwalk", ""],
+    [64.3, 58.2, "boardwalk", ""],
+    [60.4, 58.2, "boardwalk", ""],
+    [60.4, 60.35, "panel", "north-center-bay"],
+    [50, 60.35, null]
+   ]
+  },
+  {
+   "name": "East side, levels 2 to 6",
+   "bottom": 32.85,
+   "top": 90,
+   "soffit": true,
+   "outline": [
+    [50, 8.95, "boardwalk", "south-recess", 90],
+    [54.7, 8.95, "panel", "", 90.65],
+    [54.7, 0, "panel", "south-east-bay", 90.65],
+    [79.17, 0, "panel", "east-south", 90.65],
+    [85.53, 27.25, "boardwalk", "", 90.65],
+    [83.0, 27.4, "boardwalk", "east-recess", 90.65],
+    [84.43, 33.93, "boardwalk", "", 90.65],
+    [86.98, 33.48, "panel", "east-north", 90.65],
+    [93.25, 60.35, "panel", "north-east-bay", 90.65],
+    [64.3, 60.35, "boardwalk", "", 90.65],
+    [64.3, 58.2, "boardwalk", "", 90.35],
+    [60.4, 58.2, "boardwalk", "", 93],
+    [60.4, 60.35, "panel", "north-center-bay", 93],
+    [50, 60.35, null]
+   ]
+  },
+  {
+   "name": "Stair tower",
+   "bottom": 90,
+   "top": 100,
+   "outline": [
+    [37.35, 8.95, "boardwalk", ""],
+    [55.9, 8.95, "boardwalk", ""],
+    [55.9, 32.6, "boardwalk", ""],
+    [37.35, 32.6, "boardwalk", ""]
+   ]
+  },
+  {
+   "name": "Elevator overrun",
+   "bottom": 100,
+   "top": 104.3,
+   "outline": [
+    [46.4, 17.6, "boardwalk", ""],
+    [55.9, 17.6, "boardwalk", ""],
+    [55.9, 27.1, "boardwalk", ""],
+    [46.4, 27.1, "boardwalk", ""]
+   ]
+  }
+ ],
+ "windowTypes": {
+  "A1": {
+   "width": 2.5,
+   "bottom": 1.53,
+   "top": 8.41,
+   "rail": 3.46
+  },
+  "A2": {
+   "width": 5,
+   "bottom": 1.53,
+   "top": 8.41,
+   "rail": 3.46,
+   "mullion": true
+  },
+  "N1": {
+   "width": 2.5,
+   "bottom": 1.45,
+   "top": 8.45
+  },
+  "N2": {
+   "width": 5,
+   "bottom": 1.45,
+   "top": 8.45,
+   "mullion": true
+  },
+  "A5": {
+   "width": 5,
+   "bottom": 3.5,
+   "top": 8.41,
+   "mullion": true
+  },
+  "B1": {
+   "width": 2.5,
+   "bottom": 1.53,
+   "top": 8.41
+  }
+ },
+ "windows": [
+  {
+   "wall": "south-west-bay",
+   "type": "A2",
+   "at": 5.53,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "south-west-bay",
+   "type": "A1",
+   "at": 14.32,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "south-west-bay",
+   "type": "A2",
+   "at": 23.03,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "south-west-bay",
+   "type": "A1",
+   "at": 29.28,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "south-west-bay",
+   "type": "A1",
+   "at": 34.28,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "south-recess",
+   "type": "B1",
+   "at": 40.95,
+   "levels": [2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "south-east-bay",
+   "type": "A2",
+   "at": 61.03,
+   "levels": [2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "south-east-bay",
+   "type": "A1",
+   "at": 72.7,
+   "levels": [2, 4, 6]
+  },
+  {
+   "wall": "south-east-bay",
+   "type": "A1",
+   "at": 70.2,
+   "levels": [3, 5]
+  },
+  {
+   "wall": "office-south",
+   "type": "A2",
+   "at": 73.03,
+   "levels": [1]
+  },
+  {
+   "wall": "north-west-bay",
+   "type": "N2",
+   "at": 5.83,
+   "levels": [1, 2, 3]
+  },
+  {
+   "wall": "north-west-bay",
+   "type": "N2",
+   "at": 18.33,
+   "levels": [1, 2, 3]
+  },
+  {
+   "wall": "north-west-bay",
+   "type": "N2",
+   "at": 13.33,
+   "levels": [4, 5, 6]
+  },
+  {
+   "wall": "north-west-bay",
+   "type": "N1",
+   "at": 4.62,
+   "levels": [4, 5, 6]
+  },
+  {
+   "wall": "north-center-bay",
+   "type": "N2",
+   "at": 31.24,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "north-center-bay",
+   "type": "N2",
+   "at": 43.74,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "north-center-bay",
+   "type": "N2",
+   "at": 56.24,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "north-east-bay",
+   "type": "N2",
+   "at": 68.49,
+   "levels": [2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "north-east-bay",
+   "type": "N1",
+   "at": 79.24,
+   "levels": [2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "west-recess",
+   "type": "A5",
+   "at": 23.05,
+   "levels": [1, 2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "east-south",
+   "type": "A1",
+   "at": 2.8,
+   "levels": [3, 5]
+  },
+  {
+   "wall": "east-south",
+   "type": "A1",
+   "at": 4.05,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "east-south",
+   "type": "A2",
+   "at": 6.55,
+   "levels": [6]
+  },
+  {
+   "wall": "east-south",
+   "type": "A1",
+   "at": 9.05,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "east-south",
+   "type": "A2",
+   "at": 9.05,
+   "levels": [3, 5]
+  },
+  {
+   "wall": "east-south",
+   "type": "A1",
+   "at": 17.8,
+   "levels": [3, 5, 6]
+  },
+  {
+   "wall": "east-south",
+   "type": "A2",
+   "at": 17.8,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "east-south",
+   "type": "A1",
+   "at": 24.05,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "east-south",
+   "type": "A2",
+   "at": 24.05,
+   "levels": [3, 5]
+  },
+  {
+   "wall": "east-south",
+   "type": "A1",
+   "at": 25.3,
+   "levels": [6]
+  },
+  {
+   "wall": "east-recess",
+   "type": "A1",
+   "at": 31.22,
+   "levels": [2, 3, 4, 5, 6]
+  },
+  {
+   "wall": "east-north",
+   "type": "A1",
+   "at": 37.22,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "east-north",
+   "type": "A1",
+   "at": 38.47,
+   "levels": [6]
+  },
+  {
+   "wall": "east-north",
+   "type": "A2",
+   "at": 39.72,
+   "levels": [3, 5]
+  },
+  {
+   "wall": "east-north",
+   "type": "A2",
+   "at": 44.72,
+   "levels": [6]
+  },
+  {
+   "wall": "east-north",
+   "type": "A1",
+   "at": 45.97,
+   "levels": [3, 5]
+  },
+  {
+   "wall": "east-north",
+   "type": "A2",
+   "at": 45.97,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "east-north",
+   "type": "A1",
+   "at": 53.47,
+   "levels": [6]
+  },
+  {
+   "wall": "east-north",
+   "type": "A1",
+   "at": 54.72,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "east-north",
+   "type": "A2",
+   "at": 57.22,
+   "levels": [3, 5]
+  },
+  {
+   "wall": "east-north",
+   "type": "A1",
+   "at": 58.47,
+   "levels": [6]
+  },
+  {
+   "wall": "east-north",
+   "type": "A1",
+   "at": 59.72,
+   "levels": [2, 4]
+  },
+  {
+   "wall": "office-east",
+   "type": "A1",
+   "at": 11.22,
+   "levels": [1]
+  },
+  {
+   "wall": "ground-east",
+   "type": "A1",
+   "at": 31.22,
+   "levels": [1]
+  },
+  {
+   "wall": "ground-east",
+   "type": "A1",
+   "at": 37.22,
+   "levels": [1]
+  },
+  {
+   "wall": "ground-east",
+   "type": "A1",
+   "at": 44.72,
+   "levels": [1]
+  },
+  {
+   "wall": "ground-east",
+   "type": "A2",
+   "at": 55.97,
+   "levels": [1]
+  },
+  {
+   "wall": "north-east-ground",
+   "type": "N2",
+   "at": 68.49,
+   "levels": [1]
+  },
+  {
+   "wall": "north-east-ground",
+   "type": "N1",
+   "at": 79.24,
+   "levels": [1]
+  }
+ ],
+ "doors": [
+  {
+   "wall": "office-east",
+   "at": 5.2,
+   "width": 3.2,
+   "bottom": 22.4,
+   "top": 29.4
+  },
+  {
+   "wall": "south-recess",
+   "at": 40.05,
+   "width": 3.1,
+   "bottom": 23.9,
+   "top": 30.7
+  }
+ ],
+ "accents": [
+  ["east-south", "charcoal", 1.54, 4.03, 67.75, 69.53],
+  ["east-south", "charcoal", 1.56, 4.04, 76.48, 78.25],
+  ["east-south", "charcoal", 1.56, 4.03, 54.48, 56.48],
+  ["east-south", "charcoal", 1.56, 4.03, 45.51, 47.51],
+  ["east-south", "charcoal", 2.81, 5.29, 65.48, 67.25],
+  ["east-south", "charcoal", 2.81, 5.28, 56.98, 58.53],
+  ["east-south", "charcoal", 2.81, 5.28, 43.48, 45.47],
+  ["east-south", "charcoal", 2.81, 5.28, 34.11, 36.11],
+  ["east-south", "charcoal", 6.56, 11.53, 76.48, 78.25],
+  ["east-south", "charcoal", 6.56, 11.53, 67.75, 69.53],
+  ["east-south", "charcoal", 6.56, 11.53, 54.48, 56.48],
+  ["east-south", "charcoal", 6.56, 11.53, 45.51, 47.51],
+  ["east-south", "charcoal", 7.81, 10.28, 65.48, 67.25],
+  ["east-south", "charcoal", 7.81, 10.28, 56.98, 58.53],
+  ["east-south", "charcoal", 7.81, 10.28, 43.48, 45.47],
+  ["east-south", "charcoal", 7.81, 10.28, 34.11, 36.11],
+  ["east-south", "charcoal", 15.31, 20.28, 65.48, 67.25],
+  ["east-south", "charcoal", 15.31, 20.28, 56.98, 58.53],
+  ["east-south", "charcoal", 15.31, 20.28, 43.48, 45.47],
+  ["east-south", "charcoal", 15.31, 20.28, 34.11, 36.11],
+  ["east-south", "charcoal", 16.56, 19.03, 76.48, 78.25],
+  ["east-south", "charcoal", 16.56, 19.03, 67.75, 69.53],
+  ["east-south", "charcoal", 16.56, 19.03, 54.48, 56.48],
+  ["east-south", "charcoal", 16.56, 19.03, 45.51, 47.51],
+  ["east-south", "charcoal", 21.56, 26.53, 76.48, 78.25],
+  ["east-south", "charcoal", 21.56, 26.53, 67.75, 69.53],
+  ["east-south", "charcoal", 21.56, 26.53, 54.48, 56.48],
+  ["east-south", "charcoal", 21.56, 26.53, 45.51, 47.51],
+  ["east-south", "charcoal", 22.81, 25.28, 65.48, 67.25],
+  ["east-south", "charcoal", 22.81, 25.28, 56.98, 58.53],
+  ["east-south", "charcoal", 22.81, 25.28, 43.48, 45.47],
+  ["east-south", "charcoal", 22.81, 25.28, 34.11, 36.11],
+  ["east-north", "charcoal", 35.97, 38.34, 65.48, 67.25],
+  ["east-north", "charcoal", 35.97, 38.34, 56.98, 58.53],
+  ["east-north", "charcoal", 35.97, 38.34, 43.48, 45.47],
+  ["east-north", "charcoal", 35.97, 38.34, 34.11, 36.11],
+  ["east-north", "charcoal", 37.22, 42.09, 76.48, 78.25],
+  ["east-north", "charcoal", 37.22, 42.09, 67.75, 69.53],
+  ["east-north", "charcoal", 37.22, 42.09, 54.48, 56.48],
+  ["east-north", "charcoal", 37.22, 42.09, 45.51, 47.51],
+  ["east-north", "charcoal", 43.47, 48.34, 65.48, 67.25],
+  ["east-north", "charcoal", 43.47, 48.34, 56.98, 58.53],
+  ["east-north", "charcoal", 43.47, 48.34, 43.48, 45.47],
+  ["east-north", "charcoal", 43.47, 48.34, 34.11, 36.11],
+  ["east-north", "charcoal", 44.72, 47.09, 76.48, 78.25],
+  ["east-north", "charcoal", 44.72, 47.09, 67.75, 69.53],
+  ["east-north", "charcoal", 44.72, 47.09, 54.48, 56.48],
+  ["east-north", "charcoal", 44.72, 47.09, 45.51, 47.51],
+  ["east-north", "charcoal", 53.47, 55.84, 65.48, 67.25],
+  ["east-north", "charcoal", 53.47, 55.84, 56.98, 58.53],
+  ["east-north", "charcoal", 53.47, 55.84, 43.48, 45.47],
+  ["east-north", "charcoal", 53.47, 55.84, 34.11, 36.11],
+  ["east-north", "charcoal", 54.69, 59.56, 54.48, 56.48],
+  ["east-north", "charcoal", 54.69, 59.56, 45.51, 47.51],
+  ["east-north", "charcoal", 54.72, 59.59, 76.48, 78.25],
+  ["east-north", "charcoal", 54.72, 59.59, 67.75, 69.53],
+  ["east-north", "charcoal", 58.47, 60.84, 65.48, 67.25],
+  ["east-north", "charcoal", 58.47, 60.84, 56.98, 58.53],
+  ["east-north", "charcoal", 58.47, 60.84, 43.48, 45.47],
+  ["east-north", "charcoal", 58.47, 60.84, 34.11, 36.11],
+  ["south-west-bay", "charcoal", 8.33, 15.58, 32.45, 36.51],
+  ["south-west-bay", "charcoal", 20.58, 27.83, 54.47, 58.51],
+  ["south-west-bay", "charcoal", 28.08, 35.58, 32.45, 36.51],
+  ["south-west-bay", "dove", 3.08, 8.08, 76.47, 80.49],
+  ["south-west-bay", "dove", 3.1, 8.06, 43.47, 47.09],
+  ["south-west-bay", "dove", 3.1, 8.06, 32.45, 36.09],
+  ["south-west-bay", "dove", 13.08, 15.58, 65.47, 69.09],
+  ["south-west-bay", "dove", 13.1, 15.56, 76.47, 80.49],
+  ["south-west-bay", "dove", 13.1, 15.56, 43.47, 47.09],
+  ["south-west-bay", "dove", 20.6, 25.58, 76.47, 80.49],
+  ["south-west-bay", "dove", 20.6, 25.56, 65.47, 69.51],
+  ["south-west-bay", "dove", 20.6, 25.56, 32.45, 36.09],
+  ["south-west-bay", "dove", 28.08, 35.58, 76.47, 80.51],
+  ["south-west-bay", "dove", 28.1, 35.56, 65.47, 69.51],
+  ["south-west-bay", "dove", 28.1, 30.56, 54.47, 58.49],
+  ["south-west-bay", "dove", 33.1, 35.56, 54.47, 58.49],
+  ["south-east-bay", "dove", 69.43, 71.43, 80.51, 87.59],
+  ["south-east-bay", "dove", 69.43, 71.43, 58.51, 65.47],
+  ["south-east-bay", "dove", 69.43, 71.43, 36.51, 43.47],
+  ["south-east-bay", "dove", 71.43, 73.43, 69.51, 76.47],
+  ["south-east-bay", "dove", 71.43, 73.43, 47.51, 54.47],
+  ["south-west-bay", "ascot", 8.14, 12.86, 69.57, 87.57],
+  ["south-west-bay", "ascot", 8.14, 12.86, 58.5, 65.5],
+  ["south-west-bay", "ascot", 8.29, 13.07, 36.5, 54.5],
+  ["south-west-bay", "ascot", 8.29, 13.07, 25.5, 32.43],
+  ["south-west-bay", "ascot", 25.57, 27.86, 80.57, 87.57],
+  ["south-west-bay", "ascot", 30.57, 33.07, 80.57, 87.57],
+  ["south-west-bay", "ascot", 30.57, 33.07, 69.57, 76.64],
+  ["south-west-bay", "ascot", 30.57, 33.07, 58.5, 65.5],
+  ["south-west-bay", "ascot", 25.57, 27.86, 47.5, 54.57],
+  ["south-west-bay", "ascot", 30.57, 33.07, 47.5, 54.57],
+  ["south-west-bay", "ascot", 25.79, 28.07, 36.5, 43.29],
+  ["south-west-bay", "ascot", 30.57, 33.07, 36.5, 43.29],
+  ["south-west-bay", "ascot", 25.79, 28.07, 25.5, 32.43],
+  ["south-west-bay", "ascot", 30.57, 33.07, 25.5, 32.43]
+ ],
+ "bands": [
+  ["south-east-bay", 78.24, 78.69],
+  ["east-south", 78.24, 78.69],
+  ["east-north", 78.24, 78.69],
+  ["north-east-bay", 78.24, 78.69],
+  ["south-east-bay", 67.24, 67.69],
+  ["east-south", 67.24, 67.69],
+  ["east-north", 67.24, 67.69],
+  ["north-east-bay", 67.24, 67.69],
+  ["south-east-bay", 56.5, 56.96],
+  ["east-south", 56.5, 56.96],
+  ["east-north", 56.5, 56.96],
+  ["north-east-bay", 56.5, 56.96],
+  ["south-east-bay", 44.87, 45.26],
+  ["east-south", 44.87, 45.26],
+  ["east-north", 44.87, 45.26],
+  ["north-east-bay", 44.87, 45.26],
+  ["south-east-bay", 32.85, 33.75],
+  ["east-south", 32.85, 33.75],
+  ["east-north", 32.85, 33.75],
+  ["north-east-bay", 32.85, 33.75]
+ ],
+ "canopies": [
+  {
+   "outline": [
+    [38.1, 4.75],
+    [44.2, 4.75],
+    [44.2, 8.95],
+    [38.1, 8.95]
+   ],
+   "bottom": 33.3,
+   "top": 34.07
+  }
+ ],
+ "screen": {
+  "bottom": 90,
+  "top": 96.4,
+  "line": [
+   [55.93, 21.18],
+   [65.83, 21.18],
+   [65.83, 30.85],
+   [76.03, 30.85],
+   [77.61, 38.12],
+   [80.61, 44.5],
+   [84.58, 53.43],
+   [9.88, 53.43],
+   [9.88, 19.68],
+   [19.33, 19.68],
+   [19.33, 11.5],
+   [33.58, 11.5],
+   [33.58, 32.65],
+   [37.33, 32.65]
+  ]
+ },
+ "greenRoofs": [
+  [
+   [3.06, 2.72],
+   [34.78, 2.72],
+   [34.78, 11.43],
+   [19.33, 11.43],
+   [19.33, 19.68],
+   [9.88, 19.68],
+   [9.88, 53.43],
+   [15.66, 53.43],
+   [15.66, 57.25],
+   [3.06, 57.25],
+   [3.06, 34.23],
+   [5.61, 34.23],
+   [5.61, 15.1],
+   [2.83, 15.1]
+  ],
+  [
+   [57.66, 2.72],
+   [76.86, 2.72],
+   [81.88, 24.47],
+   [79.33, 24.47],
+   [82.18, 36.77],
+   [77.61, 36.77],
+   [76.03, 30.85],
+   [65.83, 30.85],
+   [65.83, 21.18],
+   [57.66, 21.18]
+  ],
+  [
+   [65.61, 53.43],
+   [84.58, 53.43],
+   [81.06, 45.4],
+   [86.31, 43.07],
+   [89.53, 57.25],
+   [65.61, 57.25]
+  ]
+ ],
+ "sign": {
+  "wall": "office-east",
+  "text": ["235", "THIRD"],
+  "at": 14.6,
+  "width": 3.6,
+  "bottom": 28.2,
+  "top": 30.9
+ }
+}

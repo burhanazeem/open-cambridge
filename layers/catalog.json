@@ -129,6 +129,19 @@
       "depends": ["mbta-stations"],
       "files": ["layers/underground.py", "data/rail-depth.json"],
       "vertical": "MassGIS grade per shape vertex. Track depth ESTIMATED from MBTA pathway stair counts at platforms, interpolated between stations and zero at portals. Not a survey or datum."
+    },
+    "building-permits": {
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": [], "files": ["permits.py", "data/building-permits.csv", "walk/permits.json.gz", "viewer/permits.mjs"],
+      "time": "Application and issue dates from the City. An issued permit is not proof of construction or occupancy",
+      "scope": "New construction permits since 2018, placed on a parcel by map-lot or address. No names, licenses or costs."
+    },
+    "approved-buildings": {
+      "kind": "presentation", "status": "probe", "optional": true,
+      "depends": ["building-permits"], "files": ["data/permit-models/1406551.json", "viewer/permit-shape.mjs", "viewer/permit-model.mjs"],
+      "time": "Drawing date and permit issue date kept separately",
+      "scope": "Approved designs measured from permit drawings, one file per permit. Shown in place of today's buildings only on request. Never a record of what was built.",
+      "vertical": "Heights on the drawing's City of Cambridge datum, drawn above its average grade on the walk's flat ground"
     }
   }
 }
