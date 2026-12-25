@@ -10,6 +10,7 @@ import { streetMaterials } from "./surfaces.js";
 import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather } from "./live-weather.js";
+import { createSkyMenu } from "./sky-menu.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
@@ -127,6 +128,8 @@ let anchor = [Infinity, Infinity],
   lastUI = 0,
   pendingHUD = null,
   shownMap;
+// Created with the other controls, after the opening view.
+let skyMenu;
 const at = () => {
   const s = nav.sample(pos);
   return foot ? { ...s, x: foot[0], y: foot[1] } : s;
@@ -1155,7 +1158,8 @@ function showMode() {
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
   syncLighting();
-  $("light").value = state.light;
+  skyMenu?.show(state.light);
+  if (state.plain) skyMenu?.close();
   $("lightPicker").hidden = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
@@ -1725,6 +1729,7 @@ function controls() {
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (skyMenu.isOpen) return skyMenu.close(true);
       for (const menu of [$("views"), $("placeSettings")]) {
         if (menu.open) {
           menu.open=false;
@@ -1736,7 +1741,7 @@ function controls() {
     if (
       $("views").contains(e.target) ||
       $("placeSettings").contains(e.target) ||
-      e.target === $("light") ||
+      $("lightPicker").contains(e.target) ||
       e.target === q ||
       list.contains(e.target) ||
       e.metaKey ||
@@ -1786,6 +1791,7 @@ function controls() {
       setWalk(false);
       closeTurnMenu();
       list.replaceChildren();
+      skyMenu.close();
       (menu.id === "views" ? $("placeSettings") : $("views")).open=false;
     });
     menu.addEventListener("focusout", e => {
@@ -1948,15 +1954,25 @@ function controls() {
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };
-  $("light").onchange = (e) => {
-    setWalk(false);
-    state.light = lightName(e.target.value);
-    const url = new URL(location.href);
-    if (state.light === "springAfterRain") url.searchParams.delete("light");
-    else url.searchParams.set("light", state.light);
-    history.replaceState(null, "", url);
-    syncLighting();
-  };
+  skyMenu = createSkyMenu($("lightPicker"), {
+    onOpen() {
+      setWalk(false);
+      closeTurnMenu();
+      list.replaceChildren();
+      $("views").open = $("placeSettings").open = false;
+    },
+    onChange(value) {
+      immediate();
+      setWalk(false);
+      state.light = lightName(value);
+      const url = new URL(location.href);
+      if (state.light === "springAfterRain") url.searchParams.delete("light");
+      else url.searchParams.set("light", state.light);
+      history.replaceState(null, "", url);
+      syncLighting();
+    },
+  });
+  skyMenu.show(state.light);
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
