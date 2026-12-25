@@ -5,6 +5,7 @@
 // building is drawn at its City point only when that point is outside every footprint. A food
 // truck is drawn only on the weekdays its permit filed for that spot. Signs appear within
 // walking range and only with a clear line past the footprints, so the skyline stays open.
+// level(point, building) gives the ground elevation that the sign's height counts from.
 import * as T from "three";
 import { cambridgeTime, COLORS, DAY_NAMES, drawIcon, loadStorefronts, mapItems, stateOf } from "./storefronts.js";
 
@@ -138,7 +139,7 @@ function paint(sign) {
   return material;
 }
 
-export async function walkStorefronts(scene, { byRow, buildings, streetPoint, inside, date = () => new Date() }) {
+export async function walkStorefronts(scene, { byRow, buildings, streetPoint, inside, date = () => new Date(), level = () => 0 }) {
   const data = await loadStorefronts();
   const items = mapItems(data), positions = new Map();
   const group = new T.Group();
@@ -181,7 +182,7 @@ export async function walkStorefronts(scene, { byRow, buildings, streetPoint, in
       // Roughly steady on screen: smaller up close, a little larger down the block.
       const grow = Math.max(0.5, Math.min(1.7, gap / 48)), [wide, high] = sprite.material.userData.size;
       sprite.scale.set(wide * grow, high * grow, 1);
-      sprite.position.set(sign.at[0], HEIGHT, -sign.at[1]);
+      sprite.position.set(sign.at[0], level(sign.at, byRow.get(sign.items.find((i) => i.row)?.row)) + HEIGHT, -sign.at[1]);
       sprite.renderOrder = 1000 - Math.round(gap);
       sprite.userData.items = text.ordered;
       sprite.visible = true;

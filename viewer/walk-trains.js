@@ -10,9 +10,10 @@
 // - X-ray is a cutaway: the ground turns see-through and underground cars are drawn solid at an ESTIMATED
 //   depth: steps from platform to street in the MBTA pathways times an assumed riser, plus an
 //   assumed platform height, interpolated between stations. Not a survey or tunnel profile.
-// - The walk is a level plane. On elevated stretches (MassGIS grade 4) cars ride at an ESTIMATED
-//   height from the same stair counts, on a plain schematic deck; the bridge and viaduct themselves
-//   are not modeled. Everywhere else trains sit on the ground plane.
+// - Depths and heights are measured from the ground above or below, which follows the terrain layer.
+//   On elevated stretches (MassGIS grade 4) cars ride at an ESTIMATED height from the same stair
+//   counts, on a plain schematic deck; the bridge and viaduct themselves are not modeled.
+//   Everywhere else trains sit on the ground.
 // - Car lengths, widths, heights and colors are rounded public figures for each fleet, built
 //   from boxes. No photographs, logos or numbers. Cars follow the service shape, which is a
 //   drawing aid rather than a surveyed track.
@@ -70,6 +71,13 @@ export function carsAt(line, cum, d, spec) {
 // (east sin theta, south cos theta), and north-facing needs theta = pi - heading.
 export const yawFor = heading => Math.PI - heading;
 
+// Height and pitch of a vehicle resting on the ground under its two ends. Pitch is positive uphill.
+export function onRoad(terrain, [x, y], heading, length) {
+  if (!terrain?.enabled) return { y: 0, pitch: 0 };
+  const e = Math.sin(heading) * length * 0.35, n = Math.cos(heading) * length * 0.35;
+  const a = terrain.elevationAt(x + e, y + n), b = terrain.elevationAt(x - e, y - n);
+  return { y: Math.max((a + b) / 2, terrain.elevationAt(x, y)), pitch: Math.atan2(a - b, length * 0.7) };
+}
 
 // One car in feet, built the way Railwayback draws its trains (railwayback.com, app.js emitTrain):
 // stacked slabs along the car (underframe, body, line-color stripe, glass band, roof) in units of
@@ -146,7 +154,8 @@ export function seriesAt(values, cum, d) {
   return a + (b - a) * (d - cum[k - 1]) / (cum[k] - cum[k - 1] || 1);
 }
 
-export async function walkTrains(scene, water) {
+export async function walkTrains(scene, water, terrain) {
+  const ground = (e, n) => (terrain ? terrain.elevationAt(e, n) : 0);
   const [response, depthResponse, fleetResponse] = await Promise.all([fetch("data/service-shapes.json"),
     fetch("data/rail-depth.json").catch(() => null), fetch("data/train-fleet.json").catch(() => null)]);
   if (!response.ok) throw Error("Missing timetable data");
@@ -211,18 +220,7 @@ export async function walkTrains(scene, water) {
   stems.frustumCulled = false;
   group.add(stems);
   // Tunnel lines at the estimated depth, shown with X-ray only.
-  const tunnelPoints = [];
-  data.shapes.forEach((s, i) => {
-    const z = shapes[i].depth?.depth_ft;
-    if (!z) return;
-    for (let k = 1; k < s.line.length; k++) {
-      if (!under[i][k] || !under[i][k - 1] || z[k] == null || z[k - 1] == null) continue;
-      const [a, b] = s.line[k - 1], [c, d] = s.line[k];
-      tunnelPoints.push(a, -z[k - 1], -b, c, -z[k], -d);
-    }
-  });
   const tunnelGeometry = new T.BufferGeometry();
-  tunnelGeometry.setAttribute("position", new T.Float32BufferAttribute(tunnelPoints, 3));
   const tunnels = new T.LineSegments(tunnelGeometry, new T.LineBasicMaterial({ color: "#da291c", transparent: true,
     opacity: 0.6, depthWrite: false }));
   tunnels.visible = false;
@@ -237,50 +235,74 @@ export async function walkTrains(scene, water) {
   // Along the stretches open to view: a ballast strip at street level, and on elevated stretches
   // (MassGIS grade 4) a plain deck on posts at the estimated height. Schematic: neither the bridge nor
   // the viaduct is modeled, only where the rails run and roughly how high.
-  const strip = [], deckParts = [];
-  data.shapes.forEach((s, i) => {
-    const h = shapes[i].depth?.height_ft;
-    let sincePost = 0;
-    for (let k = 1; k < s.line.length; k++) {
-      if (under[i][k] || under[i][k - 1]) continue;
-      const [a, b] = s.line[k - 1], [c, d] = s.line[k], len = Math.hypot(c - a, d - b) || 1;
-      const lift = h ? ((h[k - 1] || 0) + (h[k] || 0)) / 2 : 0;
-      if (lift > 1) {
-        const slab = new T.BoxGeometry(15, 2.5, len + 0.5);
-        slab.rotateY(yawFor(Math.atan2(c - a, d - b)));
-        slab.translate((a + c) / 2, lift - 1.25, -(b + d) / 2);
-        deckParts.push(slab.toNonIndexed());
-        for (sincePost += len; sincePost > 110; sincePost -= 110) {
-          const t = 1 - (sincePost - 110) / len, post = new T.BoxGeometry(2.2, lift - 2.5, 2.2);
-          post.translate(a + (c - a) * t, (lift - 2.5) / 2, -(b + (d - b) * t));
-          deckParts.push(post.toNonIndexed());
-        }
-        continue;
-      }
-      const nx = (-(d - b) / len) * 5.5, ny = ((c - a) / len) * 5.5;
-      strip.push(a + nx, 0.95, -(b + ny), a - nx, 0.95, -(b - ny), c + nx, 0.95, -(d + ny),
-        a - nx, 0.95, -(b - ny), c - nx, 0.95, -(d - ny), c + nx, 0.95, -(d + ny));
-    }
-  });
   const ballast = new T.BufferGeometry();
-  ballast.setAttribute("position", new T.Float32BufferAttribute(strip, 3));
-  ballast.computeVertexNormals();
   const bed = new T.Mesh(ballast, new T.MeshLambertMaterial({ color: "#6f675d", side: T.DoubleSide }));
   bed.renderOrder = -1;
-  group.add(bed);
-  if (deckParts.length) {
-    const deck = new T.Mesh(mergeGeometries(deckParts), new T.MeshLambertMaterial({ color: "#9a9890" }));
-    deck.name = "Schematic elevated deck";
-    group.add(deck);
+  const deck = new T.Mesh(new T.BufferGeometry(), new T.MeshLambertMaterial({ color: "#9a9890" }));
+  deck.name = "Schematic elevated deck";
+  group.add(bed, deck);
+  // Track pieces short enough to follow the ground: both ends, and how far along the piece they lie.
+  function pieces([a, b], [c, d]) {
+    const n = terrain?.enabled ? Math.max(1, Math.ceil(Math.hypot(c - a, d - b) / 25)) : 1;
+    return Array.from({ length: n }, (_, i) => [i / n, (i + 1) / n].map(t => [a + (c - a) * t, b + (d - b) * t, t]));
   }
+  // Built once, and again when the terrain is turned on or off.
+  function layTrack() {
+    const strip = [], deckParts = [], tunnelPoints = [];
+    data.shapes.forEach((s, i) => {
+      const z = shapes[i].depth?.depth_ft;
+      if (!z) return;
+      for (let k = 1; k < s.line.length; k++) {
+        if (!under[i][k] || !under[i][k - 1] || z[k] == null || z[k - 1] == null) continue;
+        for (const ends of pieces(s.line[k - 1], s.line[k]))
+          for (const [e, n, t] of ends) tunnelPoints.push(e, ground(e, n) - z[k - 1] - (z[k] - z[k - 1]) * t, -n);
+      }
+    });
+    tunnelGeometry.setAttribute("position", new T.Float32BufferAttribute(tunnelPoints, 3));
+    data.shapes.forEach((s, i) => {
+      const h = shapes[i].depth?.height_ft;
+      let sincePost = 0;
+      for (let k = 1; k < s.line.length; k++) {
+        if (under[i][k] || under[i][k - 1]) continue;
+        const lift = h ? ((h[k - 1] || 0) + (h[k] || 0)) / 2 : 0;
+        for (const [[a, b], [c, d]] of pieces(s.line[k - 1], s.line[k])) {
+          const len = Math.hypot(c - a, d - b) || 1, low = ground(a, b), high = ground(c, d);
+          if (lift > 1) {
+            const slab = new T.BoxGeometry(15, 2.5, len + 0.5);
+            slab.rotateX(-Math.atan2(high - low, len));
+            slab.rotateY(yawFor(Math.atan2(c - a, d - b)));
+            slab.translate((a + c) / 2, (low + high) / 2 + lift - 1.25, -(b + d) / 2);
+            deckParts.push(slab.toNonIndexed());
+            for (sincePost += len; sincePost > 110; sincePost -= 110) {
+              const t = 1 - (sincePost - 110) / len, post = new T.BoxGeometry(2.2, lift - 1.5, 2.2);
+              post.translate(a + (c - a) * t, low + (high - low) * t + (lift - 3.5) / 2, -(b + (d - b) * t));
+              deckParts.push(post.toNonIndexed());
+            }
+            continue;
+          }
+          const nx = (-(d - b) / len) * 5.5, ny = ((c - a) / len) * 5.5;
+          const at = (e, n) => [e, ground(e, n) + 0.95, -n];
+          strip.push(...at(a + nx, b + ny), ...at(a - nx, b - ny), ...at(c + nx, d + ny),
+            ...at(a - nx, b - ny), ...at(c - nx, d - ny), ...at(c + nx, d + ny));
+        }
+      }
+    });
+    ballast.setAttribute("position", new T.Float32BufferAttribute(strip, 3));
+    ballast.computeVertexNormals();
+    for (const g of [ballast, tunnelGeometry]) g.computeBoundingSphere();
+    deck.geometry.dispose();
+    deck.geometry = deckParts.length ? mergeGeometries(deckParts) : new T.BufferGeometry();
+    deck.visible = deckParts.length > 0;
+  }
+  layTrack();
   group.visible = false;
   scene.add(group);
 
-  const m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), sc = new T.Vector3();
+  const m = new T.Matrix4(), q = new T.Quaternion(), turn = new T.Euler(), v = new T.Vector3(), sc = new T.Vector3();
   let count = 0, ghostCount = 0;
 
-  function place(mesh, i, [e, n], yaw, y, size = [1, 1, 1]) {
-    q.setFromAxisAngle(up, yaw);
+  function place(mesh, i, [e, n], yaw, y, size = [1, 1, 1], pitch = 0) {
+    q.setFromEuler(turn.set(-pitch, yaw, 0, "YXZ"));
     m.compose(v.set(e, y, -n), q, sc.set(size[0], size[1], size[2]));
     mesh.setMatrixAt(i, m);
   }
@@ -319,14 +341,15 @@ export async function walkTrains(scene, water) {
         if (undergroundAt(match.index, car.mid)) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
-          place(stems, ghostCount++, car.center, yawFor(car.heading), -z / 2 + 0.5, [0.7, z, 0.7]);
-          place(k.ghost, k.g++, car.center, yawFor(car.heading), -z);
+          const street = ground(...car.center);
+          place(stems, ghostCount++, car.center, yawFor(car.heading), street - z / 2 + 0.5, [0.7, z, 0.7]);
+          place(k.ghost, k.g++, car.center, yawFor(car.heading), street - z);
           k.ghost.userData.cars.push({ ...info, depth: z });
           return;
         }
         if (k.n >= PER) return;
-        const lift = heightAt(match.index, car.mid);
-        place(k.solid, k.n++, car.center, yawFor(car.heading), lift);
+        const lift = heightAt(match.index, car.mid), road = onRoad(terrain, car.center, car.heading, car.length);
+        place(k.solid, k.n++, car.center, yawFor(car.heading), road.y + lift, undefined, road.pitch);
         k.solid.userData.cars.push(lift > 1 ? { ...info, height: lift } : info);
         count++;
       });
@@ -350,7 +373,7 @@ export async function walkTrains(scene, water) {
   }
 
   return {
-    group, update, pick, data, fleet, depth: depthData,
+    group, update, pick, data, fleet, depth: depthData, layTrack,
     get retrieved() { return retrieved; },
     get error() { return error; },
     set visible(on) {

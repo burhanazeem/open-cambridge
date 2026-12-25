@@ -4,7 +4,7 @@ Start with a place and a date. A resident looking at Harvard Square should be ab
 
 - **Published** entries point to current files. The [source register](../data/source-dates.csv) and [model dates](../data/building-dates.csv) describe their evidence. Dates vary within the 2026 map.
 - **Probe** means an offline experiment. The MBTA reader below keeps a separate station and stop graph.
-- **Planned** entries are design notes. Surveyed tracks and tunnels, terrain, timetables, live positions and vehicle playback are future work.
+- **Planned** entries are design notes. Surveyed tracks and tunnels, timetables, live positions and vehicle playback are future work.
 
 [Use the city in another engine](SCENES.md). The optional scene exporter links each 3D volume to its footprint and parcel overlaps. The walk, a planning study and a game can each use a different rendering of the same records.
 
@@ -149,7 +149,7 @@ The OpenStreetMap parts of `data/storefronts.json` (all of `listings`, and `open
 
 | Question | Evidence and implementation |
 | --- | --- |
-| Where is the ground? | The viewer uses a level surface. [City XY](../STREETS.md) uses EPSG:2249, with a local origin and US survey feet. Street files store tenths of a foot. [Building models](../walk/MESHES.md) retain ground elevations in NAVD88 feet. Keep a future terrain survey's datum, units and acquisition date explicit. Preserve heights above local ground separately. |
+| Where is the ground? | The walk uses [measured ground](../data/terrain.json) from USGS lidar flown in spring 2021, in NAVD88 feet. That file carries its own source record: service request, lidar project, flight dates, date checked and digest of the raster. [`terrain.py`](terrain.py) builds it and [`terrain.js`](../viewer/terrain.js) places the scene on it. Other views stay level. [City XY](../STREETS.md) uses EPSG:2249, with a local origin and US survey feet. Street files store tenths of a foot. [Building models](../walk/MESHES.md) retain ground elevations in NAVD88 feet. Keep the datum, units and acquisition date explicit in any new survey. Preserve heights above local ground separately. |
 | Where is the infrastructure? | Save original WGS84 stop coordinates. Transform them to the common grid only at the boundary with the map. A crossing of a road and rail line need not be a junction. For the Longfellow Bridge, distinguish water, bridge deck, tracks, tunnel portals and adjacent streets. Use measured profiles for slopes and clearances. Leave unknown stretches unmeasured. |
 | What runs here? | [GTFS Schedule](https://gtfs.org/documentation/schedule/reference/) provides routes, trips, calendars, stop sequences and service shapes. Retain each direction, branch, service date, agency time zone and times beyond 24:00. A service shape can guide a line drawing. It cannot establish a surveyed track centerline, elevation or bus lane. |
 | Where was a vehicle? | Keep [GTFS Realtime](https://gtfs.org/documentation/realtime/reference/) vehicle measurements, predictions and alerts separate. Record vehicle measurement time, feed generation and retrieval independently. Handle missing or stale observations explicitly. Preserve the raw position separately from any route match. |
