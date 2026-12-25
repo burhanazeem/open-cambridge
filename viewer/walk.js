@@ -19,6 +19,19 @@ import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
 import { faster, followTurn, readPace, turnLabel, walkRate } from "./walking.mjs";
 import { alongPath, bearing, createWalls, look, rejoin } from "./roam.mjs";
+import {
+  BIKE_EYE_HEIGHT,
+  WALK_EYE_HEIGHT,
+  bikeInput,
+  cameraRoll,
+  createBikeState,
+  resetBike,
+  rigPose,
+  ringBell,
+  speedMph,
+  stepBike,
+  treadPath,
+} from "./bike.mjs";
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel } from "./houses.js";
@@ -93,7 +106,13 @@ let state = {
   textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
   light: lightName(new URLSearchParams(location.search).get("light")),
   auto: false,
+  bike: new URLSearchParams(location.search).get("bike") === "1",
+  showBars: true,
 };
+let bike = createBikeState(),
+  bikeMouseYaw = 0,
+  lastMph = -1,
+  bellTimer;
 let anchor = [Infinity, Infinity],
   stamp = 0,
   building = false,
@@ -587,6 +606,7 @@ function restoreCity(){
   $("placeSettings").open=false;
   lastStreet="";lastUI=0;nearby=null;
   showMode();
+  updateBikeUI();
 }
 function releasePlace(update=true){
   if(!localView)return;
@@ -621,7 +641,7 @@ function localStep(feet){
 }
 async function goPlace(place,onStreet=false,initial=false){
   if(placeBusy)return;
-  setWalk(false);held.clear();clearTurn();
+  setWalk(false);clearBike();held.clear();clearTurn();
   const same=localView?.place.id===place.id;
   const resume=!onStreet&&nearby?.id===place.id&&!state.roof?pos:null;
   const match=same&&place.id==="central"
@@ -674,6 +694,7 @@ async function goPlace(place,onStreet=false,initial=false){
       }
     }
     nearby=null;lastUI=0;dirty=true;
+    updateBikeUI();
     draw();
   }finally{
     placeBusy=false;
@@ -701,6 +722,7 @@ function draw() {
     dirty=false;
     return;
   }
+  const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
   if (shops) shops.visible = $("shops").checked && !state.roof;
   const s = at(),
@@ -709,6 +731,7 @@ function draw() {
   if (state.roof) {
     const pivot = focusB || [s.x, s.y],
       hor = state.range * Math.cos(state.angle);
+    cam.up.set(0, 1, 0);
     cam.position.set(
       pivot[0] - dx * hor,
       state.range * Math.sin(state.angle) + 15,
@@ -716,8 +739,14 @@ function draw() {
     );
     cam.lookAt(pivot[0], 15, -pivot[1]);
   } else {
-    cam.position.set(s.x, 5.75, -s.y);
-    cam.lookAt(s.x + dx, 5.75 + Math.tan(state.tilt), -s.y - dy);
+    const riding = bikeActive();
+    const eyeY = riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT;
+    cam.up.set(0, 1, 0);
+    cam.position.set(s.x, eyeY, -s.y);
+    const dip = riding ? bike.brakeDip * 0.012 : 0;
+    cam.lookAt(s.x + dx, eyeY + Math.tan(state.tilt - dip), -s.y - dy);
+    const roll = riding ? cameraRoll(bike.lean, wet) : 0;
+    if (roll) cam.rotateZ(roll);
   }
   lighting.setFog(state.plain, state.roof);
   skybox.position.copy(cam.position);
@@ -726,7 +755,6 @@ function draw() {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
-  const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   const glow = wet || liveLook?.nightFactor > 0;
   if (evening && (!glow || evening.wet !== wet)) {
     evening.dispose();
@@ -740,6 +768,77 @@ function draw() {
   refreshHUD(s);
   dirty = false;
 }
+function bikeActive() {
+  return state.bike && !state.roof && !localView;
+}
+function updateBikeUI() {
+  const active = bikeActive();
+  const engaged = state.bike && !localView;
+  $("bike").classList.toggle("on", engaged);
+  $("bike").setAttribute("aria-pressed", String(engaged));
+  $("bikeRig").hidden = !active || !state.showBars;
+  $("bikeSpeed").hidden = !active;
+  $("faster").hidden = active;
+  if (active) {
+    const mph = Math.round(speedMph(bike.speed));
+    if (mph !== lastMph) {
+      lastMph = mph;
+      $("bikeSpeed").textContent = mph + " mph";
+    }
+    const pose = rigPose(bike);
+    $("bikeRig").style.transform =
+      `translate3d(calc(-50% + ${pose.x.toFixed(1)}px), ${pose.y.toFixed(1)}px, 0) ` +
+      `rotate(${pose.roll.toFixed(2)}deg) scale(${pose.scale.toFixed(4)})`;
+    $("bikeWheel").setAttribute("transform", `rotate(${pose.wheel.toFixed(2)} 420 196)`);
+    $("bikeTread").setAttribute("d", treadPath(bike.wheelPhase));
+  }
+}
+function pauseRide() {
+  if (!bikeActive()) return;
+  held.clear();
+  clearBike();
+  dirty = true;
+}
+function clearBike() {
+  held.delete("pedal");
+  held.delete("brake");
+  bike = resetBike();
+  bikeMouseYaw = 0;
+  lastMph = -1;
+  updateBikeUI();
+}
+function setBike(on, announce = true) {
+  if (on && localView) releasePlace();
+  if (on && state.roof) changeView(false);
+  if (on) {
+    setWalk(false);
+    if (!state.bike && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
+  }
+  state.bike = on;
+  clearBike();
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("bike", "1");
+  else url.searchParams.delete("bike");
+  history.replaceState(null, "", url);
+  if (on && announce) {
+    canvas.focus({ preventScroll: true });
+    notice($("pedal").offsetWidth
+      ? "Hold Pedal to ride · Drag to steer · Hold Brake to stop"
+      : "W/S to pedal and brake · Shift to sprint · A/D to steer · B for bell", 4200);
+  }
+  dirty = true;
+}
+function soundBell() {
+  if (!bikeActive()) return;
+  ringBell();
+  const bell = $("bikeBell");
+  if (!bell) return;
+  clearTimeout(bellTimer);
+  bell.classList.remove("ringing");
+  void bell.getBoundingClientRect();
+  bell.classList.add("ringing");
+  bellTimer = setTimeout(() => bell.classList.remove("ringing"), 480);
+}
 let pendingTurn = null;
 function closeTurnMenu() {
   $("turns").hidden = true;
@@ -751,7 +850,10 @@ function clearTurn() {
   closeTurnMenu();
 }
 function setWalk(run) {
-  if (run) closeTurnMenu();
+  if (run) {
+    closeTurnMenu();
+    if (state.bike) setBike(false, false);
+  }
   state.auto = run;
   document.body.classList.toggle("strolling", run && state.light === "rain" && !state.plain);
   $("walk").classList.toggle("on", run);
@@ -775,6 +877,7 @@ function step(feet) {
     const result = rejoin(walls, foot, nav.sample(pos), feet);
     if (result.blocked) {
       setWalk(false);
+      pauseRide();
       notice("Building in the way. Use WASD to go around it or tap the map to return to the street.");
       return;
     }
@@ -856,17 +959,56 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
   if(placeBusy){requestAnimationFrame(frame);return}
   if(localView?.animate(dt))dirty=true;
-  if (held.has("ArrowLeft")) {
-    state.yaw -= 1.25 * dt;
-    dirty = true;
+  if (bikeActive()) {
+    // Pedal along the selected route until the junction. Steering takes over immediately.
+    if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
+    const s = at(),
+      prevYaw = state.yaw,
+      out = stepBike(bike, {
+        held,
+        dt,
+        yaw: state.yaw,
+        x: s.x,
+        y: s.y,
+        turnDelta: bikeMouseYaw,
+        walls: pendingTurn ? null : walls,
+      });
+    bikeMouseYaw = 0;
+    bike = out.state;
+    state.yaw = out.yaw;
+    if (pendingTurn && out.moved > 1e-5) {
+      step(out.moved);
+    } else if (out.moved > 1e-5) {
+      const next = [out.x, out.y];
+      const road = nav.nearest(...next, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
+      if (road.dist <= farthest || road.dist <= nav.nearest(s.x, s.y).dist) {
+        clearTurn();
+        pos = road;
+        foot = next;
+        focusB = null;
+        closeDetails();
+        if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
+      } else {
+        bike = { ...bike, speed: 0 };
+      }
+      dirty = true;
+    } else if (out.active || Math.abs(out.yaw - prevYaw) > 1e-6) {
+      dirty = true;
+    }
+    if (dirty || out.active) updateBikeUI();
+  } else {
+    if (held.has("ArrowLeft")) {
+      state.yaw -= 1.25 * dt;
+      dirty = true;
+    }
+    if (held.has("ArrowRight")) {
+      state.yaw += 1.25 * dt;
+      dirty = true;
+    }
+    const dir = bearing(held, state.yaw);
+    if (dir) roam(dir, dt * walkRate(state, 1));
+    else if (state.auto) step(dt * walkRate(state, 0));
   }
-  if (held.has("ArrowRight")) {
-    state.yaw += 1.25 * dt;
-    dirty = true;
-  }
-  const dir = bearing(held, state.yaw);
-  if (dir) roam(dir, dt * walkRate(state, 1));
-  else if (state.auto) step(dt * walkRate(state, 0));
   if (trains?.visible && !localView && (trainWait += dt) > 0.1) {
     trainWait = 0;
     const s = at(), n = trains.update(s.x, s.y);
@@ -916,6 +1058,7 @@ function changeView(roof) {
   if (roof && $("parcel").querySelector(".storeClock")) closeDetails();
   if (!roof && foot && walls.inside(...foot)) foot = null;
   setWalk(false);
+  clearBike();
   $("street").classList.toggle("on", !roof);
   $("roof").classList.toggle("on", roof);
   trees.visible = !roof;
@@ -1032,6 +1175,7 @@ function approach(x, y, street) {
 async function goPoint(x, y, address = "", building) {
   releasePlace(false);
   setWalk(false);
+  clearBike();
   clearTurn();
   $("detail").hidden = true;
   $("search").value = "";
@@ -1058,6 +1202,7 @@ async function goPoint(x, y, address = "", building) {
 async function jump(i, initial = false, targetRow, address) {
   releasePlace(false);
   setWalk(false);
+  clearBike();
   clearTurn();
   $("detail").hidden = true;
   $("search").value = "";
@@ -1125,6 +1270,7 @@ async function jump(i, initial = false, targetRow, address) {
     focusB = [p[3], p[4]];
     notice("Large site. The closest mapped street may be outside this view.");
   }
+  if (initial && bikeActive() && !location.hash) turnToPath();
   $("atlas").href = "Cambridge.html#" + p[2];
   showMode();
   if (!initial) updateLink();
@@ -1495,11 +1641,18 @@ function controls() {
     pointer = null;
     $("crosshair").hidden = !captured();
     if (!captured()) $("mouseLook").checked = false;
-    if (captured()) notice("WASD to walk · Click a building for details · Esc to release the mouse");
+    if (captured())
+      notice(
+        bikeActive()
+          ? "W/S to pedal and brake · Shift to sprint · Mouse to steer · B for bell · Esc to exit"
+          : "WASD to walk · Click a building for details · Esc to release the mouse",
+      );
   });
   document.addEventListener("mousemove", (e) => {
     if (!captured() || state.roof || placeBusy) return;
+    const prevYaw = state.yaw;
     Object.assign(state, look(state, e.movementX, e.movementY));
+    if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
   canvas.onpointerdown = (e) => {
@@ -1507,6 +1660,7 @@ function controls() {
       if (e.button === 0) {
         immediate();
         setWalk(false);
+        pauseRide();
         const sign = shopAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
         else pick(innerWidth / 2, innerHeight / 2);
@@ -1530,7 +1684,9 @@ function controls() {
     }
     const dx = e.clientX - pointer[0],
       dy = e.clientY - pointer[1];
+    const prevYaw = state.yaw;
     state.yaw = pointer[2] - dx * 0.005;
+    if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     if (state.roof) state.angle = clamp(pointer[3] + dy * 0.004, 16 * rad, 84 * rad);
     else state.tilt = clamp(pointer[3] + dy * 0.004, -1.05, 1.32);
     dirty = true;
@@ -1539,6 +1695,7 @@ function controls() {
     if (pointer && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
       immediate();
+      pauseRide();
       const car = vehicleAt(e.clientX, e.clientY);
       const sign = !car && shopAt(e.clientX, e.clientY);
       if (car) showTrainCard(car, e.clientX, e.clientY);
@@ -1591,21 +1748,35 @@ function controls() {
       closeTurnMenu();
       closeDetails();
       setWalk(false);
+      clearBike();
+    }
+    if (e.key === "Shift") {
+      held.add("Shift");
     }
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "a", "s", "w", "d"].includes(key(e))) {
       e.preventDefault();
       setWalk(false);
-      held.add(key(e));
+      if (!bikeActive() || !e.repeat) held.add(key(e));
     }
-    if (e.key === " " && e.target === canvas) {
+    if (bikeActive() && key(e) === "b" && !e.repeat) {
       e.preventDefault();
-      if (!e.repeat) $("walk").click();
+      soundBell();
+    }
+    if (e.key === " ") {
+      if (bikeActive() && (e.target === canvas || e.target === document.body)) {
+        e.preventDefault();
+        held.add(" ");
+      } else if (e.target === canvas) {
+        e.preventDefault();
+        if (!e.repeat) $("walk").click();
+      }
     }
   });
   addEventListener("keyup", (e) => held.delete(key(e)));
   addEventListener("blur", () => {
     held.clear();
     setWalk(false);
+    clearBike();
     pointer = null;
   });
   $("close").onclick = closeDetails;
@@ -1630,19 +1801,61 @@ function controls() {
   fitDisplay();
   $("walk").onclick = () => {
     if (state.roof) changeView(false);
+    if (state.bike) setBike(false, false);
     if (!localView && !state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
     setWalk(!state.auto);
   };
+  $("bike").onclick = () => setBike(!state.bike);
+  for (const action of ["pedal", "brake"]) {
+    const button = $(action);
+    button.onpointerdown = (e) => {
+      if (e.button !== 0 || !bikeActive()) return;
+      button.setPointerCapture(e.pointerId);
+      held.add(action);
+    };
+    const release = () => held.delete(action);
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = release;
+    button.onkeydown = (e) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      e.stopPropagation();
+      held.add(action);
+    };
+    button.onkeyup = (e) => {
+      if (e.key === " " || e.key === "Enter") release();
+    };
+    button.onblur = release;
+    button.oncontextmenu = (e) => e.preventDefault();
+  }
+  $("bikeBell").onclick = (e) => {
+    e.stopPropagation();
+    soundBell();
+    if (e.detail > 0) canvas.focus({ preventScroll: true });
+  };
+  $("bikeBell").onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopPropagation();
+      soundBell();
+    }
+  };
+  $("showBars").onchange = (e) => {
+    state.showBars = e.target.checked;
+    updateBikeUI();
+  };
   $("prev").onclick = () => {
     setWalk(false);
+    clearBike();
     step(-28);
   };
   $("next").onclick = () => {
     setWalk(false);
+    clearBike();
     step(28);
   };
   $("reverse").onclick = () => {
     clearTurn();
+    clearBike();
     if(localView)localView.dir*=-1;
     pos.dir *= -1;
     turnToPath();
@@ -1748,6 +1961,7 @@ function controls() {
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
     if (!$("turns").hidden) return closeTurnMenu();
+    pauseRide();
     setWalk(false);
     held.clear();
     releasePlace();
@@ -1775,7 +1989,10 @@ function controls() {
           pendingTurn = item;
           turnToPath();
           lastUI = 0;
-          setWalk(true);
+          if (bikeActive()) {
+            closeTurnMenu();
+            notice("Pedal to follow your turn · Steer to cancel", 2400);
+          } else setWalk(true);
           $("nextTurn").focus();
         });
       }
@@ -1798,6 +2015,7 @@ function controls() {
     // Jump to the chosen street's entry node. Let Walk continue from there.
     pos = pendingTurn.pos;
     foot = null;
+    clearBike();
     clearTurn();
     turnToPath();
     closeDetails();
@@ -1806,6 +2024,7 @@ function controls() {
   mini.onclick = (e) => {
     if (!shownMap) return;
     clearTurn();
+    clearBike();
     const b = mini.getBoundingClientRect(),
       x = shownMap.x + (((e.clientX - b.left) / b.width - 0.5) * 344) / 0.49,
       y = shownMap.y - (((e.clientY - b.top) / b.height - 0.5) * 344) / 0.49;
@@ -1866,6 +2085,7 @@ async function start() {
   }
   await locate();
   controls();
+  updateBikeUI();
   addEventListener("hashchange", () => locate().catch(error));
   if(!localView)renderer.compile(city, cam);
   clock.start();

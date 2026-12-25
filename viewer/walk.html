@@ -329,6 +329,7 @@
         height: 155px;
         cursor: crosshair;
         overflow: hidden;
+        z-index: 3;
       }
       #mini {
         width: 100%;
@@ -345,6 +346,7 @@
         display: grid;
         justify-items: center;
         gap: 9px;
+        z-index: 4;
       }
       #nav .card {
         justify-content: center;
@@ -368,6 +370,24 @@
       #nav #walk.on {
         background: #b4d3c8;
       }
+      #nav #bike {
+        border-radius: 11px;
+        min-width: 82px;
+        font-size: 15px;
+        padding: 10px 13px;
+        color: var(--ink);
+        background: #e9f1ea;
+      }
+      #nav #bike:hover {
+        background: #d2e4dc;
+      }
+      #nav #bike.on {
+        background: var(--pine);
+        color: white;
+      }
+      #nav #bike.on:hover {
+        background: var(--ink);
+      }
       #nav #faster {
         padding: 10px;
         min-width: 100px;
@@ -376,6 +396,90 @@
         background: #dfe9db;
       }
       #nav #faster:hover { background: #b4d3c8; }
+      #nav :is(#pedal,#brake) { display:none }
+      @media (any-pointer:coarse), (max-width:790px) {
+        #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
+        #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
+          display:inline-flex;min-height:44px;min-width:55px;padding:8px;font-size:14px;
+          background:#f3dcd2;color:#762f1f;-webkit-touch-callout:none
+        }
+        #nav:has(#bikeSpeed:not([hidden])) #pedal { background:var(--pine); color:white }
+        #nav :is(#pedal,#brake):active { filter:brightness(.82) }
+      }
+      @media (max-width:370px) {
+        #nav:has(#bikeSpeed:not([hidden])) #bike svg { display:none }
+        #nav:has(#bikeSpeed:not([hidden])) :is(#walk,#bike) { min-width:0; padding-inline:6px }
+      }
+      #bikeSpeed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 74px;
+        padding: 10px 11px;
+        border-radius: 10px;
+        background: #dfe9db;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      #bikeRig {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        width: min(840px, 94vw);
+        transform: translate3d(-50%, 0, 0);
+        transform-origin: 50% 100%;
+        pointer-events: none;
+        z-index: 2;
+        will-change: transform;
+      }
+      #bikeRig svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        filter: drop-shadow(0 3px 6px #0a232830);
+      }
+      #bikeBell {
+        pointer-events: auto;
+        cursor: pointer;
+        outline: none;
+      }
+      #bikeBell:hover .bellDome {
+        fill: #fae0a5;
+      }
+      #bikeBell:focus-visible .bellDome {
+        stroke: var(--pine);
+        stroke-width: 3;
+      }
+      #bikeBellStriker {
+        transform-box: fill-box;
+        transform-origin: 90% 40%;
+      }
+      #bikeBell.ringing #bikeBellStriker {
+        animation: bikeStriker 0.36s ease-out;
+      }
+      #bikeBellWaves {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+      }
+      #bikeBell.ringing #bikeBellWaves {
+        animation: bikeChime 0.46s ease-out;
+      }
+      @keyframes bikeStriker {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-22deg); }
+        52% { transform: rotate(4deg); }
+        76% { transform: rotate(-16deg); }
+      }
+      @keyframes bikeChime {
+        0% { opacity: 0; transform: scale(0.84) translateY(3px); }
+        24% { opacity: 0.95; transform: scale(1) translateY(0); }
+        100% { opacity: 0; transform: scale(1.16) translateY(-5px); }
+      }
       #junction {
         position: fixed;
         bottom: 37px;
@@ -385,6 +489,7 @@
         align-items: end;
         gap: 7px;
         max-width: min(255px, 30vw);
+        z-index: 3;
       }
       #nextTurn {
         color: var(--paper);
@@ -587,6 +692,20 @@
           font-size: 13px;
           padding: 10px 7px;
         }
+        #nav #bike {
+          min-width: 68px;
+          font-size: 13px;
+          padding: 9px 9px;
+          gap: 4px;
+        }
+        #bikeSpeed {
+          min-width: 64px;
+          font-size: 13px;
+          padding: 9px 8px;
+        }
+        #bikeRig {
+          width: min(680px, 108vw);
+        }
         #nav #walk {
           padding: 9px 14px;
           font-size: 14px;
@@ -596,7 +715,21 @@
           border-radius: 13px;
         }
       }
+      /* Ride above the toolbar where it would otherwise hide the front wheel. */
+      @media (max-width: 500px) {
+        #bikeRig { width: 135vw; bottom: 32px; }
+        /* Inboard of the junction card, so the bell stays in reach of a thumb. */
+        #bikeBell { transform: translateX(-70px); }
+        body:has(#bikeRig:not([hidden])) #junction > .card:last-child {
+          display: flex;
+          flex-direction: column;
+        }
+      }
+      @media (max-height: 530px) {
+        #bikeRig { width: min(520px, 70vw); bottom: 22px; }
+      }
       @media (max-width: 370px) {
+        #bikeBell { transform: translateX(-118px); }
         #nav button { min-width: 31px; padding-inline: 4px; }
         #nav #walk { min-width: 76px; padding-inline: 7px; }
         #nav #faster { min-width: 80px; font-size: 12px; padding-inline: 5px; }
@@ -693,11 +826,11 @@
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
       #localName,#vicinity {padding:0 12px;font-weight:600}
       #openSpot {background:var(--warm)}
-      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings),
+      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig),
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
       body:has(#results:not(:empty)) :is(#placeBar,#localBar),
-      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar) {display:none}
+      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar,#bikeRig) {display:none}
       #notice {top:auto;bottom:155px;pointer-events:none}
       #nav,#junction,#map {bottom:20px}
       @media(min-width:1200px){
@@ -748,7 +881,9 @@
         #light {width:147px}
         #nav button {min-width:30px;padding-inline:5px}
         #nav #walk {min-width:72px;padding-inline:7px}
+        #nav #bike {min-width:58px;padding-inline:6px;font-size:12px}
         #nav #faster {min-width:74px;padding-inline:5px}
+        #bikeSpeed {min-width:56px;padding-inline:6px;font-size:12px}
         #junction button,#photos {padding-inline:6px}
       }
       @media(max-width:350px){
@@ -779,6 +914,9 @@
       }
       #liveWeather strong {color:var(--pine)}
       header:has(details[open],#results:not(:empty)) #liveWeather {display:none}
+      @media (max-height:530px) {
+        body:has(#turns:not([hidden]),#turnPlan:not([hidden])) #liveWeather {display:none}
+      }
       @media(max-width:1120px){
         #light:has(option[value="live"]:checked) {width:161px}
       }
@@ -927,6 +1065,7 @@
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
+              <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
             <div id="sceneSettings">
             <label>Quality <select id="placeQuality">
@@ -960,14 +1099,99 @@
     <div id="map" class="card" title="Click the map to move to a nearby street">
       <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
     </div>
+    <div id="bikeRig" hidden>
+      <svg viewBox="0 0 840 200" fill="none" role="group" aria-label="Bicycle handlebar, front wheel and brass bell">
+        <defs>
+          <linearGradient id="treadFade" gradientUnits="userSpaceOnUse" x1="420" y1="62" x2="420" y2="96">
+            <stop offset="0" stop-color="#d4ded6" stop-opacity="0" />
+            <stop offset="1" stop-color="#d4ded6" stop-opacity="0.9" />
+          </linearGradient>
+        </defs>
+        <!-- Front fork, tire and painted fender. Turns under the handlebar. -->
+        <g id="bikeWheel" aria-hidden="true">
+          <path d="M 396 52 C 393 108, 390 160, 386 236 M 444 52 C 447 108, 450 160, 454 236" stroke="#263752" stroke-width="10" stroke-linecap="round" />
+          <path d="M 394 72 C 392 112, 389 160, 385 232 M 442 72 C 445 112, 448 160, 452 232" stroke="#4f6a8c" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Gum-wall tire curving away from the rider -->
+          <path d="M 401 236 L 403 90 C 404 68, 411 58, 420 58 C 429 58, 436 68, 437 90 L 439 236 Z" fill="#c7956a" stroke="#263752" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M 406 236 L 407 89 C 408 70, 413 62, 420 62 C 427 62, 432 70, 433 89 L 434 236 Z" fill="#1f2a3f" />
+          <path id="bikeTread" d="" stroke="url(#treadFade)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Fender stays -->
+          <path d="M 388 170 L 403 115 M 452 170 L 437 115" stroke="#d4ded6" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Pine-teal mudguard with a hand-drawn cream pinstripe -->
+          <path d="M 398 236 L 401 113 Q 420 100 439 113 L 442 236 Z" fill="#176e7b" stroke="#263752" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M 405 232 L 407 115 Q 420 108 433 115 L 435 232" stroke="#fcf4e5" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+          <path d="M 415 232 L 416 117" stroke="#b4d3c8" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+        </g>
+        <!-- Soft curved brake cables dropping to the fork crown -->
+        <path d="M 212 64 Q 300 118 386 184" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+        <path d="M 628 64 Q 540 118 454 184" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+        <!-- Inner brake levers -->
+        <path d="M 196 67 Q 158 84 122 96" stroke="#263752" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M 196 67 Q 158 84 122 96" stroke="#d4ded6" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M 644 67 Q 682 84 718 96" stroke="#263752" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M 644 67 Q 682 84 718 96" stroke="#d4ded6" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Swept Cambridge commuter handlebar tube -->
+        <path d="M 28 118 C 74 96, 122 77, 175 64 C 242 48, 340 54, 420 55 C 500 54, 598 48, 665 64 C 718 77, 766 96, 812 118" stroke="#263752" stroke-width="16.5" stroke-linecap="round" />
+        <path d="M 28 118 C 74 96, 122 77, 175 64 C 242 48, 340 54, 420 55 C 500 54, 598 48, 665 64 C 718 77, 766 96, 812 118" stroke="#3b5372" stroke-width="11.5" stroke-linecap="round" />
+        <path d="M 168 62 C 238 46, 338 51, 420 52 C 502 51, 602 46, 672 62" stroke="#fcf4e5" stroke-width="2.3" stroke-linecap="round" opacity="0.72" />
+        <!-- Stem faceplate clamp -->
+        <rect x="401" y="43" width="38" height="24" rx="7" fill="#263752" stroke="#1c2a3f" stroke-width="2" />
+        <rect x="405" y="46" width="30" height="5" rx="2.5" fill="#4f6a8c" opacity="0.6" />
+        <circle cx="410" cy="55" r="2.6" fill="#fcf4e5" stroke="#1c2a3f" stroke-width="1.2" />
+        <circle cx="430" cy="55" r="2.6" fill="#fcf4e5" stroke="#1c2a3f" stroke-width="1.2" />
+        <!-- Left warm cork commuter grip -->
+        <path d="M 164 67 C 118 79, 72 97, 26 119" stroke="#263752" stroke-width="23" stroke-linecap="round" />
+        <path d="M 164 67 C 118 79, 72 97, 26 119" stroke="#8c5e3f" stroke-width="17.5" stroke-linecap="round" />
+        <path d="M 161 63 C 116 75, 70 93, 25 114" stroke="#c7956a" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+        <path d="M 167 57 L 172 76" stroke="#f6d691" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 167 57 L 172 76" stroke="#263752" stroke-width="1.5" stroke-linecap="round" />
+        <!-- Right warm cork commuter grip -->
+        <path d="M 676 67 C 722 79, 768 97, 814 119" stroke="#263752" stroke-width="23" stroke-linecap="round" />
+        <path d="M 676 67 C 722 79, 768 97, 814 119" stroke="#8c5e3f" stroke-width="17.5" stroke-linecap="round" />
+        <path d="M 679 63 C 724 75, 770 93, 815 114" stroke="#c7956a" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+        <path d="M 673 57 L 668 76" stroke="#f6d691" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 673 57 L 668 76" stroke="#263752" stroke-width="1.5" stroke-linecap="round" />
+        <!-- Interactive spun-brass bicycle bell -->
+        <g id="bikeBell" role="button" tabindex="0" aria-label="Ring bike bell (B)">
+          <title>Ring bell (B)</title>
+          <circle cx="588" cy="36" r="30" fill="transparent" />
+          <g id="bikeBellWaves" aria-hidden="true">
+            <path d="M 569 19 Q 590 7 611 19" stroke="#176e7b" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 562 12 Q 590 -3 618 12" stroke="#f6d691" stroke-width="2" stroke-linecap="round" />
+          </g>
+          <!-- Bell mounting band -->
+          <rect x="583" y="45" width="14" height="14" rx="4" fill="#263752" />
+          <!-- Thumb striker lever -->
+          <g id="bikeBellStriker">
+            <path d="M 573 41 L 557 46" stroke="#263752" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 573 41 L 557 46" stroke="#e4b761" stroke-width="2" stroke-linecap="round" />
+            <circle cx="555" cy="46.5" r="3.8" fill="#f6d691" stroke="#263752" stroke-width="1.8" />
+          </g>
+          <!-- Spun-brass bell base and dome -->
+          <ellipse cx="590" cy="44" rx="18" ry="5.5" fill="#bf8d3c" stroke="#263752" stroke-width="2" />
+          <path class="bellDome" d="M 572 44 C 572 22, 608 22, 608 44 Z" fill="#f6d691" stroke="#263752" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M 578 39 C 580 30, 586 27, 592 27" stroke="#fcf4e5" stroke-width="2.4" stroke-linecap="round" opacity="0.88" />
+          <circle cx="590" cy="24" r="2.6" fill="#dfb05c" stroke="#263752" stroke-width="1.6" />
+        </g>
+      </svg>
+    </div>
     <div id="nav">
       <div class="card">
+        <button id="brake" title="Hold to brake">Brake</button>
         <button id="reverse" title="Reverse direction" aria-label="Reverse direction">↶</button
         ><button id="prev" title="Step back" aria-label="Step back">−</button>
         <button id="walk">▶ &nbsp; Walk</button
+        ><button id="bike" aria-pressed="false" title="Bike Cambridge (W/S pedal and brake, Shift sprint, A/D steer, B bell)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5.5" cy="16.5" r="3.5" />
+            <circle cx="18.5" cy="16.5" r="3.5" />
+            <path d="M5.5 16.5L10 9.5h5l3.5 7M10 9.5l2.5 7M9 6.5h3M15 6.5h2.5l1 3" />
+          </svg>Bike</button
         ><button id="next" title="Step ahead" aria-label="Step ahead">+</button
         ><button id="center" title="Look ahead" aria-label="Look ahead">◎</button>
         <button id="faster">Faster · 1×</button>
+        <span id="bikeSpeed" aria-live="off" hidden>0 mph</span>
+        <button id="pedal" title="Hold to pedal, release to coast">Pedal</button>
       </div>
     </div>
     <div id="junction">
