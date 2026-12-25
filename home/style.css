@@ -195,8 +195,10 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 #poster{position:relative}
 #poster:after{content:'▶  Watch the film  ·  1:24';position:absolute;bottom:9%;left:50%;transform:translateX(-50%);background:var(--teal);color:white;padding:14px 22px;border-radius:10px;white-space:nowrap}
 .projects img[alt^="Kendall"]{aspect-ratio:1.6}
-@media(max-width:740px){nav a:not(.discord){display:none}nav .discord{font-size:14px;padding:9px 11px}.skyline strong{top:12px;left:12px;font-size:15px}.skyline img{height:clamp(310px,75vw,430px)}}
-@media(max-width:405px){nav .discord{font-size:13px;padding:9px 7px}.brand{font-size:13px}.brand img{width:32px;height:32px}.actions{gap:10px}.actions .go,#play{font-size:14px}.actions .go{padding:11px 10px}#play small{display:none}}
+@media(min-width:431px){nav .discord span{display:inline}}
+@media(max-width:345px){header .brand img{display:none}}
+@media(max-width:740px){nav a:first-child{display:none}nav{gap:10px;white-space:nowrap}nav .github{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px}nav .discord{font-size:14px;padding:9px 11px}.skyline strong{top:12px;left:12px;font-size:15px}.skyline img{height:clamp(310px,75vw,430px)}}
+@media(max-width:405px){nav{gap:6px;font-size:13px}nav .discord{font-size:13px;padding:9px 7px}.brand{font-size:13px}.brand img{width:32px;height:32px}.actions{gap:10px}.actions .go,#play{font-size:14px}.actions .go{padding:11px 10px}#play small{display:none}}
 
 @media(max-width:480px){.titlecard:after{left:-17vw;width:40vw}.actions{gap:14px}.opening .actions .go,#play{white-space:nowrap;font-size:14px}.opening .actions .go{padding:10px 12px}#play small{display:none}#play i{width:28px;height:28px}}
 @media(max-width:360px){.opening .actions{gap:9px}.opening .actions .go,#play{font-size:13px}#play{gap:5px}.opening .actions .go{padding:10px 9px}}
