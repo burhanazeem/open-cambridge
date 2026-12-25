@@ -7,7 +7,7 @@ import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish, trialTextures } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
-import { afterRain } from "./rain.js";
+import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather } from "./live-weather.js";
 import { streetscape } from "./intersection.js";
@@ -53,6 +53,7 @@ let renderer,
   lighting,
   liveLook,
   stopWeather,
+  drops,
   evening,
   skybox,
   mats,
@@ -672,12 +673,15 @@ function draw() {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
-  if (!state.plain && (liveLook?.name ?? state.light) === "rain") {
-    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox);
-    evening.beforeDraw(cam);
-  } else if (evening) {
+  const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
+  const glow = wet || liveLook?.nightFactor > 0;
+  if (evening && (!glow || evening.wet !== wet)) {
     evening.dispose();
     evening = null;
+  }
+  if (glow) {
+    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, wet);
+    evening.beforeDraw(cam);
   }
   renderer.render(city, cam);
   if (!state.auto || !lastUI || performance.now() - lastUI > 140) {
@@ -780,6 +784,24 @@ function roam(dir, feet) {
   if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
   dirty = true;
 }
+let weatherElapsed = 0;
+function animateWeather(dt) {
+  const wind = liveLook.wind;
+  const drifting = lighting.drift(wind, dt);
+  if (!drops && !drifting) return false;
+  if (drops) {
+    const u = drops.material.uniforms;
+    u.time.value += dt;
+    u.drift.value.x += wind[0] * dt;
+    u.drift.value.y += wind[1] * dt;
+  }
+  // Follow every navigation frame. At rest reuse the mirror, shadows and HUD.
+  weatherElapsed += dt;
+  const interval = drops ? 1 / 30 : 1 / 8;
+  if (!dirty && weatherElapsed < interval) return false;
+  weatherElapsed = dirty ? 0 : weatherElapsed % interval;
+  return true;
+}
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
   if(placeBusy){requestAnimationFrame(frame);return}
@@ -812,7 +834,9 @@ function frame() {
     if (n || busCount) dirty = true;
     busCount = n;
   }
+  const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
+  else if (weatherFrame) renderer.render(city, cam);
   requestAnimationFrame(frame);
 }
 function closeDetails() {
@@ -869,6 +893,20 @@ function targetPos(x, y, name) {
   }
   return winner && winner.dist < Math.max(250, defaultPos.dist * 2) ? winner : defaultPos;
 }
+function syncPrecipitation(kind) {
+  if (drops && drops.name !== kind) {
+    dispose(drops);
+    cam.layers.disable(1);
+    drops = null;
+  }
+  if (kind && !drops) {
+    drops = precipitation(kind);
+    // Keep falling particles out of the pavement mirror.
+    drops.layers.set(1);
+    cam.layers.enable(1);
+    city.add(drops);
+  }
+}
 function applyLighting() {
   renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
   if (trees) {
@@ -884,9 +922,11 @@ function syncLighting() {
   if (chip.hidden) {
     stopWeather?.();
     stopWeather = liveLook = null;
+    syncPrecipitation(null);
   } else if (!stopWeather) {
     stopWeather = watchLiveWeather((look, status, source) => {
       liveLook = look;
+      syncPrecipitation(look.precipitation);
       $("liveConditions").textContent = status;
       chip.title = source ?? "Cambridge solar time";
       applyLighting();

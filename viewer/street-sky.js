@@ -60,3 +60,48 @@ vec3 streetSkyDepth(vec3 dir,vec3 sunDir,vec3 high,vec3 low,vec3 halo,float mist
  return max(col,vec3(0.0));
 }
 `;
+
+// Live dome only. Reuse the daylight noise, with one moving field for both
+// coverage and shading. Keep the star coordinates fixed in world space.
+export const liveSkyGLSL = `
+varying vec3 ray;
+uniform vec3 towardSun, high, low, halo;
+uniform float cloudBias, nightFactor, mist, dusk;
+uniform vec2 cloudShift;
+uniform bool lite;
+${streetSkyGLSL}
+void main(){
+  vec3 dir = normalize(ray);
+  float h = max(0.,dir.y);
+  float g = max(0.,dot(dir,towardSun));
+  float daylight = 1. - nightFactor;
+  float sun = daylight * (1. - smoothstep(.08,.47,cloudBias)) * (1. - dusk);
+  vec3 sky = mix(low,high,sqrt(h));
+  vec2 uv = dir.xz / (h + .18) - cloudShift;
+  float n = 0.;
+  if (cloudBias > -.5) n = lite ? oc_noise(uv*1.1) : oc_cloudDensity(uv);
+  float cover = smoothstep(.40,.64,n + cloudBias) * smoothstep(.015,.16,h);
+  float edge = smoothstep(.03,.24,n + cloudBias - .40);
+  vec3 shade = mix(high,low,.58)*.76;
+  vec3 lit = mix(low,vec3(1.),(.46 - .24*dusk)*daylight);
+  vec3 cloud = mix(shade,lit,smoothstep(.32,.84,n));
+  cloud += halo * sun * pow(g,5.) * (.36 - .24*edge);
+  sky = mix(sky,cloud,cover * .94);
+  sky += sun * halo * ((.35 + mist*.21)*pow(g,4.) + 1.3*pow(g,90.)) * (1. - .82*cover);
+  sky += sun * (1.-cover) * vec3(1.,.9,.63) * smoothstep(.99990,.99997,g);
+
+  if (nightFactor > 0. && cloudBias < .45) {
+    vec2 grid = dir.xz * (96. / (1. + h));
+    float seed = oc_hash(floor(grid));
+    vec2 point = fract(grid) - .2 - .6*fract(seed*vec2(73.,289.));
+    float radius = clamp(length(fwidth(grid)),.025,.22);
+    float star = 1. - smoothstep(.12*radius,.85*radius,length(point));
+    float light = smoothstep(.946,1.,seed) * smoothstep(.13,.5,h) * (1. - cover);
+    sky += vec3(.64,.77,1.) * star * light * nightFactor * .65;
+  }
+  gl_FragColor = vec4(sky,1.);
+  #include <colorspace_fragment>
+  // Break up wide gradient bands without a separate noise texture.
+  gl_FragColor.rgb += (fract(dot(gl_FragCoord.xy,vec2(.75488,.56984))) - .5) / 255.;
+}
+`;

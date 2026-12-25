@@ -1,6 +1,6 @@
 // Art direction for Illustrated mode. Offsets use local feet (east, up, south).
 // The static presets are visual comparisons. Live Cambridge supplies its own offset.
-import { streetSkyGLSL } from "./street-sky.js";
+import { liveSkyGLSL, streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
 
 const looks = {
@@ -98,6 +98,9 @@ function skyMaterial(texture) {
   return new T.ShaderMaterial({
     uniforms: {
       clouds: { value: texture },
+      cloudBias: { value: 0 },
+      cloudShift: { value: new T.Vector2() },
+      nightFactor: { value: 0 },
       towardSun: { value: new T.Vector3() },
       dusk: { value: 0 },
       lite: { value: false },
@@ -148,14 +151,27 @@ export function createLighting(sun, fill, dome, fog, background) {
   const defaultBackground = background?.clone();
   const daylight = dome.material;
   const tinted = skyMaterial(daylight.map);
+  const u = tinted.uniforms;
+  const liveDome = new T.ShaderMaterial({
+    uniforms: u, vertexShader: tinted.vertexShader, fragmentShader: liveSkyGLSL,
+    side: T.BackSide, depthWrite: false,
+  });
+  const midnight = new T.Color();
   let look = looks.day;
   return {
-    windowSky: tinted.uniforms,
+    windowSky: u,
+    drift(wind, dt) {
+      // Project wind in metres per second onto an illustrated 800 m cloud deck.
+      if (dome.material !== liveDome || u.cloudBias.value === -0.5 || !(wind[0] || wind[1])) return false;
+      u.cloudShift.value.x += wind[0] * dt / 800;
+      u.cloudShift.value.y += wind[1] * dt / 800;
+      return true;
+    },
     set(name, plain, compact = false, live) {
       const current = name === "live" && !plain ? live : null;
       const preset = current?.name ?? (plain || name === "live" ? "day" : lightName(name));
       look = looks[preset];
-      // The textured daytime sky has no movable halo. Use the shared shader for live days.
+      // Keep the static colors and offsets immutable across live updates.
       if (current) look = { ...look, offset: current.offset };
       // Keep the sky on phones while saving the cost of a shadow pass.
       const mobile = compact ? look.mobile : undefined;
@@ -169,14 +185,27 @@ export function createLighting(sun, fill, dome, fog, background) {
       fill.intensity = mobile?.fill ?? look.fill;
       fog.color.setHex(look.haze);
       dome.visible = !plain;
-      dome.material = look === looks.day ? daylight : tinted;
-      {
-        const u = tinted.uniforms;
-        u.lite.value = compact;
-        u.dusk.value = preset === "rain" ? 1 : 0;
-        u.mist.value = look.mist ?? 0;
-        u.towardSun.value.fromArray(look.offset).normalize();
-        for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key] ?? (key === "high" ? 0x86b8e2 : look.haze));
+      dome.material = current ? liveDome : look === looks.day ? daylight : tinted;
+      u.cloudBias.value = current?.cloudBias ?? 0;
+      u.nightFactor.value = current?.nightFactor ?? 0;
+      if (!current) u.cloudShift.value.set(0, 0);
+      u.lite.value = compact;
+      u.dusk.value = preset === "rain" ? 1 : 0;
+      u.mist.value = look.mist ?? 0;
+      u.towardSun.value.fromArray(look.offset).normalize();
+      for (const key of ["high", "low", "halo"]) u[key].value.setHex(look[key] ?? (key === "high" ? 0x86b8e2 : look.haze));
+      if (current && preset !== "rain") {
+        sun.intensity *= 1 - .78 * T.MathUtils.smoothstep(u.cloudBias.value, .08, .47);
+      }
+      const night = u.nightFactor.value;
+      if (night) {
+        u.high.value.lerp(midnight.setHex(0x101634), night);
+        u.low.value.lerp(midnight.setHex(0x49557b), night);
+        fog.color.lerp(midnight.setHex(0x394365), night);
+        fill.color.lerp(midnight.setHex(0x677bb0), night);
+        fill.groundColor.lerp(midnight.setHex(0x484257), night);
+        sun.intensity *= 1 - .86 * night;
+        fill.intensity = T.MathUtils.lerp(fill.intensity, 1.05, night);
       }
       return sun.castShadow;
     },
@@ -188,6 +217,7 @@ export function createLighting(sun, fill, dome, fog, background) {
       // The canopy cards carry their own shading in the vertex colors.
       for (const mesh of group.children) {
         mesh.material.color.setHex(look.foliage);
+        if (u.nightFactor.value) mesh.material.color.lerp(midnight.setHex(0x414576), u.nightFactor.value);
         mesh.material.userData?.crownSun?.fromArray(look.offset).normalize();
       }
     },

@@ -60,6 +60,7 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 test("NWS uses current weather and cloud layers, ignoring old rain accumulations", () => {
   assert.deepEqual(parseNWS(observation("Clear", { precipitationLastHour: { value: 1 } })), {
     source: "NWS KBOS", temperatureF: 34, summary: "Clear", wet: false, overcast: false,
+    cloudCover: 0, precipitation: null, wind: [0, 0],
   });
   assert.equal(parseNWS(observation("Cloudy", { cloudLayers: [{ amount: "BKN" }] })).overcast, true);
   assert.equal(parseNWS(observation("Overcast", { temperature: { value: null } })).temperatureF, null);
@@ -74,6 +75,7 @@ test("NWS uses current weather and cloud layers, ignoring old rain accumulations
 test("Open-Meteo maps WMO groups, cloud cover, temperature and precipitation", () => {
   assert.deepEqual(parseOpenMeteo(forecast(2, { cloud_cover: 80 })), {
     source: "Open-Meteo", temperatureF: 23, summary: "Partly cloudy", overcast: true, wet: false,
+    cloudCover: 80, precipitation: null, wind: [0, 0],
   });
   for (const code of [51, 57, 61, 67, 73, 77, 80, 85, 95, 99]) assert.ok(parseOpenMeteo(forecast(code)).wet);
   assert.ok(parseOpenMeteo(forecast(2, { precipitation: 0.2 })).wet);
@@ -101,6 +103,7 @@ test("The first valid response wins, with Open-Meteo only after KBOS failure", a
       assert.equal(result.source, "Open-Meteo");
       assert.equal(calls.length, 2);
       assert.match(calls[1], /^https:\/\/api\.open-meteo\.com\/v1\/forecast\?latitude=42\.3736&longitude=-71\.1097&/);
+      assert.match(calls[1], /wind_speed_10m,wind_direction_10m/);
       assert.equal(result.summary, "Rain");
     }
   }
@@ -195,4 +198,81 @@ test("Live daylight and rain share the light, sky and tree vector, then restore 
   assert.equal(dome.material.uniforms.dusk.value, 0);
   lighting.set("day", false);
   assert.equal(dome.material, daylight);
+});
+
+test("Cloud cover follows the highest KBOS layer and bounded Open-Meteo percentages", () => {
+  for (const [amount, expected] of [["CLR", 0], ["FEW", 19], ["SCT", 44], ["BKN", 75], ["OVC", 100]]) {
+    const weather = parseNWS(observation("Fair", { cloudLayers: [{ amount }, { amount: "CLR" }] }));
+    assert.equal(weather.cloudCover, expected);
+    assert.equal(resolveLiveLook({ elevation: 25, azimuth: 180 }, weather).cloudBias, expected / 100 - .5);
+  }
+  for (const [value, expected] of [[-1, 0], [null, 44], [62, 62], [110, 100]]) {
+    assert.equal(parseOpenMeteo(forecast(2, { cloud_cover: value })).cloudCover, expected);
+  }
+  assert.equal(resolveLiveLook(sunAt("2026-06-21T16:46Z"), null).cloudBias, 0);
+});
+
+test("Snow showers, rain and dry observations select distinct particles from both sources", () => {
+  for (const [kind, summaries, codes] of [
+    ["snow", ["Snow Showers", "Light Snow", "Flurries"], [71, 73, 75, 77, 85, 86]],
+    ["rain", ["Rain", "Freezing Drizzle", "Showers"], [51, 56, 61, 65, 67, 80, 82, 95]],
+    [null, ["Clear", "Fog", "Overcast"], [0, 2, 3, 45, 48]],
+  ]) {
+    for (const summary of summaries) assert.equal(parseNWS(observation(summary)).precipitation, kind);
+    for (const code of codes) assert.equal(parseOpenMeteo(forecast(code)).precipitation, kind);
+  }
+  const flakes = parseNWS(observation("Cloudy", { presentWeather: [{ weather: "snow" }] }));
+  assert.equal(resolveLiveLook(sunAt("2026-12-21T16:43Z"), flakes).precipitation, "snow");
+  assert.equal(parseOpenMeteo(forecast(2, { precipitation: .1 })).precipitation, "rain");
+});
+
+test("Cloud drift goes downwind, integrates elapsed time and survives observation refresh", () => {
+  const west = parseNWS(observation("Partly Cloudy", {
+    windSpeed: { value: 18, unitCode: "wmoUnit:km_h-1" }, windDirection: { value: 270 },
+  }));
+  const north = parseOpenMeteo(forecast(2, { wind_speed_10m: 36, wind_direction_10m: 0 }));
+  near(west.wind[0], 5, 1e-8);
+  near(north.wind[1], 10, 1e-8);
+  assert.deepEqual(parseOpenMeteo(forecast(2, { wind_speed_10m: 36 })).wind, [0, 0]);
+  const lighting = createLighting(new T.DirectionalLight(), new T.HemisphereLight(), new T.Mesh(), new T.FogExp2());
+  const shift = lighting.windowSky.cloudShift.value;
+  for (const weather of [west, north]) {
+    const look = resolveLiveLook(sunAt("2026-06-21T16:46Z"), weather);
+    lighting.set("live", false, false, look);
+    for (let i = 0; i < 60; i++) assert.ok(lighting.drift(look.wind, 1 / 60));
+  }
+  near(shift.x, 5 / 800, 1e-8);
+  near(shift.y, 10 / 800, 1e-8);
+  assert.equal(lighting.drift([0, 0], 1), false);
+});
+
+test("Stars fade in below -6 degrees and all six static looks reset live uniforms", () => {
+  const at = elevation => resolveLiveLook({ elevation, azimuth: 280 }, { cloudCover: 30 });
+  for (const [angle, factor] of [[1, 0], [-6, 0], [-9, .5], [-12, 1], [-30, 1]]) {
+    assert.equal(at(angle).nightFactor, factor);
+  }
+  const dome = new T.Mesh();
+  const lighting = createLighting(new T.DirectionalLight(), new T.HemisphereLight(), dome, new T.FogExp2());
+  const u = lighting.windowSky;
+  const tree = new T.Mesh();
+  const trees = new T.Group().add(tree);
+  for (const name of ["springAfterRain", "blueHourEmber", "morning", "day", "golden", "rain"]) {
+    for (const compact of [false, true]) {
+      lighting.set("live", false, compact, at(-16));
+      lighting.tintTrees(trees);
+      assert.equal(tree.material.color.getHex(), 0x414576);
+      assert.equal(u.high.value.getHex(), 0x101634);
+      assert.equal(u.nightFactor.value, 1);
+      assert.ok(lighting.drift([1, 2], 1));
+      const live = dome.material;
+      lighting.set(name, false, compact, at(-16));
+      assert.notEqual(dome.material, live);
+      lighting.tintTrees(trees);
+      assert.notEqual(tree.material.color.getHex(), 0x414576);
+      assert.equal(lighting.drift([1, 2], 1), false);
+      assert.deepEqual(u.cloudShift.value.toArray(), [0, 0]);
+      assert.equal(u.cloudBias.value, 0);
+      assert.equal(u.nightFactor.value, 0);
+    }
+  }
 });

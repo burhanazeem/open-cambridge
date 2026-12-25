@@ -157,10 +157,10 @@ function lampGlow(positions, height) {
   return new T.Points(geometry, material);
 }
 
-export function afterRain(city, renderer, ground, buildings, mats, dome) {
+export function afterRain(city, renderer, ground, buildings, mats, dome, wet = true) {
   const size = new T.Vector2(),
-    target = new T.WebGLRenderTarget(1, 1);
-  const mirror = new T.PerspectiveCamera(),
+    target = wet ? new T.WebGLRenderTarget(1, 1) : null;
+  const mirror = wet ? new T.PerspectiveCamera() : null,
     dir = new T.Vector3();
   const originals = new Map(),
     materials = new Map();
@@ -171,7 +171,7 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
     mesh.material = materials.get(base);
   }
   const surfaces = [];
-  for (const mesh of ground.children) {
+  for (const mesh of wet ? ground.children : []) {
     if (mesh.name !== "Street lights") surfaces.push(mesh);
     const walk = mesh.material === mats.walk.mat;
     if (walk || mesh.material === mats.pave.mat)
@@ -188,13 +188,19 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
   // Only the nearest fixtures light the surrounding meshes. All lamp heads
   // get a soft halo in the same position as the corresponding light source.
   const lights = Array.from(
-    { length: Math.min(heads.length, 4) },
+    { length: wet ? Math.min(heads.length, 4) : 0 },
     () => new T.PointLight(0xffb260, 0, 77, 2),
   );
   city.add(glow, ...lights);
   return {
+    wet,
     beforeDraw(camera) {
       renderer.getDrawingBufferSize(size);
+      // Dry nights need only the warm panes and one batch of lamp halos.
+      if (!wet) {
+        height.value = size.y;
+        return;
+      }
       const scale = Math.min(0.5, 760 / Math.max(size.x, size.y));
       target.setSize(Math.max(1, Math.round(size.x * scale)), Math.max(1, Math.round(size.y * scale)));
       const ordered = heads
@@ -227,7 +233,56 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
       city.remove(glow, ...lights);
       glow.geometry.dispose();
       glow.material.dispose();
-      target.dispose();
+      target?.dispose();
     },
   };
+}
+
+// One static buffer. Wrap the world-space field around the eye, so moving down
+// the street gives parallax without streaming positions from the CPU.
+export function precipitation(kind) {
+  const snow = kind === "snow";
+  const seeds = new Float32Array(400 * 3);
+  for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.BufferAttribute(seeds, 3));
+  const material = new T.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: {
+      time: { value: 0 }, drift: { value: new T.Vector2() }, snow: { value: snow },
+    },
+    vertexShader: `
+      uniform float time;
+      uniform vec2 drift;
+      uniform bool snow;
+      varying float opacity;
+      void main(){
+        float seed = position.x;
+        vec3 p = position * 46.;
+        p.xz += drift;
+        p.y -= time * (snow ? 3.2 : 29.) * (.75 + .5*seed);
+        if (snow) p.x += .68*sin(time*1.45 + seed*64.);
+        p = mod(p - cameraPosition + 23.,46.) - 23.;
+        float dist = length(p);
+        opacity = smoothstep(1.,4.,dist) * (1.-smoothstep(16.,23.,dist));
+        opacity *= smoothstep(0.,1.,p.y + cameraPosition.y) * (.55 + .45*seed);
+        gl_Position = projectionMatrix * vec4(mat3(viewMatrix)*p,1.);
+        gl_PointSize = clamp((snow ? 56. : 205.) / max(dist,1.),2.,snow ? 6. : 19.);
+      }`,
+    fragmentShader: `
+      uniform bool snow;
+      varying float opacity;
+      void main(){
+        vec2 p = gl_PointCoord - .5;
+        if (!snow) p.x = (p.x + .115*p.y)*7.;
+        float alpha = (1. - smoothstep(.10,.50,length(p))) * opacity;
+        gl_FragColor = snow ? vec4(.73,.79,.87,.78*alpha) : vec4(.49,.62,.75,.48*alpha);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const drops = new T.Points(geometry, material);
+  drops.frustumCulled = false;
+  drops.renderOrder = 10;
+  drops.name = kind;
+  return drops;
 }

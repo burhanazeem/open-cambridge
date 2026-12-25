@@ -46,25 +46,57 @@ export function resolveLiveLook({ elevation, azimuth, offset }, weather) {
 
   // Keep the illustrated halo just above the horizon at night, at the true bearing.
   if (elevation < 1 || !offset) offset = sunOffset(Math.max(elevation, 1), azimuth);
-  return { name, offset };
+  const twilight = Math.max(0, Math.min(1, (-6 - elevation) / 6));
+  const nightFactor = twilight * twilight * (3 - 2 * twilight);
+  const cloudBias = weather?.cloudCover == null ? 0 : weather.cloudCover / 100 - 0.5;
+  return {
+    name, offset, nightFactor, cloudBias,
+    wind: weather?.wind ?? [0, 0],
+    precipitation: weather?.precipitation ?? null,
+  };
 }
 
 const nws = "https://api.weather.gov/stations/KBOS/observations/latest";
 const meteo = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
-  "&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,is_day";
+  "&current=temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m";
 const fahrenheit = c => Number.isFinite(c) ? Math.round(c * 1.8 + 32) : null;
+
+// Wind bearings say where the wind comes from. Return downwind east/south
+// components in m/s. Open-Meteo and KBOS both default to km/h.
+function wind(speed, bearing, unit) {
+  if (!Number.isFinite(speed) || speed <= 0 || !Number.isFinite(bearing)) return [0, 0];
+  const mps = speed * (unit === "wmoUnit:m_s-1" ? 1 : unit === "wmoUnit:kt" ? 0.514444 : 1 / 3.6);
+  return [-Math.sin(bearing * rad) * mps, Math.cos(bearing * rad) * mps];
+}
+
+// Approximate oktas by the middle of each METAR band. Layers are cumulative.
+const cover = { CLR: 0, SKC: 0, FEW: 19, SCT: 44, BKN: 75, OVC: 100, VV: 100 };
+function nwsCover(layers, summary) {
+  if (/overcast|fog/i.test(summary)) return 100;
+  const reported = layers?.map(layer => cover[layer.amount]).filter(Number.isFinite);
+  if (reported?.length) return Math.max(...reported);
+  if (/mostly cloudy|^cloudy$/i.test(summary)) return 75;
+  if (/partly cloudy|partly sunny/i.test(summary)) return 44;
+  if (/mostly clear|mostly sunny|fair/i.test(summary)) return 19;
+  if (/clear|sunny/i.test(summary)) return 0;
+  return null;
+}
 
 export function parseNWS(data) {
   const p = data?.properties;
   const summary = p?.textDescription?.trim();
   if (!summary || /^(unknown|unavailable)$/i.test(summary)) return null;
-  const precipitation = /rain|drizzle|snow|shower|sleet|hail|ice pellets|thunderstorm/i;
   // A past hour accumulation can remain positive long after a shower ends.
-  const wet = precipitation.test(summary) ||
-    !!p.presentWeather?.some(w => precipitation.test(w.weather));
-  const overcast = /overcast|mostly cloudy|fog/i.test(summary) ||
-    !!p.cloudLayers?.some(layer => ["BKN", "OVC", "VV"].includes(layer.amount));
-  return { source: "NWS KBOS", temperatureF: fahrenheit(p.temperature?.value), summary, wet, overcast };
+  const conditions = [summary, ...(p.presentWeather ?? []).map(w => w.weather)].join(" ");
+  const precipitation = /snow|flurr/i.test(conditions) ? "snow"
+    : /rain|drizzle|shower|sleet|hail|ice pellets|thunderstorm/i.test(conditions) ? "rain" : null;
+  const wet = precipitation !== null;
+  const cloudCover = nwsCover(p.cloudLayers, summary) ?? (wet ? 95 : null);
+  return {
+    source: "NWS KBOS", temperatureF: fahrenheit(p.temperature?.value), summary, wet,
+    overcast: cloudCover >= 75, cloudCover, precipitation,
+    wind: wind(p.windSpeed?.value, p.windDirection?.value, p.windSpeed?.unitCode),
+  };
 }
 
 // WMO current weather groups used by Open-Meteo.
@@ -81,8 +113,15 @@ export function parseOpenMeteo(data) {
   if ([95, 96, 99].includes(code)) summary = "Thunderstorm";
   if (!summary) return null;
   const wet = code >= 51 || current.precipitation > 0;
-  const overcast = code >= 3 || current.cloud_cover >= 75;
-  return { source: "Open-Meteo", temperatureF: fahrenheit(current.temperature_2m), summary, wet, overcast };
+  const cloudCover = Number.isFinite(current.cloud_cover)
+    ? Math.max(0, Math.min(100, current.cloud_cover))
+    : [0, 19, 44][code] ?? 100;
+  return {
+    source: "Open-Meteo", temperatureF: fahrenheit(current.temperature_2m), summary, wet,
+    overcast: code >= 3 || cloudCover >= 75, cloudCover,
+    precipitation: wet ? (summary === "Snow" ? "snow" : "rain") : null,
+    wind: wind(current.wind_speed_10m, current.wind_direction_10m),
+  };
 }
 
 export async function fetchWeather(signal = new AbortController().signal, request = fetch) {
