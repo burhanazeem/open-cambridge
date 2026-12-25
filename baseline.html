@@ -144,6 +144,9 @@
       #suggest small {
         float: right;
       }
+      button.addressLink, button.addressLink:hover { all: unset; cursor: pointer; font-size: 12px; opacity: .75; text-decoration: underline dotted; text-underline-offset: 3px; }
+      button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+      #addressTip { position: fixed; inset: auto; margin: 0; padding: 8px 11px; border: 0; border-radius: 8px; background: #263752; color: white; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; box-shadow: 0 4px 16px #0004; }
       main {
         display: grid;
         grid-template-columns: 310px 1fr;
@@ -894,6 +897,7 @@ dialog{background:#fcf4e5}
             <button id="clear" style="padding: 2px 7px" aria-label="Clear selection" hidden>×</button>
           </div>
           <div id="parcel">12,920 parcel polygons</div>
+          <div id="lotAddresses"></div>
           <div id="record"></div>
           <p id="explain">
             Mapped boundaries come from the city’s September 2026 release. Building shapes and imagery
@@ -970,6 +974,9 @@ dialog{background:#fcf4e5}
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261225v" defer></script>
+    <script type="importmap">
+      { "imports": { "minisearch": "./viewer/minisearch.js" } }
+    </script>
+    <script src="viewer/baseline.js?v=20261225-square" defer></script>
   </body>
 </html>

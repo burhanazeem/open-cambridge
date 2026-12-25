@@ -3,10 +3,13 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "verify" / "buildings.json"
+sys.path.insert(0, str(ROOT))
+import addresses as master
 def sha(p):
     return hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
 
@@ -56,7 +59,8 @@ def build():
             if i in demo or (rec['building_id'],rec['loc_id'],rec['map_lot'])!=(t[i]['building_id'],t[i]['primary_loc_id'],t[i]['map_lot']):
                 raise ValueError(f"Recheck demo link at {i}")
             demo[i]=rec['demo_url']
-    inputs={path:sha(path) for path in [details,dates,models,notes,events,profiles,bridge]}
+    city, parcels = 'data/addresses.csv', 'data/cambridge-parcels-fy2027.csv'
+    inputs={path:sha(path) for path in [details,dates,models,notes,events,profiles,bridge,city,parcels]}
     cols=['row','building','street','address','parcel','map_lot','model_date','method','wall','flags','sources','demo']
     rows=[]
     for i,r in t.items():
@@ -76,7 +80,14 @@ def build():
         rows.append([i,a['building_id'],a['street'],a['address'],a['loc_id'],r['map_lot'],a['mesh_date'],
                      m.get(i,{}).get('method',''),a['wall_family'],sorted(flags),verified.get(i,[]),demo.get(i,'')])
     if len(rows)!=sum(a['feature_type']=='BLDG' for a in d.values()):raise ValueError("Missing footprint")
-    return dict(columns=cols,inputs=inputs,rows=rows,notes=notes_by_row)
+    linked,_,_=master.link(master.rows(ROOT/city), master.rows(ROOT/parcels))
+    lots={}
+    for label, loc, _building in linked:
+        lots.setdefault(loc, [])
+        if label not in lots[loc]: lots[loc].append(label)
+    used={row[4] for row in rows if row[4]}
+    city_addresses={loc:sorted(lots[loc]) for loc in sorted(used) if loc in lots}
+    return dict(columns=cols,inputs=inputs,rows=rows,notes=notes_by_row,addresses=city_addresses)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
