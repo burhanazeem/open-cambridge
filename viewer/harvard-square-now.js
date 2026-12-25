@@ -38,7 +38,7 @@ export function patch(group, plan, edge, h, color) {
 
 export function construction(group, k, plan, planters) {
   sites.forEach(({ edge, screen }, site) => {
-    patch(group, plan, edge, 0.42, 0xa99f90);
+    patch(group, plan, edge, 0.42, 0xb39a78);
     const turn = Math.sign(edge.reduce((sum, [u, v], i) => { const [p, q] = edge[(i + 1) % edge.length]; return sum + u * q - p * v; }, 0));
     edge.forEach((from, i) => {
       const a = plan(...from), b = plan(...edge[(i + 1) % edge.length]), length = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -56,6 +56,10 @@ export function construction(group, k, plan, planters) {
       }
     });
   });
+  // Waterproofing over the station, along the side nearest the Yard.
+  const strip = [[24, 13], [35, -5], [41, -17], [56, -26], [72, -45], [65, -46], [51, -32], [35, -21], [28, -7], [18.5, 10]];
+  patch(group, plan, strip, 0.45, 0xd2c8b4);
+  patch(group, plan, strip.map((q, i) => { const o = strip[strip.length - 1 - i]; return [q[0] + (o[0] - q[0]) * 0.16, q[1] + (o[1] - q[1]) * 0.16]; }), 0.48, 0x34383a);
   // Bare planter walls, stacked pavers and pipe behind the fence.
   for (const { edge } of planters) edge.forEach((q, i) => {
     const r = edge[(i + 1) % edge.length];

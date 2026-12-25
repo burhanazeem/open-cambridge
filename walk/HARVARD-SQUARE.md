@@ -16,6 +16,7 @@ Now:
 
 - [Cambridge Day, October 12, 2026](https://www.cambridgeday.com/2026/10/12/harvard-square-kiosk-purpose/), photograph by Nathan Metcalf: dark kiosk roof edge and sign, striped piers, green screening and orange barriers on the left, blue banners on the right, asphalt and brick in front, Lehman Hall behind. The exposure date is not stated.
 - [Cambridge Day, December 23, 2026](https://www.cambridgeday.com/2026/12/23/harvard-square-plaza-reopening-delayed/), photograph by Michael F. Fitzgerald, captioned November 2026: red letters lit at night, blue and green banners beside orange and white barriers. The story reports that the plaza will miss its 2026 completion date.
+- [Boston Globe, November 5, 2026](https://www.bostonglobe.com/2026/11/05/metro/harvard-square-kiosk/) (subscription), an October drone photograph by Danielle Parhizkaran: gray ribbed kiosk roof, bare earth on both sides of it, and a dark strip along the Yard side. Viewed small, so details are approximate.
 - [City of Cambridge, Fall/Winter 2025](https://www.cambridgema.gov/digital/stories/2025/thecambridgelifefallwinter2025/therebirthoftheharvardsquarekiosk): the restored kiosk, and the bank's red rooftop letters and clock.
 - [City project page](https://www.cambridgema.gov/Departments/publicworks/cityprojects/2021/harvardsquarekioskandplaza): work through the week of December 28, 2026, and an October 1, 2026 notice that the two large crosswalks' pavers would become asphalt until spring 2027. We found no photograph confirming the asphalt.
 - Google Street View, dated September 2026 and viewed December 25, 2026, was used only to check that the fences, barriers, rooftop sign and traffic direction look right. Nothing was measured or copied from it.
@@ -30,7 +31,7 @@ Buildings and plaza design:
 
 - Fence lines are estimated from two photographs and the weekly notices. They move as work proceeds.
 - The finished plaza in the car-free view follows the 2019 proposal, not an as-built survey.
-- No photograph shows the restored kiosk roof from above. Its dark color is taken from the roof edge.
+- We read the dark strip in the fenced area as station waterproofing, which the City's notices describe. The photograph does not say so.
 - The pavilion and the twin-globe lamps follow older photographs. Lamp positions come from the City's street light layer.
 - Heights are approximate. Those for rows 7110, 16730, 16749, 16756, 16757, 16758, 16975, 16990 and 16991 are estimates. Rows 16976 and 16977 keep a doubtful 159 ft footprint height.
 - The Abbot Building penthouse outline was set by hand from the elevations.

@@ -62,7 +62,7 @@ export const specHeight = spec => spec.floors.reduce((sum, f) => sum + f[0], 0) 
 // Colors for the atlas, which draws whole buildings in one color.
 const atlas = {
   16995: "e07a5f", 16996: "c65f48", 7611: "e3dccb", 16994: "b85a45", 16736: "a9b4a4", 16981: "efc9a4", 7213: "d65a43",
-  7110: "dcdad2", 16975: "cfcdc4", 16730: "cfcdc4", 16976: "dcdad2", 16977: "dcdad2", 945: "5b4c42", 932: "6f7060",
+  7110: "dcdad2", 16975: "cfcdc4", 16730: "cfcdc4", 16976: "dcdad2", 16977: "dcdad2", 945: "8b8e90", 932: "6f7060",
   16990: "d98a6f", 16991: "e39c80", 16749: "d98a6f", 16756: "e39c80", 16757: "c98570", 16758: "d98a6f",
 };
 const small = { 945: "357-1", 932: "999-878", 16976: "357-3", 16977: "357-11" };

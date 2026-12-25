@@ -407,7 +407,25 @@ function lathe(group, x, y, profile, color, row, sides = 24) {
   group.add(m);
 }
 
-// The kiosk: four pairs of brick and limestone piers under crossing vaults, dark bronze in the 2025 and 2026 photographs. Bay spacing and
+// Raised seams across the kiosk's gray metal roof.
+function ribs() {
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  [c.width, c.height] = [1024, 4];
+  g.fillStyle = "#85888a";
+  g.fillRect(0, 0, 1024, 4);
+  for (let x = 0; x < 1024; x += 32) {
+    g.fillStyle = "#5f6264";
+    g.fillRect(x, 0, 5, 4);
+    g.fillStyle = "#9da0a1";
+    g.fillRect(x + 5, 0, 3, 4);
+  }
+  const map = new T.CanvasTexture(c);
+  map.colorSpace = T.SRGBColorSpace;
+  map.anisotropy = 8;
+  return map;
+}
+
+// The kiosk: four pairs of brick and limestone piers under crossing vaults, dark at the edges and gray above in the 2025 and 2026 photographs. Bay spacing and
 // roof curves follow the detailed study in tour/harvard.mjs, converted from meters.
 function kiosk(group, k) {
   const row = KIOSK.row, M = 3.2808, ground = 0.4;
@@ -450,9 +468,9 @@ function kiosk(group, k) {
     for (let i = 0; i <= 5; i++) box(s * 5.46, 2.05, -2.1 + i * 0.84, 0.13, 1.6, 0.07, "#26282a");
   }
   // Roof. The long vault runs the length of the building and a short one crosses at the doors.
-  const roof = new T.Group(), bronze = new T.MeshLambertMaterial({ color: 0x4d423a, side: T.DoubleSide }), under = new T.MeshLambertMaterial({ color: 0xcdb892, side: T.DoubleSide });
+  const roof = new T.Group(), metal = new T.MeshLambertMaterial({ map: ribs(), side: T.DoubleSide }), under = new T.MeshLambertMaterial({ color: 0xcdb892, side: T.DoubleSide });
   const long = d => 3.6 - 0.55 * (d / 4.57) ** 2, cross = a => 3.85 - 0.8 * ((a - 0.45) / 1.45) ** 2;
-  for (const [lift, mat] of [[0, bronze], [-0.09, under]]) {
+  for (const [lift, mat] of [[0, metal], [-0.09, under]]) {
     const g = new T.PlaneGeometry(1, 1, 128, 40), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const a = p.getX(i) * 13.76, d = p.getY(i) * 9.4;
