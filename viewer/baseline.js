@@ -1155,8 +1155,16 @@ function bind() {
   };
   q.onkeydown = (e) => {
     if (e.key === "Enter") list.querySelector("button")?.click();
-    if (e.key === "Escape") list.hidden = true;
   };
+  // Classic script: load the shared helper without turning this file into a module.
+  import("./search-keys.mjs").then(({ bindSearchKeys }) => {
+    bindSearchKeys(q, list, {
+      close: () => {
+        list.hidden = true;
+      },
+      open: () => !list.hidden,
+    });
+  });
   document.addEventListener("pointerdown", (e) => {
     if (!e.target.closest("#searchBox")) list.hidden = true;
   });
