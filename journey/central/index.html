@@ -1,23 +1,44 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>Central Square · Open Cambridge</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel=icon href="data:,"><title>Central Square · Open Cambridge</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:#deded5;color:#193831}canvas{display:block;width:100vw;height:100dvh;cursor:grab}canvas:active{cursor:grabbing}header,footer{position:fixed;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;pointer-events:none;padding:12px}header{top:0;justify-content:space-between}footer{bottom:0}nav,section,details,button,a{pointer-events:auto}nav,section,details{padding:5px;background:#fffdf5f5;border-radius:21px;box-shadow:0 3px 18px #0c1f2730}button,a{border:none;border-radius:20px;padding:10px 13px;background:transparent;color:inherit;font:600 14px system-ui;cursor:pointer;text-decoration:none;display:inline-block}button:hover,a:hover{background:#e8e4da}button[aria-pressed=true]{background:#174e44;color:white}section{padding:5px 16px 5px 5px;font:22px Georgia;display:flex;align-items:center;gap:8px}#home{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px 0 8px}small{font:600 11px system-ui;letter-spacing:.08em}summary{cursor:pointer;padding:8px}details{max-height:62dvh;overflow:auto;position:absolute;bottom:72px;left:14px;max-width:min(370px,90vw);font-size:13px}p{margin:10px;line-height:1.5}body.clean header,body.clean details,body.clean footer nav button:not(#clean){display:none}body.clean footer{justify-content:end;opacity:.8}@media(max-width:700px){header{justify-content:center}button,a{font-size:13px;padding:10px 9px}section{font-size:18px}details{bottom:74px}footer{padding:10px 3px}}
+*{box-sizing:border-box}body{margin:0;font:500 15px Instrument,Arial,sans-serif;background:#deded5;color:#102750}canvas{display:block;width:100vw;height:100dvh;cursor:grab}canvas:active{cursor:grabbing}header,footer{position:fixed;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;pointer-events:none;padding:12px}header{top:0;justify-content:space-between}footer{bottom:0}nav,section,details,button,a{pointer-events:auto}nav,section,details{padding:5px;background:#fffaebf7;border-radius:27px;box-shadow:0 1px 2px #1027501f,0 6px 20px #10275029}button,a{border:none;border-radius:20px;padding:10px 13px;background:transparent;color:inherit;font:500 14px Instrument,Arial,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}button[aria-pressed=true]{background:#003da5;color:white}section{padding:5px 16px 5px 5px;font:inherit;display:flex;align-items:center;gap:8px}#home{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 12px 0 8px}small{font:600 11px system-ui;letter-spacing:.08em}summary{cursor:pointer;padding:8px}details{max-height:62dvh;overflow:auto;position:absolute;bottom:72px;left:14px;max-width:min(370px,90vw);font-size:13px}p{margin:10px;line-height:1.5}body.clean header,body.clean details,body.clean footer nav button:not(#clean){display:none}body.clean footer{justify-content:end;opacity:.8}@media(max-width:700px){header{justify-content:center}button,a{font-size:13px;padding:10px 9px}details{bottom:74px}footer{padding:10px 3px}}
 
-#divide{--handle-y:56%;position:fixed;inset:0;pointer-events:none;background:linear-gradient(to right,transparent calc(var(--cut) - 2px),#174e44 calc(var(--cut) - 2px),#174e44 calc(var(--cut) - 1px),ivory calc(var(--cut) - 1px),ivory calc(var(--cut) + 1px), #174e44 calc(var(--cut) + 1px),#174e44 calc(var(--cut) + 2px),transparent calc(var(--cut) + 2px))}
-#divide label{position:absolute;top:var(--handle-y);left:var(--cut);transform:translate(-50%,-50%);white-space:nowrap;background:#174e44;color:white;border-radius:25px;padding:10px;font:bold 13px system-ui}
+#divide{--handle-y:56%;position:fixed;inset:0;pointer-events:none;background:linear-gradient(to right,transparent calc(var(--cut) - 2px),#003da5 calc(var(--cut) - 2px),#003da5 calc(var(--cut) - 1px),ivory calc(var(--cut) - 1px),ivory calc(var(--cut) + 1px), #003da5 calc(var(--cut) + 1px),#003da5 calc(var(--cut) + 2px),transparent calc(var(--cut) + 2px))}
+#divide label{position:absolute;top:var(--handle-y);left:var(--cut);transform:translate(-50%,-50%);white-space:nowrap;background:#003da5;color:white;border-radius:25px;padding:10px;font:600 13px system-ui}
 #slide{position:absolute;left:calc(18% - 22px);top:calc(var(--handle-y) - 23px);margin:0;width:calc(64% + 44px);height:46px;opacity:0;pointer-events:none;touch-action:none;-webkit-appearance:none;appearance:none;background:none}#slide::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:46px;pointer-events:auto;cursor:ew-resize}#slide::-moz-range-thumb{width:44px;height:46px;border:0;pointer-events:auto;cursor:ew-resize}
 #divide:focus-within label{outline:3px solid gold}
 .clean #divide label,.clean #slide{display:none}
-@media(max-width:760px){header{justify-content:center}}
 @media(max-width:365px){#home{min-width:44px;padding:0 8px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(max-width:365px){header nav>*{padding-inline:5px}}
 
-:focus-visible{outline:3px solid #174e44;outline-offset:2px}
+@font-face{font-family:Instrument;src:url(../../home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Instrument;src:url(../../home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../../home/fonts/Unbounded-Bold.ttf);font-weight:700;font-display:swap}
+h1{margin:0;font:700 18px/1.15 Unbounded,Arial,sans-serif;letter-spacing:-.05em;color:#003da5;white-space:nowrap}
+section p{margin:1px 0 0;font-size:12px;line-height:1.25;color:#46587a}
+section div{padding-left:14px;border-left:1px solid #10275026}
+nav{display:flex;align-items:center}
+button,a{min-height:44px;line-height:24px;border-radius:22px;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background .15s,color .15s}
+#era{display:grid;grid-template-columns:repeat(3,1fr);background:#10275014;border-radius:22px;margin-right:4px}
+#era button{min-width:62px;text-align:center}
+#era button[aria-pressed=true]{font-weight:600}
+#walk{display:flex;align-items:center;margin-right:9px;position:relative;font-size:14px}
+#walk button{min-width:44px;font-size:17px;padding-inline:0}
+#walk::after{content:"";position:absolute;right:-5px;top:25%;width:1px;height:50%;background:#10275033}
+.clean #walk{display:none}
+button:active,a:active{background:#ffd857}button[aria-pressed=true]:active{background:#102750}
+@media(hover:hover) and (pointer:fine){button:not([aria-pressed=true]):not(:active):hover,a:not(:active):hover{background:#10275014}}
+@media(prefers-reduced-motion:reduce){button,a{transition:none}}
+header{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+@media(max-width:800px){header{justify-content:center}}
+@media(max-width:430px){h1{font-size:15px}section div{padding-left:10px}#home{padding:0 8px 0 6px}#era button{min-width:54px}footer nav>button{padding-inline:8px}}
+@media(max-width:365px){#home{min-width:44px;justify-content:center}h1{font-size:17px}#walk span{display:none}#walk button{min-width:38px}header nav>*,#era button{padding-inline:7px}#era{padding:0}#era button{min-width:48px}}
+:focus-visible{outline:3px solid #003da5;outline-offset:2px}
 canvas:focus-visible{outline:3px solid ivory;outline-offset:-4px}
-#status{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);padding:9px 14px;background:#174e44;color:white;border-radius:1rem;pointer-events:none;width:max-content;max-width:90vw;z-index:3}
+#status{position:fixed;bottom:calc(76px + max(12px,env(safe-area-inset-bottom)));left:50%;transform:translateX(-50%);padding:9px 14px;background:#003da5;color:white;border-radius:1rem;pointer-events:none;width:max-content;max-width:90vw;z-index:3}
 #status:empty{padding:0}
 </style>
 <canvas aria-describedby="keys" aria-label="Central Square, drag to look around" tabindex=0></canvas><p hidden id=keys>Focus the view to use arrow keys to look around, WASD to walk, T to change era and R to reset. Tab moves to the controls.</p><div role=status aria-live=polite id=status></div><div id=divide hidden><label for=slide>1916 ↔ Now</label><input id=slide type=range min=18 max=82 value=50 aria-label="Portion showing 1916" aria-valuemin=18 aria-valuemax=82 aria-valuenow=50 aria-valuetext="50% 1916, 50% now"></div>
-<header><section><a id=home href="../../"><img src="../../home/block.svg" alt="" width=28 height=28><span>Open Cambridge</span></a>Central Square</section><nav><button id=then>1916</button><button id=now>Now</button><button id=split aria-pressed=false>Split</button><a id="photo" href="https://historycambridge.org/Central-Square/Central%20Square%208.html" target=_blank rel=noopener aria-label="Real photo: postcard, about 1910, looking north from River Street. Bearings are approximate. Opens History Cambridge in a new tab.">Real photo ↗</a><button id=share>Share</button></nav></header>
+<header><section><a id=home href="../../"><img src="../../home/block.svg" alt="" width=28 height=28><span>Open Cambridge</span></a><div><h1>Central Square</h1><p>3D illustration</p></div></section><nav><div id=era role=group aria-label="View"><button id=then>1916</button><button id=now>Now</button><button id=split aria-pressed=false>Split</button></div><a id="photo" href="https://historycambridge.org/Central-Square/Central%20Square%208.html" target=_blank rel=noopener aria-label="Real photo: postcard, about 1910, looking north from River Street. Bearings are approximate. Opens History Cambridge in a new tab.">Real photo ↗</a><button id=share>Share</button></nav></header>
 <footer>
-<nav><button id=left aria-label="Walk left">←</button><button id=tower>Steeple</button><button id=turn>360°</button><button id=reset>Reset</button><button id=right aria-label="Walk right">→</button><button id=clean aria-pressed=false>Hide</button></nav></footer>
+<nav><div id=walk role=group aria-label="Walk"><button id=left aria-label="Walk left">←</button><span aria-hidden=true>Walk</span><button id=right aria-label="Walk right">→</button></div><button id=tower>Church</button><button id=turn>360°</button><button id=reset>Reset</button><button id=clean aria-pressed=false>Hide</button></nav></footer>
 <script defer src="view.js"></script></html>
