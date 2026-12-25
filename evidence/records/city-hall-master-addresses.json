@@ -1,0 +1,11 @@
+{
+  "place": "City Hall, Cambridge, MA (cambridge-2026-12-23, row 5030, building 517-38, map-lot 118-33, parcel F_762736_2959059)",
+  "period": "Master Addresses List rows updated 2026-12-21",
+  "claim": "Cambridge's Master Addresses List has one address on map-lot 118-33: 795 Massachusetts Ave, address_id 581, building_id 517-38.",
+  "source": "https://data.cambridgema.gov/resource/vup6-kpwv.json?address_id=581&$select=full_addr,maplot,building_id",
+  "credit": "City of Cambridge GIS Department, Master Addresses List",
+  "source_date": "2026-12-21",
+  "locator": "Dataset vup6-kpwv, query address_id 581. The returned row is full_addr 795 Massachusetts Ave, maplot 118-33, building_id 517-38. A maplot=118-33 query on the same dataset returns only this address.",
+  "checked": "2026-12-25",
+  "limits": "The same list has no row for 815 Massachusetts Ave. Assessing records list this lot as 815 Massachusetts Ave. This address list does not establish the number posted on the building."
+}
