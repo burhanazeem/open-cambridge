@@ -77,10 +77,14 @@ export function daylight(renderer,scene,world,{lite=false}={}){
  paint(addSky(T,dome,{lite}),0x8fadd0,0xc6d5e4,0xe6e2da)
  const floor=new T.Mesh(new T.CircleGeometry(290,32).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0x8a847a}))
  floor.position.y=-3;dome.add(floor)
- const pmrem=new T.PMREMGenerator(renderer)
- scene.environment=pmrem.fromScene(dome,0,.1,400).texture
+ // This texture lives on the GPU and must be rendered again after context loss.
+ function rebuildEnvironment(){
+  const pmrem=new T.PMREMGenerator(renderer)
+  try{scene.environment=pmrem.fromScene(dome,0,.1,400).texture}
+  finally{pmrem.dispose()}
+ }
+ rebuildEnvironment()
  scene.environmentIntensity=1
- pmrem.dispose()
  const sky=paint(addSky(T,scene,{lite}),0x3c7ccb,0x9cc3e8,0xd9e1e6)
  scene.fog=new T.FogExp2(0xc3d3e0,.0042)
  world.traverse(o=>{
@@ -91,5 +95,5 @@ export function daylight(renderer,scene,world,{lite=false}={}){
  })
  // The exposure only matters while this tone mapping is on, so the 1916 view is unaffected.
  renderer.toneMappingExposure=.92
- return {sun,sky,toneMapping:T.ACESFilmicToneMapping}
+ return {sun,sky,rebuildEnvironment,toneMapping:T.ACESFilmicToneMapping}
 }

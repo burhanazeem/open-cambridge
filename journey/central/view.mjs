@@ -32,7 +32,8 @@ addSky(T,past,{lite})
 const worlds={now:makeWorld(scenes.now,'now'),then:makeWorld(past,'then')}
 for(const k in worlds)worlds[k].userData={scene:scenes[k],shadowStale:true}
 const present=worlds.now.userData
-present.toneMapping=daylight(renderer,scenes.now,worlds.now,{lite}).toneMapping
+const lighting=daylight(renderer,scenes.now,worlds.now,{lite})
+present.toneMapping=lighting.toneMapping
 // The photos load the first time Now is on screen. Without them the walls and street keep their plain colors.
 let photos
 function loadPhotos(){
@@ -42,6 +43,12 @@ const ctrl=createViewController({era:'then',startT:4/7.75,segment:{a:{east:-4,no
 canvas.addEventListener('pointerdown',()=>canvas.focus({preventScroll:true}))
 ctrl.attach(canvas,canvas)
 let dirty=true,current,comparing=false
+// Three.js restores its renderer first. Recreate the cached lighting for both eras.
+canvas.addEventListener('webglcontextrestored',()=>{
+ lighting.rebuildEnvironment()
+ for(const world of Object.values(worlds))world.userData.shadowStale=true
+ dirty=true
+})
 function setSplit(on){
  comparing=on
  // Turning the split off also clears it from the address, so a reload does not bring it back.
@@ -117,7 +124,15 @@ el('share').onclick=async()=>{
  if(result==='manual')prompt('Copy link',url)
  notice(result)
 }
-function resize(){renderer.setPixelRatio(splitPixelRatio(devicePixelRatio,Math.min(innerWidth,innerHeight),comparing));renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();dirty=true}
+function resize(){
+ renderer.setPixelRatio(splitPixelRatio(devicePixelRatio,Math.min(innerWidth,innerHeight),comparing))
+ renderer.setSize(innerWidth,innerHeight,false)
+ // Match the drawing-buffer rounding used after a shadow pass, even with cached shadows.
+ renderer.setRenderTarget(null)
+ camera.aspect=innerWidth/innerHeight
+ camera.updateProjectionMatrix()
+ dirty=true
+}
 addEventListener('resize',resize);resize();ctrl.applyShareURL(location.href);refresh()
 addEventListener('hashchange',()=>{ctrl.stopCircle();ctrl.applyShareURL(location.href)})
 const cut=new URL(location.href).searchParams.get('split')
