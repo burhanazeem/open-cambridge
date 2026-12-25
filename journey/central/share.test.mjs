@@ -99,3 +99,15 @@ test('the page keeps a Share button wired to the link helpers', () => {
   assert.match(read('./index.html'), /<button id=share>Share<\/button>/)
   assert.match(read('./view.mjs'), /el\('share'\)\.onclick/)
 })
+
+test('the page links back to the Open Cambridge homepage', () => {
+  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8')
+  assert.match(html, /<a id=home href="\.\.\/\.\.\/">.*?Open Cambridge.*?<\/a>/)
+})
+
+test('the Steeple button turns the camera without closing the split', () => {
+  const view = readFileSync(new URL('./view.mjs', import.meta.url), 'utf8')
+  const handler = view.split('\n').find((line) => line.startsWith("el('tower').onclick"))
+  assert.match(handler, /ctrl\.setPose\(/)
+  assert.doesNotMatch(handler, /setSplit/)
+})

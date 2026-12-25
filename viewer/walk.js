@@ -22,6 +22,7 @@ import { alongPath, bearing, createWalls, look, rejoin } from "./roam.mjs";
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel } from "./houses.js";
+import { dispose } from "./dispose.js";
 import { greenery } from "./green.js";
 import { addPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -103,6 +104,7 @@ let anchor = [Infinity, Infinity],
   statusTimer,
   lastStreet = "",
   lastUI = 0,
+  pendingHUD = null,
   shownMap;
 const at = () => {
   const s = nav.sample(pos);
@@ -271,20 +273,6 @@ function setup() {
   }
   size();
   addEventListener("resize", size);
-}
-function dispose(group) {
-  if (!group) return;
-  city.remove(group);
-  let materials = new Set();
-  group.traverse((o) => {
-    if (o.isInstancedMesh) o.dispose();
-    o.geometry?.dispose();
-    if (o.material && !o.material.userData.shared) materials.add(o.material);
-  });
-  for (let m of materials) {
-    m.map?.dispose();
-    m.dispose();
-  }
 }
 function notice(s, lasting = 3800) {
   clearTimeout(statusTimer);
@@ -640,12 +628,22 @@ async function goPlace(place,onStreet=false,initial=false){
   }
 }
 
+// Keep the last sample so a short drag or key press gets a final HUD update
+// even when the scene no longer needs a frame.
+function refreshHUD(s) {
+  const now = performance.now();
+  if (lastUI && now - lastUI < 80) {
+    pendingHUD = s;
+    return;
+  }
+  updateHUD(s);
+  lastUI = now;
+  pendingHUD = null;
+}
 function draw() {
   if(localView){
     localView.render(state);
-    if(!lastUI||performance.now()-lastUI>120){
-      updateHUD(localView.sample());lastUI=performance.now();
-    }
+    refreshHUD(localView.sample());
     dirty=false;
     return;
   }
@@ -684,10 +682,7 @@ function draw() {
     evening.beforeDraw(cam);
   }
   renderer.render(city, cam);
-  if (!state.auto || !lastUI || performance.now() - lastUI > 140) {
-    updateHUD(s);
-    lastUI = performance.now();
-  }
+  refreshHUD(s);
   dirty = false;
 }
 let pendingTurn = null;
@@ -831,12 +826,15 @@ function frame() {
     if (buses.error && !busFailure) notice("Live buses unavailable. Retrying automatically.");
     busFailure = !!buses.error;
     if ((!n && !trainCount) || busFailure) $("trainTip").hidden = true;
-    if (n || busCount) dirty = true;
+    if (buses.changed) dirty = true;
     busCount = n;
   }
   const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
-  else if (weatherFrame) renderer.render(city, cam);
+  else {
+    if (pendingHUD) refreshHUD(pendingHUD);
+    if (weatherFrame) renderer.render(city, cam);
+  }
   requestAnimationFrame(frame);
 }
 function closeDetails() {
@@ -1248,6 +1246,10 @@ function pick(x, y) {
   closeDetails();
 }
 function controls() {
+  // Discrete actions should refresh on their first draw, even during motion.
+  const immediate = () => { lastUI = 0; };
+  addEventListener("click", immediate, true);
+  addEventListener("change", immediate, true);
   placeAddressTip();
   const q = $("search"),
     list = $("results");
@@ -1439,6 +1441,7 @@ function controls() {
   canvas.onpointerdown = (e) => {
     if (captured()) {
       if (e.button === 0) {
+        immediate();
         setWalk(false);
         pick(innerWidth / 2, innerHeight / 2);
         if (chosen) notice("Press Esc to use the building panel.");
@@ -1469,6 +1472,7 @@ function controls() {
   canvas.onpointerup = (e) => {
     if (pointer && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
+      immediate();
       const car = vehicleAt(e.clientX, e.clientY);
       if (car) showTrainCard(car, e.clientX, e.clientY);
       else {
