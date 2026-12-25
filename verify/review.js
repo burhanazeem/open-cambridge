@@ -46,7 +46,9 @@ function correction(r){
 // Searching GitHub is a separate, explicit action. Opening a card never queries GitHub.
 function related(r){
   const search=new URL("https://github.com/burhanazeem/open-cambridge/issues");
-  search.searchParams.set("q",'is:issue "Footprint row '+r.row+'" "Building dates CSV SHA-256 '+digest+'"');
+  // Handwritten reports may say "row 14586" or "Footprint 14508" and omit the digest.
+  // Keep the snapshot on the card so readers can check which edition a result refers to.
+  search.searchParams.set("q",'is:issue ("row '+r.row+'" OR "Footprint '+r.row+'")');
   return search.href;
 }
 function brief(r){

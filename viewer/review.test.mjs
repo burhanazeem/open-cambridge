@@ -113,7 +113,7 @@ function relatedLink(card) {
   return cardLinks(card).find((a) => a.textContent === "Find related issues ↗");
 }
 
-test("related-issue searches differ by row and include the snapshot", async () => {
+test("related-issue searches differ by row and leave the snapshot visible on the card", async () => {
   const first = await openIndex("?q=%2314508");
   const second = await openIndex("?q=%236156");
   assert.equal(first.ids.results.children.length, 1);
@@ -126,15 +126,27 @@ test("related-issue searches differ by row and include the snapshot", async () =
     const url = new URL(link.href);
     assert.equal(url.origin + url.pathname, "https://github.com/burhanazeem/open-cambridge/issues");
     const q = url.searchParams.get("q");
-    assert.match(q, /\bis:issue\b/);
-    assert.doesNotMatch(q, /\bis:open\b/);
-    assert.match(q, new RegExp('"Footprint row ' + row + '"'));
-    assert.match(q, new RegExp('"Building dates CSV SHA-256 ' + digest + '"'));
+    assert.equal(q, 'is:issue ("row ' + row + '" OR "Footprint ' + row + '")');
     assert.equal(link.target, "_blank");
     assert.match(link.rel, /noopener/);
   }
   assert.match(textOf(first.ids.results.children[0]), new RegExp("Snapshot · Building dates CSV SHA-256 " + digest));
   assert.match(textOf(second.ids.results.children[0]), new RegExp("Snapshot · Building dates CSV SHA-256 " + digest));
+});
+
+test("searches cover the wording of handwritten reports as well as the correction form", async () => {
+  for (const [row, phrase] of [
+    [14508, "Footprint 14508"], // #25
+    [14586, "row 14586"], // #51
+    [11919, "row 11919"], // #38
+    [3633, "row 3633"], // #48
+  ]) {
+    const { ids } = await openIndex("?q=%23" + row);
+    const url = new URL(relatedLink(ids.results.children[0]).href);
+    const query = url.searchParams.get("q");
+    assert.ok(query.includes('"' + phrase + '"'));
+    assert.ok(!query.includes(digest));
+  }
 });
 
 test("opening a building never queries GitHub and leaves the private draft intact", async () => {
