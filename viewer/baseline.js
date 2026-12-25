@@ -183,6 +183,93 @@ function busText() {
   list.replaceChildren(...(r ? busLayer.routeSummary(r) : []).map(t => Object.assign(document.createElement("li"), { textContent: t })));
   list.hidden = !r;
 }
+// Local places (viewer/storefronts.js). ?at=2026-12-28T13:00 previews another time.
+let shopLayer, shopModule, shopLoading, shopTick;
+let shopRequest = 0;
+function closeShopCard() {
+  $("shopCard").hidden = true;
+  if (shopLayer) shopLayer.state.selected = null;
+}
+const shopGroup = () => document.querySelector("#shopKey [data-shops][aria-pressed=true]")?.dataset.shops || "all";
+const shopOpenOnly = () => $("shopsOpen").getAttribute("aria-pressed") === "true";
+function setShopFilter(group, openOnly) {
+  document.querySelectorAll("#shopKey [data-shops]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.shops === group)));
+  $("shopsOpen").setAttribute("aria-pressed", String(openOnly));
+}
+function changeShopFilter(group, openOnly) {
+  setShopFilter(group, openOnly);
+  if (shopLayer) Object.assign(shopLayer.state, { group, openOnly });
+  closeShopCard();
+  shopText();
+  paint();
+  share();
+}
+function shopText() {
+  if (!shopLayer) return;
+  const count = shopLayer.counts(), when = shopModule.cambridgeTime(shopLayer.now()), day = shopModule.holiday(when);
+  const { group, openOnly, date } = shopLayer.state;
+  $("shopDetail").textContent = openOnly ? count.open + " open by their listed hours"
+    : count.total + " places, " + count.open + " open now";
+  const notes = [];
+  if (day?.major) notes.push("Few places list their " + day.name + " hours, so most show no status.");
+  if (date) notes.push("Preview for " + shopModule.DAY_NAMES[when.weekday] + " " + shopModule.timeText(when.minutes) + ".");
+  $("shopNote").textContent = notes.join(" ");
+  $("shopNote").hidden = !notes.length;
+  $("shopLegend").replaceChildren(...Object.entries(shopModule.CATEGORIES).map(([key, c]) => {
+    const row = document.createElement("li"), number = document.createElement("span");
+    number.textContent = count.category[key] || 0;
+    row.append(shopModule.icon(key, 22), c.name, number);
+    row.classList.toggle("off", group !== "all" && c.group !== group);
+    return row;
+  }));
+}
+function openShopCard(items) {
+  shopLayer.state.selected = items[0].key;
+  shopModule.showPlaces($("shopCardBody"), items, shopLayer.data, { date: shopLayer.now(),
+    preview: !!shopLayer.state.date,
+    links: (item) => shopModule.placeLinks(item, true, new URLSearchParams(location.search).get("at")) });
+  $("shopCard").hidden = false;
+  $("shopCard").scrollTop = 0;
+  paint();
+}
+async function enableShops() {
+  const request = ++shopRequest;
+  $("shopKey").hidden = !$("shops").checked;
+  clearTimeout(shopTick);
+  if (!$("shops").checked) {
+    closeShopCard();
+    $("railTip").hidden = true;
+    return paint();
+  }
+  try {
+    shopLoading ??= import("./storefronts.js").then(async (m) => {
+      const layer = await m.storefrontLayer();
+      layer.state.date = m.fromCambridge(new URLSearchParams(location.search).get("at"));
+      return [m, layer];
+    });
+    const loaded = await shopLoading;
+    if (request !== shopRequest || !$("shops").checked) return;
+    [shopModule, shopLayer] = loaded;
+  } catch {
+    if (request !== shopRequest) return;
+    shopLoading = undefined;
+    $("shops").checked = false;
+    $("shopKey").hidden = true;
+    $("shopError").hidden = false;
+    return;
+  }
+  $("shopError").hidden = true;
+  Object.assign(shopLayer.state, { group: shopGroup(), openOnly: shopOpenOnly() });
+  // Open and closed change with the clock.
+  function tick() {
+    if (!$("shopCard").hidden) shopModule.refreshPlaces($("shopCardBody"), shopLayer.now());
+    $("railTip").hidden = true;
+    shopText();
+    paint();
+    if (!shopLayer.state.date) shopTick = setTimeout(tick, 60000 - Date.now() % 60000);
+  }
+  tick();
+}
 let busRequest = 0;
 async function enableBus(route) {
   const request = ++busRequest;
@@ -349,12 +436,20 @@ async function enableRail(mode) {
   railText();
   paint();
 }
+function shopHover(a, b) {
+  const items = $("shops").checked && shopLayer?.hit(a, b);
+  if (!items) return null;
+  const [first] = items, more = items.length - 1;
+  return { card: { title: first.name + (more ? " and " + more + " more" : ""),
+    lines: [more ? "Select to see each one." : shopModule.stateOf(first, shopLayer.now()).label] } };
+}
 // Hovering a train or station shows its card next to the pointer (desktop pointers only).
 function railHover(e) {
   const tip = $("railTip");
+  if (compare && e.offsetX < W * split) return void (tip.hidden = true);
   const found = e.pointerType === "mouse" && (($("rail").checked && railLayer?.hit(e.offsetX, e.offsetY)) ||
     ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)) ||
-    ($("square").checked && squareLayer?.hit(e.offsetX, e.offsetY)));
+    ($("square").checked && squareLayer?.hit(e.offsetX, e.offsetY)) || shopHover(e.offsetX, e.offsetY));
   if (!found) return void (tip.hidden = true);
   const card = found.card || { title: found.text.split(". ")[0], lines: [found.text.split(". ").slice(1).join(". ")] };
   tip.replaceChildren();
@@ -439,6 +534,7 @@ function draw() {
   if ($("evidence").checked) drawEvidence(view);
   if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
   if ($("square").checked) squareLayer?.draw(ctx, W, H, x, y, z);
+  if ($("shops").checked) shopLayer?.draw(ctx, W, H, x, y, z);
   if ($("bus").checked) busLayer?.draw(ctx, W, H, x, y, z);
   if ($("rail").checked) railLayer?.draw(ctx, W, H, x, y, z);
   if (compare) {
@@ -486,6 +582,8 @@ function share() {
     qs.set("rail", railMode());
     if (railMode() === "history") qs.set("ry", railYear());
   }
+  if ($("shops").checked) qs.set("shops",
+    [shopGroup() === "all" ? "" : shopGroup(), shopOpenOnly() ? "open" : ""].filter(Boolean).join(".") || "1");
   if (P[selected]) qs.set("lot", P[selected][2]);
   if (foot) qs.set("row", foot[4]);
   if ($("age").checked) qs.set("dates", "1");
@@ -904,6 +1002,11 @@ function pick(a, b) {
       return;
     }
   }
+  if ($("shops").checked && shopLayer) {
+    const items = shopLayer.hit(a, b);
+    if (items) return openShopCard(items);
+    closeShopCard();
+  }
   const street = $("square").checked && squareLayer?.hit(a, b);
   if (street) {
     $("squarePick").textContent = street.text + " ";
@@ -952,6 +1055,7 @@ function pick(a, b) {
   paint();
 }
 function splitTo(v) {
+  $("railTip").hidden = true;
   split = bound(v, 0.04, 0.96);
   $("splitter").style.left = split * 100 + "%";
   $("splitter").setAttribute("aria-valuenow", Math.round(split * 100));
@@ -1002,6 +1106,18 @@ function bind() {
   };
   $("evidenceNext").onclick = () => evidenceFocus(evidenceRows[(evidenceRows.indexOf(foot) + 1) % evidenceRows.length]);
   $("transit").onchange = () => enableTransit();
+  $("shops").onchange = () => { enableShops(); share(); };
+  document.querySelectorAll("#shopKey [data-shops]").forEach(b => {
+    b.onclick = () => changeShopFilter(b.dataset.shops, shopOpenOnly());
+  });
+  $("shopsOpen").onclick = () => changeShopFilter(shopGroup(), !shopOpenOnly());
+  $("shopClose").onclick = () => {
+    closeShopCard();
+    paint();
+  };
+  $("shopCard").onkeydown = (e) => {
+    if (e.key === "Escape") $("shopClose").click();
+  };
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
   $("square").onchange = () => { enableSquare(); share(); };
@@ -1213,6 +1329,12 @@ async function init() {
   if (params.has("bus")) {
     $("bus").checked = true;
     enableBus(params.get("bus") === "all" ? "" : params.get("bus"));
+  }
+  if (params.has("shops")) {
+    $("shops").checked = true;
+    const wanted = params.get("shops").split(".");
+    setShopFilter(["food", "shops"].find(g => wanted.includes(g)) || "all", wanted.includes("open"));
+    enableShops();
   }
   if (params.has("square")) {
     $("square").checked = true;

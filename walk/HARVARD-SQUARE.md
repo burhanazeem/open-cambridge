@@ -18,6 +18,7 @@ Now:
 - [Cambridge Day, December 23, 2026](https://www.cambridgeday.com/2026/12/23/harvard-square-plaza-reopening-delayed/), photograph by Michael F. Fitzgerald, captioned November 2026: red letters lit at night, blue and green banners beside orange and white barriers. The story reports that the plaza will miss its 2026 completion date.
 - [City of Cambridge, Fall/Winter 2025](https://www.cambridgema.gov/digital/stories/2025/thecambridgelifefallwinter2025/therebirthoftheharvardsquarekiosk): the restored kiosk, and the bank's red rooftop letters and clock.
 - [City project page](https://www.cambridgema.gov/Departments/publicworks/cityprojects/2021/harvardsquarekioskandplaza): work through the week of December 28, 2026, and an October 1, 2026 notice that the two large crosswalks' pavers would become asphalt until spring 2027. We found no photograph confirming the asphalt.
+- Google Street View, dated September 2026 and viewed December 25, 2026, was used only to check that the fences, barriers, rooftop sign and traffic direction look right. Nothing was measured or copied from it.
 
 Buildings and plaza design:
 

@@ -111,6 +111,12 @@
       "scope": "MBTA bus routes with a stop in Cambridge, by route pattern and direction: typicality, days of the week, stops in order inside the City boundary and the service shape clipped to the boundary plus 800 ft. No trips or times. Detours and rail replacement shuttles are left out.",
       "vertical": "None. A service shape is a drawing aid, not a surveyed lane."
     },
+    "storefronts": {
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": [], "files": ["layers/storefronts.py", "data/storefronts.json", "viewer/storefronts.js", "viewer/walk-storefronts.js"],
+      "scope": "City food establishment and food truck permits issued in the 15 months before the check date, with a parcel and footprint where City records agree, and OpenStreetMap opening_hours and website where one listing clearly matches. Shops, bookstores and arts venues without a food permit come from OpenStreetMap alone and are kept apart in listings.",
+      "time": "Permit issue date, date the sources were read and, where OpenStreetMap records it, the date the hours were checked"
+    },
     "vehicle-positions": {
       "kind": "observation", "status": "probe", "optional": true,
       "depends": [], "files": ["viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json", "viewer/walk-buses.js"],

@@ -147,7 +147,11 @@ export function lehmanHall(k, wallFront) {
 }
 
 // The red rooftop letters and clock in the City's 2025 photograph, facing the kiosk.
-export function bankSign(group, row, at, n, roof) {
+export function bankSign(group, k, row, at, n, roof) {
+  // A low stone pediment over the middle windows, as in the 2025 photograph.
+  const point = (s, h, deep) => [at[0] - n[1] * s + n[0] * deep, at[1] + n[0] * s + n[1] * deep, h];
+  for (const [half, low, high, deep, color] of [[12, -6, 0.6, 3.4, "#d9d0bd"], [9.2, -5.2, -1, 3.5, "#a8604c"]])
+    k.quad(row, "solid", [point(-half, roof + low, deep), point(half, roof + low, deep), point(0, roof + high, deep)], [[0, 0], [1, 0], [1, 1]], color);
   const c = document.createElement("canvas"), g = c.getContext("2d");
   [c.width, c.height] = [1536, 300];
   g.textAlign = "center";
@@ -163,7 +167,7 @@ export function bankSign(group, row, at, n, roof) {
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
   const sign = new T.Mesh(new T.PlaneGeometry(52, 10.2), new T.MeshBasicMaterial({ map, alphaTest: 0.35, side: T.DoubleSide }));
-  sign.position.set(at[0], roof + 6.6, -at[1]);
+  sign.position.set(at[0] - n[0] * 3.4, roof + 6.6, -at[1] + n[1] * 3.4);
   sign.rotation.y = Math.atan2(n[0], -n[1]);
   sign.name = "Rooftop sign";
   sign.userData.landmarkRow = row;

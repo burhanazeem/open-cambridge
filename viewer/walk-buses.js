@@ -66,6 +66,11 @@ export function glide(shown, target, heading, dt, rate = GLIDE_FT_S) {
   return { at: [shown.at[0] + dx * step, shown.at[1] + dy * step], heading: h };
 }
 
+function samePose(a, b) {
+  return a && Math.abs(a.at[0] - b.at[0]) < 1e-6 && Math.abs(a.at[1] - b.at[1]) < 1e-6 &&
+    Math.abs(a.heading - b.heading) < 1e-6;
+}
+
 export async function walkBuses(scene, nav) {
   const response = await fetch("data/bus-routes.json");
   if (!response.ok) throw Error("Missing bus data");
@@ -121,14 +126,22 @@ export async function walkBuses(scene, nav) {
   group.visible = false;
   scene.add(group);
 
-  let vehicles = [], retrieved = 0, error = null;
-  const drawn = new Map();
+  let buses = new Map(), retrieved = 0, error = null, changed = false;
   const url = vehiclesUrl([...routes.keys()]);
   const feed = liveSession((next, failure) => {
-    vehicles = next.filter(v => distanceToLines(v.at, lines) <= NEAR_FT);
+    const reports = new Map();
+    for (const vehicle of next) {
+      if (distanceToLines(vehicle.at, lines) > NEAR_FT) continue;
+      const old = buses.get(vehicle.id), prev = old?.info.vehicle;
+      const same = prev && prev.at[0] === vehicle.at[0] && prev.at[1] === vehicle.at[1] &&
+        prev.bearing === vehicle.bearing;
+      const bus = same ? old : { shown: old?.shown };
+      bus.info = { bus: true, vehicle, route: routes.get(vehicle.route) };
+      reports.set(vehicle.id, bus);
+    }
+    buses = reports;
     error = failure;
-    if (error) drawn.clear();
-    else retrieved = Date.now();
+    if (!error) retrieved = Date.now();
   }, signal => fetchLive(signal, url));
 
   const m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), one = new T.Vector3(1, 1, 1);
@@ -138,36 +151,48 @@ export async function walkBuses(scene, nav) {
     const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
     last = now;
     let n = 0;
-    mesh.userData.buses.length = 0;
+    changed = false;
     const nowMs = Date.now();
-    for (const vehicle of vehicles) {
-      // Reports older than two minutes are left out, as for trains.
-      if (staleReport(vehicle, nowMs)) continue;
-      if (n >= MAX || Math.hypot(vehicle.at[0] - x, vehicle.at[1] - y) > RANGE) continue;
-      const reported = headingFor(vehicle.bearing), target = nav ? onStreet(nav, vehicle.at, reported) : { at: vehicle.at, heading: reported };
-      if (!target) {
-        drawn.delete(vehicle.id);
-        continue;
+    for (const bus of buses.values()) {
+      if (n >= MAX) break;
+      const { vehicle, route } = bus.info;
+      if (staleReport(vehicle, nowMs) || Math.hypot(vehicle.at[0] - x, vehicle.at[1] - y) > RANGE) continue;
+
+      // Snap only in-range reports. Cache misses (null) as well as street targets.
+      if (bus.target === undefined) {
+        const heading = headingFor(vehicle.bearing);
+        bus.target = nav ? onStreet(nav, vehicle.at, heading) : { at: vehicle.at, heading };
+        if (!bus.target) bus.shown = null;
       }
-      const shown = glide(drawn.get(vehicle.id), target.at, target.heading, dt);
-      // Keep the gliding bus on a street: a straight glide between two reports can cross a corner.
-      const kept = nav && onStreet(nav, shown.at, shown.heading);
-      if (kept) {
-        shown.at = kept.at;
-        shown.heading = kept.heading;   // always along the street it is drawn on, never across it
+      const { target, shown } = bus;
+      if (!target) continue;
+      if (!bus.settled) {
+        const next = glide(shown, target.at, target.heading, dt);
+        // Keep the glide on a street even when the reports straddle a corner.
+        bus.shown = (nav && onStreet(nav, next.at, next.heading)) || next;
+        // Without a bearing the target is on the centerline but the bus stays in its lane.
+        bus.settled = samePose(bus.shown, target) ||
+          (vehicle.bearing == null && samePose(shown, bus.shown));
       }
-      drawn.set(vehicle.id, shown);
-      q.setFromAxisAngle(up, yawFor(shown.heading));
-      m.compose(v.set(shown.at[0], 0, -shown.at[1]), q, one);
-      const route = routes.get(vehicle.route), badge = badgeAt(n);
-      badge.material = badgeMaterial(badgeText(route, vehicle));
-      badge.position.set(shown.at[0], BADGE_Y, -shown.at[1]);
-      badge.visible = true;
-      mesh.setMatrixAt(n++, m);
-      mesh.userData.buses.push({ bus: true, vehicle, route });
+
+      const previous = mesh.userData.buses[n];
+      if (!previous || previous.vehicle.id !== vehicle.id || previous.vehicle.route !== vehicle.route ||
+          !samePose(shown, bus.shown)) {
+        const { at, heading } = bus.shown;
+        q.setFromAxisAngle(up, yawFor(heading));
+        m.compose(v.set(at[0], 0, -at[1]), q, one);
+        mesh.setMatrixAt(n, m);
+        const badge = badgeAt(n);
+        badge.material = badgeMaterial(badgeText(route, vehicle));
+        badge.position.set(at[0], BADGE_Y, -at[1]);
+        badge.visible = true;
+        changed = true;
+      }
+      mesh.userData.buses[n++] = bus.info;
     }
-    mesh.count = n;
-    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.count !== n) changed = true;
+    mesh.count = mesh.userData.buses.length = n;
+    if (changed) mesh.instanceMatrix.needsUpdate = true;
     for (let i = n; i < badges.length; i++) badges[i].visible = false;
     return n;
   }
@@ -182,6 +207,7 @@ export async function walkBuses(scene, nav) {
 
   return {
     group, update, pick, data, routes,
+    get changed() { return changed; },
     get retrieved() { return retrieved; },
     get error() { return error; },
     set visible(on) {
@@ -190,10 +216,9 @@ export async function walkBuses(scene, nav) {
       if (on) feed.start();
       else {
         feed.stop();
-        vehicles = [];
+        buses.clear();
         error = null;
-        drawn.clear();
-        mesh.count = 0;
+        mesh.count = mesh.userData.buses.length = 0;
         for (const badge of badges) badge.visible = false;
       }
     },

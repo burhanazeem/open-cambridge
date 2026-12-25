@@ -628,7 +628,7 @@ export function addHarvardSquare(group, rows, x, y, mats, idea = false) {
     if (spec) {
       erect(k, b, spec, rows);
       if (b[4] === 7213) penthouse(k, b[4]);
-      if (b[4] === 16981) bankSign(group, b[4], [-1869.5, -1718.5], [0.334, 0.943], specHeight(spec) + (spec.parapet || 0));
+      if (b[4] === 16981) bankSign(group, k, b[4], [-1868.4, -1715.2], [0.334, 0.943], specHeight(spec) + (spec.parapet || 0));
       done.add(b);
     } else if (b[4] === KIOSK.row && b[0] === KIOSK.id) {
       kiosk(group, k);
