@@ -30,6 +30,8 @@ import { walkTrains } from "./walk-trains.js";
 import { trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
 import { busCard } from "./bus.js";
+import { walkStorefronts } from "./walk-storefronts.js";
+import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
   mini = $("mini"),
@@ -173,6 +175,58 @@ function xrayGround(on, g = ground) {
       delete o.userData.solidMaterial;
     }
   });
+  dirty = true;
+}
+// Local place signs (viewer/walk-storefronts.js), loaded the first time the option is turned on.
+// ?at=2026-12-28T13:00 shows open and closed as of another Cambridge time.
+const shopAtTime = new URLSearchParams(location.search).get("at");
+const shopPreview = fromCambridge(shopAtTime);
+const shopDate = () => shopPreview || new Date();
+let shops = null, shopsLoading = null, shopRequest = 0;
+// The nearest point on the street an address names, for the side of a building a sign goes on.
+function shopStreet([x, y], address) {
+  const s = nav.sample(targetPos(x, y, splitAddress(address || "").street));
+  return [s.x, s.y];
+}
+function shopAt(x, y) {
+  if (!shops?.visible || localView) return null;
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  return shops.pick(ray);
+}
+function showShopCard(items) {
+  closeDetails();
+  setWalk(false);
+  $("trainTip").hidden = true;
+  showPlaces($("parcel"), items, shops.data, { date: shopDate(), preview: !!shopPreview,
+    links: (item) => placeLinks(item, false, shopAtTime) });
+  $("detail").hidden = false;
+  $("detail").scrollTop = 0;
+}
+async function showShops(on) {
+  const request = ++shopRequest;
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("shops", "1");
+  else url.searchParams.delete("shops");
+  history.replaceState(null, "", url);
+  if (on) {
+    shopsLoading ??= walkStorefronts(city, { byRow, buildings: B, streetPoint: shopStreet,
+      inside: (p) => walls.inside(...p), date: shopDate });
+    try {
+      const loaded = await shopsLoading;
+      if (request !== shopRequest || !$("shops").checked) return;
+      shops = loaded;
+    } catch (err) {
+      if (request !== shopRequest) return;
+      shopsLoading = null;
+      throw err;
+    }
+    const s = at();
+    shops.visible = !state.roof;
+    shops.update(s.x, s.y);
+  } else if (shops) {
+    shops.visible = false;
+    if ($("parcel").querySelector(".storeClock")) closeDetails();
+  }
   dirty = true;
 }
 let trainRequest = 0, trainFailure = false;
@@ -648,6 +702,7 @@ function draw() {
     return;
   }
   parcelOverlay();
+  if (shops) shops.visible = $("shops").checked && !state.roof;
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
@@ -821,6 +876,14 @@ function frame() {
     if (n || trainCount) dirty = true;
     trainCount = n;
   }
+  if (shops && $("shops").checked && !localView && !state.roof) {
+    const s = at();
+    shops.visible = true;
+    if (shops.update(s.x, s.y)) {
+      if (!$("detail").hidden) refreshPlaces($("parcel"), shopDate());
+      dirty = true;
+    }
+  }
   if (buses?.visible && !localView) {
     const s = at(), n = buses.update(s.x, s.y);
     if (buses.error && !busFailure) notice("Live buses unavailable. Retrying automatically.");
@@ -850,6 +913,7 @@ function changeView(roof) {
   if (state.roof === roof) return;
   state.roof = roof;
   if (roof && document.pointerLockElement) document.exitPointerLock();
+  if (roof && $("parcel").querySelector(".storeClock")) closeDetails();
   if (!roof && foot && walls.inside(...foot)) foot = null;
   setWalk(false);
   $("street").classList.toggle("on", !roof);
@@ -1443,8 +1507,10 @@ function controls() {
       if (e.button === 0) {
         immediate();
         setWalk(false);
-        pick(innerWidth / 2, innerHeight / 2);
-        if (chosen) notice("Press Esc to use the building panel.");
+        const sign = shopAt(innerWidth / 2, innerHeight / 2);
+        if (sign) showShopCard(sign);
+        else pick(innerWidth / 2, innerHeight / 2);
+        if (sign || chosen) notice("Press Esc to use the panel.");
       }
       return;
     }
@@ -1474,7 +1540,9 @@ function controls() {
       setWalk(false);
       immediate();
       const car = vehicleAt(e.clientX, e.clientY);
+      const sign = !car && shopAt(e.clientX, e.clientY);
       if (car) showTrainCard(car, e.clientX, e.clientY);
+      else if (sign) showShopCard(sign);
       else {
         $("trainTip").hidden = true;
         pick(e.clientX, e.clientY);
@@ -1650,6 +1718,14 @@ function controls() {
       notice("Live buses could not load.");
     });
   if ($("buses").checked) $("buses").onchange({ target: $("buses") });
+  $("shops").checked = new URLSearchParams(location.search).get("shops") === "1";
+  $("shops").onchange = (e) =>
+    showShops(e.target.checked).catch((err) => {
+      console.error(err);
+      e.target.checked = false;
+      notice("Local places could not load.");
+    });
+  if ($("shops").checked) $("shops").onchange({ target: $("shops") });
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
