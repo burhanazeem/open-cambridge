@@ -119,9 +119,9 @@ export async function busLayer() {
         targets.push({ stop: s, a, b, radius: Math.max(9, rad + 3) });
       }
     }
-    // Each bus at twice its real size, 80 by 17 ft, so it reads on the map, turned along its path,
-    // never smaller on screen than 56 px long. The number sits on the bus when it fits, else on a tag.
-    const length = Math.max(2 * BUS_FT[0] * z, 56), width = length * BUS_FT[1] / BUS_FT[0];
+    // Each bus at twice its real size, 80 by 17 ft, turned along its path, so it grows as you zoom
+    // in. Zoomed out it stays at least 20 px long, and its route number shows once it is 28 px long.
+    const length = Math.max(2 * BUS_FT[0] * z, 20), width = length * BUS_FT[1] / BUS_FT[0], labels = length >= 28;
     const font = Math.round(Math.min(Math.max(width * 0.62, 12), 26));
     ctx.font = "800 " + font + "px system-ui";
     ctx.textAlign = "center";
@@ -150,7 +150,9 @@ export async function busLayer() {
       }
       ctx.restore();
       const inside = width >= font * 1.25 && ctx.measureText(name).width <= length * 0.8;
-      if (inside) {
+      if (!labels) {
+        // Too small to label: hover for the card.
+      } else if (inside) {
         ctx.lineWidth = 3;
         ctx.strokeStyle = stale ? "#fffefa" : "#ffc72c";
         ctx.strokeText(name, a, b + 1);
@@ -168,7 +170,7 @@ export async function busLayer() {
         ctx.fillStyle = "#2b2100";
         ctx.fillText(name, a, top + (font + 6) / 2 + 1);
       }
-      targets.push({ bus: v, a, b, radius: length / 2 + 4 });
+      targets.push({ bus: v, a, b, radius: Math.max(length / 2 + 4, 9) });
     }
     ctx.restore();
   }
