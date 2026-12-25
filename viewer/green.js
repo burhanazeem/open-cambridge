@@ -199,6 +199,9 @@ function shade(T) {
   });
 }
 
+// The painted sheets are deterministic and shared. Geometry and lighting stay per block.
+const textures = new WeakMap();
+
 // All streetscape objects share three batches. With a numeric curb coordinate
 // ground shade is split into correctly elevated sidewalk and asphalt patches.
 export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
@@ -522,8 +525,12 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
     shadePatch(x, z, w * 1.19, w * 1.13, 0.54, true);
   }
   function finish() {
-    function mount(name, b, map, params, alpha = false) {
+    function mount(name, b, paint, params, alpha = false) {
       if (!b.ix.length) return;
+      if (!textures.has(T)) textures.set(T, new Map());
+      const maps = textures.get(T);
+      if (!maps.has(paint)) maps.set(paint, paint(T));
+      const map = maps.get(paint);
       const g = new T.BufferGeometry();
       g.setAttribute("position", new T.Float32BufferAttribute(b.pos, 3));
       g.setAttribute("uv", new T.Float32BufferAttribute(b.uv, 2));
@@ -534,6 +541,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       } else g.setAttribute("color", new T.Float32BufferAttribute(b.col, 3));
       g.setIndex(b.ix);
       const m = new T.MeshBasicMaterial({ map, vertexColors: true, ...params });
+      m.userData.sharedMap = true;
       if (b === leaves) {
         g.setAttribute("crownOffset", new T.Float32BufferAttribute(crownVectors, 3));
         const light = new T.Vector3(205,150,90).normalize();
@@ -561,9 +569,9 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       scene.add(mesh);
       b.ix.length = b.uv.length = b.col.length = b.pos.length = 0;
     }
-    if (wood.ix.length) mount("Street trees • bark", wood, bark(T), {});
+    if (wood.ix.length) mount("Street trees • bark", wood, bark, {});
     if (leaves.ix.length)
-      mount("Street trees and hedges • foliage", leaves, foliage(T), {
+      mount("Street trees and hedges • foliage", leaves, foliage, {
         side: T.DoubleSide,
         alphaTest: 0.38,
       });
@@ -571,7 +579,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       mount(
         "Ground shade",
         shadows,
-        shade(T),
+        shade,
         {
           transparent: true,
           depthWrite: false,

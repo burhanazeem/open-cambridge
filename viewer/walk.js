@@ -7,8 +7,9 @@ import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish, trialTextures } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
-import { afterRain } from "./rain.js";
+import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
+import { watchLiveWeather } from "./live-weather.js";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
@@ -34,6 +35,7 @@ import {
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel } from "./houses.js";
+import { dispose } from "./dispose.js";
 import { greenery } from "./green.js";
 import { addPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -41,6 +43,8 @@ import { walkTrains } from "./walk-trains.js";
 import { trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
 import { busCard } from "./bus.js";
+import { walkStorefronts } from "./walk-storefronts.js";
+import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
   mini = $("mini"),
@@ -63,6 +67,9 @@ const city = new T.Scene(),
   ray = new T.Raycaster();
 let renderer,
   lighting,
+  liveLook,
+  stopWeather,
+  drops,
   evening,
   skybox,
   mats,
@@ -118,6 +125,7 @@ let anchor = [Infinity, Infinity],
   statusTimer,
   lastStreet = "",
   lastUI = 0,
+  pendingHUD = null,
   shownMap;
 const at = () => {
   const s = nav.sample(pos);
@@ -186,6 +194,58 @@ function xrayGround(on, g = ground) {
       delete o.userData.solidMaterial;
     }
   });
+  dirty = true;
+}
+// Local place signs (viewer/walk-storefronts.js), loaded the first time the option is turned on.
+// ?at=2026-12-28T13:00 shows open and closed as of another Cambridge time.
+const shopAtTime = new URLSearchParams(location.search).get("at");
+const shopPreview = fromCambridge(shopAtTime);
+const shopDate = () => shopPreview || new Date();
+let shops = null, shopsLoading = null, shopRequest = 0;
+// The nearest point on the street an address names, for the side of a building a sign goes on.
+function shopStreet([x, y], address) {
+  const s = nav.sample(targetPos(x, y, splitAddress(address || "").street));
+  return [s.x, s.y];
+}
+function shopAt(x, y) {
+  if (!shops?.visible || localView) return null;
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  return shops.pick(ray);
+}
+function showShopCard(items) {
+  closeDetails();
+  setWalk(false);
+  $("trainTip").hidden = true;
+  showPlaces($("parcel"), items, shops.data, { date: shopDate(), preview: !!shopPreview,
+    links: (item) => placeLinks(item, false, shopAtTime) });
+  $("detail").hidden = false;
+  $("detail").scrollTop = 0;
+}
+async function showShops(on) {
+  const request = ++shopRequest;
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("shops", "1");
+  else url.searchParams.delete("shops");
+  history.replaceState(null, "", url);
+  if (on) {
+    shopsLoading ??= walkStorefronts(city, { byRow, buildings: B, streetPoint: shopStreet,
+      inside: (p) => walls.inside(...p), date: shopDate });
+    try {
+      const loaded = await shopsLoading;
+      if (request !== shopRequest || !$("shops").checked) return;
+      shops = loaded;
+    } catch (err) {
+      if (request !== shopRequest) return;
+      shopsLoading = null;
+      throw err;
+    }
+    const s = at();
+    shops.visible = !state.roof;
+    shops.update(s.x, s.y);
+  } else if (shops) {
+    shops.visible = false;
+    if ($("parcel").querySelector(".storeClock")) closeDetails();
+  }
   dirty = true;
 }
 let trainRequest = 0, trainFailure = false;
@@ -286,20 +346,6 @@ function setup() {
   }
   size();
   addEventListener("resize", size);
-}
-function dispose(group) {
-  if (!group) return;
-  city.remove(group);
-  let materials = new Set();
-  group.traverse((o) => {
-    if (o.isInstancedMesh) o.dispose();
-    o.geometry?.dispose();
-    if (o.material && !o.material.userData.shared) materials.add(o.material);
-  });
-  for (let m of materials) {
-    m.map?.dispose();
-    m.dispose();
-  }
 }
 function notice(s, lasting = 3800) {
   clearTimeout(statusTimer);
@@ -624,6 +670,7 @@ async function goPlace(place,onStreet=false,initial=false){
     if(place.model&&!onStreet){
       try{
         localView=await placeView(renderer,place,()=>{dirty=true});
+        syncLighting();
         document.body.dataset.place=place.model;
         $("localBar").hidden=false;
         $("localName").textContent=place.title;
@@ -656,16 +703,28 @@ async function goPlace(place,onStreet=false,initial=false){
   }
 }
 
+// Keep the last sample so a short drag or key press gets a final HUD update
+// even when the scene no longer needs a frame.
+function refreshHUD(s) {
+  const now = performance.now();
+  if (lastUI && now - lastUI < 80) {
+    pendingHUD = s;
+    return;
+  }
+  updateHUD(s);
+  lastUI = now;
+  pendingHUD = null;
+}
 function draw() {
   if(localView){
     localView.render(state);
-    if(!lastUI||performance.now()-lastUI>120){
-      updateHUD(localView.sample());lastUI=performance.now();
-    }
+    refreshHUD(localView.sample());
     dirty=false;
     return;
   }
+  const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
+  if (shops) shops.visible = $("shops").checked && !state.roof;
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
@@ -686,7 +745,7 @@ function draw() {
     cam.position.set(s.x, eyeY, -s.y);
     const dip = riding ? bike.brakeDip * 0.012 : 0;
     cam.lookAt(s.x + dx, eyeY + Math.tan(state.tilt - dip), -s.y - dy);
-    const roll = riding ? cameraRoll(bike.lean, !state.plain && state.light === "rain") : 0;
+    const roll = riding ? cameraRoll(bike.lean, wet) : 0;
     if (roll) cam.rotateZ(roll);
   }
   lighting.setFog(state.plain, state.roof);
@@ -696,18 +755,17 @@ function draw() {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
-  if (!state.plain && state.light === "rain") {
-    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox);
-    evening.beforeDraw(cam);
-  } else if (evening) {
+  const glow = wet || liveLook?.nightFactor > 0;
+  if (evening && (!glow || evening.wet !== wet)) {
     evening.dispose();
     evening = null;
   }
-  renderer.render(city, cam);
-  if ((!state.auto && bike.speed === 0) || !lastUI || performance.now() - lastUI > 120) {
-    updateHUD(s);
-    lastUI = performance.now();
+  if (glow) {
+    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, wet);
+    evening.beforeDraw(cam);
   }
+  renderer.render(city, cam);
+  refreshHUD(s);
   dirty = false;
 }
 function bikeActive() {
@@ -879,6 +937,24 @@ function roam(dir, feet) {
   if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
   dirty = true;
 }
+let weatherElapsed = 0;
+function animateWeather(dt) {
+  const wind = liveLook.wind;
+  const drifting = lighting.drift(wind, dt);
+  if (!drops && !drifting) return false;
+  if (drops) {
+    const u = drops.material.uniforms;
+    u.time.value += dt;
+    u.drift.value.x += wind[0] * dt;
+    u.drift.value.y += wind[1] * dt;
+  }
+  // Follow every navigation frame. At rest reuse the mirror, shadows and HUD.
+  weatherElapsed += dt;
+  const interval = drops ? 1 / 30 : 1 / 8;
+  if (!dirty && weatherElapsed < interval) return false;
+  weatherElapsed = dirty ? 0 : weatherElapsed % interval;
+  return true;
+}
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
   if(placeBusy){requestAnimationFrame(frame);return}
@@ -942,15 +1018,28 @@ function frame() {
     if (n || trainCount) dirty = true;
     trainCount = n;
   }
+  if (shops && $("shops").checked && !localView && !state.roof) {
+    const s = at();
+    shops.visible = true;
+    if (shops.update(s.x, s.y)) {
+      if (!$("detail").hidden) refreshPlaces($("parcel"), shopDate());
+      dirty = true;
+    }
+  }
   if (buses?.visible && !localView) {
     const s = at(), n = buses.update(s.x, s.y);
     if (buses.error && !busFailure) notice("Live buses unavailable. Retrying automatically.");
     busFailure = !!buses.error;
     if ((!n && !trainCount) || busFailure) $("trainTip").hidden = true;
-    if (n || busCount) dirty = true;
+    if (buses.changed) dirty = true;
     busCount = n;
   }
+  const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
+  else {
+    if (pendingHUD) refreshHUD(pendingHUD);
+    if (weatherFrame) renderer.render(city, cam);
+  }
   requestAnimationFrame(frame);
 }
 function closeDetails() {
@@ -966,6 +1055,7 @@ function changeView(roof) {
   if (state.roof === roof) return;
   state.roof = roof;
   if (roof && document.pointerLockElement) document.exitPointerLock();
+  if (roof && $("parcel").querySelector(".storeClock")) closeDetails();
   if (!roof && foot && walls.inside(...foot)) foot = null;
   setWalk(false);
   clearBike();
@@ -1008,9 +1098,48 @@ function targetPos(x, y, name) {
   }
   return winner && winner.dist < Math.max(250, defaultPos.dist * 2) ? winner : defaultPos;
 }
+function syncPrecipitation(kind) {
+  if (drops && drops.name !== kind) {
+    dispose(drops);
+    cam.layers.disable(1);
+    drops = null;
+  }
+  if (kind && !drops) {
+    drops = precipitation(kind, renderer.getPixelRatio());
+    // Keep falling particles out of the pavement mirror.
+    drops.layers.set(1);
+    cam.layers.enable(1);
+    city.add(drops);
+  }
+}
 function applyLighting() {
-  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700);
+  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
+  if (trees) {
+    lighting.tintTrees(trees);
+    lighting.aim(...shadowCenter);
+  }
   renderer.shadowMap.needsUpdate = true;
+  dirty = true;
+}
+function syncLighting() {
+  const chip = $("liveWeather");
+  chip.hidden = state.light !== "live" || state.plain || !!localView;
+  if (chip.hidden) {
+    stopWeather?.();
+    stopWeather = liveLook = null;
+    syncPrecipitation(null);
+  } else if (!stopWeather) {
+    stopWeather = watchLiveWeather((look, status, source) => {
+      liveLook = look;
+      syncPrecipitation(look.precipitation);
+      if (drops) drops.material.uniforms.wind.value.fromArray(look.wind);
+      $("liveConditions").textContent = status;
+      chip.title = source ?? "Cambridge solar time";
+      applyLighting();
+    });
+    return;
+  }
+  if (!localView) applyLighting();
 }
 function showFinishes() {
   for (const name of ["textures", "grade"]) {
@@ -1025,7 +1154,7 @@ function showMode() {
   showFinishes();
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
-  applyLighting();
+  syncLighting();
   $("light").value = state.light;
   $("lightPicker").hidden = state.plain;
   $("surfaces").checked = state.textured;
@@ -1235,7 +1364,7 @@ function describe(b) {
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
-      line("Map–lot", p[1]) +
+      line("Map-lot", p[1]) +
       line("Land area", p[5] ? fmt(p[5]) + " ft²" : "Unknown") +
       line("Base districts", p[6] || "None");
   if (b[1]) html += line("Footprint peak", fmt(b[1]) + " ft");
@@ -1327,6 +1456,10 @@ function pick(x, y) {
   closeDetails();
 }
 function controls() {
+  // Discrete actions should refresh on their first draw, even during motion.
+  const immediate = () => { lastUI = 0; };
+  addEventListener("click", immediate, true);
+  addEventListener("change", immediate, true);
   placeAddressTip();
   const q = $("search"),
     list = $("results");
@@ -1386,7 +1519,7 @@ function controls() {
     // A named place is a real match. Skip spelling suggestions, such as State St for Stata.
     if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length)) hits = [];
     found = hits;
-    if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map–lot.</span>";
+    if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map-lot.</span>";
     else
       list.innerHTML =
         (!query ? "<span>Explore a street</span>" : "") +
@@ -1525,10 +1658,13 @@ function controls() {
   canvas.onpointerdown = (e) => {
     if (captured()) {
       if (e.button === 0) {
+        immediate();
         setWalk(false);
         pauseRide();
-        pick(innerWidth / 2, innerHeight / 2);
-        if (chosen) notice("Press Esc to use the building panel.");
+        const sign = shopAt(innerWidth / 2, innerHeight / 2);
+        if (sign) showShopCard(sign);
+        else pick(innerWidth / 2, innerHeight / 2);
+        if (sign || chosen) notice("Press Esc to use the panel.");
       }
       return;
     }
@@ -1558,9 +1694,12 @@ function controls() {
   canvas.onpointerup = (e) => {
     if (pointer && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
+      immediate();
       pauseRide();
       const car = vehicleAt(e.clientX, e.clientY);
+      const sign = !car && shopAt(e.clientX, e.clientY);
       if (car) showTrainCard(car, e.clientX, e.clientY);
+      else if (sign) showShopCard(sign);
       else {
         $("trainTip").hidden = true;
         pick(e.clientX, e.clientY);
@@ -1792,6 +1931,14 @@ function controls() {
       notice("Live buses could not load.");
     });
   if ($("buses").checked) $("buses").onchange({ target: $("buses") });
+  $("shops").checked = new URLSearchParams(location.search).get("shops") === "1";
+  $("shops").onchange = (e) =>
+    showShops(e.target.checked).catch((err) => {
+      console.error(err);
+      e.target.checked = false;
+      notice("Local places could not load.");
+    });
+  if ($("shops").checked) $("shops").onchange({ target: $("shops") });
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
@@ -1808,10 +1955,7 @@ function controls() {
     if (state.light === "springAfterRain") url.searchParams.delete("light");
     else url.searchParams.set("light", state.light);
     history.replaceState(null, "", url);
-    applyLighting();
-    lighting.tintTrees(trees);
-    shadowAt(...shadowCenter);
-    dirty = true;
+    syncLighting();
   };
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);

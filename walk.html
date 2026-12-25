@@ -897,7 +897,36 @@
         #views summary svg{display:block;width:14px}
       }
       #scene.film { filter: url("#filmCurve"); }
+      #light:has(option[value="live"]:checked) {width:177px}
+      #liveWeather {
+        position:absolute;
+        right:0;
+        top:calc(100% + 8px);
+        max-width:100%;
+        border-radius:12px;
+        padding:6px 11px;
+        font-size:12px;
+        color:var(--ink);
+        background:var(--paper);
+        box-shadow:var(--shade);
+        text-align:center;
+        text-wrap:balance;
+      }
+      #liveWeather strong {color:var(--pine)}
+      header:has(details[open],#results:not(:empty)) #liveWeather {display:none}
+      @media (max-height:530px) {
+        body:has(#turns:not([hidden]),#turnPlan:not([hidden])) #liveWeather {display:none}
+      }
+      @media(max-width:1120px){
+        #light:has(option[value="live"]:checked) {width:161px}
+      }
+      @media(min-width:791px) and (max-width:1000px){
+        #liveWeather {top:118px}
+      }
       @media(max-width:790px){
+        #liveWeather {font-size:11.5px}
+        body:has(#liveWeather:not([hidden])) #placeBar {top:158px}
+        body:has(#detail:not([hidden])) #liveWeather {display:none}
         header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
         #searchbox,[data-place] #searchbox {width:100%;grid-column:1;grid-row:1}
         #views {grid-column:2;grid-row:1}
@@ -918,6 +947,41 @@
           #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
       #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
       #trainTip p {margin:3px 0 0;color:#4d5a5b}
+      .storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
+      .storeIcon{flex:none;display:block}
+      #detail .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+      .storeStatus:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#c9b48c}
+      .storeStatus.open{color:#176e7b}
+      .storeStatus.open:before{background:#176e7b}
+      .storeStatus.closed:before{background:#8a8f9e}
+      #detail .storeToday{margin:7px 0 0;font-size:14px;color:#263752}
+      .storeToday b{font-weight:600}
+      #detail .storeAddress{margin:3px 0 0;font-size:14px;color:#263752}
+      #detail .storeQuiet{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:#526763}
+      .storePills,.storeOthers{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+      .storePills:empty,.storeOthers:empty{display:none}
+      #detail .storePills a{padding:7px 14px;border:0;border-radius:99px;background:#f3e6c9;color:#263752;font-size:13px;font-weight:600;line-height:1.3;text-decoration:none}
+      #detail .storePills a:hover{background:#ecdab3}
+      .storeOthers .storeQuiet{width:100%}
+      #detail .storeOthers button{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;padding:4px 6px;margin:0 -6px;border:0;border-radius:8px;background:none;font-size:13.5px;font-weight:600;text-align:left;white-space:normal;overflow-wrap:anywhere}
+      #detail .storeOthers button:hover{background:#f3e6c9}
+      #detail .storeOthers{gap:3px}
+      .storeMore{margin-top:14px;border-top:1px solid #26375222}
+      .storeMore+.storeMore{margin-top:0}
+      #detail .storeMore summary{display:flex;align-items:center;justify-content:space-between;height:auto;padding:12px 3px 8px 0;border-radius:4px;background:none;box-shadow:none;color:#263752;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+      .storeMore summary::-webkit-details-marker{display:none}
+      #detail .storeMore summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+      #detail .storeMore[open] summary:after{transform:translateY(2px) rotate(225deg)}
+      #detail .storeMore .storeOthers{margin:0 0 8px}
+      #detail .storeMore h3{margin:16px 0 5px;font:600 13px/1.3 Instrument,Arial,sans-serif;color:#263752}
+      #detail .storeMore ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+      #detail .storeMore dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px}
+      #detail .storeMore dt{color:#526763}
+      #detail .storeMore dd{margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere}
+      #detail .storeWeek .today{font-weight:700;color:#263752}
+      .storeLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 0}
+      #detail .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
+      #detail .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 </style>
   </head>
   <body>
@@ -982,6 +1046,7 @@
             <option value="golden">Golden hour</option>
             <option value="blueHourEmber">Blue hour</option>
             <option value="rain">After rain</option>
+            <option value="live">Live Cambridge</option>
           </select>
         </label>
         <div class="card" id="style">
@@ -999,6 +1064,7 @@
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+              <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
             <div id="sceneSettings">
@@ -1012,6 +1078,9 @@
             </div>
           </div>
         </details>
+      </div>
+      <div id="liveWeather" role="status" hidden>
+        <strong>Cambridge now</strong> · <span id="liveConditions"></span>
       </div>
     </header>
 
@@ -1152,6 +1221,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=df6a482641"></script>
+    <script defer src="walk/app.js?v=d15f9697f4"></script>
   </body>
 </html>

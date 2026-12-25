@@ -157,10 +157,10 @@ function lampGlow(positions, height) {
   return new T.Points(geometry, material);
 }
 
-export function afterRain(city, renderer, ground, buildings, mats, dome) {
+export function afterRain(city, renderer, ground, buildings, mats, dome, wet = true) {
   const size = new T.Vector2(),
-    target = new T.WebGLRenderTarget(1, 1);
-  const mirror = new T.PerspectiveCamera(),
+    target = wet ? new T.WebGLRenderTarget(1, 1) : null;
+  const mirror = wet ? new T.PerspectiveCamera() : null,
     dir = new T.Vector3();
   const originals = new Map(),
     materials = new Map();
@@ -171,7 +171,7 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
     mesh.material = materials.get(base);
   }
   const surfaces = [];
-  for (const mesh of ground.children) {
+  for (const mesh of wet ? ground.children : []) {
     if (mesh.name !== "Street lights") surfaces.push(mesh);
     const walk = mesh.material === mats.walk.mat;
     if (walk || mesh.material === mats.pave.mat)
@@ -188,22 +188,34 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
   // Only the nearest fixtures light the surrounding meshes. All lamp heads
   // get a soft halo in the same position as the corresponding light source.
   const lights = Array.from(
-    { length: Math.min(heads.length, 4) },
+    { length: wet ? Math.min(heads.length, 4) : 0 },
     () => new T.PointLight(0xffb260, 0, 77, 2),
   );
+  const ordered = heads.slice(), lastPosition = new T.Vector3(NaN, NaN, NaN);
+  const byDistance = (a, b) => a.distanceToSquared(lastPosition) - b.distanceToSquared(lastPosition);
   city.add(glow, ...lights);
   return {
+    wet,
     beforeDraw(camera) {
       renderer.getDrawingBufferSize(size);
+      // Dry nights need only the warm panes and one batch of lamp halos.
+      if (!wet) {
+        height.value = size.y;
+        return;
+      }
       const scale = Math.min(0.5, 760 / Math.max(size.x, size.y));
-      target.setSize(Math.max(1, Math.round(size.x * scale)), Math.max(1, Math.round(size.y * scale)));
-      const ordered = heads
-        .slice()
-        .sort((a, b) => a.distanceToSquared(camera.position) - b.distanceToSquared(camera.position));
-      for (let i = 0; i < lights.length; i++) {
-        lights[i].position.copy(ordered[i]);
-        const fade = T.MathUtils.smoothstep(ordered[i].distanceTo(camera.position), 62, 125);
-        lights[i].intensity = 990 * (1 - fade);
+      const w = Math.max(1, Math.round(size.x * scale)), h = Math.max(1, Math.round(size.y * scale));
+      if (target.width !== w || target.height !== h) target.setSize(w, h);
+      if (!lastPosition.equals(camera.position)) {
+        lastPosition.copy(camera.position);
+        // Keep the original tie order for equidistant lamps.
+        for (let i = 0; i < heads.length; i++) ordered[i] = heads[i];
+        ordered.sort(byDistance);
+        for (let i = 0; i < lights.length; i++) {
+          lights[i].position.copy(ordered[i]);
+          const fade = T.MathUtils.smoothstep(ordered[i].distanceTo(lastPosition), 62, 125);
+          lights[i].intensity = 990 * (1 - fade);
+        }
       }
       reflectCamera(camera, mirror, dir);
       for (const mesh of surfaces) mesh.visible = false;
@@ -227,7 +239,77 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
       city.remove(glow, ...lights);
       glow.geometry.dispose();
       glow.material.dispose();
-      target.dispose();
+      target?.dispose();
     },
   };
+}
+
+// One static buffer. Wrap the world-space field around the eye, so moving down
+// the street gives parallax without streaming positions from the CPU.
+export function precipitation(kind, pixelRatio = 1) {
+  const snow = kind === "snow";
+  const seeds = new Float32Array(400 * 3);
+  for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.BufferAttribute(seeds, 3));
+  const material = new T.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: {
+      time: { value: 0 }, drift: { value: new T.Vector2() }, snow: { value: snow },
+      pixelRatio: { value: pixelRatio }, wind: { value: new T.Vector2() },
+    },
+    vertexShader: `
+      uniform float time, pixelRatio;
+      uniform vec2 drift, wind;
+      uniform bool snow;
+      varying float opacity;
+      varying vec2 streak;
+      void main(){
+        float seed = fract(position.x*37. + position.z*19.);
+        vec3 p = position * 46.;
+        p.xz += drift;
+        float speed = (snow ? 3.2 : 29.) * (.75 + .5*seed);
+        p.y -= time * speed;
+        streak = vec2(0.,1.);
+        if (snow) {
+          float phase = time * (1.1 + .6*seed) + position.y*63.;
+          vec2 sway = wind / max(4.,length(wind));
+          p.xz += vec2(.42*sin(phase),.32*cos(phase)) + .66*sway*sin(.78*phase);
+        } else {
+          vec3 fall = mat3(viewMatrix) * vec3(wind.x,-speed,wind.y);
+          if (length(fall.xy) > 1.) streak = normalize(vec2(fall.x,-fall.y));
+        }
+        p = mod(p - cameraPosition + 23.,46.) - 23.;
+        float dist = length(p);
+        opacity = smoothstep(1.,4.,dist) * (1.-smoothstep(12.,23.,dist));
+        opacity *= smoothstep(0.,1.,p.y + cameraPosition.y) * (.74 + .26*seed);
+        gl_Position = projectionMatrix * vec4(mat3(viewMatrix)*p,1.);
+        // Clamp in CSS pixels before scaling to the drawing buffer.
+        float size = snow ? clamp((73. + 38.*seed)/max(dist,1.),3.,11.)
+                          : clamp(248./max(dist,1.),9.,26.);
+        gl_PointSize = size * pixelRatio;
+      }`,
+    fragmentShader: `
+      uniform bool snow;
+      varying float opacity;
+      varying vec2 streak;
+      void main(){
+        vec2 p = gl_PointCoord - .5;
+        if (snow) {
+          float flake = 1. - smoothstep(.065,.5,length(p));
+          gl_FragColor = vec4(1.,.965,.89,.86*flake*opacity);
+        } else {
+          float across = abs(dot(p,vec2(streak.y,-streak.x)));
+          float along = dot(p,streak);
+          float line = (1.-smoothstep(.012,.065,across)) * smoothstep(-.5,.20,along);
+          gl_FragColor = vec4(.62,.77,.94,.7*line*(1.-smoothstep(.32,.5,along))*opacity);
+        }
+        #include <colorspace_fragment>
+      }`,
+  });
+  const drops = new T.Points(geometry, material);
+  drops.frustumCulled = false;
+  drops.renderOrder = 10;
+  drops.name = kind;
+  return drops;
 }
