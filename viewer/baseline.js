@@ -140,17 +140,24 @@ function busText() {
   list.replaceChildren(...(r ? busLayer.routeSummary(r) : []).map(t => Object.assign(document.createElement("li"), { textContent: t })));
   list.hidden = !r;
 }
+let busRequest = 0;
 async function enableBus(route) {
+  const request = ++busRequest;
   if (route) busWanted = route;
   $("busKey").hidden = !$("bus").checked;
   if (!$("bus").checked) {
     busLayer?.stop();
+    $("busPick").textContent = "";
+    $("railTip").hidden = true;
     return paint();
   }
   try {
     busLoading ??= import("./bus.js").then(m => m.busLayer());
-    busLayer = await busLoading;
+    const loaded = await busLoading;
+    if (request !== busRequest || !$("bus").checked) return;
+    busLayer = loaded;
   } catch {
+    if (request !== busRequest) return;
     busLoading = undefined;
     $("bus").checked = false;
     $("busKey").hidden = true;
@@ -164,7 +171,14 @@ async function enableBus(route) {
   if (busWanted && busLayer.routes.has(busWanted)) $("busRoute").value = busWanted;
   busWanted = "";
   busLayer.state.route = $("busRoute").value;
-  busLayer.state.onchange = () => { busText(); paint(); };
+  busLayer.state.onchange = () => {
+    if (busLayer.state.error) {
+      $("busPick").textContent = "";
+      $("railTip").hidden = true;
+    }
+    busText();
+    paint();
+  };
   busLayer.start();
   busText();
   paint();
@@ -173,15 +187,16 @@ const railMeaning = {
   live: "Live MBTA trains, updated every 15 seconds.",
   history: "Lines and stations open in the chosen year.",
 };
-// The history slider steps through the years that have events, not every year.
+// Keep all event years and preserve exact years in shared links, even between events.
 let railYears = [], railWanted = 1912;
 const railYear = () => (railYears.length ? railYears[+$("railYearIn").value] : railWanted);
 function railYearsFrom(events) {
   if (railYears.length) return;
-  railYears = [...new Set(events.map(e => e.year))].sort((a, b) => a - b);
-  if (!railYears.length) return;
-  const nearest = railYears.reduce((best, y, i) => (Math.abs(y - railWanted) < Math.abs(railYears[best] - railWanted) ? i : best), 0);
-  Object.assign($("railYearIn"), { min: 0, max: railYears.length - 1, step: 1, value: nearest });
+  const input = $("railYearIn");
+  const first = +input.min, last = +input.max;
+  const requested = Number.isInteger(railWanted) ? Math.max(first, Math.min(last, railWanted)) : 1912;
+  railYears = [...new Set([first, last, requested, ...events.map(e => e.year)])].sort((a, b) => a - b);
+  Object.assign(input, { min: 0, max: railYears.length - 1, step: 1, value: railYears.indexOf(requested) });
 }
 function railMode() {
   return document.querySelector("#railKey [aria-pressed=true]")?.dataset.rail || "live";
@@ -893,6 +908,7 @@ function bind() {
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
   $("busRoute").onchange = () => {
+    $("busPick").textContent = "";
     if (busLayer) busLayer.state.route = $("busRoute").value;
     busText();
     paint();

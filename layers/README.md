@@ -59,7 +59,7 @@ Trains have two views. They never mix, and neither uses a timetable.
 | View | What it shows | What it cannot show |
 | --- | --- | --- |
 | [Live](../baseline.html#place=city&rail=live&air=0) | Positions the MBTA reports for Red, Green D and E, Fitchburg and Lowell trains near Cambridge. The parcel map draws each report where it was made; reports older than two minutes are hollow. | Where on the track a train is. Selecting Live makes the browser ask `api-v3.mbta.com` every 15 seconds, without a key, until another view is chosen. |
-| [History](../baseline.html#place=city&rail=history&ry=1912&air=0) | Lines and stations open in a chosen year, and that year's events, from [dated records](rail_history_records.json). The year slider steps through the years that have events. | Older alignments. Today's service shapes stand in for them. Estimated stations are dashed. |
+| [History](../baseline.html#place=city&rail=history&ry=1912&air=0) | Lines and stations open in a chosen year, and that year's events, from [dated records](rail_history_records.json). The slider includes event years, both endpoints and the exact year in a shared link. | Older alignments. Today's service shapes stand in for them. Estimated stations are dashed. |
 
 Hover over a train or station, or select it, for its card. A live train's card names its fleet class when the reported car number falls in a class's range in the [fleet records](../data/train-fleet.json): builder, years, length, power and sources. These records come from the Railwayback fleet data. Some cite an unofficial enthusiast roster and say so.
 
