@@ -93,10 +93,12 @@ test("Dry nights light windows and lamp heads without a reflection pass or extra
 
 test("Rain and snow each use one depth-tested batch of 400 immutable seeds", () => {
   for (const kind of ["rain", "snow"]) {
-    const drops = precipitation(kind);
+    const drops = precipitation(kind, 1.55);
     assert.ok(drops.isPoints);
     assert.equal(drops.geometry.attributes.position.count, 400);
     assert.equal(drops.material.uniforms.snow.value, kind === "snow");
+    assert.equal(drops.material.uniforms.pixelRatio.value, 1.55);
+    assert.deepEqual(drops.material.uniforms.wind.value.toArray(), [0, 0]);
     assert.ok(drops.material.depthTest && !drops.material.depthWrite);
     assert.equal(drops.frustumCulled, false);
     drops.geometry.dispose();

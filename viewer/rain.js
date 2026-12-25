@@ -240,7 +240,7 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
 
 // One static buffer. Wrap the world-space field around the eye, so moving down
 // the street gives parallax without streaming positions from the CPU.
-export function precipitation(kind) {
+export function precipitation(kind, pixelRatio = 1) {
   const snow = kind === "snow";
   const seeds = new Float32Array(400 * 3);
   for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
@@ -250,33 +250,54 @@ export function precipitation(kind) {
     transparent: true, depthWrite: false,
     uniforms: {
       time: { value: 0 }, drift: { value: new T.Vector2() }, snow: { value: snow },
+      pixelRatio: { value: pixelRatio }, wind: { value: new T.Vector2() },
     },
     vertexShader: `
-      uniform float time;
-      uniform vec2 drift;
+      uniform float time, pixelRatio;
+      uniform vec2 drift, wind;
       uniform bool snow;
       varying float opacity;
+      varying vec2 streak;
       void main(){
-        float seed = position.x;
+        float seed = fract(position.x*37. + position.z*19.);
         vec3 p = position * 46.;
         p.xz += drift;
-        p.y -= time * (snow ? 3.2 : 29.) * (.75 + .5*seed);
-        if (snow) p.x += .68*sin(time*1.45 + seed*64.);
+        float speed = (snow ? 3.2 : 29.) * (.75 + .5*seed);
+        p.y -= time * speed;
+        streak = vec2(0.,1.);
+        if (snow) {
+          float phase = time * (1.1 + .6*seed) + position.y*63.;
+          vec2 sway = wind / max(4.,length(wind));
+          p.xz += vec2(.42*sin(phase),.32*cos(phase)) + .66*sway*sin(.78*phase);
+        } else {
+          vec3 fall = mat3(viewMatrix) * vec3(wind.x,-speed,wind.y);
+          if (length(fall.xy) > 1.) streak = normalize(vec2(fall.x,-fall.y));
+        }
         p = mod(p - cameraPosition + 23.,46.) - 23.;
         float dist = length(p);
-        opacity = smoothstep(1.,4.,dist) * (1.-smoothstep(16.,23.,dist));
-        opacity *= smoothstep(0.,1.,p.y + cameraPosition.y) * (.55 + .45*seed);
+        opacity = smoothstep(1.,4.,dist) * (1.-smoothstep(12.,23.,dist));
+        opacity *= smoothstep(0.,1.,p.y + cameraPosition.y) * (.74 + .26*seed);
         gl_Position = projectionMatrix * vec4(mat3(viewMatrix)*p,1.);
-        gl_PointSize = clamp((snow ? 56. : 205.) / max(dist,1.),2.,snow ? 6. : 19.);
+        // Clamp in CSS pixels before scaling to the drawing buffer.
+        float size = snow ? clamp((73. + 38.*seed)/max(dist,1.),3.,11.)
+                          : clamp(248./max(dist,1.),9.,26.);
+        gl_PointSize = size * pixelRatio;
       }`,
     fragmentShader: `
       uniform bool snow;
       varying float opacity;
+      varying vec2 streak;
       void main(){
         vec2 p = gl_PointCoord - .5;
-        if (!snow) p.x = (p.x + .115*p.y)*7.;
-        float alpha = (1. - smoothstep(.10,.50,length(p))) * opacity;
-        gl_FragColor = snow ? vec4(.73,.79,.87,.78*alpha) : vec4(.49,.62,.75,.48*alpha);
+        if (snow) {
+          float flake = 1. - smoothstep(.065,.5,length(p));
+          gl_FragColor = vec4(1.,.965,.89,.86*flake*opacity);
+        } else {
+          float across = abs(dot(p,vec2(streak.y,-streak.x)));
+          float along = dot(p,streak);
+          float line = (1.-smoothstep(.012,.065,across)) * smoothstep(-.5,.20,along);
+          gl_FragColor = vec4(.62,.77,.94,.7*line*(1.-smoothstep(.32,.5,along))*opacity);
+        }
         #include <colorspace_fragment>
       }`,
   });

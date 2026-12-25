@@ -246,6 +246,29 @@ test("Cloud drift goes downwind, integrates elapsed time and survives observatio
   assert.equal(lighting.drift([0, 0], 1), false);
 });
 
+test("Only the live dome tracks the opposite lunar bearing and the fog color", () => {
+  const dome = new T.Mesh(), fog = new T.FogExp2();
+  const lighting = createLighting(new T.DirectionalLight(), new T.HemisphereLight(), dome, fog);
+  const look = elevation => resolveLiveLook({ elevation, azimuth: 270 }, { summary: "Fog" });
+  assert.equal(look(-6).moon, null);
+  let height = 0;
+  for (const elevation of [-9, -18, -60]) {
+    lighting.set("live", false, false, look(elevation));
+    const { towardMoon, horizon, veil } = dome.material.uniforms;
+    near(towardMoon.value.length(), 1, 1e-8);
+    near(towardMoon.value.z, 0, 1e-8);
+    assert.ok(towardMoon.value.x > 0 && towardMoon.value.y > height);
+    height = towardMoon.value.y;
+    assert.equal(horizon.value, fog.color);
+    assert.equal(veil.value, 1);
+  }
+  lighting.set("live", false, false, resolveLiveLook({ elevation: 25, azimuth: 120 }, null));
+  assert.equal(dome.material.uniforms.veil.value, 0);
+  lighting.set("golden", false);
+  assert.equal(dome.material.uniforms.towardMoon, undefined);
+  assert.equal(dome.material.uniforms.veil, undefined);
+});
+
 test("Stars fade in below -6 degrees and all six static looks reset live uniforms", () => {
   const at = elevation => resolveLiveLook({ elevation, azimuth: 280 }, { cloudCover: 30 });
   for (const [angle, factor] of [[1, 0], [-6, 0], [-9, .5], [-12, 1], [-30, 1]]) {

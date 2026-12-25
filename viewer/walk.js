@@ -900,7 +900,7 @@ function syncPrecipitation(kind) {
     drops = null;
   }
   if (kind && !drops) {
-    drops = precipitation(kind);
+    drops = precipitation(kind, renderer.getPixelRatio());
     // Keep falling particles out of the pavement mirror.
     drops.layers.set(1);
     cam.layers.enable(1);
@@ -927,6 +927,7 @@ function syncLighting() {
     stopWeather = watchLiveWeather((look, status, source) => {
       liveLook = look;
       syncPrecipitation(look.precipitation);
+      if (drops) drops.material.uniforms.wind.value.fromArray(look.wind);
       $("liveConditions").textContent = status;
       chip.title = source ?? "Cambridge solar time";
       applyLighting();

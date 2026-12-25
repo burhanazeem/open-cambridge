@@ -152,8 +152,11 @@ export function createLighting(sun, fill, dome, fog, background) {
   const daylight = dome.material;
   const tinted = skyMaterial(daylight.map);
   const u = tinted.uniforms;
+  const towardMoon = new T.Vector3();
+  const veil = { value: 0 };
   const liveDome = new T.ShaderMaterial({
-    uniforms: u, vertexShader: tinted.vertexShader, fragmentShader: liveSkyGLSL,
+    uniforms: { ...u, towardMoon: { value: towardMoon }, horizon: { value: fog.color }, veil },
+    vertexShader: tinted.vertexShader, fragmentShader: liveSkyGLSL,
     side: T.BackSide, depthWrite: false,
   });
   const midnight = new T.Color();
@@ -188,6 +191,10 @@ export function createLighting(sun, fill, dome, fog, background) {
       dome.material = current ? liveDome : look === looks.day ? daylight : tinted;
       u.cloudBias.value = current?.cloudBias ?? 0;
       u.nightFactor.value = current?.nightFactor ?? 0;
+      if (current) {
+        if (current.moon) towardMoon.fromArray(current.moon).normalize();
+        veil.value = current.foggy ? 1 : .6 * T.MathUtils.smoothstep(current.cloudBias, .15, .48);
+      }
       if (!current) u.cloudShift.value.set(0, 0);
       u.lite.value = compact;
       u.dusk.value = preset === "rain" ? 1 : 0;

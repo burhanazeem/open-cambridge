@@ -65,8 +65,8 @@ vec3 streetSkyDepth(vec3 dir,vec3 sunDir,vec3 high,vec3 low,vec3 halo,float mist
 // coverage and shading. Keep the star coordinates fixed in world space.
 export const liveSkyGLSL = `
 varying vec3 ray;
-uniform vec3 towardSun, high, low, halo;
-uniform float cloudBias, nightFactor, mist, dusk;
+uniform vec3 towardSun, towardMoon, high, low, halo, horizon;
+uniform float cloudBias, nightFactor, mist, dusk, veil;
 uniform vec2 cloudShift;
 uniform bool lite;
 ${streetSkyGLSL}
@@ -80,25 +80,46 @@ void main(){
   vec2 uv = dir.xz / (h + .18) - cloudShift;
   float n = 0.;
   if (cloudBias > -.5) n = lite ? oc_noise(uv*1.1) : oc_cloudDensity(uv);
-  float cover = smoothstep(.40,.64,n + cloudBias) * smoothstep(.015,.16,h);
-  float edge = smoothstep(.03,.24,n + cloudBias - .40);
+  float density = smoothstep(.40,.64,n + cloudBias);
+  float cover = density * smoothstep(.015,.16,h);
+  float rim = 4. * density * (1. - density);
+  float sunset = sun * (1. - smoothstep(.05,.34,towardSun.y));
   vec3 shade = mix(high,low,.58)*.76;
-  vec3 lit = mix(low,vec3(1.),(.46 - .24*dusk)*daylight);
+  vec3 lit = mix(low,vec3(1.),(.46 - .24*dusk)*daylight*(1.-.72*sunset));
   vec3 cloud = mix(shade,lit,smoothstep(.32,.84,n));
-  cloud += halo * sun * pow(g,5.) * (.36 - .24*edge);
+  // Thin edges catch the sun. Low light washes the undersides in peach.
+  float facing = g*g;
+  cloud += halo * sun * facing*facing * (.12 + .48*rim);
+  float underside = (1. - smoothstep(.36,.8,n)) * (1. - .65*h);
+  cloud += vec3(1.,.34,.12) * sunset * (.12 + .54*facing) * (underside + .35*rim);
   sky = mix(sky,cloud,cover * .94);
   sky += sun * halo * ((.35 + mist*.21)*pow(g,4.) + 1.3*pow(g,90.)) * (1. - .82*cover);
   sky += sun * (1.-cover) * vec3(1.,.9,.63) * smoothstep(.99990,.99997,g);
 
-  if (nightFactor > 0. && cloudBias < .45) {
+  if (nightFactor > 0. && cloudBias < .45 && veil < 1.) {
+    float clearSky = nightFactor * (1.-cover) * (1.-veil);
     vec2 grid = dir.xz * (96. / (1. + h));
     float seed = oc_hash(floor(grid));
     vec2 point = fract(grid) - .2 - .6*fract(seed*vec2(73.,289.));
-    float radius = clamp(length(fwidth(grid)),.025,.22);
-    float star = 1. - smoothstep(.12*radius,.85*radius,length(point));
-    float light = smoothstep(.946,1.,seed) * smoothstep(.13,.5,h) * (1. - cover);
-    sky += vec3(.64,.77,1.) * star * light * nightFactor * .65;
+    float radius = clamp(length(fwidth(grid)),.025,.18);
+    float bright = smoothstep(.995,1.,seed);
+    float r = length(point)/radius;
+    float star = 1. - smoothstep(.1,.76 + .48*bright,r);
+    float light = smoothstep(.93,.99,seed) * (.19 + .81*bright);
+    float glint = .08 * bright * (1.-smoothstep(.5,2.4,r));
+    sky += mix(vec3(.58,.73,1.),vec3(1.,.93,.78),bright)
+         * (star*light + glint) * smoothstep(.09,.42,h) * clearSky;
+
+    // Chord distance keeps the disc round across the dome, including the seam.
+    float d = length(dir-towardMoon);
+    float aa = max(.0004,.6*fwidth(d));
+    float disc = 1. - smoothstep(.018-aa,.018+aa,d);
+    float glow = .12/(1. + 850.*d*d) + .038/(1. + 60.*d*d);
+    sky += vec3(.61,.76,1.) * glow * clearSky;
+    vec3 pearl = mix(vec3(1.,.96,.81),vec3(.69,.78,.94),smoothstep(.004,.02,d));
+    sky = mix(sky,pearl,disc*clearSky);
   }
+  sky = mix(sky,horizon,veil*(1. - smoothstep(0.,.48,h)));
   gl_FragColor = vec4(sky,1.);
   #include <colorspace_fragment>
   // Break up wide gradient bands without a separate noise texture.

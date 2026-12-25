@@ -51,6 +51,9 @@ export function resolveLiveLook({ elevation, azimuth, offset }, weather) {
   const cloudBias = weather?.cloudCover == null ? 0 : weather.cloudCover / 100 - 0.5;
   return {
     name, offset, nightFactor, cloudBias,
+    // Illustrated moon opposite the solar bearing. Compress its arc for street views.
+    moon: nightFactor ? sunOffset(15 - .4 * elevation, azimuth + 180) : null,
+    foggy: /fog/i.test(weather?.summary ?? ""),
     wind: weather?.wind ?? [0, 0],
     precipitation: weather?.precipitation ?? null,
   };
