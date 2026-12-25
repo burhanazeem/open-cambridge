@@ -372,11 +372,10 @@ function pill(parent, [text, href]) {
   a.rel = "noopener noreferrer";
 }
 
-export function renderCard(box, card) {
-  const head = put(box, "p", null, "storeKind");
-  head.append(icon(card.category));
-  put(head, "span", card.kicker);
-  put(box, "h2", card.title);
+// Keep the selected place, open details and keyboard focus while the clock changes.
+const livePlaces = new WeakMap();
+function drawHours(box, card) {
+  box.replaceChildren();
   put(box, "p", card.label, "storeStatus " + card.state);
   if (card.today) {
     const line = put(box, "p", null, "storeToday");
@@ -384,6 +383,33 @@ export function renderCard(box, card) {
     line.append(" · " + card.today.text);
   }
   for (const text of [card.note, card.preview]) if (text) put(box, "p", text, "storeQuiet");
+}
+
+export function refreshPlaces(box, date) {
+  const clock = box.querySelector(".storeClock"), item = livePlaces.get(clock);
+  if (!item) return;
+  drawHours(clock, { ...stateOf(item, date), today: todayHours(item.spec, date) });
+  const weekday = cambridgeTime(date).weekday;
+  box.querySelectorAll(".storeWeek > *").forEach((node, i) =>
+    node.classList.toggle("today", Math.floor(i / 2) === weekday));
+}
+
+// Both viewers read preview time from the query, before their different location hashes.
+export function placeLinks(item, toWalk, at) {
+  if (!item.lot) return [];
+  const preview = fromCambridge(at) ? "at=" + encodeURIComponent(at) : "";
+  const lot = encodeURIComponent(item.lot);
+  return toWalk
+    ? [["Street view", "walk.html?shops=1" + (preview ? "&" + preview : "") + "#" + lot + (item.row ? "~row-" + item.row : "")]]
+    : [["Parcel map", "baseline.html" + (preview ? "?" + preview : "") + "#shops=1&lot=" + lot]];
+}
+
+export function renderCard(box, card) {
+  const head = put(box, "p", null, "storeKind");
+  head.append(icon(card.category));
+  put(head, "span", card.kicker);
+  put(box, "h2", card.title);
+  drawHours(put(box, "div", null, "storeClock"), card);
   if (card.address) put(box, "p", card.address, "storeAddress");
   const pills = put(box, "div", null, "storePills");
   for (const link of card.pills) pill(pills, link);
@@ -427,6 +453,7 @@ export function showPlaces(box, items, data, { date = new Date(), preview = fals
     else card.preview = "Preview for " + day + ", " + timeText(t.minutes);
   }
   let others = renderCard(box, card);
+  if (!preview) livePlaces.set(box.querySelector(".storeClock"), item);
   if (items.length < 2) return;
   // A few neighbors show at once. A food hall's worth waits behind one line.
   if (items.length > 5) {
@@ -443,7 +470,7 @@ export function showPlaces(box, items, data, { date = new Date(), preview = fals
     button.append(icon(other.category, 20));
     put(button, "span", other.name);
     button.onclick = () => {
-      showPlaces(box, items, data, { date, preview, links }, i);
+      showPlaces(box, items, data, { date: preview ? date : new Date(), preview, links }, i);
       box.querySelector("h2")?.scrollIntoView({ block: "nearest" });
     };
   });

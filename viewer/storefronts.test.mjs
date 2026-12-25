@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { cambridgeTime, cardFor, CATEGORIES, dayList, evaluateHours, filterItems, fromCambridge, GROUPS, holiday,
-  mapItems, parseHours, spread, todayHours, weekHours }
+  mapItems, parseHours, placeLinks, refreshPlaces, showPlaces, spread, todayHours, weekHours }
   from "./storefronts.js";
 import { clearView, frontOf, nearestEdge, onSchedule, placeSigns, signText } from "./walk-storefronts.js";
 
@@ -111,6 +111,40 @@ const data = {
     { days: ["Fri"], where: "9 Main St", hours: "11-2", address: "9 Main St", point: [100, 0] },
     { days: ["Sat"], where: "Events", hours: null, address: null, point: null }] }],
 };
+
+test("place links preserve preview time between the map and Walk, before the lot hash", () => {
+  const [place] = mapItems(data), preview = "2027-01-04T16:59";
+  const link = (walk, time) => new URL(placeLinks(place, walk, time)[0][1], "https://example.org/");
+  const walk = link(true, preview), map = link(false, walk.searchParams.get("at"));
+  assert.equal(walk.searchParams.get("shops"), "1");
+  assert.equal(walk.hash, "#F_A~row-7");
+  assert.equal(map.searchParams.get("at"), preview);
+  assert.equal(map.hash, "#shops=1&lot=F_A");
+  assert.equal(link(true, null).search, "?shops=1");
+  assert.equal(link(false, "bad").search, "");
+  assert.deepEqual(placeLinks({}, true, preview), []);
+});
+
+test("an open card updates on closing without replacing the drawer, a preview stays fixed", (t) => {
+  const make = () => ({
+    children: [], setAttribute() {}, append(...nodes) { this.children.push(...nodes); },
+    replaceChildren() { this.children = []; },
+    querySelector(selector) { return this.children.find(node => "." + node.className === selector); },
+    querySelectorAll() { return []; },
+  });
+  t.after(() => { delete globalThis.document; });
+  globalThis.document = { createElement: make, createElementNS: make };
+  const items = mapItems(data).slice(0, 1);
+  for (const preview of [false, true]) {
+    const box = make();
+    showPlaces(box, items, data, { date: at("2027-01-04T16:59"), preview });
+    const drawer = box.querySelector(".storeMore"), clock = box.querySelector(".storeClock");
+    assert.equal(clock.children[0].className, "storeStatus open");
+    refreshPlaces(box, at("2027-01-04T17:00"));
+    assert.equal(clock.children[0].className, preview ? "storeStatus open" : "storeStatus closed");
+    assert.equal(box.querySelector(".storeMore"), drawer);
+  }
+});
 
 test("open now keeps only places whose listed hours say open", () => {
   const items = mapItems(data);

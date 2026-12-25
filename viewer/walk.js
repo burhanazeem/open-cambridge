@@ -29,7 +29,7 @@ import { trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
 import { busCard } from "./bus.js";
 import { walkStorefronts } from "./walk-storefronts.js";
-import { fromCambridge, showPlaces } from "./storefronts.js";
+import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
   mini = $("mini"),
@@ -173,7 +173,8 @@ function xrayGround(on, g = ground) {
 }
 // Local place signs (viewer/walk-storefronts.js), loaded the first time the option is turned on.
 // ?at=2026-12-28T13:00 shows open and closed as of another Cambridge time.
-const shopPreview = fromCambridge(new URLSearchParams(location.search).get("at"));
+const shopAtTime = new URLSearchParams(location.search).get("at");
+const shopPreview = fromCambridge(shopAtTime);
 const shopDate = () => shopPreview || new Date();
 let shops = null, shopsLoading = null, shopRequest = 0;
 // The nearest point on the street an address names, for the side of a building a sign goes on.
@@ -191,7 +192,7 @@ function showShopCard(items) {
   setWalk(false);
   $("trainTip").hidden = true;
   showPlaces($("parcel"), items, shops.data, { date: shopDate(), preview: !!shopPreview,
-    links: (item) => item.lot ? [["Parcel map", "baseline.html#shops=1&lot=" + encodeURIComponent(item.lot)]] : [] });
+    links: (item) => placeLinks(item, false, shopAtTime) });
   $("detail").hidden = false;
   $("detail").scrollTop = 0;
 }
@@ -216,7 +217,10 @@ async function showShops(on) {
     const s = at();
     shops.visible = !state.roof;
     shops.update(s.x, s.y);
-  } else if (shops) shops.visible = false;
+  } else if (shops) {
+    shops.visible = false;
+    if ($("parcel").querySelector(".storeClock")) closeDetails();
+  }
   dirty = true;
 }
 let trainRequest = 0, trainFailure = false;
@@ -854,7 +858,10 @@ function frame() {
   if (shops && $("shops").checked && !localView && !state.roof) {
     const s = at();
     shops.visible = true;
-    if (shops.update(s.x, s.y)) dirty = true;
+    if (shops.update(s.x, s.y)) {
+      if (!$("detail").hidden) refreshPlaces($("parcel"), shopDate());
+      dirty = true;
+    }
   }
   if (buses?.visible && !localView) {
     const s = at(), n = buses.update(s.x, s.y);
@@ -880,6 +887,7 @@ function changeView(roof) {
   if (state.roof === roof) return;
   state.roof = roof;
   if (roof && document.pointerLockElement) document.exitPointerLock();
+  if (roof && $("parcel").querySelector(".storeClock")) closeDetails();
   if (!roof && foot && walls.inside(...foot)) foot = null;
   setWalk(false);
   $("street").classList.toggle("on", !roof);

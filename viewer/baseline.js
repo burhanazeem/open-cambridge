@@ -141,11 +141,10 @@ function busText() {
   list.hidden = !r;
 }
 // Local places (viewer/storefronts.js). ?at=2026-12-28T13:00 previews another time.
-let shopLayer, shopModule, shopLoading, shopItems = null, shopTick;
+let shopLayer, shopModule, shopLoading, shopTick;
 let shopRequest = 0;
 function closeShopCard() {
   $("shopCard").hidden = true;
-  shopItems = null;
   if (shopLayer) shopLayer.state.selected = null;
 }
 const shopGroup = () => document.querySelector("#shopKey [data-shops][aria-pressed=true]")?.dataset.shops || "all";
@@ -182,12 +181,10 @@ function shopText() {
   }));
 }
 function openShopCard(items) {
-  shopItems = items;
   shopLayer.state.selected = items[0].key;
   shopModule.showPlaces($("shopCardBody"), items, shopLayer.data, { date: shopLayer.now(),
     preview: !!shopLayer.state.date,
-    links: (item) => item.lot
-      ? [["Street view", "walk.html?shops=1#" + item.lot + (item.row ? "~row-" + item.row : "")]] : [] });
+    links: (item) => shopModule.placeLinks(item, true, new URLSearchParams(location.search).get("at")) });
   $("shopCard").hidden = false;
   $("shopCard").scrollTop = 0;
   paint();
@@ -195,7 +192,7 @@ function openShopCard(items) {
 async function enableShops() {
   const request = ++shopRequest;
   $("shopKey").hidden = !$("shops").checked;
-  clearInterval(shopTick);
+  clearTimeout(shopTick);
   if (!$("shops").checked) {
     closeShopCard();
     $("railTip").hidden = true;
@@ -221,12 +218,14 @@ async function enableShops() {
   $("shopError").hidden = true;
   Object.assign(shopLayer.state, { group: shopGroup(), openOnly: shopOpenOnly() });
   // Open and closed change with the clock.
-  shopTick = setInterval(() => {
+  function tick() {
+    if (!$("shopCard").hidden) shopModule.refreshPlaces($("shopCardBody"), shopLayer.now());
+    $("railTip").hidden = true;
     shopText();
     paint();
-  }, 60000);
-  shopText();
-  paint();
+    if (!shopLayer.state.date) shopTick = setTimeout(tick, 60000 - Date.now() % 60000);
+  }
+  tick();
 }
 let busRequest = 0;
 async function enableBus(route) {
@@ -364,6 +363,7 @@ function shopHover(a, b) {
 // Hovering a train or station shows its card next to the pointer (desktop pointers only).
 function railHover(e) {
   const tip = $("railTip");
+  if (compare && e.offsetX < W * split) return void (tip.hidden = true);
   const found = e.pointerType === "mouse" && (($("rail").checked && railLayer?.hit(e.offsetX, e.offsetY)) ||
     ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)) || shopHover(e.offsetX, e.offsetY));
   if (!found) return void (tip.hidden = true);
@@ -958,6 +958,7 @@ function pick(a, b) {
   paint();
 }
 function splitTo(v) {
+  $("railTip").hidden = true;
   split = bound(v, 0.04, 0.96);
   $("splitter").style.left = split * 100 + "%";
   $("splitter").setAttribute("aria-valuenow", Math.round(split * 100));
