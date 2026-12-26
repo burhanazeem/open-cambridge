@@ -1,4 +1,5 @@
 import { shapeCrown } from "./tree-records.mjs";
+import { barkRelief } from "./bark-relief.mjs";
 // Distances in feet. Tree caliper is the diameter at breast height, in inches.
 // Foliage, bark and shadows are generated locally. No image requests at runtime.
 const TAU = 2 * Math.PI;
@@ -28,6 +29,10 @@ function sheet(T, w, h, paint, repeat = false) {
 function grain(w, h, r) {
   const f = new Float32Array(w * h);
   for (let i = 0; i < f.length; i++) f[i] = r();
+  return wrappedGrain(w, h, f);
+}
+
+function wrappedGrain(w, h, f) {
   return (x, y) => {
     let a = Math.floor(x),
       b = Math.floor(y);
@@ -48,13 +53,13 @@ function bark(T) {
     512,
     1024,
     (ctx) => {
+      // Decode the offline MapSynth furrows only when painting the shared
+      // sheet. The geometry worker has no use for the material.
+      const relief = wrappedGrain(128, 128, Float32Array.from(barkRelief, (c) => parseInt(c, 16) / 15));
       const r = random(82019),
         n8 = grain(8, 8, r),
         n32 = grain(32, 16, r),
         n64 = grain(64, 128, r),
-        nA = grain(32, 8, r),
-        nB = grain(64, 16, r),
-        nC = grain(128, 32, r),
         nL = grain(16, 32, r);
       const layer = ctx.createImageData(512, 1024),
         p = layer.data;
@@ -65,12 +70,11 @@ function bark(T) {
             warp = n8(x * 8, y * 8),
             broad = n32(x * 32, y * 16);
           const s = x + warp * 0.047 + broad * 0.012 + n64(x * 64, y * 128) * 0.005;
-          const a = nA(s * 32, y * 8),
-            b = nB(s * 64, y * 16),
-            c = nC(s * 128, y * 32);
-          const n = a * 0.48 + b * 0.32 + c * 0.2;
-          const h = (n - 0.45) * 78 + 18 * r() + 24 * broad + 12 * warp;
-          const ridge = (n < 0.4 ? -30 : 0) + (c < 0.25 ? -19 : 0) + (c > 0.8 ? 12 : 0);
+          // Whole repeats preserve the seam around the trunk and along limbs.
+          const plate = relief(s * 128, y * 256);
+          const fibre = relief(s * 384 + 47, y * 512 + 31);
+          const h = (plate - 0.5) * 102 + (fibre - 0.5) * 56 + 18 * r() + 24 * broad + 12 * warp;
+          const ridge = -24 * clamp((0.36 - plate) * 5, 0, 1);
           const lichen = Math.max(0, nL(x * 16, y * 32) + 0.35 * r() + 0.15 * broad - 1.08) * 114;
           const l = 74 + h + ridge + lichen;
           p[i++] = l + 9;

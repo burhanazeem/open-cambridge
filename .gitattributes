@@ -12,6 +12,7 @@ walk/memorial-waterfront.json linguist-generated=true
 data/building-detail.csv linguist-generated=true
 data/street-coverage.csv linguist-generated=true
 viewer/commercial.json linguist-generated=true
+viewer/bark-relief.mjs linguist-generated=true
 viewer/commercial-roofs.json linguist-generated=true
 viewer/neighborhoods/decks.json linguist-generated=true
 viewer/neighborhoods/deck-views.json linguist-generated=true
