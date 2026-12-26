@@ -1,3 +1,7 @@
+import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
+import { parkwayTraffic } from "./parkway-traffic.mjs";
+import { streetsideLife } from "./streetside-life.mjs";
+import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
@@ -79,6 +83,10 @@ const city = new T.Scene(),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
 let avenue, river, riverStreets, bankRows;
+let contact, life, traffic;
+let streetMotion = false, streetTime = 0, streetWait = 0;
+const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let renderer,
   lighting,
   liveLook,
@@ -278,6 +286,7 @@ let trainRequest = 0, trainFailure = false;
 let busRequest = 0, busFailure = false;
 async function showBuses(on) {
   const request = ++busRequest;
+  dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
   if (on) url.searchParams.set("buses", "1");
   else url.searchParams.delete("buses");
@@ -336,6 +345,7 @@ async function showTrains(on) {
 function setup() {
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
+  contact = streetContact(renderer);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -452,8 +462,8 @@ async function buildBlock(seq, x, y, force) {
   const group = B.filter((b) => near(b.box, x, y, 760));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
-  const nextMats = detail ? surfaces.mats : mats;
   const along = !state.plain && state.avenue && onAvenue(streets, x, y);
+  const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront : surfaces.mats;
   if (bank) riverStreets ??= localStreets(streets);
   const local = bank ? riverStreets : streets;
   const points = state.plain ? [] : blockTrees(x, y, along, local);
@@ -535,6 +545,11 @@ async function buildBlock(seq, x, y, force) {
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     flora.finish(buffers ?? generateTrees(T, points, 0, true));
+    if (along) {
+      canopyLight(t);
+      g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
+      if (g.userData.leaves) g.add(g.userData.leaves);
+    }
     lighting.tintTrees(t);
     if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
@@ -545,6 +560,7 @@ async function buildBlock(seq, x, y, force) {
   // worker job. A newer camera can supersede this block while it waits.
   if (bank) river ??= riverPark(city, true);
   if (river) river.visible = bank;
+  lighting.corridor(bank || along);
   bankRows = nextBankRows;
   avenue = street;
   transparentStreet(ground,null);
@@ -735,6 +751,9 @@ function launchRide() {
   setWalk(false);
   held.clear();
   pauseRide();
+  // Release the parent view's multisampled buffers while the embedded
+  // ride owns a second WebGL renderer. draw() recreates them on return.
+  contact.dispose();
   const ride = document.createElement("iframe");
   ride.title = "Memorial Drive";
   const embedded = $("memorialPage");
@@ -1055,6 +1074,14 @@ function draw() {
     if (avenue.skyline) avenue.skyline.visible = !state.roof;
   }
   const longView = (avenue || river?.visible) && !state.roof;
+  if (river?.visible) {
+    river.userData.autumn.value = state.light === "autumn";
+    // The same clock holds the water still during reduced-motion redraws.
+    riverStreets.riverWater().uniforms.time.value = streetTime;
+  }
+  const leaves = ground.userData.leaves;
+  if (leaves) leaves.visible = !!avenue && !state.roof && state.light === "autumn" &&
+    !state.plain && !utilities.mode && !network.mode;
   if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
     city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00056;
   }
@@ -1069,6 +1096,19 @@ function draw() {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
+  streetMotion = !!longView && !state.plain && !utilities.mode && !network.mode &&
+    !(trains?.visible && trains.xray) && $("activity").checked;
+  if (streetMotion) {
+    const areas = { avenue: !!avenue, memorial: !!river?.visible };
+    life ??= streetsideLife(city, pocket.matches);
+    life.update(cam, streetTime, areas);
+    if (!$("buses").checked) {
+      traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
+      traffic.update(cam, streetTime, areas);
+    }
+  }
+  if (!streetMotion && life) life.group.visible = false;
+  if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
   const glow = wet || liveLook?.nightFactor > 0;
   const reflective = wet && !utilities.mode && !network.mode;
   if (evening && (!glow || evening.wet !== reflective)) {
@@ -1081,7 +1121,8 @@ function draw() {
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
-  else renderer.render(city, cam);
+  else contact.draw(city, cam, !state.roof && state.grade && !state.plain &&
+    (avenue || river?.visible) && !pocket.matches && !wet && state.light !== "live");
   disposeMaterials(previousMaterials);
   refreshHUD(s);
   dirty = false;
@@ -1348,6 +1389,16 @@ function frame() {
     expireTransitTip(buses, n);
     if (buses.changed) dirty = true;
   }
+  // Keep idle views cheap. Resume with the same stride when returning from
+  // a menu, a hidden tab or any of the analytical layers.
+  if (!localView && streetMotion && !document.hidden && !reducedMotion.matches) {
+    // An empty frustum must still advance until the next passer-by arrives.
+    const interval = life.active || traffic?.group.visible ? 1 / 18 : .4;
+    streetTime += dt;
+    streetWait += dt;
+    if (streetWait >= interval) dirty = true;
+    if (dirty) streetWait = 0;
+  }
   const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
   else {
@@ -1493,6 +1544,7 @@ function showMode() {
   $("avenue").disabled = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
+  $("activity").disabled = state.plain;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -2381,6 +2433,7 @@ function controls(locate) {
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };
+  $("activity").onchange = () => { dirty = true; };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);

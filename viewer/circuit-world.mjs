@@ -1,3 +1,4 @@
+import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 // Race and Walk share the same local coordinate system and rendering layers.
 // Generate the next stretch ahead in small stages, then swap it in one frame.
 import * as T from "three";
@@ -12,11 +13,11 @@ import { avenueLayer, onAvenue } from "./avenue.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { reflectSky } from "./window-sky.js";
-import { dispose } from "./dispose.js";
+import { dispose, disposeMaterials } from "./dispose.js";
 import { createLighting } from "./lighting.js";
 import { plaza, plazaHeight } from "./circuit-plaza.mjs";
 import { circuitWest, westHeight, westCanopy } from "./circuit-west.mjs";
-import { riverPark, localStreets, illustrateBank, nearMemorial, memorialRecords } from "./memorial-layer.mjs";
+import { riverPark, bankFinish, localStreets, illustrateBank, nearMemorial, memorialRecords } from "./memorial-layer.mjs";
 import { readCity } from "./context.js";
 import { roofField, streetShade } from "./avenue-light.mjs";
 import { wrap } from "./circuit-course.mjs";
@@ -34,6 +35,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
   scene.fog = new T.FogExp2("#e7e8dc", 0.0022);
   dome.scale.setScalar(1.46);
   const light = createLighting(sun, fill, dome, scene.fog, scene.background);
+  light.corridor(true);
   sun.shadow.mapSize.setScalar(mobile ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -190, right: 190, bottom: -190, top: 190, near: 1, far: 650 });
   sun.shadow.camera.updateProjectionMatrix();
@@ -65,7 +67,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     approaching = false;
   function mountRiver() {
     river = riverPark(scene, true);
-    if (!river) return;
+    river.userData.autumn.value = true;
     river.visible = false;
     river.updateMatrixWorld(true);
     river.traverse((m) => {
@@ -98,13 +100,9 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
       ({ box: [a, b, c, d] }) => Math.max(a - x, x - c, 0) ** 2 + Math.max(b - y, y - d, 0) ** 2 < 640 ** 2,
     );
     const loading = ensureTiles(x, y);
-    if (bank && !river) {
-      mountRiver();
-      await frame();
-    }
     const surface = surfaces[slot];
     slot ^= 1;
-    drawGround(ground, src, water, x, y, surface.mats, null, ave, bank);
+    drawGround(ground, src, water, x, y, surface.mats, null, ave, bank, true);
     surface.bake(ground, area, x, y);
     if (!initial) await frame();
     streetscape(ground, src, x, y, mats, west ? (id, kind) => id === 4972 && kind === "WALL" : null);
@@ -166,6 +164,9 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     if (west) westCanopy(flora, x, y, mobile);
     if (ave) campusCanopy(flora, x, y, mobile);
     flora.finish();
+    canopyLight(trees);
+    const leaves = autumnVerge(ground.userData.localCurbs, x, y, mobile);
+    if (leaves) ground.add(leaves);
     light.tintTrees(trees);
     if (street?.brookTrees) light.tintTrees(street.brookTrees);
     group.updateMatrixWorld(true);
@@ -176,18 +177,23 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
       s,
       bank,
       group,
-      dispose() {
+      dispose(deferred) {
         field.texture.dispose();
-        dispose(group);
+        dispose(group,deferred);
       },
     };
   }
+  // Keep matching shader programs alive until the incoming block has drawn.
+  // Like Walk, bound the overlap to one set of materials, even on rapid jumps.
+  const pending = new Set();
+  const afterDraw = () => disposeMaterials(pending);
   function swap(block) {
-    current?.dispose();
+    afterDraw();
+    current?.dispose(pending);
     scene.add(block.group);
     current = block;
     shadow = -Infinity;
-    if (river) river.visible = block.bank;
+    river.visible = block.bank;
   }
   async function jump(s) {
     generation++;
@@ -196,9 +202,20 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     next = null;
     swap(await build(s + 80, true));
   }
+  // Every lap visits the river. Generate the large, reusable park once
+  // before the clock starts, avoiding a long main-thread stall on approach.
+  progress("Planting the Charles riverbank");
+  await frame();
+  mountRiver();
+  await frame();
+  bankFinish(renderer);
+  const waves = local.riverWater().uniforms;
+  renderer.initTexture(waves.slopes.value);
+  renderer.initTexture(waves.shore.value);
   progress("Setting the starting grid");
   await jump(0);
-  function update(d, cam, moving) {
+  function update(d, cam, moving, elapsed) {
+    waves.time.value = elapsed;
     dome.position.copy(cam.position);
     if (moving && !waiting && !next) {
       const key = generation;
@@ -217,10 +234,10 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
       shadow = d;
       const p = course.sample(d + 86);
       light.aim(p.x, p.y);
-      if (river?.visible)
+      if (river.visible)
         for (const [mesh, center, r2] of parkSectors) mesh.visible = center.distanceToSquared(cam.position) < r2;
       renderer.shadowMap.needsUpdate = true;
     }
   }
-  return { jump, update };
+  return { jump, update, afterDraw, towardSun: light.windowSky.towardSun.value };
 }

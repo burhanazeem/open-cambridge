@@ -141,10 +141,19 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
         rod(Q(0, lateral, h + 1.3), Q(0.44, lateral, h + 1.3), 0.18, iron);
         box(Q(0.32, lateral, h), 1.84, 4.56, 0.12, face, state.avenue ? iron : yellow);
         if (state.avenue && dist < 200) {
-          // A dark backplate with three lamp backs, not a glowing yellow slab.
+          // Rear tie rail, cast lamp backs and clamp hardware. In a
+          // street-level view the back of the nearest head fills the sky.
           for (const z of [h - 1.28, h, h + 1.28]) {
-            box(Q(.13, lateral, z), 1.17, 1.19, .28, face, 0x252e2e);
-            box(Q(-.03, lateral, z), .73, .72, .09, face, 0x3e4746);
+            box(Q(.13, lateral, z), 1.21, 1.19, .29, face, 0x293332);
+            rod(Q(.05,lateral,z),Q(-.085,lateral,z),.96,0x343f40);
+            rod(Q(-.085,lateral,z),Q(-.14,lateral,z),.51,0x293131);
+          }
+          rod(Q(-.22,lateral,h-1.74),Q(-.22,lateral,h+1.74),.145,0x495753);
+          for (const sign of [-1,1]) {
+            const z = h+sign*1.69;
+            box(Q(-.13,lateral,z),.41,.17,.37,face,0x56615c);
+            box(Q(-.32,lateral,z),.19,.19,.05,face,steel);
+            box(Q(.249,lateral+sign*.857,h),.06,4.5,.024,face,0x59625b);
           }
         }
         box(Q(0.41, lateral, h), 1.68, 4.38, 0.13, face, 0x171b1c);
@@ -152,9 +161,19 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
         for (let i = 0; i < 3; i++) {
           const level = h + (1 - i) * 1.27;
           rod(Q(0.9, lateral, level), Q(1.1, lateral, level), 1.1, dark);
-          box(Q(1.32, lateral, level + 0.52), 1.15, 0.07, 0.72, face, dark);
-          for (const d of [-1, 1])
-            box(Q(1.22, lateral + d * 0.54, level + 0.24), 0.06, 0.49, 0.55, face, dark);
+          if (state.avenue && dist < 180) {
+            const axis = new T.Vector3(u,0,-v);
+            for (let i=-3; i<=3; i++) {
+              const a = i * Math.PI/7;
+              const q = yaw(face).premultiply(new T.Quaternion().setFromAxisAngle(axis,a));
+              add("fittings",Q(1.33,lateral+.54*Math.sin(a),level+.54*Math.cos(a)),
+                q,.271,.049,.84-.32*Math.abs(Math.sin(a)),0x151e1d);
+            }
+          } else {
+            box(Q(1.32, lateral, level + 0.52), 1.15, 0.07, 0.72, face, dark);
+            for (const d of [-1, 1])
+              box(Q(1.22, lateral + d * 0.54, level + 0.24), 0.06, 0.49, 0.55, face, dark);
+          }
           add("lenses", Q(1.11, lateral, level), yaw(face), 0.94, 0.94, 0.13, [facing, i]);
         }
       };
@@ -164,6 +183,26 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
       const side = Math.sign(end);
       box(P(0.38, 0, 7.6), 1.53, 1.55, 0.78, face, yellow);
       box(P(0.8, 0, 7.6), 1.36, 1.35, 0.11, face, dark);
+      if (state.avenue && dist < 180 && state.main === "green") {
+        box(P(1.02,0,8.29),1.52,.079,.54,face,iron);
+        // Illustrative static crosswalk icons follow the fixed avenue lights.
+        const line = (x,y,a,b,c,w=.092) => rod(P(.90,x,7.6+y),P(.90,a,7.6+b),w,c);
+        if (facing) {
+          const white=0xfff7dd;
+          ball(P(.91,.063,7.98),.17,.18,.17,white);
+          line(.01,.24,-.055,-.045,white,.158);
+          line(.01,.195,-.18,.132,white);
+          line(-.18,.132,-.245,.012,white);
+          line(.01,.195,.24,.018,white);
+          line(-.055,-.045,-.23,-.39,white,.118);
+          line(-.055,-.045,.204,-.39,white,.118);
+        } else {
+          const orange=0xff5e17;
+          box(P(.90,0,7.47),.484,.46,.067,face,orange);
+          for (let j=0;j<4;j++) line((j-1.5)*.125,.06,(j-1.5)*.125,.42-Math.abs(j-2)*.052,orange,.10);
+          line(-.172,-.098,-.37,.14,orange,.113);
+        }
+      }
       // Unlit pushbutton housing below the pedestrian display.
       box(P(0.28, 0, 4.1), 0.62, 1.12, 0.24, face, yellow);
       rod(P(0.4, 0, 3.91), P(0.5, 0, 3.91), 0.37, steel);
@@ -282,7 +321,7 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
   const lite = state.avenue && state.mobile;
   const make = {
     fittings: () => new T.BoxGeometry(),
-    tubes: () => new T.CylinderGeometry(0.5, 0.5, 1, lite ? 6 : 9, 1, !!lite),
+    tubes: () => new T.CylinderGeometry(0.5, 0.5, 1, lite ? 6 : state.avenue ? 8 : 9, 1, !!lite),
     caps: () => new T.SphereGeometry(0.5, lite ? 6 : 10, lite ? 4 : 6),
     tires: () => new T.TorusGeometry(0.5, 0.028, lite ? 3 : 5, lite ? 14 : 20),
     lenses: () => new T.SphereGeometry(0.5, lite ? 7 : 14, lite ? 4 : 7),
@@ -292,6 +331,24 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
     if (!items.length) continue;
     const geometry = make[kind]();
     const mat = kind === "lenses" ? new T.MeshBasicMaterial() : mats.solid.mat;
+    if (kind === "lenses" && state.avenue) {
+      mat.onBeforeCompile = (shader) => {
+        shader.vertexShader = "varying vec2 lens;\n" + shader.vertexShader.replace("#include <begin_vertex>", `
+          #include <begin_vertex>
+          lens = position.xy*2.;
+        `);
+        shader.fragmentShader = "varying vec2 lens;\n" + shader.fragmentShader.replace("#include <opaque_fragment>", `
+          vec2 diode=fract(lens*8.)-.5;
+          float edge=dot(lens,lens);
+          float specular=1.-smoothstep(.02,.20,length(lens-vec2(-.24,.38)));
+          float led=1.-smoothstep(.12,.21,dot(diode,diode));
+          float detail=1.-smoothstep(.025,.13,length(fwidth(lens)));
+          outgoingLight *= 1.15-.5*smoothstep(.56,1.,edge)+.72*detail*(led-.5);
+          outgoingLight += vec3(.12,.155,.18)*specular;
+          #include <opaque_fragment>
+        `);
+      };
+    }
     if (mat.vertexColors)
       geometry.setAttribute(
         "color",

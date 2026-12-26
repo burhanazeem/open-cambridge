@@ -1,6 +1,7 @@
 // The City's PM-BIKE strokes include individual dashes, bicycle wheels and
 // rider heads. Keep the short pieces and tile by position when drawing them.
 import * as T from "three";
+import { wearPaint } from "./paving-grain.mjs";
 import earcut from "earcut";
 import { closest } from "./avenue-catalog.mjs";
 import paint from "../walk/avenue-paint.json" with { type: "json" };
@@ -172,20 +173,7 @@ export function avenuePaint(group, x, y, mobile, streets, axis) {
     polygonOffsetUnits: -1,
     polygonOffsetFactor: 0,
   });
-  mat.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      "#include <color_fragment>",
-      `
-      #include <color_fragment>
-      vec3 point = cameraPosition - vViewPosition * mat3(viewMatrix);
-      vec3 bit = fract(floor(point.xzx * vec3(5.2,8.4,11.1))*.1031);
-      bit += dot(bit,bit.yzx+33.33);
-      float tooth = fract((bit.x+bit.y)*bit.z);
-      float near = 1.-smoothstep(38.,115.,length(vViewPosition));
-      diffuseColor.rgb *= .84 - near*(.56*smoothstep(.91,.995,tooth) - .23*(tooth-.44));
-    `,
-    );
-  };
+  mat.onBeforeCompile = wearPaint;
   const mesh = new T.Mesh(geo, mat);
   mesh.name = "Mass Ave · bicycle symbols, road lettering and paint";
   mesh.receiveShadow = true;

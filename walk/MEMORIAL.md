@@ -4,6 +4,8 @@ Start at [Riverbend Park](../walk.html#riverbend) in Walk Cambridge and choose *
 
 ## Time trial
 
+See the [street-level notes](STREET-DETAILS.md) for the shared waterfront, bike path, simulated traffic and rider.
+
 The 4.05-mile bicycle route follows the waterfront path from the Longfellow Bridge approach to Gerry’s Landing. The two motor vehicles follow a separate 4.03-mile westbound route. Hold Up to pedal or accelerate, use Down to brake and steer into bends with Left and Right. WASD and on-screen controls also work. B rings the bike bell. Steering assist follows the selected route. Hitting the edge costs speed and adds 1.5 seconds. The browser stores a separate best time for each vehicle when storage is available. Speeds and turning forces are game settings. No live traffic is simulated.
 
 ## Cruise

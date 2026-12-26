@@ -1,5 +1,6 @@
 // Art direction for Illustrated mode. Offsets use local feet (east, up, south).
 // The static presets are visual comparisons. Live Cambridge supplies its own offset.
+import { riverDaylight } from "./river-daylight.mjs";
 import { liveSkyGLSL, streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
 
@@ -218,8 +219,25 @@ export function createLighting(sun, fill, dome, fog, background) {
   });
   const midnight = new T.Color();
   let look = looks.day;
+  let corridor = false, skyLayer, selected = daylight, lightKey = "day";
+  // Wait until the first illustrated block. Preserve Walk's original sky,
+  // weather feed and window lookup when leaving the two corridors.
+  function selectDome() {
+    if (corridor && dome.visible && selected !== liveDome) {
+      skyLayer ??= riverDaylight(u.towardSun.value);
+      if (skyLayer.set(lightKey, u.lite.value)) {
+        dome.material = skyLayer.material;
+        return;
+      }
+    }
+    dome.material = selected;
+  }
   return {
     windowSky: u,
+    corridor(on) {
+      corridor = on;
+      selectDome();
+    },
     drift(wind, dt) {
       // Project wind in metres per second onto an illustrated 800 m cloud deck.
       if (dome.material !== liveDome || u.cloudBias.value === -0.5 || !(wind[0] || wind[1])) return false;
@@ -245,7 +263,8 @@ export function createLighting(sun, fill, dome, fog, background) {
       fill.intensity = mobile?.fill ?? look.fill;
       fog.color.setHex(look.haze);
       dome.visible = !plain;
-      dome.material = current ? liveDome : look === looks.day ? daylight : tinted;
+      selected = current ? liveDome : look === looks.day ? daylight : tinted;
+      lightKey = preset;
       u.autumn.value = look === looks.autumn;
       u.cloudBias.value = current?.cloudBias ?? 0;
       u.nightFactor.value = current?.nightFactor ?? 0;
@@ -272,6 +291,7 @@ export function createLighting(sun, fill, dome, fog, background) {
         sun.intensity *= 1 - .86 * night;
         fill.intensity = T.MathUtils.lerp(fill.intensity, 1.05, night);
       }
+      selectDome();
       return sun.castShadow;
     },
     setFog(plain, roof) {

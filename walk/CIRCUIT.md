@@ -18,6 +18,7 @@ The generator fits turns against the road polygons, refuge islands and [City 202
 
 ## Artwork
 
+* [Street details](STREET-DETAILS.md) cover the passing scenery, spectators, seasonal light and reflections.
 * [Mass Ave studies](AVENUE-REFERENCES.md) supply the storefronts, MIT, street materials, station details and architecture. The asphalt and ambient shading adaptations retain [Boston Drive’s MIT license](../viewer/BOSTON-DRIVE-LICENSE).
 * The circuit uses the [Memorial Drive study](MEMORIAL.md) for its park, paths, waterfront, trees, architectural finishes, boats and landmarks. It uses the shared flat Walk interface. The other project’s separate vehicle game, ramps and gates are not part of this circuit.
 * [West Cambridge](CIRCUIT-WEST.md) documents the return, including the parkway, the Armory, the Sheraton Commander, Cardullo’s and the Saint Paul’s complex. [Brattle Square](CIRCUIT-PLAZA.md) covers the elevator, stairs and finish decisions. Rendered signs, planting, surfaces and selected fallback heights are interpretations. No City records are altered.

@@ -1,3 +1,8 @@
+import { waterHorizon } from "./memorial-water.mjs";
+import { pavingGrain, pavingGLSL } from "./paving-grain.mjs";
+import { stoneGLSL } from "./paving-stone.mjs";
+import { plantings, verge, slopeFinish } from "./memorial-shore.mjs";
+import ground from "../walk/memorial-ground.json" with { type: "json" };
 import * as T from "three";
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 
@@ -54,9 +59,27 @@ const crossings = [
   },
 ];
 
+// Drive-only elevated crossings over the basin. The original streets
+// continue out over the Water polygons, underneath the raised spans.
+// Their oblique alignment needs a wider clip than the upriver decks.
+const raised = [
+  ...crossings
+    .filter(({ name }) => name !== "Eliot")
+    .map(({ start, axis, width, spans }) => ({
+      start,
+      axis,
+      width,
+      section: [spans[0], spans[3]],
+    })),
+  // Longfellow's two roadways and flanking walkways fan out on the east.
+  { start: [8966.12, -5856.77], axis: [0.99519, -0.09797], width: 220, section: [164, 1580] },
+  // At Harvard the wall cap would otherwise cross the sloping asphalt.
+  { start: [5322.9, -7665], axis: [0.3448, -0.9387], width: 86, section: [-28, 1850], clipBank: true },
+];
+
 // In the drive only, remove the at-grade crossing surfaces inside the
 // raised bridge footprints. Clip crossing triangles to the four edges
-// rather than dropping triangles shared with the approach or its curb.
+// so triangles shared with the approach or its curb survive.
 // No terrain, water or source planimetry changes.
 export function clipFlatDecks({ p, c, uv, ix, kind }) {
   if (kind !== 0) return;
@@ -64,13 +87,15 @@ export function clipFlatDecks({ p, c, uv, ix, kind }) {
     start: [x, y],
     axis: [u, v],
     width,
-    spans: [a, , , b],
-  } of crossings.filter(({ name }) => name !== "Eliot")) {
-    const w = width / 2 + 4;
-    const xmin = x + b * u - 65,
-      xmax = x + a * u + 65,
-      zmax = -y - b * v + 65,
-      zmin = -y - a * v - 65;
+    section: [a, b],
+    clipBank,
+  } of raised) {
+    const w = width / 2 + 4,
+      pad = w + 14;
+    const xmin = x + Math.min(a * u, b * u) - pad,
+      xmax = x + Math.max(a * u, b * u) + pad,
+      zmax = -y - Math.min(a * v, b * v) + pad,
+      zmin = -y - Math.max(a * v, b * v) - pad;
     const d = (i) => (p[i * 3] - x) * u - (p[i * 3 + 2] + y) * v;
     const f = (i) => -(p[i * 3] - x) * v - (p[i * 3 + 2] + y) * u;
     function intersect(i, j, t) {
@@ -81,7 +106,14 @@ export function clipFlatDecks({ p, c, uv, ix, kind }) {
       }
       return n;
     }
-    const planes = [(i) => d(i) - a + 14, (i) => b + 14 - d(i), (i) => f(i) + w, (i) => w - f(i)];
+    const cut = (half) => [
+      (i) => d(i) - a + 14,
+      (i) => b + 14 - d(i),
+      (i) => f(i) + half,
+      (i) => half - f(i),
+    ];
+    const pavement = cut(w),
+      cap = cut(35.25);
     const count = ix.length;
     let write = 0;
     for (let j = 0; j < count; j += 3) {
@@ -90,6 +122,7 @@ export function clipFlatDecks({ p, c, uv, ix, kind }) {
         n = ix[j + 2];
       if (
         uv[l * 2] === 1 ||
+        (!clipBank && uv[l * 2] === 3.25) ||
         Math.max(p[l * 3], p[m * 3], p[n * 3]) < xmin ||
         Math.min(p[l * 3], p[m * 3], p[n * 3]) > xmax ||
         Math.max(p[l * 3 + 2], p[m * 3 + 2], p[n * 3 + 2]) < zmin ||
@@ -101,7 +134,7 @@ export function clipFlatDecks({ p, c, uv, ix, kind }) {
         continue;
       }
       let poly = [l, m, n];
-      for (const plane of planes) {
+      for (const plane of uv[l * 2] === 3.25 ? cap : pavement) {
         const inside = [],
           outside = [];
         let prev = poly.at(-1),
@@ -198,7 +231,10 @@ function builder(scene, name, [x, y] = [0, 0], [u, v] = [1, 0]) {
           );
       };
     }
-    mesh.castShadow = true;
+    if (name === "Riverbend bank" || name === "Harvard span")
+      distantHaze(mesh.material, name === "Harvard span");
+    if (name === "Cambridge riparian edge") mesh.material.onBeforeCompile = slopeFinish;
+    mesh.castShadow = name !== "Riverbend bank";
     mesh.receiveShadow = true;
     mesh.name = name;
     mesh.matrixAutoUpdate = false;
@@ -441,35 +477,46 @@ function foliage() {
   for (let i = 0; i < 8; i++) {
     ctx.save();
     ctx.translate(i * 256, 0);
-    for (let j = 0; j < 11; j++) {
-      ctx.strokeStyle = j % 2 ? "#433c30" : "#615644";
+    const hue = 69 + rand() * 33;
+    const ratio = 0.69 + 0.27 * rand();
+    const tips = [];
+    for (let j = 0; j < 27; j++) {
+      const a = j * 2.39996 + i * 1.13;
+      const f = Math.sqrt((j + rand()) / 27);
+      const x = 128 + Math.sin(a) * f * ratio * 92;
+      const y = 107 + Math.cos(a) * f * 73 + rand() * 17;
+      ctx.strokeStyle = j % 2 ? "#383722" : "#473f2f";
+      ctx.lineWidth = 1.2 + rand() * 2.8;
       ctx.beginPath();
-      ctx.moveTo(128, 255);
-      ctx.quadraticCurveTo(128 + rand() * 6, 171, 38 + rand() * 172, 74 + rand() * 65);
-      ctx.lineWidth = 1.4 + rand() * 2;
+      ctx.moveTo(128, 261);
+      ctx.quadraticCurveTo(125 + rand() * 8, 180, x, y);
       ctx.stroke();
+      tips.push([x, y, 13 + rand() * 10 + (155 - y) * 0.093]);
     }
-    const hue = 75 + rand() * 29;
-    for (let j = 0; j < 126; j++) {
-      const a = rand() * Math.PI * 2,
-        f = Math.sqrt(rand()),
-        x = 128 + Math.sin(a) * f * 88,
-        y = 111 + Math.cos(a) * f * 75,
-        r = 12 + rand() * 18;
-      const tone = 19 + (145 - y) * 0.08 + rand() * 7;
-      blob(x, y, r * 0.9, "hsl(" + hue + ",33%," + tone + "%)");
-      for (let k = 0; k < 83; k++) {
-        const t = rand() * Math.PI * 2,
-          d = Math.sqrt(rand()) * r,
-          dy = Math.sin(t) * d;
-        blob(
-          x + Math.cos(t) * d,
-          y + dy,
-          1 + rand() * 4,
-          "hsl(" + (hue + rand() * 14 - 8) + ",36%," + (tone + rand() * 12 - dy * 0.39) + "%)",
-        );
+    // Overlap little sprays of broken leaf masses. Leave the outline
+    // perforated so the far crown catches a thread of sky between tips.
+    tips.sort((a, b) => b[1] - a[1]);
+    for (const [u, v, light] of tips)
+      for (let k = 0; k < 7; k++) {
+        const a = rand() * Math.PI * 2;
+        const x = u + Math.sin(a) * rand() * 25;
+        const y = v + Math.cos(a) * rand() * 20;
+        const r = 7 + rand() * 15;
+        const l = light + rand() * 14 - 5;
+        blob(x, y, r * 0.64, `hsl(${hue},31%,${l}%)`);
+        for (let m = 0; m < 50; m++) {
+          const theta = rand() * Math.PI * 2,
+            d = r * Math.sqrt(rand());
+          const dy = Math.sin(theta) * d;
+          const brightness = l + 14 * rand() - dy * 0.5;
+          blob(
+            x + Math.cos(theta) * d,
+            y + dy,
+            1.2 + rand() * 2.3,
+            `hsl(${hue + rand() * 13 - 9},37%,${brightness}%)`,
+          );
+        }
       }
-    }
     ctx.restore();
   }
   const map = new T.CanvasTexture(canvas);
@@ -485,6 +532,92 @@ function inLanding(x, y, r) {
     ({ start: [a, b], axis: [p, q], width }) =>
       Math.hypot(x - a, y - b) < 745 + r && Math.abs((x - a) * q - (y - b) * p) < width / 2 + r,
   );
+}
+
+// Keep the bottom of the far canopy and its supporting ground at the
+// same atmospheric depth. The Walk and circuit have a shorter far clip.
+// Compress depth only after the near views, retaining screen bearings.
+function distantHaze(material, deck = false) {
+  material.customProgramCacheKey = () => "river-haze-" + !!material.map + "-" + deck;
+  material.onBeforeCompile = (shader) => {
+    if (deck) {
+      shader.uniforms.pvBed = { value: pavingGrain() };
+      shader.fragmentShader =
+        pavingGLSL +
+        stoneGLSL +
+        shader.fragmentShader.replace(
+          "#include <color_fragment>",
+          `
+          #include <color_fragment>
+          vec3 xyz=cameraPosition - vViewPosition*mat3(viewMatrix);
+          vec2 paving=xyz.xz;
+          float deckUp=abs((vNormal*mat3(viewMatrix)).y);
+          vec2 track=mat2(.3448,-.9387,.9387,.3448)*paving;
+          float ft=length(vViewPosition);
+          vec4 grain=texture2D(pvBed,paving*.084), age=texture2D(pvBed,paving*.0146);
+          float strength=1.-smoothstep(104.,325.,ft);
+          if (deckUp>.8 && diffuseColor.r>.72) {
+            diffuseColor.rgb=pvPaint(diffuseColor.rgb,paving);
+          } else if (deckUp>.8 && diffuseColor.r>.43 && diffuseColor.b<diffuseColor.r) {
+            diffuseColor.rgb=pvConcrete(paving,track/5.);
+          } else {
+            vec3 tone=diffuseColor.rgb;
+            if (deckUp>.8 && tone.r>.10 && tone.r<.132 && tone.r<tone.b)
+              tone=vec3(.116,.114,.115)*(1.+.27*(age.b-.5)-.35*age.a);
+            diffuseColor.rgb=tone*(1.+strength*(.59*(grain.r-.47)+.25*(grain.b-.5)+.22*(age.b-.5)));
+          }
+          diffuseColor.rgb*=.54+.46*smoothstep(-4.7,-1.1,xyz.y);
+        `,
+        );
+    }
+    // Fade the narrow silhouette of a bough seen edge-on. A second
+    // crossed spray fills its crown while the first drops from view.
+    if (material.map) {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <normal_fragment_begin>",
+        "#include <normal_fragment_begin>\nnormal = normalize(mat3(viewMatrix)*vec3(.17,.82,.4));",
+      );
+      shader.vertexShader =
+        "varying float facing;\n" +
+        shader.vertexShader.replace(
+          "#include <begin_vertex>",
+          `
+        #include <begin_vertex>
+        facing = abs(dot(normal.xz, normalize(position.xz-cameraPosition.xz)));
+        `,
+        );
+      shader.fragmentShader =
+        "varying float facing;\n" +
+        shader.fragmentShader.replace(
+          "#include <alphatest_fragment>",
+          "diffuseColor.a *= smoothstep(.09,.41,facing);\n#include <alphatest_fragment>",
+        );
+    }
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <fog_vertex>",
+      `
+      #ifdef USE_FOG
+        vFogDepth = length(mvPosition.xyz);
+        #ifdef FOG_EXP2
+          float reach = 1040.;
+        #else
+          float reach = 2180.;
+        #endif
+        float over = max(0.,vFogDepth-reach);
+        float depth = min(vFogDepth,reach+reach*.31*(1.-exp(-over/(reach*.31))));
+        gl_Position = projectionMatrix * vec4(mvPosition.xyz*depth/max(1.,vFogDepth),1.);
+      #endif`,
+    );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <fog_fragment>",
+      `
+      #ifdef USE_FOG
+        float haze = .54*smoothstep(130.,1800.,vFogDepth)
+                   + .37*smoothstep(1010.,3500.,vFogDepth);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb,fogColor,haze);
+      #endif`,
+    );
+  };
 }
 
 function distantShore(scene) {
@@ -504,15 +637,19 @@ function distantShore(scene) {
       v = (b - y) / l;
     const landing = inLanding((x + a) / 2, (y + b) / 2, l / 2 + 10);
     const lip = landing ? -0.15 : 1.1;
-    face([x, y, -6.2], [a, b, -6.2], [a, b, lip], [x, y, lip], 0x635947);
+    // Overhanging shrubs meet an uneven band of dark wet earth.
+    const p = (r, h) => [x + v * r, y - u * r, h];
+    const q = (r, h) => [a + v * r, b - u * r, h];
+    face(p(0, -6.2), q(0, -6.2), q(0, lip), p(0, lip), 0x403f31);
+    face(p(3, -5.4), q(3, -5.4), q(0, lip), p(0, lip), 0x353a2a);
     // Low ground cover behind the edge closes the bright sliver where
     // the distant terrain runs past the limit of rendered ground.
     if (!landing)
       face(
         [x - 7 * v, y + 7 * u, 0],
         [a - 7 * v, b + 7 * u, 0],
-        [a - 7 * v, b + 7 * u, 5],
-        [x - 7 * v, y + 7 * u, 5],
+        [a - 7 * v, b + 7 * u, 9 + Math.sin(a - b)],
+        [x - 7 * v, y + 7 * u, 9 + Math.sin(x - y)],
         0x425936,
       );
     face([x, y, lip], [a, b, lip], [a - 9 * v, b + 9 * u, -0.45], [x - 9 * v, y + 9 * u, -0.45], 0x63733f);
@@ -520,35 +657,42 @@ function distantShore(scene) {
     for (const [inset, spacing, scale] of [
       [68, 17, 1.4],
       [22, 15, 1],
-      [4, 7, 0.42],
+      [6, 8, 0.52],
+      [-3.35, 5.35, 0.17],
     ]) {
       for (let s = rand() * spacing; s < l; s += spacing * (0.6 + rand() * 0.8)) {
         const r = inset + rand() * inset * 0.42;
         const px = x + u * s - v * r,
           py = y + v * s + u * r;
-        const h = (rand() * 37 + 28) * scale,
-          w = h * (0.4 + rand() * 0.29);
+        const thicket = 0.92 + 0.13 * Math.sin((px - py) * 0.027) + 0.09 * Math.cos(py * 0.053);
+        const h = (rand() * 41 + 26) * scale * thicket,
+          w = h * ((inset < 0 ? 0.91 : 0.43) + rand() * 0.32);
         if (inLanding(px, py, w * 0.9)) continue;
         // Turn the foliage a little away from the local tangent to avoid
         // obvious rows viewed obliquely. Only visible from across the river.
-        const t = Math.atan2(v, u) + (rand() - 0.5) * 1.9,
-          dx = w * Math.cos(t),
-          dy = w * Math.sin(t);
+        const t = Math.atan2(v, u) + (rand() - 0.5) * (inset < 0 ? 0.86 : 1.9);
         const tex = Math.floor(rand() * 8),
-          j = points.length / 3,
-          dim = 0.58 + rand() * 0.45;
-        for (const [east, north, up] of [
-          [px - dx, py - dy, -1],
-          [px + dx, py + dy, -1],
-          [px + dx, py + dy, h],
-          [px - dx, py - dy, h],
-        ]) {
-          points.push(east, up, -north);
-          const tone = dim * (up < 0 ? 0.42 : 1);
-          colors.push(tone, tone, tone);
+          dim = (inset < 0 ? 0.38 : 0.52) + rand() * 0.54,
+          foot = inset < 0 ? -9.7 : -1;
+        // A second bough at an angle prevents the high crowns turning
+        // into single vertical strokes around the next bend.
+        for (let k = 0; k < (inset > 5 ? 2 : 1); k++) {
+          const dx = w * Math.cos(t + k * 1.49);
+          const dy = w * Math.sin(t + k * 1.49);
+          const j = points.length / 3;
+          for (const [east, north, up] of [
+            [px - dx, py - dy, foot],
+            [px + dx, py + dy, foot],
+            [px + dx, py + dy, h],
+            [px - dx, py - dy, h],
+          ]) {
+            points.push(east, inset < 0 && up > 0 ? up * 1.19 : up, -north);
+            const tone = dim * (up < 0 ? 0.53 : 1.16);
+            colors.push(tone, tone, tone);
+          }
+          uv.push(tex / 8, 0, (tex + 1) / 8, 0, (tex + 1) / 8, 1, tex / 8, 1);
+          ix.push(j, j + 1, j + 2, j, j + 2, j + 3);
         }
-        uv.push(tex / 8, 0, (tex + 1) / 8, 0, (tex + 1) / 8, 1, tex / 8, 1);
-        ix.push(j, j + 1, j + 2, j, j + 2, j + 3);
       }
     }
   }
@@ -558,30 +702,125 @@ function distantShore(scene) {
   g.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
   g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   g.setIndex(ix);
+  g.computeVertexNormals();
   const trees = new T.Mesh(
     g,
-    new T.MeshBasicMaterial({ map, vertexColors: true, side: T.DoubleSide, alphaTest: 0.31 }),
+    new T.MeshLambertMaterial({ map, vertexColors: true, side: T.DoubleSide, alphaTest: 0.285 }),
   );
-  // At MIT the river is over 2,000 ft wide. Let the far tree line
-  // fade to the active sky tint at the far plane of the river view.
-  trees.material.onBeforeCompile = (shader) => {
-    shader.vertexShader = shader.vertexShader.replace(
-      "#include <fog_vertex>",
-      "#ifdef USE_FOG\n vFogDepth=length(mvPosition.xyz);\n#endif",
-    );
-    shader.fragmentShader = shader.fragmentShader.replace(
-      "#include <fog_fragment>",
-      "#ifdef USE_FOG\n gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,smoothstep(225.,2820.,vFogDepth));\n#endif",
-    );
-  };
+  distantHaze(trees.material);
   trees.name = "Riverbend canopy";
   trees.matrixAutoUpdate = false;
   scene.add(trees);
 }
 
+// Continue the street-level approach out over the basin. Use the same
+// two Cambridge street nodes, rail offsets and lamp cadence as the
+// at-grade study in avenue-bridge.mjs. Only the drive needs the upper
+// deck. The first 17 ft stay clear of the crossing on the bicycle path.
+function harvardSpan(scene) {
+  const dx = 6007.3 - 5322.9,
+    dy = -9528.2 + 7665;
+  const length = Math.hypot(dx, dy);
+  const { box, face, finish } = builder(scene, "Harvard span", [5322.9, -7665], [dx / length, dy / length]);
+  const steel = 0x515d63,
+    iron = 0x334144,
+    concrete = 0xb7ada0;
+  const shift = (s) => 0.62 + 0.00167 * s + 2.91 * T.MathUtils.clamp((s - 1320) / 540, 0, 1);
+  const crown = (s) => {
+    const f = T.MathUtils.clamp((s + 42) / (length + 42), 0, 1);
+    return 0.021 + 65 * f * (1 - f);
+  };
+  // Shadow line below the edge beam, pale concrete deck edge and
+  // staggered lamps. All cross sections are continuous between piers.
+  for (let a = -42, i = 0; a < length; a += 10, i++) {
+    const b = Math.min(length, a + 10);
+    const at = (s, d, z) => [s, shift(s) + d, crown(s) + z];
+    const band = (d1, d2, z1, z2, c) => face(at(a, d1, z1), at(b, d1, z1), at(b, d2, z2), at(a, d2, z2), c);
+    band(-26.2, 26.2, 0, 0, 0x606367);
+    if (!i) face(at(a, -35, 0), at(a, -35, -4), at(a, 35, -4), at(a, 35, 0), concrete);
+    const split = (s) => T.MathUtils.clamp((s - 640) / 135, 0, 1);
+    const divide = (s) => -5.04 + 0.00202 * s + 5.54 * split(s) - shift(s);
+    band(-34, 34, -3.3, -3.3, 0x353638);
+    for (const sign of [-1, 1]) {
+      const out = 35.65 * sign,
+        inside = 26.2 * sign;
+      // Cover the ungraded source strip only once the deck has risen.
+      const stripe = (d, c) =>
+        face(
+          at(a, d(a) - 0.17, 0.032),
+          at(b, d(b) - 0.17, 0.032),
+          at(b, d(b) + 0.17, 0.032),
+          at(a, d(a) + 0.17, 0.032),
+          c,
+        );
+      stripe((s) => divide(s) + sign * 0.56, 0xf5b82e);
+      stripe(() => sign * 19.1, 0xeceadc);
+      const lane = (s) => divide(s) + (sign < 0 ? -10.6 : 10.9 + 10.35 * (1 - split(s)));
+      stripe(lane, 0xeceadc);
+      if (i % 2) {
+        const d = (lane(a) + sign * 19.1) / 2;
+        box(a, shift(a) + d, crown(a), 0.3, 0.36, 0.13, iron);
+        box(a, shift(a) + d, crown(a) + 0.12, 0.14, 0.14, 2.5, 0xdad8c8);
+      }
+      if (!i) {
+        const start = (d, z) => [a - 3.7, shift(a) + d, z];
+        face(start(inside, 0.38), at(a, inside, 0.54), at(a, out, 0.54), start(out, 0.38), 0xc9bfad);
+        face(start(inside, 0.38), at(a, inside, 0.54), at(a, inside, 0), start(inside, 0), concrete);
+      }
+      band(inside, inside, 0, 0.54, concrete);
+      band(inside, out, 0.54, 0.54, 0xc9bfad);
+      band(out, out, 0.54, -0.85, 0xb1a595);
+      band(out, 34 * sign, -0.85, -0.85, 0x494947);
+      band(34 * sign, 34 * sign, -0.85, -3.35, steel);
+      band(34 * sign, 34.4 * sign, -3.35, -3.35, iron);
+      band(out, out, 4, 4.22, steel);
+      band(out, out, 0.84, 1, iron);
+      band(inside, inside, 1.91, 2.16, 0x98988a);
+      for (let k = 0; k < 7; k++) {
+        const s = a + ((b - a) * k) / 7;
+        const w = k ? 0.065 : 0.14;
+        face(at(s - w, out, 0.52), at(s + w, out, 0.52), at(s + w, out, 4.1), at(s - w, out, 4.1), iron);
+      }
+      if (i % 18 === (sign > 0 ? 13 : 0)) {
+        const h = crown(a) + 0.55,
+          d = shift(a) + sign * 27.7;
+        box(a, d, h, 0.37, 0.37, 25, iron);
+        box(a, d, h, 0.76, 0.76, 2, steel);
+        box(a, d - 4.5 * sign, h + 23.35, 0.19, 9, 0.18, iron);
+        box(a, d - 9 * sign, h + 23.21, 1.06, 2.72, 0.38, steel);
+        box(a, d - 9 * sign, h + 23.1, 0.93, 2.42, 0.12, 0xfff4cc);
+      }
+    }
+  }
+  // Approximate masonry supports. No boat clearance or structural
+  // dimensions are inferred from the street elevation.
+  for (let i = 0; i <= 24; i++) {
+    const s = -38 + i * 79,
+      h = crown(s) - 3.26;
+    const wide = i === 0 || i === 24;
+    const d = shift(s);
+    box(s, d, -6.2, wide ? 16 : 8.5, 68, h + 6, 0x877d71);
+    box(s, d, -5.1, wide ? 19 : 10, 70, 1.73, 0x605b52);
+    box(s, d, h - 0.85, wide ? 18 : 9.3, 69, 1.02, concrete);
+    for (const side of [-1, 1]) {
+      const w = wide ? 7.98 : 4.24;
+      const tip = (t, z) => [s + w * Math.cos(t), d + side * (33.85 + w * Math.sin(t)), z];
+      for (let j = 0; j < 7; j++) {
+        const a = (j * Math.PI) / 7,
+          b = ((j + 1) * Math.PI) / 7;
+        face(tip(a, -5), tip(b, -5), tip(b, h - 0.2), tip(a, h - 0.2), 0x93867b);
+        face(tip(a, h - 0.2), tip(b, h - 0.2), [s, d + side * 33.85, h - 0.2], null, concrete);
+      }
+    }
+  }
+  finish();
+}
+
 export function addWaterfront(scene, route, { flat = false } = {}) {
+  if (!flat) harvardSpan(scene);
   if (!flat) eliotClock(scene);
   if (!flat) for (const crossing of crossings) bridge(scene, crossing);
+  waterHorizon(scene);
   distantShore(scene);
   nearShore(scene);
   launches(scene, true);
@@ -591,8 +830,15 @@ export function addWaterfront(scene, route, { flat = false } = {}) {
 // Low, patchy growth along the Cambridge edge. Keep a clear apron at
 // each abutment and boat launch. Bank runs with land to the left.
 function nearShore(scene) {
-  const rand = rng(28451);
-  const line = shores.near;
+  const rand = rng(28451),
+    fern = rng(97021);
+  // Continue at the existing edge through Cambridgeport. Land remains
+  // on the left. Do not turn onto the opposite shore or the MIT seawall.
+  const line = [...shores.near],
+    cover = plantings(scene);
+  const bank = ground.bank[0];
+  for (let i = 0; i < bank.length; i += 2)
+    if (bank[i + 1] < -38300) line.push([bank[i] / 10, bank[i + 1] / 10]);
   let group, sector;
   const sphere = new T.IcosahedronGeometry(1, 0).attributes.position;
   for (let i = 1; i < line.length; i++) {
@@ -614,9 +860,9 @@ function nearShore(scene) {
       for (let j = 0; j < sphere.count; j += 3) face(pt(j), pt(j + 1), pt(j + 2), null, c);
     }
     if (inLanding((x + a) / 2, (y + b) / 2, l / 2 + 4)) continue;
-    if ((x < -5750 && y < -1990) || (x > -2830 && x < -2600) || y < -3780) continue;
+    if ((x < -5750 && y < -1990) || (x > -2830 && x < -2600) || y < -7730) continue;
     // An irregular earthen slope over the vertical retaining edge.
-    face(q(0, 1.6, 0.31), q(l, 1.6, 0.31), q(l, -0.73, 0.22), q(0, -0.73, 0.22), 0x697e3d);
+    face(q(0, 1.6, 0.14), q(l, 1.6, 0.14), q(l, -0.73, 0.24), q(0, -0.73, 0.24), 0x697e3d);
     // Band the topsoil and darken stone at the waterline. The slope
     // projects below the field so that neither surface moves a GIS path.
     const slices = Math.ceil(l / 4);
@@ -637,54 +883,110 @@ function nearShore(scene) {
       for (let k = 0; k < 4; k++) face(prev[k], curr[k], curr[k + 1], prev[k + 1], tones[k]);
       prev = curr;
     }
-    for (let s = rand(); s < l; s += 0.7 + rand() * 1.15) {
-      const mood = Math.sin((x + u * s) * 0.061) + Math.cos((y + v * s) * 0.084);
-      const r = rand() * 1.9 - 0.7;
-      if (mood > 1 && rand() < 0.24)
-        for (let j = 0; j < 4; j++) {
-          const size = 1.2 + rand() * 1.9;
-          stone(
-            s + rand() * 3,
-            r + rand(),
-            0.33 + rand() * 0.9,
-            size,
-            0.64 * size,
-            [0x677634, 0x546e2c, 0x668443, 0x415f2a][j],
+    const tangent = Math.atan2(v, u);
+    for (let s = rand(); s < l; s += 0.94 + rand() * 1.62) {
+      const east = x + u * s,
+        north = y + v * s;
+      const mood = Math.sin(east * 0.061) + Math.cos(north * 0.084) + 0.45 * Math.cos((east + north) * 0.027);
+      const h = 0.62 + (mood + 2.5) * (0.14 + rand() * 0.49);
+      const root = q(s, rand() * 1.45 - 0.6, 0.01);
+      // A discontinuous thread of low sedges and tawny seedheads.
+      for (const turn of [0, 1.27]) {
+        cover.spray(
+          root,
+          tangent + rand() * 0.53 + turn,
+          2.4 + rand() * 2.6,
+          h * (0.78 + 0.36 * rand()),
+          rand() > 0.66 ? 1 : 0,
+          0.72 + 0.42 * rand(),
+          h * 0.19,
+        );
+      }
+      if (mood > 0.62 && rand() < 0.44) {
+        // Older, taller clusters break the horizon occasionally, leaving
+        // the river visible between groups from the cycle path.
+        const height = 2.1 + rand() * 1.97;
+        for (let k = 0; k < 4; k++) {
+          const r = 1.15 - rand() * 1.65;
+          cover.spray(
+            q(s + rand() * 2.3 - 1, r, -0.24),
+            tangent + k * 1.92,
+            3.4 + rand() * 3.35,
+            height * (0.64 + 0.62 * rand()),
+            [2, 3, 6, 7][k],
+            0.53 + rand() * 0.57,
+            0.48,
           );
         }
-      if (rand() < 0.16)
+      }
+      if (rand() < 0.29)
         stone(
           s,
-          -3.92 - rand() * 1.9,
-          -3.62,
-          1.6 + rand(),
-          1.5,
-          [0x8e806d, 0x837f76, 0x9b896f][Math.floor(rand() * 3)],
+          -4.24 - rand() * 1.9,
+          -3.87,
+          1.34 + rand(),
+          0.61 + rand() * 0.63,
+          [0x726a5c, 0x787668, 0x665f53][Math.floor(rand() * 3)],
         );
-      const h = 0.32 + (mood + 2.3) * (0.14 + rand() * 0.44);
-      for (let j = 0; j < 5; j++) {
-        const m = s + rand() * 0.85,
-          d = rand() * 0.94 - 0.47,
-          k = h * (0.4 + rand() * 0.75);
-        face(
-          q(m, r, -0.03),
-          q(m + 0.23, r, -0.03),
-          q(m + d + 0.04, r - 0.45, k),
-          q(m + d, r - 0.45, k),
-          [0x97a64d, 0x8f9c45, 0x5a7535, 0x6a8536, 0x929442][j],
-        );
-        if (j === 0 && k > 1.36)
-          face(
-            q(m + d, r - 0.45, k),
-            q(m + d + 0.08, r - 0.45, k),
-            q(m + d + 0.13, r - 0.49, k + 0.37),
-            q(m + d + 0.07, r - 0.49, k + 0.37),
-            0xd3ba7d,
+      if (fern() < 0.69) {
+        const spread = 1.6 + fern() * 2.6;
+        const p = q(s, -2.23 - fern() * 0.63, -2.13);
+        for (const turn of [0.24, 1.21])
+          cover.spray(
+            p,
+            tangent + turn,
+            spread,
+            1.88 + fern() * 0.83,
+            fern() < 0.47 ? 0 : 6,
+            0.59 + fern() * 0.48,
+            0.56,
           );
+      }
+      if (mood > -0.48) {
+        const silt = q(s, -3.4 - rand() * 0.51, -3.6);
+        cover.spray(
+          silt,
+          tangent + rand(),
+          3 + rand() * 3,
+          2.8 + h,
+          rand() < 0.7 ? 1 : 4,
+          0.61 + rand() * 0.66,
+          1.25,
+        );
       }
     }
   }
   group?.finish();
+  // Small pockets of volunteer growth on top of the Longfellow
+  // seawall. Use only the lawn corners either side of the bridge.
+  const edge = ground.bank[1];
+  for (let j = 2; j < edge.length; j += 2) {
+    const x = edge[j - 2] / 10,
+      y = edge[j - 1] / 10;
+    if (x < 9119 || y < -5968 || (y > -5943 && y < -5820)) continue;
+    const dx = edge[j] / 10 - x,
+      dy = edge[j + 1] / 10 - y;
+    const n = Math.hypot(dx, dy),
+      a = Math.atan2(dy, dx);
+    for (let s = rand(); s < n; s += 0.74 + rand() * 0.53) {
+      for (let k = 0; k < 3; k++) {
+        const r = 0.81 + rand() * 2.5;
+        const p = [x + (s * dx - r * dy) / n, y + (s * dy + r * dx) / n, 0.15];
+        const older = r > 1.73 && Math.cos((p[0] + p[1]) * 0.29) > 0.02;
+        cover.spray(
+          p,
+          a + 0.93 * k + rand() * 0.54,
+          older ? 4.33 : 2.4,
+          (older ? 1.21 : 0.56) + rand() * 0.84,
+          older ? (k % 2 ? 2 : 6) : 0,
+          0.84 + rand() * 0.36,
+          0.14,
+        );
+      }
+    }
+  }
+  verge(cover.spray, ground, rng(13668));
+  cover.finish();
 }
 
 // Both boathouse envelopes remain the city meshes. These faces and the
