@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { cellAt, pipeGeometry, planNetworks, syncStreetSymbols, vicinity } from "./city-layers.js";
+import { nearWire, overheadGeometry, wirePath } from "./overhead.js";
+import { cellAt, planVisible, pipeGeometry, planNetworks, syncStreetSymbols, vicinity } from "./city-layers.js";
 import { cityFixtures } from "./city-fixtures.js";
 import { createNavigator } from "./navigation.mjs";
 import { dispose } from "./dispose.js";
@@ -70,6 +71,8 @@ test("plan routes have distinct IDs and geometry, drawing provenance and explici
     if (/\.zip$/i.test(url.pathname)) {
       assert.match(source.dwg, /\.dwg$/i, src);
       for (const hash of [source.sha256, source.zipSha256]) assert.match(hash, /^[a-f\d]{64}$/i, src);
+    } else if(src.startsWith("historic-")){
+      assert.match(url.pathname,/\/HUA-\d+\.jpg$/i);
     } else {
       assert.match(url.pathname, /\.pdf$/i, src);
       assert.match(url.hash, /^#page=[1-9]\d*$/, src);
@@ -127,9 +130,9 @@ test("route coverage reconciles with the traces and locator rows, and Walk enter
       seen.add(id);
       const row = routes.rows[id];
       assert.ok(nearby.includes(row), key);
-      counts[row[0]] = (counts[row[0]] || 0) + 1;
+      if(!row[9].archive)counts[row[0]] = (counts[row[0]] || 0) + 1;
       return row;
-    });
+    }).filter(r=>!r[9].archive);
     assert.deepEqual(coverage.counts, counts, key);
     assert.equal(coverage.proposed, rows.filter(r => r[9].status === "proposed").length, key);
     const refs = (records.cells[key] || []).map(id => records.rows[id])
@@ -415,9 +418,13 @@ test("Memorial Drive park symbols replace overlapping city benches and lamps onl
 test("the inferred-burial filter preserves valid entries and explicit provider evidence", () => {
   const nav=createNavigator(streets.paths);
   for(const [key,c] of Object.entries(routes.coverage)){
-    for(const strict of [false,true]){
-      const active=strict && c.direct ? c.direct:c;
-      const rows=(routes.cells[key]||[]).map(i=>routes.rows[i]).filter(r=>!strict || r[9].basis!=="separate overhead layer");
+    for(const subset of ["","direct","ducts","archive"]){
+      const active=c[subset]||c;
+      const rows=(routes.cells[key]||[]).map(i=>routes.rows[i]).filter(r=>{
+        const x=r[9];
+        if(x.archive)return subset==="archive";
+        return !subset || (subset==="direct" && !x.inferred) || (subset==="ducts" && x.conduit);
+      });
       const counts={};
       for(const row of rows)counts[row[0]]=(counts[row[0]]||0)+1;
       assert.deepEqual(active.counts,counts,key);
@@ -440,4 +447,121 @@ test("the inferred-burial filter preserves valid entries and explicit provider e
     assert.ok(routes.sources[src].dwg,id);
     assert.ok(extra.layer.toLowerCase().includes(kind) || extra.annotations?.length,id);
   }
+});
+
+test("only the chosen plan subset appears and every batch honors the record flags", () => {
+  const model=pipeGeometry(routes.rows);
+  for(const mesh of model.children){
+    for(const {row} of mesh.userData.items){
+      const x=row[9];
+      if(x.basis==="separate overhead layer" || x.basis==="gas line without burial label")assert.ok(x.inferred);
+      assert.equal(planVisible(mesh.userData,"",true),!x.archive,row[2]);
+      assert.equal(planVisible(mesh.userData,"",false),!x.archive && !x.inferred,row[2]);
+      assert.equal(planVisible(mesh.userData,"ducts",true),!x.archive && !!x.conduit,row[2]);
+      assert.equal(planVisible(mesh.userData,"archive",false),!!x.archive,row[2]);
+    }
+  }
+  dispose(model);
+});
+
+const aerial=data("grid/overhead.json.gz");
+test("wire records have two distinct pole matches, intact source positions and a local entry", t=>{
+  assert.equal(aerial.width,index.width);
+  assert.deepEqual(aerial.rows.filter(r=>r[0]==="pole"),core.rows.filter(r=>r[0]==="pole"));
+  const poles=new Map(),pairs=new Set(), seen=new Set();
+  for(const row of aerial.rows){
+    assert.ok(["pole","surveyPole","wire"].includes(row[0]));
+    const meta=aerial.sources[row[1]];
+    assert.equal(new URL(meta.url).protocol,"https:");
+    if(row[0]!=="pole")assert.match(meta.sha256,/^[a-f0-9]{64}$/);
+    if(row[0]==="wire")continue;
+    assert.ok(!poles.has(row[2]));
+    poles.set(row[2],row[8][0].map(n=>n/10));
+  }
+  for(const row of aerial.rows.filter(r=>r[0]==="wire")){
+    const x=row[9], key=x.mountIds.map(String).sort().join("/");
+    assert.ok(!pairs.has(key),key);
+    pairs.add(key);
+    assert.ok(x.handle && x.layer && x.mountIds.length===2 && x.mountIds[0]!==x.mountIds[1]);
+    assert.deepEqual(x.mounts,x.mountIds.map(id=>poles.get(id)));
+    for(const i of [0,1]){
+      assert.ok(x.gaps[i]<=4);
+      const [u,v]=x.points[i];
+      assert.ok(Math.abs(row[8][0][2*i]/10-u)<.051 && Math.abs(row[8][0][2*i+1]/10-v)<.051);
+      assert.ok(Math.hypot(x.mounts[i][0]-u,x.mounts[i][1]-v)<4.1);
+    }
+  }
+  for(const [key] of cells){
+    const coverage=aerial.coverage[key], ids=aerial.cells[key]||[], totals={};
+    assert.equal(new Set(ids).size,ids.length);
+    const rows=ids.map(i=>aerial.rows[i]);
+    for(const r of rows){
+      seen.add(r);
+      totals[r[0]]=(totals[r[0]]||0)+1;
+    }
+    assert.deepEqual(coverage.counts,totals);
+    const pt=coverage.anchor||coverage.field;
+    assert.equal(!!pt,rows.length>0);
+    if(!pt)continue;
+    assert.ok(pt.every(Number.isInteger));
+    assert.equal(cellAt(...pt,index.width).join(),key);
+    if(totals.wire)assert.ok(rows.some(r=>r[0]==="wire" && nearPath(r[8],...pt,46)),key);
+  }
+  assert.equal(seen.size,aerial.rows.length);
+  t.diagnostic(poles.size+" poles and "+pairs.size+" documented overhead spans");
+});
+
+test("wire evidence retains unambiguous GIS matches separately from display poles",()=>{
+  const poles=core.rows.filter(r=>r[0]==="pole").map(r=>[r[2],r[8][0].map(n=>n/10)]);
+  let matchedPairs=0;
+  for(const row of aerial.rows.filter(r=>r[0]==="wire")){
+    const {points,poleIds,poleSupports,gaps,mountIds}=row[9];
+    assert.equal(poleIds.length,2);
+    if(poleIds.every(Number.isInteger))matchedPairs++;
+    else assert.ok(poleSupports.every(Boolean),row[2]);
+    for(const [i,[x,y]] of points.entries()){
+      const distance=([a,b])=>Math.hypot(x-a,y-b);
+      const nearby=poles.filter(([,p])=>distance(p)<=4).sort((a,b)=>distance(a[1])-distance(b[1]));
+      const [id,point]=nearby[0]||[];
+      const unique=point && nearby.every(([,p])=>Math.hypot(p[0]-point[0],p[1]-point[1])<=.3);
+      assert.equal(poleIds[i],unique?id:null,row[2]);
+      if(unique)assert.equal(mountIds[i],id,row[2]);
+      // Source coordinates and gaps are independently rounded to hundredths of a foot.
+      const gap=distance(unique?point:poleSupports[i].point);
+      assert.ok(Math.abs(gap-gaps[i])<.02,row[2]);
+    }
+  }
+  assert.equal(matchedPairs,66);
+});
+
+test("suspended cables attach at both ends, sag above grade and remain selectable",()=>{
+  const wires=aerial.rows.filter(r=>r[0]==="wire");
+  for(const row of wires){
+    const mounts=row[9].mounts, path=wirePath(mounts);
+    assert.ok(path.every(p=>p.y>24 && p.y<=29.0001));
+    assert.ok(path[(path.length-1)/2].y<28.6);
+    for(const [i,p] of [path[0],path.at(-1)].entries()){
+      const [x,y]=mounts[i];
+      assert.ok(p.distanceTo(new T.Vector3(x,29,-y))<1e-6);
+    }
+  }
+  const group=overheadGeometry(aerial.rows);
+  for(const m of group.children){
+    assert.ok(m.instanceMatrix.array.every(Number.isFinite));
+    assert.equal(m.userData.items.length,m.count);
+  }
+  const mesh=group.children.find(o=>o.userData.items[0].row[0]==="wire");
+  const a=mesh.instanceMatrix.array;
+  const ray=new T.Raycaster(new T.Vector3(a[12],40,a[14]),new T.Vector3(0,-1,0));
+  assert.ok(ray.intersectObject(mesh).some(hit=>hit.instanceId===0));
+  ray.camera=new T.PerspectiveCamera(60,1,.1,500);
+  const dx=a[4],dz=a[6],norm=Math.hypot(dx,dz);
+  ray.ray.origin.add(new T.Vector3(-dz/norm,0,dx/norm).multiplyScalar(.13));
+  assert.equal(nearWire(group,ray,10,720).instanceId,0);
+  assert.equal(nearWire(group,ray,1,720),undefined);
+  dispose(group);
+  const pole=aerial.rows.find(r=>r[0]==="pole"),[x,y]=pole[8][0];
+  const pilot=overheadGeometry([pole],{avenueFixtures:[["pole",x,y,0,pole[2]]]});
+  assert.equal(pilot.children.length,0);
+  dispose(pilot);
 });

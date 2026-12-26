@@ -1,48 +1,66 @@
-place_and_year,group,morning_count,morning_model,evening_count,evening_model
-Turnaround beside burying ground 2026,recent,900,957,760,770
-Mass Ave southbound into the Square 2026,recent,683,665,519,508
-Peabody St northbound leaving the Square 2026,recent,472,736,598,894
-Garden St eastbound at Mass Ave 2026,recent,966,960,805,836
-Mass Ave southbound at Garden St 2026,recent,617,663,474,442
-JFK St northbound below Mt Auburn 2022,recent,652,679,667,734
-JFK St northbound into the Square 2022,recent,621,704,701,763
-Mt Auburn eastbound west of JFK 2022,recent,402,418,370,357
-Mt Auburn eastbound east of JFK 2022,recent,432,393,336,328
-Mt Auburn eastbound west of DeWolfe 2022,recent,535,533,500,491
-Mt Auburn eastbound east of DeWolfe 2022,recent,491,496,466,446
-DeWolfe southbound below Mt Auburn 2022,recent,363,349,352,349
-Mass Ave westbound at Arrow 2022,recent,310,327,459,409
-Putnam Ave northbound 2022,recent,258,254,272,296
-Trowbridge St northbound 2022,recent,215,165,224,196
-Kirkland westbound east of Quincy 2024,recent,237,304,279,292
-Kirkland eastbound east of Quincy 2024,recent,386,383,286,320
-Kirkland eastbound west of Quincy 2024,recent,491,314,256,230
-Kirkland westbound west of Quincy 2024,recent,127,36,187,75
-Quincy southbound below Kirkland 2024,recent,390,368,313,349
-Quincy northbound below Kirkland 2024,recent,175,169,251,223
-Mass Ave southbound below Porter 2026,recent,550,544,380,377
-Mass Ave northbound below Porter 2026,recent,429,404,730,708
-Mass Ave eastbound west of Prospect 2026,recent,293,359,241,289
-Mass Ave westbound west of Prospect 2026,recent,211,216,281,294
-Prospect southbound above Mass Ave 2026,recent,364,366,370,392
-Prospect northbound above Mass Ave 2026,recent,325,379,458,486
-Garden southbound below Huron 2026,recent,352,331,247,251
-Concord Ave westbound at Fawcett 2026,recent,570,570,425,425
-Concord Ave eastbound at Fawcett 2026,recent,632,632,606,606
-Mt Auburn westbound at Homer 2026,recent,637,636,785,784
-Mt Auburn eastbound at Homer 2026,recent,828,827,719,719
-Cambridge St eastbound at Springfield 2026,recent,586,564,519,494
-Cambridge St westbound at Springfield 2026,recent,503,486,576,546
-Concord Ave at Huron area 2023,recent,961,1021,961,972
-JFK St at the river 2010-17,"older, reduced 30%",1134,1141,959,1027
-Memorial Dr east of JFK 2010,"older, reduced 30%",1169,1041,1064,958
-Memorial Dr at Hingham,"older, reduced 30%",1378,1045,1378,1074
-Mason St,"older, reduced 30%",730,728,730,735
-Brattle St at Ash,"older, reduced 30%",145,64,145,153
-Broadway at Trowbridge 2013,"older, reduced 30%",479,503,567,560
-Cambridge St at Prescott,"older, reduced 30%",761,752,761,718
-Harvard St at Prescott,"older, reduced 30%",221,231,221,237
-Western Ave,"older, reduced 30%",842,799,842,804
-River St 2017,"older, reduced 30%",1015,1121,1015,1144
-Fresh Pond Pkwy 2017,"older, reduced 30%",2100,2059,2100,2101
-Mt Auburn at Traill 2013,"older, reduced 30%",520,554,634,679
+place_and_year,dates,published_morning,published_evening,adjustment,used_morning,model_morning,used_evening,model_evening,source,source_url
+Turnaround beside burying ground 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",900,760,none,900,923,760,794,"City traffic sensor, Garden Street and Massachusetts Avenue, movements WN+NN",https://data.cambridgema.gov/d/jwtp-n65u
+Mass Ave southbound into the Square 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",683,519,none,683,657,519,484,"City traffic sensor, Garden Street and Massachusetts Avenue, movements NS+WS",https://data.cambridgema.gov/d/jwtp-n65u
+Peabody St northbound leaving the Square 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",472,598,none,472,668,598,862,"City traffic sensor, Garden Street and Massachusetts Avenue, movements SN",https://data.cambridgema.gov/d/jwtp-n65u
+Garden St eastbound at Mass Ave 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",966,805,none,966,924,805,831,"City traffic sensor, Garden Street and Massachusetts Avenue, movements WN+WS",https://data.cambridgema.gov/d/jwtp-n65u
+Mass Ave southbound at Garden St 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",617,474,none,617,656,474,446,"City traffic sensor, Garden Street and Massachusetts Avenue, movements NS+NN",https://data.cambridgema.gov/d/jwtp-n65u
+JFK St northbound below Mt Auburn 2022,"October 20, 2022",652,667,none,652,656,667,700,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+JFK St northbound into the Square 2022,"October 20, 2022",621,701,none,621,683,701,744,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Mt Auburn eastbound west of JFK 2022,"October 20, 2022",402,370,none,402,422,370,377,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Mt Auburn eastbound east of JFK 2022,"October 20, 2022",432,336,none,432,394,336,333,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Mt Auburn eastbound west of DeWolfe 2022,"October 20, 2022",535,500,none,535,508,500,431,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Mt Auburn eastbound east of DeWolfe 2022,"October 20, 2022",491,466,none,491,456,466,404,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+DeWolfe southbound below Mt Auburn 2022,"October 20, 2022",363,352,none,363,340,352,319,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Mass Ave westbound at Arrow 2022,"October 20, 2022",310,459,none,310,309,459,418,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Putnam Ave northbound 2022,"October 20, 2022",258,272,none,258,299,272,285,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Trowbridge St northbound 2022,"October 20, 2022",215,224,none,215,291,224,219,"City turning counts, Mount Auburn Street study, after-implementation diagram (labeled November 19, 2022)",https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf
+Kirkland westbound east of Quincy 2024,"December 12, 2024",237,279,none,237,283,279,293,"City turning counts, Quincy and Kirkland Streets",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf
+Kirkland eastbound east of Quincy 2024,"December 12, 2024",386,286,none,386,397,286,330,"City turning counts, Quincy and Kirkland Streets",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf
+Kirkland eastbound west of Quincy 2024,"December 12, 2024",491,256,none,491,320,256,226,"City turning counts, Quincy and Kirkland Streets",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf
+Kirkland westbound west of Quincy 2024,"December 12, 2024",127,187,none,127,33,187,49,"City turning counts, Quincy and Kirkland Streets",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf
+Quincy southbound below Kirkland 2024,"December 12, 2024",390,313,none,390,357,313,356,"City turning counts, Quincy and Kirkland Streets",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf
+Quincy northbound below Kirkland 2024,"December 12, 2024",175,251,none,175,183,251,217,"City turning counts, Quincy and Kirkland Streets",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf
+Mass Ave southbound below Porter 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",550,380,none,550,541,380,373,"City traffic sensor, Massachusetts Avenue and Somerville Avenue, movements NS+ES",https://data.cambridgema.gov/d/jwtp-n65u
+Mass Ave northbound below Porter 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",429,730,none,429,411,730,722,"City traffic sensor, Massachusetts Avenue and Somerville Avenue, movements SN+SE",https://data.cambridgema.gov/d/jwtp-n65u
+Mass Ave eastbound west of Prospect 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",293,241,none,293,322,241,249,"City traffic sensor, Prospect Street and Massachusetts Avenue, movements WE+WS",https://data.cambridgema.gov/d/jwtp-n65u
+Mass Ave westbound west of Prospect 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",211,281,none,211,208,281,291,"City traffic sensor, Prospect Street and Massachusetts Avenue, movements EW+NW",https://data.cambridgema.gov/d/jwtp-n65u
+Prospect southbound above Mass Ave 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",364,370,none,364,358,370,389,"City traffic sensor, Prospect Street and Massachusetts Avenue, movements NS+NW",https://data.cambridgema.gov/d/jwtp-n65u
+Prospect northbound above Mass Ave 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",325,458,none,325,316,458,456,"City traffic sensor, Prospect Street and Massachusetts Avenue, movements SN+EN",https://data.cambridgema.gov/d/jwtp-n65u
+Garden southbound below Huron 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",352,247,none,352,331,247,239,"City traffic sensor, Garden Street and Huron Avenue, movements NS+WS",https://data.cambridgema.gov/d/jwtp-n65u
+Concord Ave westbound at Fawcett 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",570,425,none,570,570,425,425,"City traffic sensor, Fawcett Street and Concord Avenue, movements EW+EN",https://data.cambridgema.gov/d/jwtp-n65u
+Concord Ave eastbound at Fawcett 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",632,606,none,632,631,606,605,"City traffic sensor, Fawcett Street and Concord Avenue, movements WE+NE",https://data.cambridgema.gov/d/jwtp-n65u
+Mt Auburn westbound at Homer 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",637,785,none,637,638,785,785,"City traffic sensor, Homer Avenue and Mount Auburn Street, movements EW+EN",https://data.cambridgema.gov/d/jwtp-n65u
+Mt Auburn eastbound at Homer 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",828,719,none,828,828,719,719,"City traffic sensor, Homer Avenue and Mount Auburn Street, movements WE+NE",https://data.cambridgema.gov/d/jwtp-n65u
+Cambridge St eastbound at Springfield 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",586,519,none,586,603,519,544,"City traffic sensor, Cambridge Street and Springfield Street, movements WE+WS",https://data.cambridgema.gov/d/jwtp-n65u
+Cambridge St westbound at Springfield 2026,"Median of 21 Tuesdays to Thursdays, September 14 to October 30, 2026, 8 to 9 AM and 5 to 6 PM",503,576,none,503,494,576,550,"City traffic sensor, Cambridge Street and Springfield Street, movements EW+NW+SW",https://data.cambridgema.gov/d/jwtp-n65u
+Concord Ave eastbound at Buckingham 2023,"March 8 and 9, 2023, 8 to 9 AM and 5 to 6 PM",534,436,none,534,549,436,439,"City tube counts, Concord Avenue just west of Buckingham Street (bicycles left out)",https://www.cambridgema.gov/-/media/files/traffic/2022/gardenst/postinstallationdata/march2023/concordbuckingham2023mar89.pdf
+Concord Ave westbound at Buckingham 2023,"March 8 and 9, 2023, 8 to 9 AM and 5 to 6 PM",416,620,none,416,419,620,618,"City tube counts, Concord Avenue just west of Buckingham Street (bicycles left out)",https://www.cambridgema.gov/-/media/files/traffic/2022/gardenst/postinstallationdata/march2023/concordbuckingham2023mar89.pdf
+Broadway eastbound west of Trowbridge 2024,"September 10, 2024, 8 to 9 AM and 5 to 6 PM",421,415,none,421,347,415,368,"City turning counts, Broadway at Trowbridge Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/Broadway/240156cambridgeatrsandtmcs.pdf
+Broadway westbound west of Trowbridge 2024,"September 10, 2024, 8 to 9 AM and 5 to 6 PM",403,500,none,403,368,500,493,"City turning counts, Broadway at Trowbridge Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/Broadway/240156cambridgeatrsandtmcs.pdf
+Broadway eastbound east of Trowbridge 2024,"September 10, 2024, 8 to 9 AM and 5 to 6 PM",501,496,none,501,500,496,471,"City turning counts, Broadway at Trowbridge Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/Broadway/240156cambridgeatrsandtmcs.pdf
+Broadway westbound east of Trowbridge 2024,"September 10, 2024, 8 to 9 AM and 5 to 6 PM",292,400,none,292,325,400,442,"City turning counts, Broadway at Trowbridge Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/Broadway/240156cambridgeatrsandtmcs.pdf
+Trowbridge St northbound at Broadway 2024,"September 10, 2024, 8 to 9 AM and 5 to 6 PM",191,182,none,191,196,182,154,"City turning counts, Broadway at Trowbridge Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/Broadway/240156cambridgeatrsandtmcs.pdf
+Ellery St southbound at Broadway 2024,"September 10, 2024, 8 to 9 AM and 5 to 6 PM",281,225,none,281,242,225,224,"City turning counts, Broadway at Ellery Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/Broadway/240156cambridgeatrsandtmcs.pdf
+Oxford St southbound at Kirkland 2025,"October 7, 2025, 8 to 9 AM and 5 to 6 PM",552,215,none,552,320,215,226,"City turning counts, Oxford Street at Kirkland Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/25430155001oxfordstkirklandst.pdf
+Oxford St northbound at Kirkland 2025,"October 7, 2025, 8 to 9 AM and 5 to 6 PM",99,132,none,99,33,132,49,"City turning counts, Oxford Street at Kirkland Street",https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/25430155001oxfordstkirklandst.pdf
+Cambridge St eastbound west of Prospect 2024,"April 9, 2024, 8 to 9 AM and 5 to 6 PM",244,275,none,244,243,275,266,"City turning counts, Cambridge Street at Prospect Street",https://www.cambridgema.gov/-/media/Images/departmentoftransportation/2024projects/cambridgest/249928cambridgetmcs.pdf
+Cambridge St westbound west of Prospect 2024,"April 9, 2024, 8 to 9 AM and 5 to 6 PM",316,323,none,316,305,323,309,"City turning counts, Cambridge Street at Prospect Street",https://www.cambridgema.gov/-/media/Images/departmentoftransportation/2024projects/cambridgest/249928cambridgetmcs.pdf
+Chauncy St eastbound at Garden 2023,"March 8 and 9, 2023, 8 to 9 AM and 5 to 6 PM",253,193,none,253,249,193,190,"City tube counts, Chauncy Street east of Garden Street (bicycles left out)",https://www.cambridgema.gov/-/media/Files/Traffic/2022/gardenst/postinstallationdata/march2023/chauncygarden2023mar89.pdf
+JFK St at the river 2010,2010,1620,1370,reduced 30%,1134,1132,959,943,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Memorial Dr east of JFK 2010,2010,1670,1520,reduced 30%,1169,950,1064,924,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Memorial Dr at Hingham 2004,May 2004,1787,1825,reduced 33.5%,1188,964,1214,1098,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Mason St 1999,1999,1133,1164,reduced 40.5%,674,650,693,689,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Brattle St at Ash 1999,"May 10, 1999",149,276,reduced 40.5%,89,51,164,94,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Cambridge St at Prescott 2000,2000,1170,1040,reduced 40.5%,696,658,619,585,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Harvard St at Prescott 1999,"May 10, 1999",347,283,reduced 40.5%,206,260,168,192,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Western Ave 1998,1998,983,1290,reduced 40.5%,585,576,768,777,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+River St 2013,2013,778,771,reduced 30%,545,476,540,432,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Fresh Pond Pkwy 2016,"April 27 to 29, 2016",2127,2082,reduced 30%,1489,1505,1457,1466,State count for the Mount Auburn Street corridor study,https://www.mass.gov/doc/mount-auburn-report-appendix-a-traffic-counts/download
+Plympton St near the river 1998,1998,174,205,reduced 40.5%,104,142,122,141,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Mt Auburn at Hawthorn 2004,"November 17, 2004",875,825,reduced 33.5%,582,514,549,550,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Hawthorn St at Memorial Dr 1998,1998,644,668,reduced 40.5%,383,468,397,488,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Mt Auburn west of Eliot 2008,2008,400,360,reduced 30%,280,209,252,233,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Concord Ave at Chauncy 1999,1999,1210,1013,reduced 40.5%,720,773,603,633,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Quincy St north of Cambridge 2003,March 2003,919,985,reduced 33.5%,611,539,655,573,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Everett St west of Oxford 2003,March 2003,323,307,reduced 33.5%,215,126,204,150,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
+Mt Auburn at Traill 2013,2013,743,906,reduced 30%,520,492,634,606,City table of older traffic counts,https://data.cambridgema.gov/d/v43b-kqeq
