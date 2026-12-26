@@ -170,7 +170,15 @@ export function shellInputs(near, x, y, exclude = () => false) {
   return { houses, transfer: [buffer] };
 }
 
-export function houses(group, near, skip, mats, plain, streets, x, y, study, avenue, shells) {
+// Move the lower ring on a disposable display extrusion after measuring
+// it. Preserve the original grade under the bridge and on both approaches.
+export function raiseLink(shape, design) {
+  if (!design?.soffit) return;
+  for (let i = 2; i < shape.vertices.length; i += 3)
+    if (shape.vertices[i] === 0) shape.vertices[i] = design.soffit;
+}
+
+export function houses(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district) {
   const groups = new Map();
   // Keep display adjustments on this block, separate from the source records.
   const heightAdjustments = (group.userData.heightAdjustments = new Map());
@@ -185,10 +193,12 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
       official = models.get(row);
     if (skip.has(b[0])) continue;
     const ready = shells?.rows.get(row);
-    const shape = ready ? null : official || fallback(b, avenue?.height(b));
+    const design = !plain && district?.sites.get(row);
+    const shape = ready ? null : official || fallback(b, design?.height ?? avenue?.height(b));
     const size = ready ?? dimensions(shape);
     const { h, drop } = size;
-    if (drop > 0 || (!official && !b[1])) heightAdjustments.set(row, { drop, peak: h });
+    if (drop > 0 || (!official && !b[1] && !design?.height)) heightAdjustments.set(row, { drop, peak: h });
+    if (!official && !ready) raiseLink(shape, design);
     const rec = b[7],
       type = rec?.[0],
       modern = modernWall(type);
@@ -242,16 +252,29 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
           : wallMaterial(key, row % 4, true)
       : null;
     const baseTint = wood || b[9]?.wall ? new T.Color(style.wall) : new T.Color(0xfefefe);
+    const roofFaces = design?.seams ? [] : null;
+    const top = design?.crown;
+    const crownColor = top?.[3] && new T.Color(top[1]);
+    const roofColor = design?.roof != null && new T.Color(design.roof);
     const drawRoof = (pts, shade) => {
+      roofFaces?.push(pts);
+      const color = crownColor && pts.every(p => p[2] >= top[0]) ? crownColor : roofColor;
+      if (color) {
+        const c = color.toArray().map(v => v * shade / .55);
+        batch(neutral).face(pts, row, [c, c, c], roofUV(pts));
+        return;
+      }
       const tone = plain ? official ? [0.41, 0.49, 0.53] : [0.58, 0.51, 0.39] : rgb(shade);
       batch(roof).face(pts, row, [tone, tone, tone], roofUV(pts));
     };
     const { faces, levels } = wallPlanes(
       shape, size, rec?.[2], b[8]?.[2], replaceFront && study.omitVertex, drawRoof,
     );
-    if (avenue?.draw(b, faces, distance)) b.detailed = false;
+    const illustrated = design && district.draw(b, faces, roofFaces);
+    if (illustrated || avenue?.draw(b, faces, distance)) b.detailed = false;
     wallTriangles(faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
-      const material = reg.avenue?.material ?? (b.detailed
+      const art = reg.district ?? reg.avenue;
+      const material = art?.material ?? (b.detailed
         ? body
         : plain
           ? neutral
@@ -263,8 +286,8 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
         row,
         tri.map((p) => {
           const l = wallTone(p[2]);
-          if (reg.avenue) {
-            const {r,g,b:blue} = reg.avenue.color;
+          if (art) {
+            const {r,g,b:blue} = art.color;
             return [r*l,g*l,blue*l];
           }
           if (b.detailed) return [baseTint.r * l, baseTint.g * l, baseTint.b * l];
@@ -274,13 +297,13 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
               : [l * 0.85, l * 0.66, l * 0.4]
             : rgb(l);
         }),
-        uv,
+        art?.uv ?? uv,
         eave,
         interior,
       );
     });
     const site =
-      !plain && !aux && b.residential && distance < entryRange ? planEntry({ row, faces, b, streets }) : null;
+      !plain && !illustrated && !aux && b.residential && distance < entryRange ? planEntry({ row, faces, b, streets }) : null;
     if (site) addEntry({ row, faces, b, group, streets, site });
     b.shop = null;
     b.windows = b.detailed ? decoration.building(b, faces, levels, site, style, distance, streets) : 0;

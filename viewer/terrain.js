@@ -351,7 +351,11 @@ export function drapeDetails(group, terrain) {
       mesh.boundingBox = mesh.boundingSphere = null;
       return;
     }
-    if (mesh.isMesh && /paint|symbols/i.test(mesh.name) && matrix.equals(new T.Matrix4())) {
+    // The waterfront overlays have long triangles across curves. Without
+    // the same lattice cuts as the adjacent sidewalk, they dip under it
+    // between samples and expose alternating wedges of gravel and asphalt.
+    if (mesh.isMesh && (mesh.name === "Charles River paths" || /paint|symbols/i.test(mesh.name)) &&
+        matrix.equals(new T.Matrix4())) {
       mesh.geometry = drapeGeometry(mesh.geometry, terrain);
       return;
     }
@@ -499,7 +503,9 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
   // The finish of a building's own footing course wins, so corners show one material.
   const course = new Map();
   const footing = (b) => course.get(b[4]) || (plain ? [stone, footingPlain]
-    : ["stone", "concrete", "stucco", "glass", "metal"].includes(b[7]?.[0]) ? [stone, footingStone] : [brick, footingBrick]);
+    : ["stone", "concrete", "stucco", "glass", "metal", "drum"].includes(
+        group.userData.districtWalls?.get(b[4])?.kind ?? b[7]?.[0],
+      ) ? [stone, footingStone] : [brick, footingBrick]);
   const seen = new Set();
   function skirt(b, x, z, X, Z, top) {
     const { base, bottom } = site(b);
@@ -614,6 +620,21 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
       const { base, bottom } = site(b);
       if (bases) bases[i] = base;
       m[k + 13] += base;
+      if (mesh.userData.seatTrim) {
+        // A level doorway or pier may overhang the downhill side of its
+        // lot. Extend only upright pieces that meet grade. Upper trim,
+        // glazing and the tops of supports stay on their original lines.
+        if (y - half <= .21 && half > .09 && Math.abs(m[k + 1]) < 1e-5 && Math.abs(m[k + 9]) < 1e-5) {
+          const x = m[k + 12], z = m[k + 14];
+          let foot = base + y - half;
+          for (const a of [-.5,.5]) for (const c of [-.5,.5])
+            foot = Math.min(foot, terrain.elevationAt(x + a*m[k] + c*m[k+8], -z - a*m[k+2] - c*m[k+10]) - .15);
+          const extra = base + y - half - foot;
+          m[k + 5] += extra;
+          m[k + 13] -= extra / 2;
+        }
+        continue;
+      }
       // Mass Ave columns, doorways and display panels keep their full dimensions.
       if (mesh.name !== "Architectural trim" && mesh.name !== "Glazing") continue;
       if (y - half > 0.03) {
@@ -655,7 +676,9 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     };
     const { uv, color } = mesh.geometry.attributes, blank = { pos: [], uv: [], color: [], rows: [], bases: bases ? [] : null };
     const windows = !plain && !index && !solid && uv && color && mesh.material.map;
-    const extend = index && !mesh.name.startsWith("Avenue ");
+    // Never pull the bottom vertices of a doorway or shop pane down
+    // through its plinth when the sidewalk falls away.
+    const extend = index && !mesh.name.startsWith("Avenue ") && !mesh.name.startsWith("District ");
     for (let f = 0; f < faces; f++) {
       const b = owner(f), siteAt = b && site(court ? find(17173) : b);
       const first = 3 * f;

@@ -101,7 +101,7 @@ export function isAvenueStudy(b) {
 
 // Far walls use just two triangles per edge. A second row of real footprints
 // avoids a white hole at the end of the block without a second city mesh load.
-function horizon(group, all, near, x, y, mobile) {
+function horizon(group, all, near, x, y, mobile, height) {
   const loaded = new Set(near);
   const points = [],
     tints = [],
@@ -111,7 +111,7 @@ function horizon(group, all, near, x, y, mobile) {
     if (loaded.has(b) || b[2] !== "BLDG") continue;
     const [l, s, r, n] = b.box;
     if (Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0)) > (mobile ? 1320 : 1970)) continue;
-    const h = illustrationHeight(b);
+    const h = height(b);
     if (h < 12) continue;
     const col = new T.Color([0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
     for (const [ring] of b[3])
@@ -158,14 +158,14 @@ function horizon(group, all, near, x, y, mobile) {
   return mesh;
 }
 
-export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky, mobile, textured, square }) {
+export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky, mobile, textured, square, displayHeight = illustrationHeight }) {
   const lines = axis(streets);
-  const field = roofField(near, x, y, mobile, illustrationHeight);
+  const field = roofField(near, x, y, mobile, displayHeight);
   field.paths = streets.paths;
   const pens = facadeBatches(group, sky, field, mobile);
   const wall = shaded(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), field, mobile);
   const affected = new Map();
-  const skyline = horizon(group, all, near, x, y, mobile);
+  const skyline = horizon(group, all, near, x, y, mobile, displayHeight);
   const life = new T.Group();
   avenueLife(life, streets, x, y, mats, mobile, square);
   avenuePaint(life, x, y, mobile, streets, lines);
