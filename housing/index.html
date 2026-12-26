@@ -4,38 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Housing permits · Open Cambridge</title>
-<meta name="description" content="Housing units and projects permitted in Cambridge each year since 2016, and the size of new buildings before and after the February 2025 zoning change.">
+<meta name="description" content="Explore Cambridge housing permits by year, see which projects the City counts, and compare reported floor areas from new-construction applications.">
 <link rel="icon" href="../home/block.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="brand" href="../"><img src="../home/block.svg" width="38" height="38" alt="">Open Cambridge</a></header>
+<header><a class="brand" href="../"><img src="../home/block.svg" width="38" height="38" alt="">Open Cambridge</a><a href="#sources">Data &amp; sources</a></header>
 <main>
-<h1>What is Cambridge building?</h1>
-<p class="lede">These charts count the housing permits in the City’s own files. In February 2025 Cambridge began to allow apartment buildings in every neighborhood, so the size chart splits new buildings at that date.</p>
-
+<h1>Cambridge housing permits</h1>
+<p class="lede">How many homes did Cambridge permit each year? The City tracks both new homes on new foundations and the net change in homes after demolitions and conversions. Neither measure tells us when people moved in.</p>
+<p id="status" role="status">Loading the charts…</p>
+<noscript>Enable JavaScript for the charts or download the tables below.</noscript>
+<div id="charts" hidden>
 <section>
-<h2>Projects and units by year</h2>
-<p>The City’s housing list shows 19 projects with 4 to 49 new units in 2026, through about July. No full year since 2016 had more than eight. Together the 19 hold 179 new units, about as many as the eight in 2017. Fewer large projects have been permitted in recent years, so the total number of units added is below its level of 2016 to 2019.</p>
+<h2>Projects and homes by permit year</h2>
+<p id="headline"></p>
 <div class="pair">
-<figure><figcaption><b>Projects with 4 to 49 new housing units</b><span>Number permitted each year</span></figcaption><svg id="mid" role="img"></svg></figure>
-<figure><figcaption><b>Housing units added, all projects</b><span>Net of units removed, by year permitted</span></figcaption><svg id="net" role="img"></svg><p class="key"><span><i class="k1"></i>Projects with 50 or more units</span> <span><i class="k2"></i>Everything else</span></p></figure>
+<figure><figcaption><b>Projects with 4–49 new homes</b><span>City project IDs per year</span></figcaption><div class="plot" id="mid"></div></figure>
+<figure><figcaption><b>Net change in homes</b><span>All projects, including conversions and demolitions</span></figcaption><div class="plot" id="net"></div></figure>
 </div>
-<p class="note">The striped 2026 bars cover only January through about July, while every other bar is a full year. Permits at one address in the same year count as one project. Large projects include sites where 50 or more units were demolished. Two large projects with building permits from November and December 2026, 75 First Street and 235 Third Street, are not in the City’s list yet.</p>
+<p class="note" id="partial"></p>
+<details>
+<summary>See annual totals and large projects</summary>
+<p>Large projects have at least 50 new homes or at least 50 units of recorded losses in a year. We count each City project ID once per year, even across multiple addresses. The 4–49 group excludes large projects.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Annual housing totals">
+<table><thead><tr><th scope="col">Permit year</th><th scope="col">4–49 projects</th><th scope="col">New homes in those projects</th><th scope="col">Net from large projects</th><th scope="col">Net from all others</th><th scope="col">Total net</th></tr></thead>
+<tbody id="years"></tbody></table>
+</div>
+<p class="note">Two 2020 records at 9–11 Jackson Street each report the removal of three homes under separate City IDs. Both are included in the City total. They may describe the same demolition.</p>
+</details>
+<details id="projects">
+<summary>Which projects have 4–49 new homes?</summary>
+<label>Permit year <select id="year"></select></label>
+<p class="note" id="selected" aria-live="polite"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Projects with 4 to 49 new homes">
+<table><thead><tr><th scope="col">City ID</th><th scope="col">Address</th><th scope="col">New homes</th><th scope="col">Net change</th></tr></thead><tbody id="projectRows"></tbody></table>
+</div>
+<a href="projects-by-year.csv" download>All projects by year (CSV)</a>
+</details>
 </section>
 
 <section>
-<h2>Size of new buildings</h2>
-<p>Since the zoning change, 11 new residential buildings measure between 9,000 and 9,999 square feet and one measures between 10,000 and 10,999. Six more measure 11,000 to 11,999. Eight buildings have exactly nine units. The permit file, which starts in August 2018, has none with nine units from before the change.</p>
-<p>A project with ten units or 10,000 square feet must set aside a fifth of its space as affordable housing. The permits don’t say why a builder chose a particular size.</p>
-<figure class="wide"><figcaption><b>New residential buildings by floor area</b><span>Number of buildings, thousands of square feet, 4,000 to 14,999</span></figcaption><svg id="sizes" role="img"></svg><p class="key"><span><i class="k3"></i>Applied August 2018 to February 9, 2025</span> <span><i class="k1"></i>Applied since February 10, 2025</span></p></figure>
-<p class="note">Applicants report the floor area. It may include basements, so a building over 10,000 square feet here isn’t necessarily over the limit. Some permits give no floor area and are left out of this chart.</p>
+<h2>What size did applicants report?</h2>
+<p>This second City file lists issued new-construction permits. We include permits reporting at least one proposed home, including mixed-use projects. We split them by <strong>application date</strong> at the <a href="https://www.cambridgema.gov/cdd/projects/zoning/multifamilyhousing">February 10, 2025 zoning change</a>.</p>
+<div class="samples" id="coverage"></div>
+<p>These periods differ in length and in how often applicants reported area. The table counts permits in a sample. Each range includes its lower limit and stops just below its upper limit. They cannot tell us what caused the differences or which projects required affordable housing.</p>
+<table id="sizes">
+<caption>Permits by reported gross floor area</caption>
+<thead><tr><th scope="col">Square feet</th><th scope="col">Before</th><th scope="col">Since</th></tr></thead>
+<tbody id="bins"></tbody></table>
+<p class="note" id="outside"></p>
+<p id="nine"></p>
+<p class="note">Each permit ID counts once. Several permits may describe the same building or repeat a whole project’s unit count. For example, four permits at 181 Grove Street each report four homes. The City’s housing file records four new homes there in total.</p>
 </section>
-
-<section>
-<h2>Data and method</h2>
-<p><a href="permits-by-year.csv">Permits by year</a> · <a href="new-buildings.csv">New buildings</a> · <a href="https://github.com/burhanazeem/open-cambridge/blob/main/housing/README.md">Method and limits</a></p>
-<p>Sources: City of Cambridge <a href="https://data.cambridgema.gov/d/6nxj-uqfe">housing permits</a> and <a href="https://data.cambridgema.gov/d/9qm7-wbdc">new-construction permits</a>, downloaded December 25, 2026. A permit doesn’t show that a building was started or finished. The City has not reviewed these counts.</p>
+</div>
+<section id="sources">
+<h2>Data and sources</h2>
+<p>We used two City of Cambridge downloads from December 25, 2026. They cover different dates and can change as the City updates its records. The City has not reviewed this analysis.</p>
+<ul>
+<li><a href="https://data.cambridgema.gov/d/6nxj-uqfe">City housing permits</a> · <a href="permits-by-year.csv" download>Annual totals</a> · <a href="projects-by-year.csv" download>Project records</a></li>
+<li><a href="https://data.cambridgema.gov/d/9qm7-wbdc">City new construction</a> · <a href="new-buildings.csv" download>Included permits</a> · <a href="exclusions.csv" download>Excluded rows and reasons</a></li>
+</ul>
+<p><a href="https://github.com/burhanazeem/open-cambridge/blob/main/housing/README.md">Read the method and limitations</a></p>
 </section>
 </main>
 <script type="module" src="app.js"></script>
