@@ -56,7 +56,7 @@ async function run(browser, origin, dir) {
   await shot("checks");
   await go("F_759260_2966390~roof~geometry~row-11802", /Split parcel/);
   await p.setViewportSize({width:390,height:844});
-  await go("F_766939_2960510~roof~geometry~row-6156", /74 ft/);
+  await go("F_766939_2960510~roof~geometry~row-6156", /6 stories, 74 ft with inclusionary housing/);
   assert.doesNotMatch(await card.innerText(), /Old Cambridge/);
   await shot("phone");
   await click("");
