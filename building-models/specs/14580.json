@@ -1,0 +1,547 @@
+{
+ "address": "39 Essex St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 14580,
+ "lot": "90-175",
+ "building_id": "542-2",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   763808.350850169,
+   2959043.067570682
+  ],
+  "x_axis_deg": 151.91297677126693,
+  "z0_navd88_ft": 10.793941666666548
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0153/IMG_5222_153629.JPG",
+    "taken": "2020-10-07",
+    "server_date": "Thu, 08 Oct 2020 01:39:26 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_4671_12398.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4671",
+    "exterior": [
+     [
+      "Style",
+      "DUPLEX"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Ashalt Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,452"
+     ],
+     [
+      "Year Built",
+      "1854"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1492.0
+     ],
+     [
+      "DKM",
+      "Deck Masonry",
+      136.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      15.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      912.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      12.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1504.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1504.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "61ecf70c6f6cfadb29a198b7fffd13a599a440e0",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2233,
+   "covered": 1.0,
+   "median_ft": 0.27,
+   "bias_ft": -0.1,
+   "within_1ft": 0.837,
+   "over_3ft": 0.154
+  },
+  "walk_today": {
+   "returns": 2233,
+   "covered": 1.0,
+   "median_ft": 11.14,
+   "bias_ft": 11.14,
+   "within_1ft": 0.0,
+   "over_3ft": 0.999
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 1561,
+   "assessor_sqft": 1492,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 98,
+   "photo": 30
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0199499155004652,
+    -1.2551244826948684,
+    1.4115280899078129,
+    -75.67152861101698,
+    8.136440157724042,
+    7.613737452663914,
+    1169.6809978969482
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.396384653781388,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "39 Essex St",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "A tree hides the roof peak and the left eave: their positions in the photo are estimates.",
+   "No entrance is visible from the street.",
+   "The City maps a long narrow stair area down the left side. It is probably a walkway, so it is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -29.8,
+    11.2,
+    26.7
+   ],
+   "A.fr": [
+    -29.8,
+    -10.8,
+    27.3
+   ],
+   "A.bl": [
+    8.9,
+    11.2,
+    26.7
+   ],
+   "A.br": [
+    8.9,
+    -10.8,
+    27.3
+   ],
+   "A.r0": [
+    -29.8,
+    -0.1,
+    34.4
+   ],
+   "A.r1": [
+    8.9,
+    -0.1,
+    34.4
+   ],
+   "B.fl": [
+    8.9,
+    11.2,
+    23.8
+   ],
+   "B.fr": [
+    8.9,
+    -10.8,
+    23.8
+   ],
+   "B.bl": [
+    34.7,
+    11.2,
+    23.8
+   ],
+   "B.br": [
+    34.7,
+    -10.8,
+    23.8
+   ],
+   "C.fl": [
+    -29.8,
+    -10.8,
+    26.6
+   ],
+   "C.fr": [
+    -29.8,
+    -15.3,
+    24.3
+   ],
+   "C.bl": [
+    5.2,
+    -10.8,
+    26.6
+   ],
+   "C.br": [
+    5.2,
+    -15.3,
+    24.3
+   ],
+   "C.r0": [
+    -29.8,
+    -11.4,
+    26.9
+   ],
+   "C.r1": [
+    5.2,
+    -11.4,
+    26.9
+   ],
+   "D.fl": [
+    -29.8,
+    15.2,
+    23.7
+   ],
+   "D.fr": [
+    -29.8,
+    11.2,
+    25.6
+   ],
+   "D.bl": [
+    5.2,
+    15.2,
+    23.7
+   ],
+   "D.br": [
+    5.2,
+    11.2,
+    25.6
+   ],
+   "D.r0": [
+    -29.8,
+    11.9,
+    26.0
+   ],
+   "D.r1": [
+    5.2,
+    11.9,
+    26.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      774,
+      108,
+      "A.r0"
+     ],
+     [
+      396,
+      330,
+      "D.fl"
+     ],
+     [
+      1114,
+      359,
+      "C.fr"
+     ]
+    ],
+    "edges": [
+     [
+      402,
+      375,
+      388,
+      880,
+      -29,
+      14.5
+     ],
+     [
+      1093,
+      369,
+      1111,
+      862,
+      -29,
+      -14.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -29,
+      14.5
+     ],
+     [
+      4.3,
+      14.5
+     ],
+     [
+      4.3,
+      10.3
+     ],
+     [
+      10.1,
+      10.3
+     ],
+     [
+      10.1,
+      -10.2
+     ],
+     [
+      4.2,
+      -10.2
+     ],
+     [
+      4.2,
+      -14.5
+     ],
+     [
+      -29,
+      -14.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.689,
+       34.76
+      ],
+      [
+       0.0,
+       -0.689,
+       34.42
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.59 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      34.1,
+      10.3
+     ],
+     [
+      34.1,
+      -10.2
+     ],
+     [
+      7.7,
+      -10.2
+     ],
+     [
+      7.7,
+      10.3
+     ]
+    ],
+    "top": 23.78,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 1.06 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "right",
+    "at": -15.3,
+    "z": 2.6,
+    "span": [
+     -21.6,
+     -7.7
+    ],
+    "count": 4,
+    "run": 1.1,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "right",
+    "at": -15.3,
+    "z": 2.6,
+    "span": [
+     -1.9,
+     5.0
+    ],
+    "count": 4,
+    "run": 0.97,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7a3a2c",
+   "trim": "#dcd6c4",
+   "roof": "#6a6562",
+   "frame": "#e2e3dd"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      487,
+      418,
+      566,
+      538
+     ],
+     [
+      649,
+      421,
+      722,
+      538
+     ],
+     [
+      799,
+      422,
+      875,
+      540
+     ],
+     [
+      946,
+      426,
+      1019,
+      543
+     ],
+     [
+      480,
+      626,
+      561,
+      758
+     ],
+     [
+      645,
+      626,
+      722,
+      756
+     ],
+     [
+      800,
+      628,
+      879,
+      758
+     ],
+     [
+      953,
+      628,
+      1029,
+      757
+     ],
+     [
+      649,
+      240,
+      704,
+      336
+     ],
+     [
+      798,
+      240,
+      855,
+      342
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {},
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.3
+    ],
+    "color": "#62625f"
+   },
+   {
+    "on": "A",
+    "z": [
+     21.4,
+     23.7
+    ],
+    "color": "#d3cfb9",
+    "wall": "front"
+   }
+  ],
+  "fill": true
+ }
+}

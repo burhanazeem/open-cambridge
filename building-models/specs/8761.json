@@ -1,0 +1,643 @@
+{
+ "address": "34 Lawn St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8761,
+ "lot": "256-78",
+ "building_id": "287-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749788.1019814885,
+   2962811.9970642785
+  ],
+  "x_axis_deg": -93.8658759448128,
+  "z0_navd88_ft": 29.7899666666668
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0140/IMG_0003_140539.JPG",
+    "taken": "2021-10-18",
+    "server_date": "Mon, 18 Oct 2021 18:17:36 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21107",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      925.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      96.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      925.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      256.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      925.0
+     ],
+     [
+      "TQS",
+      "Three Quarter Story",
+      925.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3b4a4829c967b9e2b42243aa50eb6ae582b66093",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1054,
+   "covered": 1.0,
+   "median_ft": 0.13,
+   "bias_ft": -0.04,
+   "within_1ft": 0.852,
+   "over_3ft": 0.139
+  },
+  "walk_today": {
+   "returns": 1054,
+   "covered": 0.968,
+   "median_ft": 1.63,
+   "bias_ft": -0.33,
+   "within_1ft": 0.432,
+   "over_3ft": 0.2
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1034,
+   "assessor_sqft": 925,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "guess": 40,
+   "photo": 70
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.229823012063161,
+    -0.6920092328430336,
+    0.8428337466477684,
+    -57.82852739829482,
+    -30.518819233486717,
+    4.275664105270801,
+    1177.5612529527955
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 10.286018892509727,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "34 Lawn St",
+  "notes": [
+   "Only the street front is dark red; the sides are pale gray."
+  ],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "Only the front is seen in red and the right side in pale gray. The left side and back are drawn red but were not seen."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.5,
+    -3.2,
+    29.5
+   ],
+   "A.fr": [
+    -18.5,
+    -14.0,
+    29.5
+   ],
+   "A.bl": [
+    20.5,
+    -3.2,
+    29.5
+   ],
+   "A.br": [
+    20.5,
+    -14.0,
+    29.5
+   ],
+   "B.fl": [
+    -18.5,
+    13.0,
+    21.4
+   ],
+   "B.fr": [
+    -18.5,
+    -3.2,
+    29.1
+   ],
+   "B.bl": [
+    20.5,
+    13.0,
+    21.4
+   ],
+   "B.br": [
+    20.5,
+    -3.2,
+    29.1
+   ],
+   "B.r0": [
+    -18.5,
+    -1.2,
+    30.0
+   ],
+   "B.r1": [
+    20.5,
+    -1.2,
+    30.0
+   ],
+   "C.fl": [
+    -25.5,
+    11.0,
+    13.2
+   ],
+   "C.fr": [
+    -25.5,
+    -6.0,
+    13.2
+   ],
+   "C.bl": [
+    -18.5,
+    11.0,
+    13.2
+   ],
+   "C.br": [
+    -18.5,
+    -6.0,
+    13.2
+   ],
+   "D.fl": [
+    20.5,
+    11.0,
+    20.7
+   ],
+   "D.fr": [
+    20.5,
+    -5.5,
+    20.7
+   ],
+   "D.bl": [
+    25.0,
+    11.0,
+    19.5
+   ],
+   "D.br": [
+    25.0,
+    -5.5,
+    19.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      948,
+      203,
+      "A.fr"
+     ],
+     [
+      474,
+      502,
+      "B.fl"
+     ],
+     [
+      1206,
+      465,
+      "A.br"
+     ],
+     [
+      683,
+      271,
+      "B.fr"
+     ]
+    ],
+    "edges": [
+     [
+      945,
+      246,
+      958,
+      978,
+      "A.fr"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      21.7,
+      -4.7
+     ],
+     [
+      19.5,
+      -4.7
+     ],
+     [
+      19.5,
+      -13.2
+     ],
+     [
+      -17.6,
+      -13.1
+     ],
+     [
+      -17.6,
+      -5.3
+     ],
+     [
+      -19.7,
+      -5.3
+     ],
+     [
+      -19.7,
+      -2.0
+     ],
+     [
+      21.7,
+      -2.0
+     ]
+    ],
+    "top": 29.51,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.63 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -19.7,
+      10.5
+     ],
+     [
+      -18.0,
+      10.5
+     ],
+     [
+      -18.0,
+      12.1
+     ],
+     [
+      19.7,
+      12.1
+     ],
+     [
+      19.7,
+      10.4
+     ],
+     [
+      21.7,
+      10.4
+     ],
+     [
+      21.7,
+      -4.4
+     ],
+     [
+      -19.7,
+      -4.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.614,
+       31.02
+      ],
+      [
+       0.0,
+       -0.614,
+       29.35
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.32 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      -24.7,
+      -5.3
+     ],
+     [
+      -24.7,
+      10.6
+     ],
+     [
+      -17.3,
+      10.6
+     ],
+     [
+      -17.3,
+      -5.3
+     ]
+    ],
+    "top": 13.25,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.17 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     [
+      19.3,
+      10.4
+     ],
+     [
+      24.0,
+      10.4
+     ],
+     [
+      24.0,
+      -4.7
+     ],
+     [
+      19.3,
+      -4.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.359,
+       0.0,
+       13.32
+      ],
+      [
+       -0.359,
+       0.0,
+       28.46
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.18 ft",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -25.5,
+    "z": 2.6,
+    "span": [
+     5.7,
+     11.0
+    ],
+    "count": 3,
+    "run": 0.85,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#6b302c",
+   "trim": "#dcdde0"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      775,
+      273,
+      839,
+      377
+     ],
+     [
+      847,
+      252,
+      917,
+      361
+     ],
+     [
+      775,
+      464,
+      842,
+      578
+     ],
+     [
+      852,
+      449,
+      921,
+      569
+     ],
+     [
+      775,
+      686,
+      843,
+      800
+     ],
+     [
+      853,
+      677,
+      926,
+      800
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "px": [
+     [
+      640,
+      348,
+      686,
+      412
+     ],
+     [
+      574,
+      508,
+      615,
+      578
+     ],
+     [
+      638,
+      492,
+      679,
+      613
+     ],
+     [
+      560,
+      702,
+      604,
+      806
+     ]
+    ],
+    "door": [
+     [
+      622,
+      704,
+      658,
+      849
+     ]
+    ]
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      970,
+      281,
+      1028,
+      394
+     ],
+     [
+      988,
+      476,
+      1035,
+      545
+     ],
+     [
+      1093,
+      542,
+      1114,
+      631
+     ],
+     [
+      1147,
+      572,
+      1175,
+      658
+     ],
+     [
+      994,
+      686,
+      1044,
+      751
+     ],
+     [
+      1102,
+      716,
+      1124,
+      806
+     ],
+     [
+      1154,
+      729,
+      1185,
+      812
+     ],
+     [
+      1095,
+      388,
+      1116,
+      468
+     ],
+     [
+      1145,
+      431,
+      1178,
+      511
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "C": {
+    "top": 12.8,
+    "levels": [
+     3
+    ],
+    "deck": true,
+    "open": [
+     "left"
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.4
+    ],
+    "color": "#a3a29c"
+   },
+   {
+    "on": "A",
+    "z": [
+     1.4,
+     60
+    ],
+    "color": "#dfe2e4",
+    "wall": "right"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.6
+    ],
+    "color": "#a3a29c"
+   }
+  ],
+  "fill": true
+ }
+}

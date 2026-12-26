@@ -1,0 +1,397 @@
+{
+ "address": "33 Fifth St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6602,
+ "lot": "23-10",
+ "building_id": "410-15",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768799.361325575,
+   2960845.425605892
+  ],
+  "x_axis_deg": 171.04245785603484,
+  "z0_navd88_ft": 14.86217499999991
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/67/52.jpg",
+    "taken": "",
+    "server_date": "Tue, 23 Oct 2018 17:37:06 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1015_10833.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1015",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1,680"
+     ],
+     [
+      "Year Built",
+      "1902"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      840.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      360.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      840.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      840.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "61ecf70c6f6cfadb29a198b7fffd13a599a440e0",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1413,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": -0.06,
+   "within_1ft": 0.904,
+   "over_3ft": 0.059
+  },
+  "walk_today": {
+   "returns": 1413,
+   "covered": 1.0,
+   "median_ft": 8.98,
+   "bias_ft": 8.98,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 923,
+   "assessor_sqft": 840,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "photo": 29,
+   "guess": 12
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.4018641648466956,
+    2.486572477774949,
+    -2.7535165796307766,
+    -49.01492056074806,
+    15.247859011860532,
+    6.9471214437861795,
+    1122.0371417787783
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.890962805259676,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "33 Fifth St",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The City's photo has no date in its metadata.",
+   "A tree hides part of the front: the door and the right-hand upper windows are less certain."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.4,
+    10.1,
+    21.9
+   ],
+   "A.fr": [
+    -20.4,
+    -10.4,
+    21.0
+   ],
+   "A.bl": [
+    21.1,
+    10.1,
+    21.9
+   ],
+   "A.br": [
+    21.1,
+    -10.4,
+    21.0
+   ],
+   "A.r0": [
+    -20.4,
+    0.6,
+    27.6
+   ],
+   "A.r1": [
+    21.1,
+    0.6,
+    27.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      753,
+      47,
+      -21.2,
+      0.6,
+      27.9
+     ],
+     [
+      351,
+      203,
+      -21.2,
+      12.2,
+      20.7
+     ],
+     [
+      273,
+      492,
+      10.9,
+      12.2,
+      20.7
+     ],
+     [
+      375,
+      1065,
+      -20.4,
+      11.4,
+      0.2
+     ]
+    ],
+    "edges": [
+     [
+      389,
+      277,
+      375,
+      1065,
+      -20.4,
+      11.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -20.4,
+      11.4
+     ],
+     [
+      10.1,
+      11.4
+     ],
+     [
+      10.1,
+      10.3
+     ],
+     [
+      21.2,
+      10.3
+     ],
+     [
+      21.2,
+      -10.3
+     ],
+     [
+      9.4,
+      -10.3
+     ],
+     [
+      9.4,
+      -11.4
+     ],
+     [
+      -20.4,
+      -11.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.619,
+       27.43
+      ],
+      [
+       0.0,
+       -0.619,
+       28.13
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.42 ft",
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#c3bdae",
+   "trim": "#e3e2e0",
+   "door": "#6b2b2c",
+   "frame": "#d3d7d8"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      511,
+      322,
+      613,
+      487
+     ],
+     [
+      711,
+      347,
+      794,
+      490
+     ],
+     [
+      884,
+      369,
+      958,
+      480
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "panes": 3,
+    "px": [
+     [
+      561,
+      679,
+      775,
+      853
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "hood": true,
+    "door": [
+     [
+      896,
+      689,
+      985,
+      948
+     ]
+    ],
+    "px": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      359,
+      396,
+      373,
+      496
+     ],
+     [
+      359,
+      705,
+      370,
+      818
+     ],
+     [
+      304,
+      491,
+      311,
+      572
+     ],
+     [
+      304,
+      737,
+      311,
+      812
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front A window 4": {
+    "style": "casement"
+   }
+  },
+  "fill": true
+ }
+}

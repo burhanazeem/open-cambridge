@@ -1,0 +1,763 @@
+{
+ "address": "6 Thingvalla Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8204,
+ "lot": "255-14",
+ "building_id": "311-3",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750113.1937865058,
+   2962255.559074645
+  ],
+  "x_axis_deg": -79.26052696090564,
+  "z0_navd88_ft": 33.00518333333315
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0141/IMG_3329_141337.JPG",
+    "taken": "2018-01-31",
+    "server_date": "Thu, 01 Feb 2018 02:51:10 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_20990_18360.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20990",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,592"
+     ],
+     [
+      "Year Built",
+      "1886"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1296.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      84.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      20.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1296.0
+     ],
+     [
+      "UAT",
+      "Attic, Unfinished",
+      1248.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1296.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "61ecf70c6f6cfadb29a198b7fffd13a599a440e0",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1207,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 0.93,
+   "over_3ft": 0.061
+  },
+  "walk_today": {
+   "returns": 1207,
+   "covered": 1.0,
+   "median_ft": 4.24,
+   "bias_ft": 4.24,
+   "within_1ft": 0.181,
+   "over_3ft": 0.628
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 1170,
+   "assessor_sqft": 1296,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "guess": 66,
+   "photo": 28
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.909503692362156,
+    -1.4180985560714876,
+    1.4467306008972538,
+    -68.98880589809924,
+    16.53692202976303,
+    8.07673404076951,
+    1182.7483096441265
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.6697281529742805,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "6 Thingvalla Ave",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The photo is from January 2018, so later changes would not show.",
+   "The laser shows a 5 ft wide, flatter plane up to 4 ft above the left roof slope near the front. It is modeled as a shed dormer. It could be a raised solar rack; an aerial photo would settle it.",
+   "The left wing looks pink near its top in the photo. That is probably lens flare, so it is painted like the rest."
+  ],
+  "corners": {
+   "A.fl": [
+    -28.3,
+    9.4,
+    24.2
+   ],
+   "A.fr": [
+    -28.3,
+    -10.1,
+    21.4
+   ],
+   "A.bl": [
+    -0.8,
+    9.4,
+    24.2
+   ],
+   "A.br": [
+    -0.8,
+    -10.1,
+    21.4
+   ],
+   "A.r0": [
+    -28.3,
+    1.1,
+    32.6
+   ],
+   "A.r1": [
+    -0.8,
+    1.1,
+    32.6
+   ],
+   "B.fl": [
+    -0.8,
+    9.4,
+    22.7
+   ],
+   "B.fr": [
+    -0.8,
+    -10.1,
+    25.3
+   ],
+   "B.bl": [
+    26.7,
+    9.4,
+    22.7
+   ],
+   "B.br": [
+    26.7,
+    -10.1,
+    25.3
+   ],
+   "B.r0": [
+    -0.8,
+    -2.1,
+    32.0
+   ],
+   "B.r1": [
+    26.7,
+    -2.1,
+    32.0
+   ],
+   "C.fl": [
+    1.2,
+    -10.1,
+    23.8
+   ],
+   "C.fr": [
+    1.2,
+    -14.1,
+    21.1
+   ],
+   "C.bl": [
+    26.7,
+    -10.1,
+    23.8
+   ],
+   "C.br": [
+    26.7,
+    -14.1,
+    21.1
+   ],
+   "C.r0": [
+    1.2,
+    -11.0,
+    24.6
+   ],
+   "C.r1": [
+    26.7,
+    -11.0,
+    24.6
+   ],
+   "D.fl": [
+    -10.8,
+    15.4,
+    21.8
+   ],
+   "D.fr": [
+    -10.8,
+    9.4,
+    21.8
+   ],
+   "D.bl": [
+    3.2,
+    15.4,
+    21.8
+   ],
+   "D.br": [
+    3.2,
+    9.4,
+    21.8
+   ],
+   "D.r0": [
+    -6.6,
+    11.4,
+    26.1
+   ],
+   "D.r1": [
+    -1.0,
+    11.4,
+    26.1
+   ],
+   "d1.fl": [
+    -14.5,
+    11.0,
+    26.7
+   ],
+   "d1.fr": [
+    -14.5,
+    4.8,
+    30.2
+   ],
+   "d1.bl": [
+    -8.6,
+    11.0,
+    26.7
+   ],
+   "d1.br": [
+    -8.6,
+    4.8,
+    30.2
+   ],
+   "d1.r0": [
+    -14.5,
+    5.0,
+    30.1
+   ],
+   "d1.r1": [
+    -8.6,
+    5.0,
+    30.1
+   ],
+   "d2.fl": [
+    -5.9,
+    10.8,
+    25.9
+   ],
+   "d2.fr": [
+    -5.9,
+    -0.2,
+    34.9
+   ],
+   "d2.bl": [
+    3.9,
+    10.8,
+    23.1
+   ],
+   "d2.br": [
+    3.9,
+    -0.2,
+    32.0
+   ],
+   "d2.r0": [
+    -5.9,
+    -0.1,
+    34.7
+   ],
+   "d2.r1": [
+    -5.2,
+    -0.2,
+    34.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      773,
+      49,
+      "A.r0"
+     ],
+     [
+      1046,
+      326,
+      "A.fr"
+     ],
+     [
+      505,
+      299,
+      -28.2,
+      11.7,
+      22.5
+     ],
+     [
+      384,
+      434,
+      "D.fl"
+     ]
+    ],
+    "edges": [
+     [
+      523,
+      308,
+      527,
+      849,
+      -27.4,
+      10.9
+     ],
+     [
+      1028,
+      338,
+      1061,
+      849,
+      "A.fr"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      25.6,
+      -11.1
+     ],
+     [
+      25.6,
+      6.7
+     ],
+     [
+      26.2,
+      6.7
+     ],
+     [
+      26.2,
+      4.6
+     ],
+     [
+      29.0,
+      4.6
+     ],
+     [
+      29.0,
+      -9.0
+     ],
+     [
+      26.6,
+      -9.0
+     ],
+     [
+      26.6,
+      -11.1
+     ]
+    ],
+    "top": 12.4,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 3",
+    "area": [
+     [
+      -27.2,
+      1.8
+     ],
+     [
+      -27.9,
+      1.9
+     ],
+     [
+      -27.9,
+      4.0
+     ],
+     [
+      -32.0,
+      4.4
+     ],
+     [
+      -32.0,
+      9.1
+     ],
+     [
+      -27.9,
+      9.3
+     ],
+     [
+      -27.9,
+      11.4
+     ],
+     [
+      -27.2,
+      11.4
+     ]
+    ],
+    "top": 12.3,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 29.3,
+    "z": 2.6,
+    "span": [
+     -4.8,
+     0.9
+    ],
+    "count": 5,
+    "run": 0.95,
+    "back": 1.2500076928995005,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "right",
+    "at": -10.0,
+    "z": 2.6,
+    "span": [
+     -2.8,
+     1.2
+    ],
+    "count": 9,
+    "run": 0.9,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "front",
+    "at": -32.3,
+    "z": 2.6,
+    "span": [
+     4.1,
+     9.4
+    ],
+    "count": 7,
+    "run": 0.98,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "name": "A",
+    "area": [
+     -27.4,
+     2.2,
+     -9.3,
+     10.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.981,
+       31.54
+      ],
+      [
+       0,
+       -0.981,
+       33.36
+      ]
+     ]
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "name": "B",
+    "area": [
+     2.0,
+     26.1,
+     -13.3,
+     8.7
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.849,
+       33.91
+      ],
+      [
+       0,
+       -0.849,
+       30.53
+      ]
+     ]
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "name": "D",
+    "area": [
+     -10.5,
+     2.7,
+     4,
+     14.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.85,
+       0,
+       31.2
+      ],
+      [
+       -0.8,
+       0,
+       24.1
+      ],
+      [
+       0,
+       -1.0,
+       37.3
+      ]
+     ]
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "name": "dormer 1",
+    "area": [
+     -14.2,
+     -9.4,
+     1.5,
+     11
+    ],
+    "base": 21.3,
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.566,
+       32.9
+      ]
+     ]
+    },
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#989a9b",
+   "trim": "#dde1e7",
+   "door": "#8f3a3f",
+   "frame": "#4a3238"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      742,
+      142,
+      822,
+      254
+     ],
+     [
+      596,
+      326,
+      670,
+      430
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "panes": 2,
+    "px": [
+     [
+      817,
+      341,
+      950,
+      494
+     ],
+     [
+      834,
+      581,
+      971,
+      746
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "door": [
+     [
+      598,
+      593,
+      699,
+      800
+     ]
+    ],
+    "px": []
+   },
+   {
+    "on": "front D",
+    "px": [
+     [
+      412,
+      652,
+      480,
+      782
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "bay 3": {
+    "area": [
+     -32.0,
+     -27.4,
+     4.4,
+     9.2
+    ],
+    "top": 10.9,
+    "gable": 3.7,
+    "levels": [
+     2.9
+    ],
+    "open": [
+     "front"
+    ],
+    "roof_material": "roof"
+   }
+  },
+  "windows": {
+   "*": {
+    "grid": [
+     2,
+     1
+    ],
+    "both": true
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3
+    ],
+    "color": "#6a4448"
+   }
+  ],
+  "blank": [
+   "left A"
+  ],
+  "fill": true
+ }
+}

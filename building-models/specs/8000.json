@@ -1,0 +1,470 @@
+{
+ "address": "16 Norumbega St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8000,
+ "lot": "255-63",
+ "building_id": "311-33",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   749871.383583975,
+   2962110.0265989685
+  ],
+  "x_axis_deg": 174.94539483913562,
+  "z0_navd88_ft": 40.35424999999985
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_0746_134222.JPG",
+    "taken": "2019-06-30",
+    "server_date": "Sun, 30 Jun 2019 23:27:04 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_21037_18387.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/21037",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,004"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      894.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      94.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      864.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      894.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      894.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3b4a4829c967b9e2b42243aa50eb6ae582b66093",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 751,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": -0.02,
+   "within_1ft": 0.94,
+   "over_3ft": 0.06
+  },
+  "walk_today": {
+   "returns": 751,
+   "covered": 0.985,
+   "median_ft": 1.59,
+   "bias_ft": -1.56,
+   "within_1ft": 0.0,
+   "over_3ft": 0.089
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 957,
+   "assessor_sqft": 894,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 7,
+   "guess": 45,
+   "photo": 52
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.729149332315131,
+    -1.3551202132917288,
+    1.8138883231559662,
+    -51.61990545348457,
+    25.04892121060177,
+    4.908942041988054,
+    1163.0970881747335
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 9.503421578553045,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "16 Norumbega St",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "A utility pole hides part of the front."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.7,
+    13.0,
+    24.2
+   ],
+   "A.fr": [
+    -18.7,
+    -13.5,
+    24.1
+   ],
+   "A.bl": [
+    19.8,
+    13.0,
+    24.2
+   ],
+   "A.br": [
+    19.8,
+    -13.5,
+    24.1
+   ],
+   "A.r0": [
+    -18.7,
+    -0.2,
+    37.2
+   ],
+   "A.r1": [
+    19.8,
+    -0.2,
+    37.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      870,
+      127,
+      "A.r0"
+     ],
+     [
+      554,
+      322,
+      "A.fl"
+     ],
+     [
+      1114,
+      498,
+      "A.fr"
+     ],
+     [
+      295,
+      597,
+      "A.bl"
+     ]
+    ],
+    "edges": [
+     [
+      548,
+      382,
+      538,
+      948,
+      "A.fl"
+     ],
+     [
+      1083,
+      517,
+      1095,
+      714,
+      "A.fr"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      19.4,
+      12.4
+     ],
+     [
+      19.4,
+      -12.7
+     ],
+     [
+      -18.8,
+      -12.7
+     ],
+     [
+      -18.8,
+      12.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.991,
+       37.49
+      ],
+      [
+       0.0,
+       -0.991,
+       37.09
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.27 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -17.6,
+      -6.8
+     ],
+     [
+      -18.6,
+      -5.5
+     ],
+     [
+      -18.6,
+      -2.0
+     ],
+     [
+      -21.4,
+      1.7
+     ],
+     [
+      -21.4,
+      9.0
+     ],
+     [
+      -18.7,
+      11.7
+     ],
+     [
+      -18.7,
+      12.9
+     ],
+     [
+      -17.6,
+      12.9
+     ]
+    ],
+    "top": 24.3,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "back",
+    "at": 20.1,
+    "z": 2.6,
+    "span": [
+     3.9,
+     8.7
+    ],
+    "count": 6,
+    "run": 0.96,
+    "back": 1.2478384110178826,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#cfd1cf",
+   "trim": "#e6e4e0",
+   "door": "#b9b6b0"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      820,
+      286,
+      889,
+      375
+     ],
+     [
+      913,
+      507,
+      969,
+      640
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "hood": true,
+    "door": [
+     [
+      896,
+      757,
+      960,
+      948
+     ],
+     [
+      972,
+      761,
+      1012,
+      948
+     ]
+    ],
+    "px": []
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      754,
+      422,
+      821,
+      575
+     ],
+     [
+      759,
+      710,
+      831,
+      874
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      409,
+      535,
+      433,
+      656
+     ],
+     [
+      362,
+      578,
+      385,
+      689
+     ],
+     [
+      318,
+      622,
+      338,
+      720
+     ],
+     [
+      390,
+      769,
+      415,
+      898
+     ],
+     [
+      342,
+      794,
+      363,
+      898
+     ],
+     [
+      302,
+      806,
+      320,
+      898
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#5a4238"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     2
+    ],
+    "color": "#5a4238"
+   }
+  ],
+  "fill": true
+ }
+}

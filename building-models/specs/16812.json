@@ -1,0 +1,781 @@
+{
+ "address": "7 Crescent St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 16812,
+ "lot": "150-116",
+ "building_id": "193-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   759972.1978456236,
+   2964885.7686995976
+  ],
+  "x_axis_deg": 86.45695043929976,
+  "z0_navd88_ft": 16.33855000000006
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0146/IMG_0002_146086.JPG",
+    "taken": "2023-03-01",
+    "server_date": "Wed, 01 Mar 2023 14:50:26 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_12047_14625.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/12047",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,855"
+     ],
+     [
+      "Year Built",
+      "1931"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1281.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      1170.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1274.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      36.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1281.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3b4a4829c967b9e2b42243aa50eb6ae582b66093",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1446,
+   "covered": 1.0,
+   "median_ft": 0.15,
+   "bias_ft": 0.05,
+   "within_1ft": 0.915,
+   "over_3ft": 0.066
+  },
+  "walk_today": {
+   "returns": 1446,
+   "covered": 0.956,
+   "median_ft": 3.34,
+   "bias_ft": -3.13,
+   "within_1ft": 0.12,
+   "over_3ft": 0.55
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1413,
+   "assessor_sqft": 1281,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "guess": 53,
+   "photo": 50
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.315858423373069,
+    -0.5889096626515887,
+    0.6984802237616434,
+    -53.94037772318485,
+    -48.45495498675304,
+    2.5561329732807594,
+    1266.6613239433902
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 11.701101387201474,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "7 Crescent St",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The roof deck at the back right and the small third-floor windows beside it are not modeled.",
+   "A garden arch hides part of the right side's ground floor: those windows are less certain."
+  ],
+  "corners": {
+   "A.fl": [
+    -23.0,
+    16.0,
+    21.2
+   ],
+   "A.fr": [
+    -23.0,
+    -13.0,
+    21.5
+   ],
+   "A.bl": [
+    25.5,
+    16.0,
+    21.2
+   ],
+   "A.br": [
+    25.5,
+    -13.0,
+    21.5
+   ],
+   "A.r0": [
+    -23.0,
+    1.5,
+    36.1
+   ],
+   "A.r1": [
+    25.5,
+    1.5,
+    36.1
+   ],
+   "B.fl": [
+    -23.0,
+    -13.0,
+    20.7
+   ],
+   "B.fr": [
+    -23.0,
+    -21.0,
+    20.7
+   ],
+   "B.bl": [
+    -6.5,
+    -13.0,
+    20.5
+   ],
+   "B.br": [
+    -6.5,
+    -21.0,
+    20.5
+   ],
+   "B.r0": [
+    -15.0,
+    -21.0,
+    29.2
+   ],
+   "B.r1": [
+    -15.0,
+    -13.0,
+    29.2
+   ],
+   "d1.fl": [
+    -9.3,
+    15.1,
+    27.4
+   ],
+   "d1.fr": [
+    -9.3,
+    6.6,
+    27.4
+   ],
+   "d1.bl": [
+    2.1,
+    15.1,
+    27.3
+   ],
+   "d1.br": [
+    2.1,
+    6.6,
+    27.3
+   ],
+   "d1.r0": [
+    -3.7,
+    6.6,
+    33.0
+   ],
+   "d1.r1": [
+    -3.7,
+    15.1,
+    33.0
+   ],
+   "d2.fl": [
+    0.3,
+    -4.0,
+    26.8
+   ],
+   "d2.fr": [
+    0.3,
+    -12.8,
+    26.8
+   ],
+   "d2.bl": [
+    13.5,
+    -4.0,
+    25.7
+   ],
+   "d2.br": [
+    13.5,
+    -12.8,
+    25.7
+   ],
+   "d2.r0": [
+    6.4,
+    -12.8,
+    33.1
+   ],
+   "d2.r1": [
+    6.4,
+    -4.0,
+    33.1
+   ],
+   "d3.fl": [
+    -20.3,
+    -7.3,
+    23.7
+   ],
+   "d3.fr": [
+    -20.3,
+    -13.3,
+    23.7
+   ],
+   "d3.bl": [
+    -9.8,
+    -7.3,
+    24.3
+   ],
+   "d3.br": [
+    -9.8,
+    -13.3,
+    24.3
+   ],
+   "d3.r0": [
+    -14.7,
+    -13.3,
+    29.3
+   ],
+   "d3.r1": [
+    -14.7,
+    -7.3,
+    29.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      465,
+      102,
+      "A.r0"
+     ],
+     [
+      286,
+      471,
+      "A.fl"
+     ],
+     [
+      938,
+      135,
+      "B.r0"
+     ],
+     [
+      812,
+      283,
+      "B.fr"
+     ],
+     [
+      1034,
+      400,
+      "B.br"
+     ]
+    ],
+    "edges": [
+     [
+      800,
+      351,
+      806,
+      837,
+      "B.fr"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -22.2,
+      15.4
+     ],
+     [
+      24.9,
+      15.2
+     ],
+     [
+      24.9,
+      -12.3
+     ],
+     [
+      -7.5,
+      -12.2
+     ],
+     [
+      -7.5,
+      -14.2
+     ],
+     [
+      -22.2,
+      -14.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       1.032,
+       34.93
+      ],
+      [
+       0.0,
+       -1.032,
+       37.69
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.81 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -7.5,
+      -11.8
+     ],
+     [
+      -7.5,
+      -20.2
+     ],
+     [
+      -22.0,
+      -20.2
+     ],
+     [
+      -22.0,
+      -11.8
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       1.067,
+       0.0,
+       45.27
+      ],
+      [
+       -1.067,
+       0.0,
+       13.59
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.58 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -9.3,
+     2.1,
+     6.6,
+     15.1
+    ],
+    "base": 21.2,
+    "top": {
+     "planes": [
+      [
+       1.009,
+       0.0,
+       36.81
+      ],
+      [
+       -1.009,
+       0.0,
+       29.41
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     0.3,
+     13.5,
+     -12.8,
+     -4.0
+    ],
+    "base": 21.0,
+    "top": {
+     "planes": [
+      [
+       1.075,
+       0.0,
+       26.43
+      ],
+      [
+       -1.075,
+       0.0,
+       40.22
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 3",
+    "area": [
+     -20.3,
+     -9.8,
+     -13.3,
+     -7.3
+    ],
+    "base": 20.6,
+    "top": {
+     "planes": [
+      [
+       1.043,
+       0.0,
+       44.85
+      ],
+      [
+       -1.043,
+       0.0,
+       14.04
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -26.2,
+      4.1
+     ],
+     [
+      -26.2,
+      15.0
+     ],
+     [
+      -23.0,
+      15.0
+     ],
+     [
+      -22.8,
+      4.1
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -26.6,
+      3.7
+     ],
+     [
+      -26.6,
+      15.4
+     ],
+     [
+      -22.6,
+      15.4
+     ],
+     [
+      -22.4,
+      3.7
+     ]
+    ],
+    "z": [
+     11.7,
+     12.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -25.7,
+      4.6
+     ],
+     [
+      -25.7,
+      14.5
+     ],
+     [
+      -23.3,
+      4.6
+     ]
+    ],
+    "z": [
+     2.6,
+     11.8
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -26.2,
+    "z": 2.6,
+    "span": [
+     6.7,
+     11.9
+    ],
+    "count": 4,
+    "run": 0.93,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#737c8c",
+   "trim": "#dcdad6"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      462,
+      222,
+      495,
+      281
+     ],
+     [
+      354,
+      484,
+      394,
+      582
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "panes": 3,
+    "post": 0.2,
+    "px": [
+     [
+      431,
+      281,
+      527,
+      369
+     ],
+     [
+      464,
+      421,
+      588,
+      560
+     ],
+     [
+      427,
+      622,
+      564,
+      782
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front B",
+    "panes": 2,
+    "post": 0.2,
+    "px": [
+     [
+      655,
+      363,
+      788,
+      523
+     ],
+     [
+      646,
+      615,
+      788,
+      763
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "panes": 3,
+    "post": 0.2,
+    "px": [
+     [
+      827,
+      359,
+      992,
+      535
+     ],
+     [
+      827,
+      613,
+      999,
+      766
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right B",
+    "px": [
+     [
+      895,
+      215,
+      937,
+      295
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1040,
+      512,
+      1071,
+      593
+     ],
+     [
+      1044,
+      693,
+      1071,
+      743
+     ],
+     [
+      1089,
+      693,
+      1120,
+      743
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "right A",
+    "px": [
+     [
+      1092,
+      537,
+      1140,
+      607
+     ]
+    ],
+    "panes": 2,
+    "door": []
+   }
+  ],
+  "fill": true
+ }
+}

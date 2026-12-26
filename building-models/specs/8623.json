@@ -1,0 +1,717 @@
+{
+ "address": "77 Park Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8623,
+ "lot": "253-41",
+ "building_id": "293-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   750821.0446927905,
+   2962678.835043545
+  ],
+  "x_axis_deg": 104.0455159490473,
+  "z0_navd88_ft": 23.687616666666756
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0134/IMG_1971_134278.JPG",
+    "taken": "2015-06-19",
+    "server_date": "Fri, 19 Jun 2015 21:30:22 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20807",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1093.0
+     ],
+     [
+      "FHS",
+      "Half Story, Finished",
+      1040.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      48.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1093.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1093.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3b4a4829c967b9e2b42243aa50eb6ae582b66093",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2202,
+   "covered": 1.0,
+   "median_ft": 0.14,
+   "bias_ft": 0.05,
+   "within_1ft": 0.815,
+   "over_3ft": 0.174
+  },
+  "walk_today": {
+   "returns": 2202,
+   "covered": 0.94,
+   "median_ft": 1.41,
+   "bias_ft": 1.05,
+   "within_1ft": 0.282,
+   "over_3ft": 0.136
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1158,
+   "assessor_sqft": 1093,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "guess": 63,
+   "photo": 30
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.2148124260867008,
+    -0.8302813785515591,
+    1.0363068767215573,
+    -55.6401591073634,
+    -18.2467560623296,
+    5.660103686909694,
+    1167.5159576370484
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.7457977569584506,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "77 Park Ave",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The photo is from June 2015, so later changes would not show.",
+   "The right side is seen at a steep angle: its windows are guesses."
+  ],
+  "corners": {
+   "A.fl": [
+    -20.2,
+    13.2,
+    22.6
+   ],
+   "A.fr": [
+    -20.2,
+    -14.3,
+    23.3
+   ],
+   "A.bl": [
+    21.3,
+    13.2,
+    22.6
+   ],
+   "A.br": [
+    21.3,
+    -14.3,
+    23.3
+   ],
+   "A.r0": [
+    -20.2,
+    -0.9,
+    36.0
+   ],
+   "A.r1": [
+    21.3,
+    -0.9,
+    36.0
+   ],
+   "d1.fl": [
+    -12.2,
+    -3.6,
+    34.8
+   ],
+   "d1.fr": [
+    -12.2,
+    -13.8,
+    30.6
+   ],
+   "d1.bl": [
+    6.4,
+    -3.6,
+    34.8
+   ],
+   "d1.br": [
+    6.4,
+    -13.8,
+    30.6
+   ],
+   "d1.r0": [
+    -12.2,
+    -3.9,
+    34.7
+   ],
+   "d1.r1": [
+    6.4,
+    -3.9,
+    34.7
+   ],
+   "d2.fl": [
+    -4.3,
+    12.4,
+    29.9
+   ],
+   "d2.fr": [
+    -4.3,
+    4.1,
+    32.6
+   ],
+   "d2.bl": [
+    1.3,
+    12.4,
+    29.9
+   ],
+   "d2.br": [
+    1.3,
+    4.1,
+    32.6
+   ],
+   "d2.r0": [
+    -4.3,
+    4.4,
+    32.5
+   ],
+   "d2.r1": [
+    1.3,
+    4.4,
+    32.5
+   ],
+   "c3.fl": [
+    4.7,
+    1.2,
+    38.5
+   ],
+   "c3.fr": [
+    4.7,
+    -0.8,
+    38.5
+   ],
+   "c3.bl": [
+    7.4,
+    1.2,
+    38.5
+   ],
+   "c3.br": [
+    7.4,
+    -0.8,
+    38.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      699,
+      -4,
+      "A.r0"
+     ],
+     [
+      361,
+      366,
+      "A.fl"
+     ],
+     [
+      1061,
+      261,
+      "A.fr"
+     ],
+     [
+      1142,
+      548,
+      "A.br"
+     ],
+     [
+      1081,
+      172,
+      "d1.fr"
+     ]
+    ],
+    "edges": [
+     [
+      1044,
+      308,
+      1046,
+      917,
+      "A.fr"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -7.7,
+      12.7
+     ],
+     [
+      -7.0,
+      13.3
+     ],
+     [
+      20.6,
+      13.3
+     ],
+     [
+      20.6,
+      -13.5
+     ],
+     [
+      -20.3,
+      -13.5
+     ],
+     [
+      -20.3,
+      11.3
+     ],
+     [
+      -19.5,
+      12.1
+     ],
+     [
+      -19.5,
+      12.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.977,
+       37.27
+      ],
+      [
+       0.0,
+       -0.977,
+       35.45
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 1.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -12.2,
+     6.4,
+     -13.8,
+     -3.6
+    ],
+    "base": 22.9,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.415,
+       36.34
+      ],
+      [
+       0.0,
+       -0.415,
+       38.93
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -4.3,
+     1.3,
+     4.1,
+     12.4
+    ],
+    "base": 22.6,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.329,
+       32.73
+      ],
+      [
+       0.0,
+       -0.329,
+       33.98
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     4.7,
+     7.4,
+     -0.8,
+     1.2
+    ],
+    "z": [
+     31.6,
+     38.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -19.1,
+      -0.6
+     ],
+     [
+      -20.0,
+      -0.6
+     ],
+     [
+      -20.0,
+      1.5
+     ],
+     [
+      -21.5,
+      1.5
+     ],
+     [
+      -21.5,
+      3.1
+     ],
+     [
+      -22.9,
+      3.1
+     ],
+     [
+      -22.9,
+      9.4
+     ],
+     [
+      -20.0,
+      12.3
+     ],
+     [
+      -20.0,
+      13.2
+     ],
+     [
+      -19.1,
+      13.2
+     ]
+    ],
+    "top": 21.9,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      9.0,
+      12.1
+     ],
+     [
+      -12.6,
+      12.1
+     ],
+     [
+      -11.3,
+      13.2
+     ],
+     [
+      -7.9,
+      13.2
+     ],
+     [
+      -4.9,
+      15.6
+     ],
+     [
+      1.3,
+      15.6
+     ],
+     [
+      4.3,
+      13.2
+     ],
+     [
+      7.7,
+      13.2
+     ]
+    ],
+    "top": 15.5,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 floor",
+    "area": [
+     [
+      -24.6,
+      -13.0
+     ],
+     [
+      -24.6,
+      1.2
+     ],
+     [
+      -20.3,
+      1.2
+     ],
+     [
+      -20.2,
+      -13.0
+     ]
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "deck",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "porch 1 roof",
+    "area": [
+     [
+      -25.0,
+      -13.4
+     ],
+     [
+      -25.0,
+      1.6
+     ],
+     [
+      -19.9,
+      1.6
+     ],
+     [
+      -19.8,
+      -13.4
+     ]
+    ],
+    "z": [
+     10.7,
+     11.5
+    ],
+    "material": "trim",
+    "from": "laser"
+   },
+   {
+    "type": "column",
+    "name": "porch 1 post",
+    "at": [
+     [
+      -24.1,
+      -12.5
+     ],
+     [
+      -24.1,
+      0.7
+     ],
+     [
+      -20.7,
+      -12.5
+     ],
+     [
+      -20.7,
+      0.7
+     ]
+    ],
+    "z": [
+     2.6,
+     10.8
+    ],
+    "d": 0.55,
+    "square": true,
+    "material": "trim",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "front",
+    "at": -24.6,
+    "z": 2.6,
+    "span": [
+     -4.2,
+     -1.0
+    ],
+    "count": 4,
+    "run": 0.8,
+    "back": 0.5,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#dcd2ac",
+   "trim": "#e4e1d6",
+   "door": "#cfd0d0"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      581,
+      175,
+      661,
+      308
+     ],
+     [
+      726,
+      148,
+      810,
+      293
+     ],
+     [
+      741,
+      388,
+      827,
+      542
+     ],
+     [
+      921,
+      683,
+      1003,
+      751
+     ]
+    ],
+    "door": [
+     [
+      686,
+      683,
+      747,
+      886
+     ],
+     [
+      800,
+      689,
+      868,
+      886
+     ]
+    ]
+   },
+   {
+    "on": "front bay 1",
+    "px": [
+     [
+      446,
+      391,
+      529,
+      550
+     ],
+     [
+      425,
+      665,
+      511,
+      827
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     0.8
+    ],
+    "color": "#7a4a3e"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     0.8
+    ],
+    "color": "#7a4a3e"
+   },
+   {
+    "on": "bay 2",
+    "z": [
+     -5,
+     0.8
+    ],
+    "color": "#7a4a3e"
+   }
+  ],
+  "fill": true
+ }
+}
