@@ -508,7 +508,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     if (seen.has(ends)) return;
     seen.add(ends);
     const [batch, color] = footing(b);
-    batch.quad(b[4], x, z, X, Z, bottom, base + top, color);
+    batch.quad(b[4], x, z, X, Z, bottom, base + top, color, base);
   }
   // Instanced trim comes first, because it names the footing finish that the walls reuse.
   const sunk = plain ? new Map() : sunkenPanes();
@@ -586,6 +586,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
             [x, y, z, l, v], [X, Y, Z, h, V], [x, Y, z, l, V]]) {
             blank.pos.push(cx + d * nx, base + cy, cz + d * nz);
             blank.uv.push(cu, cv);
+            blank.bases?.push(base);
             // houses.js darkens a wall toward its foot over 15 ft.
             const shade = (0.78 + 0.22 * Math.min(1, cy / 15)) / 0.78;
             blank.color.push(color.getX(a) * shade, color.getY(a) * shade, color.getZ(a) * shade);
@@ -626,7 +627,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
       const [ax, az, nx, nz] = [m[k], m[k + 2], m[k + 8], m[k + 10]].map((n) => n / 2), x = m[k + 12], z = m[k + 14];
       const corners = [[x - ax - nx, z - az - nz], [x - ax + nx, z - az + nz], [x + ax + nx, z + az + nz], [x + ax - nx, z + az - nz]];
       for (let c = 0; c < 3; c++)
-        batch.quad(rows[i], ...corners[c], ...corners[c + 1], bottom, base + y + half, color);
+        batch.quad(rows[i], ...corners[c], ...corners[c + 1], bottom, base + y + half, color, base);
       m[k + 5] = 0.01;
       m[k + 13] = base + y + half - 0.005;
     }
@@ -652,7 +653,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
       if (court) world.applyMatrix4(mesh.matrixWorld);
       return terrain.elevationAt(world.x, -world.z);
     };
-    const { uv, color } = mesh.geometry.attributes, blank = { pos: [], uv: [], color: [], rows: [] };
+    const { uv, color } = mesh.geometry.attributes, blank = { pos: [], uv: [], color: [], rows: [], bases: bases ? [] : null };
     const windows = !plain && !index && !solid && uv && color && mesh.material.map;
     const extend = index && !mesh.name.startsWith("Avenue ");
     for (let f = 0; f < faces; f++) {
@@ -687,11 +688,12 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
   }
 }
 
-function wallMesh({ pos, uv, color, rows }, material, name) {
+function wallMesh({ pos, uv, color, rows, bases }, material, name) {
   const g = new T.BufferGeometry();
   g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
   g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
   g.setAttribute("color", new T.Float32BufferAttribute(color, 3));
+  if (bases) g.setAttribute("wallBase", new T.Float32BufferAttribute(bases, 1));
   g.computeVertexNormals();
   const mesh = new T.Mesh(g, material);
   mesh.name = name;
@@ -708,19 +710,21 @@ function upright(a, b, c) {
 
 function foundation(finish) {
   const pos = [], uv = [], color = [], rows = [];
+  const bases = finish.mat.userData.architecture ? [] : null;
   return {
-    quad(row, x, z, X, Z, low, top, c) {
+    quad(row, x, z, X, Z, low, top, c, base) {
       const w = Math.hypot(X - x, Z - z) / finish.w, l = low / finish.h, t = top / finish.h;
       const corners = [[x, low, z, 0, l], [X, low, Z, w, l], [X, top, Z, w, t], [x, top, z, 0, t]];
       for (const i of [0, 1, 2, 0, 2, 3]) {
         pos.push(corners[i][0], corners[i][1], corners[i][2]);
         uv.push(corners[i][3], corners[i][4]);
         color.push(c.r, c.g, c.b);
+        bases?.push(base);
       }
       rows.push(row, row);
     },
     mount(group) {
-      if (pos.length) group.add(wallMesh({ pos, uv, color, rows }, finish.mat, "Foundations"));
+      if (pos.length) group.add(wallMesh({ pos, uv, color, rows, bases }, finish.mat, "Foundations"));
     },
   };
 }

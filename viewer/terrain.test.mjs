@@ -165,10 +165,17 @@ test("Windows that a hill would cut through give way to plain wall", () => {
   [204, 236].forEach((x, i) => panes.setMatrixAt(i, new T.Matrix4().compose(new T.Vector3(x, 5, -99.8), new T.Quaternion(), new T.Vector3(3, 5, 1))));
   group.add(wall, panes);
   const mats = { brick: { mat: new T.MeshBasicMaterial(), w: 4, h: 4 }, solid: { mat: new T.MeshBasicMaterial(), w: 1, h: 1 } };
+  wall.material.userData.architecture = mats.brick.mat.userData.architecture = true;
   seatBuildings(group, terrain, { find: () => b, byId: () => null, streets: null, mats, plain: false });
   assert.equal(panes.instanceMatrix.array[0], 3, "The pane in the open stays");
   assert.equal(panes.instanceMatrix.array[16], 0, "The pane in the hill goes");
   const plain = group.children.find((m) => m.name === "Walls cut into a hill");
+  // The shader shades by height above the building base, including the new faces.
+  for (const mesh of [wall, plain, group.getObjectByName("Foundations")]) {
+    const { position, wallBase } = mesh.geometry.attributes;
+    assert.equal(wallBase?.count, position.count, mesh.name);
+    for (const h of wallBase.array) close(h, base, 1e-4);
+  }
   const p = plain.geometry.attributes.position, { uv } = plain.geometry.attributes;
   for (let i = 0; i < p.count; i++) {
     assert.ok(p.getX(i) >= 208 - 1e-3, "Open windows downhill stay");
