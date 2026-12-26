@@ -2,33 +2,63 @@
 // information or measurements of lamp brightness enter this pass.
 import * as T from "three";
 
-// The viewer has a level ground plane and no camera roll. A second camera
-// below that plane sees the same street mirrored vertically on the screen.
-export function reflectCamera(source, mirror, direction) {
-  mirror.position.copy(source.position);
-  mirror.position.y *= -1;
+// A second camera on the far side of the street plane sees the same street mirrored vertically
+// on the screen. The plane passes through height y0 under the camera. On a hill it also leans with
+// the street, so pavement ahead reflects the buildings beside it. Both default to a level street at 0.
+const UP = new T.Vector3(0, 1, 0),
+  roll = new T.Vector3();
+export function reflectCamera(source, mirror, direction, y0 = 0, normal = UP) {
+  const across = 2 * (source.position.y - y0) * normal.y;
+  mirror.position.copy(source.position).addScaledVector(normal, -across);
   source.getWorldDirection(direction);
-  direction.y *= -1;
+  direction.addScaledVector(normal, -2 * direction.dot(normal));
+  roll.set(0, 1, 0).applyQuaternion(source.quaternion);
+  mirror.up.copy(roll.addScaledVector(normal, -2 * roll.dot(normal)).negate());
   mirror.lookAt(direction.add(mirror.position));
   mirror.projectionMatrix.copy(source.projectionMatrix);
   mirror.projectionMatrixInverse.copy(source.projectionMatrixInverse);
 }
 
-function wetMaterial(source, target, size, pavement) {
+// Foundations and lower blocks stand below the street plane, between it and the mirror camera.
+// Tilt the near plane onto the street to leave them out (Lengyel's oblique near plane).
+const plane = new T.Plane(),
+  clip = new T.Vector4(),
+  far = new T.Vector4();
+export function clipBelowStreet(mirror, source, y0, normal = UP, margin = 0.3) {
+  mirror.updateMatrixWorld();
+  mirror.matrixWorldInverse.copy(mirror.matrixWorld).invert();
+  plane.setFromNormalAndCoplanarPoint(normal, roll.set(source.position.x, y0, source.position.z));
+  plane.constant += margin;
+  plane.applyMatrix4(mirror.matrixWorldInverse);
+  clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+  const e = mirror.projectionMatrix.elements;
+  far.set((Math.sign(clip.x) + e[8]) / e[0], (Math.sign(clip.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]);
+  clip.multiplyScalar(2 / clip.dot(far));
+  e[2] = clip.x;
+  e[6] = clip.y;
+  e[10] = clip.z + 1;
+  e[14] = clip.w;
+  mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert();
+}
+
+function wetMaterial(source, target, size, street, pavement) {
   const material = source.clone();
   // Smooth wet patches catch grazing light. Leave the simpler fallback unchanged.
   if (material.isMeshStandardMaterial) {
     material.roughness = pavement ? 0.77 : 0.61;
     material.normalScale.setScalar(pavement ? 0.82 : 0.63);
   }
-  material.customProgramCacheKey = () => "wet-" + pavement;
-  material.onBeforeCompile = (shader) => {
+  material.customProgramCacheKey = () => "wet-" + pavement + "-" + source.customProgramCacheKey();
+  material.onBeforeCompile = (shader, renderer) => {
+    source.onBeforeCompile(shader, renderer);
     shader.uniforms.reflection = { value: target.texture };
     shader.uniforms.resolution = { value: size };
+    shader.uniforms.street = street;
     shader.fragmentShader =
       `
       uniform sampler2D reflection;
       uniform vec2 resolution;
+      uniform vec4 street; // The mirror plane in view space
       float mottling(vec2 p){
         vec2 i = floor(p), f = fract(p);
         f = f*f*(3.-2.*f);
@@ -59,6 +89,10 @@ function wetMaterial(source, target, size, pavement) {
         pool *= clamp(1.32 - roughnessFactor*.66, .7,1.);
       #endif
       float sheen = (.22 + .78*grazing) * (.16 + .59*pool) * ${pavement ? ".64" : "1."};
+      // One mirror fits the street around the viewer. Pavement on another slope stands off that
+      // plane, where the picture belongs to somewhere else, so it stays wet but loses the mirror.
+      float off = max(0.,abs(dot(street.xyz,-vViewPosition)+street.w)-.6) / length(vViewPosition);
+      sheen *= 1.-smoothstep(.015,.05,off);
       outgoingLight = outgoingLight * (.78-.36*pool) + reflected * sheen;
       #include <opaque_fragment>
     `,
@@ -170,15 +204,18 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
     if (!materials.has(base)) materials.set(base, make(base));
     mesh.material = materials.get(base);
   }
+  const street = { value: new T.Vector4(0, 1, 0, 0) };
   const surfaces = [];
   for (const mesh of wet ? ground.children : []) {
     if (mesh.name !== "Street lights") surfaces.push(mesh);
     const walk = mesh.material === mats.walk.mat;
     if (walk || mesh.material === mats.pave.mat)
-      replace(mesh, (m) => wetMaterial(m, target, size, walk));
+      replace(mesh, (m) => wetMaterial(m, target, size, street, walk));
   }
   for (const mesh of buildings.children) {
     if (mesh.name !== "Glazing" && !mesh.userData.pilotGlass) continue;
+    // Panes with rooms behind them already light their own lamps.
+    if (mesh.material.userData.reflective) continue;
     if (!mesh.geometry.attributes.paneLevel) addPaneLevels(mesh);
     replace(mesh, windowMaterial);
   }
@@ -196,7 +233,8 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
   city.add(glow, ...lights);
   return {
     wet,
-    beforeDraw(camera) {
+    // On measured terrain pass the street elevation under the camera and its normal.
+    beforeDraw(camera, y0 = 0, normal) {
       renderer.getDrawingBufferSize(size);
       // Dry nights need only the warm panes and one batch of lamp halos.
       if (!wet) {
@@ -217,7 +255,11 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
           lights[i].intensity = 990 * (1 - fade);
         }
       }
-      reflectCamera(camera, mirror, dir);
+      reflectCamera(camera, mirror, dir, y0, normal);
+      plane.setFromNormalAndCoplanarPoint(normal || UP, roll.set(camera.position.x, y0, camera.position.z));
+      plane.applyMatrix4(camera.matrixWorldInverse);
+      street.value.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+      if (normal) clipBelowStreet(mirror, camera, y0, normal);
       for (const mesh of surfaces) mesh.visible = false;
       dome.position.copy(mirror.position);
       height.value = target.height;
@@ -257,10 +299,13 @@ export function precipitation(kind, pixelRatio = 1) {
     uniforms: {
       time: { value: 0 }, drift: { value: new T.Vector2() }, snow: { value: snow },
       pixelRatio: { value: pixelRatio }, wind: { value: new T.Vector2() },
+      // Street under the eye: elevation, then rise per foot toward the east and north.
+      street: { value: new T.Vector3() },
     },
     vertexShader: `
       uniform float time, pixelRatio;
       uniform vec2 drift, wind;
+      uniform vec3 street;
       uniform bool snow;
       varying float opacity;
       varying vec2 streak;
@@ -282,7 +327,8 @@ export function precipitation(kind, pixelRatio = 1) {
         p = mod(p - cameraPosition + 23.,46.) - 23.;
         float dist = length(p);
         opacity = smoothstep(1.,4.,dist) * (1.-smoothstep(12.,23.,dist));
-        opacity *= smoothstep(0.,1.,p.y + cameraPosition.y) * (.74 + .26*seed);
+        float ground = street.x + street.y*p.x - street.z*p.z;
+        opacity *= smoothstep(0.,1.,p.y + cameraPosition.y - ground) * (.74 + .26*seed);
         gl_Position = projectionMatrix * vec4(mat3(viewMatrix)*p,1.);
         // Clamp in CSS pixels before scaling to the drawing buffer.
         float size = snow ? clamp((73. + 38.*seed)/max(dist,1.),3.,11.)

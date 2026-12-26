@@ -76,7 +76,7 @@ def main():
         subprocess.run([sys.executable,'seed.py'],check=True)
     subprocess.run([str(V/'node_modules/.bin/esbuild'),'atlas.js','--bundle','--minify','--outfile=bundle.js'],cwd=V,check=True)
     script=(V/'bundle.js').read_text().replace('</script','<\\/script')
-    lic=(V/'node_modules/earcut/LICENSE').read_text()+'\n'+(V/'MINISEARCH-LICENSE').read_text()
+    lic=(V/'node_modules/earcut-atlas/LICENSE').read_text()+'\n'+(V/'MINISEARCH-LICENSE').read_text()
     # Linked by addresses.py. Embedded so that search works offline.
     found=base64.b64encode((ROOT/'walk/addresses.json.gz').read_bytes()).decode()
     html=(V/'page.html').read_text().replace('@@JS@@',script).replace('@@LICENSE@@',lic).replace('@@ADDRESSES@@',found).replace('@@B64@@',tmp.read_text())

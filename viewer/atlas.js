@@ -1,5 +1,9 @@
-import earcut from "earcut";
+// Preserve the shipped atlas triangulation independently of the Walk mesh builder.
+import earcut from "earcut-atlas";
 import { addressesByLot, addressList, createSearch, placeAddressTip } from "./addresses.mjs";
+import { atlasColor, names, specHeight, squareBuilding } from "./harvard-square-data.mjs";
+import square from "../walk/harvard-square.json";
+import { bindSearchKeys } from "./search-keys.mjs";
 const $ = (id) => document.getElementById(id),
   map = $("map"),
   ink = $("labels").getContext("2d"),
@@ -175,11 +179,14 @@ function program() {
   gl.disable(gl.DITHER);
   return u;
 }
+const lotOffset = 4;
 let U, colors, shadows, roofs;
 import pilot from "../pilot.json";
 const roofPalette = ["ff644c","ff8b46","ffb23e","df613d","ffce79","e5534c","f5856e","fe8c40","e67557","e57c42","ffd857","fffab3"];
 const upper = ["a6ddfa","ff644c","fffab6","4b9edc","ff9600","73d9c6","fdf9e8"];
 function buildingColor(b) {
+  const known = atlasColor(b);
+  if (known) return known;
   const colors = b[1] > 62 || b[3][0]?.[0]?.length >= 76 ? upper : roofPalette;
   return colors[(b[4]*73857 + (b[4]%11)*37)%colors.length];
 }
@@ -191,7 +198,8 @@ function palette() {
   put(0, "e9eeeb");
   put(1, "4cbdfa");
   put(2, "afbdb2");
-  P.forEach((s, i) => put(i + 3, i === current ? "ffb36c" : color(s)));
+  put(3, mode === "city" ? "d58a72" : "e9eeeb"); // Brick at Harvard Square
+  P.forEach((s, i) => put(i + lotOffset, i === current ? "ffb36c" : color(s)));
   B.forEach((b, i) => {
     const hit = current >= 0 && b[5].some(([j, p]) => j === current && p >= 5);
     put(
@@ -317,6 +325,37 @@ function mesh(batch, poly, id, h, outline) {
       id,
     );
 }
+// Rows of windows and a ground floor of shopfronts on the buildings drawn at Harvard Square. They
+// share the building's palette slot, so picking still finds the footprint.
+function windows(poly, id, spec) {
+  for (const r of poly) {
+    let area = 0;
+    for (let i = 0; i < r.length; i += 2) {
+      const j = (i + 2) % r.length;
+      area += r[i] * r[j + 1] - r[j] * r[i + 1];
+    }
+    const side = area > 0 ? 0.12 : -0.12;
+    for (let i = 0; i < r.length; i += 2) {
+      const j = (i + 2) % r.length, ax = r[i] / 10, ay = r[i + 1] / 10,
+        dx = r[j] / 10 - ax, dy = r[j + 1] / 10 - ay, w = Math.hypot(dx, dy);
+      if (w < 6) continue;
+      const nx = (dy / w) * side, ny = (-dx / w) * side;
+      const pane = (from, to, low, high, shade) => {
+        const p = (t, z) => buildings.point(ax + dx * t + nx, ay + dy * t + ny, z, id, shade);
+        p(from, low), p(to, low), p(to, high), p(from, low), p(to, high), p(from, high);
+      };
+      let low = 0;
+      for (const [feet, kind] of spec.floors) {
+        const shop = low === 0, n = Math.max(1, Math.round(w / (shop ? 14 : kind === "grid" ? 6.5 : 9)));
+        for (let a = 0; a < n; a++) {
+          const gap = shop ? 0.1 : kind === "grid" ? 0.12 : 0.26;
+          pane((a + gap) / n, (a + 1 - gap) / n, low + (shop ? 1.6 : feet * 0.25), low + feet * (shop ? 0.72 : 0.8), shop ? 0.42 : 0.52);
+        }
+        low += feet;
+      }
+    }
+  }
+}
 function build(water) {
   shadows = new Batch();
   roofs = new Batch();
@@ -327,7 +366,7 @@ function build(water) {
   boxes = P.map(() => [Infinity, Infinity, -Infinity, -Infinity]);
   for (let i = 0; i < P.length; i++) {
     for (const poly of P[i][12]) {
-      mesh(ground, poly, 3 + i, 0, true);
+      mesh(ground, poly, lotOffset + i, 0, true);
       let a = boxes[i];
       for (let j = 0; j < poly[0].length; j += 2) {
         let x = poly[0][j] / 10,
@@ -340,12 +379,16 @@ function build(water) {
     }
   }
   for (const p of water) mesh(ground, p, 1, 0.025, false);
+  for (const p of square.brick) mesh(ground, p, 3, 0.05, false);
   ground.send();
   strokes.send();
   B.forEach((b, i) => {
     for (const [j, r] of b[5]) if (r >= 5) bids[j].push([i, r]);
-    for (const poly of b[3])
-      mesh(buildings, poly, buildingOffset + i, b[1] || 0, false);
+    const spec = squareBuilding(b), feet = spec ? specHeight(spec) : b[1] || 0;
+    for (const poly of b[3]) {
+      mesh(buildings, poly, buildingOffset + i, feet, false);
+      if (spec) windows(poly, buildingOffset + i, spec);
+    }
   });
   buildings.send();
   shadows.send();
@@ -480,6 +523,23 @@ function draw(pick = false) {
       ink.restore();
       occupied.push([u, v]);
       seen.add(name);
+    }
+  }
+  if (labels && mode === "city" && k > 0.62) {
+    ink.textAlign = "center";
+    ink.textBaseline = "middle";
+    ink.lineJoin = "round";
+    ink.lineWidth = 4;
+    ink.strokeStyle = "#fffffbf0";
+    ink.fillStyle = "#7a2f1d";
+    ink.font = "700 11.5px system-ui";
+    for (const [name, X, Y, angle] of names) {
+      if (angle !== undefined) continue;
+      const b = B.find((b) => b[2] === "BLDG" && squareBuilding(b)?.name === name);
+      const [u, v] = project(X, Y), up = k * l * (b ? specHeight(squareBuilding(b)) : 14);
+      if (u < 60 || u > width - 70 || v < 60 || v > height - 50) continue;
+      ink.strokeText(name, u, v - up);
+      ink.fillText(name, u, v - up);
     }
   }
   if (mark) {
@@ -652,6 +712,10 @@ function details() {
       row("Type", b[2]) +
       "</div>" +
       '<p class="note">Flat roof approximation. This peak is independent of how zoning measures height.</p>' +
+      (squareBuilding(b)
+        ? '<p class="note">Drawn here at about ' + fmt(specHeight(squareBuilding(b))) + " ft. " + esc(squareBuilding(b).note) +
+          ' <a href="' + esc(squareBuilding(b).source) + '" target="_blank" rel="noopener">Source ↗</a></p>'
+        : "") +
       (b[5].length
         ? '<div id="hits"><small>Parcel overlaps</small><br>' +
           b[5]
@@ -767,7 +831,7 @@ function pick(u, v) {
   if (id >= buildingOffset) {
     const j = id - buildingOffset;
     select(B[j][5][0]?.[0] ?? -1, j, k < 0.135 && !!B[j][5].length);
-  } else if (id >= 3) select(id - 3, -1, k < 0.135);
+  } else if (id >= lotOffset) select(id - lotOffset, -1, k < 0.135);
   else select(-1);
 }
 function legendUpdate() {
@@ -995,8 +1059,8 @@ function controls() {
       const btn = $("list").querySelector("button");
       if (!hits[btn?.dataset.hit]?.elsewhere) btn?.click();
     }
-    if (e.key === "Escape") $("list").replaceChildren();
   };
+  bindSearchKeys($("q"), $("list"), { close: () => $("list").replaceChildren() });
   $("list").onclick = (e) => {
     let el = e.target.closest("button");
     if (!el) return;
@@ -1090,7 +1154,7 @@ async function start() {
   P = data.p;
   B = data.b;
   streets = data.s;
-  buildingOffset = 3 + P.length;
+  buildingOffset = lotOffset + P.length;
   if (B.length + buildingOffset >= 65536)
     throw Error("Atlas exceeds 16-bit feature limit");
   colors = new Uint8Array(Math.ceil((B.length + buildingOffset) / 256) * 1024);

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf9f1">
+<title>Every Lot · Open Cambridge</title>
+<meta name="description" content="Look up a Cambridge parcel. Compare mapped buildings with zoning rules, check exceptions and see the measurements.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="lots.css">
+</head>
+<body>
+<a href="#report" class="skip">Skip to results</a>
+<header>
+  <a href="../index.html" class="brand"><img alt="" width="43" height="43" src="../home/block.svg">Open Cambridge</a>
+  <nav><button id="uses">Use lookup</button><button id="method">How it works</button></nav>
+</header>
+<main>
+  <div id="intro">
+    <div><h1>Every Lot</h1><p>Would the same building fit under Cambridge zoning today?</p></div>
+    <form id="search" role="search" autocomplete="off">
+      <label for="query" class="sr">Find an address, map and lot, or parcel ID</label>
+      <div class="field"><svg viewBox="0 0 24 24" width="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.2" cy="10.2" r="6.9"/><path d="m15 15 6 6"/></svg>
+      <input id="query" type="search" placeholder="Address, street or map–lot" disabled role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+      <button type="submit" class="go" disabled>Find <span aria-hidden="true">→</span></button></div>
+      <div id="suggestions" role="listbox" aria-label="Matching parcels" hidden></div>
+      <div id="notice" class="sr" role="status"></div>
+    </form>
+  </div>
+  <div id="workspace">
+    <section class="atlas" aria-label="Citywide parcel map and list">
+      <div class="bar">
+        <div class="switch"><button id="mapTab" aria-pressed="true">Map</button><button id="listTab" aria-pressed="false">List</button></div>
+        <select id="zone" aria-label="Filter by base district"><option value="">All districts</option></select>
+        <select id="reason" aria-label="Filter by mismatch"><option value="">All findings</option></select>
+        <button id="reset" class="link">Reset</button>
+      </div>
+      <div id="mapFrame">
+        <canvas id="map" tabindex="0" aria-label="Interactive parcel map. Use arrow keys to pan, plus or minus to zoom, Enter for the parcel at the center. Use List for all results."></canvas>
+        <div id="mapButtons"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show whole city" title="Show whole city">⤢</button></div>
+        <div id="hover" hidden></div>
+        <div id="scale"></div><div id="north" aria-hidden="true">▲<br>N</div>
+        <span id="mapCount"></span>
+      </div>
+      <div id="listing" hidden>
+        <div class="listhead"><h2 id="listCount"></h2><button class="link" id="download">Download CSV ↓</button></div>
+        <div id="rows"></div>
+        <div class="pages"><button id="prev">← Previous</button><span id="which"></span><button id="next">Next →</button></div>
+      </div>
+      <div class="legend" aria-label="Filter by result">
+        <button data-result="flag"><i></i>Mismatch</button><button data-result="review"><i></i>Needs review</button>
+        <button data-result="match"><i></i>None found</button><button data-result="outside"><i></i>Other land</button>
+      </div>
+    </section>
+    <aside id="report" aria-label="Zoning report" tabindex="-1"><div class="loading" role="status">Loading Cambridge parcels…</div></aside>
+  </div>
+  <footer><span>City of Cambridge GIS · December 23, 2026 &nbsp; / &nbsp; Zoning Ordinance · November 2026</span><span>Independent estimates. Existing buildings may be protected.</span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="guideTitle">Reading the map</h2>
+  <p>We compare the mapped use and building shape with selected rules for <strong>new construction</strong>. A mismatch does not establish a violation. A building can be lawful even if the same shape would need relief today.</p>
+  <details id="articles" hidden>
+    <summary>What’s covered in each article?</summary>
+    <label>Ordinance article<select id="article"></select></label>
+    <div id="articleInfo" aria-live="polite"></div>
+  </details>
+  <h3>What the colors mean</h3>
+  <p><strong>Mismatch</strong> means a measured or use comparison raised a flag after the modeled exceptions. <strong>Needs review</strong> means core evidence or a rule is uncertain, including a split district, a possible overlay change or a footprint crossing parcels. <strong>None found</strong> requires at least three passing checks, no flags and no unresolved core use, yard, frontage, spacing, floor area ratio or story or height checks. Other questions can remain, including open space, permits and cooling. <strong>Other land</strong> includes rights-of-way and water.</p>
+  <p>The “Verify” filters include yard measurements, heights, ground-area estimates and estimated floor area ratios outside their reference range when another rule or evidence gap prevents a conclusion. This includes distances from clipped outlines on lot lines. These estimates can change or disappear when the right lot, plan or exception is applied.</p>
+  <h3>How we measure</h3>
+  <p>We work in feet on the original parcel and building outlines. We infer street edges from neighboring boundaries and named street centerlines. The colored lines show our interpretation. At corners each street gets a front yard. The short lines measure the nearest main footprint, including possible bays. Outbuildings are separate. Small distances are estimates, even when shown to a tenth of a foot.</p>
+  <p>A tax parcel can be only part of a zoning lot. District overlaps below the larger of 1 ft² and 0.1% of lot area are kept as notes. We set close calls aside, generally within ½ ft for setbacks, 1 ft for frontage and 3 ft for building height. These are screening margins, never legal tolerances.</p>
+  <p>GIS peak height, assessor stories and a footprint-times-stories estimate of floor area differ from ordinance measurements. Unbuilt area may still be paved, inaccessible or too narrow. Confirm grade, roofs, qualifying spaces, building projections, uses and site history from plans.</p>
+  <h3>What to check next</h3>
+  <p>Start with a survey, occupancy certificate, approved plans and permit decisions. Check the lawful baseline and timing under <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleVII/Chapter40A/Section6">Massachusetts law</a> and Article 8. Ask <a href="https://www.cambridgema.gov/inspection/zoning/">Inspectional Services</a> about a specific site.</p>
+  <p>Rule links use the <a href="https://www.cambridgema.gov/cdd/zoninganddevelopment/zoning/ordinance">City’s article index</a>. Page numbers refer to the full <a href="https://library.municode.com/downloadarchive/15643/489147">November 2026 supplement 9 edition</a> through Ordinance 2026-06. December proposals are excluded. Check the <a href="https://www.cambridgema.gov/cdd/zoninganddevelopment/zoning/amendments/adoptedzoningamendments">adoption record</a>, <a href="https://www.cambridgema.gov/cdd/zoninganddevelopment/zoning/maps">district maps</a> and City Clerk for subsequent changes. The official text and approved plans control.</p>
+  <p><a href="../data/cambridge-parcels-fy2027.csv">Parcel inventory</a> · <a href="../data/source-dates.csv">Source dates</a> · <a href="https://www.cambridgema.gov/services/floodmap">FloodViewer</a>. City GIS data released under <a href="https://opendatacommons.org/licenses/pddl/1.0/">PDDL</a>. Independent project with no City endorsement.</p>
+</dialog>
+<dialog id="useDialog" aria-labelledby="useTitle">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="useTitle">What uses are allowed?</h2>
+  <p>Explore §4.30, special districts and corridor rules. Expand the result for bicycle parking, car limits and loading. Check conditional rules, overlay districts, planned developments and actual permits separately.</p>
+  <p id="useContext"></p>
+  <label>Base district<select id="useZone"></select></label>
+  <label>Proposed use<select id="activity"></select></label>
+  <div id="useResult" aria-live="polite"></div>
+</dialog>
+<noscript>Enable JavaScript to search parcels, or <a href="../data/cambridge-parcels-fy2027.csv">download the source inventory</a>.</noscript>
+<script src="snapshot.js"></script>
+<script src="cool.js"></script>
+<script src="project.js"></script>
+<script src="space.js"></script>
+<script src="yards.js"></script>
+<script src="existing.js"></script>
+<script src="transport.js"></script>
+<script src="signs.js"></script>
+<script src="garden.js"></script>
+<script src="rental.js"></script>
+<script src="procedures.js"></script>
+<script src="specialty.js"></script>
+<script src="energy.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

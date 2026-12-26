@@ -14,6 +14,7 @@ C. Climate: car trips replaced (study "new transit users", plus a stated-share s
 
 Usage: python3 benefits.py      (writes benefits.json next to this script)
 """
+import os
 import csv, gzip, io, json, math, pathlib, zipfile
 from collections import defaultdict
 from statistics import median
@@ -22,7 +23,7 @@ from shapely.geometry import Point, Polygon
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parents[1]
-GTFS = pathlib.Path("/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip")
+GTFS = pathlib.Path(os.environ.get("MBTA_GTFS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "work-gtfs", "MBTA_GTFS.zip"))
 MILE, HALF = 5280.0, 2640.0
 to_ft = Transformer.from_crs(4326, 2249, always_xy=True)
 STUDY = "2024 Grand Junction Transit Study (WSP for Cambridge Redevelopment Authority, Oct 2024)"

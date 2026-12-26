@@ -14,6 +14,7 @@ Block-group values are spread to 2020 blocks by each block's share of its block 
 population, the same method as jobs_residents.py. Jobs: LEHD LODES8 WAC 2023, all jobs (C000).
 Distances in EPSG:2249 (feet). Run with python3 (pyproj, shapely).
 """
+import os
 import csv, gzip, io, json, pathlib, urllib.request, zipfile
 from pyproj import Transformer
 from shapely.geometry import Point
@@ -21,7 +22,7 @@ from shapely.geometry import Point
 HERE = pathlib.Path(__file__).parent
 UA = {"User-Agent": "open-data-client/1.0"}
 HALF = 2640.0
-GTFS = pathlib.Path("/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip")
+GTFS = pathlib.Path(os.environ.get("MBTA_GTFS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "work-gtfs", "MBTA_GTFS.zip"))
 WORK = HERE / "work-served"
 WORK.mkdir(exist_ok=True)
 CR = "https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids="

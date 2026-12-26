@@ -30,7 +30,7 @@ Router: connection scan (earliest arrival) written here, with
 No fares, no transfer penalty, no reliability padding; scheduled times only.
 
 Data:
-  * MBTA GTFS: /private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip
+  * MBTA GTFS: see README.md (work-gtfs/MBTA_GTFS.zip, or the MBTA_GTFS environment variable)
   * LEHD LODES 8.x WAC 2023, Massachusetts, all jobs (S000, JT00), 2020 blocks:
     work-jobs/ma_wac_S000_JT00_2023.csv.gz
   * 2020 census block internal points and population (TIGERweb), within about
@@ -50,7 +50,7 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GTFS = (sys.argv[1] if len(sys.argv) > 1 else
-        "/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip")
+        (os.environ.get("MBTA_GTFS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "work-gtfs", "MBTA_GTFS.zip")))
 DATE = "20270112"
 DOW = "tuesday"
 DEP0, DEP1 = 7 * 3600 + 30 * 60, 8 * 3600 + 30 * 60   # departures 7:30..8:30

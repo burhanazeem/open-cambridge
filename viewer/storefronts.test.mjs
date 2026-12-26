@@ -21,6 +21,16 @@ test("Cambridge wall time, in standard and daylight time, from any machine zone"
   assert.equal(at("not a time"), null);
 });
 
+test("preview dates reject normalized calendar errors and the Cambridge spring clock gap", () => {
+  for (const bad of ["2026-02-29T12:00", "2026-12-31T24:00", "2026-01-01T16:60", "2026-03-08T02:30"]) {
+    assert.equal(at(bad), null, bad);
+    assert.equal(placeLinks({ lot: "F_A" }, false, bad)[0][1], "baseline.html#shops=1&lot=F_A");
+  }
+  assert.equal(at("2026-03-08T03:00").toISOString(), "2026-03-08T07:00:00.000Z");
+  assert.equal(at("2026-11-01T01:30").toISOString(), "2026-11-01T05:30:00.000Z");
+  assert.equal(at("2028-02-29T12:00").toISOString(), "2028-02-29T17:00:00.000Z");
+});
+
 test("weekday and weekend rules, open and closed", () => {
   const spec = "Mo-Fr 07:00-19:00; Sa-Su 08:00-18:00";
   check(spec, "2027-01-04T07:00", "open", "Open until 7:00 PM");
@@ -39,6 +49,21 @@ test("closing after midnight carries into the next morning only", () => {
   check(spec, "2027-01-08T00:30", "closed", "Opens 11:00 AM");
   check(spec, "2027-01-10T00:30", "open", "Open until 1:00 AM");
   check("Mo-Su 11:00-24:00", "2027-01-04T23:00", "open", "Open until midnight");
+});
+
+test("overnight signs and open-only filters respect holiday hours", () => {
+  const spec = "Mo-Su 07:00-02:00", after = "2026-12-26T00:15";
+  check(spec, "2026-12-24T23:00", "open", "Open now, holiday closing time unknown");
+  check(spec + "; Dec 25 off", "2026-12-24T23:00", "open", "Open until midnight");
+  check(spec, after, "unknown", "Christmas Day overnight hours not listed");
+  check(spec, "2026-12-26T02:00", "closed", "Opens 7:00 AM");
+  check(spec + "; PH off", after, "closed", "Opens 7:00 AM");
+  check(spec + "; PH 18:00-01:00", after, "open", "Open until 1:00 AM");
+  check(spec + "; Dec 25 off", "2026-12-25T00:15", "closed", "Opens tomorrow 7:00 AM", "Holiday hours");
+  assert.equal(evaluateHours("Mo-Su 00:00-24:00", at(after)).state, "open");
+  const date = at(after), items = [{ spec, name: "Late hours" }];
+  assert.deepEqual(filterItems(items, { openOnly: true, date }), []);
+  assert.equal(signText(items, date).state, "unknown");
 });
 
 test("split shifts, later rules, added rules, off days and all day", () => {

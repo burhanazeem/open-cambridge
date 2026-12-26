@@ -71,32 +71,45 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
     group.add(mesh);
   }
 
-  for (const [kind, tx, ty, detail, id] of objects || []) {
+  for (const [kind, tx, ty, detail, id, axis] of objects || []) {
     let X = tx / 10,
       Y = ty / 10;
     const dist = Math.hypot(X - x, Y - y);
     if (dist > (kind === "signal" ? 670 : 430) || kind === "metered") continue;
-    let [u, v] = ham;
+    let [u, v] = axis == null ? ham : [Math.cos(axis), Math.sin(axis)];
+    let name;
     let facing = false;
     if (kind === "signal") {
-      const j = junctions[detail[0]];
-      if (!j) continue;
-      const [a, b, q, r] = j;
-      const along = (X - a) * u + (Y - b) * v,
-        across = (X - a) * q + (Y - b) * r;
-      facing = Math.abs(along) > Math.abs(across);
-      if (!facing) {
-        u = q;
-        v = r;
-      }
-      if ((facing ? along : across) > 0) {
-        u = -u;
-        v = -v;
+      if (state.avenue) {
+        // The avenue bends, so each signal has its own local bearing.
+        u = Math.cos(detail[3]);
+        v = Math.sin(detail[3]);
+        facing = !!detail[4];
+        // 215 is the Lobby 7 pedestrian crossing, with no side street.
+        name = detail[0] === 215 ? "" : facing ? detail[5] : "Mass Ave";
+      } else {
+        const j = junctions[detail[0]];
+        if (!j) continue;
+        const [a, b, q, r] = j;
+        const along = (X - a) * u + (Y - b) * v,
+          across = (X - a) * q + (Y - b) * r;
+        facing = Math.abs(along) > Math.abs(across);
+        if (!facing) {
+          u = q;
+          v = r;
+        }
+        if ((facing ? along : across) > 0) {
+          u = -u;
+          v = -v;
+        }
+        name = facing ? j[4] : "Hampshire St";
       }
       X = detail[1] / 10;
       Y = detail[2] / 10;
     } else if (kind === "ramp") {
-      if (!detail) continue;
+      // Detailed Walk draws fitted plates with the pavement. Keep the
+      // original markers in the stand-alone studies and fixture view.
+      if (mats.fittedStreet || !detail) continue;
       X = detail[0] / 10;
       Y = detail[1] / 10;
       u = Math.cos(detail[2]);
@@ -109,7 +122,6 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
     const P = (a, b, h) => pos(X + u * a - v * b, Y + v * a + u * b, h);
     const post = (a, b, h1, h2, w, c) => rod(P(a, b, h1), P(a, b, h2), w, c);
     if (kind === "signal") {
-      const name = junctions[detail[0]][4];
       const dx = tx / 10 - X,
         dy = ty / 10 - Y;
       const reach = dx * u + dy * v,
@@ -129,15 +141,41 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
       const head = (d, lateral, h) => {
         const Q = (a, b, h) => P(a + d, b, h);
         rod(Q(0, lateral, h + 1.3), Q(0.44, lateral, h + 1.3), 0.18, iron);
-        box(Q(0.32, lateral, h), 1.84, 4.56, 0.12, face, yellow);
+        box(Q(0.32, lateral, h), 1.84, 4.56, 0.12, face, state.avenue ? iron : yellow);
+        if (state.avenue && dist < 200) {
+          // Rear tie rail, cast lamp backs and clamp hardware. In a
+          // street-level view the back of the nearest head fills the sky.
+          for (const z of [h - 1.28, h, h + 1.28]) {
+            box(Q(.13, lateral, z), 1.21, 1.19, .29, face, 0x293332);
+            rod(Q(.05,lateral,z),Q(-.085,lateral,z),.96,0x343f40);
+            rod(Q(-.085,lateral,z),Q(-.14,lateral,z),.51,0x293131);
+          }
+          rod(Q(-.22,lateral,h-1.74),Q(-.22,lateral,h+1.74),.145,0x495753);
+          for (const sign of [-1,1]) {
+            const z = h+sign*1.69;
+            box(Q(-.13,lateral,z),.41,.17,.37,face,0x56615c);
+            box(Q(-.32,lateral,z),.19,.19,.05,face,steel);
+            box(Q(.249,lateral+sign*.857,h),.06,4.5,.024,face,0x59625b);
+          }
+        }
         box(Q(0.41, lateral, h), 1.68, 4.38, 0.13, face, 0x171b1c);
         box(Q(0.68, lateral, h), 1.28, 3.95, 0.58, face, iron);
         for (let i = 0; i < 3; i++) {
           const level = h + (1 - i) * 1.27;
           rod(Q(0.9, lateral, level), Q(1.1, lateral, level), 1.1, dark);
-          box(Q(1.32, lateral, level + 0.52), 1.15, 0.07, 0.72, face, dark);
-          for (const d of [-1, 1])
-            box(Q(1.22, lateral + d * 0.54, level + 0.24), 0.06, 0.49, 0.55, face, dark);
+          if (state.avenue && dist < 180) {
+            const axis = new T.Vector3(u,0,-v);
+            for (let i=-3; i<=3; i++) {
+              const a = i * Math.PI/7;
+              const q = yaw(face).premultiply(new T.Quaternion().setFromAxisAngle(axis,a));
+              add("fittings",Q(1.33,lateral+.54*Math.sin(a),level+.54*Math.cos(a)),
+                q,.271,.049,.84-.32*Math.abs(Math.sin(a)),0x151e1d);
+            }
+          } else {
+            box(Q(1.32, lateral, level + 0.52), 1.15, 0.07, 0.72, face, dark);
+            for (const d of [-1, 1])
+              box(Q(1.22, lateral + d * 0.54, level + 0.24), 0.06, 0.49, 0.55, face, dark);
+          }
           add("lenses", Q(1.11, lateral, level), yaw(face), 0.94, 0.94, 0.13, [facing, i]);
         }
       };
@@ -147,18 +185,39 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
       const side = Math.sign(end);
       box(P(0.38, 0, 7.6), 1.53, 1.55, 0.78, face, yellow);
       box(P(0.8, 0, 7.6), 1.36, 1.35, 0.11, face, dark);
+      if (state.avenue && dist < 180 && state.main === "green") {
+        box(P(1.02,0,8.29),1.52,.079,.54,face,iron);
+        // Illustrative static crosswalk icons follow the fixed avenue lights.
+        const line = (x,y,a,b,c,w=.092) => rod(P(.90,x,7.6+y),P(.90,a,7.6+b),w,c);
+        if (facing) {
+          const white=0xfff7dd;
+          ball(P(.91,.063,7.98),.17,.18,.17,white);
+          line(.01,.24,-.055,-.045,white,.158);
+          line(.01,.195,-.18,.132,white);
+          line(-.18,.132,-.245,.012,white);
+          line(.01,.195,.24,.018,white);
+          line(-.055,-.045,-.23,-.39,white,.118);
+          line(-.055,-.045,.204,-.39,white,.118);
+        } else {
+          const orange=0xff5e17;
+          box(P(.90,0,7.47),.484,.46,.067,face,orange);
+          for (let j=0;j<4;j++) line((j-1.5)*.125,.06,(j-1.5)*.125,.42-Math.abs(j-2)*.052,orange,.10);
+          line(-.172,-.098,-.37,.14,orange,.113);
+        }
+      }
       // Unlit pushbutton housing below the pedestrian display.
       box(P(0.28, 0, 4.1), 0.62, 1.12, 0.24, face, yellow);
       rod(P(0.4, 0, 3.91), P(0.5, 0, 3.91), 0.37, steel);
+      if (!name) continue;
       if (dist < 480 && Math.abs(end) > 8.3) {
         const s = side * 3.8,
           a = (reach * s) / end;
         rod(P(a, s, 19.5), P(a, s, 18.88), 0.11, iron);
         box(P(a, s, 18.58), 6.46, 1.27, 0.09, face, iron);
-        sign(facing ? name : "Hampshire St", P(a + 0.06, s, 18.58), face);
+        sign(name, P(a + 0.06, s, 18.58), face);
       } else if (dist < 480) {
         box(P(0.29, 0, 15.73), 6.46, 1.27, 0.09, face, iron);
-        sign(facing ? name : "Hampshire St", P(0.35, 0, 15.73), face);
+        sign(name, P(0.35, 0, 15.73), face);
       }
     } else if (kind === "hydrant") {
       post(0, 0, 0.05, 0.66, 0.96, dark);
@@ -201,7 +260,7 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
         }
         rod(P(-0.79, 0, 2.96), P(0.79, 0, 2.96), 0.17, iron);
       }
-      if (dist < 250 && id % 3 === 0) {
+      if (dist < (state.mobile ? 120 : 250) && id % 3 === 0) {
         const bike = (a, h) => P(a, 0.32, h),
           paint = [0x24788d, 0xab4729, 0x647247][(id % 5) % 3];
         for (const d of [-1, 1]) {
@@ -247,6 +306,13 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
         box(P(0, 0, 2.38), 2.08, 4.05, 1.96, rot, iron);
         box(P(0, 0.99, 3.44), 1.73, 0.72, 0.12, rot, dark);
         box(P(0, 0, 4.51), 2.21, 0.22, 2.11, rot, 0x455052);
+        if (state.avenue && dist < 180) {
+          for (const d of [-1, 1]) {
+            box(P(0, d, 3.44), 1.7, .7, .065, rot, dark);
+            box(P(0, d, 2.89), 1.44, .16, .07, rot, 0x98a99e);
+            box(P(0, d, 1.8), 1.71, 1.72, .06, rot, id % 2 ? 0x304447 : 0x245176);
+          }
+        }
       } else {
         post(0, 0, 0.31, 3.2, 1.94, 0x35443e);
         for (const h of [0.48, 2.98, 3.25]) post(0, 0, h, h + 0.11, 2.08, iron);
@@ -254,25 +320,44 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
       }
     }
   }
+  const lite = state.avenue && state.mobile;
   const make = {
     fittings: () => new T.BoxGeometry(),
-    tubes: () => new T.CylinderGeometry(0.5, 0.5, 1, 9),
-    caps: () => new T.SphereGeometry(0.5, 10, 6),
-    tires: () => new T.TorusGeometry(0.5, 0.028, 5, 20),
-    lenses: () => new T.SphereGeometry(0.5, 14, 7),
+    tubes: () => new T.CylinderGeometry(0.5, 0.5, 1, lite ? 6 : state.avenue ? 8 : 9, 1, !!lite),
+    caps: () => new T.SphereGeometry(0.5, lite ? 6 : 10, lite ? 4 : 6),
+    tires: () => new T.TorusGeometry(0.5, 0.028, lite ? 3 : 5, lite ? 14 : 20),
+    lenses: () => new T.SphereGeometry(0.5, lite ? 7 : 14, lite ? 4 : 7),
   };
   let lights;
   for (const [kind, items] of Object.entries(batches)) {
     if (!items.length) continue;
     const geometry = make[kind]();
     const mat = kind === "lenses" ? new T.MeshBasicMaterial() : mats.solid.mat;
+    if (kind === "lenses" && state.avenue) {
+      mat.onBeforeCompile = (shader) => {
+        shader.vertexShader = "varying vec2 lens;\n" + shader.vertexShader.replace("#include <begin_vertex>", `
+          #include <begin_vertex>
+          lens = position.xy*2.;
+        `);
+        shader.fragmentShader = "varying vec2 lens;\n" + shader.fragmentShader.replace("#include <opaque_fragment>", `
+          vec2 diode=fract(lens*8.)-.5;
+          float edge=dot(lens,lens);
+          float specular=1.-smoothstep(.02,.20,length(lens-vec2(-.24,.38)));
+          float led=1.-smoothstep(.12,.21,dot(diode,diode));
+          float detail=1.-smoothstep(.025,.13,length(fwidth(lens)));
+          outgoingLight *= 1.15-.5*smoothstep(.56,1.,edge)+.72*detail*(led-.5);
+          outgoingLight += vec3(.12,.155,.18)*specular;
+          #include <opaque_fragment>
+        `);
+      };
+    }
     if (mat.vertexColors)
       geometry.setAttribute(
         "color",
         new T.BufferAttribute(new Float32Array(geometry.attributes.position.count * 3).fill(1), 3),
       );
     const mesh = new T.InstancedMesh(geometry, mat, items.length);
-    mesh.name = "Hampshire " + kind;
+    mesh.name = (state.avenue ? "Mass Ave " : "Hampshire ") + kind;
     geometry.addEventListener("dispose", () => mesh.dispose());
     mesh.receiveShadow = mesh.castShadow = kind !== "lenses";
     items.forEach(([matrix, col], i) => {

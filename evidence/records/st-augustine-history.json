@@ -1,0 +1,11 @@
+{
+  "place": "137 Allston St, Cambridge, MA (cambridge-2026-12-23, row 3819, building 713-33, primary lot 97-59)",
+  "period": "2025 awards presentation",
+  "claim": "The Commission dates St. Augustine’s church building to 1886.",
+  "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2025_slides.pdf#page=48",
+  "credit": "City of Cambridge, Cambridge Historical Commission",
+  "source_date": "2025-06-12",
+  "locator": "Preservation Awards slides, PDF p. 48, church heading.",
+  "checked": "2026-12-25",
+  "limits": "The assessed year in data/building-dates.csv is 1867. The slides do not explain the discrepancy or date the congregation’s founding."
+}

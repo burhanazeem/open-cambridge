@@ -40,8 +40,8 @@ function ribbon(line, cum, a, b, left, right, z, hex, step = 8) {
   const pos = [], idx = [], n = Math.max(1, Math.ceil((b - a) / step));
   const ln = offsetLine(line, left), rn = offsetLine(line, right);
   for (let i = 0; i <= n; i++) {
-    const d = a + ((b - a) * i) / n, p = along(ln, cum, d), q = along(rn, cum, d);
-    pos.push(p[0], z, -p[1], q[0], z, -q[1]);
+    const d = a + ((b - a) * i) / n, p = along(ln, cum, d), q = along(rn, cum, d), h = typeof z === "function" ? z(d) : z;
+    pos.push(p[0], h, -p[1], q[0], h, -q[1]);
     if (i) idx.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i, 2 * i - 1, 2 * i + 1);
   }
   const g = new T.BufferGeometry();
@@ -109,7 +109,8 @@ const minutesNow = () => {
   return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
 };
 
-export async function walkGrandJunction(scene, water = []) {
+// terrain() returns the street view's current terrain; the line is regraded when it changes.
+export async function walkGrandJunction(scene, water = [], terrain = () => null) {
   const [gj, story] = await Promise.all([
     fetch("data/grand-junction-proposal.json").then((r) => (r.ok ? r.json() : Promise.reject(Error("Missing Grand Junction data")))),
     fetch("data/grand-junction-story.json").then((r) => (r.ok ? r.json() : Promise.reject(Error("Missing Grand Junction proposals")))),
@@ -127,33 +128,69 @@ export async function walkGrandJunction(scene, water = []) {
 
   // Outside Cambridge the street view has no City map data and shows its bare grass plane. A neutral
   // tone laid over that plane, with the City boundary cut out, keeps Allston and Boston from reading
-  // as open fields. It sits under the City's water, lawns and streets.
-  if (gj.boundary?.length > 2) {
-    const c = line[Math.floor(line.length / 2)], R = 40000;
-    const outer = new T.Shape([new T.Vector2(c[0] - R, c[1] - R), new T.Vector2(c[0] + R, c[1] - R), new T.Vector2(c[0] + R, c[1] + R), new T.Vector2(c[0] - R, c[1] + R)]);
-    outer.holes.push(new T.Path(gj.boundary.map(([x, y]) => new T.Vector2(x, y))));
-    const g = new T.ShapeGeometry(outer);
-    g.rotateX(-Math.PI / 2);
-    const mask = new T.Mesh(g, new T.MeshLambertMaterial({ color: "#d8d4ca" }));
-    // The street view's raised land surface sits at 0.31 ft, outside the city too, so the tone goes just
-    // well above it (closer layers flicker), with the City's water drawn again on top so the river stays blue.
-    mask.position.y = 0.6;
-    mask.receiveShadow = true;
-    group.add(mask);
-    const wet = [];
-    for (const polygon of water)
-      for (const ring of polygon.slice(0, 1)) {
-        const pts = [];
-        for (let i = 0; i < ring.length; i += 2) pts.push(new T.Vector2(ring[i] / 10, ring[i + 1] / 10));
-        if (pts.length > 2) wet.push(new T.Shape(pts));
+  // as open fields. It is a 50 ft grid around the line that follows the terrain (layOutside), so hills
+  // do not cover it; cells that touch the City or the line are left out. The City's water is drawn again on top so
+  // the river stays blue.
+  const outside = (() => {
+    if (!(gj.boundary?.length > 2)) return null;
+    const S = 50, pad = 6000, xs = line.map((p) => p[0]), ys = line.map((p) => p[1]);
+    const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+    const nx = Math.ceil((Math.max(...xs) + pad - x0) / S), ny = Math.ceil((Math.max(...ys) + pad - y0) / S);
+    // Which grid points fall outside the City, by scanning each row across the boundary.
+    const out = new Uint8Array((nx + 1) * (ny + 1)).fill(1), b = gj.boundary;
+    for (let j = 0; j <= ny; j++) {
+      const y = y0 + j * S, cross = [];
+      for (let k = 0, e = b.length - 1; k < b.length; e = k++)
+        if (b[k][1] > y !== b[e][1] > y) cross.push(b[k][0] + ((b[e][0] - b[k][0]) * (y - b[k][1])) / (b[e][1] - b[k][1]));
+      cross.sort((a, c) => a - c);
+      for (let k = 0; k + 1 < cross.length; k += 2)
+        for (let i = Math.max(0, Math.ceil((cross[k] - x0) / S)); i <= Math.min(nx, Math.floor((cross[k + 1] - x0) / S)); i++) out[j * (nx + 1) + i] = 0;
+    }
+    // Leave the ground along the line itself to the trackbed and path: no tone within 50 ft of it.
+    for (let d = 0; d <= L; d += 10) {
+      const [x, y] = along(line, cum, d), r = Math.ceil(50 / S);
+      const ci = Math.round((x - x0) / S), cj = Math.round((y - y0) / S);
+      for (let j = Math.max(0, cj - r - 1); j <= Math.min(ny, cj + r + 1); j++)
+        for (let i = Math.max(0, ci - r - 1); i <= Math.min(nx, ci + r + 1); i++)
+          if (Math.hypot(x0 + i * S - x, y0 + j * S - y) < 50 + S) out[j * (nx + 1) + i] = 0;
+    }
+    const pos = new Float32Array((nx + 1) * (ny + 1) * 3), idx = [];
+    for (let j = 0; j <= ny; j++)
+      for (let i = 0; i <= nx; i++) pos.set([x0 + i * S, 0, -(y0 + j * S)], (j * (nx + 1) + i) * 3);
+    for (let j = 0; j < ny; j++)
+      for (let i = 0; i < nx; i++) {
+        const a = j * (nx + 1) + i, c = a + nx + 1;
+        if (out[a] && out[a + 1] && out[c] && out[c + 1]) idx.push(a, a + 1, c, a + 1, c + 1, c);
       }
-    if (wet.length) {
-      const wg = new T.ShapeGeometry(wet);
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.BufferAttribute(pos, 3));
+    g.setIndex(idx);
+    const mask = new T.Mesh(g, new T.MeshLambertMaterial({ color: "#d8d4ca", side: T.DoubleSide }));
+    mask.receiveShadow = true;
+    mask.frustumCulled = false;
+    group.add(mask);
+    const rivers = [];
+    for (const polygon of water) {
+      const ring = polygon[0], pts = [];
+      for (let i = 0; i < ring.length; i += 2) pts.push(new T.Vector2(ring[i] / 10, ring[i + 1] / 10));
+      if (pts.length < 3) continue;
+      const wg = new T.ShapeGeometry(new T.Shape(pts));
       wg.rotateX(-Math.PI / 2);
       const river = new T.Mesh(wg, new T.MeshLambertMaterial({ color: 0x517f93 }));
-      river.position.y = 0.63;
+      river.userData.at = [ring[0] / 10, ring[1] / 10];
+      rivers.push(river);
       group.add(river);
     }
+    return { mask, rivers };
+  })();
+  // Lift the neutral tone onto the ground, and each redrawn water body to its level, just above the tone.
+  function layOutside() {
+    if (!outside) return;
+    const p = outside.mask.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setY(i, ground(p.getX(i), -p.getZ(i)) + 1.5);
+    p.needsUpdate = true;
+    outside.mask.geometry.computeVertexNormals();
+    for (const r of outside.rivers) r.position.y = ground(...r.userData.at) + 2;
   }
   // The half-mile walkshed around the tracks inside Cambridge, which the 2012 study used to count jobs and
   // residents near the line. Drawn as a stroked path on a canvas and clipped to the City boundary.
@@ -187,15 +224,22 @@ export async function walkGrandJunction(scene, water = []) {
     stroke(2 * (half - 40) * scale, "rgba(255, 216, 87, 0.45)");
     const tex = new T.CanvasTexture(cv);
     tex.colorSpace = T.SRGBColorSpace;
-    const g = new T.PlaneGeometry(x1 - x0, y1 - y0);
+    const g = new T.PlaneGeometry(x1 - x0, y1 - y0, 96, 96);
     g.rotateX(-Math.PI / 2);
+    g.translate((x0 + x1) / 2, 0, -(y0 + y1) / 2);
     const m = new T.Mesh(g, new T.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9, depthWrite: false, fog: false }));
-    m.position.set((x0 + x1) / 2, 0.66, -(y0 + y1) / 2);
     m.renderOrder = 2;
     m.visible = false;
     group.add(m);
     return m;
   })();
+  // Lay the walkshed on the ground, a few feet up so the terrain between lattice points stays under it.
+  function placeWalkshed() {
+    const p = walkshed.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setY(i, ground(p.getX(i), -p.getZ(i)) + 3);
+    p.needsUpdate = true;
+    walkshed.geometry.computeBoundingSphere();
+  }
   // Where the line passes over the City's mapped water (the Charles River), it needs a bridge.
   const spans = [];
   for (let d = 0, open = null; d <= L; d += 5) {
@@ -206,6 +250,48 @@ export async function walkGrandJunction(scene, water = []) {
       open = null;
     }
   }
+
+  // One grade profile for everything on the line (track, platforms, gates, trains, bridge): feet above
+  // the street view's datum at each distance along the centerline. It follows the ground under the
+  // trackbed and beside it, eased over about 200 ft as a railbed would be, and never drops more than a
+  // few inches below the ground. Over the river it runs straight from bank to bank. An estimate from
+  // the terrain grid, not a survey of the railbed.
+  const GSTEP = 20, gn = Math.ceil(L / GSTEP) + 1;
+  let profile = new Float32Array(gn), gradedWith = null, gradedOn = null;
+  const ground = (x, y) => terrain()?.elevationAt(x, y) ?? 0;
+  const grade = (d) => {
+    const u = Math.min(Math.max(d / GSTEP, 0), gn - 1), i = Math.min(Math.floor(u), gn - 2), t = u - i;
+    return profile[i] * (1 - t) + profile[i + 1] * t;
+  };
+  function regrade() {
+    const raw = new Float32Array(gn), side = offsetLine(line, 9), other = offsetLine(line, -9);
+    for (let i = 0; i < gn; i++) {
+      const d = Math.min(L, i * GSTEP);
+      raw[i] = Math.max(ground(...along(line, cum, d)), ground(...along(side, cum, d)), ground(...along(other, cum, d)));
+    }
+    for (const [a, b] of spans) {
+      const i0 = Math.max(0, Math.floor((a - 40) / GSTEP)), i1 = Math.min(gn - 1, Math.ceil((b + 40) / GSTEP));
+      for (let i = i0 + 1; i < i1; i++) raw[i] = raw[i0] + ((raw[i1] - raw[i0]) * (i - i0)) / (i1 - i0);
+    }
+    const ease = (src, r) => src.map((_, i) => {
+      let sum = 0, n = 0;
+      for (let j = Math.max(0, i - r); j <= Math.min(gn - 1, i + r); j++) (sum += src[j]), n++;
+      return sum / n;
+    });
+    let g = ease(raw, 5).map((v, i) => Math.max(v, raw[i]));
+    g = ease(g, 2).map((v, i) => Math.max(v, raw[i] - 0.3));
+    profile = g;
+    const t = terrain();
+    gradedWith = t;
+    gradedOn = !!t?.enabled;
+    placeWalkshed();
+    layOutside();
+  }
+  // Distance along the centerline for a distance along one of the two tracks.
+  const centerAt = (dir, d) => {
+    const cm = dir === "northbound" ? tracks.cumN : tracks.cumS, k = d * (L / cm.at(-1));
+    return dir === "northbound" ? k : L - k;
+  };
 
   const trainMat = new T.MeshLambertMaterial({ vertexColors: true });
   const meshes = {
@@ -261,59 +347,76 @@ export async function walkGrandJunction(scene, water = []) {
     tag.renderOrder = 7;
     return tag;
   }
+  // Free the replaced scenario's buffers, materials and label textures on the GPU.
+  function disposeRail(g) {
+    g.traverse((o) => {
+      o.geometry?.dispose();
+      for (const m of [o.material].flat()) {
+        m?.map?.dispose();
+        m?.dispose();
+      }
+    });
+  }
   function build(p) {
     proposal = p;
     group.remove(rail);
+    disposeRail(rail);
     rail = new T.Group();
     const parts = [], two = p.tracks === 2, half = two ? 7 : 0;
-    parts.push(ribbon(line, cum, 0, L, -half - 6.5, half + 6.5, 0.68, C.ballast));
-    if (p.path) parts.push(ribbon(line, cum, 0, L, half + 14, half + 26, 0.7, C.path));
+    const lift = (z) => (d) => z + grade(d);
+    parts.push(ribbon(line, cum, 0, L, -half - 6.5, half + 6.5, lift(0.68), C.ballast));
+    if (p.path) {
+      // The path beside the tracks keeps to the ground under it where that is higher than the trackbed.
+      const mid = offsetLine(line, half + 20);
+      parts.push(ribbon(line, cum, 0, L, half + 14, half + 26, (d) => Math.max(grade(d), ground(...along(mid, cum, d))) + 0.7, C.path));
+    }
     for (const side of two ? [half, -half] : [0]) {
       const c = offsetLine(line, side);
       for (let d = 2.5; d < L; d += 2.5) {
         const q = along(c, cum, d);
-        parts.push(boxAt(8.5, 0.35, 0.75, C.tie, q[0], 0.86, -q[1], yawAlong(line, cum, d)));
+        parts.push(boxAt(8.5, 0.35, 0.75, C.tie, q[0], 0.86 + grade(d), -q[1], yawAlong(line, cum, d)));
       }
-      for (const r of [2.35, -2.35]) parts.push(ribbon(line, cum, 0, L, side + r - 0.13, side + r + 0.13, 1.2, C.rail));
+      for (const r of [2.35, -2.35]) parts.push(ribbon(line, cum, 0, L, side + r - 0.13, side + r + 0.13, lift(1.2), C.rail));
     }
     for (const st of stationsFor(p)) {
       for (const dir of st.single ? ["northbound"] : ["northbound", "southbound"]) {
         const [a, b] = st[dir], s = dir === "northbound" ? 1 : -1;
         const e0 = half + 5.6, e1 = e0 + 12, h = 1.6;
         const span = (u, w) => [Math.min(s * u, s * w), Math.max(s * u, s * w)];
-        parts.push(ribbon(line, cum, a, b, ...span(e0, e1), h, C.platform));
-        parts.push(ribbon(line, cum, a, b, ...span(e0, e0 + 2), h + 0.03, C.edge));
-        for (const [d0, d1] of [[a - 15, a], [b, b + 15]]) parts.push(ribbon(line, cum, d0, d1, ...span(e0 + 4, e1), h / 2, C.platform));
+        parts.push(ribbon(line, cum, a, b, ...span(e0, e1), lift(h), C.platform));
+        parts.push(ribbon(line, cum, a, b, ...span(e0, e0 + 2), lift(h + 0.03), C.edge));
+        for (const [d0, d1] of [[a - 15, a], [b, b + 15]]) parts.push(ribbon(line, cum, d0, d1, ...span(e0 + 4, e1), lift(h / 2), C.platform));
         const mid = (a + b) / 2, cLen = 120, yaw = yawAlong(line, cum, mid), cl = offsetLine(line, s * (e0 + 7.5));
         for (let d = mid - cLen / 2; d <= mid + cLen / 2 + 0.1; d += 24) {
           const q = along(cl, cum, d);
-          parts.push(boxAt(0.7, 11, 0.7, C.canopy, q[0], h + 5.5, -q[1], yaw));
+          parts.push(boxAt(0.7, 11, 0.7, C.canopy, q[0], h + 5.5 + grade(d), -q[1], yaw));
         }
-        const q = along(cl, cum, mid);
-        parts.push(boxAt(11, 0.8, cLen + 4, C.canopy, q[0], h + 11.4, -q[1], yaw));
+        const q = along(cl, cum, mid), gm = grade(mid);
+        parts.push(boxAt(11, 0.8, cLen + 4, C.canopy, q[0], h + 11.4 + gm, -q[1], yaw));
         const wb = along(offsetLine(line, s * (e1 - 1)), cum, mid);
-        parts.push(boxAt(0.3, 7, 30, C.glass, wb[0], h + 3.5, -wb[1], yaw));
+        parts.push(boxAt(0.3, 7, 30, C.glass, wb[0], h + 3.5 + gm, -wb[1], yaw));
         const bench = along(offsetLine(line, s * (e1 - 3)), cum, mid + 30);
-        parts.push(boxAt(2, 1.6, 8, "#8b6b4f", bench[0], h + 0.8, -bench[1], yaw));
+        parts.push(boxAt(2, 1.6, 8, "#8b6b4f", bench[0], h + 0.8 + grade(mid + 30), -bench[1], yaw));
         const totem = along(offsetLine(line, s * (e0 + 6)), cum, a + 12);
-        parts.push(boxAt(1, 9, 2.5, C.magenta, totem[0], h + 4.5, -totem[1], yaw));
+        parts.push(boxAt(1, 9, 2.5, C.magenta, totem[0], h + 4.5 + grade(a + 12), -totem[1], yaw));
       }
     }
     // A plain steel bridge: a dark deck under the ties, plate girders along both sides and concrete
     // piers. Its form is illustrative, not the real bridge's design.
     for (const [a0, b0] of spans) {
       const a = a0 - 12, b = b0 + 12, w = half + 6.5;
-      parts.push(ribbon(line, cum, a, b, -w, w, 0.66, "#4b4640"));
+      parts.push(ribbon(line, cum, a, b, -w, w, lift(0.66), "#4b4640"));
       for (const s of [w - 0.4, -w + 0.4]) {
         const side = offsetLine(line, s);
         for (let d = a; d < b; d += 8) {
           const q = along(side, cum, d + 4);
-          parts.push(boxAt(0.8, 5.5, 8.3, "#7b4b33", q[0], 2.6, -q[1], yawAlong(line, cum, d + 4)));
+          parts.push(boxAt(0.8, 5.5, 8.3, "#7b4b33", q[0], 2.6 + grade(d + 4), -q[1], yawAlong(line, cum, d + 4)));
         }
       }
       for (let d = a + 40; d < b - 20; d += 95) {
-        const q = along(line, cum, d);
-        parts.push(boxAt(2 * w + 4, 7, 9, "#9a968d", q[0], -3.4, -q[1], yawAlong(line, cum, d)));
+        // Each pier stands from the water (or bank) up to the deck.
+        const q = along(line, cum, d), top = grade(d) + 0.1, foot = Math.min(ground(...q), top - 7) - 2;
+        parts.push(boxAt(2 * w + 4, top - foot, 9, "#9a968d", q[0], (top + foot) / 2, -q[1], yawAlong(line, cum, d)));
       }
     }
     const mesh = new T.Mesh(mergeGeometries(parts), flat);
@@ -323,21 +426,28 @@ export async function walkGrandJunction(scene, water = []) {
     const armMat = new T.MeshLambertMaterial({ color: "#f4f2ec" }), poleMat = new T.MeshLambertMaterial({ color: "#2f3338" });
     const lampMat = new T.MeshBasicMaterial({ color: "#d23b2a" });
     for (const x of gj.crossings) {
+      // Today most crossings have flashers and a bell but no gates (CRA 2024, Table 41). Gates stand at
+      // Cambridge Street, where the FRA crossing inventory counts gate arms, and at the Fort Washington
+      // footpath, which Table 41 lists with pedestrian gates. The study calls for gates at every
+      // crossing once passenger trains run, so every proposal draws them.
+      const gated = p.id !== "today" || x.today?.gate_arms > 0 || /Fort Washington/.test(x.street || "");
       for (const s of [1, -1]) {
         const off = s * (half + 12), post = along(offsetLine(line, off), cum, x.at_ft - s * 24), tip = along(offsetLine(line, off), cum, x.at_ft);
-        const pivot = new T.Group();
-        pivot.position.set(post[0], 5, -post[1]);
+        const gp = grade(x.at_ft - s * 24), pivot = new T.Group();
+        pivot.position.set(post[0], 5 + gp, -post[1]);
         pivot.rotation.order = "YXZ";
         pivot.rotation.y = Math.atan2(tip[0] - post[0], -(tip[1] - post[1]));
-        const arm = new T.Mesh(new T.BoxGeometry(0.6, 0.6, 24), armMat);
-        arm.position.z = 12;
-        pivot.add(arm);
+        if (gated) {
+          const arm = new T.Mesh(new T.BoxGeometry(0.6, 0.6, 24), armMat);
+          arm.position.z = 12;
+          pivot.add(arm);
+        }
         const pole = new T.Mesh(new T.BoxGeometry(1, 10, 1), poleMat);
-        pole.position.set(post[0], 5, -post[1]);
+        pole.position.set(post[0], 5 + gp, -post[1]);
         const lamp = new T.Mesh(new T.SphereGeometry(0.9, 10, 8), lampMat);
-        lamp.position.set(post[0], 9, -post[1]);
+        lamp.position.set(post[0], 9 + gp, -post[1]);
         rail.add(pivot, pole, lamp);
-        gates.push({ at: x.at_ft, pivot, lamp, angle: Math.PI / 2 });
+        gates.push({ at: x.at_ft, pivot, lamp, gated, angle: Math.PI / 2 });
       }
     }
     // Name each station above its platforms, with where it sits underneath (from the study's site notes).
@@ -347,9 +457,10 @@ export async function walkGrandJunction(scene, water = []) {
       const mid = (st.northbound[0] + st.northbound[1]) / 2, [x, y] = along(line, cum, mid), top = 70;
       const sub = (st.site || "").split(/[,(]/)[0].trim();
       const tag = stationTag(st.name, sub);
-      tag.position.set(x, top, -y);
+      const gm = grade(mid);
+      tag.position.set(x, top + gm, -y);
       const stick = new T.Mesh(new T.BoxGeometry(0.8, top - 2, 0.8), lead);
-      stick.position.set(x, top / 2 + 1, -y);
+      stick.position.set(x, top / 2 + 1 + gm, -y);
       stick.renderOrder = 6;
       rail.add(tag, stick);
     }
@@ -359,7 +470,7 @@ export async function walkGrandJunction(scene, water = []) {
     tracks.cumS = measure(tracks.southbound);
   }
 
-  const m4 = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), one = new T.Vector3(1, 1, 1), v = new T.Vector3();
+  const m4 = new T.Matrix4(), q = new T.Quaternion(), pitch = new T.Quaternion(), side = new T.Vector3(1, 0, 0), up = new T.Vector3(0, 1, 0), one = new T.Vector3(1, 1, 1), v = new T.Vector3();
   // Headlights: a glow at the front of each train and a pool of light on the track ahead, shown at night.
   const glowTex = (() => {
     const cv = document.createElement("canvas");
@@ -423,11 +534,12 @@ export async function walkGrandJunction(scene, water = []) {
         tex.needsUpdate = true;
         const sc = 0.95;
         tag.scale.set(w * sc, 76 * sc, 1);
-        tag.position.set(x, top + 22, -y);
+        const g0 = ground(x, y);
+        tag.position.set(x, top + 22 + g0, -y);
         ring.scale.set(r, 1, r);
-        ring.position.set(x, 2, -y);
+        ring.position.set(x, 2 + g0, -y);
         lead.scale.set(1, top - h, 1);
-        lead.position.set(x, (top + h) / 2, -y);
+        lead.position.set(x, (top + h) / 2 + g0, -y);
       },
     };
   })();
@@ -442,19 +554,21 @@ export async function walkGrandJunction(scene, water = []) {
         const f = tr.head - back, r = f - len;
         back += len + 3;
         if (r < 0 || f > cm.at(-1)) return;
-        const A = along(ln, cm, f), B = along(ln, cm, r);
+        const A = along(ln, cm, f), B = along(ln, cm, r), gA = grade(centerAt(tr.dir, f)), gB = grade(centerAt(tr.dir, r));
         const key = tr.kind === "freight" ? (i ? "car" : "loco") : tr.kind === "cr" ? (i ? "coach" : "crloco") : i === lengths.length - 1 && i ? "tail" : "lead";
         const mesh = meshes[key];
         if (n[key] >= mesh.instanceMatrix.count) return;
         if (i === 0 && night && lit < lamps.length) {
           const { glow, pool } = lamps[lit++], dx = A[0] - B[0], dy = A[1] - B[1], dl = Math.hypot(dx, dy) || 1;
-          glow.position.set(A[0] + (dx / dl) * 2, 9, -(A[1] + (dy / dl) * 2));
-          pool.position.set(A[0] + (dx / dl) * 62, 1.4, -(A[1] + (dy / dl) * 62));
+          glow.position.set(A[0] + (dx / dl) * 2, 9 + gA, -(A[1] + (dy / dl) * 2));
+          pool.position.set(A[0] + (dx / dl) * 62, 1.4 + grade(centerAt(tr.dir, f + 62)), -(A[1] + (dy / dl) * 62));
           pool.rotation.y = Math.atan2(dx, dy);
           glow.visible = pool.visible = true;
         }
+        // Turn the car along the track, then tip it to the grade between its two ends.
         q.setFromAxisAngle(up, Math.PI - Math.atan2(A[0] - B[0], A[1] - B[1]));
-        m4.compose(v.set((A[0] + B[0]) / 2, 1.25, -(A[1] + B[1]) / 2), q, one);
+        q.multiply(pitch.setFromAxisAngle(side, -Math.atan2(gA - gB, len)));
+        m4.compose(v.set((A[0] + B[0]) / 2, 1.25 + (gA + gB) / 2, -(A[1] + B[1]) / 2), q, one);
         mesh.setMatrixAt(n[key]++, m4);
       });
       const front = tr.dir === "northbound" ? tr.head : L - tr.head;
@@ -475,7 +589,7 @@ export async function walkGrandJunction(scene, water = []) {
         const ahead = dir === "northbound" ? g.at - front : front - g.at;
         return ahead > 0 && ahead < Math.max(speed, 15) * approach;
       });
-      if (closed) shut++;
+      if (closed && g.gated) shut++;
       const target = closed ? 0 : Math.PI / 2;
       g.angle += Math.sign(target - g.angle) * Math.min(Math.abs(target - g.angle), dt * 2);
       g.pivot.rotation.x = -g.angle;
@@ -491,6 +605,7 @@ export async function walkGrandJunction(scene, water = []) {
   // track, in place of the timetable. Its speed comes from how fast that distance changes.
   let hero = null, heroPrev = null, heroSpeed = 0, heroKind = { kind: "emu", cars: 2 }, heroHidden = false;
   const trainLength = (kind, cars) => (kind === "freight" ? 60 + (cars || 4) * 53 : kind === "cr" ? 67 + (cars || 5) * 87 : (cars || 2) * 88);
+  regrade();
   build(proposals[new URLSearchParams(location.search).get("gjplan")] || proposals["cra-core"]);
   group.visible = false;
   scene.add(group);
@@ -547,7 +662,7 @@ export async function walkGrandJunction(scene, water = []) {
       const cm = tracks.cumN, ln = tracks.northbound, d = Math.max(0, hero + off);
       const a = along(ln, cm, d - 2), b = along(ln, cm, d + 2), p = along(ln, cm, d);
       const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
-      return [p[0] + (dy / l) * lat, h, -(p[1] - (dx / l) * lat)];
+      return [p[0] + (dy / l) * lat, h + grade(centerAt("northbound", d)), -(p[1] - (dx / l) * lat)];
     },
     get heroLength() {
       return trainLength(heroKind.kind, heroKind.cars);
@@ -572,6 +687,12 @@ export async function walkGrandJunction(scene, water = []) {
       return { minute: clock ?? minutesNow(), trains: lastTrains.length, gateMinutes: gateLastHour, proposal: proposal.id, playing, speed };
     },
     update() {
+      // Terrain arrives after the line on a fresh load, and the level view turns it off and on.
+      const t = terrain();
+      if (t !== gradedWith || !!t?.enabled !== gradedOn) {
+        regrade();
+        build(proposal);
+      }
       const now = performance.now(), dt = Math.min(0.1, (now - lastReal) / 1000);
       lastReal = now;
       if (clock == null) clock = minutesNow();

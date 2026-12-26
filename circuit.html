@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#0d2331" />
+    <link rel="icon" href="data:," />
+    <title>Charles Circuit · Open Cambridge</title>
+    <style>
+      @font-face {
+        font-family: Barlow;
+        src: url(home/fonts/BarlowCondensed-SemiBold.ttf);
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Instrument;
+        src: url(home/fonts/InstrumentSans-Medium.ttf);
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      :root {
+        --paper: #fff7df;
+        --gold: #ffd454;
+        --blue: #0b2332;
+        --mint: #82fce6;
+        --edge: clamp(20px, 4vw, 76px);
+        --panel: #0a2030e8;
+      }
+      body {
+        margin: 0;
+        background: #0c2333;
+        color: var(--paper);
+        font:
+          15px Instrument,
+          system-ui,
+          sans-serif;
+        user-select: none;
+        overflow: hidden;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        touch-action: manipulation;
+        cursor: pointer;
+        outline-offset: 4px;
+      }
+      button {
+        border: none;
+        padding: 0;
+        background: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--mint);
+      }
+      button:active {
+        transform: translateY(2px);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #view,
+      #wash,
+      #game {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #view {
+        display: block;
+        touch-action: none;
+      }
+      #wash,
+      #game {
+        pointer-events: none;
+      }
+      #wash {
+        background:
+          linear-gradient(90deg, #061929fb, #0a1d2ee8 20%, #0921339c 30%, #09213300 54%),
+          linear-gradient(0deg, #071b2c69, transparent 39%);
+      }
+      [data-mode="running"] #wash,
+      [data-mode="count"] #wash {
+        background: linear-gradient(0deg, #071b2c61, transparent 22%, transparent 83%, #071b2c3d);
+      }
+      [data-mode="running"].fast #wash {
+        box-shadow: inset 0 0 65px #22dded59;
+      }
+      [data-mode="running"].bump #wash {
+        box-shadow: inset 0 0 80px #ff5738aa;
+      }
+      header {
+        position: fixed;
+        left: var(--edge);
+        right: var(--edge);
+        top: max(4vh, env(safe-area-inset-top));
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #fff7df;
+        white-space: nowrap;
+        text-shadow: 0 1px 5px #091d2b;
+      }
+      #notes {
+        font-size: 13px;
+        margin-left: 8px;
+      }
+      header a:hover {
+        text-decoration: underline;
+      }
+      header button,
+      .glass {
+        background: var(--panel);
+        border: 1px solid #fff2;
+        box-shadow: 0 3px 10px #0310212b;
+        border-radius: 12px;
+      }
+      header button {
+        padding: 11px 15px;
+        min-height: 44px;
+      }
+      header button:hover {
+        background: #1a425a;
+      }
+      #sound {
+        margin-left: auto;
+      }
+      #menu {
+        position: fixed;
+        left: var(--edge);
+        top: 49%;
+        transform: translateY(-50%);
+        width: min(470px, 45vw);
+      }
+      .tag,
+      .small {
+        font-size: 12px;
+        font-weight: bold;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .tag:before {
+        content: "";
+        display: inline-block;
+        width: 38px;
+        height: 19px;
+        transform: skew(-15deg);
+        background: repeating-conic-gradient(var(--paper) 0 25%, transparent 0 50%) 0 0 / 19px 19px;
+      }
+      h1,
+      h2,
+      b,
+      .bar {
+        font-family: Barlow, Impact, sans-serif;
+        font-weight: normal;
+        font-variant-numeric: tabular-nums;
+        margin: 0;
+        line-height: 0.89;
+      }
+      h1,
+      h2 {
+        font-size: min(9.8vw, 16vh, 156px);
+        text-transform: uppercase;
+        letter-spacing: -0.028em;
+        transform: skewX(-8deg);
+        transform-origin: 0 100%;
+        margin: 2.8vh 0;
+      }
+      h1 em,
+      h2 em {
+        color: var(--gold);
+        display: block;
+        font-style: normal;
+      }
+      #intro {
+        font-size: clamp(14px, 1.3vw, 19px);
+        margin: 0 0 3.5vh;
+        line-height: 1.55;
+      }
+      #actions,
+      #distance {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      #distance {
+        margin-bottom: 2vh;
+      }
+      #distance button {
+        border-radius: 30px;
+        padding: 9px 18px;
+        background: #0a2030aa;
+        border: 1px solid #fff5;
+        font-weight: bold;
+      }
+      #distance button[aria-pressed="true"] {
+        border-color: var(--paper);
+        background: var(--paper);
+        color: var(--blue);
+      }
+      #distance .small {
+        margin-right: 5px;
+      }
+      .primary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 45px;
+        border-radius: 11px;
+        background: var(--gold);
+        color: var(--blue);
+        padding: 17px 24px;
+        font:
+          26px/0.95 Barlow,
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        box-shadow: 0 4px 0 #ab701a;
+      }
+      .primary:hover {
+        background: #ffe590;
+      }
+      .primary:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+      .secondary {
+        padding: 15px 20px;
+        border: 1px solid #fff6;
+        background: #12364e;
+        border-radius: 12px;
+      }
+      #best,
+      #split {
+        margin: 20px 0 0;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #help {
+        position: fixed;
+        left: var(--edge);
+        bottom: max(4vh, env(safe-area-inset-bottom));
+        display: flex;
+        gap: 18px;
+        font-size: 14px;
+        align-items: center;
+      }
+      #help span {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      kbd {
+        font:
+          15px Instrument,
+          sans-serif;
+        border: 1px solid #fff7df99;
+        color: var(--paper);
+        border-radius: 5px;
+        background: #091d2bd1;
+        padding: 4px 6px;
+        min-width: 26px;
+        text-align: center;
+      }
+      #mapBox {
+        position: fixed;
+        right: var(--edge);
+        bottom: max(4vh, env(safe-area-inset-bottom));
+        width: min(24vw, 300px, 36vh);
+        padding: 14px 18px 15px;
+        pointer-events: none;
+      }
+      #map {
+        width: 100%;
+        display: block;
+        overflow: visible;
+      }
+      #mapFoot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      #mapFoot b {
+        font-size: 21px;
+      }
+      #hud {
+        display: flex;
+        position: absolute;
+        left: var(--edge);
+        top: 4vh;
+        gap: 5px;
+      }
+      #hud > div {
+        display: grid;
+        gap: 6px;
+        padding: 12px 18px;
+      }
+      #hud b {
+        font-size: 35px;
+        white-space: nowrap;
+      }
+      #hud small {
+        color: #a6c6d3;
+        font-size: 0.6em;
+      }
+      #hud .small,
+      #meter .small {
+        font-size: 10px;
+      }
+      #rank,
+      #number {
+        color: var(--gold);
+      }
+      #meter {
+        position: absolute;
+        right: var(--edge);
+        bottom: 4vh;
+        width: 190px;
+        padding: 14px 19px;
+      }
+      #mph {
+        font-size: 72px;
+        margin-right: 6px;
+      }
+      #speed {
+        height: 5px;
+        background: #fff4;
+        margin: 10px 0 13px;
+      }
+      #energy {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #charge {
+        flex: 1;
+        height: 10px;
+        transform: skew(-12deg);
+        background: #fff3;
+      }
+      #energy i,
+      #speed i {
+        display: block;
+        height: 100%;
+        background: var(--mint);
+        transform-origin: left;
+      }
+      #speed i {
+        background: var(--gold);
+      }
+      #road {
+        position: absolute;
+        top: calc(4vh + 92px);
+        left: var(--edge);
+        padding: 7px 13px;
+        background: #0c2333e3;
+        border-radius: 8px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      #remaining {
+        color: var(--gold);
+      }
+      #turn,
+      #alert {
+        position: absolute;
+        top: 18%;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 9px 18px;
+        background: var(--panel);
+        border-radius: 10px;
+        text-align: center;
+        font:
+          25px Barlow,
+          sans-serif;
+      }
+      #turn.hard {
+        background: #b83820;
+      }
+      #alert {
+        top: 29%;
+        color: var(--gold);
+      }
+      #count {
+        position: absolute;
+        top: 35%;
+        left: 50%;
+        transform: translate(-50%, -50%) skew(-9deg);
+        font:
+          clamp(95px, 13vw, 220px)/1 Barlow,
+          sans-serif;
+        color: var(--gold);
+        text-shadow:
+          0 4px 0 #0b2332,
+          0 3px 34px #061620bc;
+      }
+      #progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 5px;
+        background: #101a2c55;
+      }
+      #progress i {
+        display: block;
+        background: var(--gold);
+        transform-origin: left;
+        height: 100%;
+      }
+      :is([data-mode="running"], [data-mode="count"]) #mapBox {
+        right: auto;
+        left: var(--edge);
+        width: min(195px, 23vw);
+        padding: 12px;
+      }
+      :is([data-mode="running"], [data-mode="count"]) #mapFoot {
+        display: none;
+      }
+      #pad,
+      #touchTip {
+        display: none;
+      }
+      @media (pointer: coarse), (max-width: 850px) {
+        #help {
+          display: none;
+        }
+        #touchTip {
+          display: block;
+          line-height: 1.35;
+          max-width: 290px;
+          font-size: 13px;
+        }
+        #pad {
+          position: fixed;
+          bottom: max(18px, env(safe-area-inset-bottom));
+          left: 18px;
+          right: 18px;
+          display: flex;
+          gap: 9px;
+          touch-action: none;
+        }
+        #pad button {
+          border: 1px solid #fff6;
+          background: #061c2edf;
+          color: var(--paper);
+          height: 67px;
+          min-width: 68px;
+          padding: 0 12px;
+          border-radius: 14px;
+          font:
+            21px Barlow,
+            sans-serif;
+          touch-action: none;
+          -webkit-touch-callout: none;
+        }
+        #pad [data-key="boost"] {
+          margin-left: auto;
+          color: var(--mint);
+        }
+        #pad [data-key="gas"] {
+          background: var(--gold);
+          color: var(--blue);
+        }
+        #pad [data-key].down {
+          background: var(--paper);
+          color: var(--blue);
+        }
+        #meter {
+          bottom: 103px;
+          right: 17px;
+          width: 133px;
+          padding: 10px;
+        }
+        #mph {
+          font-size: 43px;
+        }
+        #speed {
+          margin: 7px 0;
+        }
+        :is([data-mode="running"], [data-mode="count"]) #mapBox {
+          bottom: 104px;
+          left: 17px;
+          width: 133px;
+        }
+      }
+      @media (max-width: 950px), (max-height: 610px) {
+        :root {
+          --edge: 18px;
+        }
+        #hud > div {
+          padding: 9px 11px;
+        }
+        #hud b {
+          font-size: 26px;
+        }
+        #road {
+          top: calc(4vh + 70px);
+          font-size: 13px;
+        }
+        header {
+          gap: 6px;
+        }
+        header button {
+          font-size: 13px;
+          padding: 9px;
+        }
+        #intro {
+          font-size: 14px;
+        }
+        #help {
+          display: none;
+        }
+        #mapBox {
+          padding: 10px;
+        }
+        #mapFoot .small {
+          font-size: 9px;
+        }
+      }
+      @media (max-aspect-ratio: 9/10) {
+        #wash {
+          background: linear-gradient(180deg, #061929fc, #0a1d2ed9 29%, #0921330a 59%, #09213322 76%, #071b2cef);
+        }
+        #menu {
+          width: calc(100% - 36px);
+          top: 13%;
+          transform: none;
+        }
+        h1,
+        h2 {
+          font-size: min(15vw, 8vh);
+          margin: 1.3vh 0 2vh;
+        }
+        h1 em {
+          display: inline;
+        }
+        .tag {
+          font-size: 10px;
+        }
+        #intro {
+          font-size: 14px;
+          margin-bottom: 2vh;
+        }
+        #distance {
+          margin-bottom: 1.5vh;
+        }
+        #distance button {
+          padding: 6px 12px;
+          font-size: 14px;
+        }
+        #best,
+        #split {
+          margin-top: 10px;
+        }
+        .primary {
+          padding: 13px 19px;
+          font-size: 22px;
+        }
+        #touchTip {
+          position: fixed;
+          bottom: 3.5vh;
+          left: 18px;
+          max-width: 50vw;
+        }
+        #mapBox {
+          width: 35vw;
+          right: 16px;
+          bottom: 3vh;
+        }
+        #mapFoot {
+          margin-top: 4px;
+        }
+        #mapFoot b {
+          font-size: 16px;
+        }
+        #mapFoot .small {
+          font-size: 8px;
+        }
+        #pad {
+          left: 8px;
+          right: 8px;
+          gap: 5px;
+        }
+        #pad button {
+          padding: 0;
+          min-width: 0;
+          width: 17vw;
+          font-size: 17px;
+        }
+        #meter {
+          width: 116px;
+        }
+        #charge {
+          height: 7px;
+        }
+        :is([data-mode="running"], [data-mode="count"]) #mapBox {
+          width: 103px;
+        }
+        #hud > div {
+          padding: 9px 8px;
+        }
+        #hud b {
+          font-size: 22px;
+        }
+        #hud .small {
+          font-size: 8px;
+        }
+        #turn {
+          top: 21%;
+          font-size: 20px;
+          white-space: nowrap;
+        }
+        #alert {
+          top: 27%;
+          font-size: 16px;
+        }
+        :is([data-mode="running"], [data-mode="count"]) :is(#sound, #camera) {
+          display: none;
+        }
+        #notes {
+          margin-left: 4px;
+        }
+        #road {
+          top: calc(4vh + 65px);
+        }
+      }
+      @media (max-height: 550px) and (min-aspect-ratio: 9/10) {
+        #menu {
+          top: 56%;
+          width: 49vw;
+        }
+        h1,
+        h2 {
+          font-size: 13vh;
+          margin: 2vh 0;
+        }
+        h1 em {
+          display: inline;
+        }
+        #intro {
+          font-size: 13px;
+          margin: 0 0 2vh;
+        }
+        #distance button,
+        .primary,
+        .secondary {
+          padding: 8px 15px;
+        }
+        #best,
+        #split {
+          margin-top: 8px;
+          font-size: 12px;
+        }
+        #touchTip {
+          display: none;
+        }
+        #mapBox {
+          bottom: 12px;
+        }
+        #mapFoot .small {
+          display: none;
+        }
+        #pad button {
+          height: 53px;
+        }
+        #meter {
+          bottom: 86px;
+          width: 105px;
+          padding: 7px;
+        }
+        #mph {
+          font-size: 33px;
+        }
+        #energy .small,
+        #speed {
+          display: none;
+        }
+        #energy {
+          margin-top: 4px;
+        }
+        :is([data-mode="running"], [data-mode="count"]) #mapBox {
+          width: 96px;
+          bottom: 86px;
+        }
+        #turn {
+          top: 6vh;
+          font-size: 18px;
+        }
+        #hud > div {
+          padding: 7px;
+        }
+        #hud b {
+          font-size: 22px;
+        }
+        #road {
+          top: calc(4vh + 60px);
+        }
+      }
+    </style>
+  </head>
+  <body data-mode="grid">
+    <canvas id="view" aria-label="Three-dimensional closed-course race in Cambridge"></canvas>
+    <div id="wash"></div>
+    <header>
+      <a href="walk.html?light=autumn#street=central" id="back">← Walk Mass Ave</a>
+      <a id="notes" href="walk/CIRCUIT.md" target="_blank" rel="noopener">Sources</a>
+      <button id="sound" aria-pressed="false">Sound off</button>
+      <button id="camera" hidden>Camera</button><button id="pause" hidden>Pause</button>
+    </header>
+    <section id="menu">
+      <div class="tag" id="tag">Open Cambridge · Road race</div>
+      <h1 id="heading">Charles <em>Circuit</em></h1>
+      <p id="intro">Mass Ave to Memorial Drive and back<br />through Fresh Pond and Harvard Square.</p>
+      <div id="distance" aria-label="Number of laps">
+        <span class="small">Race</span><button id="single" aria-pressed="true">1 lap</button
+        ><button id="triple" aria-pressed="false">3 laps</button>
+      </div>
+      <div id="actions">
+        <button id="start" class="primary" disabled>Loading streets</button
+        ><button id="again" class="secondary" hidden>Restart</button>
+      </div>
+      <p id="best" role="status"></p>
+      <p id="touchTip">Hold Go to drive. Steer with the arrows and brake before red turns.</p>
+    </section>
+    <div id="help">
+      <span><kbd>↑</kbd> Gas</span><span><kbd>←</kbd><kbd>→</kbd> Steer</span><span><kbd>↓</kbd> Brake</span
+      ><span><kbd>Space</kbd> Boost</span><span><kbd>C</kbd> Camera</span>
+    </div>
+    <aside id="mapBox" class="glass">
+      <svg id="map" viewBox="0 0 300 222" role="img" aria-label="Map of the Charles Circuit"></svg>
+      <div id="mapFoot"><span class="small">Lap length</span><b id="miles"></b></div>
+    </aside>
+    <div id="game" hidden>
+      <div id="hud">
+        <div class="glass">
+          <span class="small">Place</span><b><span id="rank">4</span><small> / 4</small></b>
+        </div>
+        <div class="glass">
+          <span class="small">Lap</span><b><span id="number">1</span><small id="of"> / 1</small></b>
+        </div>
+        <div class="glass"><span class="small">Time</span><b id="clock">0:00.00</b></div>
+      </div>
+      <div id="road"><span id="street"></span><span id="remaining"></span></div>
+      <div id="turn" hidden></div>
+      <div id="count" aria-live="polite"></div>
+      <div id="alert" hidden></div>
+      <div id="meter" class="glass">
+        <b id="mph">0</b><span class="small">mph</span>
+        <div id="speed"><i></i></div>
+        <div id="energy">
+          <span class="small" id="chargeLabel">Boost</span><span id="charge"><i></i></span>
+        </div>
+      </div>
+      <div id="progress"><i></i></div>
+    </div>
+    <div id="pad" hidden>
+      <button data-key="left" aria-label="Steer left">◀</button
+      ><button data-key="right" aria-label="Steer right">▶</button><button data-key="boost">Boost</button
+      ><button data-key="brake">Brake</button><button data-key="gas">Go</button>
+    </div>
+    <script defer src="walk/circuit.js?v=496363c7aa09"></script>
+  </body>
+</html>

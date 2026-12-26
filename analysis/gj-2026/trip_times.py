@@ -32,7 +32,7 @@ import zipfile
 import pandas as pd
 
 GTFS = (sys.argv[1] if len(sys.argv) > 1 else
-        "/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip")
+        (os.environ.get("MBTA_GTFS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "work-gtfs", "MBTA_GTFS.zip")))
 DATE = "20270112"  # a Tuesday, no calendar exceptions, not a holiday week
 WIN = (7 * 60 + 30, 9 * 60)  # minutes after midnight
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trip_times.json")

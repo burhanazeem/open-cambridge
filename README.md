@@ -4,9 +4,21 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 [**Take the 3D tour**](https://burhanazeem.github.io/open-cambridge/tour/) · [**Walk the city**](https://burhanazeem.github.io/open-cambridge/walk.html) · [**Compare Central Square in 1916 and today**](https://burhanazeem.github.io/open-cambridge/journey/central/?split=50) · [**Explore the map**](https://burhanazeem.github.io/open-cambridge/baseline.html)
 
-Start at the [Stata Center](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) or the [Harvard Square kiosk](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard). [Choose a turn or add another place](walk/PLACES.md).
+Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, shops and stations.
+
+[Walk Mass Ave](walk/MASS-AVE.md) from the Arlington line through Porter, Harvard, Central and MIT to the Harvard Bridge. Other starting points include the [Stata Center](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) and the [Harvard Square kiosk](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard). [Choose a turn or add another place](walk/PLACES.md).
 
 [![Open Cambridge citywide atlas](preview.png)](https://burhanazeem.github.io/open-cambridge/Cambridge.html)
+
+[**Every Lot**](lots/) compares the mapped use and dimensions of every FY2027 parcel with selected November 2026 zoning rules. Try [6 Harrington Road](lots/#F_755629_2969907) and its neighbor [8 Harrington Road](lots/#F_755631_2969872). Read the [methods and limits](lots/README.md) before using the results.
+
+[**Housing permits by year**](housing/) shows City projects and net unit changes since 2016, plus a sample of reported floor areas on new-construction permits. [Sources and method](housing/README.md).
+
+[**Change the time in Walk**](walk/SKY.md) to compare sunlight on the same street in summer and winter. Select Time Machine from the sunlight menu.
+
+[**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
+
+[**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
 
 ## Help get a block right
 
@@ -21,9 +33,13 @@ Buildings, storefronts and street geometry come first. Historic Harvard, the T, 
 
 ## Explore the data
 
+The [street atlas](grid/) divides Cambridge into 256 m cells. Search a street, inspect the records in its cell and open Walk at street level, in X-ray or below ground. Open [Broadway’s underground routes](grid/#4,4~routes) to inspect historical electric, gas and telecom drawings. Try [overhead wires on Grozier Road](grid/#-10,-1~wires) or [Verizon conduit on Vassar Street](grid/#4,8~routes~ducts). The [coverage and methods](grid/README.md) describe where the City has mapped pipes, where it has only indexed plans and how depth estimates work.
+
 This independent volunteer project uses a December 23, 2026 snapshot with 12,920 parcel polygons and 18,234 footprint features. Individual layers have different [source dates](BASELINE.md). An older model can show a building that has since changed.
 
 [Take the full tour](TOUR.md) · [Download parcel data](data/cambridge-parcels-fy2027.csv) · [Layer catalog](layers/catalog.json) · [Try a sample block](https://burhanazeem.github.io/open-cambridge/examples/berkshire/) · [Parcel pilot](START.md)
+
+[Replay traffic at 19 Cambridge intersections](https://burhanazeem.github.io/open-cambridge/central-traffic.html) using a day of City counts. Each 15-minute interval preserves the recorded mix and directions. [See the sources and simulation limits](docs/traffic-counts.md).
 
 ## Try it locally
 
@@ -54,6 +70,7 @@ python3 buildings.py
 python3 atlas.py
 python3 check_streets.py
 python3 walk/check_meshes.py
+python3 envelopes.py
 python3 street_build.py
 python3 walk/check_facades.py
 python3 walk/check_porches.py
@@ -64,7 +81,7 @@ Run `python3 atlas.py --ui-only` after changing the viewer if the intermediate a
 
 To run the street viewer locally, serve the project root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [walk.html](http://127.0.0.1:8000/walk.html). It requires HTTP, WebGL 2 and support for gzip via DecompressionStream. The atlas HTML remains self-contained. Its Street view and Rooftops links use the public site when opened from a local file.
 
-After the first full build, edit the street viewer and run `python3 street_build.py`. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
+After the first full build, edit the street viewer and run `python3 street_build.py`. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. [Zoning envelopes](ZONING.md) have their own source refresh. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
 
 </details>
 

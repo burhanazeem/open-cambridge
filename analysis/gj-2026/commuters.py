@@ -10,6 +10,7 @@ Groups, in this order: lives in Cambridge; Allston-Brighton (Boston tracts 1 to 
   Newburyport/Rockport line station outside Boston, Cambridge and Somerville; within a mile of a Red Line
   station outside Cambridge; everyone else.
 """
+import os
 import csv, gzip, io, json, math, pathlib, urllib.parse, urllib.request, zipfile
 from collections import defaultdict
 from pyproj import Transformer
@@ -18,7 +19,7 @@ from shapely.geometry import Point, Polygon
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parents[1]
 UA = {"User-Agent": "open-data-client/1.0"}
-GTFS = pathlib.Path("/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip")
+GTFS = pathlib.Path(os.environ.get("MBTA_GTFS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "work-gtfs", "MBTA_GTFS.zip"))
 MILE, HALF = 5280.0, 2640.0
 to_ft = Transformer.from_crs(4326, 2249, always_xy=True)
 

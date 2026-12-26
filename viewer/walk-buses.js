@@ -13,10 +13,11 @@
 // - Each bus carries its route number on a yellow badge above the roof, turned to face the viewer.
 // - One schematic bus for every vehicle: 40 ft by 8.5 ft, the common US transit bus length and the
 //   102 inch federal width limit, built from the same boxes as the trains (walk-trains.js
-//   carGeometry). The yellow band is the MBTA's bus color; it is not a photograph or a livery.
+//   carGeometry). With measured terrain it follows the street up and down hills. The yellow band is
+//   the MBTA's bus color; it is not a photograph or a livery.
 import * as T from "three";
 import { fetchLive, vehiclesUrl, distanceToLines, liveSession, staleReport } from "./rail.js";
-import { carGeometry, yawFor } from "./walk-trains.js";
+import { carGeometry, onRoad, yawFor } from "./walk-trains.js";
 
 export const BUS = { cars: 1, length: 40, width: 8.5, body: "#E4E6E3", stripe: "#FFC72C", tall: 1.12 };
 const RANGE = 2600, MAX = 160, STREET_FT = 60, LANE_FT = 6, NEAR_FT = 400, GLIDE_FT_S = 45, JUMP_FT = 800, BADGE_FT = 5, BADGE_Y = 16;
@@ -71,7 +72,7 @@ function samePose(a, b) {
     Math.abs(a.heading - b.heading) < 1e-6;
 }
 
-export async function walkBuses(scene, nav) {
+export async function walkBuses(scene, nav, terrain) {
   const response = await fetch("data/bus-routes.json");
   if (!response.ok) throw Error("Missing bus data");
   const data = await response.json();
@@ -126,7 +127,7 @@ export async function walkBuses(scene, nav) {
   group.visible = false;
   scene.add(group);
 
-  let buses = new Map(), retrieved = 0, error = null, changed = false;
+  let buses = new Map(), retrieved = 0, error = null, changed = false, hills = !!terrain?.enabled;
   const url = vehiclesUrl([...routes.keys()]);
   const feed = liveSession((next, failure) => {
     const reports = new Map();
@@ -144,7 +145,7 @@ export async function walkBuses(scene, nav) {
     if (!error) retrieved = Date.now();
   }, signal => fetchLive(signal, url));
 
-  const m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), one = new T.Vector3(1, 1, 1);
+  const m = new T.Matrix4(), q = new T.Quaternion(), turn = new T.Euler(), v = new T.Vector3(), one = new T.Vector3(1, 1, 1);
   let last = performance.now();
   // Place every reported bus near (x, y). Returns how many are in range.
   function update(x, y) {
@@ -152,6 +153,11 @@ export async function walkBuses(scene, nav) {
     last = now;
     let n = 0;
     changed = false;
+    // Parked buses keep their pose between frames. Place them again when the hills turn on or off.
+    if (hills !== !!terrain?.enabled) {
+      hills = !!terrain?.enabled;
+      mesh.userData.buses.length = 0;
+    }
     const nowMs = Date.now();
     for (const bus of buses.values()) {
       if (n >= MAX) break;
@@ -178,13 +184,13 @@ export async function walkBuses(scene, nav) {
       const previous = mesh.userData.buses[n];
       if (!previous || previous.vehicle.id !== vehicle.id || previous.vehicle.route !== vehicle.route ||
           !samePose(shown, bus.shown)) {
-        const { at, heading } = bus.shown;
-        q.setFromAxisAngle(up, yawFor(heading));
-        m.compose(v.set(at[0], 0, -at[1]), q, one);
+        const { at, heading } = bus.shown, road = onRoad(terrain, at, heading, BUS.length);
+        q.setFromEuler(turn.set(-road.pitch, yawFor(heading), 0, "YXZ"));
+        m.compose(v.set(at[0], road.y, -at[1]), q, one);
         mesh.setMatrixAt(n, m);
         const badge = badgeAt(n);
         badge.material = badgeMaterial(badgeText(route, vehicle));
-        badge.position.set(at[0], BADGE_Y, -at[1]);
+        badge.position.set(at[0], road.y + BADGE_Y, -at[1]);
         badge.visible = true;
         changed = true;
       }

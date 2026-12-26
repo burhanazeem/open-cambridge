@@ -1,0 +1,11 @@
+{
+  "place": "School and church block east of DeWolfe Street, 25–29 Mount Auburn Street (cambridge-2026-12-23, row 16953, building 439-1, primary parcel F_760128_2960474)",
+  "period": "Cambridge 2026 orthophoto",
+  "claim": "The church roof carries a single octagonal tower on its DeWolfe side. Across the narrow yard to the east, a separate flat-roof complex extends to Mount Auburn Street.",
+  "source": "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=759810,2960300,760310,2960800&bboxSR=2249&imageSR=2249&size=700,700&format=jpg&f=image",
+  "credit": "City of Cambridge GIS, Cambridge 2026 aerial imagery",
+  "source_date": "2026",
+  "locator": "North-up EPSG 2249 square export. Tower at left of the pitched nave roof, school roofs at lower right.",
+  "checked": "2026-12-25",
+  "limits": "The view separates the roofs. It supplies neither absolute heights nor a floor count for the east buildings."
+}

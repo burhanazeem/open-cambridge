@@ -1,7 +1,9 @@
 {
   "type": "module",
   "dependencies": {
+    "astronomy-engine": "2.1.19",
     "earcut": "^3.0.2",
+    "earcut-atlas": "npm:earcut@3.3.0",
     "esbuild": "^0.25.12",
     "minisearch": "~7.2.0",
     "three": "^0.180.0"

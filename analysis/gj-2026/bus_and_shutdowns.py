@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "work-bus")
-GTFS_ZIP = "/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip"
+GTFS_ZIP = (os.environ.get("MBTA_GTFS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "work-gtfs", "MBTA_GTFS.zip"))
 UA = "open-data-client/1.0"
 API = "https://dashboard-api.labs.transitmatters.org/api/traveltimes/{d}?from_stop={a}&to_stop={b}"
 

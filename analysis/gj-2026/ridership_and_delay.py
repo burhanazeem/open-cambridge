@@ -35,7 +35,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "work-ridership")
 os.makedirs(WORK, exist_ok=True)
 UA = {"User-Agent": "open-data-client/1.0"}
-GTFS_ZIP = "/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip"
+GTFS_ZIP = (os.environ.get("MBTA_GTFS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "work-gtfs", "MBTA_GTFS.zip"))
 STATIONS = os.path.join(HERE, "stations.json")
 
 
@@ -550,7 +550,7 @@ def part_b():
             "city_bike_counts": BIKE_PAGE,
             "massdot_road_inventory_2024": MDOT.replace("/query", ""),
             "study_tables": "2024 Grand Junction Transit Study, Table 6 (pedestrians, 2019) and Table 17 (vehicles, 2018 and 2019)",
-            "gtfs": GTFS_ZIP + " (MBTA, " + gt["feed"] + ")",
+            "gtfs": os.path.basename(GTFS_ZIP) + " (MBTA, " + gt["feed"] + ")",
             "osm_leg_check": "OpenStreetMap ways near each counter, Overpass API (used once by hand to identify legs)"},
         "study_assumption": "15-minute service each way: 8 gate closures an hour, about 40 s each (30 s approach plus 10 s passage), 2024 study section 5.3",
         "method": [

@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
+    <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
+    <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
+    <script defer src="@@APP@@" fetchpriority="high"></script>
+    <!-- Start the four readCity requests while the viewer downloads. -->
+    <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
+    <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=@@SITES@@" />
+    <link rel="preload" as="fetch" crossorigin href="walk/porches.json.gz" />
+    <link rel="preload" as="fetch" crossorigin href="walk/ancillaries.json.gz" />
     <style>
       * {
         box-sizing: border-box;
@@ -191,42 +199,69 @@
       }
       #lightPicker {
         position: relative;
-        color: var(--ink);
-        height: 42px;
-        padding: 0;
-        border-radius: 21px;
-      }
-      #lightPicker svg {
-        width: 20px;
-        height: 20px;
-        position: absolute;
-        left: 11px;
-        pointer-events: none;
       }
       #light {
-        cursor: pointer;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        font-weight: 600;
-        padding: 0 8px 0 36px;
-        height: 100%;
-        border: none;
-        border-radius: inherit;
+        justify-content: flex-start;
+        gap: 8px;
+        height: 50px;
+        padding: 0 15px 0 11px;
+        border-radius: 14px;
+        background: var(--paper);
+        box-shadow: var(--shade);
       }
-      #light:focus-visible {
-        outline: 3px solid #176e7b;
+      #light svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
       }
-      @media (max-width: 1080px) {
-        #light {
-          width: 42px;
-          appearance: none;
-          padding: 0;
-          color: transparent;
-        }
-        #light option {
-          color: var(--ink);
-        }
+      #lightMenu {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 8px);
+        z-index: 9;
+        display: grid;
+        gap: 0;
+        width: 212px;
+        padding: 8px;
+        max-height: calc(100dvh - 94px);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      #lightMenu button {
+        justify-content: flex-start;
+        gap: 11px;
+        width: 100%;
+        padding: 12px;
+      }
+      #lightMenu button:focus-visible {
+        outline-offset: -3px;
+      }
+      #lightMenu [aria-selected="true"] {
+        background: #b4d3c8;
+      }
+      #lightMenu [aria-selected="true"]:after {
+        content: "✓";
+        margin-left: auto;
+        color: var(--pine);
+      }
+      #lightMenu hr {
+        width: calc(100% - 8px);
+        margin: 5px 4px;
+        border: 0;
+        border-top: 1px solid var(--edge);
+      }
+      /* A small sample of each sky, from the colors in lighting.js. */
+      #lightMenu i {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(var(--high) 20%, var(--low) 85%);
+        box-shadow: inset 0 0 0 1px #26375233;
+      }
+      #lightMenu [data-value="live"] i {
+        background: radial-gradient(circle, var(--pine) 0 2.5px, transparent 3px);
+        box-shadow: inset 0 0 0 1.5px var(--pine);
       }
       #detail {
         position: fixed;
@@ -269,6 +304,46 @@
         text-decoration: underline;
         text-underline-offset: 2px;
       }
+      #estimateNote {
+        position: fixed;
+        z-index: 1;
+        top: 84px;
+        left: 346px;
+        right: 18px;
+        margin: 0 auto;
+        max-width: 390px;
+        padding: 8px 13px;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 12px;
+        box-shadow: var(--shade);
+        text-align: center;
+        font-size: 13px;
+        text-wrap: balance;
+        pointer-events: none;
+      }
+      #envelope { margin: 10px 0 14px; overflow-wrap: anywhere; }
+      #envelope .pine { width: 100%; white-space: normal; }
+      #envelope p { font-size: 13px; line-height: 1.42; margin: 7px 0 0; }
+      #envelope small { display: block; margin-top: 8px; }
+      #envelope small a { display: inline; padding: 0; color: var(--pine); font-size: 12px; white-space: normal; text-decoration: underline; text-underline-offset: 2px; }
+      .lotTools { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; }
+      .lotTools a { font-size: 13px; padding: 6px 0; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+      #envelope details, .extraHeight { display:block; margin:8px 0; padding:8px; border-radius:8px; background:#eef3ed; font-size:13px; }
+      #siteChecks a, #envelope .scenario a { display:block; margin-top:6px; font-size:13px; color:var(--pine); text-decoration:underline; }
+      #envelope summary { font-weight:600; cursor:pointer; height:auto; padding:6px; border-radius:6px; box-shadow:none; }
+      #envelope .scenarioRow { display:grid; grid-template-columns:103px 1fr 48px; gap:5px; align-items:center; margin-top:8px; font-size:12px; }
+      .scenarioRow i { display:block; height:9px; border-radius:4px; }
+      #envelope .proposal { display:grid; align-items:end; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0; }
+      #envelope .proposal input { display:block; width:100%; scroll-margin-bottom:5em; min-width:0; padding:5px; font-size:16px; }
+      #envelope .proposal label { min-width:0; }
+      #envelope .scenario output { display:block; line-height:1.4; }
+      #envelope .extraHeight input { width:auto; vertical-align:middle; accent-color:var(--pine); }
+      .envelopeModes { display: flex; align-items: center; border: 1px solid var(--edge); border-radius: 11px; }
+      .envelopeModes button { flex: auto; padding: 10px 5px; font-size: 13px; white-space: normal; }
+      .envelopeModes span { padding-left: 10px; font-size: 13px; }
+      .envelopeKey i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; background: #2a8a98; }
+      .envelopeKey #conditionalKey i { margin-left: 9px; background: #f0a63c; }
       button.addressLink, button.addressLink:hover { all: unset; cursor: pointer; font-size: 12px; opacity: .75; text-decoration: underline dotted; text-underline-offset: 3px; }
       button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
       #addressTip { position: fixed; inset: auto; margin: 0; padding: 8px 11px; border: 0; border-radius: 8px; background: #263752; color: white; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; box-shadow: 0 4px 16px #0004; }
@@ -792,20 +867,22 @@
       #level {position:static;transform:none;margin-left:auto}
       #toolbar {margin-left:0}
       [data-place] #toolbar {margin-left:auto}
-      #lightPicker {height:50px;border-radius:14px}
-      #lightPicker:after,summary:after {
+      #light:after,summary:after {
         content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;
         transform:translateY(-2px) rotate(45deg);pointer-events:none
       }
-      #lightPicker:after {position:absolute;right:15px}
-      #light {appearance:none;color:var(--ink);width:151px;padding:0 26px 0 38px}
+      #light {width:151px}
+      #light:after {flex:none;margin-left:auto}
       details {position:relative}
       summary {cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
         background:var(--paper);box-shadow:var(--shade);list-style:none;
         font-weight:600;padding:0 16px;border-radius:14px;height:50px}
       summary::-webkit-details-marker {display:none}
       summary:focus-visible {outline:3px solid var(--warm)}
-      details[open] summary:after {transform:translateY(2px) rotate(225deg)}
+      details[open] summary:after,#light[aria-expanded=true]:after {transform:translateY(2px) rotate(225deg)}
+      #light:focus-visible {outline:3px solid var(--warm)}
+      #light:hover {background:var(--pine);color:white}
+      #light[aria-expanded=true] {background:var(--ink);color:var(--paper)}
       #views summary,details[open] summary {background:var(--ink);color:var(--paper)}
       #views summary:hover,summary:hover {background:var(--pine);color:white}
       #destinations,#placeOptions {position:absolute;top:calc(100% + 8px);display:grid;gap:0;
@@ -815,6 +892,8 @@
       #places button[aria-pressed=true] {background:#b4d3c8}
       #places button[aria-pressed=true]:after {content:"✓"}
       #destinations a {color:var(--pine);white-space:normal}
+      #avenueStops,#districtStops {width:100%;min-width:0;font:inherit;font-size:14px;color:var(--pine);
+        border:1px solid var(--edge);border-radius:9px;background:var(--paper);padding:10px;margin:0 0 6px}
       #trafficGame {margin-top:6px;border-top:1px solid var(--edge);border-radius:0 0 9px 9px}
       #placeOptions {right:0;padding:16px}
       #placeOptions,#citySettings,#sceneSettings {gap:13px}
@@ -822,15 +901,33 @@
       #placeOptions label {display:flex;align-items:center;gap:8px;cursor:pointer}
       #placeOptions select {font:inherit;color:inherit;padding:6px;border-radius:6px;background:var(--paper)}
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
+      #stopSignNote {display:block;margin:3px 0 0 25px;font-size:12px;line-height:1.35;color:#475566}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
+      #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
+      #squareBar[hidden] {display:none}
+      #squareBar button[aria-pressed="true"] {background:var(--pine);color:#fff}
+      #squareBar small {font-size:13px;padding:2px 10px 5px;line-height:1.35;flex-basis:100%;text-align:center}
+      #squareBar small a {display:inline;padding:0;font-size:inherit;text-decoration:underline}
       #localName,#vicinity {padding:0 12px;font-weight:600}
       #openSpot {background:var(--warm)}
+      #riverControls {display:flex;gap:5px;align-items:center;padding:0 4px}
+      #riverControls select {font:inherit;font-weight:600;color:var(--ink);background:transparent;
+        border:none;padding:8px 2px;cursor:pointer;max-width:125px}
+      #riverControls a {font-size:13px;padding:7px;color:var(--pine)}
+      #riverCompare {background:var(--warm)}
+      #riverControls button {font-size:14px;padding:10px}
+      @media(max-width:660px){#riverControls select,#riverControls button{font-size:12px}
+        #riverControls {gap:2px} #riverControls a{font-size:12px;padding:6px}}
+      #course {margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#10292c}
+      #course iframe {display:block;width:100%;height:100%;border:0}
+      #course > button {position:absolute;top:max(16px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));border-radius:24px;padding:12px 18px;background:#fffdf4;color:#10292c}
+      #course::backdrop {background:#10292c}
       [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig),
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
       body:has(#results:not(:empty)) :is(#placeBar,#localBar),
-      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar,#bikeRig) {display:none}
+      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar,#squareBar,#bikeRig) {display:none}
       #notice {top:auto;bottom:155px;pointer-events:none}
       #nav,#junction,#map {bottom:20px}
       @media(min-width:1200px){
@@ -841,9 +938,7 @@
         #toolbar {gap:6px}
         #searchbox {width:clamp(190px,22vw,245px)}
         header button,#style button,#level button,summary {font-size:13px;padding-inline:9px}
-        #light {width:139px;padding-left:32px;font-size:13px}
-        #lightPicker svg {left:8px}
-        #lightPicker:after {right:11px}
+        #light {width:139px;padding:0 11px 0 8px;font-size:13px}
       }
       @media(min-width:791px) and (max-width:1000px){
         #style {position:absolute;right:0;top:60px}
@@ -861,9 +956,9 @@
         #destinations,#placeOptions,#results {position:fixed;top:61px;right:10px;left:auto;z-index:9;max-height:calc(100dvh - 80px)}
         #results {left:10px;max-height:55dvh}
         #level {order:3;margin-left:0}
-        #lightPicker {order:4;height:42px}
-        #light {font-size:13px;width:147px;padding-left:34px}
-        #lightPicker svg {left:9px}
+        #lightPicker {order:4}
+        #light {height:42px;width:147px;padding:0 13px 0 9px;font-size:13px}
+        #lightMenu {left:auto;right:0;max-height:calc(100dvh - 122px)}
         #style {background:#dfe9db;box-shadow:none}
         #style button {flex:1}
         #placeBar {top:113px}
@@ -873,7 +968,23 @@
         #map,#junction {bottom:83px}
         #nav {bottom:14px}
         #notice {bottom:200px}
+        #squareBar {bottom:auto;top:164px}
         #detail {max-height:calc(100dvh - 202px)}
+        #estimateNote {top:111px;left:10px;right:10px;padding:6px 9px;font-size:12px}
+        #detail:has(.envelopeModes) {top:auto;bottom:calc(76px + env(safe-area-inset-bottom));max-height:34dvh;padding:9px 14px;width:calc(100% - 20px)}
+        #detail:has(.envelopeModes) h2 {font-size:24px;margin:3px 0 6px}
+        body:has(#detail:not([hidden]) .envelopeModes) :is(#junction,#map) {display:none}
+      }
+      @media(min-width:791px) and (max-width:1000px) {
+        #estimateNote {right:220px;left:330px}
+      }
+      @media(max-height:530px) and (min-width:600px) {
+        #detail:has(.envelopeModes) {top:112px;bottom:auto;max-height:calc(100dvh - 185px);width:265px}
+        #estimateNote {left:287px;top:112px}
+        body:has(#detail:not([hidden]) .envelopeModes) #map {display:none}
+      }
+      @media(max-width:350px) {
+        body:has(#detail:not([hidden]) .envelopeModes) #nav #faster {display:none}
       }
       @media(max-width:390px){
         #views summary svg {display:none}
@@ -897,7 +1008,85 @@
         #views summary svg{display:block;width:14px}
       }
       #scene.film { filter: url("#filmCurve"); }
-      #light:has(option[value="live"]:checked) {width:177px}
+      #lightPicker[data-value=live] #light {width:177px}
+      #lightPicker[data-value=time] #light {width:164px}
+      #timeMachine {
+        position:absolute;right:0;top:calc(100% + 12px);display:block;width:min(348px,100%);
+        font-size:13px;padding:10px 14px 12px;overflow:auto;overscroll-behavior:contain;
+        max-height:calc(100dvh - 172px);font-variant-numeric:tabular-nums
+      }
+      header:has(details[open],#light[aria-expanded=true],#results:not(:empty)) #timeMachine {display:none}
+      #timeMachine button {padding:6px 9px;font-size:13px;min-height:32px}
+      #timeMachine :is(.skyHead,.skyInputs,.skyActions,.skyBodies) {display:flex;align-items:center;gap:8px}
+      #timeMachine .skyHead {justify-content:space-between;margin:-2px -4px 0}
+      #timeMachine #skyFold {font-weight:700;padding-inline:5px}
+      #skyFold:before {content:"";width:6px;height:6px;border:solid currentColor;
+        border-width:0 2px 2px 0;transform:translateY(2px) rotate(225deg);margin-right:3px}
+      #skyFold[aria-expanded=false]:before {transform:translateY(-2px) rotate(45deg)}
+      #skyFold[aria-expanded=false] .skyTitle,#skyFold[aria-expanded=true] #skySummary {display:none}
+      #timeMachine:has(#skyFields[hidden]) {padding-block:6px;width:max-content;max-width:100%}
+      #skyFold #skySummary {white-space:normal}
+      #skyZone,#skyCopy,#skyRepeat,#skyLive {color:var(--pine)}
+      #timeMachine .skyInputs {margin:5px 0 6px}
+      #timeMachine :is(select,input:not([type=range])) {
+        color:var(--ink);font:inherit;font-weight:600;border:1px solid #26375232;border-radius:8px;
+        min-width:0;flex:1;padding:7px;background:#fffaf1;min-height:36px
+      }
+      #skyError {color:#9b362c;margin:4px 0}
+      #timeMachine input[aria-invalid=true] {border-color:#9b362c}
+      #timeMachine #skyRestore {text-decoration:underline;color:var(--pine)}
+      #timeMachine :is(#skyCopy,#skyPlay,#skyRail):disabled {cursor:default;opacity:.6}
+      #skyRail {width:100%;margin:0;height:28px;appearance:none;background:transparent;cursor:ew-resize;display:block}
+      #skyRail::-webkit-slider-runnable-track {height:9px;border-radius:8px;background:var(--rail)}
+      #skyRail::-moz-range-track {height:9px;border-radius:8px;background:var(--rail)}
+      #skyRail::-webkit-slider-thumb {appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-4px;
+        border:3px solid white;background:var(--pine);box-shadow:0 1px 5px #142c2180}
+      #skyRail::-moz-range-thumb {width:12px;height:12px;border-radius:50%;border:3px solid white;background:var(--pine)}
+      #timeMachine .skyActions {margin:5px 0 10px}
+      #timeMachine #skyPlay {min-width:78px;background:var(--pine);color:white;min-height:36px}
+      #timeMachine #skyPlay:hover {background:var(--ink)}
+      #timeMachine #skySpeed {max-width:110px}
+      #timeMachine #skyLive {margin-left:auto}
+      #timeMachine .skyBodies {border-top:1px solid #26375221;padding-top:7px;justify-content:space-between;gap:0}
+      #timeMachine .skyBodies button {font-size:12px;padding:5px;gap:5px;background:#ebe6d9}
+      #timeMachine .skyBodies button:not(:disabled):hover {background:#dceae3}
+      #timeMachine .skyBodies button:disabled {cursor:default;opacity:.68;background:none}
+      .skyBodies svg {width:16px;height:16px;flex:none}
+      #skyLit {border-left:1px solid #26375233;padding-left:5px;font-weight:500}
+      #timeMachine small {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+        font-size:11.5px;color:#516176;margin-top:5px}
+      #timeMachine #skyAbout,#skyNotes a {padding:0;min-height:0;font-size:inherit;color:var(--pine);text-decoration:underline}
+      #skyNotes {margin:6px 0 0;font-size:12px}
+      #skyNotes a {display:inline}
+      @media(min-width:791px) and (max-width:1000px) {
+        #timeMachine {top:118px;max-height:calc(100dvh - 215px)}
+      }
+      @media(max-width:1120px) {
+        #lightPicker[data-value=time] #light {width:150px}
+        body:has(#timeMachine:not([hidden])) #placeBar {left:12px;transform:none}
+      }
+      @media(max-width:790px) {
+        #timeMachine {top:calc(100% + 9px);max-height:calc(100dvh - 196px);padding-inline:11px}
+        body:has(#timeMachine:not([hidden])) #placeBar {top:166px;left:50%;transform:translateX(-50%)}
+        body:has(#detail:not([hidden]),#turns:not([hidden])) #timeMachine {display:none}
+      }
+      @media(max-width:790px) and (min-height:531px) {
+        /* Leave the upper half of the street open when scrubbing on a phone. */
+        #timeMachine:has(#skyFields:not([hidden])) {
+          position:fixed;top:auto;right:50%;transform:translateX(50%);bottom:84px;width:min(348px,100vw - 20px)
+        }
+        body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])) #placeBar {top:112px}
+        body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])):not(:has(#detail:not([hidden]),#turns:not([hidden])))
+          :is(#map,#junction,#squareBar) {visibility:hidden}
+      }
+      @media(max-width:790px) and (max-height:530px) {
+        body:has(#timeMachine:not([hidden])) #placeBar {display:none}
+      }
+      @media(max-width:370px) {
+        #timeMachine .skyInputs,#timeMachine .skyActions {gap:4px}
+        #timeMachine :is(select,input:not([type=range])) {padding-inline:3px;font-size:12px}
+        #timeMachine .skyBodies button {font-size:11.5px;padding-inline:3px;gap:3px}
+      }
       #liveWeather {
         position:absolute;
         right:0;
@@ -913,12 +1102,13 @@
         text-wrap:balance;
       }
       #liveWeather strong {color:var(--pine)}
-      header:has(details[open],#results:not(:empty)) #liveWeather {display:none}
+      header:has(details[open],#light[aria-expanded=true],#results:not(:empty)) #liveWeather {display:none}
       @media (max-height:530px) {
         body:has(#turns:not([hidden]),#turnPlan:not([hidden])) #liveWeather {display:none}
+        #lightMenu button {padding-block:9px}
       }
       @media(max-width:1120px){
-        #light:has(option[value="live"]:checked) {width:161px}
+        #lightPicker[data-value=live] #light {width:161px}
       }
       @media(min-width:791px) and (max-width:1000px){
         #liveWeather {top:118px}
@@ -988,6 +1178,104 @@
       body.embed #nav, body.embed #junction, body.embed #detail, body.embed #notice, body.embed #crosshair,
       body.embed #bikeRig { display: none !important; }
     </style>
+    <style>
+      #underStreet {background:var(--pine);color:white}
+      #underStreet[aria-pressed=true] {background:var(--ink)}
+      :is(#utilityPanel,#networkPanel),:is(#pipeRecord,#networkRecord){position:fixed;z-index:3;color:#ebf3f6;background:#102633f5;
+        border:1px solid #d4eeee33;box-shadow:0 7px 25px #071d3133;border-radius:15px;
+        font:500 14px/1.32 Instrument,system-ui,sans-serif;width:256px;padding:12px 13px;left:20px;top:86px;
+        max-height:calc(100dvh - 170px);overflow:auto;overscroll-behavior:contain}
+      :is(#utilityPanel,#networkPanel) button,:is(#pipeRecord,#networkRecord) button{border-radius:7px;font:600 13px/1.2 Instrument,system-ui,sans-serif;padding:7px 6px}
+      .cutHeading,.cutSlider{display:flex;align-items:center;justify-content:space-between}
+      :is(#utilityPanel,#networkPanel) :is(#cutFold,#networkFold) {padding:1px;font:600 23px/1.1 Barlow,sans-serif}
+      :is(#cutFold,#networkFold):after {display:inline-block;content:"";border:solid #a9c3cf;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);
+        width:6px;height:6px;position:relative;bottom:2px;margin-left:3px}
+      :is(#cutFold,#networkFold)[aria-expanded=true]:after{transform:rotate(225deg);bottom:-2px}
+      :is(#utilityPanel,#networkPanel) :is(#cutClose,#networkClose),:is(#pipeRecord,#networkRecord) :is(#pipeClose,#networkDismiss){padding:2px 6px;color:#cbdde3;font-size:20px}
+      :is(#utilityPanel,#networkPanel) button:hover,:is(#pipeRecord,#networkRecord) button:hover{background:#365564}
+      :is(#cutTabs,#networkTabs,#networkScope){display:grid;grid-template-columns:1fr 1fr 1.4fr;border-radius:9px;background:#061c28;padding:3px;margin-top:10px}
+      :is(#cutTabs,#networkTabs,#networkScope) button[aria-pressed=true]{background:#ebf4ed;color:#13343c}
+      :is(#lineButtons,#networkFilters) {display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:9px 0}
+      :is(#lineButtons,#networkFilters) button {justify-content:flex-start;background:#29424e;color:#fff;border:1px solid #ffffff0f}
+      :is(#utilityPanel,#networkPanel) #showNetworks{font-size:12px;color:#bce6e1;margin-left:auto;margin-right:5px}
+      :is(#lineButtons,#networkFilters) [data-line]:last-child:nth-child(odd){grid-column:1/-1}
+      :is(#lineButtons,#networkFilters) button{gap:5px;white-space:nowrap}
+      :is(#utilityPanel,#networkPanel) :is(#lineButtons,#networkFilters) button:hover{background:#385a68}
+      @media(max-height:690px){body[data-subsurface=underground]:has(:is(#cutFold,#networkFold)[aria-expanded=true]) #map{display:none}}
+      @media(max-height:770px){body[data-subsurface=below]:has(:is(#cutFold,#networkFold)[aria-expanded=true]) #map{display:none}}
+      :is(#lineButtons,#networkFilters) button:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hue)}
+      :is(#lineButtons,#networkFilters) button[aria-pressed=false]{background:transparent;color:#a8bcc3;text-decoration:line-through}
+      :is(#lineButtons,#networkFilters) button[aria-pressed=false]:before{background:transparent;box-shadow:inset 0 0 0 1px var(--hue)}
+      .cutSlider{flex-wrap:wrap;font-size:13px;gap:3px;margin-top:7px}
+      .cutSlider input{width:100%;margin:2px 0;accent-color:#77dccb;cursor:pointer}
+      .cutSlider output{color:#bce6e1;font-variant-numeric:tabular-nums}
+      :is(#utilityPanel,#networkPanel) p,:is(#pipeRecord,#networkRecord) p {color:#c5d4da;margin:10px 0 0;font-size:12.5px}
+      :is(#pipeRecord,#networkRecord){top:auto;bottom:86px;left:auto;right:20px;width:min(324px,93vw);border-top:3px solid var(--hue)}
+      :is(#pipeRecord,#networkRecord) button{float:right}
+      :is(#pipeRecord,#networkRecord) strong {display:block;color:var(--hue);font-size:16px;margin:3px 0}
+      :is(#pipeRecord,#networkRecord) a{color:#f6ebc7;font-size:13px;padding:10px 0 0;white-space:normal;text-decoration:underline}
+      :is(#pipeRecord,#networkRecord) a+a{margin-left:8px}
+      #stationLabels span {position:fixed;transform:translate(-50%,-50%);color:#ecf8f7;font-size:13px;
+        text-shadow:0 1px 5px #06111b,0 0 7px #06111b;pointer-events:none;font-weight:600}
+      .strolling :is(#utilityPanel,#networkPanel){top:16px}
+      body[data-subsurface=block] #stationLabels span{border-radius:4px;padding:2px 5px;background:#0f2635da}
+      body[data-subsurface=block] :is(#mini,#map,#junction),body:has(#detail:not([hidden])) :is(#pipeRecord,#networkRecord),
+      body:has(#views[open],#placeSettings[open],#light[aria-expanded=true],#results:not(:empty),#turns:not([hidden])) :is(#utilityPanel,#networkPanel,#pipeRecord,#networkRecord){display:none}
+      @media(max-width:1040px){
+        :is(#utilityPanel,#networkPanel){top:145px;left:12px}
+        :is(#pipeRecord,#networkRecord){bottom:129px;right:11px}
+      }
+      @media(max-width:760px){
+        #riverControls {max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+        #riverControls button,#riverControls a {padding:9px 5px;font-size:11.5px}
+        #riverControls select {max-width:94px;font-size:12px}
+        :is(#utilityPanel,#networkPanel){top:164px;padding:8px 10px;max-height:calc(100dvh - 298px);width:232px;left:10px}
+        :is(#utilityPanel,#networkPanel) :is(#cutFold,#networkFold){font-size:19px}
+        :is(#cutTabs,#networkTabs,#networkScope){margin-top:5px}
+        :is(#utilityPanel,#networkPanel) button {padding:6px 5px;font-size:12px}
+        :is(#lineButtons,#networkFilters) {margin:8px 0;gap:5px}
+        :is(#utilityPanel,#networkPanel) p{margin-top:5px;font-size:11.5px}
+        :is(#pipeRecord,#networkRecord) {right:10px;max-height:35dvh;bottom:126px}
+        body:has(:is(#pipeRecord,#networkRecord):not([hidden])) :is(#utilityFields,#networkFields){display:none}
+        body:has(#liveWeather:not([hidden])) :is(#utilityPanel,#networkPanel){top:207px}
+        #stationLabels span {font-size:11px}
+      }
+      @media(max-height:590px){:is(#utilityPanel,#networkPanel){top:79px;max-height:calc(100dvh - 146px)}:is(#pipeRecord,#networkRecord){bottom:65px;max-height:55dvh}}
+      @media(max-width:365px){#riverControls a{display:none}}
+      #quickRace {display:inline-flex;align-items:center;gap:6px;padding:10px 13px;background:var(--warm);color:var(--ink);
+        border-radius:10px;text-decoration:none;box-shadow:var(--shade);font-weight:700;pointer-events:auto}
+      #quickRace:hover { background:var(--paper) }
+      @media(max-width:1210px){#quickRace {display:none}}
+          #networkPanel a,#networkRecord a{display:block;margin-top:9px;color:#a8e8df;font-size:13px}
+      #networkPanel #networkTabs{grid-template-columns:1fr 1fr 1fr}
+      #networkPanel #networkFilters button{white-space:normal}
+      #networkPanel #networkScope{grid-template-columns:1fr 1fr .55fr}
+      #networkPanel #networkScope button{font-size:12px}
+      #networkPanel #networkLegend{color:#ffe1a7;font:12px/1.35 Instrument,system-ui,sans-serif;margin:6px 0}
+      #networkPanel #networkLegend label{display:flex;gap:6px;align-items:center;color:white;font-weight:600;margin:8px 0;cursor:pointer}
+      #networkSubset{width:100%;display:grid;grid-template-columns:1fr 1.3fr 1fr;margin:4px 0;background:#061c28;border-radius:9px;padding:3px}
+      #networkPanel #networkSubset button{font-size:12px}
+      #networkSubset button[aria-pressed=true]{background:#ebf4ed;color:#13343c}
+      #networkPanel #networkFields .aerial{display:flex;align-items:center;gap:6px;color:#edf6f6;font-size:13px;margin-top:9px;cursor:pointer}
+      #networkPanel #wireStatus{font-size:12px;margin:3px 0 0 21px}
+      #networkPanel #networkLegend [hidden]{display:none}
+      #networkPanel :is(#networkInferred,#networkWire){width:15px;height:15px;margin:0;accent-color:#a8e8df}
+      @media(max-height:810px),(max-width:760px){
+        #networkPanel #networkFields p{font-size:11.5px;margin-top:5px;line-height:1.25}
+        #networkPanel #networkFields .aerial,#networkPanel #networkStatus{margin-top:5px}
+        #networkPanel #networkLegend label,#networkPanel #networkFilters{margin:5px 0}
+        #networkPanel :is(#networkTabs,#networkScope){margin-top:5px}
+        #networkPanel :is(#networkTabs,#networkScope,#networkFilters,#networkSubset) button{padding:5px 4px}
+        #networkPanel .cutSlider{margin-top:4px}
+      }
+      #networkRecord a,#networkRecord p{overflow-wrap:anywhere}
+      #networkRecord strong{display:block;max-width:92%;font-size:16px}
+      #layerLinks{display:flex;align-items:center;gap:15px}
+      #layerLinks button{background:var(--pine);color:white;padding:7px 12px}
+      #layerLinks a{color:inherit;font-size:14px}
+      body:has(#networkPanel:not([hidden])) #underStreet{display:none}
+      @media(max-height:960px),(max-width:740px){body:has(#networkPanel:not([hidden]) #networkFold[aria-expanded=true]) #map{display:none}}
+      </style>
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1015,6 +1303,8 @@
     <div id="crosshair" aria-hidden="true" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
+    <p id="estimateNote" role="status" hidden><strong>Housing estimate using height and setbacks.</strong>
+      Open space, overlays and permits can change what fits.</p>
     <header>
       <div class="card" id="searchbox">
         <a id="atlas" href="Cambridge.html" title="Open the parcel atlas">← Atlas</a
@@ -1030,30 +1320,49 @@
       <details id="views">
         <summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Views</summary>
         <nav id="destinations" class="card" aria-label="Walk Cambridge destinations">
+          <a href="?light=autumn#street=central" id="massAve">Walk Mass Ave <span>→</span></a>
+          <select id="avenueStops" aria-label="Jump to a stop on Mass Ave">
+            <option value="" disabled selected>Mass Ave stops · 4.51 mi</option>
+          </select>
+          <select id="districtStops" aria-label="Tour squares and campuses">
+            <option value="" disabled selected>Architecture tour</option>
+          </select>
+          <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
           <div id="places"></div>
+          <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
+          <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
         </nav>
       </details>
+      <a href="circuit.html" id="quickRace" title="Race the Charles Circuit from Mass Ave" aria-label="Race the Charles Circuit from Mass Ave">
+        <svg viewBox="0 0 21 20" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M2 2h2v16H2zM5 2h5v4H5zm5 4h5v4h-5zm5-4h5v4h-5zM5 10h5v4H5zm10 0h5v4h-5z"/></svg>Race</a>
       <div class="card" id="level">
         <button id="street" class="on">Street</button><button id="roof">Rooftops</button>
       </div>
       <div id="toolbar">
-        <label class="card" id="lightPicker" title="Illustrated light only. Shadows are approximate.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" fill="#f6d691"/>
-            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
-          </svg>
-          <select id="light" aria-label="Illustrative sunlight">
-            <option value="morning">Morning</option>
-            <option value="springAfterRain" selected>Spring mist</option>
-            <option value="day">Daylight</option>
-            <option value="golden">Golden hour</option>
-            <option value="blueHourEmber">Blue hour</option>
-            <option value="rain">After rain</option>
-            <option value="live">Live Cambridge</option>
-          </select>
-        </label>
+        <div id="lightPicker" data-value="springAfterRain">
+          <button type="button" id="light" aria-haspopup="listbox" aria-expanded="false" aria-controls="lightMenu"
+            aria-label="Illustrative sunlight: Spring mist" title="Illustrated light only. Shadows are approximate.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="#f6d691"/>
+              <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
+            </svg>
+            <span data-sky-label>Spring mist</span>
+          </button>
+          <div id="lightMenu" class="card" role="listbox" aria-label="Illustrative sunlight" hidden>
+            <button type="button" role="option" tabindex="-1" data-value="morning" aria-selected="false"><i aria-hidden="true" style="--high:#518bc0;--low:#ffecce"></i>Morning</button>
+            <button type="button" role="option" tabindex="-1" data-value="springAfterRain" aria-selected="true"><i aria-hidden="true" style="--high:#9dbfe3;--low:#eef0ea"></i>Spring mist</button>
+            <button type="button" role="option" tabindex="-1" data-value="day" aria-selected="false"><i aria-hidden="true" style="--high:#86b8e2;--low:#e7e8dc"></i>Daylight</button>
+            <button type="button" role="option" tabindex="-1" data-value="autumn" aria-selected="false"><i aria-hidden="true" style="--high:#1365a3;--low:#c6d9e6"></i>Autumn sun</button>
+            <button type="button" role="option" tabindex="-1" data-value="golden" aria-selected="false"><i aria-hidden="true" style="--high:#506ba7;--low:#ffc3a4"></i>Golden hour</button>
+            <button type="button" role="option" tabindex="-1" data-value="blueHourEmber" aria-selected="false"><i aria-hidden="true" style="--high:#1e3465;--low:#c68c74"></i>Blue hour</button>
+            <button type="button" role="option" tabindex="-1" data-value="rain" aria-selected="false"><i aria-hidden="true" style="--high:#10254c;--low:#8f87a0"></i>After rain</button>
+            <hr role="presentation" />
+            <button type="button" role="option" tabindex="-1" data-value="time" aria-selected="false"><i aria-hidden="true" style="--high:#273455;--low:#ef996a"></i>Time Machine</button>
+            <button type="button" role="option" tabindex="-1" data-value="live" aria-selected="false"><i aria-hidden="true"></i>Live Cambridge</button>
+          </div>
+        </div>
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
@@ -1063,9 +1372,20 @@
             <label><input id="slowWalk" type="checkbox"> Stroll at walking pace</label>
             <label><input id="mouseLook" type="checkbox"> Capture mouse on click (Esc to exit)</label>
             <div id="citySettings">
+              <div id="layerLinks"><button id="networkShow" type="button">Street layers</button><a href="grid/">City grid ↗</a></div>
+              <label><input id="showWires" type="checkbox" checked> Utility poles and surveyed wires</label>
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
-              <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
+              <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
+              <label title="Illustrated building details near squares and campuses. Choose Geometry to see the original shapes."><input id="districts" type="checkbox" checked> Square and campus façades</label>
+              <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses hide simulated traffic."><input id="activity" type="checkbox" checked> Simulated street life</label>
+              <label title="City paving and paint records with estimated finishes and ramps. Choose Geometry for the original street surfaces."><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <div>
+                <label><input id="stopSigns" type="checkbox" aria-describedby="stopSignNote" autocomplete="off"> STOP signs (approximate)</label>
+                <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
+              </div>
+              <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
@@ -1088,15 +1408,162 @@
       <div id="liveWeather" role="status" hidden>
         <strong>Cambridge now</strong> · <span id="liveConditions"></span>
       </div>
+      <section id="timeMachine" class="card" aria-label="Time Machine" hidden>
+        <div class="skyHead">
+          <button id="skyFold" aria-expanded="true" aria-controls="skyFields">
+            <span class="skyTitle">Cambridge time ·&nbsp;<span id="skyZone"></span></span>
+            <span id="skySummary"></span>
+          </button>
+          <button id="skyCopy" aria-live="polite">Copy link</button>
+        </div>
+        <div id="skyFields">
+          <div class="skyInputs">
+            <input type="date" id="skyDate" required aria-label="Cambridge date" aria-describedby="skyError">
+            <input type="time" id="skyTime" required step="1" aria-label="Cambridge local time" aria-describedby="skyError">
+          </div>
+          <div id="skyError" role="alert" hidden></div>
+          <button id="skyRestore" hidden>Restore last valid time</button>
+          <button id="skyRepeat" hidden>Switch to the other occurrence of this hour</button>
+          <input id="skyRail" type="range" min="0" step="1" aria-label="Time of day in Cambridge">
+          <div class="skyActions">
+            <button id="skyPlay" aria-label="Play sky">▶ Play</button>
+            <select id="skySpeed" aria-label="Sky playback speed">
+              <option value="1">Real time</option>
+              <option value="60">1 min/s</option>
+              <option value="600" selected>10 min/s</option>
+              <option value="3600">1 hour/s</option>
+              <option value="86400">1 day/s</option>
+            </select>
+            <button id="skyLive" title="Return to Live Cambridge with current weather">Back to live</button>
+          </div>
+          <div class="skyBodies">
+            <button id="skySun">
+              <svg viewBox="0 0 20 20" stroke="currentColor" fill="#f6c05c" stroke-width="1.5" aria-hidden="true">
+                <circle cx="10" cy="10" r="4.5"/><path d="M10 0v3m0 14v3M0 10h3m14 0h3M3 3l2 2m10 10 2 2M3 17l2-2M15 5l2-2"/>
+              </svg>
+              Sun <span></span>
+            </button>
+            <button id="skyMoon">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" fill="#263752"/><path id="skyPhase" fill="#fff8d8"/>
+              </svg>
+              Moon <span></span><b id="skyLit"></b>
+            </button>
+          </div>
+          <small>Clear sky · City unchanged
+            <button id="skyAbout" aria-expanded="false" aria-controls="skyNotes">How it works</button>
+          </small>
+          <p id="skyNotes" hidden>
+            Tap the Sun or Moon to look toward it. Buildings may block the view.
+            The clock uses New York time rules from 1600 to 2200. Early dates use the modern calendar.
+            <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+            calculates directions without atmospheric refraction. Shadows and brightness are illustrative.
+            Stars from David Nash’s <a href="https://github.com/astronexus/HYG-Database/tree/main/hyg" target="_blank" rel="noopener">HYG 4.1</a>
+            subset under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          </p>
+        </div>
+      </section>
     </header>
 
+    <dialog id="course" aria-label="Memorial Drive ride"></dialog>
     <div id="placeBar" class="card" hidden>
       <span id="vicinity"></span><button id="openSpot">View potential →</button>
+      <div id="riverControls" hidden>
+        <select id="riverStop" aria-label="Walk from a River Street crossing">
+          <option value="">River Street</option><option value="kinnaird">Kinnaird St</option>
+          <option value="cottage">Cottage St</option><option value="pleasant">Pleasant St</option>
+          <option value="william">William St</option>
+        </select>
+        <button id="riverCompare" aria-label="Toggle 2022 design and City GIS"></button>
+        <button id="underStreet" aria-pressed="false" aria-controls="utilityPanel">Underground</button>
+        <a href="examples/river-pleasant/" target="_blank" rel="noopener">Sources ↗</a>
+      </div>
     </div>
+    <aside id="networkPanel" hidden aria-label="City street layers">
+      <div class="cutHeading">
+        <button id="networkFold" aria-expanded="true" aria-controls="networkFields">Street layers</button>
+        <button id="networkClose" aria-label="Exit street layers">×</button>
+      </div>
+      <div id="networkTabs">
+        <button data-network="fixtures">Street</button>
+        <button data-network="utilities">X-ray</button>
+        <button data-network="beneath">Below</button>
+      </div>
+      <div id="networkFields">
+        <div id="networkWet">
+          <div id="networkScope" role="group" aria-label="Network group">
+            <button data-scope="wet">Water &amp; sewer</button>
+            <button data-scope="dry">Plan routes</button>
+            <button data-scope="all">All</button>
+          </div>
+          <div id="networkFilters" role="group" aria-label="City networks"></div>
+          <div id="networkLegend" hidden>
+            <div id="networkSubset" role="group" aria-label="Plan records">
+              <button data-plan="">Plans</button><button data-plan="ducts">Conduits</button><button data-plan="archive">Archive</button>
+            </div>
+            <label title="Some surveys distinguish overhead wires but do not label burial."><input type="checkbox" id="networkInferred" checked> Include inferred burial</label>
+            <div id="networkNote">Historical plans · proposals dashed. Depths and widths are illustrative.</div>
+          </div>
+          <label class="cutSlider">Street opacity <output id="cityOpacityValue">18%</output>
+            <input id="cityOpacity" type="range" min="0" max="100" value="18">
+          </label>
+          <label class="cutSlider" id="networkHeight">Camera depth <output id="cityDepthValue">14 ft</output>
+            <input id="cityDepth" type="range" min="1" max="48" step=".25" value="14">
+          </label>
+        </div>
+        <label class="aerial"><input id="networkWire" type="checkbox" checked> Utility poles and wires</label>
+        <a href="grid/" id="wireStatus">Wire surveys ↗</a>
+        <p>Tap for source. Wire heights, sag and unmeasured depths are illustrative. No excavation use.</p>
+        <a href="grid/" id="networkStatus">Grid and sources ↗</a>
+      </div>
+    </aside>
+    <aside id="networkRecord" hidden aria-live="polite">
+      <button id="networkDismiss" aria-label="Close record">×</button>
+      <strong id="networkTitle"></strong>
+      <p id="networkInfo"></p>
+      <a target="_blank" rel="noopener" id="networkSource"></a>
+    </aside>
+    <aside id="utilityPanel" hidden aria-label="Underground utilities">
+      <div class="cutHeading">
+        <button id="cutFold" aria-expanded="true" aria-controls="utilityFields">Underground</button>
+        <button id="showNetworks" aria-controls="lineButtons">Hide all</button>
+        <button id="cutClose" aria-label="Exit underground view">×</button>
+      </div>
+      <div id="cutTabs" aria-label="Utility viewpoint">
+        <button data-cut="underground">Walk</button>
+        <button data-cut="below">Below</button>
+        <button data-cut="block">Full block</button>
+      </div>
+      <div id="utilityFields">
+        <div id="lineButtons" role="group" aria-label="Visible networks"></div>
+        <label class="cutSlider" for="paving">Street opacity <output id="pavingValue">23%</output>
+          <input id="paving" type="range" min="0" max="100" value="23" step="1">
+        </label>
+        <label class="cutSlider" id="depthRow" for="belowDepth" hidden>Camera depth <output id="depthValue">6.8 ft</output>
+          <input id="belowDepth" type="range" min="1" max="17" value="6.8" step=".2">
+        </label>
+        <p>Earlier records and design plans. Locations and depths are approximate. Select a line for its source.</p>
+      </div>
+    </aside>
+    <div id="stationLabels" hidden aria-hidden="true">
+      <span data-station="143">Kinnaird</span><span data-station="305">Cottage</span>
+      <span data-station="401">Pleasant</span><span data-station="555">William</span>
+    </div>
+    <aside id="pipeRecord" hidden aria-live="polite">
+      <button id="pipeClose" aria-label="Close utility record">×</button>
+      <strong id="pipeTitle"></strong><span id="pipeMeasure"></span>
+      <p id="pipeDescription"></p><p id="pipeBasis"></p>
+      <a id="pipeSource" target="_blank" rel="noopener"></a>
+      <a id="pipeRelated" target="_blank" rel="noopener" hidden></a>
+    </aside>
     <div id="localBar" class="card" hidden>
       <strong id="localName"></strong>
       <button class="pine" id="alternate" hidden></button>
       <button id="backToCity">City streets →</button>
+    </div>
+    <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
+      <button data-square="today" aria-pressed="true">Today</button><button data-square="brattle" aria-pressed="false">Brattle block</button><button data-square="car-free" aria-pressed="false">Car-free</button>
+      <small id="squareNote" hidden>An idea, not a City plan. <span id="squareTrucks">Eastbound Route 2A uses this block, so trucks would need another path. </span><a href="baseline.html#place=harvard&amp;square=car-free">Where would cars go?</a></small>
     </div>
     <aside id="detail" class="card" hidden>
       <button id="close" aria-label="Close details">×</button>
@@ -1227,6 +1694,5 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="@@APP@@"></script>
   </body>
 </html>

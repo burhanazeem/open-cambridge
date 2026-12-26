@@ -189,6 +189,21 @@ class Region:
         return scene, {**frame, "buildings": features, "lots": lots, "points": points}
 
 
+def tile_bounds(scene, info):
+    """Expand the GLB bounds for footprint outlines that have no mesh."""
+    low, high = (scene.extent + info["offset_m"]).tolist()
+    ox, _, oz = info["offset_m"]
+    for building in info["buildings"]:
+        if building["mesh"]:
+            continue
+        # Each part's exterior contains its holes. An outline has no vertical extent.
+        for part in building["parts"]:
+            for x, z in part[0]:
+                low[0], high[0] = min(low[0], ox + x), max(high[0], ox + x)
+                low[2], high[2] = min(low[2], oz + z), max(high[2], oz + z)
+    return [low, high]
+
+
 def export(region, cells, out):
     out.mkdir(exist_ok=True, parents=True)
     sources = {"Assessing parcels FY2027", "BASEMAP_Buildings", "ENVIRONMENTAL_StreetTrees",
@@ -206,7 +221,7 @@ def export(region, cells, out):
             continue
         scene, info = result
         entry = {"tile": [i, j], "offset_m": info["offset_m"],
-                 "bounds_m": (scene.extent + info["offset_m"]).tolist(),
+                 "bounds_m": tile_bounds(scene, info),
                  "footprints": len(info["buildings"]),
                  "solids": sum(bool(b["mesh"]) for b in info["buildings"])}
         for suffix, data in (("glb", scene.binary()), ("json", packed(info))):

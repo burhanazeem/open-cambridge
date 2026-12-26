@@ -67,6 +67,13 @@ test("reject invalid schema, markup and unsafe links without hiding valid histor
     assert.deepEqual(await recordsFor(b, p), { events: [event], profiles: [], unavailable: ["Assessment notes"] });
 });
 
+test("events cannot masquerade as assessments or carry styling or duplicate rows", async (t) => {
+  const invalid = [[{ ...event, roll: "FY2027" }], [{ ...event, wall: "#abcdef" }], [event, event]];
+  const { recordsFor } = await setup(t, (i, count) => i ? [profile] : invalid[count - 1]);
+  for (const _ of invalid)
+    assert.deepEqual(await recordsFor(b, p), { events: [], profiles: [profile], unavailable: ["Site history"] });
+});
+
 test("both repository collections resolve against the actual walk rows", async (t) => {
   const read = (path) => readFile(new URL("../" + path, import.meta.url));
   const { B, P } = JSON.parse(gunzipSync(await read("walk/sites.dat")));

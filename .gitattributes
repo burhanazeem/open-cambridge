@@ -1,12 +1,33 @@
 # Compiled viewers and derived data. Review the source modules and builders.
 Cambridge.html linguist-generated=true
 walk.html linguist-generated=true
+/memorial.html linguist-generated=true -diff
+walk/memorial-buildings.json linguist-generated=true -diff
+walk/memorial-ground.json linguist-generated=true -diff
+walk/memorial-route.json linguist-generated=true
+walk/memorial-park.json linguist-generated=true
+walk/memorial-fences.json linguist-generated=true
+walk/memorial-paths.json linguist-generated=true
+walk/memorial-waterfront.json linguist-generated=true
 walk/app.js linguist-generated=true -diff
+walk/tree-worker.js linguist-generated=true -diff
+walk/building-worker.js linguist-generated=true -diff
 walk/tiles/* linguist-generated=true
 walk/sites.dat binary
 walk/streets.json.gz binary
+walk/sky-stars.json.gz binary linguist-generated=true
 streets.html linguist-generated=true
+central-traffic.html linguist-generated=true
+walk/central-counts.json linguist-generated=true
+walk/traffic/*.json linguist-generated=true
 walk/traffic.js linguist-generated=true -diff
+/circuit.html linguist-generated=true
+walk/circuit.js linguist-generated=true -diff
+walk/circuit-route.json linguist-generated=true
+walk/circuit-west.json linguist-generated=true
+grid/*.json.gz binary linguist-generated=true
+grid/index.json linguist-generated=true
+grid/*.csv linguist-generated=true
 
 journey/hammett/scene.js linguist-generated=true -diff
 journey/central/view.js linguist-generated=true -diff

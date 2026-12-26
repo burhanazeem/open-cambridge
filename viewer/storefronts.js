@@ -52,7 +52,11 @@ export function fromCambridge(text) {
     const t = cambridgeTime(new Date(at));
     at += wanted - (Date.UTC(t.year, t.month - 1, t.day) + t.minutes * 60000);
   }
-  return new Date(at);
+  // Date.UTC normalizes invalid fields, and the spring clock change skips an hour.
+  // Only accept a preview if it maps back to the exact local minute requested.
+  const date = new Date(at), t = cambridgeTime(date);
+  return +m[5] < 60 && t.year === +m[1] && t.month === +m[2] && t.day === +m[3] &&
+    t.minutes === +m[4] * 60 + +m[5] ? date : null;
 }
 
 function dayInfo(year, month, day) {
@@ -224,9 +228,20 @@ export function evaluateHours(spec, date = new Date()) {
 
   // Minutes counted from today's midnight, from yesterday (for late closings) to a week ahead.
   const spans = [], unsure = [];
+  let uncertainNight;
   for (let k = -1; k <= 8; k++) {
     const day = dayInfo(now.year, now.month, now.day + k), listed = dayRanges(rules, day);
-    if (k > 0 && holiday(day)?.major && !listed.explicit) { unsure.push(k); continue; }
+    const special = holiday(day);
+    if (special?.major && !listed.explicit) {
+      // A normal Friday closing at 2 AM does not establish Saturday's status after Christmas.
+      if (k === -1 && !own.explicit && listed.ranges.some(([, b]) => b > 1440 + now.minutes))
+        uncertainNight = special.name;
+      if (k > 0) unsure.push(k);
+      continue;
+    }
+    // An explicit closure replaces any overnight hours spilling into that date.
+    if (listed.explicit && !listed.ranges.length)
+      for (const span of spans) span[1] = Math.min(span[1], k * 1440);
     for (const [a, b] of listed.ranges) spans.push([a + k * 1440, b + k * 1440]);
   }
   spans.sort((a, b) => a[0] - b[0]);
@@ -241,10 +256,12 @@ export function evaluateHours(spec, date = new Date()) {
   const dayName = (k) => DAY_NAMES[((now.weekday + k) % 7 + 7) % 7];
   if (current) {
     const end = current[1];
+    if (unsure.some(k => k * 1440 < end)) return found("open", "Open now, holiday closing time unknown");
     if (end - now.minutes >= 6 * 1440) return found("open", "Open 24 hours");
     const far = end - now.minutes > 1440 ? dayName(Math.floor((end - 1) / 1440)) + " " : "";
     return found("open", "Open until " + far + timeText(end));
   }
+  if (uncertainNight) return { state: "unknown", label: uncertainNight + " overnight hours not listed" };
   const next = merged.find(([a]) => a > now.minutes);
   const days = next ? Math.floor(next[0] / 1440) : 0;
   if (!next || unsure.some((k) => k <= days)) return found("closed", "Closed");

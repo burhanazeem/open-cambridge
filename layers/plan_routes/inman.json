@@ -1,0 +1,598 @@
+[
+  {
+    "kind": "electric",
+    "label": "Cambridge Street · North electric line, outer",
+    "note": "E marks an electric line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2576.2,
+        -1422.9
+      ],
+      [
+        2628.3,
+        -1431.4
+      ],
+      [
+        2681.3,
+        -1440.0
+      ],
+      [
+        2726.4,
+        -1447.5
+      ],
+      [
+        2746.7,
+        -1451.2
+      ],
+      [
+        2790.9,
+        -1459.0
+      ],
+      [
+        2815.6,
+        -1463.4
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Cambridge Street · North electric line, outer",
+    "note": "E marks an electric line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2815.6,
+        -1463.4
+      ],
+      [
+        2836.9,
+        -1467.3
+      ],
+      [
+        2865.5,
+        -1472.4
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Cambridge Street · North electric line, inner",
+    "note": "E marks an electric line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2575.1,
+        -1426.8
+      ],
+      [
+        2634.7,
+        -1436.4
+      ],
+      [
+        2684.0,
+        -1444.5
+      ],
+      [
+        2704.5,
+        -1447.7
+      ],
+      [
+        2725.7,
+        -1451.5
+      ],
+      [
+        2780.6,
+        -1461.4
+      ],
+      [
+        2788.0,
+        -1462.6
+      ],
+      [
+        2807.8,
+        -1465.5
+      ],
+      [
+        2815.1,
+        -1466.5
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Cambridge Street · North electric line, inner",
+    "note": "E marks an electric line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2815.1,
+        -1466.5
+      ],
+      [
+        2828.9,
+        -1468.4
+      ],
+      [
+        2853.9,
+        -1472.5
+      ],
+      [
+        2866.7,
+        -1474.5
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · North gas line, outer",
+    "note": "G marks a gas line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2548.9,
+        -1431.1
+      ],
+      [
+        2635.9,
+        -1445.6
+      ],
+      [
+        2668.2,
+        -1450.9
+      ],
+      [
+        2711.6,
+        -1458.2
+      ],
+      [
+        2757.4,
+        -1465.8
+      ],
+      [
+        2797.2,
+        -1472.3
+      ],
+      [
+        2813.7,
+        -1475.1
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · North gas line, outer",
+    "note": "G marks a gas line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2813.7,
+        -1475.1
+      ],
+      [
+        2847.2,
+        -1480.7
+      ],
+      [
+        2874.6,
+        -1485.1
+      ],
+      [
+        2884.7,
+        -1486.8
+      ],
+      [
+        2906.7,
+        -1490.9
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · North gas line, inner",
+    "note": "G marks a gas line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2571.5,
+        -1439.4
+      ],
+      [
+        2623.2,
+        -1447.7
+      ],
+      [
+        2667.6,
+        -1454.6
+      ],
+      [
+        2687.1,
+        -1458.2
+      ],
+      [
+        2707.6,
+        -1462.1
+      ],
+      [
+        2728.1,
+        -1466.1
+      ],
+      [
+        2758.9,
+        -1471.3
+      ],
+      [
+        2812.8,
+        -1480.1
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · North gas line, inner",
+    "note": "G marks a gas line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2812.8,
+        -1480.1
+      ],
+      [
+        2844.8,
+        -1485.5
+      ],
+      [
+        2873.8,
+        -1490.2
+      ],
+      [
+        2889.7,
+        -1492.9
+      ],
+      [
+        2906.3,
+        -1495.7
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · South gas line",
+    "note": "G marks a gas line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2564.1,
+        -1465.7
+      ],
+      [
+        2596.8,
+        -1471.9
+      ],
+      [
+        2643.5,
+        -1480.2
+      ],
+      [
+        2667.6,
+        -1484.5
+      ],
+      [
+        2691.3,
+        -1487.9
+      ],
+      [
+        2722.1,
+        -1492.6
+      ],
+      [
+        2744.9,
+        -1496.0
+      ],
+      [
+        2758.0,
+        -1498.1
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Cambridge Street · Center telephone line",
+    "note": "T marks a telephone line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2569.1,
+        -1448.4
+      ],
+      [
+        2607.4,
+        -1454.5
+      ],
+      [
+        2655.3,
+        -1462.9
+      ],
+      [
+        2704.2,
+        -1471.6
+      ],
+      [
+        2736.3,
+        -1477.3
+      ],
+      [
+        2774.0,
+        -1484.0
+      ],
+      [
+        2811.1,
+        -1490.6
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Cambridge Street · Center telephone line",
+    "note": "T marks a telephone line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2811.1,
+        -1490.6
+      ],
+      [
+        2846.8,
+        -1496.9
+      ],
+      [
+        2880.8,
+        -1503.1
+      ],
+      [
+        2910.6,
+        -1508.3
+      ],
+      [
+        2944.2,
+        -1514.2
+      ],
+      [
+        2963.8,
+        -1517.7
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Cambridge Street · South electric line",
+    "note": "E marks an electric line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2561.6,
+        -1480.6
+      ],
+      [
+        2599.3,
+        -1486.7
+      ],
+      [
+        2640.5,
+        -1493.4
+      ],
+      [
+        2658.7,
+        -1496.7
+      ],
+      [
+        2696.8,
+        -1503.9
+      ],
+      [
+        2718.6,
+        -1507.7
+      ],
+      [
+        2738.7,
+        -1511.0
+      ],
+      [
+        2752.9,
+        -1513.0
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Cambridge Street · South telephone line",
+    "note": "T marks a telephone line. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 12,
+    "sheet": "EC-2",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2582.9,
+        -1486.0
+      ],
+      [
+        2627.5,
+        -1493.3
+      ],
+      [
+        2660.6,
+        -1502.8
+      ],
+      [
+        2681.8,
+        -1501.8
+      ],
+      [
+        2727.4,
+        -1509.7
+      ],
+      [
+        2784.6,
+        -1519.7
+      ],
+      [
+        2804.3,
+        -1525.7
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Cambridge Street · South electric duct bank",
+    "note": "E marks an electric line. Center of the dashed bank labeled 6-3″ E QL-B. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2816.1,
+        -1522.6
+      ],
+      [
+        2841.7,
+        -1527.0
+      ],
+      [
+        2870.1,
+        -1531.7
+      ],
+      [
+        2894.9,
+        -1535.6
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Cambridge Street · South electric duct bank",
+    "note": "E marks an electric line. Center of the dashed bank labeled 8-3″ E QL-B. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2894.9,
+        -1535.6
+      ],
+      [
+        2913.7,
+        -1539.0
+      ],
+      [
+        2937.1,
+        -1543.2
+      ],
+      [
+        2969.0,
+        -1549.3
+      ],
+      [
+        2989.3,
+        -1552.6
+      ],
+      [
+        3005.1,
+        -1555.6
+      ],
+      [
+        3015.0,
+        -1557.7
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · Gas line south of center",
+    "note": "G marks a gas line. The plan also labels 16″ G QL-C in this area. Existing conditions before reconstruction. Depth, present alignment and active status unverified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf",
+    "page": 13,
+    "sheet": "EC-3",
+    "date": "2019-04",
+    "status": "historical",
+    "points": [
+      [
+        2858.8,
+        -1501.5
+      ],
+      [
+        2877.6,
+        -1504.5
+      ],
+      [
+        2898.3,
+        -1507.9
+      ],
+      [
+        2918.8,
+        -1511.2
+      ],
+      [
+        2951.4,
+        -1516.3
+      ],
+      [
+        2969.9,
+        -1519.4
+      ]
+    ]
+  }
+]

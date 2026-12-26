@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "label": "All figures below are estimates built from public data with stated assumptions.",
   "part_a_work_from_home": {
     "sources": {
@@ -191,7 +191,7 @@
       "city_bike_counts": "https://data.cambridgema.gov/Transportation-Planning/Citywide-Bicycle-Counts/ijm6-q7em",
       "massdot_road_inventory_2024": "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficInventoryYearEnd/FeatureServer/1",
       "study_tables": "2024 Grand Junction Transit Study, Table 6 (pedestrians, 2019) and Table 17 (vehicles, 2018 and 2019)",
-      "gtfs": "/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip (MBTA, Winter 2027, 2026-12-24T17:22:21+00:00, version D (valid 20261217 to 20270403))",
+      "gtfs": "MBTA_GTFS.zip (MBTA, Winter 2027, 2026-12-24T17:22:21+00:00, version D (valid 20261217 to 20270403))",
       "osm_leg_check": "OpenStreetMap ways near each counter, Overpass API (used once by hand to identify legs)"
     },
     "study_assumption": "15-minute service each way: 8 gate closures an hour, about 40 s each (30 s approach plus 10 s passage), 2024 study section 5.3",

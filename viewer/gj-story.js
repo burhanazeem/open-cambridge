@@ -117,17 +117,51 @@ async function main() {
   const heroPass = () => send({ gj: "pass", from: 4500, to: 6100, ms: 30000, kind: "emu", cars: 2,
     cam: { side: 0.85, range: 420, angle: 0.72, up: 120, shift: rectShift($(".hero .title")?.getBoundingClientRect(), 420) } });
 
-  // Wait for the street view to report in.
-  let status = null;
-  await new Promise((resolve) => {
-    addEventListener("message", (e) => {
-      if (e.origin !== location.origin || e.data?.gj !== "status") return;
-      status = e.data;
-      resolve();
-      updateReadout();
-    });
+  // Wait for the street view to report in. Without WebGL, after an error before its first report, or
+  // after 40 seconds, show the article without it and offer to try the 3D view again.
+  let status = null, ready3d = false, retry3d = null;
+  addEventListener("message", (e) => {
+    if (e.origin !== location.origin || e.data?.gj !== "status") return;
+    status = e.data;
+    updateReadout();
+    if (!ready3d) {
+      ready3d = true;
+      document.body.classList.remove("no3d");
+      $("#no3d")?.remove();
+      retry3d?.();
+    }
   });
+  const waitFor3D = (ms) => new Promise((resolve) => {
+    if (!hasWebGL()) return resolve("This browser has WebGL turned off or unavailable.");
+    const done = (why) => {
+      clearTimeout(timer);
+      removeEventListener("message", on);
+      resolve(why);
+    };
+    const on = (e) => {
+      if (e.origin !== location.origin) return;
+      if (e.data?.gj === "status") done(null);
+      if (e.data?.gj === "error") done("The 3D view stopped with an error.");
+    };
+    const timer = setTimeout(() => done("The 3D view is taking too long to load."), ms);
+    addEventListener("message", on);
+  });
+  const failed = await waitFor3D(40000);
   $("#loading").classList.add("done");
+  if (failed) show2D(failed, () => {
+    frame.src = frame.src;
+    return waitFor3D(40000);
+  });
+  // When the view starts after all (late, or on a retry), bring it to the step on screen.
+  retry3d = () => {
+    send({ gj: "clock", minute: 486, rate: 4, play: true });
+    if (activeStep) applyStep(activeStep);
+    else {
+      send({ gj: "plan", id: "cra-core" });
+      fly("overview", 10);
+      heroPass();
+    }
+  };
   drawRoute(story, gj, cum.at(-1));
   // Timeline: one event at a time, with the events before and after it at the sides.
   const tl = $("#timeline"), events = story.timeline || [];
@@ -557,7 +591,39 @@ async function main() {
 
 }
 
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+// Show the article without the 3D view, with a note and, if given, a button that tries again.
+function show2D(why, retry) {
+  document.body.classList.add("no3d");
+  $("#loading").classList.add("done");
+  let note = $("#no3d");
+  if (!note) {
+    note = document.createElement("div");
+    note.id = "no3d";
+    note.setAttribute("role", "status");
+    document.body.append(note);
+  }
+  note.innerHTML = `<span></span>${retry ? '<button type="button">Try 3D again</button>' : ""}<button type="button" class="x" aria-label="Dismiss">&times;</button>`;
+  note.firstChild.textContent = why + " The article and charts still work.";
+  $(".x", note).onclick = () => note.remove();
+  const b = retry && $("button:not(.x)", note);
+  if (b) b.onclick = async () => {
+    b.disabled = true;
+    b.textContent = "Loading 3D…";
+    const again = await retry();
+    if (again) show2D(again, retry);
+    else note.remove();
+  };
+}
+
 main().catch((err) => {
   console.error(err);
-  $("#loading").textContent = "The story could not load. " + err.message;
+  show2D("The 3D story could not load (" + err.message + ").");
 });

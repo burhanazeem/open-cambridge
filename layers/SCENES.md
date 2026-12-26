@@ -31,7 +31,9 @@ await city.update(here, 125, ahead);
 // Update the window as the camera moves. On teardown call city.clear().
 ```
 
-A single GLB is centered locally. For multiple files add each tile's `offset_m` once. The adapter already does this. Cells are spaced 256 m apart. Each whole building belongs to the cell containing its footprint centroid. This leaves overhangs and avoids duplicate hits. Load using `bounds_m` in the index, which includes mesh overhangs. A standalone cell can have buildings projecting past its edges or missing neighbors. Parcel and street surfaces are clipped to the cell. Merge parcel fragments by their global ID.
+A single GLB is centered locally. For multiple files add each tile's `offset_m` once. The adapter already does this. Cells are spaced 256 m apart. Each whole building belongs to the cell containing its footprint centroid. This leaves overhangs and avoids duplicate hits. A standalone cell can have buildings projecting past its edges or missing neighbors. Parcel and street surfaces are clipped to the cell. Merge parcel fragments by their global ID.
+
+Use `bounds_m` in the index to find candidate tiles. The horizontal bounds cover the GLB meshes and any JSON outlines without a solid, including those that cross a cell edge. The vertical bounds describe the GLB alone. For a footprint query, read the candidates’ JSON files and test the point against `parts` in tile-local coordinates. A tile can match the search even when its GLB has nothing at that point.
 
 ## Rendering and editing
 
@@ -56,10 +58,10 @@ For an editor that needs to hide or move one building, keep the default individu
 
 ## Read the data
 
-- **Position.** The shared origin is 761000 ft east and 2963000 ft north in EPSG:2249. One US survey foot is 1200/3937 m. X points east, Y up, Z south. Use `cityPoint` and `gridPoint` for conversion. Y measures height above the display plane. A future terrain layer needs its own vertical datum.
+- **Position.** The shared origin is 761000 ft east and 2963000 ft north in EPSG:2249. One US survey foot is 1200/3937 m. X points east, Y up, Z south. Use `cityPoint` and `gridPoint` for conversion. Y measures height above the display plane. These exports do not use the [terrain layer](../data/terrain.json), which gives ground elevation in NAVD88 feet.
 - **Identity.** Pin the index and check its hashes. Pair the footprint snapshot with `source_row`. City building IDs can repeat. Pair the parcel snapshot with `parcel_globalid`. Each `overlaps` entry gives the parcel ID and the percentage of footprint area. Keep all positive intersections, even if a tiny share displays as zero. Ownership and zoning lot status require independent evidence.
 - **Collision.** For each building, `parts` holds polygons in tile-local [x,z] metres. Each polygon starts with the exterior ring, then holes. Close each ring implicitly. A non-null `mesh` links to a closed ground-to-peak prism and its metadata in glTF node extras. Use its triangles or decompose the footprint for physics. A convex hull can fill a courtyard. The application chooses collision groups, clearance and response. Missing heights, overhead walks and special structures remain outlines. A missing solid gives no assurance of open space.
-- **Streets.** The ground is flat. Colour and small drawing offsets separate surfaces. Tree and light points have no observed dimensions in this export. Add seasonal foliage, weather, roof detail, vehicles, gameplay and player state separately. Save changes as overlays against a particular index. Keep the source records intact.
+- **Streets.** The ground is flat in this export. Colour and small drawing offsets separate surfaces. Tree and light points have no observed dimensions in this export. Add seasonal foliage, weather, roof detail, vehicles, gameplay and player state separately. Save changes as overlays against a particular index. Keep the source records intact.
 - **Coverage.** The December 23, 2026 build contains 386 cells, 12,920 parcel IDs, 18,234 footprint rows, 17,943 solids and 22,904 parcel links. Dates differ by layer. The [source register](../data/source-dates.csv) distinguishes revision dates from observations. The [detailed roof collection](../walk/MESHES.md) has its own credits and dates. The exported GLBs use only the city’s 2D layers and mapped peaks.
 
 ## Check a release
@@ -70,6 +72,6 @@ node --test viewer/scene.test.mjs
 node viewer/check-city.mjs /tmp/cambridge
 ```
 
-The tests cast a ray at a real parcel, cross a seam, simulate a failed load, and check resource release. The full check verifies the input and output hashes, footprint rows, ring counts and parcel coverage. It then moves a camera window 6.2 km east in 50 m steps. On this release it loads 49 distinct tiles with at most nine mounted at once. This tests loading and identity. It does not measure frame rate or model a safe flight path.
+The tests cast a ray at a real parcel, query the sample’s two footprints without solids, cross a seam, simulate a failed load, and check resource release. The full check verifies the input and output hashes, footprint rows, heights, ring counts, parcel links and overlap shares. It checks that the indexed bounds include every GLB mesh and every outline without a solid. It then moves a camera window 6.2 km east in 50 m steps. On this release it loads 51 distinct tiles with at most nine mounted at once. This tests loading and identity. It does not measure frame rate or model a safe flight path.
 
 Source geometry comes from the City of Cambridge, Massachusetts. Preserve the dates and source links in the index. See [parcels](../PARCELS.md), [footprints](../buildings.md), [streets](../STREETS.md) and the [project code license](../LICENSE).
