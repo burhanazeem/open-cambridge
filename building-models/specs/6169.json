@@ -1,0 +1,711 @@
+{
+ "address": "240 Prospect St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 6169,
+ "lot": "87-152",
+ "building_id": "415-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   764405.8234217843,
+   2960546.8415226326
+  ],
+  "x_axis_deg": -26.456552288670093,
+  "z0_navd88_ft": 12.532783333333125
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0154/IMG_0012[1]_154682.JPG",
+    "taken": "2025-01-13",
+    "server_date": "Mon, 13 Jan 2025 20:23:06 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_4396_12282.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4396",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE THREE FAM"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2,283"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1024.0
+     ],
+     [
+      "FAT",
+      "Finished Attic",
+      364.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      30.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1168.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      924.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "61ecf70c6f6cfadb29a198b7fffd13a599a440e0",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 770,
+   "covered": 0.988,
+   "median_ft": 0.08,
+   "bias_ft": 0.02,
+   "within_1ft": 0.955,
+   "over_3ft": 0.032
+  },
+  "walk_today": {
+   "returns": 770,
+   "covered": 1.0,
+   "median_ft": 1.43,
+   "bias_ft": 1.43,
+   "within_1ft": 0.204,
+   "over_3ft": 0.397
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 813,
+   "assessor_sqft": 1024,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 14,
+   "guess": 50,
+   "photo": 53
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.6985580622484262,
+    2.3849642397989017,
+    -2.810707107791303,
+    -79.72557781827045,
+    22.467592703184938,
+    3.7812207100567856,
+    1991.797334469407
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.465997111984407,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "240 Prospect St",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The front landing's railings are not modeled.",
+   "The City outline and the laser show a 4 ft projection on the right side, near the front. The photo shows only the house next door there, so it is left out. A photo of that side would settle it."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.4,
+    8.0,
+    28.5
+   ],
+   "A.fr": [
+    -25.4,
+    -4.5,
+    28.5
+   ],
+   "A.bl": [
+    1.4,
+    8.0,
+    28.6
+   ],
+   "A.br": [
+    1.4,
+    -4.5,
+    28.6
+   ],
+   "B.fl": [
+    1.4,
+    8.0,
+    17.8
+   ],
+   "B.fr": [
+    1.4,
+    -4.5,
+    17.6
+   ],
+   "B.bl": [
+    28.1,
+    8.0,
+    17.8
+   ],
+   "B.br": [
+    28.1,
+    -4.5,
+    17.6
+   ],
+   "B.r0": [
+    1.4,
+    1.9,
+    20.5
+   ],
+   "B.r1": [
+    28.1,
+    1.9,
+    20.5
+   ],
+   "C.fl": [
+    -25.4,
+    -4.5,
+    28.5
+   ],
+   "C.fr": [
+    -25.4,
+    -9.5,
+    28.5
+   ],
+   "C.bl": [
+    2.1,
+    -4.5,
+    28.6
+   ],
+   "C.br": [
+    2.1,
+    -9.5,
+    28.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      632,
+      84,
+      -26.3,
+      9.2,
+      28.6
+     ],
+     [
+      375,
+      668,
+      29,
+      9.2,
+      17.6
+     ],
+     [
+      471,
+      597,
+      2.6,
+      9.2,
+      17.6
+     ],
+     [
+      633,
+      1049,
+      -25.5,
+      8.4,
+      0.5
+     ],
+     [
+      1216,
+      1044,
+      -25.5,
+      -9.5,
+      0.2
+     ]
+    ],
+    "edges": [
+     [
+      655,
+      130,
+      633,
+      1000,
+      -25.5,
+      8.4
+     ],
+     [
+      1195,
+      205,
+      1215,
+      1000,
+      -25.5,
+      -9.5
+     ],
+     [
+      385,
+      690,
+      385,
+      900,
+      28.2,
+      8.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -25.5,
+      8.4
+     ],
+     [
+      2.6,
+      8.4
+     ],
+     [
+      2.6,
+      -3.9
+     ],
+     [
+      1.2,
+      -3.9
+     ],
+     [
+      1.2,
+      -5.7
+     ],
+     [
+      -25.5,
+      -5.7
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.067,
+       0.0,
+       30.24
+      ],
+      [
+       -0.067,
+       0.0,
+       28.66
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.11 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      28.2,
+      -4
+     ],
+     [
+      0.1,
+      -4
+     ],
+     [
+      0.2,
+      8.4
+     ],
+     [
+      28.2,
+      8.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.467,
+       19.74
+      ],
+      [
+       0.0,
+       -0.467,
+       21.55
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.48 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      -25.5,
+      -9.5
+     ],
+     [
+      -25.5,
+      -3.3
+     ],
+     [
+      1.2,
+      -3.3
+     ],
+     [
+      1.2,
+      -9.5
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.064,
+       0.0,
+       30.14
+      ],
+      [
+       -0.064,
+       0.0,
+       28.69
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.07 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      27.0,
+      -0.8
+     ],
+     [
+      27.0,
+      7.9
+     ],
+     [
+      34.1,
+      7.8
+     ],
+     [
+      33.6,
+      -1.6
+     ],
+     [
+      30.0,
+      -1.6
+     ],
+     [
+      30.0,
+      1.3
+     ],
+     [
+      27.9,
+      1.3
+     ],
+     [
+      27.8,
+      -0.8
+     ]
+    ],
+    "top": 11.0,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 3",
+    "area": [
+     [
+      -24.3,
+      3.2
+     ],
+     [
+      -24.3,
+      -9.7
+     ],
+     [
+      -25.2,
+      -9.7
+     ],
+     [
+      -25.2,
+      -7.2
+     ],
+     [
+      -27.6,
+      -5.4
+     ],
+     [
+      -27.6,
+      -1.4
+     ],
+     [
+      -25.1,
+      0.2
+     ],
+     [
+      -25.0,
+      2.8
+     ]
+    ],
+    "top": 28.3,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -4.6,
+    "z": 2.6,
+    "span": [
+     2.0,
+     13.3
+    ],
+    "count": 6,
+    "run": 1.02,
+    "back": 1.2500019577517185,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#96968f",
+   "trim": "#dedcda",
+   "door": "#74392b",
+   "roof": "#77736f",
+   "frame": "#d9dad8"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      693,
+      164,
+      778,
+      314
+     ],
+     [
+      689,
+      447,
+      774,
+      612
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front A",
+    "px": [],
+    "door": [
+     [
+      686,
+      745,
+      782,
+      985
+     ]
+    ],
+    "hood": true
+   },
+   {
+    "on": "front bay 3",
+    "px": [
+     [
+      1015,
+      176,
+      1099,
+      322
+     ],
+     [
+      1019,
+      455,
+      1108,
+      619
+     ],
+     [
+      1023,
+      729,
+      1108,
+      895
+     ],
+     [
+      943,
+      178,
+      990,
+      318
+     ],
+     [
+      944,
+      459,
+      992,
+      618
+     ],
+     [
+      946,
+      729,
+      994,
+      896
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left B",
+    "px": [
+     [
+      386,
+      806,
+      400,
+      902
+     ],
+     [
+      434,
+      800,
+      446,
+      870
+     ],
+     [
+      480,
+      779,
+      497,
+      905
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      495,
+      359,
+      503,
+      416
+     ],
+     [
+      492,
+      561,
+      503,
+      631
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "front *": {
+    "grid": [
+     3,
+     2
+    ]
+   },
+   "front bay 3 window [456]": {
+    "grid": [
+     2,
+     2
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.3
+    ],
+    "color": "#45403a"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     1.3
+    ],
+    "color": "#45403a"
+   },
+   {
+    "on": "bay 3",
+    "z": [
+     -5,
+     1.3
+    ],
+    "color": "#45403a"
+   }
+  ],
+  "fill": true
+ }
+}
