@@ -1,0 +1,84 @@
+[
+  {
+    "kind": "gas",
+    "label": "Montgomery Street · gas between Harvey Street and Rindge Avenue",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Mont.zip",
+    "sheet": "80034.25 MONTGOMERY BASE.dwg",
+    "status": "historical",
+    "date": "2022",
+    "stem": "069-1",
+    "handle": "A68D7",
+    "note": "EX-UT-GAS-UGND, A68D7, A68D6, A68D8, A68D4. Existing buried gas, including the short offset. Project title sheet dated 2022. Survey date unknown.",
+    "points": [
+      [
+        -5776.241,
+        7037.997
+      ],
+      [
+        -5768.47,
+        6859.867
+      ],
+      [
+        -5742.062,
+        5953.219
+      ],
+      [
+        -5744.885,
+        5953.16
+      ],
+      [
+        -5732.573,
+        5626.067
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "New Street · gas line along Danehy Park",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/Danehy_Survey20220825.zip",
+    "sheet": "Danehy_Survey20220825.dwg",
+    "status": "historical",
+    "date": "2022-08-25",
+    "stem": "089-0",
+    "handle": "255B79",
+    "note": "UTL-GAS, 255B79, 255B7C. Utility line from the survey progress print. Burial inferred from gas linework. Only the continuous street section is shown.",
+    "points": [
+      [
+        -7702.238,
+        3752.511
+      ],
+      [
+        -7706.987,
+        3756.307
+      ],
+      [
+        -7692.746,
+        3783.888
+      ],
+      [
+        -7671.723,
+        3827.587
+      ],
+      [
+        -7656.478,
+        3849.571
+      ],
+      [
+        -7651.651,
+        3845.724
+      ],
+      [
+        -7607.058,
+        3909.681
+      ],
+      [
+        -7616.268,
+        3914.38
+      ],
+      [
+        -7612.153,
+        3919.422
+      ]
+    ]
+  }
+]

@@ -857,7 +857,8 @@ function setNetwork(next,update=true,scope){
     const s=at();
     const target="point="+Math.round(s.x)+","+Math.round(s.y)+(next&&foot?"~field":"");
     const filter=(network.scope==="dry"?"~routes":network.scope==="all"?"~networks":"")+
-      ($("networkInferred").checked?"":"~direct");
+      (network.subset?"~"+network.subset:$("networkInferred").checked?"":"~direct")+
+      ($("networkWire").checked?(next==="fixtures"?"~wires":""):"~no-wires");
     if(next || location.hash.startsWith("#point="))
       history.replaceState(null,"",viewLink(target,state)+(next?filter+"~"+next:""));
   }
@@ -1079,6 +1080,8 @@ function draw() {
     evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, reflective);
     evening.beforeDraw(cam);
   }
+  network.syncOverhead(s, !localView && !state.roof && (!state.plain || network.mode) &&
+    !utilities.mode && !riverDesign, avenue?.life.userData);
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else renderer.render(city, cam);
@@ -2569,6 +2572,8 @@ async function start() {
         }
         turnToPath();
         $("networkInferred").checked=!modes.includes("direct");
+        network.subset=modes.includes("archive")?"archive":modes.includes("ducts")?"ducts":"";
+        $("showWires").checked=$("networkWire").checked=!modes.includes("no-wires");
         setNetwork(layer,true,scope);
       }
       return;

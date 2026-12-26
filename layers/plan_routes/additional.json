@@ -1,0 +1,642 @@
+[
+  {
+    "kind": "gas",
+    "label": "Huron Avenue · 12-inch gas",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U03.pdf",
+    "page": 1,
+    "sheet": "Huron U-3",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6642.64,
+        1224.62
+      ],
+      [
+        -6485.72,
+        1240.58
+      ],
+      [
+        -6438.31,
+        1244.97
+      ],
+      [
+        -6358.16,
+        1255.26
+      ],
+      [
+        -6096.35,
+        1281.88
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Huron Avenue · gas main",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U03.pdf",
+    "page": 1,
+    "sheet": "Huron U-3",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6097.64,
+        1283.71
+      ],
+      [
+        -6054.15,
+        1287.8
+      ],
+      [
+        -6008.64,
+        1287.33
+      ],
+      [
+        -5976.25,
+        1285.05
+      ],
+      [
+        -5944.13,
+        1280.66
+      ],
+      [
+        -5816.0,
+        1263.54
+      ],
+      [
+        -5643.15,
+        1243.05
+      ],
+      [
+        -5563.97,
+        1233.27
+      ],
+      [
+        -5548.84,
+        1233.98
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Vassal Lane · 8-inch gas",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U06.pdf",
+    "page": 1,
+    "sheet": "Huron U-6",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6393.29,
+        1674.31
+      ],
+      [
+        -6380.66,
+        1662.36
+      ],
+      [
+        -6371.72,
+        1660.38
+      ],
+      [
+        -6363.84,
+        1650.32
+      ],
+      [
+        -6355.17,
+        1635.16
+      ],
+      [
+        -6345.13,
+        1613.68
+      ],
+      [
+        -6316.72,
+        1568.75
+      ],
+      [
+        -6272.06,
+        1498.32
+      ],
+      [
+        -6240.7,
+        1450.93
+      ],
+      [
+        -6220.83,
+        1427.15
+      ],
+      [
+        -6208.79,
+        1415.21
+      ],
+      [
+        -6183.14,
+        1395.8
+      ],
+      [
+        -6160.06,
+        1382.14
+      ],
+      [
+        -6128.6,
+        1367.7
+      ],
+      [
+        -6098.03,
+        1354.17
+      ],
+      [
+        -6073.12,
+        1342.27
+      ],
+      [
+        -6057.48,
+        1330.86
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Reservoir Street · 12-inch gas",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U16.pdf",
+    "page": 1,
+    "sheet": "Huron U-16",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6529.83,
+        707.0
+      ],
+      [
+        -6523.43,
+        746.78
+      ],
+      [
+        -6516.73,
+        745.7
+      ],
+      [
+        -6445.81,
+        1186.63
+      ],
+      [
+        -6450.8,
+        1193.02
+      ],
+      [
+        -6449.45,
+        1201.39
+      ],
+      [
+        -6447.36,
+        1201.06
+      ],
+      [
+        -6448.32,
+        1211.09
+      ],
+      [
+        -6448.31,
+        1221.83
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Reservoir Street · 12-inch gas",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U16.pdf",
+    "page": 1,
+    "sheet": "Huron U-16",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6429.72,
+        1297.66
+      ],
+      [
+        -6420.51,
+        1364.94
+      ],
+      [
+        -6416.42,
+        1405.97
+      ],
+      [
+        -6391.4,
+        1562.68
+      ],
+      [
+        -6372.13,
+        1559.55
+      ],
+      [
+        -6365.13,
+        1602.69
+      ],
+      [
+        -6358.04,
+        1609.28
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Fayerweather Street · gas main west",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U11.pdf",
+    "page": 1,
+    "sheet": "Huron U-11",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6969.05,
+        224.36
+      ],
+      [
+        -6975.02,
+        256.4
+      ],
+      [
+        -6982.19,
+        291.66
+      ],
+      [
+        -6976.75,
+        324.86
+      ],
+      [
+        -6966.89,
+        382.36
+      ],
+      [
+        -6951.53,
+        476.07
+      ],
+      [
+        -6945.01,
+        523.76
+      ],
+      [
+        -6933.93,
+        594.01
+      ],
+      [
+        -6924.45,
+        659.77
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Fayerweather Street · 12-inch gas west",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U11.pdf",
+    "page": 1,
+    "sheet": "Huron U-11",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6922.41,
+        667.14
+      ],
+      [
+        -6916.05,
+        704.93
+      ],
+      [
+        -6906.55,
+        766.38
+      ],
+      [
+        -6888.64,
+        877.8
+      ],
+      [
+        -6861.53,
+        1043.81
+      ],
+      [
+        -6854.37,
+        1088.81
+      ],
+      [
+        -6850.11,
+        1121.77
+      ],
+      [
+        -6847.76,
+        1145.99
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Fayerweather Street · gas main east",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U11.pdf",
+    "page": 1,
+    "sheet": "Huron U-11",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6967.37,
+        224.08
+      ],
+      [
+        -6973.34,
+        256.13
+      ],
+      [
+        -6979.24,
+        291.18
+      ],
+      [
+        -6974.22,
+        324.45
+      ],
+      [
+        -6964.79,
+        382.02
+      ],
+      [
+        -6950.27,
+        475.87
+      ],
+      [
+        -6943.33,
+        523.49
+      ],
+      [
+        -6932.25,
+        593.73
+      ],
+      [
+        -6923.19,
+        659.56
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Fayerweather Street · 12-inch gas east",
+    "note": "Record drawing. Gas work by others, marked G. Position and service status may have changed.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U11.pdf",
+    "page": 1,
+    "sheet": "Huron U-11",
+    "date": "2018-06",
+    "status": "historical",
+    "points": [
+      [
+        -6920.74,
+        666.85
+      ],
+      [
+        -6914.37,
+        704.65
+      ],
+      [
+        -6904.45,
+        766.03
+      ],
+      [
+        -6886.96,
+        877.52
+      ],
+      [
+        -6859.85,
+        1043.52
+      ],
+      [
+        -6852.69,
+        1088.53
+      ],
+      [
+        -6848.43,
+        1121.49
+      ],
+      [
+        -6846.08,
+        1145.71
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Webster Avenue · 12-inch gas",
+    "note": "The G line is labeled 12-inch GAS (R). The separate G (ABND.) line is omitted.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/Ch90Contract24_202012-EC8.pdf",
+    "page": 1,
+    "sheet": "Webster EC-8",
+    "date": "2020-12",
+    "status": "historical",
+    "points": [
+      [
+        5083.3,
+        -3067.91
+      ],
+      [
+        5111.85,
+        -3187.71
+      ],
+      [
+        5121.98,
+        -3228.27
+      ],
+      [
+        5149.76,
+        -3348.72
+      ],
+      [
+        5181.81,
+        -3487.1
+      ],
+      [
+        5188.13,
+        -3507.77
+      ],
+      [
+        5196.29,
+        -3538.17
+      ],
+      [
+        5198.57,
+        -3549.64
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "River Street · cable TV",
+    "note": "CATV COMC QL-D. Record-based route from C cover near Kelly Road. Ends before uncertain linework. Depth unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/RiverStreet_202101_EX4.pdf",
+    "page": 1,
+    "sheet": "River EX-1.04",
+    "date": "2021-01",
+    "status": "historical",
+    "points": [
+      [
+        425.12,
+        -5354.61
+      ],
+      [
+        497.22,
+        -5321.14
+      ],
+      [
+        558.15,
+        -5292.99
+      ],
+      [
+        601.12,
+        -5273.15
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "River Street · electric north",
+    "note": "Two labeled 8-inch EVR electric conduits, QL-B. Existing conditions before reconstruction.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/RiverStreet_202101_EX4.pdf",
+    "page": 1,
+    "sheet": "River EX-1.04",
+    "date": "2021-01",
+    "status": "historical",
+    "points": [
+      [
+        309.78,
+        -5387.44
+      ],
+      [
+        472.52,
+        -5311.93
+      ],
+      [
+        646.62,
+        -5231.51
+      ],
+      [
+        691.81,
+        -5211.32
+      ],
+      [
+        766.35,
+        -5177.23
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "River Street · 36-inch gas",
+    "note": "NGRD QL-B gas main. Existing conditions before reconstruction. The overprinted WECO note does not define a separate trace.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/RiverStreet_202101_EX4.pdf",
+    "page": 1,
+    "sheet": "River EX-1.04",
+    "date": "2021-01",
+    "status": "historical",
+    "points": [
+      [
+        320.68,
+        -5411.03
+      ],
+      [
+        417.56,
+        -5366.28
+      ],
+      [
+        549.47,
+        -5305.18
+      ],
+      [
+        623.82,
+        -5270.67
+      ],
+      [
+        686.87,
+        -5241.2
+      ],
+      [
+        776.67,
+        -5199.55
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "River Street · electric south",
+    "note": "Two labeled 8-inch EVR electric conduits, QL-B. Existing conditions before reconstruction.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/RiverStreet_202101_EX4.pdf",
+    "page": 1,
+    "sheet": "River EX-1.04",
+    "date": "2021-01",
+    "status": "historical",
+    "points": [
+      [
+        310.69,
+        -5389.41
+      ],
+      [
+        473.5,
+        -5314.04
+      ],
+      [
+        647.6,
+        -5233.62
+      ],
+      [
+        692.72,
+        -5213.29
+      ],
+      [
+        767.33,
+        -5179.34
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "River Street · 30-inch gas",
+    "note": "NGRD QL-B gas main. Existing conditions before reconstruction. The overprinted WECO note does not define a separate trace.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/RiverStreet_202101_EX4.pdf",
+    "page": 1,
+    "sheet": "River EX-1.04",
+    "date": "2021-01",
+    "status": "historical",
+    "points": [
+      [
+        322.5,
+        -5414.96
+      ],
+      [
+        419.37,
+        -5370.21
+      ],
+      [
+        551.29,
+        -5309.11
+      ],
+      [
+        625.64,
+        -5274.6
+      ],
+      [
+        688.69,
+        -5245.13
+      ],
+      [
+        778.48,
+        -5203.49
+      ]
+    ]
+  }
+]
