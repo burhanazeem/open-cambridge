@@ -652,7 +652,7 @@ async function buildBlock(seq, x, y, force) {
     ? avenueLayer({
         all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: fixtures,
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail, square: harvard,
-        displayHeight: state.districts ? districtHeight : undefined,
+        displayHeight: state.districts ? (b) => districtHeight(b, frontages) : undefined,
       })
     : null;
   // The bridge reads flat water and fence heights before the block moves onto terrain.

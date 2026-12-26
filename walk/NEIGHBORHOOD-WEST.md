@@ -33,6 +33,10 @@ The earlier studies of Formaggio Kitchen, the bookstore and the intervening shop
 - **10004 and 10009**. The blue gable and pale green gambrel on the north side of Huron use different slopes and bay depths. **9921 and 9925** have similar roof profiles, but the photos show a red double porch at one and gray siding, dark shutters and an exposed balcony at the other. The 324 Huron view is marked February 2020. The stairs and hedges are estimated within the narrow front yards.
 - **9919, 9922 and 9918**. The front gables on the first pair sit off center. The porticos and three-window groups extend from the rectangular wall. At 306 the image marked July 2020 shows a deep balcony over the front entry. The drive remains open. **10081** uses the two arched doors, stone window caps and basement grille rhythm along 271 Huron.
 
+## Fresh Pond
+
+**10713**, the Walter J. Sullivan building at 250 Fresh Pond Parkway. The [Cambridge Water Department brochure, front cover](https://www.cambridgema.gov/-/media/files/waterdepartment/adminforms/waterbrochure.pdf#page=1) shows the stone arch, round lights above the curved window wall, the clock and the building from above. The [public reservation page](https://www.cambridgema.gov/water/freshpondreservation) places the clock facing the reservoir. [Building Design + Construction](https://www.bdcnetwork.com/home/article/55144328/aqua-pura) distinguishes the pond-side clock tower from the taller main entrance tower. The [2025 public tour poster](https://www.cambridgema.gov/-/media/files/waterdepartment/freshpondreservation/programs/2025/wtptour2025poster.pdf) shows the large tower profile. The City exterior photo is a check on the brick and trim. Only the exterior is drawn. The dial is fixed, the long side elevations are approximate and the other building on the lot retains its previous appearance.
+
 ## City exterior photograph index
 
 Cambridge Assessing Department, exterior image at the top of each linked record. Each map and lot comes from the largest footprint overlap. The notes above take precedence on shared lots.
@@ -83,3 +87,4 @@ Cambridge Assessing Department, exterior image at the top of each linked record.
 | 9812 | 238-6 | 236-41 | [PID 20093](https://www.cambridgema.gov/propertydatabase/20093) |
 | 9942 | 225-17 | 234-168 | [PID 19967](https://www.cambridgema.gov/propertydatabase/19967) |
 | 12830 | 57-16 | 182-74 | [PID 14857](https://www.cambridgema.gov/propertydatabase/14857) |
+| 10713 | 96-4 | 266-34 | [PID 21702](https://www.cambridgema.gov/propertydatabase/21702) |

@@ -39,6 +39,7 @@ export function districtStudy(b) {
   // here. A named Avenue illustration always takes precedence.
   if (isAvenueStudy(b) && (b[4] !== 18176 || isNamedAvenueStudy(b))) return;
   if ((study.height || study.soffit) && (b[6] || study.sourceHeight !== b[1])) return;
+  if (study.ring && JSON.stringify(b[3]) !== study.ring) return;
   if (study.supported && (b[2] !== "OVHD-WALKWAY" || !b[6] || study.sourcePeak == null)) return;
   // Measured clearances and artwork based on a construction-stage mesh
   // are valid only while its acquisition date, top and footprint match.
@@ -61,6 +62,11 @@ export function districtSites(near, x, y, mobile, hasModel, owned) {
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
     if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505)) sites.set(b[4], study);
   }
+  // At Friends Meeting the neighboring mesh already contains the link
+  // roof. Keep the independent fallback if either outline changes, or
+  // if a tile is missing, too far away or claimed by another study.
+  for (const [row, study] of sites)
+    if (study.dependsOn && !sites.has(study.dependsOn)) sites.delete(row);
   return sites;
 }
 
@@ -102,8 +108,9 @@ export function stationWork(sites, id, kind, path) {
 }
 
 // Use the same height for shadows and distant silhouettes as at the curb.
-export function districtHeight(b) {
+export function districtHeight(b, active) {
   const study = districtStudy(b);
+  if (study?.dependsOn && !active?.has(b[4])) return illustrationHeight(b);
   if (study?.supported) return study.sourcePeak;
   return study?.peak ?? study?.height ?? illustrationHeight(b);
 }

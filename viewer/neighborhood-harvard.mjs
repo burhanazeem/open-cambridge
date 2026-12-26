@@ -25,6 +25,7 @@ import { radcliffe, drawRadcliffe } from "./neighborhood-harvard-radcliffe.mjs";
 import { johns, drawJohns } from "./neighborhood-harvard-johns.mjs";
 import { quadrangle, drawQuadrangle } from "./neighborhood-harvard-quadrangle.mjs";
 import { library, drawLibrary } from "./neighborhood-harvard-library.mjs";
+import { meeting, drawMeeting } from "./neighborhood-harvard-meeting.mjs";
 export const studies = {
   ...kennedy,
   ...winthrop,
@@ -51,6 +52,7 @@ export const studies = {
   ...johns,
   ...quadrangle,
   ...library,
+  ...meeting,
 };
 export function draw(f, p, s) {
   return (
@@ -78,6 +80,7 @@ export function draw(f, p, s) {
     drawRadcliffe(f, p, s) ||
     drawJohns(f, p, s) ||
     drawQuadrangle(f, p, s) ||
-    drawLibrary(f, p, s)
+    drawLibrary(f, p, s) ||
+    drawMeeting(f, p, s)
   );
 }

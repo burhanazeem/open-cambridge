@@ -167,3 +167,59 @@ test("Street numbers, cinema letters and performing arts access follow the corre
   const front = trace(17039).sign.filter(({ args }) => args[7] === 0x60c877);
   assert.equal(front.map(({ args }) => args[5]).join(""), "CINEMA");
 });
+
+test("Only the old perimeter at 441 Morgan is hidden for its completed entrance", () => {
+  const active = new Map([[17874, studies[17874]]]);
+  const found = streets.perimeters.fences.filter(([id, kind, , path]) => stationWork(active, id, kind, path));
+  assert.deepEqual(
+    found.map(([id]) => id),
+    [3903],
+  );
+  const [[id, k, , p]] = found;
+  assert.ok(!stationWork(new Map(), id, k, p));
+  assert.ok(!stationWork(new Map([[17874, {}]]), id, k, p));
+  assert.ok(!stationWork(active, id, k, p.with(2, 0)));
+  assert.ok(!stationWork(active, id, k, p.slice(2)));
+  assert.ok(!stationWork(active, id, "RETWALL", p));
+});
+
+test("Illustrated roof corrections require both the old common height and an unmeshed footprint", () => {
+  for (const [row, source, base, peak = base] of [
+    [3464, 42.6, 37.2, 159.2],
+    [6529, 95.1, 21.6, 100.5],
+    [16684, 95.1, 13.64],
+    [16685, 95.1, 46.6, 48.4],
+    [16686, 95.1, 45.58],
+    [16961, 95.1, 19.7, 25.68],
+    [16962, 95.1, 30.98, 35.15],
+    [7163, 44.2, 15.72, 19.1],
+    [16740, 43.5, 10.68, 31.14],
+    [7029, 62, 28.68, 32.6],
+  ]) {
+    const { b, study } = sites.get(row);
+    assert.equal(b[6], null);
+    assert.equal(b[1], source);
+    assert.equal(districtStudy(b), study);
+    assert.equal(study.height, base);
+    assert.equal(districtHeight(b), peak);
+    assert.equal(districtStudy(b.with(1, base)), undefined);
+    assert.equal(districtStudy(b.with(6, ["updated"])), undefined);
+    if (base === peak) continue;
+    for (const lod of [trace(row), trace(row, 720, true)]) {
+      const max = Math.max(
+        ...lod.form.flatMap(({ args }) => args[0].map((q) => q[1])),
+        ...lod.box.map(({ args: [, y, , , h] }) => y + h),
+      );
+      assert.ok(Math.abs(peak - max) < 0.02, row + " height " + max + " / " + peak);
+    }
+  }
+});
+
+test("The Shed stays at the measured underside and invalidates if its survey changes", () => {
+  const { b, study, frames } = sites.get(17104);
+  assert.equal(districtStudy(b), study);
+  assert.equal(study.supported, true);
+  assert.ok(frames[0].base > 32 && frames[0].base < 35);
+  assert.equal(districtStudy(b.with(6, b[6].with(0, "updated"))), undefined);
+  assert.equal(districtStudy(b.with(6, b[6].with(4, 41))), undefined);
+});

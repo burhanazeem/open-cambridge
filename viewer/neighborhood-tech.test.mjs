@@ -156,6 +156,12 @@ test("New windows fit their hosts, including narrow returns, and simplify with d
             const rear = -61.4 + ((x - 31) * 1.4) / 50.3;
             assert.ok(rear - z > 0.16 && rear - z < 0.27 && Math.abs(a[7] - (Math.PI + 0.028)) < 0.001);
           } else assert.ok(x - w / 2 >= -0.14 && x + w / 2 <= f.w + 0.14, "span " + [f.w, x, w]);
+          if (row === 3819 && f.front && y > 16) {
+            // The top window is below the ridge on the gable end,
+            // above the common origin of the two side eaves.
+            assert.ok(Math.abs(x - 11.13) < 0.04 && y + h < 25 && w < 4.8);
+            continue;
+          }
           if (row === 3687 && z < 0) {
             // Two short frames share the visible dormers on the mansard.
             assert.ok(Math.abs(f.bearing - 127.6) < 0.2 && Math.abs(z + 0.51) < 0.01);

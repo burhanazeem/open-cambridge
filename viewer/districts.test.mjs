@@ -83,14 +83,28 @@ test("every study has a unique, current, previously generic wall", () => {
     assert.equal(districtStudy(wrongId), undefined);
     assert.equal(districtStudy(wrongType), undefined);
     const [x, y] = b.box;
-    assert.equal(districtSites([b], x, y, false, hasModel).get(row), study);
+    const block = study.dependsOn ? [b, byRow.get(study.dependsOn)] : [b];
+    const active = districtSites(block, x, y, false, hasModel);
+    assert.equal(active.get(row), study);
+    if (study.ring) assert.equal(districtStudy(b.with(3, [])), undefined);
+    if (study.dependsOn) {
+      const neighbor = block[1];
+      assert.ok(active.has(study.dependsOn) && neighbor[6]);
+      for (const changed of [[b], [b, neighbor.with(3, [])], [b, neighbor.with(6, null)]]) {
+        const disabled = districtSites(changed, x, y, false, hasModel);
+        assert.ok(!disabled.has(row));
+        assert.equal(districtHeight(b, disabled), b[1]);
+      }
+      assert.ok(!districtSites(block, x, y, false, () => false).has(row));
+      assert.ok(!districtSites(block, x, y, false, hasModel, (item) => item === neighbor).has(row));
+    }
     assert.equal(districtSites([b], x, y, false, hasModel, () => true).size, 0);
     if (b[6]) assert.equal(districtSites([b], x, y, false, () => false).size, 0);
     if (study.height || study.soffit) {
       assert.equal(study.sourceHeight, b[1]);
       assert.ok(!b[6] && (study.height ?? b[1]) > 0);
-      assert.equal(districtHeight(b), study.peak ?? study.height ?? b[1]);
-      assert.equal(districtSites([b], x - 760, y, true, hasModel).get(row), study);
+      assert.equal(districtHeight(b, active), study.peak ?? study.height ?? b[1]);
+      assert.equal(districtSites(block, x - 760, y, true, hasModel).get(row), study.dependsOn ? undefined : study);
       const corrected = b.slice(),
         matched = b.slice();
       corrected[1] = study.height;

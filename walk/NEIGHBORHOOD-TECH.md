@@ -51,6 +51,7 @@ Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 
 | 75 Hamilton Street | 3812 | 716-8 | 96-117 (97.377919%), 96-127 (1.226505%), 96-126 (0.3669%) | 2010-04-14 |
 | 179 Sidney Street | 3813 | 716-7 | 96-126 | 2010-04-14 |
 | 47 Erie Street garage | 3816 | 720-3 | 67-65 | 2018-04-12 |
+| St. Augustine’s African Orthodox Church | 3819 | 713-33 | 97-59 | 2010-04-14 |
 | 162 Sidney Street | 3823 | 720-2 | 67-14 (98.769045%), 67-56 (1.230955%) | 2010-04-14 |
 | 85 Hamilton Street | 3825 | 716-5 | 96-124 | 2010-04-14 |
 | 158–160 Sidney Street | 3844 | 720-1 | 67-14 (96.722306%), 67-65 (2.798929%), 67-61 (0.282132%), 67-56 (0.196634%) | 2018-04-12 |
@@ -73,6 +74,7 @@ Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 
 | 15 Tudor Street | 4034 | 694-7 | 95-76 (99.528754%) | 2010-04-14 |
 | 17 Tudor Street | 4064 | 694-6 | 95-78 (99.897077%) | 2010-04-14 |
 | 101–105 Magazine | 4070 | 693-26 | 101-120 (96.267494%) | 2018-04-12 |
+| 209 Hamilton | 4073 | 697-9 | 102-90 | 2010-04-14 |
 | 130 Brookline Street | 4112 | 694-4 | 95-73 (99.680666%), 95-78 (0.140783%) | 2018-04-12 |
 | 167 Albany Street NW16 | 4118 | 702-3 | 68-56 | Footprint only |
 | Dana Park Place, former church | 4133 | 692-10 | 103-113 (99.969949%) | 2010-04-14 |
@@ -360,3 +362,8 @@ The fence line at Amigos, 3427, crosses the whole south entrance shown in [asses
 - **73–75 Magazine, row 4314.** [The courtyard photo on 104-32](https://www.cambridgema.gov/propertydatabase/6263) shows columns rising from brick piers, rusticated lintels, dentils and a raised basement. Address points for 73 and 75 face one another across the court. A short common walk is estimated across its open center. The 73A opening on the interior run remains uncertain.
 - **55 Magazine, row 4494.** The second [104-133 image](https://www.cambridgema.gov/propertydatabase/6347) shows six storeys, two in pale masonry with oval lights, four in red brick with narrow balconies and pale keystones. The columns either side of the arched entrance, dark handrails and crown are drawings. The round-fronted window bays follow the City's faceted surface. The building behind is on the same solid. Trees obscure the view across the street.
 - **The Coast Cafe, row 4523.** [The restaurant's exterior photographs](https://coastsoulcafe.com/) and [the two City photographs of 126-159](https://www.cambridgema.gov/propertydatabase/9878) distinguish 233 River from 231 on this parcel. The shorter 15-foot frontage has a high dark fascia, two display windows and a small central door. Number 231 is the adjoining house, seen in the 2022-02-17 photo. The shallow porch and projecting window row fit the taller end of its low front in the municipal model. A few colored bands on the side wall allude to the artwork. The original mural and portraits are omitted.
+
+## Allston and Hamilton streets
+
+- **St. Augustine’s African Orthodox Church, row 3819.** The [address record](../evidence/records/st-augustine-address.json) relates 137 Allston to the [parcel labeled 129](https://www.cambridgema.gov/propertydatabase/5416). The [history record](../evidence/records/st-augustine-history.json) notes the Commission’s 1886 building date and the assessor’s 1867. The discrepancy remains unresolved. See also the [award](../evidence/records/st-augustine-award.json) and [grants](../evidence/records/st-augustine-grants.json). The [Cambridge Historical Commission’s 2025-06-12 preservation slides](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_2025_slides.pdf#page=192) inform the red shingled walls, narrow belfry, arched opening, right-hand stair and dark rails on the side ramp. Colored panes suggest the stained glass. The stair and a roughly 9½-foot opening in the final segment of fence 12962 are estimated from the photograph and the short recessed wall. The City fence line is unchanged in Geometry. The ramp proportions and grade are illustrative.
+- **209 Hamilton, row 4073.** The [City exterior view of 102-90](https://www.cambridgema.gov/propertydatabase/6066) shows a rounded brick corner, pale projecting bays, light stone bands and a recessed door. The tower windows follow the short chords of the City mesh. The entrance near point 4364 has a low balustrade above the narrow porch. The cornice follows the approximately 48-foot solid. Window positions around the less visible sides are estimates.

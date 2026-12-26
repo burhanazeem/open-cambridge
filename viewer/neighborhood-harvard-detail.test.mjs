@@ -82,6 +82,10 @@ test("Old Cambridge studies keep their City IDs and leave Square and Yard studie
       assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 59.1);
       assert.equal(s.height, 14.2);
       assert.equal(s.peak, 53);
+    } else if (row === 16766) {
+      assert.ok(!b[6] && s.sourceHeight === 41.5 && b[1] === 41.5);
+      assert.equal(s.height, 9.85);
+      assert.equal(s.dependsOn, 16767);
     } else if (row === 16771) {
       assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 68.4);
       assert.equal(s.height, 14.2);
@@ -248,4 +252,32 @@ test("Burnham keeps separate north and south ridges after lowering the fallback 
       11,
     );
   }
+});
+
+test("Friends link fits the retained neighboring eaves and ridge at current terrain heights", () => {
+  const [f] = survey(16767);
+  survey(16766);
+  for (const r of [16766, 16767]) {
+    assert.equal(studies[r].ring, JSON.stringify(stock.get(r)[3]));
+  }
+  const project = (X, Y) => [(X - f.X) * f.u + (Y - f.Y) * f.v, (X - f.X) * f.v - (Y - f.Y) * f.u];
+  const rel = (r) => buildingSite(stock.get(r), terrain, streets).base;
+  const ceiling = studies[16766].height + rel(16766) - rel(16767);
+  assert.ok(ceiling > 9.5 && ceiling < 9.7);
+  const ring = stock.get(16766)[3][0][0];
+  for (let i = 0; i < ring.length; i += 2) {
+    const [x, z] = project(ring[i] / 10, ring[i + 1] / 10);
+    assert.ok(x > -26 && x < 0.5 && z > -24.9 && z < -11.8);
+  }
+  const shape = models.get(16767),
+    b = stock.get(16767),
+    slope = [];
+  wallPlanes(shape, dimensions(shape), b[7]?.[2], b[8]?.[2], null, (t) => {
+    const tri = t.map(([X, Y, h]) => [...project(X, Y), h]);
+    if (tri.some(([x]) => x < -26) && tri.every(([x, z]) => x < 0.5 && z > -25.2 && z < -11))
+      slope.push(...tri);
+  });
+  assert.equal(slope.length, 18);
+  assert.ok(slope.every(([, , h]) => h > ceiling + 0.95));
+  assert.equal(slope.filter(([x, z, h]) => x < -26 && z > -19 && z < -18 && h > 15.4).length >= 1, true);
 });

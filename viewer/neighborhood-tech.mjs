@@ -28,7 +28,9 @@ import { acorn, onAcorn } from "./neighborhood-tech-acorn.mjs";
 import { dana, onDana } from "./neighborhood-tech-dana.mjs";
 import { housing, onHousing } from "./neighborhood-tech-housing.mjs";
 import { magazine, onMagazine } from "./neighborhood-tech-magazine.mjs";
+import { allston, onAllston } from "./neighborhood-tech-allston.mjs";
 export const studies = {
+  ...allston,
   ...magazine,
   ...housing,
   ...dana,
@@ -58,7 +60,7 @@ export const studies = {
 };
 
 export function draw(f, p, study) {
-  if (f.w < 3 || f.h < 7) return false;
+  if (f.w < (f.row === 4073 ? 2.23 : 3) || f.h < 7) return false;
   if (mainLabs[f.row]) return onMainLab(f, p, study);
   if (lafayette[f.row]) return onLafayette(f, p, study);
   if (decks[f.row]) return onDeck(f, p, study);
@@ -80,6 +82,7 @@ export function draw(f, p, study) {
   if (dana[f.row]) return onDana(f, p, study);
   if (housing[f.row]) return onHousing(f, p, study);
   if (magazine[f.row]) return onMagazine(f, p, study);
+  if (allston[f.row]) return onAllston(f, p, study);
   if (f.row === 17905) return ragon(f, p);
   if (f.row === 17913) return graduateWest(f, p, study);
   if (vassar[f.row]) return onVassar(f, p);

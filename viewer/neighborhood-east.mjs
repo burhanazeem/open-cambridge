@@ -28,7 +28,9 @@ import { highway, drawHighway } from "./neighborhood-east-highway.mjs";
 import { sciarappa, drawSciarappa } from "./neighborhood-east-sciarappa.mjs";
 import { civic, drawCivic } from "./neighborhood-east-civic.mjs";
 import { sixth, drawSixth } from "./neighborhood-east-sixth.mjs";
+import { inman, drawInman } from "./neighborhood-east-inman.mjs";
 export const studies = {
+  ...inman,
   ...sixth,
   ...civic,
   ...sciarappa,
@@ -55,6 +57,7 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (inman[f.row]) return drawInman(f, pen, study);
   if (sixth[f.row]) return drawSixth(f, pen, study);
   if (civic[f.row]) return drawCivic(f, pen, study);
   if (sciarappa[f.row]) return drawSciarappa(f, pen, study);

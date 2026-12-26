@@ -429,3 +429,31 @@ The [National Register nomination, 1982, section 7](https://npgallery.nps.gov/Ge
 ### 6049 / 449-10 · Truman Apartments
 
 [The housing authority's renovation summary](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/trumanapts_summary.pdf#page=1) identifies the 1969 building on 17–33 Eighth. The design follows [the proposed east elevation, p. 19](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/bzacases/bza_0173252020_25eighthst.pdf#page=19) and the [later exterior photograph](https://www.cambridgema.gov/propertydatabase/1813). A red rain screen wraps the small bay offsets. The first and last belts are adjusted to the 2010 shell with black framed corner bands and a light stone plinth. The illustrated doorway is in the recessed link at 25 Eighth. The historic mesh cannot reproduce the exact altered entrance or rooftop plant.
+
+## Inman Square and the west end of these Cambridge Street studies
+
+Address points and [Cambridge's Inman District guide, 2023](https://www.cambridgema.gov/-/media/files/cdd/econdev/districts/inmansq/inmanretailmap_2023.pdf#page=2) help distinguish the ground-floor bays. Compare the [City's 2024 small business maps](https://www.cambridgema.gov/CDD/News/-/media/6CD6AE3A28E8488BAE4100AB452F1A32.ashx#page=2). The tenant names below are location cues on the dates of the linked evidence. Shop displays, signs, awnings and opaque rear walls are approximate.
+
+### 7222 / 377-2 · 1218–1228 Cambridge and 7197 / 377-3 · 1204–1210 Cambridge
+
+[84-20](https://www.cambridgema.gov/propertydatabase/3974) shows yellow brick with dark belt courses, a deep cornice and gold lintels. The left-hand frontage follows [Hot Chix Boston](https://cambridgeusa.org/listings/hot-chix-boston/) and the right follows Inman Square Wine and Spirits. The ground-floor layout combines a broad shop opening with the narrow entrance to upper floors. [84-21](https://www.cambridgema.gov/propertydatabase/3992) distinguishes the adjacent light clapboard apartment frontage with dark shutters and three red-brown doors.
+
+### 7458 / 338-15 · 1221 Cambridge and 354 Prospect
+
+[The City's Inman/CAST II overview](https://www.cambridgema.gov/cdd/projects/housing/inmancast) describes the upper building and duplexes, including a December 2026 meeting about proposed capital work. Compare [the July 2026 funding request](https://www.cambridgema.gov/-/media/files/cdd/housing/trust/2026/7232026/5inmansquarecast12aptsfundingrequest7232026.pdf#page=2) and [82-8](https://www.cambridgema.gov/propertydatabase/3803). The survey retains its townhouses. Broad light panels alternate with dark brick courses and rows of small openings. The 13-story description and 12-story assessor record differ. Twelve window rows and a higher service shaft fit the existing mesh. The artwork does not anticipate the planned work.
+
+### 7185 / 377-4 · Casa Portugal and 7305 / 338-19 · An Sibin
+
+The [84-22 view, June 27, 2022](https://www.cambridgema.gov/propertydatabase/3993) gives Casa Portugal four light framed upstairs windows and a long blue awning. Temporary outdoor dining structures are omitted. Opposite, [82-11](https://www.cambridgema.gov/propertydatabase/3806) shows the older roof, three dormers and yellow clapboards above the previous business, [Tupelo](https://boston.eater.com/2019/4/29/18522338/tex-mex-eats-inman-square-tupelo-cambridge). [An Sibin](https://ansibin.net/) confirms 1193 Cambridge with [a September 2022 opening](https://ansibin.net/about). Its colors and understated entrance lettering are interpretive. The photograph does not verify the new finish. The earlier tenant sign is gone.
+
+### 7163 / 381-2 · 1164–1166 Cambridge, 16740 / 342-31 · 1151–1157 Cambridge and 7029 / 391-7 · 1046 Cambridge
+
+[85-66, February 2016](https://www.cambridgema.gov/propertydatabase/4103) and [the later zoning packet](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/11641166cambridgestbza206665documents.pdf#page=18) help place the [restaurant](https://www.puritancambridge.com/) and [oyster bar](https://cambridgeusa.org/listings/puritan-oyster-bar/). I drew three openings, dark awnings, stepped parapet ends and the red sign band. [82-68](https://www.cambridgema.gov/propertydatabase/3843) shows the facing two-level red brick shop with corbelled head, raised piers and black fascias. The design uses address cues because the individual shop names are uncertain. [80-3](https://www.cambridgema.gov/propertydatabase/3671) shows the pale façade, upper horizontal windows and long name of the [Massachusetts Alliance of Portuguese Speakers](https://maps-inc.org/office-locations/).
+
+All three unmeshed records shared taller neighbors' height values. No duplicate building overlapped them. These illustrations use the same [2021 USGS LiDAR](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json) check and guard as at Sciarappa. Public heights are unchanged.
+
+| Row | Source height | Ground count and median elevation | Roof count | Roof median / p90 / p99 | Illustrated height in feet |
+| --- | ---: | --- | ---: | --- | --- |
+| 7163 | 44.2 | 5,562 at 12.3 | 653 | 15.7 / 17.9 / 31.1 | 15.7 main roof with 19.1 parapet ends. Isolated high returns near the neighboring edge are excluded. |
+| 16740 | 43.5 | 3,322 at 12.1 | 2,785 | 26.7 / 28.7 / 29.1 | 10.7 rear, front roof slopes from 29 to 26 with two trim peaks estimated at 31.1. The short intermediate step is simplified. |
+| 7029 | 62.0 | 1,085 at 11.0 | 1,376 | 28.7 / 32.2 / 33.0 | 28.7 main roof with small estimated 32.6 screens. |

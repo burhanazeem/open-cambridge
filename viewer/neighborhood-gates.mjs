@@ -2,6 +2,18 @@ import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
 
 export const gates = [
   ...harvard,
+  // Right-hand entrance of St. Augustine’s. See NEIGHBORHOOD-TECH.md.
+  {
+    row: 3819,
+    id: 12962,
+    path: [
+      12680, -70352, 12738, -70430, 13024, -70636, 13028, -70625, 13088, -70685, 12525, -71410, 12454, -71507,
+      12105, -71236,
+    ],
+    segment: 6,
+    from: 0.236,
+    to: 0.451,
+  },
   // Roofed approach at 2240 Mass Ave. See NEIGHBORHOOD-WEST.md.
   {
     row: 12942,

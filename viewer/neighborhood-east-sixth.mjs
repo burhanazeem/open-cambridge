@@ -346,6 +346,19 @@ function rose(f, p) {
   if (w < 5.5) return;
   if (base) {
     if (h > 4) metalBand(p, w, h - 0.74, 0.69, 0.86, 0x824332);
+    if (base < 16 && h > 41) {
+      // Upper bays above the low connecting wing on Thorndike.
+      const n = interval(w, 7.87, 5.93);
+      for (let i = 0; i < n; i++)
+        for (let j = 0; j < 3; j++) {
+          const x = (w * (i + 0.5)) / n,
+            y = 20.48 + 14.34 * j - base;
+          bostonSash(f, p, x, y, 3.48, 7.84, 0x5d4233);
+          p.box(x, y + 8.19, 0.27, 4.32, 0.61, 0.53, mocha);
+        }
+      metalBand(p, w, 46.16 - base, 0.66, 0.93, mocha);
+      metalBand(p, w, 59.09 - base, 0.91, 1.03, oxblood);
+    }
     return;
   }
   if (h < 20) return;
@@ -432,7 +445,14 @@ function putnam(f, p) {
   if (h < 20) return;
   const east = facing(f, 99) && w > 37.4 && w < 38;
   const gable = f.front || east;
-  if (f.front) standingSeams(f, p, 3.64, 0x72726c, (path) => path.every(([, y]) => y > 50));
+  if (f.front) {
+    standingSeams(f, p, 3.64, 0x72726c, (path) => path.every(([, y]) => y > 50));
+    // One dormer over the east return has no continuous frame. The
+    // four measured vertices range from x=-19 to -7 at z=-3.
+    p.box(-13, 51.96, -2.91, 11.99, 7.82, 0.38, white);
+    ribbon(f, p, -13, 52.87, 10.72, 5.79, 3, 1, iron, -2.61);
+    p.box(-13, 59.41, -2.79, 12.41, 0.38, 0.74, white);
+  }
   const x = w / 2;
   metalBand(p, w, 0.27, 1.04, 0.62, mocha);
   metalBand(p, w, 6.18, 0.56, 0.77, mocha);

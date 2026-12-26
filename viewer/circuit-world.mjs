@@ -137,7 +137,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
           sky: light.windowSky,
           mobile,
           textured: true,
-          displayHeight: districtHeight,
+          displayHeight: (b) => districtHeight(b, frontages),
         })
       : null;
     // Continue the Walk asphalt and shadow passes on the connectors,
