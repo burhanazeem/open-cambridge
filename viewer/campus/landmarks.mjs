@@ -3,6 +3,7 @@
 import { createWidener, widenerSite } from "./widener.mjs";
 import { createStata, stataSite } from "./stata.mjs";
 import { isStataData, unpackStata } from "./stata-transfer.mjs";
+import { oneShotWorker } from "../one-shot-worker.mjs";
 import { environment } from "./skyline.mjs";
 
 export const landmarks = [
@@ -33,32 +34,11 @@ let reflection;
 // neighborhood for the first time. Consecutive blocks reuse the live model.
 // A superseding camera can share the pending buffers. The one-shot worker
 // releases its scratch arrays even when its requesting block was cancelled.
-let pendingStata;
+const requestStata = oneShotWorker(isStataData);
 export function prepareStata(rows, previous, launch) {
   if (!rows.some(b => landmarkFor(b)?.site === stataSite) ||
       previous?.children.some(o => o.userData.landmarkRow === stataSite.row)) return null;
-  if (pendingStata) return pendingStata;
-  let worker;
-  try {
-    worker = launch();
-  } catch {
-    return null;
-  }
-  pendingStata = new Promise(resolve => {
-    const timer = setTimeout(() => resolve(null), 4000);
-    worker.onmessage = ({ data }) => {
-      clearTimeout(timer);
-      resolve(isStataData(data) ? data : null);
-    };
-    worker.onerror = worker.onmessageerror = () => {
-      clearTimeout(timer);
-      resolve(null);
-    };
-  }).finally(() => {
-    worker.terminate();
-    pendingStata = null;
-  });
-  return pendingStata;
+  return requestStata(launch);
 }
 
 export function addLandmarks(group, rows, plain, previous, stata) {

@@ -79,7 +79,7 @@ import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import { generateTrees, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
-import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBank, localStreets } from "./memorial-layer.mjs";
+import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { createTrips } from "./trips.js";
@@ -872,7 +872,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   for (const row of distantSites.keys()) reserved.add(row);
   if (records && cleared >= 0) for (const b of B) if (!keep(b)) reserved.add(b[4]);
   if (frontages) for (const row of frontages.keys()) reserved.add(row);
-  const nextBankRows = records ? illustrateBank(h, station ? ordinary.filter(b => records.has(b[4])) : ordinary, byRow, records, pilot, reserved) : null;
+  const nextBankRows = records ? yield* illustrateBankSteps(h,
+    station ? ordinary.filter(b => records.has(b[4])) : ordinary, byRow, records, pilot, reserved,
+    renderer, force ? null : () => new Worker("walk/finish-worker.js?v=@@FINISH@@")) : null;
   // Killian Court can span the edge of the loaded block. Keep its far wings
   // out of the background wall batch as well.
   const loaded = nextBankRows ? new Set(group) : null;
@@ -922,8 +924,20 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   const aprons = nextDistrict?.finish();
   if (aprons) aprons.geometry = yield* drapeGeometrySteps(aprons.geometry, terrain, [x, y]);
+  yield;
   street?.finish();
   yield;
+  // The roof heights and painted signs are private to this block. Submit
+  // each texture while the previous block is still visible. Cancellation
+  // releases them through the same material and field cleanup as a swap.
+  if (!force) {
+    for (const map of [street?.field.texture ?? nextDistrict?.field.texture,
+      street?.lettering, nextDistrict?.lettering]) {
+      if (!map) continue;
+      renderer.initTexture(map);
+      yield;
+    }
+  }
   yield* seatBuildingsSteps(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
     streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites });
   yield;

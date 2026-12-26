@@ -159,6 +159,7 @@ export function districtLayer({
   let painted = false;
   return {
     affected,
+    field,
     sites,
     draw(b, faces, roof) {
       const row = b[4],
@@ -228,7 +229,7 @@ export function districtLayer({
         const bikes = cycleParking(sites, x, y, mobile, terrain);
         if (bikes) ground.add(bikes);
       }
-      pens.finish();
+      this.lettering = pens.finish();
       details.finish();
       if (!painted) material.dispose();
       if (paving?.ix.length) {

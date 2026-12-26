@@ -54,6 +54,7 @@ def main():
         return hashlib.sha256(worker.read_bytes()).hexdigest()[:12]
 
     worker_version = bundle_worker('tree-worker.js', ['THREE-LICENSE'])
+    finish_version = bundle_worker('finish-worker.js', ['THREE-LICENSE'], '--alias:three=three/src/Three.Core.js')
     stata_version = bundle_worker('stata-worker.js', ['THREE-LICENSE'], '--alias:three=three/src/Three.Core.js')
     # Only numerical Three classes are needed to generate mesh buffers.
     buildings_version = bundle_worker('building-worker.js', ['THREE-LICENSE', 'EARCUT-LICENSE'],
@@ -73,6 +74,7 @@ def main():
     bundle.write_bytes(('/*! '+license_text+' */\n').encode()+bundle.read_bytes())
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
         .replace(b'@@WORKER@@',worker_version.encode())
+        .replace(b'@@FINISH@@',finish_version.encode())
         .replace(b'@@STATA@@',stata_version.encode())
         .replace(b'@@MEMORIAL@@',hashlib.sha256((output/'memorial-buildings.json').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BUILDINGS@@',buildings_version.encode())

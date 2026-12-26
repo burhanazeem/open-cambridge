@@ -19,6 +19,7 @@ viewer/neighborhoods/selection.csv linguist-generated=true
 walk/app.js linguist-generated=true -diff
 walk/tree-worker.js linguist-generated=true -diff
 walk/stata-worker.js linguist-generated=true -diff
+walk/finish-worker.js linguist-generated=true -diff
 walk/building-worker.js linguist-generated=true -diff
 walk/tiles/* linguist-generated=true
 walk/sites.dat binary

@@ -358,7 +358,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       return true;
     },
     finish() {
-      pens.finish();
+      this.lettering = pens.finish();
       if (!affected.size) wall.dispose();
     },
   };
