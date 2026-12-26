@@ -43,7 +43,7 @@
       </div>
       <div id="mapFrame">
         <canvas id="map" tabindex="0" aria-label="Map of parcels. Arrow keys pan, plus and minus zoom, Enter selects the center lot. A parcel list is also available."></canvas>
-        <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" title="Show whole city" aria-label="Show whole city">⤢</button></div>
+        <div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" title="Show whole city" aria-label="Show whole city">⤢</button><oc-music mix="city" manual></oc-music></div>
         <div id="hover" hidden></div><div id="scale"></div><div id="north" aria-hidden="true">▲<br>N</div>
       </div>
       <div id="listing" hidden>
@@ -78,4 +78,11 @@
 <script src="city.js"></script>
 <script src="model.js"></script>
 <script src="app.js"></script>
+<script>
+if (location.protocol.startsWith("http")) {
+  const music = document.createElement("script");
+  music.src = "../audio/music.js";
+  document.head.append(music);
+}
+</script>
 </body></html>

@@ -38,6 +38,8 @@ header nav { margin-left: auto; display: flex; gap: 22px; }
 #zoom { position: absolute; top: 14px; right: 14px; display: grid; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 #zoom button { width: 42px; height: 42px; font: 600 22px/1 Instrument, Arial, sans-serif; color: var(--navy); background: #fff; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 #zoom button:last-child { border-bottom: 0; }
+#zoom oc-music { justify-self: center; }
+@media print { oc-music { display: none !important; } }
 #tip { position: absolute; pointer-events: none; background: var(--navy); color: #fff; border-radius: 7px; padding: 6px 10px; font-size: 14px; max-width: 250px; }
 #legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid var(--line); font-size: 14px; }
 #legend span { display: flex; align-items: center; gap: 7px; }

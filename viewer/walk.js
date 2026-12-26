@@ -1117,7 +1117,9 @@ function launchRide() {
   }, { once: true });
   dialog.replaceChildren(ride, back);
   dialog.showModal();
+  $("music").toggleAttribute("paused", true);
   dialog.onclose = () => {
+    $("music").toggleAttribute("paused", false);
     dialog.replaceChildren();
     canvas.focus({ preventScroll:true });
     clock.getDelta();
@@ -1528,8 +1530,16 @@ function draw() {
 function bikeActive() {
   return state.bike && !state.roof && !localView;
 }
+function syncMusic() {
+  const light = liveLook?.name ?? state.light;
+  const quiet = ["rain", "blueHourEmber"].includes(light);
+  const mix = bikeActive() ? "ride" : quiet ? "evening" : light === "morning" ? "morning" : "walk";
+  const music = $("music");
+  if (music.getAttribute("mix") !== mix) music.setAttribute("mix", mix);
+}
 function updateBikeUI() {
   const active = bikeActive();
+  if ($("bike").classList.contains("on") !== active) syncMusic();
   $("bike").classList.toggle("on", active);
   $("bike").setAttribute("aria-pressed", String(active));
   $("bikeRig").hidden = !active || !state.showBars;
@@ -1582,7 +1592,7 @@ function setBike(on, announce = true) {
 }
 function soundBell() {
   if (!bikeActive()) return;
-  ringBell();
+  if (ringBell()) $("music").duck?.();
   const bell = $("bikeBell");
   if (!bell) return;
   clearTimeout(bellTimer);
@@ -1897,6 +1907,7 @@ function syncPrecipitation(kind) {
   }
 }
 function applyLighting() {
+  syncMusic();
   if (timeMachine?.active) {
     timedSky ??= createTimedSky(lighting);
     timedLook = timedSky(timeMachine.instant, ...blockCenter(at()));

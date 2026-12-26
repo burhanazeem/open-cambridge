@@ -134,7 +134,7 @@
       header button:hover {
         background: #1a425a;
       }
-      #sound {
+      #music {
         margin-left: auto;
       }
       #menu {
@@ -718,15 +718,25 @@
           top: calc(4vh + 60px);
         }
       }
+      @media (max-width: 400px) {
+        #back span {display:none}
+        #notes {font-size:12px}
+        header button {padding:7px}
+      }
+      @media (max-width: 350px) {
+        #hud > div {padding-inline:6px}
+        #hud b {font-size:19px}
+      }
     </style>
   </head>
   <body data-mode="grid">
     <canvas id="view" aria-label="Three-dimensional closed-course race in Cambridge"></canvas>
     <div id="wash"></div>
     <header>
-      <a href="walk.html?light=autumn#street=central" id="back">← Walk Mass Ave</a>
+      <a href="walk.html?light=autumn#street=central" id="back">← Walk<span>Mass Ave</span></a>
       <a id="notes" href="walk/CIRCUIT.md" target="_blank" rel="noopener">Sources</a>
-      <button id="sound" aria-pressed="false">Sound off</button>
+      <oc-music id="music" mix="race" dark manual></oc-music>
+      <button id="sound" aria-pressed="false">Engine off</button>
       <button id="camera" hidden>Camera</button><button id="pause" hidden>Pause</button>
     </header>
     <section id="menu">
@@ -780,6 +790,7 @@
       ><button data-key="right" aria-label="Steer right">▶</button><button data-key="boost">Boost</button
       ><button data-key="brake">Brake</button><button data-key="gas">Go</button>
     </div>
+    <script defer src="audio/music.js"></script>
     <script defer src="@@GAME@@"></script>
   </body>
 </html>

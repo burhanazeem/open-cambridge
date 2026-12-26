@@ -133,6 +133,9 @@ body[data-vehicle="sweeper"] #introMap{display:none}
 @media(pointer:coarse) and (max-height:530px) and (max-width:530px){
  body.racing #telemetry{left:var(--pad);right:var(--pad);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 92px)}
 }
+#music:not(:defined){display:none}
+@media(max-width:410px){#welcome .brand svg{display:none}#explore{padding:0 8px}}
+@media(max-width:355px){#welcome .brand svg{display:block}#backLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 </head>
 <body class="menu">
@@ -140,7 +143,7 @@ body[data-vehicle="sweeper"] #introMap{display:none}
 <div id="shade"></div>
 <header id="welcome">
  <a class="brand" id="walk" href="walk.html#riverbend" title="Open Riverbend Park in Walk Cambridge"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="18" r="16"/><path d="M5 20 Q12 12 18 20 Q24 12 31 20 M5 25 Q12 17 18 25 Q24 17 31 25 M8 14H28M18 9V22"/></svg> <span id="backLabel">Open Cambridge</span></a>
- <div class="controls"><button id="explore">Explore route</button><button class="round" id="settings" aria-label="Settings and controls"><svg viewBox="0 0 24 24"><path d="M3 6H8M13 6H21M3 18H11M16 18H21M3 12H14M19 12H21"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="13.5" cy="18" r="2.5"/></svg></button></div>
+ <div class="controls"><oc-music id="music" mix="ride" manual dark></oc-music><button id="explore">Explore route</button><button class="round" id="settings" aria-label="Settings and controls"><svg viewBox="0 0 24 24"><path d="M3 6H8M13 6H21M3 18H11M16 18H21M3 12H14M19 12H21"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="13.5" cy="18" r="2.5"/></svg></button></div>
 </header>
 <div id="menu">
  <div id="intro">
@@ -189,6 +192,13 @@ body[data-vehicle="sweeper"] #introMap{display:none}
  <hr><div class="controls"><button id="done">Close</button><button id="home" hidden>Home</button></div>
 </aside>
 <div id="loading"><strong>Memorial Drive</strong><div id="status" role="status">Loading Cambridge…</div></div>
+<script>
+if (location.protocol.startsWith("http")) {
+  const music = document.createElement("script");
+  music.src = "audio/music.js";
+  document.head.append(music);
+}
+</script>
 <script id="credits" type="text/plain">@@CREDITS@@</script>
 <script id="app" type="application/octet-stream">@@APP@@</script>
 <script>
