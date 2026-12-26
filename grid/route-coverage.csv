@@ -1,0 +1,348 @@
+cell,entryStreet,indexRows,refsElectric,refsHistoricGas,refsComcast,refsVerizon,archivesAttempted,archivesParsed,electric,gas,comcast,verizon,telecom,ofWhichProposed,ofWhichBurialInferred,sources
+"-7,-11",,2,1,0,1,0,1,1,0,0,0,0,0,0,0,
+"-13,-10",,2,0,0,2,1,2,2,0,0,0,0,0,0,0,
+"-12,-10",,1,0,0,1,1,1,1,0,0,0,0,0,0,0,
+"-9,-10",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,-10",,15,8,0,9,7,5,5,0,0,0,0,0,0,0,
+"-7,-10",Murray Hill Rd,24,9,3,21,10,3,3,1,4,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7CAM400Mass4APlus.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_MurrayHill.zip
+"-6,-10",,5,0,0,5,1,0,0,0,0,0,0,0,0,0,
+"-14,-9",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-13,-9",,2,0,0,2,1,1,1,0,0,0,0,0,0,0,
+"-12,-9",,2,0,0,2,1,2,2,0,0,0,0,0,0,0,
+"-11,-9",,2,0,0,2,2,1,1,0,0,0,0,0,0,0,
+"-10,-9",Alewife Brook Pkwy,1,1,0,0,0,2,2,0,0,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/Rte2atRte16_SurveyBase2014.zip
+"-9,-9",Alewife Brook Pkwy,12,9,0,6,1,3,3,0,1,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/Rte2atRte16_SurveyBase2014.zip
+"-8,-9",,17,3,0,15,4,2,2,0,0,0,0,0,0,0,
+"-7,-9",Cottage Park Ave,16,7,6,14,14,2,2,0,5,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7CAM400Mass4APlus.zip
+"-6,-9",Massachusetts Ave,27,5,5,25,15,2,1,0,7,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7CAM400Mass4APlus.zip
+"-5,-9",,1,0,1,1,1,0,0,0,0,0,0,0,0,0,
+"-15,-8",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-14,-8",,0,0,0,0,0,1,1,0,0,0,0,0,0,0,
+"-13,-8",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-8",,2,0,0,2,0,0,0,0,0,0,0,0,0,0,
+"-11,-8",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,-8",Alewife T Station Access Rd,1,1,0,0,0,2,2,0,0,1,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Rte2atRte16_SurveyBase2014.zip
+"-9,-8",Alewife Brook Pkwy,6,5,0,0,3,2,2,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Rte2atRte16_SurveyBase2014.zip
+"-8,-8",,15,6,0,12,13,1,1,0,0,0,0,0,0,0,
+"-7,-8",,27,5,0,27,15,1,1,0,0,0,0,0,0,0,
+"-6,-8",Massachusetts Ave,19,8,0,19,16,2,2,0,5,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7CAM400Mass4APlus.zip
+"-5,-8",,15,6,0,15,10,1,1,0,0,0,0,0,0,0,
+"-4,-8",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-15,-7",,3,0,0,3,0,2,2,0,0,0,0,0,0,0,
+"-14,-7",,5,2,0,4,0,1,1,0,0,0,0,0,0,0,
+"-13,-7",,3,2,0,1,0,1,1,0,0,0,0,0,0,0,
+"-12,-7",,6,4,0,4,1,2,2,0,0,0,0,0,0,0,
+"-11,-7",,4,2,0,4,2,3,3,0,0,0,0,0,0,0,
+"-10,-7",,9,9,4,5,8,1,1,0,0,0,0,0,0,0,
+"-9,-7",,9,9,2,2,8,0,0,0,0,0,0,0,0,0,
+"-8,-7",,5,4,0,4,5,0,0,0,0,0,0,0,0,0,
+"-7,-7",,16,6,0,16,7,1,1,0,0,0,0,0,0,0,
+"-6,-7",,28,8,0,27,2,2,2,0,0,0,0,0,0,0,
+"-5,-7",Haskell St,24,9,0,24,15,3,2,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Haskell.zip
+"-4,-7",,8,2,0,8,6,2,1,0,0,0,0,0,0,0,
+"-3,-7",,1,0,0,1,0,1,1,0,0,0,0,0,0,0,
+"-15,-6",Blanchard Rd,8,5,1,8,3,4,4,3,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-14,-6",Concord Ave,8,5,1,8,3,2,2,5,3,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-13,-6",Spinelli Pl,7,5,0,7,1,1,1,3,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-12,-6",,8,8,0,8,2,1,1,0,0,0,0,0,0,0,
+"-11,-6",,3,2,0,2,1,2,2,0,0,0,0,0,0,0,
+"-10,-6",,4,4,0,2,3,1,1,0,0,0,0,0,0,0,
+"-9,-6",,3,3,0,0,2,1,1,0,0,0,0,0,0,0,
+"-8,-6",,0,0,0,0,0,1,1,0,0,0,0,0,0,0,
+"-7,-6",,3,3,0,3,1,2,2,0,0,0,0,0,0,0,
+"-6,-6",,22,3,0,22,1,2,2,0,0,0,0,0,0,0,
+"-5,-6",Haskell St,17,6,0,17,6,2,2,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Haskell.zip
+"-4,-6",,18,8,0,18,12,2,1,0,0,0,0,0,0,0,
+"-3,-6",,19,8,2,18,9,4,4,0,0,0,0,0,0,0,
+"-2,-6",,4,1,1,4,1,1,1,0,0,0,0,0,0,0,
+"-15,-5",,2,1,0,2,0,2,2,0,0,0,0,0,0,0,
+"-14,-5",Concord Ave,3,2,0,3,2,1,1,9,2,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-13,-5",Concord Ave,3,2,0,2,2,1,1,11,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-12,-5",Concord Ave,10,9,0,9,7,1,1,17,5,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-11,-5",Concord Ave,6,5,0,4,5,2,2,12,3,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-10,-5",Concord Ave,12,12,0,7,10,2,2,7,6,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-9,-5",,5,3,0,3,0,1,1,0,0,0,0,0,0,0,
+"-8,-5",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-7,-5",,16,10,0,16,1,2,2,0,0,0,0,0,0,0,
+"-6,-5",,10,4,0,10,1,1,1,0,0,0,0,0,0,0,
+"-5,-5",Cogswell Ave,16,0,0,13,6,1,1,0,2,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"-4,-5",Mead St,28,8,0,25,6,1,1,1,6,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"-3,-5",Massachusetts Ave,27,11,0,25,18,5,4,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-2,-5",Somerville Ave,18,11,0,16,9,5,4,0,3,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-16,-4",,1,1,0,1,1,0,0,0,0,0,0,0,0,0,
+"-15,-4",,2,0,0,2,1,2,2,0,0,0,0,0,0,0,
+"-14,-4",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-13,-4",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-4",,1,1,0,1,0,0,0,0,0,0,0,0,0,0,
+"-11,-4",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,-4",Concord Ave,4,4,0,3,2,2,2,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-9,-4",,14,11,0,14,9,3,3,0,0,0,0,0,0,0,
+"-8,-4",,10,5,0,10,2,0,0,0,0,0,0,0,0,0,
+"-7,-4",,6,6,2,6,0,1,1,0,0,0,0,0,0,0,
+"-6,-4",Walden St,17,8,1,17,0,3,3,1,11,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Walden.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Chetwynd.zip
+"-5,-4",Chetwynd Rd,22,7,0,22,5,1,1,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Chetwynd.zip
+"-4,-4",,26,2,0,26,9,0,0,0,0,0,0,0,0,0,
+"-3,-4",,13,1,0,13,6,0,0,0,0,0,0,0,0,0,
+"-2,-4",Roseland St,18,11,0,17,13,8,5,0,13,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PrentissStreetSurveyBase2008.zip | https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-1,-4",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-16,-3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-15,-3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-14,-3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-13,-3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-11,-3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,-3",Off street,3,3,0,3,0,2,2,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-9,-3",Vassal Ln,12,7,0,12,4,5,5,3,7,0,0,0,0,3,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,-3",Concord Ave,24,6,10,24,16,1,1,6,6,0,0,8,0,0,https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf#page=3
+"-7,-3",Fayerweather St,22,12,6,22,8,1,1,2,7,0,0,2,2,0,https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf#page=3 | https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/09u1u21concordconformeddrawings.pdf#page=21 | https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/09u1u21concordconformeddrawings.pdf#page=7 | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Walden.zip
+"-6,-3",Sherman St,33,14,0,33,5,2,2,5,15,0,0,6,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Walden.zip
+"-5,-3",Off street,23,1,0,23,3,0,0,0,0,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"-4,-3",,27,4,0,27,5,0,0,0,0,0,0,0,0,0,
+"-3,-3",Linnaean St,19,11,0,19,13,1,1,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Gray.zip
+"-2,-3",Forest St,22,9,0,20,16,3,3,0,18,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PrentissStreetSurveyBase2008.zip | https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-1,-3",Prentiss St,14,4,0,14,6,1,1,0,11,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PrentissStreetSurveyBase2008.zip
+"-15,-2",,1,1,0,1,1,0,0,0,0,0,0,0,0,0,
+"-14,-2",,2,2,0,2,1,0,0,0,0,0,0,0,0,0,
+"-13,-2",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-2",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-11,-2",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,-2",Lexington Ave,17,7,0,16,2,2,2,0,10,0,0,1,0,1,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-9,-2",Lakeview Ave,15,4,0,15,3,3,3,7,25,0,0,1,0,8,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,-2",,19,2,6,19,7,0,0,0,0,0,0,0,0,0,
+"-7,-2",,27,11,0,27,14,0,0,0,0,0,0,0,0,0,
+"-6,-2",Huron Ave,26,13,0,26,15,0,0,4,2,0,0,4,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"-5,-2",Garden St,20,10,0,20,5,0,0,1,2,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_HvdLinnaean.zip
+"-4,-2",Linnaean St,12,8,0,12,10,1,1,3,2,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_HvdLinnaean.zip
+"-3,-2",Shepard St,21,1,4,21,13,3,2,0,17,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Shepard.zip | https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Gray.zip
+"-2,-2",Massachusetts Ave,18,7,3,17,14,4,3,0,9,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-1,-2",Garfield St,24,6,0,24,9,3,3,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PrentissStreetSurveyBase2008.zip
+"0,-2",,11,0,0,11,2,1,1,0,0,0,0,0,0,0,
+"1,-2",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-14,-1",Huron Ave,4,3,0,4,2,1,1,0,3,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-13,-1",Huron Ave,11,7,0,11,3,2,2,0,4,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-12,-1",Fountain Ter,2,2,0,2,0,2,2,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-11,-1",Huron Ave,4,4,1,2,3,2,2,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-10,-1",Huron Ave,17,11,1,14,11,4,4,9,28,0,0,6,0,15,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-9,-1",Lakeview Ave,14,9,0,14,10,2,2,11,28,0,0,23,0,34,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,-1",,19,8,5,19,14,0,0,0,0,0,0,0,0,0,
+"-7,-1",,21,11,0,21,8,0,0,0,0,0,0,0,0,0,
+"-6,-1",,18,4,0,18,5,1,1,0,0,0,0,0,0,0,
+"-5,-1",,12,10,0,12,11,0,0,0,0,0,0,0,0,0,
+"-4,-1",Shepard St,15,7,8,15,12,1,1,0,8,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Shepard.zip
+"-3,-1",Massachusetts Ave,22,10,16,19,15,4,3,0,14,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Shepard.zip | https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-2,-1",Mellen St,5,4,0,5,4,1,1,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-1,-1",,13,6,0,11,3,2,2,0,0,0,0,0,0,0,
+"0,-1",,15,0,0,15,5,1,1,0,0,0,0,0,0,0,
+"1,-1",,10,0,0,10,4,2,2,0,0,0,0,0,0,0,
+"-14,0",Lawn St,6,1,0,6,0,1,1,0,3,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/SurveyBase_Lawn2016.zip
+"-13,0",Lawn St,15,4,0,15,0,2,2,5,8,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/SurveyBase_Lawn2016.zip
+"-12,0",Huron Ave,14,3,0,14,0,3,3,0,7,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-11,0",Larchwood Dr,16,16,0,16,7,2,2,0,4,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-10,0",Grozier Rd,14,11,0,13,7,1,1,0,13,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-9,0",Lakeview Ave,11,5,0,10,3,1,1,10,37,0,0,2,0,12,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,0",,10,3,5,10,7,0,0,0,0,0,0,0,0,0,
+"-7,0",,16,10,0,15,13,0,0,0,0,0,0,0,0,0,
+"-6,0",,21,12,0,20,12,2,2,0,0,0,0,0,0,0,
+"-5,0",Brattle St,12,3,0,10,7,3,3,0,0,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/WillardSt_SurveyBase2016.zip
+"-4,0",,21,13,2,17,11,0,0,0,0,0,0,0,0,0,
+"-3,0",Follen St,16,15,0,6,14,6,6,0,3,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Mass1585Mass4B.zip
+"-2,0",,1,0,0,1,1,1,1,0,0,0,0,0,0,0,
+"-1,0",,4,3,0,0,4,1,1,0,0,0,0,0,0,0,
+"0,0",,18,6,3,16,16,3,3,0,0,0,0,0,0,0,
+"1,0",,22,7,0,22,7,3,3,0,0,0,0,0,0,0,
+"2,0",,9,1,0,9,0,1,1,0,0,0,0,0,0,0,
+"-14,1",,2,0,2,0,0,1,1,0,0,0,0,0,0,0,
+"-13,1",Belmont St,10,0,10,1,3,1,1,0,0,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/BelmontStSurveyBase2017.zip
+"-12,1",Holworthy St,15,3,3,11,7,3,3,2,1,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/BelmontStSurveyBase2017.zip
+"-11,1",,15,11,0,9,11,1,1,0,0,0,0,0,0,0,
+"-10,1",,12,10,0,9,11,0,0,0,0,0,0,0,0,0,
+"-9,1",Lexington Ave,14,12,0,8,12,1,1,2,8,0,0,3,0,5,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,1",Brattle St,19,14,7,16,17,1,1,0,0,0,0,1,0,1,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-7,1",,21,8,5,20,13,1,1,0,0,0,0,0,0,0,
+"-6,1",,35,14,0,34,9,3,3,0,0,0,0,0,0,0,
+"-5,1",Willard St,22,7,0,21,8,5,4,1,12,0,0,11,0,0,https://www.cambridgema.gov/TheWorks/documents/WillardSt_SurveyBase2016.zip
+"-4,1",,17,10,0,17,11,1,1,0,0,0,0,0,0,0,
+"-3,1",Massachusetts Ave,14,11,0,8,13,6,4,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip
+"-2,1",Massachusetts Ave,16,15,2,0,11,8,4,0,10,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip
+"-1,1",Quincy St,19,15,14,5,11,3,3,1,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/HarvardUnderpassUtilities20111209.zip
+"0,1",,18,9,11,17,16,2,2,0,0,0,0,0,0,0,
+"1,1",,19,9,3,19,10,2,2,0,0,0,0,0,0,0,
+"2,1",,15,3,8,15,5,3,3,0,0,0,0,0,0,0,
+"3,1",,2,0,2,2,0,0,0,0,0,0,0,0,0,0,
+"-12,2",Off street,3,3,0,0,3,1,1,1,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/BelmontStSurveyBase2017.zip
+"-10,2",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,2",,9,7,0,4,7,0,0,0,0,0,0,0,0,0,
+"-8,2",,7,7,0,4,6,0,0,0,0,0,0,0,0,0,
+"-7,2",,6,5,0,2,4,0,0,0,0,0,0,0,0,0,
+"-6,2",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+"-5,2",Mt Auburn St,9,7,0,5,6,2,1,2,0,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/WillardSt_SurveyBase2016.zip
+"-4,2",,30,18,0,27,18,2,1,0,0,0,0,0,0,0,
+"-3,2",Mt Auburn St,28,26,0,21,23,7,4,20,13,0,0,10,0,0,https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip | https://www.cambridgema.gov/TheWorks/documents/HarvardSquareSurveyBase2006_2013.zip | https://www.cambridgema.gov/TheWorks/documents/KioskSurveyBase2016.zip
+"-2,2",Massachusetts Ave,18,17,0,7,15,10,6,15,24,0,0,4,0,0,https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip | https://www.cambridgema.gov/TheWorks/documents/HarvardSquareSurveyBase2006_2013.zip | https://www.cambridgema.gov/TheWorks/documents/KioskSurveyBase2016.zip
+"-1,2",Quincy St,16,14,10,7,10,4,3,1,8,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip | https://www.cambridgema.gov/TheWorks/documents/HarvardUnderpassUtilities20111209.zip
+"0,2",,18,14,15,15,15,1,1,0,0,0,0,0,0,0,
+"1,2",Dana St,13,9,11,13,12,1,1,0,1,0,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Dana.zip
+"2,2",Maple Ave,22,7,22,21,14,5,4,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Dana.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Maple.zip
+"3,2",Maple Ave,17,7,17,16,12,5,4,9,8,0,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Maple.zip | https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf#page=12 | https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf#page=13
+"4,2",Amory St,30,20,30,29,23,9,9,5,2,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip | https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/inmansquare/inmansq_ifb_compiledplans.pdf#page=13
+"5,2",,18,10,13,17,13,6,5,0,0,0,0,0,0,0,
+"6,2",,21,7,12,21,13,6,6,0,0,0,0,0,0,0,
+"7,2",Harding St,18,6,5,17,13,5,5,2,16,0,0,6,0,0,https://www.cambridgema.gov/TheWorks/documents/SurveyBase_PorterHarding2016.zip
+"8,2",Porter St,12,5,0,12,5,6,5,0,7,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/SurveyBase_PorterHarding2016.zip
+"9,2",,14,4,1,13,9,1,1,0,0,0,0,0,0,0,
+"10,2",Monsignor OBrien Hwy,17,6,10,13,7,5,4,0,4,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"11,2",Water St,5,3,1,3,4,4,1,0,3,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"12,2",,0,0,0,0,0,3,1,0,0,0,0,0,0,0,
+"13,2",,1,1,0,0,1,3,0,0,0,0,0,0,0,0,
+"14,2",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,3",,6,2,0,5,1,0,0,0,0,0,0,0,0,0,
+"-8,3",,2,2,0,1,1,0,0,0,0,0,0,0,0,0,
+"-7,3",,7,4,0,5,1,0,0,0,0,0,0,0,0,0,
+"-6,3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-5,3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-4,3",,2,2,0,1,0,1,1,0,0,0,0,0,0,0,
+"-3,3",JFK St,12,9,0,8,8,5,5,20,7,0,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/HarvardSquareSurveyBase2006_2013.zip
+"-2,3",Holyoke St,27,25,0,16,18,2,2,6,4,0,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/HarvardSquareSurveyBase2006_2013.zip
+"-1,3",Massachusetts Ave,29,26,10,22,27,2,1,0,9,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip
+"0,3",,20,18,17,20,16,0,0,0,0,0,0,0,0,0,
+"1,3",Dana St,27,9,25,25,16,3,2,0,5,0,0,7,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Dana.zip
+"2,3",Maple Ave,27,12,27,27,19,1,1,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Maple.zip
+"3,3",King Pl,25,14,24,23,13,2,2,7,3,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"4,3",Amory St,18,12,18,18,4,3,3,9,1,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"5,3",,24,6,18,24,5,2,2,0,0,0,0,0,0,0,
+"6,3",,27,2,18,27,2,1,1,0,0,0,0,0,0,0,
+"7,3",,15,5,7,15,8,2,2,0,0,0,0,0,0,0,
+"8,3",Thorndike St,35,26,0,35,15,8,8,16,25,0,0,6,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"9,3",Thorndike St,23,14,4,23,17,6,6,0,11,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"10,3",Sciarappa St,23,11,13,22,16,9,9,0,5,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"11,3",Monsignor OBrien Hwy,24,20,7,13,20,13,11,0,9,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"12,3",Monsignor OBrien Hwy,16,10,6,3,7,14,6,0,11,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"13,3",Education Cir,10,6,1,8,2,5,2,0,0,0,1,0,1,0,https://www.cambridgema.gov/TheWorks/documents/9609-9424.zip
+"14,3",,4,2,0,3,1,3,2,0,0,0,0,0,0,0,
+"15,3",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,4",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,4",,1,0,0,1,0,0,0,0,0,0,0,0,0,0,
+"-8,4",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+"-7,4",,2,2,0,0,0,0,0,0,0,0,0,0,0,0,
+"-6,4",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-4,4",,1,0,0,0,1,1,1,0,0,0,0,0,0,0,
+"-3,4",,2,0,0,0,2,2,2,0,0,0,0,0,0,0,
+"-2,4",,11,10,0,1,4,0,0,0,0,0,0,0,0,0,
+"-1,4",,18,9,1,13,10,2,2,0,0,0,0,0,0,0,
+"0,4",Bay St,27,13,25,23,17,5,5,4,11,0,0,6,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Dana.zip | https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_BaySt.zip
+"1,4",Centre St,24,10,24,17,19,5,4,4,6,0,0,8,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Dana.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_BaySt.zip
+"2,4",,17,9,16,17,8,1,1,0,0,0,0,0,0,0,
+"3,4",Broadway,24,17,24,20,11,7,6,7,4,0,2,0,0,0,https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip | https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"4,4",Broadway,31,19,28,30,23,9,6,24,12,4,14,0,0,3,https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip | https://www.cambridgema.gov/TheWorks/documents/HvdStWaterMainAsbuilt2025062.zip | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip | https://www.cambridgema.gov/TheWorks/documents/BishopAllenSurveyBase_HvdWaterMain1.zip
+"5,4",Columbia St,23,5,23,22,13,1,1,3,5,5,10,0,0,0,https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip
+"6,4",,31,4,21,30,5,1,1,0,0,0,0,0,0,0,
+"7,4",,26,13,13,23,10,4,3,0,0,0,0,0,0,0,
+"8,4",Fulkerson St,18,10,2,16,4,1,1,5,6,0,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"9,4",Fifth St,19,1,3,16,12,1,1,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"10,4",Thorndike St,23,2,12,18,11,4,4,0,4,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"11,4",,13,9,2,6,10,2,2,0,0,0,0,0,0,0,
+"12,4",,7,7,0,3,7,4,3,0,0,0,0,0,0,0,
+"13,4",,9,9,0,3,6,6,4,0,0,0,0,0,0,0,
+"14,4",,2,1,0,2,0,2,2,0,0,0,0,0,0,0,
+"15,4",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,5",,2,1,0,1,0,0,0,0,0,0,0,0,0,0,
+"-9,5",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,5",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+"-7,5",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,5",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,5",,9,7,3,5,3,1,1,0,0,0,0,0,0,0,
+"0,5",Hayes St,20,4,20,17,6,3,3,0,9,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Dodge.zip
+"1,5",Jay St,19,0,19,17,7,1,1,0,5,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip | https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"2,5",Green St,32,28,30,29,24,4,3,7,3,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip | https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"3,5",Essex St,31,21,29,25,15,9,3,35,18,0,0,23,0,57,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip | https://www.cambridgema.gov/TheWorks/documents/HvdStWaterMainAsbuilt2025062.zip | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip | https://www.cambridgema.gov/TheWorks/documents/BishopAllenSurveyBase_HvdWaterMain1.zip
+"4,5",Norfolk St,31,11,24,30,10,6,3,1,29,0,0,2,0,3,https://www.cambridgema.gov/TheWorks/documents/HvdStWaterMainAsbuilt2025062.zip | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip | https://www.cambridgema.gov/TheWorks/documents/BishopAllenSurveyBase_HvdWaterMain1.zip
+"5,5",Windsor St,27,12,18,27,15,5,5,12,22,5,8,0,0,8,https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip | https://www.cambridgema.gov/TheWorks/documents/HvdStWaterMainAsbuilt2025062.zip | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip
+"6,5",Broadway,39,20,25,29,17,5,4,12,11,5,13,0,0,0,https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip
+"7,5",Portland St,13,12,2,9,12,5,0,5,2,0,1,0,0,0,https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip | https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip
+"8,5",Binney St,14,12,7,5,11,9,5,6,25,0,0,8,0,14,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip
+"9,5",Binney St,16,12,0,8,11,5,4,15,24,0,0,32,0,47,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip
+"10,5",Binney St,19,13,2,10,14,13,13,34,30,0,0,33,0,67,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip
+"11,5",Binney St,13,11,5,8,8,4,4,18,23,0,0,8,0,26,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip
+"12,5",,5,5,0,2,4,1,1,0,0,0,0,0,0,0,
+"13,5",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,6",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,6",,1,1,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,6",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,6",Western Avenue Bridge,0,0,0,0,0,0,0,3,0,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip
+"-1,6",Memorial Dr,21,19,7,14,12,2,2,30,8,0,0,10,0,0,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip
+"0,6",Western Ave,18,10,8,18,11,2,2,23,10,0,0,18,0,0,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Dodge.zip
+"1,6",Jay St,27,20,19,27,15,4,4,29,16,0,0,16,0,1,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip | https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/CottageLopezSurveyBase2017.zip
+"2,6",Pleasant St,32,31,28,31,24,7,6,24,5,0,0,13,0,8,https://www.cambridgema.gov/TheWorks/documents/WesternAvenue2018.zip | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/CottageLopezSurveyBase2017.zip
+"3,6",Green St,25,21,22,19,20,11,9,18,16,0,0,21,0,16,https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7Ch90Cont23B.zip
+"4,6",Bishop Allen Dr,33,21,6,29,20,9,5,31,32,0,0,27,0,56,https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7Ch90Cont23B.zip | https://www.cambridgema.gov/TheWorks/documents/BishopAllenSurveyBase_HvdWaterMain1.zip
+"5,6",School St,27,10,0,22,10,6,4,5,26,0,0,0,0,5,https://www.cambridgema.gov/TheWorks/documents/HvdStWaterMainAsbuilt2025062.zip | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip | https://www.cambridgema.gov/TheWorks/documents/BishopAllenSurveyBase_HvdWaterMain1.zip
+"6,6",Washington St,24,21,0,7,11,3,3,0,3,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/HvdStWaterMainAsbuilt2025062.zip
+"7,6",,15,14,0,6,8,5,3,0,0,0,0,0,0,0,
+"8,6",Broadway,13,9,0,6,11,8,4,10,6,0,0,5,0,0,https://www.cambridgema.gov/TheWorks/documents/MainStreet_BroadwayThirdToAmes.zip
+"9,6",Broad Canal Way,16,12,2,10,9,11,7,20,57,0,0,23,0,34,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip | https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_MainSt.zip | https://www.cambridgema.gov/TheWorks/documents/MainStreet_BroadwayThirdToAmes.zip | https://www.cambridgema.gov/TheWorks/documents/MainStreet_SurveyBase2014.zip
+"10,6",Linskey Way,16,9,1,10,1,3,1,36,38,0,0,7,0,43,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip | https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip
+"11,6",Land Blvd,17,16,6,5,11,4,4,31,34,0,0,17,0,48,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip
+"12,6",,1,1,0,0,0,1,1,0,0,0,0,0,0,0,
+"13,6",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,7",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,7",,11,11,0,5,7,1,1,0,0,0,0,0,0,0,
+"0,7",Pleasant St,28,23,9,27,9,2,2,4,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/FulkersonThorndikeStreetSurveyBase2015.zip
+"1,7",,26,22,24,26,17,1,1,0,0,0,0,0,0,0,
+"2,7",Decatur St,27,9,27,27,7,7,7,1,24,0,0,6,0,6,https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_Decatur.zip | https://www.cambridgema.gov/TheWorks/documents/CottageLopezSurveyBase2017.zip
+"3,7",Franklin St,27,17,24,21,12,5,5,11,7,0,0,1,0,1,https://www.cambridgema.gov/TheWorks/documents/CottageLopezSurveyBase2017.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7Ch90Cont23B.zip
+"4,7",Green St,24,19,11,18,14,10,9,4,4,0,0,3,0,3,https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7Ch90Cont23B.zip
+"5,7",,29,21,8,16,20,13,10,0,0,0,0,0,0,0,
+"6,7",,8,8,1,2,4,2,2,0,0,0,0,0,0,0,
+"7,7",Main St,11,9,1,1,8,5,5,1,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip
+"8,7",Ames St,15,13,0,6,13,5,5,33,22,0,0,14,0,47,https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip
+"9,7",Amherst St,19,19,0,12,18,13,10,60,27,0,0,49,0,69,https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip | https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_MemDr.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_MainSt.zip | https://www.cambridgema.gov/TheWorks/documents/MainStreet_BroadwayThirdToAmes.zip | https://www.cambridgema.gov/TheWorks/documents/MainStreet_SurveyBase2014.zip
+"10,7",Main St,9,9,0,0,5,3,2,20,1,0,0,10,0,11,https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_MemDr.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_MainSt.zip
+"11,7",,10,8,0,0,6,0,0,0,0,0,0,0,0,0,
+"12,7",,1,0,0,0,1,0,0,0,0,0,0,0,0,0,
+"-1,8",Pleasant St,6,5,0,5,2,2,2,0,2,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Chestnut.zip
+"0,8",Chestnut St,27,20,24,27,7,4,4,5,12,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Chestnut.zip | https://www.cambridgema.gov/TheWorks/documents/SurveyBase_Kenwoood2016.zip
+"1,8",Pearl St,24,14,24,24,11,2,2,3,12,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/SurveyBase_Kenwoood2016.zip
+"2,8",Valentine St,28,13,26,27,2,5,5,1,19,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_Decatur.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_Hamilton.zip
+"3,8",Tudor St,24,16,15,9,12,2,2,1,5,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_Decatur.zip
+"4,8",Vassar St,18,13,12,6,4,3,2,0,4,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006_VassarWestAsbuilt2010.zip
+"5,8",Vassar St,9,7,3,5,6,6,4,0,28,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006_VassarWestAsbuilt2010.zip
+"6,8",,5,5,0,0,5,4,4,0,0,0,0,0,0,0,
+"7,8",,2,2,0,0,0,0,0,0,0,0,0,0,0,0,
+"8,8",Amherst St,11,10,0,3,6,2,2,12,9,0,0,11,0,23,https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip
+"9,8",Memorial Dr,6,6,0,0,3,2,2,9,0,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_MemDr.zip
+"10,8",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"11,8",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"12,8",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,9",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,9",,7,5,0,5,6,3,3,0,0,0,0,0,0,0,
+"0,9",Pearl Street Pl,25,15,20,23,12,5,5,3,10,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Chestnut.zip
+"1,9",Chestnut St,27,12,26,25,8,3,3,2,16,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Chestnut.zip
+"2,9",Hamilton St,28,18,27,20,6,3,3,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_Hamilton.zip
+"3,9",Albany St,11,8,5,8,3,8,8,1,15,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006_VassarWestAsbuilt2010.zip | https://www.cambridgema.gov/TheWorks/documents/CMH7_Anglim.zip
+"4,9",Vassar St,4,0,0,3,1,4,3,0,16,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006_VassarWestAsbuilt2010.zip
+"5,9",,9,7,0,4,4,4,3,0,0,0,0,0,0,0,
+"6,9",,12,12,0,5,5,4,4,0,0,0,0,0,0,0,
+"7,9",,3,3,0,0,0,1,1,0,0,0,0,0,0,0,
+"8,9",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"9,9",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"10,9",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"11,9",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,10",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,10",,2,1,0,0,2,1,1,0,0,0,0,0,0,0,
+"0,10",Pearl St,10,3,7,7,2,2,2,0,1,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"1,10",Chestnut St,24,20,12,17,10,4,4,0,3,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Chestnut.zip
+"2,10",Vassar St,15,15,7,9,5,4,4,0,5,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Chestnut.zip | https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006_VassarWestAsbuilt2010.zip
+"3,10",Vassar St,9,7,1,4,3,3,3,0,6,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006_VassarWestAsbuilt2010.zip
+"4,10",,6,4,0,4,2,1,1,0,0,0,0,0,0,0,
+"5,10",,2,2,0,2,0,0,0,0,0,0,0,0,0,0,
+"6,10",,1,1,0,0,1,1,1,0,0,0,0,0,0,0,
+"7,10",,1,1,0,0,1,1,1,0,0,0,0,0,0,0,
+"8,10",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"9,10",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,11",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"0,11",,1,1,0,0,1,1,1,0,0,0,0,0,0,0,
+"1,11",,3,3,0,0,2,1,1,0,0,0,0,0,0,0,
+"2,11",,6,6,0,1,3,1,1,0,0,0,0,0,0,0,
+"3,11",,1,1,0,0,0,1,1,0,0,0,0,0,0,0,
+"4,11",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"5,11",,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

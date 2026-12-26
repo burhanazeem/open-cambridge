@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
-import { cellAt, pipeGeometry, syncStreetSymbols, vicinity } from "./city-layers.js";
+import { cellAt, pipeGeometry, planNetworks, syncStreetSymbols, vicinity } from "./city-layers.js";
 import { cityFixtures } from "./city-fixtures.js";
 import { createNavigator } from "./navigation.mjs";
 import { dispose } from "./dispose.js";
@@ -13,6 +13,7 @@ function data(file) {
   return JSON.parse(file.endsWith(".gz") ? gunzipSync(bytes) : bytes);
 }
 const index = data("grid/index.json"), core = data("grid/core.json.gz");
+const routes = data("grid/routes.json.gz");
 const cells = Object.entries(index.cells);
 const streets = data("walk/streets.json.gz");
 const lights = new Set(streets.lights.map(([x, y]) => [x, y].join()));
@@ -57,6 +58,152 @@ test("all grid cells reconcile with the three packs, without rendering drawing o
   }
   assert.deepEqual(totals, index.totals);
   for (const [key, cell] of cells) assert.deepEqual(counts.get(key), cell.counts, key);
+});
+
+test("plan routes have distinct IDs and geometry, drawing provenance and explicit status", () => {
+  const ids = new Set(), signatures = new Set(), sources = new Set(), statuses = new Set();
+  for (const [src, source] of Object.entries(routes.sources)) {
+    assert.ok(!Object.hasOwn(index.sources, src), "Would overwrite GIS source " + src);
+    assert.ok(source.label && source.note, src);
+    const url = new URL(source.url);
+    assert.equal(url.protocol, "https:", src);
+    if (/\.zip$/i.test(url.pathname)) {
+      assert.match(source.dwg, /\.dwg$/i, src);
+      for (const hash of [source.sha256, source.zipSha256]) assert.match(hash, /^[a-f\d]{64}$/i, src);
+    } else {
+      assert.match(url.pathname, /\.pdf$/i, src);
+      assert.match(url.hash, /^#page=[1-9]\d*$/, src);
+    }
+  }
+  for (const row of routes.rows) {
+    const [kind, src, id, label, info, diameter, start, end, paths, extra] = row;
+    assert.ok(Object.hasOwn(planNetworks, kind) && Object.hasOwn(routes.sources, src), id);
+    assert.ok(typeof id === "string" && id && !ids.has(id), "Bad or duplicate route ID " + id);
+    assert.ok(label && info && extra.layer && extra.basis, id);
+    assert.equal(info.startsWith("Proposed."), extra.status === "proposed", id);
+    assert.deepEqual([diameter, start, end], [null, null, null], "Unverified dimensions " + id);
+    ids.add(id);
+    sources.add(src);
+    statuses.add(extra.status);
+    assert.ok(paths.length, id);
+    for (const p of paths) {
+      assert.ok(p.length >= 4 && p.length % 2 === 0 && p.every(Number.isSafeInteger), id);
+      const points = Array.from({ length: p.length / 2 }, (_, i) => p.slice(i * 2, i * 2 + 2));
+      const signature = [kind, extra.status, [points.join(), points.reverse().join()].sort()[0]].join(":");
+      assert.ok(!signatures.has(signature), "Duplicate route in either direction " + id);
+      signatures.add(signature);
+    }
+  }
+  assert.deepEqual(sources, new Set(Object.keys(routes.sources)));
+  assert.deepEqual(statuses, new Set(["historical", "proposed"]));
+});
+
+// Walk uses feet, the source polylines use tenths of a foot.
+function nearPath(paths, x, y, limit) {
+  return paths.some(p => {
+    for (let i = 2; i < p.length; i += 2) {
+      const a = p[i - 2] / 10 - x, b = p[i - 1] / 10 - y;
+      const u = p[i] / 10 - x - a, v = p[i + 1] / 10 - y - b;
+      const t = Math.min(1, Math.max(0, -(u * a + v * b) / (u * u + v * v || 1)));
+      if (Math.hypot(a + t * u, b + t * v) <= limit) return true;
+    }
+    return false;
+  });
+}
+
+test("route coverage reconciles with the traces and locator rows, and Walk enters near a trace", t => {
+  const nav = createNavigator(streets.paths), records = data("grid/records.json.gz");
+  const seen = new Set(), codes = ["Electric", "HistoricGas", "Comcast", "Verizon"];
+  let anchors = 0;
+  assert.deepEqual(new Set(Object.keys(routes.coverage)), new Set(Object.keys(index.cells)));
+  for (const k of Object.keys(routes.cells)) assert.ok(index.cells[k], k);
+  for (const [key, { i, j }] of cells) {
+    const coverage = routes.coverage[key], ids = routes.cells[key] || [], counts = {};
+    const nearby = vicinity(routes, i, j);
+    assert.equal(new Set(nearby).size, nearby.length, "Repeated route across cell boundary " + key);
+    assert.equal(new Set(ids).size, ids.length, key);
+    const rows = ids.map(id => {
+      assert.ok(Number.isInteger(id) && routes.rows[id], key);
+      seen.add(id);
+      const row = routes.rows[id];
+      assert.ok(nearby.includes(row), key);
+      counts[row[0]] = (counts[row[0]] || 0) + 1;
+      return row;
+    });
+    assert.deepEqual(coverage.counts, counts, key);
+    assert.equal(coverage.proposed, rows.filter(r => r[9].status === "proposed").length, key);
+    const refs = (records.cells[key] || []).map(id => records.rows[id])
+      .filter(r => r[0] === "drawing" && codes.some(code => r[9][code]));
+    assert.equal(coverage.refs, refs.length, key);
+    assert.ok([coverage.checked, coverage.attempted].every(n => Number.isInteger(n) && n >= 0), key);
+    assert.ok(coverage.checked <= coverage.attempted, key);
+    if (coverage.anchor === null) {
+      assert.equal(coverage.street, null, key);
+      continue;
+    }
+    anchors++;
+    const [x, y] = coverage.anchor;
+    assert.ok(Number.isInteger(x) && Number.isInteger(y), key);
+    assert.equal(cellAt(x, y, index.width).join(), key);
+    const nearest = nav.nearest(x, y), entry = nav.sample(nearest);
+    assert.ok(nearest.dist <= Math.SQRT1_2 + .01, "Anchor off road " + key);
+    assert.equal(entry.name, coverage.street, key);
+    assert.equal(cellAt(entry.x, entry.y, index.width).join(), key);
+    // The build accepts up to 45 feet, plus rounding of the anchor and trace vertices.
+    assert.ok(rows.some(r => nearPath(r[8], x, y, 46)), "Anchor missed traces in " + key);
+  }
+  assert.ok(anchors);
+  assert.equal(seen.size, routes.rows.length);
+  t.diagnostic(anchors + " Walk entries for " + Object.keys(routes.cells).length + " traced cells");
+});
+
+test("real route instances stay below grade and retain historical lines and six-foot proposed dashes", t => {
+  const root = pipeGeometry(routes.rows), lengths = new Map();
+  for (const mesh of root.children) {
+    assert.ok(mesh.isInstancedMesh && mesh.visible);
+    const { items, category } = mesh.userData;
+    const [, , depth, radius] = planNetworks[category];
+    assert.equal(items.length, mesh.count);
+    const a = mesh.instanceMatrix.array;
+    assert.ok(a.every(Number.isFinite));
+    for (let i = 0; i < mesh.count; i++) {
+      const { row } = items[i], k = 16 * i;
+      assert.equal(row[0], category);
+      assert.ok(nearPath(row[8], a[k + 12], -a[k + 14], .001), row[2]);
+      assert.ok(Math.abs(a[k + 13] + depth) < 1e-5, row[2]);
+      const extent = Math.abs(a[k + 5]) / 2 + Math.hypot(a[k + 1], a[k + 9]);
+      assert.ok(Math.abs(extent - radius) < 1e-5 && a[k + 13] + extent < 0, row[2]);
+      const span = Math.hypot(a[k + 4], a[k + 5], a[k + 6]);
+      assert.ok(span > 0, row[2]);
+      if (row[9].status === "proposed") {
+        assert.ok(span <= 6.00001, row[2]);
+        if (!lengths.has(row)) {
+          const above = new T.Vector3(a[k + 12], 0, a[k + 14]);
+          const ray = new T.Raycaster(above, new T.Vector3(0, -1, 0));
+          assert.ok(ray.intersectObject(mesh).some(hit => hit.instanceId === i), "Cannot pick " + row[2]);
+        }
+      }
+      lengths.set(row, (lengths.get(row) || 0) + span);
+    }
+  }
+  let proposed = 0;
+  for (const row of routes.rows) {
+    const dashed = row[9].status === "proposed";
+    if (dashed) proposed++;
+    let expected = 0;
+    for (const p of row[8]) {
+      let feet = 0;
+      for (let i = 2; i < p.length; i += 2) feet += Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]) / 10;
+      // Dash phase continues around bends, with a three-foot gap after each six-foot dash.
+      expected += dashed ? Math.floor(feet / 9) * 6 + Math.min(6, feet % 9) : feet;
+    }
+    assert.ok(lengths.has(row), "Missing route instance " + row[2]);
+    assert.ok(Math.abs(lengths.get(row) - expected) < .001,
+      row[2] + " rendered " + lengths.get(row) + " ft, expected " + expected + " ft");
+  }
+  assert.ok(proposed);
+  t.diagnostic(lengths.size + " pickable traces including " + proposed + " proposed");
+  dispose(root);
 });
 
 test("every street anchor round-trips through Walk navigation in the same grid cell", t => {
@@ -263,4 +410,34 @@ test("Memorial Drive park symbols replace overlapping city benches and lamps onl
   syncStreetSymbols(block,undefined,false);
   assert.deepEqual([size("bench"),size("extraLight")],before);
   dispose(block);
+});
+
+test("the inferred-burial filter preserves valid entries and explicit provider evidence", () => {
+  const nav=createNavigator(streets.paths);
+  for(const [key,c] of Object.entries(routes.coverage)){
+    for(const strict of [false,true]){
+      const active=strict && c.direct ? c.direct:c;
+      const rows=(routes.cells[key]||[]).map(i=>routes.rows[i]).filter(r=>!strict || r[9].basis!=="separate overhead layer");
+      const counts={};
+      for(const row of rows)counts[row[0]]=(counts[row[0]]||0)+1;
+      assert.deepEqual(active.counts,counts,key);
+      assert.equal(Boolean(active.anchor||active.field),rows.length>0,key);
+      if(!rows.length)continue;
+      const [x,y]=active.anchor||active.field;
+      assert.equal(cellAt(x,y,index.width).join(),key);
+      const nearest=nav.nearest(x,y);
+      if(active.field){
+        assert.ok(nearest.dist<2500);
+        assert.ok(rows.some(r=>nearPath(r[8],x,y,.72)));
+      }else{
+        assert.equal(nav.sample(nearest).name,active.street,key);
+        assert.ok(rows.some(r=>nearPath(r[8],x,y,46)));
+      }
+    }
+  }
+  for(const [kind,src,id,,,,,,,extra] of routes.rows){
+    if(kind!=="verizon" && kind!=="comcast")continue;
+    assert.ok(routes.sources[src].dwg,id);
+    assert.ok(extra.layer.toLowerCase().includes(kind) || extra.annotations?.length,id);
+  }
 });

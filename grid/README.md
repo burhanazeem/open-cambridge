@@ -1,9 +1,10 @@
 # Cambridge street atlas
 
-Select a square on the [map](index.html) or search a street. Previous and Next traverse all 347 cells, west to east within each row, starting in the north. Choose a street in the cell before opening Walk to change the entry point. The City button fits the whole map.
+Select a square on the [map](index.html) or search a street. Outside Routes, Previous and Next traverse all 347 cells, west to east within each row, starting in the north. Choose a street in the cell before opening Walk to change the entry point. The City button fits the whole map.
 
 - **Utilities** shows water, storm, sanitary and combined systems. Click a line or point to open its source. Retired features start hidden.
 - **Streets** shows GIS outlines, pavement markings, accessibility, lighting, signs, trees and other fixtures. Zoom in to resolve the detail. A tree with an overhead wire attribute is evidence at a point only.
+- **Routes** opens [traces from public plans](index.html#4,4~routes). The arrows jump between 153 mapped cells. Choose **3D routes** or **Below routes** and tap a line for the source drawing. **All** adds water, sewers and drainage. Dashed runs are proposed. Turn off **Include inferred burial** to hide records where a distinct overhead layer suggests burial. See the [drawing methods](../layers/plan_routes/), [cell ledger](route-coverage.csv) and [CAD screening ledger](route-cad.csv).
 - **Drawings** filters the City's [GeoIndex](https://gisserver.cambridgema.gov/arcgis/rest/services/AxisGIS/DPW/MapServer/31) by electric, communications, historic gas and water or sewer references. Codes and filenames belong to street segments. Check the source record if a municipal document link is unavailable.
 - **Projects** links [DPW project segments](https://gisserver.cambridgema.gov/arcgis/rest/services/DPWAGOLLayers/MapServer/0) and nearby traffic plans. The library has 75 pages and 146 distinct PDF URLs. [Sheet limits and matching methods](../layers/grid-references/methods.md) distinguish intersection, partial-block and corridor references. Availability checks do not establish construction.
 - **Walk 3D, X-ray and Below** enter the street scene. Drag to look, use WASD to move and click a feature to inspect it. Set street opacity and camera depth independently. Open Display → Street layers from a normal city street. The [River and Pleasant design](../examples/river-pleasant/) remains a separate local study.
@@ -29,7 +30,9 @@ Snapshot checked December 25, 2026. The [boundary](https://www.cambridgema.gov/g
 
 The [cell ledger](coverage.csv) contains display categories, drawing reference counts and walk availability. The [source audit](audit.csv) counts spatial matches per layer after duplicate overlays and exclusions. The [source catalogue](sources.csv) lists URLs, retrieval or source dates where known, checksums, counts and caveats. IDs are one-based shapefile rows or ArcGIS OBJECTIDs within the cited snapshot. Multiple records can describe one asset.
 
-The three compressed data files contain 333,051 source records, each stored once. A cell references each intersecting record once. Adding cell totals will double-count lines and outlines crossing the grid. A point on an internal grid edge is assigned to one cell. The terrain layers and alternative catch basin inventory are audited only. The DPW inventory supplies catch basins for display. Walk retains its own base geometry, tree and lamp rendering. The map carries additional detail including meter spaces, alternative statuses and stormwater practices.
+The three original compressed data files contain 333,051 source records, each stored once. A cell references each intersecting record once. Adding cell totals will double-count lines and outlines crossing the grid. A point on an internal grid edge is assigned to one cell. The terrain layers and alternative catch basin inventory are audited only. The DPW inventory supplies catch basins for display. Walk retains its own base geometry, tree and lamp rendering. The map carries additional detail including meter spaces, alternative statuses and stormwater practices.
+
+The separate `routes.json.gz` file adds 2,332 traces from 50 CAD drawings and five PDF pages, including three proposals. It uses horizontal plan geometry and illustrative depth. Telecom includes cable and telephone lines without confirmed providers. Other streets may have only index references.
 
 ## Accuracy and limits
 
