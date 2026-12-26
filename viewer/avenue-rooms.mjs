@@ -1,6 +1,8 @@
 // Illustrative interiors only. This artwork is generated locally, with no
 // photos or information about the occupants of a particular address.
-// The glazing shader samples 16 distant walls, 16 displays and 4 sill cards.
+// The atlas contains 16 distant walls, 16 displays, 4 sill cards and six
+// additional scenes in two layers.
+import { displays } from "./district-displays.mjs";
 const pages = new Map();
 
 export function roomAtlas(T, mobile) {
@@ -9,7 +11,7 @@ export function roomAtlas(T, mobile) {
   if (!page) {
     const image = document.createElement("canvas");
     image.width = 1024 * scale;
-    image.height = 1440 * scale;
+    image.height = 1920 * scale;
     const ctx = image.getContext("2d");
     ctx.scale(scale, scale);
     drawRooms(ctx);
@@ -253,4 +255,5 @@ function drawRooms(c) {
       if (i > 1) pot(60, 160, 1.3, true);
     });
   }
+  displays({ c, draw, box, oval, table, frame, pot, pendant, lightPool, rnd, pick, shelf });
 }

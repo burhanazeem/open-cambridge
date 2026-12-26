@@ -488,3 +488,55 @@ test("the Square lifts its actors and furniture once and leaves the kiosk with i
   for (const [i, x] of [20, 50].entries())
     close(chairs.instanceMatrix.array[16*i+13], 1 + terrain.elevationAt(x, 10), 0.001);
 });
+
+test("long Charles River path triangles follow the same grid as the bank", () => {
+  const root = new T.Group();
+  const geometry = new T.BufferGeometry();
+  const pts = [3983,.365,8208, 4119,.365,8237, 3976,.365,8216];
+  geometry.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
+  geometry.setAttribute("uv", new T.Float32BufferAttribute([2,0,2,12,2,16], 2));
+  const mesh = new T.Mesh(geometry);
+  mesh.name = "Charles River paths";
+  root.add(mesh);
+  drapeDetails(root, city);
+  const { position, uv } = mesh.geometry.attributes, index = mesh.geometry.index;
+  assert.ok(position.count>3 && uv.count===position.count);
+  // Test at triangle interiors. Simply raising the three original corners
+  // lets the gravel surface cut straight across the bank's relief.
+  let count=0;
+  for(let i=0;i<index.count;i+=3){
+    const center=new T.Vector3();
+    for(let j=0;j<3;j++){
+      const v=index.getX(i+j);
+      assert.equal(uv.getX(v),2);
+      center.add(new T.Vector3().fromBufferAttribute(position,v));
+    }
+    center.divideScalar(3);
+    close(center.y, city.elevationAt(center.x,-center.z)+.365,.002,"gravel above terrain");
+    count++;
+  }
+  assert.ok(count>5);
+});
+
+test("district piers reach the downhill curb without moving their tops or upper trim", () => {
+  const terrain = slope(), b = box(0, 0), group = new T.Group();
+  const finish = { mat: new T.MeshBasicMaterial(), w: 1, h: 1 };
+  const pier = new T.InstancedMesh(new T.BoxGeometry(), finish.mat, 3);
+  pier.userData.instances = new Uint32Array([7, 7, 7]);
+  pier.userData.seatTrim = true;
+  for (const [i, y] of [5, 15, 5].entries()) {
+    const m = new T.Matrix4().makeRotationZ(i === 2 ? .2 : 0);
+    pier.setMatrixAt(i, m.scale(new T.Vector3(8, 10, 2)).setPosition(-6, y, 1));
+  }
+  group.add(pier);
+  const before = pier.instanceMatrix.array.slice();
+  const sites = seatBuildings(group, terrain, { find: () => b, streets: null, mats: { brick: finish, solid: finish } });
+  const { base } = sites.get(b), m = pier.instanceMatrix.array;
+  assert.ok(m[5] > 10);
+  close(m[13] - m[5] / 2, terrain.elevationAt(-10, -2) - .15, .001);
+  close(m[13] + m[5] / 2, base + 10, .001);
+  for (const i of [16, 32]) {
+    close(m[i+13], base + before[i+13], .001);
+    close(m[i+5], before[i+5], .001);
+  }
+});
