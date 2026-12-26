@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createSearch } from "./addresses.mjs";
-import { linkedBuilding, lotLink, searchedBuilding, walkSettings, watchWalkLinks } from "./links.mjs";
+import { linkedBuilding, lotLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
 const { P, B } = read("sites.dat");
@@ -32,6 +32,11 @@ test("an open card comes before the searched building, and only on the same lot"
   assert.equal(link(null, null), "#F");
   assert.equal(lotLink(hit.lot, "F", { roof: true, plain: true }, matched), "#F~roof~geometry~row-17010");
   assert.equal(linkedBuilding(["row-" + away[4]], byRow, hit.lot).building, undefined);
+});
+
+test("a point without a parcel keeps roof and geometry modes without a building row", () => {
+  assert.equal(viewLink("point=-389,456", { roof: true, plain: true }), "#point=-389,456~roof~geometry");
+  assert.equal(viewLink("point=-389,456", street), "#point=-389,456");
 });
 
 test("Walk restores cycling mode and loads the destination once per history entry", () => {

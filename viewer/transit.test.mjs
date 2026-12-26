@@ -62,6 +62,37 @@ test("Walk can select a train after the occupied track moves outside the origina
   }
 });
 
+for (const [route, left, right] of [["Red", 7, 7], ["Green-D", 4, 4], ["Red", 7, 4]]) {
+  test(route + " display only interpolates matching grades (" + left + " to " + right + ")", async t => {
+    const path = [-600, -500, 100, 600].map(dx => [x + dx, y]);
+    const source = { id: "s", grade: [left, null, null, right],
+      depth_ft: [left === 7 ? 20 : 0, null, null, right === 7 ? 60 : 0],
+      height_ft: [left === 4 ? 20 : 0, null, null, right === 4 ? 60 : 0] };
+    const files = {
+      "data/service-shapes.json": { shapes: [{ id: "s", route, line: path }] },
+      "data/rail-depth.json": { shapes: [source] },
+      "data/train-fleet.json": {},
+    };
+    const vehicle = { id: "v", attributes: { longitude: -71.1, latitude: 42.37, updated_at: new Date().toISOString() },
+      relationships: { route: { data: { id: route } } } };
+    t.mock.method(globalThis, "fetch", async url => Response.json(files[url] || { data: [vehicle] }));
+    const trains = await walkTrains(new Group(), []);
+    t.after(() => { trains.visible = false; });
+    trains.visible = true;
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(trains.update(x, y), 1);
+    assert.equal(trains.count, left === 4 && right === 4 ? CONSISTS[route].cars : 0);
+    trains.xray = true;
+    trains.update(x, y);
+    assert.deepEqual(trains.depth.shapes[0], source);
+    if (left !== right) return assert.equal(trains.count, 0);
+    assert.equal(trains.count, CONSISTS[route].cars);
+    const head = x - CONSISTS[route].length / 2;
+    const car = trains.pick(new Raycaster(new Vector3(head, 100, -y), new Vector3(0, -1, 0)));
+    assert.ok(Math.abs((left === 7 ? car.depth : car.height) - (40 + (head - x) / 30)) < 0.01);
+  });
+}
+
 test("the 2D map ages reports between polls and cancels the timer on stop", async t => {
   const now = 1000000;
   t.mock.timers.enable({ apis: ["Date", "setTimeout"], now });

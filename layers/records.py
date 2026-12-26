@@ -73,6 +73,7 @@ class Snapshot:
                 "loc_id": lot["loc_id"],
                 "map_lot": lot["ml"],
                 "address": lot["cdd_address"] or None,
+                "intersection_sqft": _number(link["intersection_sqft"]),
                 "footprint_share_pct": _number(link["footprint_share_pct"]),
                 "cdd_land_area_sqft": _number(lot["cdd_land_area_sqft"]),
                 "gis_area_sqft": _number(lot["gis_area_sqft"]),

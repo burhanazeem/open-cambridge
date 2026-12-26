@@ -234,6 +234,19 @@ test("search still finds buildings by ID, map-lot, street and parcel address", a
   assert.equal(rowsOnPage(assessing.ids).includes(5030), true);
 });
 
+test("material search finds wall records and keeps descriptions separate from wall evidence", async () => {
+  const { ids } = await openIndex("?q=MeTaL&filter=unreviewed");
+  // 43 Smith Pl has a metal wall record and no individual notes.
+  assert.ok(rowsOnPage(ids).includes(2702));
+  assert.ok(!rowsOnPage(ids).includes(17973));
+
+  // 290 Binney St mentions a metal lattice but has no assessed wall material.
+  ids.filter.value = "no_wall";
+  ids.filter.onchange();
+  assert.ok(!rowsOnPage(ids).includes(2702));
+  assert.ok(rowsOnPage(ids).includes(17973));
+});
+
 test("notes cannot turn a longer house number into a matching address", async () => {
   const { ids } = await openIndex("");
   for (const [text, row] of [

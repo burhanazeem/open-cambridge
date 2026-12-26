@@ -14,7 +14,7 @@ import { createSkyMenu } from "./sky-menu.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { linkedBuilding, lotLink, searchedBuilding, walkSettings, watchWalkLinks } from "./links.mjs";
+import { linkedBuilding, lotLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
@@ -1060,6 +1060,8 @@ function closeDetails() {
 }
 function updateLink() {
   if (P[selected]) history.replaceState(null, "", lotLink(selected, P[selected][2], state, chosen, matched));
+  else if (location.hash.startsWith("#point="))
+    history.replaceState(null, "", viewLink(location.hash.slice(1).split("~")[0], state));
 }
 function changeView(roof) {
   if (state.roof === roof) return;
@@ -1202,10 +1204,10 @@ async function goPoint(x, y, address = "", building) {
   const height = (building && byId.get(building)?.[1]) || 0;
   state.tilt = clamp(Math.atan2(height * 0.42 - 5, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
   state.range = 155;
-  const link = "#point=" + Math.round(x) + "," + Math.round(y);
-  $("atlas").href = "Cambridge.html" + link;
+  const point = "point=" + Math.round(x) + "," + Math.round(y);
+  $("atlas").href = "Cambridge.html#" + point;
   showMode();
-  history.replaceState(null, "", link);
+  history.replaceState(null, "", viewLink(point, state));
   await loadBlock(true);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
@@ -1382,7 +1384,7 @@ function describe(b) {
       line("Map-lot", p[1]) +
       line("Land area", p[5] ? fmt(p[5]) + " ft²" : "Unknown") +
       line("Base districts", p[6] || "None");
-  if (b[1]) html += line("Footprint peak", fmt(b[1]) + " ft");
+  html += line("Footprint peak", b[1] ? fmt(b[1]) + " ft" : "Unknown");
   if (matched)
     html +=
       line("City model date", model[0] || "Unknown") +
@@ -1410,6 +1412,12 @@ function describe(b) {
   if (b[9]?.feature) html += line("Exterior record", b[9].feature);
 
   const flags = [];
+  const display = solids?.userData.heightAdjustments?.get(b[4]);
+  if (display?.drop)
+    flags.push("The viewer lowers this model by " + fmt(display.drop) +
+      " ft to sit on level ground. The displayed peak is " + fmt(display.peak) + " ft.");
+  else if (display)
+    flags.push("Height unknown. The " + display.peak.toFixed(2) + " ft thickness only marks the footprint.");
   if (p && b[5][0][1] < 90)
     flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");
   if (matched && b[1] && Math.abs(b[1] - model[4]) >= 5)
