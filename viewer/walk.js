@@ -1019,7 +1019,8 @@ function setNetwork(next,update=true,scope){
     const s=at();
     const target="point="+Math.round(s.x)+","+Math.round(s.y)+(next&&foot?"~field":"");
     const filter=(network.scope==="dry"?"~routes":network.scope==="all"?"~networks":"")+
-      ($("networkInferred").checked?"":"~direct");
+      (network.subset?"~"+network.subset:$("networkInferred").checked?"":"~direct")+
+      ($("networkWire").checked?(next==="fixtures"?"~wires":""):"~no-wires");
     if(next || location.hash.startsWith("#point="))
       history.replaceState(null,"",viewLink(target,state)+(next?filter+"~"+next:""));
   }
@@ -1255,6 +1256,9 @@ function draw() {
   }
   if (!streetMotion && life) life.group.visible = false;
   if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
+  // The pavement mirror and the main view must share the current wire layer.
+  network.syncOverhead(s, !localView && !state.roof && (!state.plain || network.mode) &&
+    !utilities.mode && !riverDesign, avenue?.life.userData);
   const glow = wet || liveLook?.nightFactor > 0;
   const reflective = wet && !utilities.mode && !network.mode;
   if (evening && (!glow || evening.wet !== reflective)) {
@@ -2818,6 +2822,8 @@ async function start() {
         }
         turnToPath();
         $("networkInferred").checked=!modes.includes("direct");
+        network.subset=modes.includes("archive")?"archive":modes.includes("ducts")?"ducts":"";
+        $("showWires").checked=$("networkWire").checked=!modes.includes("no-wires");
         setNetwork(layer,true,scope);
       }
       return;

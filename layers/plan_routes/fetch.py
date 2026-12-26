@@ -11,6 +11,8 @@ from urllib.parse import quote
 from zipfile import ZipFile
 
 from layers.plan_routes.build import DRAWINGS, HERE, ROOT
+from layers.plan_routes.survey import ADDITIONAL
+from layers.plan_routes.wires import WIRE_STEMS
 
 
 def inventory():
@@ -76,4 +78,4 @@ if __name__=="__main__":
     p.add_argument("directory",type=Path)
     p.add_argument("--sample",action="store_true",help="Only extract the Broadway example")
     args=p.parse_args()
-    fetch(args.directory.resolve(),{"001-0"} if args.sample else DRAWINGS)
+    fetch(args.directory.resolve(),{"001-0"} if args.sample else set(DRAWINGS) | set(ADDITIONAL) | set(WIRE_STEMS) | {"116-2","069-1","028-1"})
