@@ -26,7 +26,10 @@ function evidenceList(records) {
   const list = el("ul", null, "evidence");
   for (const record of records) {
     const item = el("li");
-    item.append(link(`../evidence/records/${record.file}`, record.place));
+    const name = record.file.replace(/\.json$/, "").replace(/-/g, " ");
+    const evidenceLink = link(`../evidence/records/${record.file}`, name);
+    evidenceLink.title = record.place;
+    item.append(evidenceLink);
     list.append(item);
   }
   return list;
@@ -39,7 +42,9 @@ function rowNode(row) {
     sourceCell("FY2027 parcel label", row.parcel_address, row.parcel_number),
   );
   const street = el("td", row.street);
+  street.className = "street";
   const lot = el("td", row.map_lot);
+  lot.className = "lot";
   const diff = el("td", String(row.difference));
   diff.className = "num";
   const go = el("td");

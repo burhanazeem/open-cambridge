@@ -62,6 +62,7 @@ test("the explorer inserts data as text and records the map and verify URL forma
   assert.match(app, /textContent/);
   assert.match(app, /\.\.\/Cambridge\.html#\$\{row\.loc_id\}/);
   assert.match(app, /\.\.\/verify\/\?q=\$\{encodeURIComponent\(row\.map_lot\)\}/);
+  assert.match(app, /record\.file\.replace/);
   assert.match(page, /does not correct, replace, or overwrite/);
   assert.match(page, /discrepancies\.json/);
 });
