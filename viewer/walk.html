@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
+    <script defer src="audio/music.js"></script>
     <script defer src="@@APP@@" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
@@ -860,7 +861,7 @@
       #walkEvidence strong,.caution {color:var(--ink)}
       .caution {border-color:var(--pine)}
       header {justify-content:flex-start;align-items:center;gap:10px}
-      #searchbox {width:clamp(215px,24vw,340px)}
+      #searchbox {width:clamp(215px,24vw,340px);min-width:190px}
       #search::placeholder {color:#526678;opacity:1}
       #level {position:static;transform:none;margin-left:auto}
       #toolbar {margin-left:0}
@@ -938,7 +939,7 @@
         header button,#style button,#level button,summary {font-size:13px;padding-inline:9px}
         #light {width:139px;padding:0 11px 0 8px;font-size:13px}
       }
-      @media(min-width:791px) and (max-width:1000px){
+      @media(min-width:791px) and (max-width:1080px){
         #style {position:absolute;right:0;top:60px}
         #junction {bottom:88px}
       }
@@ -1115,15 +1116,20 @@
         #liveWeather {font-size:11.5px}
         body:has(#liveWeather:not([hidden])) #placeBar {top:158px}
         body:has(#detail:not([hidden])) #liveWeather {display:none}
-        header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+        header {display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px}
         #searchbox,[data-place] #searchbox {width:100%;grid-column:1;grid-row:1}
         #views {grid-column:2;grid-row:1}
-        #placeSettings {grid-column:3;grid-row:1}
+        #music {grid-column:3;grid-row:1}
+        #placeSettings {grid-column:4;grid-row:1}
         #level {grid-column:1/3;grid-row:2;justify-self:start}
-        #lightPicker {grid-column:2/4;grid-row:2;justify-self:end}
+        #lightPicker {grid-column:2/5;grid-row:2;justify-self:end}
         #localBar,#placeBar {width:max-content;max-width:calc(100% - 20px)}
         #localBar button,#placeBar button {flex-shrink:0}
         #searchbox:has(#results:not(:empty)) {position:fixed;left:10px;right:10px;top:10px;width:auto;z-index:10}
+      }
+      @media(max-width:420px){
+        #searchbox #atlas {font-size:0;padding-inline:7px}
+        #atlas:before {content:"←";font-size:16px}
       }
       @media(max-width:370px){
         #searchbox a{padding-inline:3px;font-size:12px}
@@ -1238,6 +1244,8 @@
       #quickRace {display:inline-flex;align-items:center;gap:6px;padding:10px 13px;background:var(--warm);color:var(--ink);
         border-radius:10px;text-decoration:none;box-shadow:var(--shade);font-weight:700;pointer-events:auto}
       #quickRace:hover { background:var(--paper) }
+      #music {align-self:center}
+      .strolling #music {visibility:visible}
       @media(max-width:1210px){#quickRace {display:none}}
           #networkPanel a,#networkRecord a{display:block;margin-top:9px;color:#a8e8df;font-size:13px}
       #networkPanel #networkTabs{grid-template-columns:1fr 1fr 1fr}
@@ -1359,6 +1367,7 @@
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
+        <oc-music id="music" mix="walk"></oc-music>
         <details id="placeSettings">
           <summary>Display</summary>
           <div id="placeOptions" class="card">
