@@ -1,0 +1,822 @@
+{
+ "address": "30-32 Whittemore Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 13643,
+ "lot": "188-146",
+ "building_id": "14-19",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   754566.4440682663,
+   2970413.994258266
+  ],
+  "x_axis_deg": -94.56886902547495,
+  "z0_navd88_ft": 7.316258333333392
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/05/60/90.jpg",
+    "taken": "",
+    "server_date": "Tue, 08 Mar 2016 19:54:50 GMT"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/191920",
+    "exterior": [],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1302.0
+     ],
+     [
+      "DKW",
+      "Deck Wood",
+      244.0
+     ],
+     [
+      "FBM",
+      "Basement, Finished",
+      1282.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      60.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      1282.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3b4a4829c967b9e2b42243aa50eb6ae582b66093",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2423,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": 0.11,
+   "within_1ft": 0.868,
+   "over_3ft": 0.117
+  },
+  "walk_today": {
+   "returns": 2423,
+   "covered": 0.946,
+   "median_ft": 1.77,
+   "bias_ft": 1.74,
+   "within_1ft": 0.288,
+   "over_3ft": 0.085
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1347,
+   "assessor_sqft": 1302,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 15,
+   "guess": 44,
+   "photo": 40
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.2163642994400117,
+    2.487962511194107,
+    -2.628700619091518,
+    -49.938147967220324,
+    34.47796025284409,
+    6.942688031252667,
+    1417.3174384814508
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.88311779128637,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "30-32 Whittemore Ave",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The City's photo has no date in its metadata.",
+   "The balcony over the front bay, the front porch details and the basement windows are not modeled."
+  ],
+  "corners": {
+   "A.fl": [
+    -17.1,
+    19.7,
+    21.9
+   ],
+   "A.fr": [
+    -17.1,
+    -16.8,
+    21.9
+   ],
+   "A.bl": [
+    18.9,
+    19.7,
+    22.0
+   ],
+   "A.br": [
+    18.9,
+    -16.8,
+    22.0
+   ],
+   "A.r0": [
+    0.9,
+    1.4,
+    34.7
+   ],
+   "A.r1": [
+    1.8,
+    1.4,
+    34.5
+   ],
+   "B.fl": [
+    -17.1,
+    -16.8,
+    21.5
+   ],
+   "B.fr": [
+    -17.1,
+    -23.8,
+    21.0
+   ],
+   "B.bl": [
+    -0.6,
+    -16.8,
+    21.5
+   ],
+   "B.br": [
+    -0.6,
+    -23.8,
+    21.0
+   ],
+   "B.r0": [
+    -12.2,
+    -17.9,
+    25.7
+   ],
+   "B.r1": [
+    -5.6,
+    -17.9,
+    25.7
+   ],
+   "d1.fl": [
+    11.4,
+    8.6,
+    24.9
+   ],
+   "d1.fr": [
+    11.4,
+    -3.8,
+    25.3
+   ],
+   "d1.bl": [
+    18.8,
+    8.6,
+    24.9
+   ],
+   "d1.br": [
+    18.8,
+    -3.8,
+    25.3
+   ],
+   "d1.r0": [
+    11.4,
+    2.1,
+    29.5
+   ],
+   "d1.r1": [
+    18.8,
+    2.1,
+    29.5
+   ],
+   "d2.fl": [
+    -17.3,
+    1.5,
+    24.4
+   ],
+   "d2.fr": [
+    -17.3,
+    -5.8,
+    24.0
+   ],
+   "d2.bl": [
+    -11.7,
+    1.5,
+    24.4
+   ],
+   "d2.br": [
+    -11.7,
+    -5.8,
+    24.0
+   ],
+   "d2.r0": [
+    -17.3,
+    -2.0,
+    27.5
+   ],
+   "d2.r1": [
+    -11.7,
+    -2.0,
+    27.5
+   ],
+   "d3.fl": [
+    -0.4,
+    20.1,
+    24.7
+   ],
+   "d3.fr": [
+    -0.4,
+    11.1,
+    24.7
+   ],
+   "d3.bl": [
+    15.1,
+    20.1,
+    24.9
+   ],
+   "d3.br": [
+    15.1,
+    11.1,
+    24.9
+   ],
+   "d3.r0": [
+    7.5,
+    11.1,
+    30.2
+   ],
+   "d3.r1": [
+    7.5,
+    20.1,
+    30.2
+   ],
+   "d4.fl": [
+    -16.6,
+    -11.6,
+    23.9
+   ],
+   "d4.fr": [
+    -16.6,
+    -17.2,
+    23.9
+   ],
+   "d4.bl": [
+    -4.1,
+    -11.6,
+    25.2
+   ],
+   "d4.br": [
+    -4.1,
+    -17.2,
+    25.2
+   ],
+   "d4.r0": [
+    -8.9,
+    -17.2,
+    27.1
+   ],
+   "d4.r1": [
+    -8.9,
+    -11.6,
+    27.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      486,
+      108,
+      "A.fl"
+     ],
+     [
+      1068,
+      84,
+      "d2.r0"
+     ],
+     [
+      209,
+      113,
+      "d3.r1"
+     ],
+     [
+      1422,
+      359,
+      "B.fr"
+     ]
+    ],
+    "edges": [
+     [
+      478,
+      135,
+      470,
+      948,
+      "A.fl"
+     ],
+     [
+      1378,
+      357,
+      1397,
+      862,
+      "B.fr"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -17.2,
+      -18.0
+     ],
+     [
+      -17.2,
+      13.0
+     ],
+     [
+      -16.2,
+      13.0
+     ],
+     [
+      -16.2,
+      18.7
+     ],
+     [
+      -3.7,
+      18.7
+     ],
+     [
+      -3.7,
+      19.8
+     ],
+     [
+      18.2,
+      19.8
+     ],
+     [
+      18.2,
+      -16.1
+     ],
+     [
+      -1.4,
+      -16.1
+     ],
+     [
+      -1.4,
+      -18.0
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.711,
+       0.0,
+       34.06
+      ],
+      [
+       -0.711,
+       0.0,
+       35.81
+      ],
+      [
+       0.0,
+       0.711,
+       33.94
+      ],
+      [
+       0.0,
+       -0.711,
+       36.0
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "hip roof, mean miss 0.81 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      -1.4,
+      -15.6
+     ],
+     [
+      -1.4,
+      -23.0
+     ],
+     [
+      -16.2,
+      -23.0
+     ],
+     [
+      -16.2,
+      -15.6
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.851,
+       41.21
+      ],
+      [
+       0.0,
+       -0.851,
+       10.66
+      ],
+      [
+       0.851,
+       0.0,
+       36.02
+      ],
+      [
+       -0.851,
+       0.0,
+       20.96
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "hip roof, mean miss 0.86 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     11.4,
+     18.8,
+     -3.8,
+     8.6
+    ],
+    "base": 21.7,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.735,
+       28.05
+      ],
+      [
+       0.0,
+       -0.735,
+       31.23
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 2",
+    "area": [
+     -17.3,
+     -11.7,
+     -5.8,
+     1.5
+    ],
+    "base": 21.0,
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.937,
+       29.45
+      ],
+      [
+       0.0,
+       -0.937,
+       25.82
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 3",
+    "area": [
+     -0.4,
+     15.1,
+     11.1,
+     20.1
+    ],
+    "base": 21.0,
+    "top": {
+     "planes": [
+      [
+       0.714,
+       0.0,
+       24.98
+      ],
+      [
+       -0.714,
+       0.0,
+       35.64
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 4",
+    "area": [
+     -16.6,
+     -4.1,
+     -17.2,
+     -11.6
+    ],
+    "base": 21.0,
+    "top": {
+     "planes": [
+      [
+       0.429,
+       0.0,
+       31.0
+      ],
+      [
+       -0.429,
+       0.0,
+       23.41
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "left",
+    "at": 20.7,
+    "z": 2.6,
+    "span": [
+     12.3,
+     16.7
+    ],
+    "count": 4,
+    "run": 0.83,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 4",
+    "wall": "front",
+    "at": -18.1,
+    "z": 2.6,
+    "span": [
+     -6.4,
+     2.2
+    ],
+    "count": 5,
+    "run": 0.92,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#7f8e7e",
+   "trim": "#d8cfb6"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      702,
+      219,
+      788,
+      437
+     ],
+     [
+      988,
+      273,
+      1040,
+      409
+     ],
+     [
+      1086,
+      299,
+      1130,
+      425
+     ]
+    ],
+    "door": [
+     [
+      1028,
+      560,
+      1089,
+      753
+     ]
+    ]
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      373,
+      225,
+      410,
+      385
+     ],
+     [
+      369,
+      527,
+      402,
+      689
+     ],
+     [
+      234,
+      322,
+      250,
+      422
+     ],
+     [
+      219,
+      566,
+      242,
+      698
+     ],
+     [
+      175,
+      588,
+      193,
+      705
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "bays": [
+   {
+    "on": "front A",
+    "px": [
+     591,
+     449,
+     874,
+     818
+    ],
+    "depth": 1.8
+   },
+   {
+    "on": "front A",
+    "px": [
+     1200,
+     542,
+     1366,
+     788
+    ],
+    "depth": 1.8
+   }
+  ],
+  "dormers": [
+   {
+    "on": "front A",
+    "px": [
+     652,
+     49,
+     874,
+     203
+    ],
+    "head": "triangle",
+    "eave": 0.1,
+    "inset": 0,
+    "window": false,
+    "material": "wood"
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     12.3,
+     60
+    ],
+    "color": "#dcddd9"
+   },
+   {
+    "on": "B",
+    "z": [
+     12.3,
+     60
+    ],
+    "color": "#dcddd9"
+   },
+   {
+    "on": "dormer 1",
+    "z": [
+     0,
+     60
+    ],
+    "color": "#c9b3a2"
+   },
+   {
+    "on": "dormer 2",
+    "z": [
+     0,
+     60
+    ],
+    "color": "#c9b3a2"
+   },
+   {
+    "on": "dormer 3",
+    "z": [
+     0,
+     60
+    ],
+    "color": "#c9b3a2"
+   },
+   {
+    "on": "dormer 4",
+    "z": [
+     0,
+     60
+    ],
+    "color": "#c9b3a2"
+   },
+   {
+    "on": "bay p1",
+    "z": [
+     -5,
+     40
+    ],
+    "color": "#d8cfb6"
+   },
+   {
+    "on": "bay p2",
+    "z": [
+     -5,
+     40
+    ],
+    "color": "#d8cfb6"
+   },
+   {
+    "on": "dormer p1",
+    "z": [
+     0,
+     60
+    ],
+    "color": "#c9b3a2"
+   }
+  ],
+  "fill": true
+ }
+}
