@@ -2,6 +2,7 @@
 // the crosswalk cannot quietly put a model on another campus.
 import { createWidener, widenerSite } from "./widener.mjs";
 import { createStata, stataSite } from "./stata.mjs";
+import { isStataData, unpackStata } from "./stata-transfer.mjs";
 import { environment } from "./skyline.mjs";
 
 export const landmarks = [
@@ -28,7 +29,39 @@ export const landmarkFor = (b) =>
   landmarks.find((l) => l.site.row === b[4] && l.id === b[0] && b[2] === "BLDG");
 
 let reflection;
-export function addLandmarks(group, rows, plain, previous) {
+// Generate the folded walls and textures only when walking into Stata's
+// neighborhood for the first time. Consecutive blocks reuse the live model.
+// A superseding camera can share the pending buffers. The one-shot worker
+// releases its scratch arrays even when its requesting block was cancelled.
+let pendingStata;
+export function prepareStata(rows, previous, launch) {
+  if (!rows.some(b => landmarkFor(b)?.site === stataSite) ||
+      previous?.children.some(o => o.userData.landmarkRow === stataSite.row)) return null;
+  if (pendingStata) return pendingStata;
+  let worker;
+  try {
+    worker = launch();
+  } catch {
+    return null;
+  }
+  pendingStata = new Promise(resolve => {
+    const timer = setTimeout(() => resolve(null), 4000);
+    worker.onmessage = ({ data }) => {
+      clearTimeout(timer);
+      resolve(isStataData(data) ? data : null);
+    };
+    worker.onerror = worker.onmessageerror = () => {
+      clearTimeout(timer);
+      resolve(null);
+    };
+  }).finally(() => {
+    worker.terminate();
+    pendingStata = null;
+  });
+  return pendingStata;
+}
+
+export function addLandmarks(group, rows, plain, previous, stata) {
   if (plain) return rows;
   const found = rows.filter(landmarkFor);
   if (!found.length) return rows;
@@ -38,7 +71,8 @@ export function addLandmarks(group, rows, plain, previous) {
     // its transform for terrain seating until the new block is published.
     // The live meshes keep rendering in the old group, even on cancellation.
     const existing = previous?.children.find(child => child.userData.landmarkRow === site.row);
-    const model = existing ? existing.clone(false) : build();
+    const model = existing ? existing.clone(false)
+      : stata && site === stataSite ? unpackStata(stata) : build();
     model.userData.landmarkRow = site.row;
     if (existing) model.userData.reuse = existing;
     model.scale.setScalar(3937 / 1200);

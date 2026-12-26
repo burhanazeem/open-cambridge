@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { Box3, Group, Vector3 } from "three";
-import { landmarks, landmarkFor, addLandmarks, publishLandmarks } from "./campus/landmarks.mjs";
+import { landmarks, landmarkFor, addLandmarks, prepareStata, publishLandmarks } from "./campus/landmarks.mjs";
 import { rings, foot, offset } from "./campus/grounds.mjs";
 import { passageSite, createPassages } from "./campus/passages.mjs";
 import { makeSection } from "./campus/section.mjs";
@@ -123,4 +123,104 @@ test("adjacent walking blocks reuse a seated landmark only at publication", () =
   assert.equal(old.children.length, 0);
   assert.equal(next.children[0], live);
   assert.equal(live.children.length, 1);
+});
+
+test("Stata worker transfers the same exterior and three shared textures as a direct visit", async t => {
+  const previous = globalThis.self;
+  t.after(() => {
+    if (previous === undefined) delete globalThis.self;
+    else globalThis.self = previous;
+  });
+  // The same reflection canvas is shared by both mounts in Walk.
+  const doc = globalThis.document;
+  t.after(() => {
+    if (doc === undefined) delete globalThis.document;
+    else globalThis.document = doc;
+  });
+  const ctx = {
+    createLinearGradient: () => ({ addColorStop() {} }),
+    fillRect() {}, beginPath() {}, arc() {}, fill() {},
+  };
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  let reply;
+  globalThis.self = {
+    postMessage(data, transfer) {
+      reply = structuredClone(data, { transfer });
+      assert(transfer.every(buffer => buffer.byteLength === 0));
+    },
+  };
+  await import(new URL("../walk/stata-worker.js", import.meta.url));
+  let worker;
+  const row = B.find(b => b[4] === landmarks[1].site.row);
+  const job = prepareStata([row], null, () => (worker = { terminate() {} }));
+  worker.onmessage({ data: reply });
+  assert.equal(await job, reply);
+  const direct = new Group(), streamed = new Group();
+  addLandmarks(direct, [row], false);
+  assert.deepEqual(addLandmarks(streamed, [row], false, undefined, reply), []);
+  const live = streamed.children[0], original = direct.children[0];
+  assert.equal(live.userData.landmarkRow, row[4]);
+  assert.deepEqual(live.position, original.position);
+  assert.deepEqual(live.scale, original.scale);
+  assert.equal(live.rotation.y, original.rotation.y);
+  assert.equal(live.children.length, original.children.length);
+  const maps = new Set();
+  const bytes = arr => Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength);
+  for (const [i, mesh] of live.children.entries()) {
+    const ref = original.children[i];
+    assert.equal(mesh.name, ref.name);
+    assert.equal(mesh.userData.landmarkRow, row[4]);
+    assert(mesh.castShadow && mesh.receiveShadow);
+    ref.geometry.computeBoundingSphere();
+    assert.deepEqual(mesh.geometry.boundingSphere, ref.geometry.boundingSphere);
+    for (const [key, attr] of Object.entries(ref.geometry.attributes)) {
+      const got = mesh.geometry.attributes[key];
+      assert.equal(got.itemSize, attr.itemSize);
+      assert.equal(got.array, reply.meshes[i].attributes[key].array);
+      assert(bytes(got.array).equals(bytes(attr.array)), mesh.name + " " + key);
+    }
+    const a = mesh.material, b = ref.material;
+    for (const key of ["name", "metalness", "roughness", "alphaTest", "bumpScale", "side",
+      "vertexColors", "envMap", "envMapIntensity"]) assert.equal(a[key], b[key], key);
+    assert(a.color.equals(b.color));
+    assert.equal(a.bumpMap, b.bumpMap ? a.map : null);
+    if (!b.map) {
+      assert.equal(a.map, null);
+      continue;
+    }
+    maps.add(a.map);
+    for (const key of ["wrapS", "wrapT", "minFilter", "magFilter", "generateMipmaps", "anisotropy",
+      "colorSpace", "flipY"]) assert.equal(a.map[key], b.map[key], key);
+    assert.equal(a.map.image.width, b.map.image.width);
+    assert.equal(a.map.image.height, b.map.image.height);
+    assert(bytes(a.map.image.data).equals(bytes(b.map.image.data)));
+  }
+  assert.equal(maps.size, 3);
+});
+
+test("only the first block entering Stata starts a worker and failure permits a retry", async () => {
+  const row = B.find(b => b[4] === landmarks[1].site.row);
+  const previous = new Group(), live = new Group();
+  let launches = 0, terminated = 0, worker;
+  const launch = () => {
+    launches++;
+    return worker = { terminate() { terminated++; } };
+  };
+  assert.equal(prepareStata([], previous, launch), null);
+  assert.equal(prepareStata([[row[0] + "?", ...row.slice(1)]], previous, launch), null);
+  assert.equal(launches, 0);
+  assert.equal(prepareStata([row], previous, () => { throw Error("blocked"); }), null);
+  const first = prepareStata([row], previous, launch);
+  assert.equal(prepareStata([row], previous, launch), first);
+  assert.equal(launches, 1);
+  worker.onerror();
+  assert.equal(await first, null);
+  const retry = prepareStata([row], previous, launch);
+  worker.onmessage({ data: { meshes: [] } });
+  assert.equal(await retry, null);
+  assert.equal(terminated, 2);
+  live.userData.landmarkRow = row[4];
+  previous.add(live);
+  assert.equal(prepareStata([row], previous, launch), null);
+  assert.equal(launches, 2);
 });

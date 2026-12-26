@@ -25,7 +25,7 @@ import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from
 import { placeView } from "./place-view.js";
 import { addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
 import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
-import { addLandmarks, publishLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
+import { addLandmarks, prepareStata, publishLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
   isFoundry, oldVestibule } from "./foundry.mjs";
 import { reflectSky } from "./window-sky.js";
@@ -796,6 +796,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Only movement can keep drawing the previous block. Opening the page,
   // jumping to a distant camera or changing modes must never wait on a worker.
   const pending = !force && points.length && requestTrees(seq, points);
+  const stata = !force && !state.plain && prepareStata(group, solids,
+    () => new Worker("walk/stata-worker.js?v=@@STATA@@"));
   // Four of the pilot sites also have a street study. Choose a single
   // owner before either generator emits walls, and leave the pilot alone
   // if a building ID no longer identifies one and only one footprint.
@@ -861,7 +863,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   let prepared = sites.length && buildings ? yield buildings : null;
   const pilot = mountPilot(h, prepared?.pilot ?? buildPilot(sites), finishGlass, sharpness);
   yield;
-  const ordinary = addLandmarks(h, group, state.plain, solids);
+  const preparedStata = stata ? yield stata : null;
+  const ordinary = addLandmarks(h, group, state.plain, solids, preparedStata);
   // Reserve named Avenue facades before houses() draws them. The Avenue's
   // affected map is populated during that draw, too late to decide ownership.
   const reserved = new Set(studies.map(b => b[4]));
