@@ -12,6 +12,8 @@ Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 [**Every Lot**](lots/) compares the mapped use and dimensions of every FY2027 parcel with selected November 2026 zoning rules. Try [6 Harrington Road](lots/#F_755629_2969907) and its neighbor [8 Harrington Road](lots/#F_755631_2969872). Read the [methods and limits](lots/README.md) before using the results.
 
+[**Housing permits by year**](housing/) shows City projects and net unit changes since 2016, plus a sample of reported floor areas on new-construction permits. [Sources and method](housing/README.md).
+
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
 
 [**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
