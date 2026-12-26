@@ -10,6 +10,7 @@
 //
 // Local feet: x east, y north, height up. The scene stores them as (x, height, -y).
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { streetDirection } from "./entry.js";
 
 const LATTICE = 25;         // ft between draped vertices
@@ -162,7 +163,11 @@ export function createTerrain(data, water = []) {
 
 // Cut every triangle along the lattice and its diagonals, then lift the pieces. All attributes are
 // interpolated. With a center, ground outside the window around it is dropped.
-export function drapeGeometry(geometry, terrain, center) {
+export function drapeGeometry(...args) {
+  return finishNow(drapeGeometrySteps(...args));
+}
+
+export function* drapeGeometrySteps(geometry, terrain, center) {
   if (!terrain.enabled) return geometry;
   if (!geometry.attributes.normal) geometry.computeVertexNormals();
   const names = Object.keys(geometry.attributes), { west, north } = terrain.data.grid;
@@ -268,6 +273,7 @@ export function drapeGeometry(geometry, terrain, center) {
   }
   const corner = [0, 1, 2].map(() => new Float64Array(S));
   for (let f = 0; f < count; f += 3) {
+    if (f && !(f % 768)) yield;
     used = 0;
     const tri = corner;
     for (let c = 0; c < 3; c++) {
@@ -311,12 +317,18 @@ function liftVertices(mesh, terrain) {
 }
 
 // The meshes of ground.js.
-export function drapeGround(group, terrain, x, y) {
+export function drapeGround(...args) {
+  return finishNow(drapeGroundSteps(...args));
+}
+
+export function* drapeGroundSteps(group, terrain, x, y) {
   if (!terrain.enabled) return;
-  for (const mesh of group.children)
+  for (const mesh of group.children) {
+    yield;
     if (mesh.isInstancedMesh) drapeDetails(mesh, terrain);
     else if (mesh.name === "Street lights") liftVertices(mesh, terrain);
-    else mesh.geometry = drapeGeometry(mesh.geometry, terrain, [x, y]);
+    else mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
+  }
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
 }
 
@@ -510,7 +522,11 @@ const footingBrick = tint(0xb9a298), footingStone = tint(0xa7a197), footingPlain
 
 // Move everything that houses.js, pilot.js and the landmark models built onto its site, then
 // extend each wall and stoop down to the foundation bottom. find(row) and byId(id) return buildings.
-export function seatBuildings(group, terrain, { find, byId, streets, mats, plain, sites = new Map() }) {
+export function seatBuildings(...args) {
+  return finishNow(seatBuildingsSteps(...args));
+}
+
+export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats, plain, appearances, sites = new Map() }) {
   if (!terrain.enabled) return sites;
   function site(b) {
     const cached = sites.get(b);
@@ -549,7 +565,9 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
   const sunk = plain ? new Map() : sunkenPanes();
   const roots = [...group.children].sort((a, b) => !!b.userData.instances - !!a.userData.instances);
   for (const root of roots) {
-    const first = root.isMesh ? root : root.getObjectByProperty("isMesh", true), d = first?.userData || {};
+    yield;
+    const first = root.isMesh || root.userData.landmarkRow != null ? root : root.getObjectByProperty("isMesh", true);
+    const d = first?.userData || {};
     if (d.landmarkRow !== undefined) {
       const b = find(d.landmarkRow);
       if (!b) continue;
@@ -561,11 +579,11 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
             skirt(b, ring[i] / 10, -ring[i + 1] / 10, ring[j] / 10, -ring[j + 1] / 10, 0.3);
           }
     } else if (!root.isMesh) continue; // Street detail has its own ground pass.
-    else if (d.instances) seatInstances(root, d.instances);
+    else if (d.instances) yield* seatInstances(root, d.instances);
     else if (d.bldgID) {
       const b = byId(d.bldgID);
-      if (b) seatShell(root, b);
-    } else if (d.rows) seatShell(root);
+      if (b) yield* seatShell(root, b);
+    } else if (d.rows) yield* seatShell(root);
   }
   for (const batch of new Set([brick, stone])) batch.mount(group);
   return sites;
@@ -637,7 +655,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
 
   // Trim, glass and footing courses. A course that rests on the ground becomes the face of the
   // foundation, so its bricks keep their size however deep it goes.
-  function seatInstances(mesh, rows) {
+  function* seatInstances(mesh, rows) {
     const m = mesh.instanceMatrix.array, color = new T.Color();
     const bases = mesh.material.userData.architecture && new Float32Array(mesh.count);
     if (bases) mesh.geometry.setAttribute("wallBase", new T.InstancedBufferAttribute(bases, 1));
@@ -645,6 +663,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     // Windows, bars and trim arrive in long runs owned by the same building.
     let placement, panes;
     for (let i = 0; i < mesh.count; i++) {
+      if (i && !(i % 2048)) yield;
       if (!i || rows[i] !== rows[i - 1]) {
         const b = find(rows[i]);
         placement = b && site(b);
@@ -699,7 +718,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
   }
 
   // A mesh in which each face belongs to one building.
-  function seatShell(mesh, owner) {
+  function* seatShell(mesh, owner) {
     const p = mesh.geometry.attributes.position, index = mesh.geometry.index?.array;
     const faces = (index ? index.length : p.count) / 3, moved = index && new Uint8Array(p.count);
     // A stoop's own boxes start just below ground. Deepen those instead of adding a wall.
@@ -724,6 +743,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     const rows = mesh.userData.rows;
     let b, siteAt;
     for (let f = 0; f < faces; f++) {
+      if (f && !(f % 2048)) yield;
       if (!f || (!owner && rows[f] !== rows[f - 1])) {
         b = owner || find(rows[f]);
         siteAt = b && site(court ? find(17173) : b);
@@ -735,7 +755,7 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
           const a = first + c, e = first + (c + 1) % 3, o = first + (c + 2) % 3;
           if (p.getY(a) >= 0.6 || p.getY(e) >= 0.6 || !upright(p, a, e, o)) continue;
           skirt(b, p.getX(a), p.getZ(a), p.getX(e), p.getZ(e), Math.min(p.getY(a), p.getY(e)));
-          if (windows && !b.detailed) blankWall(b, blank, p, uv, color, a, e, o);
+          if (windows && !(appearances?.get(b) ?? b).detailed) blankWall(b, blank, p, uv, color, a, e, o);
         }
       }
       for (let c = 0; c < 3; c++) {

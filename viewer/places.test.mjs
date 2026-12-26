@@ -54,3 +54,31 @@ test("walking a local path maintains finite poses and a consistent map scale", (
     }
   }
 });
+
+test("guided walks and ± steps stop at both ends of every study and can reverse", () => {
+  for (const id of ["central", "then", "harvard", "mit", "hampshire", "deck", "station"]) {
+    const { length, sample, advance } = promenade(placeFor(id));
+    for (const stride of [10 / 60, 40 * 0.093, 28, length]) {
+      let d = 0, yaw = sample(0).yaw + 0.47, tilt = sample(0).tilt - 0.12;
+      for (const dir of [1, -1]) {
+        const end = dir === 1 ? length : 0;
+        for (let n = 0; n <= Math.ceil(length / stride); n++) {
+          const move = advance(d, dir * stride);
+          assert.ok(Math.abs(move.d - d) <= stride + 1e-9);
+          assert.ok(Math.abs(move.yaw) <= Math.PI);
+          assert.equal(move.end, move.d === end);
+          d = move.d;
+          yaw += move.yaw;
+          tilt += move.tilt;
+          if (move.end) break;
+        }
+        assert.equal(d, end);
+        // MIT crosses the heading wrap. Preserve the player's viewing offset.
+        const error = yaw - sample(end).yaw - 0.47;
+        assert.ok(Math.abs(Math.atan2(Math.sin(error), Math.cos(error))) < 1e-9);
+        assert.ok(Math.abs(tilt - sample(end).tilt + 0.12) < 1e-9);
+        assert.deepEqual(advance(d, dir * 28), { d, end: true, yaw: 0, tilt: 0 });
+      }
+    }
+  }
+});

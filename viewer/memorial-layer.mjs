@@ -38,14 +38,18 @@ export function localStreets(streets) {
   };
 }
 export function nearMemorial(x, y, radius = 525) {
+  return memorialDistance(x, y) < radius;
+}
+export function memorialDistance(x, y) {
+  let best = Infinity;
   for (let i = 1; i < route.length; i++) {
     const [a, b] = route[i - 1],
       dx = route[i][0] - a,
       dy = route[i][1] - b;
     const k = Math.max(0, Math.min(1, ((x - a) * dx + (y - b) * dy) / (dx * dx + dy * dy || 1)));
-    if ((x - a - dx * k) ** 2 + (y - b - dy * k) ** 2 < radius * radius) return true;
+    best = Math.min(best, (x - a - dx * k) ** 2 + (y - b - dy * k) ** 2);
   }
-  return false;
+  return Math.sqrt(best);
 }
 
 // Load the detailed mesh cache only when entering the corridor. Walk can

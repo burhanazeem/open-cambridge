@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { Box3, Group, Vector3 } from "three";
-import { landmarks, landmarkFor, addLandmarks } from "./campus/landmarks.mjs";
+import { landmarks, landmarkFor, addLandmarks, publishLandmarks } from "./campus/landmarks.mjs";
 import { rings, foot, offset } from "./campus/grounds.mjs";
 import { passageSite, createPassages } from "./campus/passages.mjs";
 import { makeSection } from "./campus/section.mjs";
@@ -103,4 +103,24 @@ test("Cutaway stays underground and aligns with the Stata drawing", () => {
   assert.equal(ghost.visible, false);
   section.setGhost(100);
   assert.equal(ghost.visible, true);
+});
+
+test("adjacent walking blocks reuse a seated landmark only at publication", () => {
+  const old = new Group(), next = new Group(), live = new Group();
+  const row = B.find(b => b[4] === landmarks[1].site.row);
+  live.userData.landmarkRow = row[4];
+  live.position.y = 42;
+  live.add(new Group());
+  old.add(live);
+  assert.deepEqual(addLandmarks(next, [row], false, old), []);
+  assert.equal(old.children[0], live);
+  assert.equal(next.children[0].children.length, 0);
+  assert.equal(next.children[0].position.y, .35);
+  next.children[0].position.y += 10;
+  assert.equal(live.position.y, 42);
+  publishLandmarks(next);
+  assert.equal(live.position.y, 10.35);
+  assert.equal(old.children.length, 0);
+  assert.equal(next.children[0], live);
+  assert.equal(live.children.length, 1);
 });

@@ -116,6 +116,7 @@ export function districtHeight(b, active) {
 }
 
 export function districtLayer({
+  fineRange,
   sites,
   group,
   near,
@@ -177,7 +178,7 @@ export function districtLayer({
         if (riseAt) f.rise = (a, d = 0) => riseAt(b, f.X + a * f.u + d * f.v, f.Y + a * f.v - d * f.u);
         f.mobile = mobile;
         f.dist = faceDistance(f, x, y);
-        f.fine = f.dist < (mobile ? 105 : 195);
+        f.fine = f.dist < (fineRange ?? (mobile ? 105 : 195));
         if (f.dist > (mobile ? 405 : 570) && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);

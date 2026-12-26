@@ -3,6 +3,8 @@
 import * as T from "three";
 import { facadeCanvas, FACADE_KINDS } from "./facades.js";
 import { shadeArchitecture } from "./architecture.js";
+import { distantWindows, windowProfile } from "./window-mask.mjs";
+import { finishNow } from "./slices.mjs";
 import { commercialWalls } from "./commercial-walls.mjs";
 import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
 import { kendallTiers } from "./commercial.mjs";
@@ -91,13 +93,15 @@ class Batch {
     this.cols = [];
     this.owners = [];
     this.info = mat === neutral ? null : [];
+    this.frames = mat.defaultAttributeValues?.framePaint ? [] : null;
   }
   // One eave and room seed per face, including worker triangles and roofs.
-  endFace(row, eave, room) {
+  endFace(row, eave, room, frame) {
+    if (this.frames) for (let i = 0; i < 3; i++) this.frames.push(frame.r, frame.g, frame.b);
     this.owners.push(row);
     this.info?.push(eave, room, eave, room, eave, room);
   }
-  face(points, row, colors, uv, eave = 0, room = 0) {
+  face(points, row, colors, uv, eave = 0, room = 0, frame) {
     for (let i = 0; i < 3; i++) {
       const [x, y, z] = points[i],
         c = colors[i];
@@ -105,21 +109,22 @@ class Batch {
       this.cols.push(c[0], c[1], c[2]);
       this.uv.push(uv[i][0], uv[i][1]);
     }
-    this.endFace(row, eave, room);
+    this.endFace(row, eave, room, frame);
   }
-  append(vertices, triangle, row, eave, room, tint) {
+  append(vertices, triangle, row, eave, room, roofTint, wallTint, frame) {
     let i = triangle * TRIANGLE_FLOATS;
-    const courses = tint && residentialRoofUV([i, i+6, i+12].map(k =>
+    const courses = roofTint && residentialRoofUV([i, i+6, i+12].map(k =>
       [vertices[k],-vertices[k+2],vertices[k+1]]));
     for (let j = 0; j < 3; j++, i += 6) {
       this.xyz.push(vertices[i], vertices[i + 1], vertices[i + 2]);
       if (courses) this.uv.push(...courses[j]);
       else this.uv.push(vertices[i + 3], vertices[i + 4]);
       const shade = vertices[i + 5];
-      if (tint) this.cols.push(tint[0]*shade,tint[1]*shade,tint[2]*shade);
+      if (roofTint) this.cols.push(roofTint[0]*shade,roofTint[1]*shade,roofTint[2]*shade);
+      else if (wallTint) this.cols.push(wallTint.r * shade, wallTint.g * shade, wallTint.b * shade);
       else this.cols.push(shade, shade, shade);
     }
-    this.endFace(row, eave, room);
+    this.endFace(row, eave, room, frame);
   }
   finish(group) {
     if (!this.xyz.length) return;
@@ -128,6 +133,7 @@ class Batch {
     g.setAttribute("color", new T.Float32BufferAttribute(this.cols, 3));
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
     if (this.info) g.setAttribute("wallInfo", new T.Float32BufferAttribute(this.info, 2));
+    if (this.frames) g.setAttribute("framePaint", new T.Float32BufferAttribute(this.frames, 3));
     g.computeVertexNormals();
     const m = new T.Mesh(g, this.mat);
     m.userData.rows = new Uint32Array(this.owners);
@@ -145,16 +151,21 @@ function distanceTo(b, x, y) {
   );
 }
 
+const palette = new Map();
+function paint(hex) {
+  if (!palette.has(hex)) palette.set(hex, new T.Color(hex));
+  return palette.get(hex);
+}
 const modernWall = (type) => type === "glass" || type === "metal";
-const entryRange = 250;
+const defaultDetail = { entry: 250, windows: 210 };
 
 // Send only the relevant geometry. Source views share entire cached tiles,
 // so never transfer them or clone the backing tiles with each block.
-export function shellInputs(near, x, y, exclude = () => false) {
+export function shellInputs(near, x, y, exclude = () => false, detail = defaultDetail) {
   const houses = [];
   let bytes = 0;
   for (const b of near) {
-    if (distanceTo(b, x, y) < entryRange || exclude(b)) continue;
+    if (distanceTo(b, x, y) < detail.entry || exclude(b)) continue;
     const row = b[4], model = models.get(row);
     // The worker extrudes a constant height. Let the main thread clip
     // evidence-backed roof forms so they do not flatten during movement.
@@ -162,7 +173,7 @@ export function shellInputs(near, x, y, exclude = () => false) {
     if (model) bytes += model.vertices.byteLength + model.index.byteLength;
     houses.push({
       row, building: b[2] === "BLDG", modern: modernWall(b[7]?.[0]),
-      stories: b[7]?.[2], estimate: b[8]?.[2],
+      stories: b.business?.stories ?? b[7]?.[2], estimate: b[8]?.[2],
       model, footprint: model ? null : b[3], height: b[1],
     });
   }
@@ -192,7 +203,12 @@ export function raiseLink(shape, design) {
     if (shape.vertices[i] === 0) shape.vertices[i] = design.soffit;
 }
 
-export function houses(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district) {
+// Initial views and offline coverage exhaust the same generator in one pass.
+// During movement the viewer can give control back to the visible scene.
+export function houses(...args) {
+  return finishNow(housesSteps(...args));
+}
+export function* housesSteps(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district, detail = defaultDetail, appearances) {
   const groups = new Map();
   // Keep display adjustments on this block, separate from the source records.
   const heightAdjustments = (group.userData.heightAdjustments = new Map());
@@ -200,23 +216,33 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
     if (!groups.has(mat)) groups.set(mat, new Batch(mat));
     return groups.get(mat);
   }
-  const decoration = relief(group, mats, { eye: [x, y] });
+  const decoration = relief(group, mats, { ...detail, eye: [x, y] });
   const roofs = residentialRoofs(group);
   const attic = gableBatch(group);
-  const workWalls = commercialWalls(group, mats, { eye: [x, y] });
+  const workWalls = commercialWalls(group, mats, { ...detail, eye: [x, y] });
   const workRoofs = commercialRoofs(group);
   const workplaces = group.userData.commercialDetails = new Map();
   const applied = group.userData.housingDetails = new Map();
+  let count = 0;
   for (const b of near) {
+    if (count === 8) {
+      yield;
+      count = 0;
+    }
+    count++;
     const replaceFront = !plain && study?.building === b;
     const row = b[4],
       official = models.get(row);
     if (skip.has(b[0])) continue;
+    // A superseded walk must not update the visible block's picking
+    // information. Keep the source object's identity for all ownership tests.
+    const view = appearances ? Object.create(b) : b;
+    appearances?.set(b, view);
     const ready = shells?.rows.get(row);
     const design = !plain && district?.sites.get(row);
-    const housing = b.homeDetail = !!(!plain && b.housing && !replaceFront && !design);
+    const housing = view.homeDetail = !!(!plain && b.housing && !replaceFront && !design);
     const work = !plain && !replaceFront && !design && b.business;
-    b.workDetail = b.workFront = null;
+    view.workDetail = view.workFront = null;
     const proposed = !official && !ready ? design?.height ?? avenue?.height(b) : undefined;
     const customHeight = proposed !== b[1] ? proposed : undefined;
     const project = work && !official && !b[1] && customHeight == null ? work.peak : undefined;
@@ -256,11 +282,22 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
     // Keep curtain walls continuous. Give apartment blocks full bays only
     // up close, where the extra trim can actually be seen.
     const apartment = housing && h <= 175 && span <= 290 && key !== "glass";
-    b.detailed = !plain && !aux && (domestic ? distance < 210 : apartment && distance < 128);
+    const canDetail = !plain && !aux && (domestic || apartment);
+    view.detailed = canDetail && distance < (domestic ? detail.windows : (detail.apartments ?? 128));
     const style = frontageStyle(b, key);
     if (housing) homePalette(b, style);
-    b.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
-    const wall = plain ? neutral : wallMaterial(key, b[9]?.tone ?? row % 4, aux);
+    view.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
+    // Choose the paint from the building alone. The anchor only controls
+    // whether a window projects or is drawn on the same wall.
+    const variant = b[9]?.tone ?? row % 4;
+    const body = !canDetail ? null : key === "wood"
+      ? housing && type === "shingle" ? cedarShingles() : mats.boards.mat
+      : key === "brick" ? mats.brick.mat : wallMaterial(key, variant, true);
+    const baseTint = body && paint(key === "wood" || b[9]?.wall ? style.wall : style.masonry || 0xfefefe);
+    const profile = body && windowProfile(style);
+    const wall = plain ? neutral : body ? distantWindows(body, key === "wood", profile)
+      : wallMaterial(key, variant, aux);
+    const frame = body && paint(profile === "modern" ? style.accent : style.trim);
     const tint = (housing || work) && !aux ? residentialRoofTint(b) : null;
     const roof = plain ? neutral :
       ((housing || work) && !aux && flatCover(b, !!project)) || mats.shingle.mat;
@@ -270,26 +307,15 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
       for (let i = ready.start; i < ready.end; i++) {
         const surface = shells.surfaces[i];
         const material = surface === ROOF ? roof : surface === BLANK
-          ? (blank ??= wallMaterial(key, b[9]?.tone ?? row % 4, true)) : wall;
+          ? (blank ??= body ?? wallMaterial(key, variant, true)) : wall;
         batch(material).append(shells.vertices, i, row, shells.eaves[i], surface === ROOF ? 0 : interior,
-          surface === ROOF && tint);
+          surface === ROOF && tint, surface === ROOF ? null : baseTint, frame);
       }
-      b.shop = null;
-      b.windows = 0;
+      view.shop = null;
+      view.windows = 0;
       continue;
     }
-    const wood = key === "wood",
-      brick = key === "brick";
-    const body = b.detailed
-      ? wood
-        ? housing && type === "shingle" ? cedarShingles() : mats.boards.mat
-        : brick
-          ? mats.brick.mat
-          : wallMaterial(key, row % 4, true)
-      : null;
-    const baseTint = wood || b[9]?.wall ? new T.Color(style.wall) :
-      new T.Color(style.masonry || 0xfefefe);
-    const slopes = housing && b.detailed && distance < 145 ? [] : null;
+    const slopes = housing && view.detailed && distance < (detail.finish ?? 145) ? [] : null;
     const roofFaces = design?.seams ? [] : null;
     const top = design?.crown;
     const crownColor = top?.[3] && new T.Color(top[1]);
@@ -303,9 +329,12 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
         return;
       }
       if (slopes && shade < .4) slopes.push(pts);
+      // Match the worker's float32 inputs before quantizing roof angles.
+      // A rounding difference at a half-degree boundary shifts the shingles.
+      const uv = tint ? residentialRoofUV(pts.map(p => p.map(Math.fround))) : roofUV(pts);
       const tone = plain ? official ? [0.41, 0.49, 0.53] : [0.58, 0.51, 0.39]
-        : tint ? tint.map(v=>v*shade) : rgb(shade);
-      batch(roof).face(pts, row, [tone, tone, tone], tint ? residentialRoofUV(pts) : roofUV(pts));
+        : tint ? tint.map(v => v * Math.fround(shade)) : rgb(shade);
+      batch(roof).face(pts, row, [tone, tone, tone], uv);
     };
     const { faces, levels } = wallPlanes(
       shape, size, work?.stories ?? rec?.[2], b[8]?.[2], replaceFront && study.omitVertex, drawRoof,
@@ -315,35 +344,35 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
     if (project) for (const [, , reg] of faces) reg.band = (project - .6) / work.stories;
     const illustrated = design && district.draw(b, faces, roofFaces);
     const avenueFront = !illustrated && avenue?.draw(b, faces, distance);
-    if (illustrated || avenueFront) b.detailed = false;
+    if (illustrated || avenueFront) view.detailed = false;
     // Authored Avenue fronts retain ownership of the walls. Fit surveyed
     // roof equipment only to the corresponding City mesh.
-    const closeWork = work && !aux && distance < 240;
-    if (closeWork && !avenueFront) b.workDetail = work;
+    const closeWork = work && !aux && distance < (detail.commercial ?? 240);
+    if (closeWork && !avenueFront) view.workDetail = work;
     // On the Avenue only unclaimed side and rear planes receive relief.
-    const walls = closeWork && !b.detailed ?
-      workWalls.building(b, faces, levels, style, distance, streets) : null;
+    const walls = closeWork && !view.detailed ?
+      workWalls.building(view, faces, levels, style, distance, streets) : null;
     const equipment = official && !plain && !replaceFront && !aux && useCityRoof(b, design)
       ? workRoofs.building(b, shape, size, distance) : null;
     const edge = closeWork && !housing ?
       roofs.building({...b, homeDetail:true}, shape, size, distance, style) : null;
     if (housing && !aux && distance < 230) {
-      const profile = roofs.building(b, shape, size, distance, style);
-      const openings = b.detailed && slopes ? atticOpenings(b, faces, h, slopes) : [];
-      attic.add(b, openings, style, distance < 95);
-      const frame = !walls && !avenueFront && !b.detailed && !domestic && !apartment && distance<175
-        ? attic.frame(b,faces,modern,style) : 0;
+      const profile = roofs.building(view, shape, size, distance, style);
+      const openings = view.detailed && slopes ? atticOpenings(view, faces, h, slopes) : [];
+      attic.add(view, openings, style, distance < 95);
+      const frame = !walls && !avenueFront && !view.detailed && !domestic && !apartment && distance<175
+        ? attic.frame(view,faces,modern,style) : 0;
       applied.set(row, { pitch: pitch ? b[8][0] : "", profile, frame,
         attic: openings.length, sash: openings.filter(o=>o.sash).length });
     }
     wallTriangles(faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
       const art = reg.district ?? reg.avenue;
-      const material = art?.material ?? (b.detailed
+      const material = art?.material ?? (view.detailed
         ? body
         : plain
           ? neutral
           : noWindows && !(project && reg.lo > 4)
-            ? wallMaterial(key, row % 4, true)
+            ? body ?? wallMaterial(key, variant, true)
             : wall);
       batch(material).face(
         tri,
@@ -354,7 +383,11 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
             const {r,g,b:blue} = art.color;
             return [r*l,g*l,blue*l];
           }
-          if (b.detailed) return [baseTint.r * l, baseTint.g * l, baseTint.b * l];
+          if (baseTint) {
+            // The worker emits float32 shades. Round in the same order here.
+            const shade = Math.fround(l);
+            return [baseTint.r * shade, baseTint.g * shade, baseTint.b * shade];
+          }
           return plain
             ? official
               ? [l * 0.66, l * 0.8, l * 0.85]
@@ -364,20 +397,27 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
         art?.uv ?? uv,
         eave,
         interior,
+        frame,
       );
     });
     const site =
-      !plain && !illustrated && !aux && b.residential && distance < entryRange ? planEntry({ row, faces, b, streets }) : null;
-    if (site) addEntry({ row, faces, b, group, streets, site });
-    b.shop = null;
-    b.windows = b.detailed ? decoration.building(b, faces, levels, site, style, distance, streets) : 0;
-    if (equipment || (closeWork && (walls || b.workFront || project || (edge && Object.values(edge).some(Boolean)))))
-      workplaces.set(row, { walls, equipment, edge, front:b.workFront, project });
+      !plain && !illustrated && !aux && b.residential && distance < detail.entry ? planEntry({ row, faces, b: view, streets }) : null;
+    if (site) addEntry({ row, faces, b: view, group, streets, site });
+    view.shop = null;
+    view.windows = view.detailed ? decoration.building(view, faces, levels, site, style, distance, streets) : 0;
+    if (equipment || (closeWork && (walls || view.workFront || project || (edge && Object.values(edge).some(Boolean)))))
+      workplaces.set(row, { walls, equipment, edge, front:view.workFront, project });
   }
+  yield;
   workWalls.flush();
   workRoofs.flush();
+  yield;
   decoration.flush();
+  yield;
   roofs.flush();
   attic.flush();
-  for (const pair of groups.values()) pair.finish(group);
+  for (const pair of groups.values()) {
+    yield;
+    pair.finish(group);
+  }
 }
