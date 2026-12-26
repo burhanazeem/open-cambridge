@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Memorial Drive · Open Cambridge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11292c">
+<style>
+:root{color-scheme:dark;--gold:#ffdb69;--navy:#102426;--pad:clamp(20px,4.5vw,92px);--glass:rgba(16,33,36,.82)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;color:#fffdf4;background:#11292c;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+[hidden]{display:none!important}
+#world,#shade,#loading{position:fixed;inset:0;width:100%;height:100%}
+#world{cursor:grab;touch-action:none}
+#world:active{cursor:grabbing}
+#shade{pointer-events:none;background:linear-gradient(180deg,#071d2666,transparent 20%,transparent 75%,#04171d72)}
+body.menu #shade{background:linear-gradient(180deg,#07181e52,transparent 22%,transparent 44%,#07171834 66%,#041619af),linear-gradient(60deg,#02191fd9,transparent 51%)}
+button,select,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
+button,select{border:0;font-size:14px;font-weight:600;background:var(--glass);border-radius:100px;padding:0 18px;height:43px;outline-offset:4px}
+button:hover,select:hover{background:#213d40}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid white}
+button svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.controls{display:flex;gap:8px;align-items:center}
+header,#top{position:fixed;top:max(25px,env(safe-area-inset-top));left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none}
+header>* ,#top>*{pointer-events:auto}
+.brand{font-size:17px;display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.5px;text-shadow:0 2px 9px #071d2699}
+.brand svg{width:34px;height:34px;color:var(--gold)}
+.round{padding:0;width:43px;display:grid;place-items:center}
+#menu{position:fixed;bottom:max(6.5vh,env(safe-area-inset-bottom));left:var(--pad);right:var(--pad);pointer-events:none}
+#menu button,#menu a{pointer-events:auto}
+.eyebrow{letter-spacing:2.2px;text-transform:uppercase;color:var(--gold);font-weight:700;font-size:12px}
+#label{display:flex;align-items:center;gap:12px}
+#label:before{background:var(--gold);width:35px;height:2px;content:""}
+h1{font:normal clamp(59px,7.25vw,138px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.049em;margin:16px 0 10px}
+h1 i{font-weight:400;letter-spacing:-.052em;margin-left:.09em}
+#description{font-size:clamp(14px,1.23vw,21px);line-height:1.5;margin:0 0 clamp(18px,3vh,40px);text-shadow:0 2px 8px #021d23}
+.primary,.second{height:53px;font-size:16px;display:flex;align-items:center;justify-content:center;padding:0 24px;gap:12px}
+.primary{color:#152a2e;background:var(--gold);font-weight:700}
+.primary:hover{background:#ffe594}
+.second{background:#13262bd4;box-shadow:inset 0 0 0 1px #ffffff69}
+#rides{display:flex;gap:3px;width:max-content;padding:4px;border-radius:24px;margin-bottom:14px;background:#0c2229cf;box-shadow:inset 0 0 0 1px #ffffff35;backdrop-filter:blur(10px)}
+#rides button{height:36px;font-size:14px;display:flex;align-items:center;gap:7px;background:transparent;padding:0 15px}
+#rides button[aria-pressed=true]{color:#0a2b30;background:#fffbed}
+#rides button[aria-pressed=false]:hover{background:#ffffff24}
+#rides svg{width:21px;height:21px}
+#best{margin-top:16px;font-size:13px;font-variant-numeric:tabular-nums}
+#introMap{position:absolute;right:0;bottom:4px;width:clamp(156px,15vw,250px);filter:drop-shadow(0px 2px 5px #111c)}
+#routeMap{width:100%;height:auto;display:block;overflow:visible}
+.maptext{fill:#fff;font-size:14px;font-weight:600}
+#panel{position:fixed;right:var(--pad);top:max(82px,calc(env(safe-area-inset-top) + 56px));background:#112728f5;backdrop-filter:blur(16px);padding:23px;width:min(340px,calc(100% - var(--pad) * 2));border-radius:18px;max-height:calc(100dvh - 115px);overflow-y:auto;touch-action:pan-y;box-shadow:0 10px 42px #09171b4d;z-index:4}
+#panel h2{font-size:18px;margin:0 0 16px}
+#panel p{font-size:13px;line-height:1.55;color:#d7e1de;margin:12px 0}
+#panel label{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;font-size:14px;font-weight:500}
+#panel select{background:#294343;font-size:13px;padding:0 13px;height:36px}
+#panel a{color:var(--gold);font-size:13px}
+#panel .eyebrow{font-size:10px;display:block;margin-bottom:9px}
+hr{border:0;border-top:1px solid #b8cbc739;margin:17px 0}
+#jumps button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;height:34px;background:none;padding:0 7px;border-radius:6px;font-size:13px}
+#jumps button:hover{background:#ffffff20}
+#jumps small{font-weight:400;opacity:.74;letter-spacing:.4px}
+#location{font-weight:600;font-size:18px;letter-spacing:-.3px;text-shadow:0 1px 6px #061621}
+#mode{font-size:11px;margin-bottom:4px;text-shadow:0 1px 5px #081c23}
+#telemetry{position:fixed;inset:auto var(--pad) max(28px,env(safe-area-inset-bottom));text-shadow:0 1px 7px #07121b90;font-variant-numeric:tabular-nums;pointer-events:none}
+#stats{display:flex;align-items:baseline;justify-content:space-between}
+#speed{font-size:clamp(46px,5.1vw,88px);font-weight:650;letter-spacing:-.065em}
+.unit{font-size:13px;letter-spacing:1px;margin-left:8px;font-weight:650}
+#timer{font-size:clamp(22px,2.6vw,42px);font-weight:600;letter-spacing:-.04em}
+#distance{font-size:13px;padding-top:3px;text-align:right;opacity:.9}
+#bar{height:4px;border-radius:6px;background:#ffffff66;margin-top:12px;position:relative}
+#progress{background:var(--gold);height:100%;border-radius:6px;width:0}
+#hint,#toast{position:fixed;text-shadow:0 2px 5px #061318;left:50%;transform:translateX(-50%);border-radius:32px;font-size:13px;font-weight:600;max-width:94%;text-align:center;padding:11px 19px;background:var(--glass);pointer-events:none}
+#hint{bottom:9%;line-height:1.65}
+#toast{top:15%;color:var(--gold)}
+#touch{display:none;position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:var(--pad);right:var(--pad);justify-content:space-between;pointer-events:none}
+#touch button{width:clamp(56px,16vw,85px);height:clamp(66px,15vh,102px);border-radius:20px;pointer-events:auto;touch-action:none;font-size:16px;font-weight:650;padding:0;opacity:.9}
+#touch button.pressed{background:white;color:var(--navy);transform:translateY(2px)}
+#loading{z-index:10;background:var(--navy);display:grid;align-content:center;text-align:center;padding:25px}
+#loading strong{font:italic 40px Georgia,serif}
+#status{color:var(--gold);margin-top:18px;font-size:14px}
+#ifpaused{position:fixed;left:50%;bottom:9%;transform:translateX(-50%);display:flex;gap:8px}
+#notice{font:normal clamp(38px,5.7vw,90px) Georgia,serif;letter-spacing:-.05em}
+#result{font-size:18px;margin:10px 0 24px}
+@media(pointer:coarse){
+ body.racing{--hud-bottom:max(144px,calc(120px + env(safe-area-inset-bottom)))}
+ body.racing #touch{display:flex}
+ body.racing #telemetry{bottom:var(--hud-bottom)}
+ body.racing #hint{bottom:max(29%,calc(var(--hud-bottom) + 98px))}
+}
+body[data-vehicle="sweeper"] #introMap{display:none}
+@media(max-width:1250px){body[data-vehicle="car"] #introMap{display:none}}
+@media(max-width:740px){
+ header,#top{top:max(17px,env(safe-area-inset-top))}
+ .brand{font-size:14px;gap:6px}
+ .brand svg{width:25px;height:25px}
+ #rides button{font-size:13px;padding:0 clamp(7px,2.75vw,14px);gap:5px}
+ #menu{bottom:max(36px,calc(20px + env(safe-area-inset-bottom)))}
+ #introMap,.desktop{display:none}
+ h1{font-size:clamp(42px,11.7vw,80px);margin-top:10px}
+ #description{margin-bottom:17px;font-size:14px}
+ .eyebrow{font-size:10px}
+ .primary,.second{font-size:14px;padding:0 17px;height:48px}
+ button{font-size:13px;height:40px;padding:0 14px}
+ .round{width:39px;height:39px}
+ #location{font-size:14px}
+ #mode{font-size:9px;letter-spacing:1.1px}
+ .controls{gap:5px}
+ #panel{top:max(68px,calc(env(safe-area-inset-top) + 50px))}
+ #hint{bottom:22%;width:max-content;max-width:86%;font-size:12px}
+ #ifpaused{bottom:17%}
+ #toast{top:18%}
+ #telemetry{bottom:max(24px,env(safe-area-inset-bottom))}
+}
+@media(max-height:530px){
+ header,#top{top:12px}
+ #introMap{display:none}
+ #menu{bottom:18px}
+ #rides{margin-bottom:8px}
+ #rides button{height:30px}
+ h1{margin:7px 0;font-size:48px}
+ #description{margin-bottom:12px;font-size:13px}
+ .primary,.second{height:42px;font-size:14px}
+ #panel{top:62px;max-height:calc(100dvh - 74px)}
+ #hint{display:none}
+ body.racing #telemetry{left:29%;right:29%;bottom:12px}
+ #touch button{width:clamp(52px,11vw,85px)}
+ #speed{font-size:34px}
+ #stats .unit,#distance{font-size:10px}
+ #toast{top:21%}
+ #ifpaused{bottom:30%}
+}
+@media(pointer:coarse) and (max-height:530px) and (max-width:530px){
+ body.racing #telemetry{left:var(--pad);right:var(--pad);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 92px)}
+}
+</style>
+</head>
+<body class="menu">
+<canvas id="world" aria-label="3D Memorial Drive course in Cambridge, Massachusetts"></canvas>
+<div id="shade"></div>
+<header id="welcome">
+ <a class="brand" id="walk" href="walk.html#riverbend" title="Open Riverbend Park in Walk Cambridge"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="18" r="16"/><path d="M5 20 Q12 12 18 20 Q24 12 31 20 M5 25 Q12 17 18 25 Q24 17 31 25 M8 14H28M18 9V22"/></svg> <span id="backLabel">Open Cambridge</span></a>
+ <div class="controls"><button id="explore">Explore route</button><button class="round" id="settings" aria-label="Settings and controls"><svg viewBox="0 0 24 24"><path d="M3 6H8M13 6H21M3 18H11M16 18H21M3 12H14M19 12H21"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="16.5" cy="12" r="2.5"/><circle cx="13.5" cy="18" r="2.5"/></svg></button></div>
+</header>
+<div id="menu">
+ <div id="intro">
+ <div id="label" class="eyebrow">Cambridge, MA &nbsp; / &nbsp; Westbound</div>
+ <h1>Memorial <i>Drive</i></h1>
+ <p id="description">Longfellow Bridge &nbsp;→&nbsp; Gerry’s Landing &nbsp; · &nbsp; <span id="length"></span></p>
+ </div>
+ <div id="summary" hidden><div class="eyebrow" id="finishLabel"></div><div id="notice"></div><div id="result"></div></div>
+ <div id="rides" role="group" aria-label="Choose a vehicle">
+ <button data-ride="bike" aria-pressed="true"><svg viewBox="0 0 26 24"><circle cx="5" cy="16" r="4"/><circle cx="21" cy="16" r="4"/><path d="M5 16l5-8 4 8H5m9 0 4-8h-8L9 5H6m15 11L17 4h4"/></svg>Bike</button>
+ <button data-ride="car" aria-pressed="false"><svg viewBox="0 0 26 24"><path d="M6 17H3v-5l4-2 3-4h8l3 5 3 1v5h-2m-12 0h7M7 10h13m-6-4v4"/><circle cx="8" cy="17" r="2.4"/><circle cx="19.5" cy="17" r="2.4"/></svg>Car</button>
+ <button data-ride="sweeper" aria-pressed="false" title="Cambridge Public Works street sweeper"><svg viewBox="0 0 26 24"><path d="M6 15H3v-5l3-4h5v9h-1m1-7h12v7h-2M7 10H4m8 9h4l-2-4zM7 4h2"/><circle cx="8" cy="16" r="2.2"/><circle cx="19" cy="16" r="2.2"/></svg>Sweeper</button>
+ </div>
+ <div class="controls"><button id="race" class="primary"><svg viewBox="0 0 22 22"><path d="M4 20V3m0 0c5-4 9 4 15 0v10c-6 4-10-4-15 0Z"/></svg><span id="raceText">Start time trial</span></button><button id="cruise" class="second">Cruise <span>→</span></button></div>
+ <div id="best" hidden></div>
+ <div id="introMap"><svg id="routeMap" viewBox="0 0 216 149" aria-label="Westbound course along the Charles River">
+ <path id="track" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+ <circle cx="201" cy="74" r="6" fill="#ffdb69" stroke="#192e31" stroke-width="2"/><circle cx="16" cy="27" r="5.5" fill="#fff" stroke="#192e31" stroke-width="2"/>
+ <text x="41" y="12" class="maptext">Harvard</text><text x="181" y="61" text-anchor="end" class="maptext">MIT</text></svg></div>
+</div>
+<div id="top" hidden>
+ <div><div id="mode" class="eyebrow"></div><div id="location"></div></div>
+ <div class="controls">
+ <button id="camera" title="Change camera (C)" aria-label="Change camera"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg> <span class="desktop" id="camName">Chase</span></button>
+ <button id="pause" class="round" aria-label="Pause or resume"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19M16 5V19"/></svg></button>
+ <button class="round" id="more" aria-label="Menu and route"><svg viewBox="0 0 24 24"><path d="M4 6H20M4 12H20M4 18H20"/></svg></button>
+ </div>
+</div>
+<div id="telemetry" hidden><div id="stats"><div><span id="speed">0</span><span class="unit">MPH</span></div><div><div id="timer"></div><div id="distance"></div></div></div><div id="bar"><div id="progress"></div></div></div>
+<div id="ifpaused" hidden><button id="resume" class="primary">Resume</button><button id="exit" class="second">Home</button></div>
+<div id="touch"><div class="controls"><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div><div class="controls"><button data-key="brake">Brake</button><button data-key="gas" class="primary">Pedal</button></div></div>
+<div id="hint" hidden></div><div id="toast" hidden role="status"></div>
+<aside id="panel" hidden>
+ <div id="routeSection"><h2>Explore the route</h2><span id="jumpLabel" class="eyebrow">Start a cruise here</span><div id="jumps"></div><hr></div>
+ <div id="options">
+ <h2>Ride settings</h2>
+ <label>Light<select id="light"><option value="am">Morning</option><option value="day">Afternoon</option><option value="gold" selected>Golden hour</option></select></label>
+ <label>Resolution<select id="quality"><option value="auto">Auto</option><option value="fine">High · up to 4K</option><option value="fast">Performance</option></select></label>
+ <p>Hold ↑ or W to accelerate. Brake with ↓ or S. Steer into curves with ← and → or A and D. Steering assist follows your route. Ring the bike bell with B. Hitting the edge costs 1.5 seconds.</p>
+ <p>Press C for a different camera, Space to pause, H to hide or show controls, or R to restart. Drag to look around. Cruise moves automatically and turns toward the Great Dome and Dunster House.</p>
+ <hr><span class="eyebrow">About this scene</span>
+ <p>Illustrated from Cambridge GIS and Open Cambridge’s December 2026 snapshot. Models span several years. Grades, details and some trees are estimates. The bike follows an interpretation of the shared river path. The car and the fictional Cambridge Public Works sweeper stay on a closed road course.</p>
+ <p>City of Cambridge GIS · CyberCity 3D · Harvard Planning · CC0 vehicle by Mike C. Fletcher</p>
+ <a href="https://github.com/burhanazeem/open-cambridge" target="_blank" rel="noopener">Open Cambridge ↗</a>
+ </div>
+ <hr><div class="controls"><button id="done">Close</button><button id="home" hidden>Home</button></div>
+</aside>
+<div id="loading"><strong>Memorial Drive</strong><div id="status" role="status">Loading Cambridge…</div></div>
+<script id="credits" type="text/plain">@@CREDITS@@</script>
+<script id="app" type="application/octet-stream">@@APP@@</script>
+<script>
+(async()=>{
+  try {
+    const bytes=Uint8Array.from(atob(document.getElementById('app').textContent),c=>c.charCodeAt(0));
+    const js=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
+    try{await import(url)}finally{URL.revokeObjectURL(url)}
+  } catch(e){
+    document.getElementById('status').textContent='Use a current browser with WebGL 2. '+e.message;
+    if (window === window.top) {
+      const link = document.createElement("a");
+      link.href = location.protocol === "file:" ? "Walk-Cambridge.html#riverbend" : "walk.html#riverbend";
+      link.textContent = "← Back to Walk Cambridge";
+      document.getElementById("loading").append(link);
+    }
+    console.error(e)
+  }
+})();
+</script>
+</body>
+</html>

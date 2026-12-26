@@ -47,6 +47,22 @@ test("a street name outranks a longer one that ends the same way", () => {
   assert.equal(first("31 Mt Pleasant St")[0], "31 Mt Pleasant St");
 });
 
+test("numeric order is the same in search suggestions and a lot's address list", () => {
+  const labels = ["110 Test St", "2 Test St", "10 Test St"];
+  const find = createSearch(labels.map((label, i) => [label, "1-" + i, "F_" + i]));
+  const ordered = ["2 Test St", "10 Test St", "110 Test St"];
+  assert.deepEqual(find("Test St").map(hit => hit.label), ordered);
+  assert.deepEqual(addressesByLot(labels.map(label => [label, "F_1"])).get("F_1"), ordered);
+});
+
+test("street spellings with the same normalized name keep their own partial matches", () => {
+  const labels = ["25 Mass Ave", "25 Massachusetts Ave", "10 MtAuburn St", "10 Mt Auburn St"];
+  const find = createSearch(labels.map((label, i) => [label, "1-" + i, "F_" + i]));
+  assert.deepEqual(find("25 Massachu").map(hit => hit.label), ["25 Massachusetts Ave"]);
+  assert.deepEqual(find("10 Auburn St").map(hit => hit.label), ["10 Mt Auburn St"]);
+  assert.deepEqual(find("25 Mass Ave").map(hit => hit.label), ["25 Mass Ave", "25 Massachusetts Ave"]);
+});
+
 test("ranges, halves and letters keep their meaning", () => {
   assert.deepEqual(splitAddress("183-185 Cambridge St"), { number: 183, suffix: "-185", street: "Cambridge St" });
   assert.deepEqual(splitAddress("25 1/2 Gore St"), { number: 25, suffix: "1/2", street: "Gore St" });
