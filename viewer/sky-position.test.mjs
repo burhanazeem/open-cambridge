@@ -49,3 +49,33 @@ test("Time Machine aims shadows at the actual Sun, including on corridors and ph
     assert.notEqual(dome.material, look.dome);
   }
 });
+
+test("Moon includes local parallax, angular size, phase and limb orientation", () => {
+  for (const [date, altitude, azimuth, fraction] of [
+    ["1776-07-04T16:56:02Z", -46.36391, 295.6104, .8784],
+    ["1916-10-14T20:20Z", -22.20038, 14.68229, .86284],
+    ["2024-04-08T19:29Z", 40.10453, 237.79369, .00005],
+    ["2026-06-21T19:00Z", 23.4064, 117.12541, .48858],
+    ["2026-12-25T01:00Z", 28.94451, 81.88837, .98461],
+    ["2026-12-28T02:00Z", -.54834, 77.13311, .78104],
+    ["2100-03-08T10:30Z", 1.13599, 115.5478, .05877],
+  ]) {
+    const { moon, sun } = skyAt(Date.parse(date), 0, 0);
+    near(moon.altitude, altitude, .02);
+    near(moon.azimuth, azimuth, .02);
+    // PyEphem reports a geocentric percentage. The viewer uses the
+    // topocentric direction, so allow a percentage point here.
+    near(moon.fraction, fraction, .01);
+    near(moon.radius * 180 / Math.PI, .26, .03);
+    near(moon.light.length(), 1, 1e-10);
+    const delta = (sun.azimuth - moon.azimuth) * Math.PI / 180;
+    assert.equal(Math.sign(Math.cos(moon.limb * Math.PI / 180)), Math.sign(Math.sin(delta)));
+  }
+});
+
+test("a daytime conjunction aligns the two discs, even with the Sun well above the horizon", () => {
+  const { sun, moon } = skyAt(Date.parse("2024-04-08T19:29Z"), 0, 0);
+  assert.ok(moon.fraction < .001);
+  assert.ok(sun.direction.angleTo(moon.direction) < sun.radius + moon.radius);
+  assert.ok(moon.altitude > 40);
+});

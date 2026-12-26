@@ -27,5 +27,14 @@ export function skyAt(ms, x, y) {
     return { direction, altitude, azimuth, radius: Math.asin(radiusKm / (auKm * dist)), dist };
   }
   const sun = body(Body.Sun, 695700);
-  return { sun, rotation, x, y };
+  const moon = body(Body.Moon, 1737.4);
+  // The light source as seen from the Moon. Using both distances also
+  // orients a thin crescent correctly near conjunction.
+  moon.light = sun.direction.clone().multiplyScalar(sun.dist)
+    .addScaledVector(moon.direction, -moon.dist).normalize();
+  moon.fraction = (1 - moon.light.dot(moon.direction)) / 2;
+  const right = moon.direction.clone().cross(new Vector3(0, 1, 0)).normalize();
+  const up = right.clone().cross(moon.direction);
+  moon.limb = Math.atan2(-up.dot(moon.light), right.dot(moon.light)) / rad;
+  return { sun, moon, rotation, x, y };
 }

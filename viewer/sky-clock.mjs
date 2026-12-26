@@ -55,6 +55,19 @@ export function skyURL(href, light, ms) {
   if (light === "springAfterRain") url.searchParams.delete("light");
   else url.searchParams.set("light", light);
   if (light === "time") url.searchParams.set("sky", new Date(ms).toISOString().slice(0, 19) + "Z");
-  else url.searchParams.delete("sky");
+  else {
+    url.searchParams.delete("sky");
+    url.searchParams.delete("skyView");
+  }
   return url;
+}
+
+// Keep the existing Walk hash for the street. A copied sky link can also
+// face a particular part of the sky, even when the clock is paused.
+export function skyView(params) {
+  const value = params.get("skyView");
+  if (!/^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(value)) return null;
+  const [bearing, elevation] = value.split(",").map(Number);
+  if (Math.abs(bearing) > 360 || Math.abs(elevation) >= 90) return null;
+  return { yaw: bearing * Math.PI / 180, tilt: elevation * Math.PI / 180 };
 }

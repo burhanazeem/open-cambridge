@@ -31,7 +31,7 @@ import { watchLiveWeather } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
 import { createTimedSky } from "./timed-sky.mjs";
-import { skyURL } from "./sky-clock.mjs";
+import { skyURL, skyView } from "./sky-clock.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
@@ -3035,11 +3035,20 @@ async function start() {
   nav = createNavigator(streets.paths);
   timeMachine = createTimeMachine($("timeMachine"), {
     change: applyLighting, live: () => chooseSky("live"), aim: aimSky,
+    view: () => state.roof ? null : [(state.yaw / rad) % 360, state.tilt / rad],
   });
   walls = createWalls(B);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
+    const view = skyView(new URLSearchParams(location.search));
+    await locateStreet();
+    if (view && timeMachine.active && !state.roof) {
+      Object.assign(state, view);
+      dirty = true;
+    }
+  }
+  async function locateStreet() {
     const requestedHash = location.hash;
     const [loc, ...modes] = requestedHash.slice(1).split("~");
     const stop = loc.startsWith("massave=") && avenuePlace(nav, loc.slice(8));

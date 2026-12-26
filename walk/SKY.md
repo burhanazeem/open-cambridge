@@ -1,15 +1,17 @@
 # Time Machine in Walk
 
-Choose **Time Machine** from the sunlight menu in the illustrated city streets or rooftops. Select a date and Cambridge time, drag the day slider or press Play. The colors on the slider estimate twilight and daylight. **Copy link** pauses the clock and saves the instant to the second with the existing Walk location. **Back to live** returns to today's Live Cambridge weather. The default view is unchanged.
+Choose **Time Machine** from the sunlight menu in the illustrated city streets or rooftops. Select a date and Cambridge time, drag the day slider or press Play. The colors on the slider estimate twilight and daylight. **Copy link** pauses the clock and saves the instant to the second with the existing Walk location and street-view direction. If you've walked away from that location, the link reopens at the location's starting point. **Back to live** returns to today's Live Cambridge weather. The default view is unchanged.
 
 Try [Central Square at 3 pm in June](../walk.html?light=time&sky=2026-06-21T19:00:00Z#street=central) and [at 3 pm in December](../walk.html?light=time&sky=2026-12-21T20:00:00Z#street=central). The Sun drops from about 56° to 10° elevation. Select the Sun readout to turn toward it. Buildings can block your line of sight. Collapse the panel to make room for navigation on a phone.
+
+Try [the Moon over Central Square](../walk.html?light=time&sky=2026-12-25T03:30:00Z&skyView=100,42#street=central) at 10:30 pm on December 24. The Moon button shows altitude, compass direction and the illuminated percentage. Its icon enlarges the phase, oriented relative to the local horizon. Select it to face the Moon, even during daylight. Both buttons are disabled for bodies below the horizon.
 
 ## Time, place and limits
 
 - The calendar runs from 1600 through 2200, using Gregorian dates throughout and the browser's America/New_York time zone for Cambridge. For early dates this is a convention. Local clocks before standard time may have differed, and future time-zone rules can change. The UTC link avoids ambiguity. The slider covers 23 or 25 hours on transition days. You can switch occurrences of a repeated hour. Skipped times are flagged.
 - Only the sky and lighting change. The street model, shop hours, transit and live observations have their own dates. There is no reconstruction of weather or historical buildings. Detailed standalone scenes keep their own lighting.
 - The observer is at the current street location or rooftop pivot, at nominal sea level. The [map projection](../viewer/streetlinks.mjs) supplies latitude, longitude and the angle between true north and grid north. The observer updates with the clock and after moving about 30 feet while paused.
-- [Astronomy Engine 2.1.19](https://github.com/cosinekitty/astronomy/tree/v2.1.19) by Don Cross (MIT, notice retained in the generated bundle) computes topocentric directions, using J2000 equatorial vectors rotated into the local horizon. The displayed angles are geometric, without atmospheric refraction. The Sun's disk uses its distance and a nominal radius of 695,700 km. Twilight, brightness and shadows are illustrative. Walk uses a local shadow map and simplified geometry. For area comparisons see the [shadow study](../shadow/).
+- [Astronomy Engine 2.1.19](https://github.com/cosinekitty/astronomy/tree/v2.1.19) by Don Cross (MIT, notice retained in the generated bundle) computes topocentric directions, using J2000 equatorial vectors rotated into the local horizon. The displayed angles are geometric, without atmospheric refraction. The Sun and Moon use their respective distances and radii of 695,700 and 1,737.4 km. The Moon's lit side faces the Sun. Light scattering, clouds and eclipse lighting are outside the model. Twilight, brightness and shadows are illustrative. Walk uses a local shadow map and simplified geometry. For area comparisons see the [shadow study](../shadow/).
 - The time mode runs locally. It uses no weather service, browser geolocation or API key. Other enabled layers may have network activity.
 
 ## Independent check
@@ -22,8 +24,8 @@ site = ephem.Observer()
 site.lat, site.lon = "42.37796914138983", "-71.11200979277334"
 site.pressure = 0
 site.date = "2026/06/21 19:00:00"
-sun = ephem.Sun(site)
-print(math.degrees(sun.alt), math.degrees(sun.az))
+for body in (ephem.Sun(site), ephem.Moon(site)):
+    print(body.name, math.degrees(body.alt), math.degrees(body.az))
 ```
 
 After a viewer change, rebuild from source with `python3 street_build.py` as described in the [build instructions](../README.md#rebuild-the-snapshot). For a visual check, load the same links on desktop and phone, scrub across dusk, copy a time, reopen it in a different browser time zone and switch back to a static preset.

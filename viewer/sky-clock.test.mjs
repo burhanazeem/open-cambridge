@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dayBounds, firstInstant, lastInstant, instants, localFields, skyInstant, skyURL } from "./sky-clock.mjs";
+import { dayBounds, firstInstant, lastInstant, instants, localFields, skyInstant, skyURL, skyView } from "./sky-clock.mjs";
+
+test("sky viewing angles are optional, bounded and cleared on return to live", () => {
+  const url = new URL("https://example.com/walk.html?light=time&skyView=90,-45");
+  assert.deepEqual(skyView(url.searchParams), { yaw: Math.PI / 2, tilt: -Math.PI / 4 });
+  assert.equal(skyURL(url, "live").searchParams.has("skyView"), false);
+  for (const bad of ["", "30", "1,90", "Infinity,2", "0,NaN", "1,2,3", "-361,3"]) {
+    assert.equal(skyView(new URLSearchParams({ skyView: bad })), null);
+  }
+});
 
 test("Cambridge wall times do not depend on the viewer's time zone", () => {
   assert.deepEqual(instants("2026-06-21", "15:00"), [Date.parse("2026-06-21T19:00Z")]);

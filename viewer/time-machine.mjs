@@ -18,11 +18,12 @@ function sight(button, name, body) {
   const { altitude, azimuth } = body;
   button.disabled = altitude < 0;
   button.querySelector("span").textContent = altitude < 0 ? "Down" : Math.round(altitude) + "° " + bearing(azimuth);
-  button.title = name + " at " + altitude.toFixed(1) + "° altitude, " + azimuth.toFixed(1) + "° true bearing";
+  const phase = body.fraction == null ? "" : ", " + Math.round(100 * body.fraction) + "% illuminated";
+  button.title = name + " at " + altitude.toFixed(1) + "° altitude, " + azimuth.toFixed(1) + "° true bearing" + phase;
   button.setAttribute("aria-label", (altitude < 0 ? "Below horizon. " : "Look toward the ") + button.title);
 }
 
-export function createTimeMachine(root, { change, live, aim }) {
+export function createTimeMachine(root, { change, live, aim, view }) {
   const get = id => root.querySelector("#" + id);
   const day = get("skyDate"), time = get("skyTime"), slider = get("skyRail");
   const play = get("skyPlay"), speed = get("skySpeed"), fold = get("skyFold");
@@ -100,7 +101,16 @@ export function createTimeMachine(root, { change, live, aim }) {
     setPlaying(!playing);
   };
   get("skyLive").onclick = live;
-  get("skySun").onclick = () => aim("sun");
+  function pointAt(which) {
+    aim(which);
+    const box = root.getBoundingClientRect();
+    if (box.left < innerWidth / 2 && box.top < innerHeight / 2 && box.bottom > innerHeight / 2) {
+      expand(false);
+      fold.focus();
+    }
+  }
+  get("skySun").onclick = () => pointAt("sun");
+  get("skyMoon").onclick = () => pointAt("moon");
   function expand(on) {
     fold.setAttribute("aria-expanded", String(on));
     fold.setAttribute("aria-label", on ? "Collapse time controls" : "Expand time controls");
@@ -115,6 +125,11 @@ export function createTimeMachine(root, { change, live, aim }) {
   });
   copy.onclick = async () => {
     setPlaying(false);
+    const url = new URL(location.href);
+    const camera = view();
+    if (camera) url.searchParams.set("skyView", camera.map(deg => deg.toFixed(3)).join(","));
+    else url.searchParams.delete("skyView");
+    history.replaceState(null, "", url);
     try {
       await navigator.clipboard.writeText(location.href);
       copy.textContent = "Copied";
@@ -154,6 +169,15 @@ export function createTimeMachine(root, { change, live, aim }) {
     },
     report(sky) {
       sight(get("skySun"), "Sun", sky.sun);
+      sight(get("skyMoon"), "Moon", sky.moon);
+      const { fraction, limb } = sky.moon;
+      get("skyLit").textContent = Math.round(100 * fraction) + "%";
+      // The projected terminator is half an ellipse. Rotate it from the
+      // right edge of the icon to the bright limb in the observer's sky.
+      const width = Math.abs(2 * fraction - 1) * 8;
+      const arc = "A" + width + " 8 0 0 " + Number(fraction > .5) + " 10 2";
+      get("skyPhase").setAttribute("d", "M10 2 A8 8 0 0 1 10 18 " + arc + "Z");
+      get("skyPhase").setAttribute("transform", "rotate(" + limb + " 10 10)");
     },
   };
 }
