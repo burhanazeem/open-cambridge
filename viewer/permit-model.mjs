@@ -66,8 +66,45 @@ const lettering = (lines) => canvas(512, 384, (c, w, h) => {
   c.fillRect(0, h / 2 - 5, w, 10);
 });
 
+// Siding, shingle and brick courses at their usual sizes. The drawings rarely give the exact course.
+const courses = (feet, joint, brick) => {
+  const map = canvas(256, 256, (c, w, h) => {
+    c.fillStyle = "#fff";
+    c.fillRect(0, 0, w, h);
+    c.fillStyle = joint;
+    for (let i = 0; i < 4; i++) {
+      c.fillRect(0, (i * h) / 4, w, brick ? 7 : 9);
+      if (brick) for (const x of [0, w / 2]) c.fillRect(x + (i % 2 ? w / 4 : 0), (i * h) / 4, 5, h / 4);
+    }
+  });
+  map.repeat.set(1 / (brick || 4), 1 / (4 * feet));
+  return map;
+};
+const balusters = () => {
+  const map = canvas(64, 64, (c, w, h) => {
+    c.fillStyle = "#fff";
+    for (const x of [0, w / 2]) c.fillRect(x, 0, 11, h);
+    c.fillRect(0, h - 5, w, 5);
+  });
+  map.repeat.set(1, 1 / 3);
+  return map;
+};
+const patterns = { panel: panels, boards, louvers, clapboard: () => courses(0.5, "#a9abab"),
+  shingle: () => courses(0.45, "#a3a19c", 1.4), brick: () => courses(0.22, "#c9c4bb", 1.33), railing: balusters };
+
 const cache = new Map();
 function material(finish, model, finishGlass) {
+  const own = model.finishes?.[finish];
+  if (own || finish === "railing") {
+    const { color, pattern } = own || { color: "#2f3235", pattern: "railing" }, key = `${pattern} ${color}`;
+    if (!cache.has(key)) {
+      const made = new T.MeshLambertMaterial({ color, map: patterns[pattern]?.() || null });
+      if (finish === "railing") Object.assign(made, { alphaTest: 0.5, side: T.DoubleSide });
+      made.userData.shared = true;
+      cache.set(key, made);
+    }
+    return cache.get(key);
+  }
   const glazed = finish === "glass" || finish === "storefront";
   const key = finish === "sign" ? finish + model.id : finish + (glazed && finishGlass ? "-sky" : "");
   if (cache.has(key)) return cache.get(key);
@@ -90,7 +127,8 @@ export function permitModel(model, finishGlass) {
     const mesh = new T.Mesh(g, material(finish, model, finishGlass));
     mesh.castShadow = mesh.receiveShadow = finish !== "sign";
     // A click opens the card for the footprint this building replaces.
-    mesh.userData.landmarkRow = model.replaces[0];
+    if (model.replaces.length) mesh.userData.landmarkRow = model.replaces[0];
+    else mesh.userData.permitLot = model.lot;
     mesh.name = `Permit ${model.id} ${finish}`;
     group.add(mesh);
   }

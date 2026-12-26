@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { permitLines, permitNamed, permitsFor, permitURL } from "./permits.mjs";
+import { groupPins, permitCard, permitLines, permitNamed, permitSites, permitSteps, permitSummary, permitURL, permitsFor } from "./permits.mjs";
 import { massingFor, massingNotes, outside } from "./massing.mjs";
 import { openingsOf, permitShape, wallsOf } from "./permit-shape.mjs";
 
@@ -29,7 +29,9 @@ test("a permit without a height or home count leaves those lines out", () => {
 
 test("a link names a known permit and nothing else", () => {
   assert.equal(permitNamed(permits, "1406551").parcel, "F_769180_2959123");
-  assert.equal(permitNamed(permits, "1406551").model, true);
+  assert.equal(permitNamed(permits, "1406551").model, "1406551");
+  // Three permits cover the buildings at 35 Cherry St, and one model shows them all.
+  assert.equal(permitNamed(permits, "1410348").model, "1409168");
   assert.equal(permitNamed(permits, "1357880").model, false);
   assert.equal(permitNamed(permits, "0"), undefined);
   assert.equal(permitNamed(permits, "../x"), undefined);
@@ -38,10 +40,23 @@ test("a link names a known permit and nothing else", () => {
 for (const model of models) {
   test(`${model.title}: the model matches its permit, lot and the footprints it replaces`, () => {
     const permit = permitNamed(permits, model.id), lot = P.findIndex((p) => p[2] === model.parcel);
-    assert.equal(permit.parcel, model.parcel);
-    assert.ok(Math.abs(model.roof - model.grade - permit.height) < 0.01);
-    assert.equal(Object.keys(model.levels).length, permit.stories);
-    assert.deepEqual(B.filter((b) => b[5][0]?.[0] === lot).map((b) => b[4]).sort(), [...model.replaces].sort());
+    for (const record of [model.id, ...(model.records || [])]) {
+      const found = permitNamed(permits, record);
+      assert.equal(found.parcel, model.parcel);
+      assert.equal(found.model, model.id);
+    }
+    // Applicants measure height to a roof, a parapet or a roof room, so a model that differs has to say why.
+    const roof = model.roof - model.grade, top = Math.max(...model.volumes.map((v) => v.top),
+      ...(model.slopes || []).flatMap((p) => p.corners.map((c) => c[2]))) - model.grade;
+    // A roof with an overhang is drawn as a slab on top of the walls.
+    const slab = Math.max(...(model.canopies || []).map((c) => c.top)) - model.grade;
+    assert.ok(roof > 0 && Math.max(top, slab) >= roof - 0.01);
+    if (permit.height && Math.min(Math.abs(roof - permit.height), Math.abs(top - permit.height)) > 1.5)
+      assert.ok(model.notes.some((n) => /permit|City/.test(n) && /\bft\b|feet/.test(n)), `${roof.toFixed(2)} ft, permit ${permit.height} ft`);
+    // Some applicants count a raised basement or a roof room as a story.
+    if (permit.stories) assert.ok(Math.abs(Object.keys(model.levels).length - permit.stories) <= 1);
+    const here = B.filter((b) => b[5][0]?.[0] === lot).map((b) => b[4]);
+    assert.ok(model.replaces.every((row) => here.includes(row)));
   });
 
   test(`${model.title}: every window and door fits on its wall without touching another`, () => {
@@ -136,4 +151,46 @@ test("every 2026 permit with a height has a model, a massing or a reason, and st
     assert.equal(massingNotes(shape).some((n) => n.includes("near the middle")), !shape.capped);
   }
   assert.ok(tally.model >= 1 && tally.shape > tally.reason, JSON.stringify(tally));
+});
+
+test("the card names the project in one line and never adds up homes", () => {
+  const r = { status: "Active", issued: "2026-05-01", homes: 55, stories: 6 };
+  assert.deepEqual(permitSummary([r]), { title: "New construction coming", line: "55 homes · Permitted 2026" });
+  assert.equal(permitSummary([r, r]).line, "55 homes · Permitted 2026");
+  assert.equal(permitSummary([r, { ...r, homes: 3 }]).line, "Permitted 2026 · 2 permits");
+  assert.equal(permitSummary([{ ...r, homes: 1 }, { ...r, homes: 1 }]).line, "Permitted 2026 · 2 permits");
+  assert.equal(permitSummary([{ ...r, homes: 0 }]).line, "Permitted 2026");
+  // Earlier permits can stay active after the building is finished.
+  assert.equal(permitSummary([{ ...r, issued: "2022-05-01" }]).title, "New construction permit");
+  assert.equal(permitSummary([{ ...r, status: "Complete" }]).title, "New construction permit");
+});
+
+test("the card leads with the picture and the 3D view, and keeps the details in a disclosure", () => {
+  const list = [{ status: "Active", issued: "2026-05-01", homes: 2 }];
+  const card = permitCard(list, { picture: "a.webp", action: "<button>See it in 3D</button>", body: "BODY" });
+  const order = ['src="a.webp"', "New construction coming", "See it in 3D", "<details", "BODY"].map((part) => card.indexOf(part));
+  assert.ok(order.every((n, i) => n >= 0 && (!i || n > order[i - 1])), order.join());
+  assert.match(card, /<details id="permitDetails"><summary>Permit details<\/summary>/);
+  assert.match(permitCard(list, { open: true }), /<details id="permitDetails" open>/);
+  assert.doesNotMatch(permitCard(list), /<img/);
+});
+
+test("the site list holds every active lot, with the 3D models first and the largest on top", () => {
+  const parcels = P.map((p) => p[2]), sites = permitSites(permits, parcels), all = permitSites(permits, parcels, true);
+  assert.equal(sites.filter((s) => s.model).length, models.length);
+  assert.deepEqual(new Set(sites.filter((s) => s.model).map((s) => s.model)), new Set(models.map((m) => m.id)));
+  assert.ok(sites.slice(0, models.length).every((s) => s.model));
+  assert.ok(sites.slice(1, models.length).every((s, i) => s.homes <= sites[i].homes));
+  assert.ok(sites.every((s) => s.list.some((r) => r.status === "Active")));
+  assert.equal(all.length, Object.keys(permits).length);
+  assert.equal(new Set(all.map((s) => s.lot)).size, all.length);
+  // 32 Wendell St is on the same lot. The modeled building names the site.
+  assert.equal(sites.find((s) => s.model === "1412115").address, "34 Wendell St");
+  assert.match(permitSteps(0, 53), /1 of 53/);
+});
+
+test("pins that would touch share one pin and none are lost", () => {
+  const pins = [{ u: 0, v: 0 }, { u: 5, v: 0 }, { u: 100, v: 0 }, { u: 100, v: 30 }], groups = groupPins(pins, 17);
+  assert.deepEqual(groups.map((g) => g.pins.length), [2, 1, 1]);
+  assert.deepEqual(groupPins([], 17), []);
 });

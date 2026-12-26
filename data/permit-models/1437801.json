@@ -1,0 +1,106 @@
+{
+ "id": "1437801",
+ "title": "37 Plymouth St",
+ "parcel": "F_766391_2959768",
+ "maplot": "40-182",
+ "replaces": [15156],
+ "source": {
+  "title": "37 Plymouth St Multifamily permit set",
+  "author": "GCD Architects",
+  "drawn": "2026-03-12",
+  "url": "https://cambridgema.portal.opengov.com/records/1437801",
+  "checked": "2026-12-25",
+  "sheets": {"A102": "First floor outline and place on the lot", "A103": "Upper floor outline and bays", "A201": "Front and left elevations", "A202": "Right and rear elevations"}
+ },
+ "notes": ["Lengths were read from the drawings at 1/4 inch to the foot.",
+  "The drawings put the main roof 43 ft above the ground. The City lists 44.75 ft, and we didn't find that figure on the sheets we read.", "The drawings are in black and white, so the stone, siding and panel colors are our choice.", "The exposed concrete foundation is drawn as part of the stone first floor. The covered bike storage, the roof deck and the rooftop planting are left out."],
+ "units": "feet",
+ "datum": "First floor at 0",
+ "grade": -3,
+ "base": -3.4,
+ "placement": {"east": 5388.37, "north": -3196.9, "turn": -111.814, "method": "Four lot corners on the first floor plan were fitted to the FY2027 parcel by rotation and shift, without scaling. They differ by up to 1.0 ft."},
+ "levels": {"1": 0, "2": 10, "3": 20, "4": 30},
+ "roof": 40,
+ "finishes": {
+  "stone": {"color": "#c4bcad", "pattern": "panel"},
+  "lap": {"color": "#d9d8d1", "pattern": "clapboard"},
+  "panel": {"color": "#59646b", "pattern": "panel"},
+  "trim": {"color": "#3f474c"}
+ },
+ "volumes": [
+  {"name": "First floor", "bottom": -3.4, "top": 8.7, "roof": false, "outline": [ [0.0, 0.0, "stone"], [58.5, 0.0, "stone"], [58.5, 32.1, "stone"], [0.0, 32.1, "stone"] ]},
+  {
+   "name": "Upper floors",
+   "bottom": 8.7,
+   "top": 41.75,
+   "trims": [
+    [8.7, 9.1, 0.7, "trim"]
+   ],
+   "outline": [
+    [0.0, 0.0, "lap", "", 45.25],
+    [58.5, 0.0, "lap", "", 45.25],
+    [58.5, 2.5, "panel", "", 45.25],
+    [58.5, 5.9, "lap", "", 45.25],
+    [58.5, 32.1, "lap", "", 45.25],
+    [0.0, 32.1, "lap", "", 45.25],
+    [0.0, 24.2, "panel", "", 45.25],
+    [0.0, 9.0, "lap", "", 45.25]
+   ]
+  },
+  {"name": "North bay", "bottom": 8.7, "top": 40, "soffit": true, "trims": [ [39, 40, 0.15, "trim"] ], "outline": [ [0.4, -2.1, "panel"], [22.1, -2.1, "panel"], [22.1, 0.0, null], [0.4, 0.0, "panel"] ]},
+  {"name": "South bay", "bottom": 8.7, "top": 40, "soffit": true, "trims": [ [39, 40, 0.15, "trim"] ], "outline": [ [0.4, 32.1, null], [22.1, 32.1, "panel"], [22.1, 34.2, "panel"], [0.4, 34.2, "panel"] ]},
+  {"name": "Front bay", "bottom": 8.7, "top": 40, "soffit": true, "trims": [ [39, 40, 0.15, "trim"] ], "outline": [ [58.5, 16.0, "panel"], [62.0, 16.0, "panel"], [62.0, 28.1, "panel"], [58.5, 28.1, null] ]},
+  {"name": "Rear roof stair", "bottom": 41.75, "top": 52.75, "trims": [ [52, 52.8, 0.2, "trim"] ], "outline": [ [0.05, 9.0, "panel"], [9.1, 9.0, "panel"], [9.1, 24.2, "panel"], [0.05, 24.2, "panel"] ]},
+  {"name": "Elevator and front roof stair", "bottom": 41.75, "top": 55.25, "outline": [ [33.0, 1.3, "lap"], [43.0, 1.3, "lap"], [43.0, 15.0, "lap"], [33.0, 15.0, "lap"] ]}
+ ],
+ "windowTypes": {
+  "A": {"width": 3, "bottom": 2.5, "top": 7.5},
+  "B": {"width": 3.4, "bottom": 2.5, "top": 7.5},
+  "C": {"width": 2, "bottom": 2.5, "top": 7.5},
+  "D": {"width": 2.9, "bottom": 3.5, "top": 7.5},
+  "D2": {"width": 6, "bottom": 3.5, "top": 7.5, "mullion": true},
+  "BCB": {"width": 9, "bottom": 2.5, "top": 7.5, "bars": [3.5, 5.5]},
+  "CB": {"width": 5.5, "bottom": 2.5, "top": 7.5, "bars": [2.1]},
+  "CAC": {"width": 7, "bottom": 2.5, "top": 7.5, "bars": [2, 5]},
+  "F": {"width": 2.5, "bottom": 2.5, "top": 7.5},
+  "E": {"width": 2, "bottom": 3.5, "top": 7.5},
+  "J": {"width": 3, "bottom": 4.5, "top": 7.5},
+  "I": {"width": 2, "bottom": 3, "top": 7.5},
+  "K": {"width": 2.5, "bottom": 3.5, "top": 7.5}
+ },
+ "windows": [
+  {"side": "+x", "type": "A", "at": 12.6, "levels": [2, 3, 4]},
+  {"side": "+x", "type": "CB", "at": 22.3, "levels": [2, 3, 4]},
+  {"side": "+x", "type": "F", "at": 30.2, "levels": [1, 2, 3, 4]},
+  {"side": "+x", "type": "CAC", "at": 22.1, "levels": [1]},
+  {"side": "-y", "type": "D2", "at": 17.6, "levels": [2, 3, 4]},
+  {"side": "-y", "type": "BCB", "at": 27.2, "levels": [1, 2, 3, 4]},
+  {"side": "-y", "type": "A", "at": 45, "levels": [1, 2, 3, 4]},
+  {"side": "-y", "type": "D", "at": 10.6, "levels": [1]},
+  {"side": "-y", "type": "A", "at": 18.6, "levels": [1]},
+  {"side": "+y", "type": "C", "at": 56.9, "levels": [1, 2, 3, 4]},
+  {"side": "+y", "type": "C", "at": 48.8, "levels": [1, 2, 3, 4]},
+  {"side": "+y", "type": "CB", "at": 37.1, "levels": [2, 3, 4]},
+  {"side": "+y", "type": "J", "at": 29.9, "levels": [2, 3, 4]},
+  {"side": "+y", "type": "B", "at": 24.7, "levels": [2, 3, 4]},
+  {"side": "+y", "type": "I", "at": 18.8, "levels": [2, 3, 4]},
+  {"side": "+y", "type": "I", "at": 9.4, "levels": [2, 3, 4]},
+  {"side": "+y", "type": "I", "at": 3.4, "levels": [2, 3, 4]},
+  {"side": "+y", "type": "CB", "at": 30.2, "levels": [1]},
+  {"side": "+y", "type": "CB", "at": 17, "levels": [1]},
+  {"side": "+y", "type": "K", "at": 5.1, "levels": [1]},
+  {"side": "-x", "type": "E", "at": 25.8, "levels": [2, 3, 4]},
+  {"side": "-x", "type": "F", "at": 11.4, "levels": [1, 2, 3, 4]},
+  {"side": "-x", "type": "D", "at": 4.1, "levels": [2, 3, 4]},
+  {"side": "-x", "type": "F", "at": 4.1, "levels": [1]}
+ ],
+ "doors": [
+  {"side": "+x", "at": 12.4, "width": 6.7, "bottom": -3.3, "top": 4.5, "glazed": true, "bars": [3.35]},
+  {"side": "+x", "at": 12.4, "width": 6.7, "bottom": 4.9, "top": 7.4, "glazed": true},
+  {"side": "+x", "at": 4.2, "width": 3.2, "bottom": 9.2, "top": 13.8, "glazed": true},
+  {"side": "+x", "at": 4.2, "width": 3.2, "bottom": 16.2, "top": 23.2, "glazed": true, "rail": 21.25},
+  {"side": "+x", "at": 4.2, "width": 3.2, "bottom": 27, "top": 34, "glazed": true, "rail": 31.9},
+  {"side": "-y", "at": 3.2, "width": 3.2, "bottom": -3.2, "top": 4.3},
+  {"side": "-x", "at": 11.4, "width": 2.5, "bottom": 44.2, "top": 49.1, "glazed": true}
+ ]
+}

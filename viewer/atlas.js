@@ -1,4 +1,6 @@
 import earcut from "earcut";
+import { massingFor } from "./massing.mjs";
+import { groupPins, permitCard, permitLines, permitsFor, permitSites, permitSteps, permitSummary, permitURL } from "./permits.mjs";
 import { addressesByLot, addressList, createSearch, placeAddressTip } from "./addresses.mjs";
 const $ = (id) => document.getElementById(id),
   map = $("map"),
@@ -35,6 +37,8 @@ let P,
   bids,
   buildingOffset,
   addresses,
+  permits = {},
+  permitsOpen = false,
   doors,
   current = -1,
   foot = -1,
@@ -78,6 +82,10 @@ const legend = {
     ["a6c6d8", "Other"],
     ["e48f80", "Split*"],
   ],
+  sites: [
+    ["176e7b", "3D model"],
+    ["e9a93a", "Permit only"],
+  ],
   flags: [
     ["d396ad", "No area"],
     ["e99e74", "Split*"],
@@ -86,7 +94,24 @@ const legend = {
     ["dde3d8", "Other"],
   ],
 };
-function color(s) {
+// New construction sites from the City's permits, for the "New construction" colors and list.
+const siteColor = { model: "176e7b", permit: "e9a93a", modelLot: "a9d0cf", permitLot: "f7dca4", lot: "f1ecdf", building: "fbf7ec" };
+const online = location.protocol === "file:" ? "https://burhanazeem.github.io/open-cambridge/" : "";
+const picture = (model) => online + "walk/permit-pictures/" + model + ".webp";
+let sites = [],
+  siteAt = new Map(),
+  finished = false;
+function findSites() {
+  sites = permitSites(permits, P.map((p) => p[16]), finished);
+  siteAt = new Map(sites.map((s, i) => [s.lot, i]));
+}
+// One permit on a campus says nothing about its other buildings, so a large site gets a pin alone.
+function sitePaint(lot) {
+  const s = sites[siteAt.get(lot)];
+  return s && (s.model || bids[lot].length < 6) ? (s.model ? "model" : "permit") : "";
+}
+function color(s, lot) {
+  if (mode === "sites") return siteColor[sitePaint(lot) ? sitePaint(lot) + "Lot" : "lot"];
   const z = s[7].split("|")[0];
   if (mode === "city")
     return /Open Space|Park/.test(s[5])
@@ -191,7 +216,7 @@ function palette() {
   put(0, "e9eeeb");
   put(1, "4cbdfa");
   put(2, "afbdb2");
-  P.forEach((s, i) => put(i + 3, i === current ? "ffb36c" : color(s)));
+  P.forEach((s, i) => put(i + 3, i === current ? "ffb36c" : color(s, i)));
   B.forEach((b, i) => {
     const hit = current >= 0 && b[5].some(([j, p]) => j === current && p >= 5);
     put(
@@ -200,6 +225,8 @@ function palette() {
         ? "dc6231"
         : hit
           ? "f68c50"
+          : mode === "sites"
+            ? siteColor[b[5].filter(([, p]) => p >= 5).map(([j]) => sitePaint(j)).find(Boolean) || "building"]
           : !b[1]
             ? "cecbc4"
             : mode === "city"
@@ -359,6 +386,15 @@ function orient() {
     Math.sin(tilt * rad),
   ];
 }
+// Pins mark the sites until you're close enough to see the colored buildings.
+function sitePins(project) {
+  if (mode !== "sites" || k >= 0.3) return [];
+  const pins = sites.filter((s) => s.lot !== current).map(({ lot, model }) => {
+    const [u, v] = project(P[lot][10] / 10, P[lot][11] / 10);
+    return { u, v, lot, model };
+  });
+  return groupPins(pins.filter((p) => p.u > -20 && p.v > -20 && p.u < width + 20 && p.v < height + 20), 22);
+}
 function draw(pick = false) {
   let [c, s, t, l] = orient();
   gl.viewport(0, 0, map.width, map.height);
@@ -416,6 +452,7 @@ function draw(pick = false) {
     ink.strokeStyle = "#b5410f";
     ink.stroke();
   }
+  const pinned = sitePins(project);
   if (labels && k < 0.14) {
     const placed = [];
     for (let [title, ml] of [
@@ -429,7 +466,11 @@ function draw(pick = false) {
     ]) {
       const r = P.find((p) => p[1] === ml);
       if (!r) continue;
-      const [u, v] = project(r[10] / 10, r[11] / 10);
+      let [u, v] = project(r[10] / 10, r[11] / 10);
+      // Nudge a name off the pins, or leave it out if a small move is not enough.
+      const clear = (y) => !pinned.some((p) => Math.abs(p.u - u) < 42 && Math.abs(p.v - y + 4) < 15);
+      v = [v, v - 14, v + 14].find(clear);
+      if (v === undefined) continue;
       if (
         u < 38 ||
         u > width - 38 ||
@@ -482,6 +523,24 @@ function draw(pick = false) {
       seen.add(name);
     }
   }
+  ink.save();
+  for (const { u, v, pins } of pinned) {
+    const many = pins.length > 1, model = pins.some((p) => p.model);
+    ink.beginPath();
+    ink.arc(u, v, many ? 10 : model ? 6.5 : 5, 0, 7);
+    ink.fillStyle = "#" + siteColor[model ? "model" : "permit"];
+    ink.fill();
+    ink.lineWidth = 2;
+    ink.strokeStyle = "#fffdf6";
+    ink.stroke();
+    if (!many) continue;
+    ink.font = "600 11px Instrument, system-ui";
+    ink.textAlign = "center";
+    ink.textBaseline = "middle";
+    ink.fillStyle = model ? "#fff" : "#263752";
+    ink.fillText(pins.length, u, v + 0.5);
+  }
+  ink.restore();
   if (mark) {
     const [u, v] = project(...mark);
     ink.beginPath();
@@ -552,13 +611,41 @@ const notices = {
 };
 const row = (label, value) =>
   '<div class="row"><span>' + label + "</span><b>" + esc(value) + "</b></div>";
+function siteList() {
+  const item = (s) => '<button data-go="' + s.lot + '">' + (s.model ? '<img alt="" loading="lazy" width="92" height="56" src="' + picture(s.model) + '">' : "") +
+    "<span><strong>" + esc(s.address || P[s.lot][2]) + "</strong><small>" + esc(permitSummary(s.list).line) + "</small></span></button>";
+  const drawn = sites.filter((s) => s.model), rest = sites.filter((s) => !s.model);
+  return '<section id="siteHead"><h2>New construction</h2><small>' + sites.length + " sites across Cambridge</small>" +
+    '<label><input type="checkbox" id="finished"' + (finished ? " checked" : "") + "> Include completed buildings</label></section>" +
+    '<div class="siteList"><h3>3D models · ' + drawn.length + "</h3>" + drawn.map(item).join("") +
+    "<h3>Permits only · " + rest.length + "</h3>" + rest.map(item).join("") + "</div>";
+}
+const permitAddress = (list, p) => (list.find((r) => r.model) || list[0]).address || p[2];
+function permitSection(p, walk, loc) {
+  const list = permitsFor(permits, p[16]), on = mode === "sites", n = siteAt.get(current);
+  const back = on ? '<button class="back" data-go="-1">← All sites</button>' : "";
+  if (!list.length) return back;
+  const drawn = list.find((r) => r.model), seen = drawn || list.find((r) => massingFor(r, p[12]).shape);
+  // With every approved building switched on, the walk already knows which one stands here.
+  const query = drawn && on ? "?construction=1" : "?" + (on ? "construction=1&" : "") + "permit=" + seen?.record;
+  return '<section id="permitSection">' + back + "<h2>" + esc(permitAddress(list, p)) + "</h2>" + permitCard(list, {
+    picture: drawn ? picture(drawn.model) : "",
+    action: seen ? '<a class="permitAction" href="' + walk + query + "#" + loc + '~roof">' + (drawn ? "See it in 3D" : "See its size in 3D") + "</a>" : "",
+    steps: on && n !== undefined ? permitSteps(n, sites.length) : "",
+    open: permitsOpen,
+    body: list.map((r) => "<article><h3>New construction" + (r.address !== p[2] ? " at " + esc(r.address) : "") + "</h3>" +
+      permitLines(r).map(([label, value]) => row(label, value)).join("") +
+      '<p class="note"><a href="' + permitURL(r) + '" target="_blank" rel="noopener">City permit record ↗</a></p></article>').join(""),
+  }) + "</section>";
+}
 function details() {
   const p = P[current],
     b = B[foot];
-  const walk = location.protocol === "file:" ? "https://burhanazeem.github.io/open-cambridge/walk.html" : "walk.html";
-  const loc = p?.[16] || (mark ? "point=" + mark.map(Math.round).join() : "F_766939_2960510");
-  $("street-start").href = walk + "#" + loc;
-  $("roof-start").href = walk + "#" + loc + "~roof";
+  const walk = online + "walk.html", on = mode === "sites";
+  const loc = p?.[16] || (mark ? "point=" + mark.map(Math.round).join() : on && sites.length ? P[sites[0].lot][16] : "F_766939_2960510");
+  const start = walk + (on ? "?construction=1" : "") + "#" + loc;
+  $("street-start").href = start;
+  $("roof-start").href = start + "~roof";
   let html = "";
   if (p) {
     const notes = p[9]
@@ -567,12 +654,12 @@ function details() {
       .filter(Boolean);
     const a = p[3] > 0,
       related = bids[current].slice().sort((a, b) => b[1] - a[1]);
-    html =
+    const listed = permitsFor(permits, p[16]);
+    html = permitSection(p, walk, loc) +
       '<section><div class="caps tag">Map–lot &nbsp; ' +
       esc(p[1]) +
-      "</div><h2>" +
-      esc(p[2] || "No linked address") +
-      "</h2>" +
+      "</div>" +
+      (listed.length && permitAddress(listed, p) === p[2] ? "" : "<h2>" + esc(p[2] || "No linked address") + "</h2>") +
       "<div>" + addressList(doors.get(p[16]), p[2], esc) + "</div><small>" +
       esc(p[5] || "Use unknown") +
       (p[6] !== ""
@@ -688,7 +775,19 @@ function details() {
     html += '<p class="note"><a href="baseline.html#lot=' + encodeURIComponent(p[16])
       + (b ? '&amp;row=' + b[4] : '') + '">2026 imagery &amp; earlier maps →</a></p>';
   else html+='<p class="note"><a href="baseline.html#dates=1">Explore the dates of the 3D models →</a></p>';
-  $("details").innerHTML = html;
+  $("details").innerHTML = on && !p ? siteList() : html;
+  // A downloaded atlas can be offline, so a picture that doesn't load is left out.
+  for (const img of $("details").querySelectorAll("img")) img.onerror = () => img.remove();
+  if ($("permitDetails")) $("permitDetails").ontoggle = (e) => (permitsOpen = e.target.open);
+  if ($("finished"))
+    $("finished").onchange = (e) => {
+      finished = e.target.checked;
+      findSites();
+      palette();
+      details();
+      render();
+      $("finished").focus({ preventScroll: true });
+    };
   $("review").hidden = !p;
 }
 function focus() {
@@ -725,9 +824,42 @@ function select(i, j = -1, recenter = false, address = "", point = null) {
   details();
   if (recenter) focus();
   render();
-  $("details").parentElement.scrollTop = 0;
+  // On a phone, bring the building and its 3D link straight into view.
+  const panel = $("details").parentElement;
+  panel.scrollTop = 0;
+  if (mode === "sites" && i >= 0 && innerWidth <= 660) panel.scrollTop = $("details").getBoundingClientRect().top - panel.getBoundingClientRect().top;
+}
+function setMode(next) {
+  mode = $("mode").value = next;
+  const url = new URL(location.href);
+  if (next === "sites") {
+    url.searchParams.set("construction", "1");
+    url.hash = "";
+  } else url.searchParams.delete("construction");
+  history.replaceState(null, "", url);
+  $("sites").setAttribute("aria-pressed", String(next === "sites"));
+  palette();
+  legendUpdate();
+}
+function pickSite(u, v) {
+  const [c, s, t] = orient();
+  const near = sitePins((X, Y) => [
+    width * 0.5 + k * (c * (X - x) + s * (Y - y)),
+    height * 0.5 - k * t * (c * (Y - y) - s * (X - x)),
+  ]).map((g) => ({ ...g, gap: Math.hypot(g.u - u, g.v - v) })).filter((g) => g.gap < 14).sort((a, b) => a.gap - b.gap)[0];
+  if (!near) return false;
+  if (near.pins.length === 1) select(near.pins[0].lot, -1, true);
+  else {
+    // Zoom toward a shared pin until its sites come apart.
+    const mean = (n) => near.pins.reduce((sum, p) => sum + P[p.lot][n] / 10, 0) / near.pins.length;
+    [x, y] = [mean(10), mean(11)];
+    k = Math.min(0.31, k * 2.6);
+    render();
+  }
+  return true;
 }
 function pick(u, v) {
+  if (pickSite(u, v)) return;
   // Render a single-sample ID pass so a click on an edge can't blend two IDs.
   const px = Math.floor((u * map.width) / width),
     py = map.height - 1 - Math.floor((v * map.height) / height);
@@ -879,17 +1011,22 @@ function controls() {
     }
   };
   $("mode").onchange = (e) => {
-    mode = e.target.value;
-    palette();
-    legendUpdate();
-    details();
-    render();
+    setMode(e.target.value);
+    if (mode === "sites") select(-1, -1, true);
+    else {
+      details();
+      render();
+    }
   };
   $("fit").onclick = focus;
   $("home").onclick = () => {
     turn = -39;
     tilt = 45;
     select(home, -1, true);
+  };
+  $("sites").onclick = () => {
+    setMode(mode === "sites" ? "city" : "sites");
+    select(-1, -1, true);
   };
   $("all").onclick = () => select(-1, -1, true);
   $("sample").onclick = () => {
@@ -955,7 +1092,12 @@ function controls() {
   };
   $("details").onclick = (e) => {
     let v = e.target.dataset;
-    if (v.idx !== undefined) select(current, +v.idx);
+    const go = e.target.closest("[data-go]")?.dataset.go;
+    if (go !== undefined) select(+go, -1, true);
+    else if (v.step) {
+      select(sites[(siteAt.get(current) + +v.step + sites.length) % sites.length].lot, -1, true);
+      $("details").querySelector('[data-step="' + v.step + '"]')?.focus({ preventScroll: true });
+    } else if (v.idx !== undefined) select(current, +v.idx);
     else if (v.site !== undefined) select(+v.site, foot);
   };
   const search = createSearch(P.map((p) => [p[2], p[1], p[16]]), addresses);
@@ -1086,6 +1228,7 @@ async function start() {
     );
   const data = await unpack("data");
   addresses = await unpack("addresses");
+  permits = await unpack("permits");
   doors = addressesByLot(addresses);
   P = data.p;
   B = data.b;
@@ -1104,6 +1247,7 @@ async function start() {
       ),
     )
     .sort((a, b) => P[a][0].localeCompare(P[b][0]));
+  findSites();
   size();
   controls();
   legendUpdate();
@@ -1125,6 +1269,11 @@ async function start() {
     if (["area", "building", "boundary", "overlay", "other"].includes(kind))
       $("field").value = kind;
   };
+  if (new URLSearchParams(location.search).get("construction") === "1") {
+    const lot = location.hash;
+    setMode("sites");
+    history.replaceState(null, "", location.pathname + location.search + lot);
+  }
   visit();
   window.addEventListener("hashchange", visit);
   draw();

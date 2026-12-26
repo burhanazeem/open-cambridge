@@ -5,6 +5,7 @@ walk/app.js linguist-generated=true -diff
 walk/tiles/* linguist-generated=true
 walk/sites.dat binary
 walk/streets.json.gz binary
+walk/permit-pictures/*.webp binary linguist-generated=true
 streets.html linguist-generated=true
 walk/traffic.js linguist-generated=true -diff
 

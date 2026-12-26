@@ -1,5 +1,5 @@
 // Turn the measured dimensions in data/permit-models into triangles. No drawing is copied.
-// Plan points are feet east and north of the lot's southwest corner, before the lot is turned.
+// Plan points are feet right and up on the plan sheet from the model's origin, before the lot is turned.
 // Heights stay on the drawing's own datum until they leave this file.
 import earcut from "earcut";
 
@@ -20,7 +20,7 @@ export function wallsOf(model) {
   const found = [];
   for (const volume of model.volumes) volume.outline.forEach(([x, y, finish, name, top], i) => {
     const [u, v] = volume.outline[(i + 1) % volume.outline.length];
-    if (finish) found.push({ ...edge([x, y], [u, v]), finish, name, bottom: volume.bottom, top: volume.top, parapet: top });
+    if (finish) found.push({ ...edge([x, y], [u, v]), finish, name, bottom: volume.bottom, top: volume.top, parapet: top, trims: volume.trims });
   });
   return found;
 }
@@ -35,9 +35,36 @@ function onWall(model, wall, at) {
   return dot([p[0] - wall.a[0], p[1] - wall.a[1]], wall.along);
 }
 
+// An opening can name its wall, or name a side of the plan: "+x", "-x", "+y" or "-y". Its place is then the
+// plan coordinate along that side, and it goes on the outermost wall there. `inner` steps back past nearer walls.
+// On an angled building it can give a plan point instead, as `near`, and it goes on the closest wall.
+const SIDES = { "+x": [1, 0], "-x": [-1, 0], "+y": [0, 1], "-y": [0, -1] };
+function nearWall(walls, point, width, bottom, top) {
+  const holds = walls.filter((w) => bottom > w.bottom - 0.01 && top < w.top + 0.01).map((w) => {
+    const from = [point[0] - w.a[0], point[1] - w.a[1]];
+    return { wall: w, s: dot(from, w.along), gap: Math.abs(dot(from, w.out)) };
+  }).filter(({ wall, s }) => s - width / 2 > -0.01 && s + width / 2 < wall.length + 0.01);
+  return holds.sort((a, b) => a.gap - b.gap)[0];
+}
+function sideWall(walls, { side, at, inner = 0 }, width, bottom, top) {
+  const out = SIDES[side], axis = out[0] ? 1 : 0;
+  const holds = walls.filter((w) => dot(w.out, out) > 0.7 && bottom > w.bottom - 0.01 && top < w.top + 0.01).map((w) => {
+    const s = (at - w.a[axis]) / w.along[axis];
+    return { wall: w, s, reach: dot(add(w.a, w.along, s), out) };
+  }).filter(({ wall, s }) => s - width / 2 > -0.01 && s + width / 2 < wall.length + 0.01);
+  return holds.sort((a, b) => b.reach - a.reach)[inner];
+}
+
 export function openingsOf(model, walls = wallsOf(model)) {
   const found = [];
-  const place = (name, at, width, bottom, top, extra) => {
+  const place = (spec, width, bottom, top, extra) => {
+    if (spec.side || spec.near) {
+      const hit = spec.near ? nearWall(walls, spec.near, width, bottom, top) : sideWall(walls, spec, width, bottom, top);
+      if (!hit) throw Error(`No wall holds the opening at ${spec.near || spec.side + " " + spec.at}, ${bottom} to ${top} ft`);
+      found.push({ wall: hit.wall, left: hit.s - width / 2, right: hit.s + width / 2, bottom, top, ...extra });
+      return;
+    }
+    const { wall: name, at } = spec;
     const wall = walls.find((w) => {
       if (w.name !== name || bottom < w.bottom || top > w.top) return false;
       const s = onWall(model, w, at);
@@ -49,10 +76,10 @@ export function openingsOf(model, walls = wallsOf(model)) {
   };
   for (const w of model.windows) for (const level of w.levels) {
     const type = model.windowTypes[w.type], floor = model.levels[level];
-    place(w.wall, w.at, type.width, floor + type.bottom, floor + type.top,
-      { level, type: w.type, mullion: type.mullion, rail: type.rail && floor + type.rail });
+    place(w, type.width, floor + type.bottom, floor + type.top,
+      { level, type: w.type, mullion: type.mullion, bars: type.bars, rail: type.rail && floor + type.rail });
   }
-  for (const d of model.doors) place(d.wall, d.at, d.width, d.bottom, d.top, { door: true });
+  for (const d of model.doors || []) place(d, d.width, d.bottom, d.top, { door: true, glazed: d.glazed, bars: d.bars, rail: d.rail });
   return found;
 }
 
@@ -108,9 +135,12 @@ export function permitShape(model) {
     const holes = openings.filter((o) => o.wall === w);
     face(w, w.finish, 0, w.length, w.bottom, w.top, 0, holes.map((o) => [o.left, o.right, o.bottom, o.top]));
     if (w.finish === "storefront") {
-      for (const s of [0.1, w.length / 2, w.length - 0.1]) strip("frame", w, s - 0.1, s + 0.1, model.grade, w.top, 0, 0.12);
-      strip("frame", w, 0, w.length, 30.6, 30.8, 0, 0.12);
+      const rail = model.storefrontRail;
+      for (const s of [0.1, w.length / 2, w.length - 0.1]) strip("frame", w, s - 0.1, s + 0.1, Math.max(w.bottom, model.grade), w.top, 0, 0.12);
+      if (rail) strip("frame", w, 0, w.length, rail, rail + 0.2, 0, 0.12);
     }
+    // A cornice, sill or water table that runs around the whole volume.
+    for (const [bottom, top, out, finish = "coping"] of w.trims || []) strip(finish, w, -out, w.length + out, bottom, top, -0.05, out);
     if (w.parapet > w.top) {
       if (w.parapet - 0.95 > w.top) strip(w.finish, w, 0, w.length, w.top, w.parapet - 0.95, -1, 0);
       strip("coping", w, -0.25, w.length + 0.25, w.parapet - 0.95, w.parapet, -1, 0.25);
@@ -124,36 +154,58 @@ export function permitShape(model) {
       const q = [p(...a, 0), p(...b, 0), p(...b, -depth), p(...a, -depth)];
       push("frame", [q[0], q[1], q[2], q[0], q[2], q[3]], Array(6).fill([0, 0]));
     }
-    face(w, o.door ? "door" : "glass", left, right, bottom, top, -depth, [], true);
+    face(w, o.door && !o.glazed ? "door" : "glass", left, right, bottom, top, -depth, [], true);
     const bar = (l, r, b, t) => face(w, "frame", l, r, b, t, 0.12 - depth);
     bar(left, right, bottom, bottom + trim);
     bar(left, right, top - trim, top);
     bar(left, left + trim, bottom, top);
     bar(right - trim, right, bottom, top);
     if (o.rail) bar(left, right, o.rail - 0.14, o.rail + 0.14);
+    for (const b of o.bars || []) bar(left + b - 0.12, left + b + 0.12, bottom, top);
     if (o.mullion) bar((left + right) / 2 - 0.12, (left + right) / 2 + 0.12, o.rail || bottom, top);
   }
-  for (const [name, finish, from, to, bottom, top] of model.accents) {
+  for (const [name, finish, from, to, bottom, top] of model.accents || []) {
     const w = walls.find((v) => v.name === name), s = [onWall(model, w, from), onWall(model, w, to)];
     face(w, finish, Math.min(...s), Math.max(...s), bottom, top, 0.05);
   }
-  for (const [name, bottom, top] of model.bands) {
+  for (const [name, bottom, top] of model.bands || []) {
     const w = walls.find((v) => v.name === name);
     strip("coping", w, -0.2, w.length + 0.2, bottom, top, 0, 0.2);
   }
   for (const volume of model.volumes) {
     const ring = volume.outline.map((p) => p.slice(0, 2));
-    flat("roof", ring, volume.top);
+    if (volume.roof !== false) flat(volume.roof || "roof", ring, volume.top);
     if (volume.soffit) flat("soffit", ring, volume.bottom, true);
   }
-  for (const c of model.canopies) block("coping", c.outline, c.bottom, c.top);
-  const { line, bottom, top } = model.screen;
-  for (let i = 1; i < line.length; i++) {
-    const w = edge(line[i - 1], line[i]);
-    strip("screen", w, 0, w.length, bottom, top, -0.1, 0.1);
+  // Decks, steps, posts and canopies are plain blocks.
+  for (const c of model.canopies || []) block(c.finish || "coping", c.outline, c.bottom, c.top);
+  for (const { line, bottom, top, finish = "screen" } of [model.screen || [], model.railings || []].flat())
+    for (let i = 1; i < line.length; i++) {
+      const w = edge(line[i - 1], line[i]);
+      if (finish !== "railing") {
+        strip(finish, w, 0, w.length, bottom, top, -0.1, 0.1);
+        continue;
+      }
+      face(w, "railing", 0, w.length, bottom, top);
+      strip("frame", w, 0, w.length, top - 0.15, top, -0.08, 0.08);
+    }
+  // A sloped roof plane or a gable, listed as x, y, z corners.
+  for (const { finish, corners } of model.slopes || []) {
+    const [a, b, c] = corners, u = b.map((v, i) => v - a[i]), v = c.map((q, i) => q - a[i]);
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]].map(Math.abs);
+    const drop = n.indexOf(Math.max(...n)), cuts = earcut(corners.flatMap((p) => p.filter((_, i) => i !== drop)));
+    const slant = Math.hypot(...n) / (Math.hypot(n[0], n[1]) || 1);
+    for (let i = 0; i < cuts.length; i += 3) {
+      const tri = [corners[cuts[i]], corners[cuts[i + 1]], corners[cuts[i + 2]]];
+      const uv = tri.map(([x, y, z]) => n[2] < 1e-6 ? [n[0] > n[1] ? y : x, z - model.levels[1]] : [n[0] > n[1] ? y : x, z * slant]);
+      push(finish, tri, uv);
+      push(finish, [...tri].reverse(), [...uv].reverse());
+    }
   }
-  for (const ring of model.greenRoofs) flat("sedum", ring, model.roof + 0.25);
-  const sign = model.sign, w = walls.find((v) => v.name === sign.wall), s = onWall(model, w, sign.at);
-  face(w, "sign", s - sign.width / 2, s + sign.width / 2, sign.bottom, sign.top, 0.08, [], true);
+  for (const ring of model.greenRoofs || []) flat("sedum", ring, model.roof + 0.25);
+  if (model.sign) {
+    const sign = model.sign, w = walls.find((v) => v.name === sign.wall), s = onWall(model, w, sign.at);
+    face(w, "sign", s - sign.width / 2, s + sign.width / 2, sign.bottom, sign.top, 0.08, [], true);
+  }
   return parts;
 }

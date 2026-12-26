@@ -1,5 +1,6 @@
-"""Link the City's new construction permits to parcels for the walk's building card."""
+"""Link the City's new construction permits to parcels for the atlas and the walk."""
 import argparse
+import base64
 from collections import Counter, defaultdict
 import csv
 import gzip
@@ -21,6 +22,7 @@ PARCELS = ROOT / "data/cambridge-parcels-fy2027.csv"
 ADDRESSES = ROOT / "data/addresses.csv"
 MODELS = ROOT / "data/permit-models"
 OUTPUT = ROOT / "walk/permits.json.gz"
+ATLAS = ROOT / "Cambridge.html"
 
 
 def rows(path):
@@ -94,10 +96,16 @@ def link(permits, parcels, addresses, models):
             "status": r["status"], "applied": r["applicant_submit_date"], "issued": r["issue_date"],
             "stories": number(r["stories_above_grade"]), "height": number(r["building_height"]),
             "homes": number(r["proposed_count_of_dwelling"]), "area": number(r["gross_square_footage"]),
-            "use": r["proposed_building_use"], "model": r["viewpoint_id"] in models})
+            "use": r["proposed_building_use"], "model": models.get(r["viewpoint_id"], False)})
     for group in placed.values():
         group.sort(key=lambda r: (r["issued"], r["record"]), reverse=True)
     return dict(sorted(placed.items())), left
+
+
+def drawn():
+    """Name the model file that shows each permit. One model can cover several permits on a lot."""
+    return {record: p.stem for p in sorted(MODELS.glob("*.json"))
+            for record in [p.stem, *json.loads(p.read_text()).get("records", [])]}
 
 
 def main():
@@ -117,11 +125,17 @@ def main():
     if args.fetch:
         fetch(args.file)
     permits = rows(TABLE)
-    models = {p.stem for p in MODELS.glob("*.json")}
+    models = drawn()
     placed, left = link(permits, rows(PARCELS), rows(ADDRESSES), models)
     current = OUTPUT.is_file() and json.loads(gzip.decompress(OUTPUT.read_bytes())) == placed
     if args.check and not current:
-        raise SystemExit(f"Stale: {OUTPUT.name}. Run python3 permits.py, then street_build.py")
+        raise SystemExit(f"Stale: {OUTPUT.name}. Run python3 permits.py, then atlas.py --ui-only and street_build.py")
+    # The atlas works offline, so it carries its own copy.
+    page = ATLAS.read_bytes()
+    if args.check:
+        held = re.search(rb'id="permits">([^<]*)', page)
+        if not held or held[1] != base64.b64encode(OUTPUT.read_bytes()):
+            raise SystemExit(f"Stale: {ATLAS.name}. Run python3 atlas.py --ui-only")
     if not current:
         raw = json.dumps(placed, separators=(",", ":"), ensure_ascii=False).encode()
         OUTPUT.write_bytes(gzip.compress(raw, compresslevel=9, mtime=0))

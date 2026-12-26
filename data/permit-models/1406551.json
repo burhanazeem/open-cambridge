@@ -45,6 +45,7 @@
   "6": 79.02
  },
  "roof": 90.0,
+ "storefrontRail": 30.6,
  "elevations": {
   "south": {
    "origin": [0, 0],

@@ -11,7 +11,7 @@ import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { linkedBuilding, lotLink, searchedBuilding } from "./links.mjs";
-import { permitLines, permitNamed, permitsFor, permitURL } from "./permits.mjs";
+import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
 import { massingFor, massingNotes } from "./massing.mjs";
 import { massingModel } from "./massing-model.mjs";
@@ -309,7 +309,10 @@ async function loadBlock(force = false) {
   const g = new T.Group(),
     h = new T.Group(),
     t = new T.Group();
-  const group = B.filter((b) => near(b.box, x, y, 760) && !(approved && !state.plain && approved.replaces.includes(b[4])));
+  const standing = state.plain ? [] : await approvedNear(x, y);
+  if (seq !== stamp) return;
+  const gone = new Set(standing.flatMap((m) => m.replaces));
+  const group = B.filter((b) => near(b.box, x, y, 760) && !gone.has(b[4]));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
   groundMats = detail ? surfaces.mats : mats;
@@ -327,8 +330,9 @@ async function loadBlock(force = false) {
   }
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
   houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y);
-  if (approved && !state.plain && near([approved.placement.east, approved.placement.north, approved.placement.east, approved.placement.north], x, y, 760))
-    h.add(approved.shape ? massingModel(approved.shape, approved.lot) : permitModel(approved, finishGlass));
+  for (const m of standing)
+    if (near([m.placement.east, m.placement.north, m.placement.east, m.placement.north], x, y, 760))
+      h.add(m.shape ? massingModel(m.shape, m.lot) : permitModel(m, finishGlass));
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     const maxTrees = innerWidth < 650 ? 50 : 85;
@@ -426,6 +430,17 @@ function updateMap(s) {
     ctx.fillStyle="#176e7b";ctx.strokeStyle="white";ctx.lineWidth=4;
     ctx.beginPath();ctx.arc(x,y,12,0,2*Math.PI);ctx.fill();ctx.stroke();
   }
+  if (sites) for (const { lot } of sites) {
+    const x = center + k * (P[lot][3] - s.x), y = center - k * (P[lot][4] - s.y);
+    if (Math.hypot(x - center, y - center) > 152) continue;
+    ctx.fillStyle = "#176e7b";
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(x, y, 11, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+  }
   shownMap = s;
 }
 function updateHUD(s) {
@@ -522,7 +537,11 @@ let permits = null,
   permitsLoading = null,
   permitsOpen = false,
   approved = null,
-  approving = 0;
+  approving = 0,
+  sites = null, // Every lot with a 3D model, while "New construction" is on
+  switched = -1; // The lot whose card has shrunk to its Today and Approved switch
+const siteModels = new Map(), // Approved buildings already read, by permit
+  setBack = new Set(); // Sites switched back to today's buildings
 function loadPermits() {
   permitsLoading ??= dataFile("walk/permits.json.gz?v=@@PERMITS@@").then((data) => (permits = data)).catch((e) => {
     permitsLoading = null;
@@ -537,12 +556,56 @@ async function loadApproved(record) {
     const { shape } = massingFor(permit, P[lot][8]);
     return shape ? { id: record, lot, shape, replaces: [], placement: { east: shape.center[0], north: shape.center[1] } } : null;
   }
-  const res = await fetch("data/permit-models/" + record + ".json");
+  const res = await fetch("data/permit-models/" + permit.model + ".json");
   if (!res.ok) throw Error("Missing permit drawing " + record);
-  return res.json();
+  return { ...(await res.json()), lot };
+}
+// The approved buildings to draw around a point. One that can't load leaves today's building in place.
+async function approvedNear(x, y) {
+  const close = (sites || []).filter((s) => !setBack.has(s.model) && Math.hypot(P[s.lot][3] - x, P[s.lot][4] - y) < 1100);
+  const read = await Promise.all(close.map(({ model }) => {
+    if (!siteModels.has(model)) siteModels.set(model, loadApproved(model).catch((e) => {
+      siteModels.delete(model);
+      console.warn("Permit drawing unavailable", e);
+      return null;
+    }));
+    return siteModels.get(model);
+  }));
+  return [...read, approved].filter(Boolean);
+}
+const atlasLink = (hash = "") => "Cambridge.html" + (sites ? "?construction=1" : "") + hash;
+async function readSites() {
+  const all = await loadPermits();
+  return permitSites(all, P.map((p) => p[2])).filter((s) => s.model);
+}
+let siteTurn = 0;
+async function showSites(on) {
+  const turn = ++siteTurn, next = on ? await readSites() : null;
+  if (turn !== siteTurn) return;
+  sites = next;
+  approved = null;
+  approving++;
+  switched = -1;
+  setBack.clear();
+  const url = new URL(location.href);
+  url.searchParams.delete("permit");
+  if (on) url.searchParams.set("construction", "1");
+  else url.searchParams.delete("construction");
+  history.replaceState(null, "", url);
+  $("atlas").href = atlasLink(new URL($("atlas").href).hash);
+  if (on && state.plain) {
+    state.plain = false;
+    updateLink();
+    showMode();
+  }
+  if (!localView) await loadBlock(true);
+  updateMap(at());
+  showPermits();
+  dirty = true;
 }
 function showPermits() {
   const el = $("permits"), p = P[selected];
+  $("detail").classList.remove("compact");
   if (!el || !p) return;
   if (!permits) {
     el.innerHTML = "";
@@ -551,33 +614,76 @@ function showPermits() {
   }
   const list = permitsFor(permits, p[2]);
   if (!list.length) return void (el.innerHTML = "");
-  el.innerHTML = '<button class="pine" id="permitsToggle" aria-expanded="' + permitsOpen + '" aria-controls="permitList">Building permits (' +
-    list.length + ')</button><div id="permitList"' + (permitsOpen ? "" : " hidden") + ">" + list.map((r) => {
-      const shown = approved?.id === r.record && !state.plain, massing = massingFor(r, p[8]);
-      const name = r.model ? "approved building" : "massing";
+  const lot = selected, n = sites ? sites.findIndex((s) => s.lot === lot) : -1;
+  // A permit offers its measured building, a simple massing, or neither.
+  const views = list.map((r) => ({ r, id: r.model || r.record, massing: massingFor(r, p[8]) })).filter((v) => v.r.model || v.massing.shape);
+  const first = views.find((v) => v.r.model) || views[0];
+  const current = state.plain ? null : n >= 0 ? (setBack.has(sites[n].model) ? null : first) : views.find((v) => v.id === approved?.id);
+  const compact = !!first && (n >= 0 || !!current || switched === lot);
+  if (current) switched = lot;
+  const name = first?.r.model ? "Approved" : "Massing";
+  const choice = (record, on, label) => '<button data-permit="' + record + '" aria-pressed="' + on + '">' + label + "</button>";
+  el.innerHTML = permitCard(list, {
+    picture: first?.r.model && !compact ? "walk/permit-pictures/" + first.r.model + ".webp" : "",
+    action: !first ? "" : compact
+      ? '<div class="permitSwitch" role="group" aria-label="Building shown">' + choice("", !current, "Today") + choice(first.r.record, !!current, name) + "</div>"
+      : '<button class="permitAction" data-permit="' + first.r.record + '">' + (first.r.model ? "See it in 3D" : "See its size in 3D") + "</button>",
+    steps: n >= 0 ? permitSteps(n, sites.length) : "",
+    open: permitsOpen,
+    label: compact ? "Lot and permit details" : "Permit details",
+    body: list.map((r) => {
+      const view = views.find((v) => v.r === r), shown = !!view && view.id === current?.id, massing = massingFor(r, p[8]);
       return "<section><h3>New construction" + (r.address !== p[0] ? " at " + clean(r.address) : "") + "</h3><dl>" +
         permitLines(r).map(([a, v]) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>").join("") + "</dl>" +
-        (r.model || massing.shape ? '<button data-permit="' + r.record + '" aria-pressed="' + shown + '">' +
-          (shown ? "Hide " : "Show ") + name + "</button>" : "") +
+        (view && !r.model && views.length > 1 ? choice(shown ? "" : r.record, shown, (shown ? "Hide" : "Show") + " massing") : "") +
         (massing.reason ? "<p><small>" + clean(massing.reason) + "</small></p>" : "") +
         (shown && massing.shape ? massingNotes(massing.shape).map((n) => "<p><small>" + clean(n) + "</small></p>").join("") : "") +
         (shown && r.model ? "<p><small>We measured this from the stamped permit drawings. It’s the approved design, and it may differ from what gets built. " +
           "The panel joints and exact colors are our best reading.</small></p>" : "") +
         '<p><a href="' + permitURL(r) + '" target="_blank" rel="noopener">City permit record ↗</a></p></section>';
-    }).join("") + "<small>These are the City’s new construction permits since 2018. Renovations and demolitions aren’t included.</small></div>";
-  $("permitsToggle").onclick = () => {
-    permitsOpen = !permitsOpen;
-    showPermits();
-    $("permitsToggle").focus({ preventScroll: true });
+    }).join(""),
+  });
+  const shrink = () => $("detail").classList.toggle("compact", compact && !permitsOpen);
+  shrink();
+  dirty = true;
+  $("permitDetails").ontoggle = (e) => {
+    permitsOpen = e.target.open;
+    shrink();
+    dirty = true;
   };
+  const picture = el.querySelector(".permitPicture");
+  if (picture) picture.onerror = () => picture.remove();
   for (const b of el.querySelectorAll("[data-permit]"))
-    b.onclick = () => chooseApproved(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.permit).catch((e) => {
+    b.onclick = () => (n >= 0 ? switchSite(sites[n].model, !b.dataset.permit) : chooseApproved(b.dataset.permit)).catch((e) => {
       console.warn(e);
       notice("That building could not load.");
     });
+  for (const b of el.querySelectorAll("[data-step]"))
+    b.onclick = () => goSite((n + +b.dataset.step + sites.length) % sites.length, b.dataset.step).catch(error);
+}
+async function switchSite(model, today) {
+  if (today) setBack.add(model);
+  else setBack.delete(model);
+  if (state.plain) {
+    state.plain = false;
+    updateLink();
+    showMode();
+  }
+  await loadBlock(true);
+  showPermits();
+  $("permits")?.querySelector('.permitSwitch [aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+async function goSite(n, step) {
+  const { lot } = sites[n];
+  setBack.clear();
+  permitsOpen = false;
+  state.roof = true;
+  await jump(lot);
+  await loadPermits(); // The card opens once permits are read.
+  if (selected === lot) $("permits")?.querySelector('[data-step="' + step + '"]')?.focus({ preventScroll: true });
 }
 async function chooseApproved(record) {
-  const was = approved?.id, turn = ++approving, next = record ? await loadApproved(record) : null;
+  const turn = ++approving, next = record ? await loadApproved(record) : null;
   if (turn !== approving) return;
   approved = next;
   const url = new URL(location.href);
@@ -592,7 +698,7 @@ async function chooseApproved(record) {
   updateLink();
   await loadBlock(true);
   showPermits();
-  $("permits")?.querySelector('[data-permit="' + (record || was) + '"]')?.focus({ preventScroll: true });
+  $("permits")?.querySelector('.permitSwitch [aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
@@ -671,7 +777,7 @@ async function goPlace(place,onStreet=false,initial=false){
   state.roof=false;state.plain=false;selected=-1;focusB=null;chosen=null;
   pos=resume||streetEntry(nav,place);
   if(!resume)foot=null;
-  $("atlas").href="Cambridge.html";
+  $("atlas").href=atlasLink();
   turnToPath();
   if(place.id==="alewife"&&!place.model&&!onStreet){
     const s=at();
@@ -729,14 +835,18 @@ function draw() {
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
   if (state.roof) {
+    // On a phone the shrunken card covers the top half, so step back and set the building below it.
+    const covered = innerWidth < 650 && !$("detail").hidden && $("detail").classList.contains("compact");
     const pivot = focusB || [s.x, s.y],
-      hor = state.range * Math.cos(state.angle);
+      range = state.range * (covered ? 1.4 : 1),
+      hor = range * Math.cos(state.angle);
     cam.position.set(
       pivot[0] - dx * hor,
-      state.range * Math.sin(state.angle) + 15,
+      range * Math.sin(state.angle) + 15,
       -pivot[1] + dy * hor,
     );
-    cam.lookAt(pivot[0], 15, -pivot[1]);
+    const below = covered ? range * 0.2 : 0;
+    cam.lookAt(pivot[0] + dx * below, 15 + below * 0.35, -pivot[1] - dy * below);
   } else {
     cam.position.set(s.x, 5.75, -s.y);
     cam.lookAt(s.x + dx, 5.75 + Math.tan(state.tilt), -s.y - dy);
@@ -997,7 +1107,7 @@ async function goPoint(x, y, address = "", building) {
   state.tilt = clamp(Math.atan2(height * 0.42 - 5, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
   state.range = 155;
   const link = "#point=" + Math.round(x) + "," + Math.round(y);
-  $("atlas").href = "Cambridge.html" + link;
+  $("atlas").href = atlasLink(link);
   showMode();
   history.replaceState(null, "", link);
   await loadBlock(true);
@@ -1069,7 +1179,7 @@ async function jump(i, initial = false, targetRow, address) {
     focusB = [p[3], p[4]];
     notice("Large site. The closest mapped street may be outside this view.");
   }
-  $("atlas").href = "Cambridge.html#" + p[2];
+  $("atlas").href = atlasLink("#" + p[2]);
   showMode();
   if (!initial) updateLink();
   await loadBlock(true);
@@ -1077,8 +1187,12 @@ async function jump(i, initial = false, targetRow, address) {
   trees.visible = !state.roof;
   if (!initial && dist <= 470)
     notice((address || p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
-  if (!p.main) loadPermits().then((all) => {
-    if (selected === i && !chosen && permitsFor(all, p[2]).length) describeLot(i);
+  // Open the card on arrival when a lot has permits, from the street as well as the roof.
+  loadPermits().then((all) => {
+    if (selected !== i || chosen || localView || !permitsFor(all, p[2]).length) return;
+    if (p.main?.[5][0]?.[0] === i) describe(p.main);
+    else describeLot(i);
+    $("detail").classList.add("arrival");
   }, (e) => console.warn("Building permits unavailable", e));
   dirty = true;
 }
@@ -1128,6 +1242,7 @@ function showAddresses() {
 }
 function describe(b) {
   const changedBuilding = chosen !== b;
+  if (changedBuilding) $("detail").classList.remove("arrival");
   chosen = b;
   setWalk(false);
   const p = P[b[5][0]?.[0]],
@@ -1207,8 +1322,8 @@ function describe(b) {
     html +=
       '<a href="' + clean(b[9].source) + '" target="_blank" rel="noopener">Exterior source ↗</a>';
   if (p) {
-    html += '<a href="Cambridge.html#' + p[2] + '">Parcel details →</a>';
-    $("atlas").href = "Cambridge.html#" + p[2];
+    html += '<a href="' + atlasLink("#" + p[2]) + '">Parcel details →</a>';
+    $("atlas").href = atlasLink("#" + p[2]);
     html +=
       '<a href="baseline.html#lot=' +
       encodeURIComponent(p[2]) +
@@ -1219,7 +1334,7 @@ function describe(b) {
     updateLink();
   } else {
     selected = -1;
-    $("atlas").href = "Cambridge.html";
+    $("atlas").href = atlasLink();
   }
   html +=
     '<a href="https://www.cambridgema.gov/gis/3d/3ddata" target="_blank" rel="noopener">City GIS ↗</a></div>';
@@ -1237,15 +1352,15 @@ function describeLot(i) {
   const p = P[i];
   chosen = null;
   selected = i;
+  $("detail").classList.remove("arrival");
   setWalk(false);
   $("parcel").innerHTML = "<h2>" + clean(p[0] || "Lot " + p[1]) + '</h2><div id="permits"></div><dl><dt>Map–lot</dt><dd>' +
     clean(p[1]) + "</dd><dt>Land area</dt><dd>" + (p[5] ? fmt(p[5]) + " ft²" : "Unknown") + "</dd><dt>Base districts</dt><dd>" +
-    clean(p[6] || "None") + '</dd></dl><p><small>No building is mapped on this lot.</small></p><div id="refs"><a href="Cambridge.html#' +
-    p[2] + '">Parcel details →</a></div>';
+    clean(p[6] || "None") + '</dd></dl>' + (p.main ? "" : "<p><small>No building is mapped on this lot.</small></p>") + '<div id="refs"><a href="' + atlasLink("#" + p[2]) + '">Parcel details →</a></div>';
   showPermits();
   $("detail").hidden = false;
   $("detail").scrollTop = 0;
-  $("atlas").href = "Cambridge.html#" + p[2];
+  $("atlas").href = atlasLink("#" + p[2]);
   focusB = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2];
   updateLink();
   dirty = true;
@@ -1599,6 +1714,7 @@ function controls() {
     setWalk(false);
     await loadBlock(true);
     if (chosen && landmarkFor(chosen)) describe(chosen);
+    else if (!$("detail").hidden) showPermits();
     trees.visible = !state.roof;
   }
   for (const name of ["textures", "grade"]) {
@@ -1659,6 +1775,13 @@ function controls() {
       notice("Live buses could not load.");
     });
   if ($("buses").checked) $("buses").onchange({ target: $("buses") });
+  $("construction").checked = !!sites;
+  $("construction").onchange = (e) =>
+    showSites(e.target.checked).catch((err) => {
+      console.error(err);
+      e.target.checked = !!sites;
+      notice("New construction could not load.");
+    });
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
@@ -1783,9 +1906,10 @@ async function start() {
   walls = createWalls(B);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   const requested = new URLSearchParams(location.search).get("permit");
-  if (requested) {
+  if (new URLSearchParams(location.search).get("construction") === "1")
+    sites = await readSites().catch((e) => (console.warn("New construction unavailable", e), null));
+  if (requested && !(sites && permitNamed(permits, requested)?.model)) {
     approved = await loadApproved(requested).catch((e) => (console.warn("Permit drawing unavailable", e), null));
-    permitsOpen = !!approved;
   }
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {

@@ -1,0 +1,242 @@
+{
+ "id": "1412115",
+ "title": "34 Wendell St",
+ "parcel": "F_759676_2964226",
+ "maplot": "156-36",
+ "replaces": [10014],
+ "source": {
+  "title": "34 Wendell Street architectural and structural set",
+  "author": "Hammer Design & Development with GCD Architects",
+  "drawn": "2025-10-24",
+  "url": "https://cambridgema.portal.opengov.com/records/1412115",
+  "checked": "2026-12-25",
+  "sheets": {
+   "A005": "Bays and wall heights",
+   "A102": "First floor outline",
+   "A103": "Levels 2 and 3 outline",
+   "A104": "Levels 4 and 5 outline",
+   "A106": "Roof deck and green roof",
+   "A200": "Finishes",
+   "A201": "East and north elevations",
+   "A202": "South and west elevations",
+   "A702": "Window sizes"
+  }
+ },
+ "notes": [
+  "Lengths come from the written dimensions, or were read from the drawings at 3/16 inch to the foot.",
+  "The elevation sheets are marked as a draft for City staff, and the structural sheets are marked 85% complete, so the building may change.",
+  "The roof stair has a gently sloped roof on the drawings. It is drawn flat here at its listed height.",
+  "The ramp, planting, rooftop equipment and the white shades over the bays are left out."
+ ],
+ "units": "feet",
+ "datum": "City of Cambridge",
+ "grade": 28.58,
+ "base": 27.4,
+ "placement": {
+  "east": -1309.65,
+  "north": 1167.75,
+  "turn": 84.856,
+  "method": "The lot corners on the plan were fitted to the FY2027 parcel by rotation and shift, without scaling. The plan lot is about 2.7 ft shorter than the parcel, so the corners differ by up to 1.9 ft."
+ },
+ "levels": {"1": 32.56, "2": 43.06, "3": 53.56, "4": 64.06, "5": 74.56, "6": 85.06},
+ "roof": 97.81,
+ "finishes": {
+  "panel-dark": {"color": "#55575a", "pattern": "panel"},
+  "siding-dark": {"color": "#4b4d50", "pattern": "clapboard"},
+  "brick": {"color": "#85837f", "pattern": "brick"},
+  "cap": {"color": "#e4e3df"}
+ },
+ "volumes": [
+  {"name": "First floor", "bottom": 27.4, "top": 40.5, "outline": [ [-0.3, -0.3, "brick"], [103.1, -0.3, "brick"], [103.1, 25.4, "brick"], [106.3, 25.4, "brick"], [106.3, 42.2, "brick"], [-0.3, 42.2, "brick"] ]},
+  {
+   "name": "Levels 2 to 6",
+   "bottom": 40.5,
+   "top": 97.81,
+   "soffit": true,
+   "outline": [
+    [-0.3, -0.3, "panel-dark", "", 101.06],
+    [111.2, -0.3, "panel-dark", "", 101.06],
+    [111.2, 25.69, "panel-dark", "", 101.06],
+    [108.2, 25.69, "panel-dark", "", 101.06],
+    [108.2, 42.19, "panel-dark", "", 101.06],
+    [-0.3, 42.19, "panel-dark", "", 101.06]
+   ]
+  },
+  {
+   "name": "East bay near the rear",
+   "bottom": 40.5,
+   "top": 96.06,
+   "roof": "cap",
+   "soffit": true,
+   "outline": [
+    [8.13, -3.72, "siding-dark"],
+    [21.12, -3.72, "siding-dark"],
+    [21.12, -0.3, null],
+    [8.13, -0.3, "siding-dark"]
+   ]
+  },
+  {
+   "name": "East bay near the street, levels 2 and 3",
+   "bottom": 40.5,
+   "top": 62.15,
+   "roof": "cap",
+   "soffit": true,
+   "outline": [
+    [81.7, -3.72, "siding-dark"],
+    [96.2, -3.72, "siding-dark"],
+    [96.2, -0.3, null],
+    [81.7, -0.3, "siding-dark"]
+   ]
+  },
+  {
+   "name": "East bay near the street, levels 4 to 6",
+   "bottom": 62.15,
+   "top": 96.06,
+   "roof": "cap",
+   "soffit": true,
+   "outline": [
+    [81.7, -3.72, "siding-dark"],
+    [108.2, -3.72, "siding-dark"],
+    [108.2, -0.3, null],
+    [81.7, -0.3, "siding-dark"]
+   ]
+  },
+  {
+   "name": "Street bay, levels 4 to 6",
+   "bottom": 62.15,
+   "top": 96.06,
+   "roof": "cap",
+   "soffit": true,
+   "outline": [
+    [111.2, 2.76, "siding-dark"],
+    [114.7, 2.76, "siding-dark"],
+    [114.7, 16.57, "siding-dark"],
+    [111.2, 16.57, null]
+   ]
+  },
+  {
+   "name": "West bay near the rear",
+   "bottom": 40.5,
+   "top": 96.06,
+   "roof": "cap",
+   "soffit": true,
+   "outline": [
+    [7.49, 42.19, null],
+    [21.27, 42.19, "siding-dark"],
+    [21.27, 44.19, "siding-dark"],
+    [7.49, 44.19, "siding-dark"]
+   ]
+  },
+  {
+   "name": "West bay near the street",
+   "bottom": 40.5,
+   "top": 96.06,
+   "roof": "cap",
+   "soffit": true,
+   "outline": [
+    [78.58, 42.19, null],
+    [93.07, 42.19, "siding-dark"],
+    [93.07, 44.19, "siding-dark"],
+    [78.58, 44.19, "siding-dark"]
+   ]
+  },
+  {"name": "Rear bay", "bottom": 40.5, "top": 96.06, "roof": "cap", "soffit": true, "outline": [ [-2.79, 26.55, "siding-dark"], [-0.3, 26.55, null], [-0.3, 39.3, "siding-dark"], [-2.79, 39.3, "siding-dark"] ]},
+  {"name": "Roof stair and lobby", "bottom": 97.81, "top": 108.81, "outline": [ [25.7, 27.4, "panel-dark"], [61.8, 27.4, "panel-dark"], [61.8, 42.1, "panel-dark"], [25.7, 42.1, "panel-dark"] ]},
+  {"name": "Elevator overrun", "bottom": 108.81, "top": 114.09, "outline": [ [43.6, 33.8, "panel-dark"], [53.7, 33.8, "panel-dark"], [53.7, 42.1, "panel-dark"], [43.6, 42.1, "panel-dark"] ]}
+ ],
+ "windowTypes": {
+  "A": {"width": 3, "bottom": 1.5, "top": 7.5, "rail": 3},
+  "A2": {"width": 6, "bottom": 1.5, "top": 7.5, "rail": 3, "mullion": true},
+  "A3": {"width": 9, "bottom": 1.5, "top": 7.5, "rail": 3, "bars": [3, 6]},
+  "B": {"width": 2.5, "bottom": 1.5, "top": 7.5, "rail": 3},
+  "C": {"width": 3.5, "bottom": 1.5, "top": 7.5, "rail": 3},
+  "D": {"width": 4.67, "bottom": 3, "top": 7.5, "bars": [3]},
+  "E": {"width": 5.5, "bottom": 1.5, "top": 7.5, "rail": 3, "bars": [3.5]},
+  "F": {"width": 6, "bottom": 1.5, "top": 7.5, "rail": 3, "bars": [3.5]},
+  "G": {"width": 5.25, "bottom": 3, "top": 7.5, "bars": [3.25]},
+  "H": {"width": 2, "bottom": 3, "top": 7.5},
+  "K": {"width": 8, "bottom": 1.5, "top": 7.5, "rail": 3, "bars": [2, 5]},
+  "L": {"width": 2.5, "bottom": 3.06, "top": 6.56},
+  "M": {"width": 5, "bottom": 5.05, "top": 6.55},
+  "O": {"width": 2.5, "bottom": 3, "top": 7.5},
+  "Ag": {"width": 3, "bottom": 1.0, "top": 7.0, "rail": 2.5},
+  "Bg": {"width": 2.5, "bottom": 1.0, "top": 7.0, "rail": 2.5},
+  "Cg": {"width": 3.5, "bottom": 1.0, "top": 7.0, "rail": 2.5},
+  "Eg": {"width": 5.5, "bottom": 1.0, "top": 7.0, "rail": 2.5, "bars": [3.5]},
+  "Mg": {"width": 5, "bottom": 4, "top": 5.5},
+  "N": {"width": 6, "bottom": 4, "top": 5.5},
+  "W": {"width": 21, "bottom": 2, "top": 7.5, "rail": 6, "bars": [4.85, 9.7, 14.55, 17.77]}
+ },
+ "windows": [
+  {"side": "-y", "type": "A", "at": 3.5, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "D", "at": 14.6, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "B", "at": 27.0, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "E", "at": 33.3, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "F", "at": 46.1, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "C", "at": 58.4, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "B", "at": 63.1, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "F", "at": 74.6, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "G", "at": 88.6, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-y", "type": "A2", "at": 102.4, "levels": [2, 3]},
+  {"side": "-y", "type": "H", "at": 100.4, "levels": [4, 5, 6]},
+  {"side": "-y", "type": "H", "at": 104.4, "levels": [4, 5, 6]},
+  {"side": "-y", "type": "Ag", "at": 3.5, "levels": [1]},
+  {"side": "-y", "type": "Bg", "at": 10.7, "levels": [1]},
+  {"side": "-y", "type": "Cg", "at": 16.5, "levels": [1]},
+  {"side": "-y", "type": "Bg", "at": 27.0, "levels": [1]},
+  {"side": "-y", "type": "Cg", "at": 32.3, "levels": [1]},
+  {"side": "-y", "type": "Bg", "at": 39.7, "levels": [1]},
+  {"side": "-y", "type": "Cg", "at": 47.35, "levels": [1]},
+  {"side": "-y", "type": "W", "at": 67.2, "levels": [1]},
+  {"side": "+x", "type": "A3", "at": 9.64, "levels": [2, 3]},
+  {"side": "+x", "type": "K", "at": 9.97, "levels": [4, 5, 6]},
+  {"side": "+x", "type": "C", "at": 21.29, "levels": [2, 3, 4, 5, 6]},
+  {"side": "+x", "type": "K", "at": 32.87, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-x", "type": "B", "at": 6.06, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-x", "type": "B", "at": 9.88, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-x", "type": "E", "at": 19.06, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-x", "type": "H", "at": 31.4, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-x", "type": "O", "at": 34.9, "levels": [2, 3, 4, 5, 6]},
+  {"side": "-x", "type": "Cg", "at": 5.55, "levels": [1]},
+  {"side": "-x", "type": "Eg", "at": 19.06, "levels": [1]},
+  {"side": "-x", "type": "Ag", "at": 29.76, "levels": [1]},
+  {"side": "-x", "type": "Ag", "at": 36.0, "levels": [1]},
+  {"side": "+y", "type": "L", "at": 102.15, "levels": [2, 3, 4, 5, 6]},
+  {"side": "+y", "type": "M", "at": 3.34, "levels": [2, 3, 4, 5, 6]},
+  {"side": "+y", "type": "Mg", "at": 3.34, "levels": [1]},
+  {"side": "+y", "type": "N", "at": 14.36, "levels": [1]}
+ ],
+ "doors": [
+  {"side": "+x", "at": 13.44, "width": 6.42, "bottom": 28, "top": 39.5, "glazed": true, "rail": 36, "bars": [3.21]},
+  {"side": "+x", "at": 20.6, "width": 5, "bottom": 32, "top": 39.5, "glazed": true, "rail": 37.5},
+  {"side": "+x", "at": 6.1, "width": 5, "bottom": 32, "top": 39.5, "glazed": true, "rail": 37.5},
+  {"side": "+x", "at": 33.7, "width": 12.5, "bottom": 32, "top": 39.5, "glazed": true, "rail": 36, "bars": [4.49, 8.98]},
+  {"side": "+y", "at": 99.6, "width": 10.5, "bottom": 32, "top": 39.5, "glazed": true, "rail": 36, "bars": [3.5, 7]},
+  {"side": "+y", "at": 41.3, "width": 3.5, "bottom": 29.4, "top": 36.4},
+  {"side": "-y", "at": 49.4, "width": 6, "bottom": 97.95, "top": 105, "glazed": true, "bars": [3]},
+  {"side": "-y", "at": 29.6, "width": 2, "bottom": 100.9, "top": 105, "glazed": true},
+  {"side": "-y", "at": 36.8, "width": 2, "bottom": 100.9, "top": 105, "glazed": true},
+  {"side": "-y", "at": 41.8, "width": 2, "bottom": 100.9, "top": 105, "glazed": true},
+  {"side": "-y", "at": 57.2, "width": 2, "bottom": 100.9, "top": 105, "glazed": true},
+  {"side": "+y", "at": 30.9, "width": 5, "bottom": 103.4, "top": 104.9, "glazed": true},
+  {"side": "+y", "at": 39.25, "width": 5, "bottom": 103.4, "top": 104.9, "glazed": true}
+ ],
+ "canopies": [
+  {"outline": [ [25.71, 10.13], [61.76, 10.13], [61.76, 27.31], [25.71, 27.31] ], "bottom": 97.9, "top": 98.5, "finish": "boardwalk"}
+ ],
+ "railings": [
+  {"line": [ [25.71, 27.31], [25.71, 10.13], [61.76, 10.13], [61.76, 27.31] ], "bottom": 98.5, "top": 102, "finish": "railing"}
+ ],
+ "greenRoofs": [
+  [
+   [7.15, 4.59],
+   [79.57, 4.59],
+   [79.57, 37.33],
+   [63.79, 37.33],
+   [63.79, 8.0],
+   [23.68, 8.0],
+   [23.68, 37.33],
+   [7.15, 37.33]
+  ]
+ ]
+}

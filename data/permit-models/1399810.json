@@ -1,0 +1,137 @@
+{
+ "id": "1399810",
+ "title": "16 Worcester St",
+ "parcel": "F_764480_2958838",
+ "maplot": "89-34",
+ "replaces": [14505, 15298],
+ "source": {
+  "title": "New condominium development, 16 Worcester St, permit set",
+  "author": "HEXI, LLC",
+  "drawn": "2026-06-02",
+  "url": "https://cambridgema.portal.opengov.com/records/1399810",
+  "checked": "2026-12-25",
+  "sheets": {
+   "G200": "Place on the lot, colors and height",
+   "G300": "Survey of the lot, street and north",
+   "A201": "First floor outline and openings",
+   "A202": "Second floor outline and openings",
+   "A203": "Third floor outline and openings",
+   "A204": "Roof",
+   "A301": "All four elevations",
+   "A901": "Window sizes"
+  }
+ },
+ "notes": [
+  "We read the lengths from the drawings at 3/16 and 1/4 inch to the foot. The survey shows a house and a shed on the lot now, and the new building covers the space of both.",
+  "The drawings name the metal siding as parchment and royal blue and the first floor panels as tobacco. The shades are our guess, helped by the views on the site plan.",
+  "The permit lists 35 feet. The drawings give 33.5 feet from the entry level to the top of the wall around the roof, and the roof itself is 2 feet lower.",
+  "Five basement windows sit below the ground in open wells, so we left them out, along with the wells.",
+  "The rooftop equipment, the large street number, fences and planting are left out."
+ ],
+ "units": "feet",
+ "datum": "Elevations from the architect, entry level at 23.52",
+ "grade": 23.52,
+ "base": 21.5,
+ "placement": {"east": 3450.55, "north": -4193.51, "turn": -23.273, "method": "Four lot corners on the site plan were fitted to the FY2027 parcel by rotation and shift, without scaling. They differ by up to 1.1 ft."},
+ "levels": {"1": 25.04, "2": 35.04, "3": 45.04},
+ "roof": 55.04,
+ "finishes": {
+  "parchment": {"color": "#dcd9cf", "pattern": "boards"},
+  "blue": {"color": "#40566c", "pattern": "boards"},
+  "tobacco": {"color": "#64544e", "pattern": "clapboard"},
+  "trim": {"color": "#4c4f52"},
+  "concrete": {"color": "#b9b7b1"},
+  "steel": {"color": "#8d9194"}
+ },
+ "volumes": [
+  {"name": "Foundation", "bottom": 21.5, "top": 25.04, "roof": false, "outline": [ [0.12, 0.12, "concrete"], [28.58, 0.12, "concrete"], [28.58, 74.28, "concrete"], [-0.88, 74.28, "concrete"] ]},
+  {
+   "name": "First floor",
+   "bottom": 25.04,
+   "top": 33.9,
+   "roof": false,
+   "soffit": true,
+   "outline": [
+    [0.0, 0.0, "parchment"],
+    [28.7, 0.0, "parchment"],
+    [28.7, 74.4, "tobacco"],
+    [-1.0, 74.4, "tobacco"],
+    [-0.66, 49.0, "parchment"]
+   ]
+  },
+  {
+   "name": "Floors two and three",
+   "bottom": 33.9,
+   "top": 55.04,
+   "soffit": true,
+   "outline": [
+    [0.0, 0.0, "parchment", "", 57.04],
+    [28.7, 0.0, "parchment", "", 57.04],
+    [28.7, 75.4, "blue", "", 57.04],
+    [-1.02, 75.4, "blue", "", 57.04],
+    [-0.66, 49.0, "parchment", "", 57.04]
+   ]
+  }
+ ],
+ "windowTypes": {
+  "CAS": {"width": 3, "bottom": 1.67, "top": 7.5},
+  "SM": {"width": 2.5, "bottom": 3, "top": 7.5},
+  "PIC": {"width": 1.6, "bottom": 0.5, "top": 7.5},
+  "PCAS": {"width": 5, "bottom": 1.67, "top": 7.5, "bars": [2.9]}
+ },
+ "windows": [
+  {"side": "-y", "type": "CAS", "at": 8.7, "levels": [2, 3]},
+  {"side": "-y", "type": "PCAS", "at": 7.55, "levels": [1]},
+  {"side": "-y", "type": "CAS", "at": 20.1, "levels": [1, 2, 3]},
+  {"side": "+x", "type": "CAS", "at": 16.8, "levels": [1, 2, 3]},
+  {"side": "+x", "type": "CAS", "at": 43.1, "levels": [2, 3]},
+  {"side": "+x", "type": "CAS", "at": 52.9, "levels": [1, 2, 3]},
+  {"side": "+x", "type": "CAS", "at": 63.85, "levels": [1, 2, 3]},
+  {"side": "+y", "type": "CAS", "at": 19.55, "levels": [2, 3]},
+  {"side": "-x", "type": "PCAS", "at": 68.15, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "SM", "at": 55.3, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "PIC", "at": 47.1, "levels": [2, 3]},
+  {"side": "-x", "type": "SM", "at": 29.7, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "SM", "at": 21.1, "levels": [1]}
+ ],
+ "doors": [
+  {"side": "+x", "at": 30.9, "width": 5.3, "bottom": 25.04, "top": 33.04, "glazed": true, "bars": [2.65]},
+  {"side": "+x", "at": 30.9, "width": 5.3, "bottom": 35.04, "top": 43.04, "glazed": true, "bars": [2.65]},
+  {"side": "+y", "at": 7.25, "width": 5.2, "bottom": 35.04, "top": 43.04, "glazed": true, "bars": [2.65]},
+  {"side": "-x", "at": 18.45, "width": 6, "bottom": 35.04, "top": 42.54, "glazed": true, "bars": [3]},
+  {"side": "+x", "at": 30.9, "width": 5.3, "bottom": 45.04, "top": 53.04, "glazed": true, "bars": [2.65]},
+  {"side": "+y", "at": 7.25, "width": 5.2, "bottom": 45.04, "top": 53.04, "glazed": true, "bars": [2.65]},
+  {"side": "-x", "at": 18.45, "width": 6, "bottom": 45.04, "top": 52.54, "glazed": true, "bars": [3]},
+  {"side": "-x", "at": 51.05, "width": 3.3, "bottom": 25.04, "top": 32.7, "glazed": true},
+  {"side": "-x", "at": 46.9, "width": 3.3, "bottom": 25.04, "top": 32.7}
+ ],
+ "canopies": [
+  {"outline": [ [28.7, 27.8], [29.08, 27.8], [29.08, 34.2], [28.7, 34.2] ], "bottom": 24.38, "top": 25.04, "finish": "steel"},
+  {"outline": [ [28.7, 27.8], [29.08, 27.8], [29.08, 34.2], [28.7, 34.2] ], "bottom": 34.38, "top": 35.04, "finish": "steel"},
+  {"outline": [ [4.1, 75.4], [10.5, 75.4], [10.5, 75.78], [4.1, 75.78] ], "bottom": 34.38, "top": 35.04, "finish": "steel"},
+  {"outline": [ [-2.25, 14.9], [-0.2, 14.9], [-0.2, 22.05], [-2.25, 22.05] ], "bottom": 33.79, "top": 34.69, "finish": "concrete"},
+  {"outline": [ [28.7, 27.8], [29.08, 27.8], [29.08, 34.2], [28.7, 34.2] ], "bottom": 44.38, "top": 45.04, "finish": "steel"},
+  {"outline": [ [4.1, 75.4], [10.5, 75.4], [10.5, 75.78], [4.1, 75.78] ], "bottom": 44.38, "top": 45.04, "finish": "steel"},
+  {"outline": [ [-2.25, 14.9], [-0.2, 14.9], [-0.2, 22.05], [-2.25, 22.05] ], "bottom": 43.79, "top": 44.69, "finish": "concrete"},
+  {"outline": [ [-2.25, 48.8], [-0.6, 48.8], [-0.95, 74.4], [28.7, 74.4], [28.7, 76.9], [-2.62, 76.9] ], "bottom": 33.2, "top": 33.9, "finish": "trim"},
+  {"outline": [ [-5.2, 44.6], [-0.55, 44.6], [-0.55, 55.0], [-5.2, 55.0] ], "bottom": 23.0, "top": 25.0, "finish": "concrete"},
+  {"outline": [ [-5.2, 15.2], [-0.3, 15.2], [-0.3, 31.3], [-5.2, 31.3] ], "bottom": 23.0, "top": 24.3, "finish": "concrete"}
+ ],
+ "railings": [
+  {"line": [ [28.7, 27.9], [29.03, 27.9], [29.03, 34.1], [28.7, 34.1] ], "bottom": 25.04, "top": 28.54, "finish": "railing"},
+  {"line": [ [28.7, 27.9], [29.03, 27.9], [29.03, 34.1], [28.7, 34.1] ], "bottom": 35.04, "top": 38.54, "finish": "railing"},
+  {"line": [ [4.2, 75.4], [4.2, 75.73], [10.4, 75.73], [10.4, 75.4] ], "bottom": 35.04, "top": 38.54, "finish": "railing"},
+  {"line": [ [-0.25, 15.0], [-2.15, 15.0], [-2.15, 21.95], [-0.3, 21.95] ], "bottom": 34.69, "top": 37.79, "finish": "railing"},
+  {"line": [ [28.7, 27.9], [29.03, 27.9], [29.03, 34.1], [28.7, 34.1] ], "bottom": 45.04, "top": 48.54, "finish": "railing"},
+  {"line": [ [4.2, 75.4], [4.2, 75.73], [10.4, 75.73], [10.4, 75.4] ], "bottom": 45.04, "top": 48.54, "finish": "railing"},
+  {"line": [ [-0.25, 15.0], [-2.15, 15.0], [-2.15, 21.95], [-0.3, 21.95] ], "bottom": 44.69, "top": 47.79, "finish": "railing"}
+ ],
+ "slopes": [
+  {"finish": "concrete", "corners": [ [-5.2, 44.6, 25], [-0.55, 44.6, 25], [-0.55, 31.3, 24.3], [-5.2, 31.3, 24.3] ]},
+  {"finish": "concrete", "corners": [ [-5.2, 44.6, 23.2], [-5.2, 31.3, 23.2], [-5.2, 31.3, 24.3], [-5.2, 44.6, 25] ]},
+  {"finish": "concrete", "corners": [ [-0.55, 44.6, 23.2], [-0.55, 31.3, 23.2], [-0.55, 31.3, 24.3], [-0.55, 44.6, 25] ]},
+  {"finish": "concrete", "corners": [ [-5.2, 55, 25], [-1.05, 55, 25], [-1.05, 85, 23.55], [-5.2, 85, 23.55] ]},
+  {"finish": "concrete", "corners": [ [-5.2, 55, 23.2], [-5.2, 85, 23.2], [-5.2, 85, 23.55], [-5.2, 55, 25] ]},
+  {"finish": "concrete", "corners": [ [-1.05, 55, 23.2], [-1.05, 85, 23.2], [-1.05, 85, 23.55], [-1.05, 55, 25] ]}
+ ]
+}
