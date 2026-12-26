@@ -16,13 +16,20 @@ export function createSkyMenu(root, { onOpen, onChange } = {}) {
     label.textContent = name(current);
     button.setAttribute("aria-label", "Illustrative sunlight: " + name(current));
   }
+  // Focusing the same option again does not scroll it after a rotation or manual scroll.
+  function revealFocus() {
+    const active = root.ownerDocument.activeElement;
+    if (!list.hidden && options.includes(active)) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  root.ownerDocument.defaultView.addEventListener("resize", revealFocus);
   function open(target = selected()) {
     if (list.hidden) {
       list.hidden = false;
       button.setAttribute("aria-expanded", "true");
       onOpen?.();
     }
-    target.focus();
+    target.focus({ preventScroll: true });
+    revealFocus();
   }
   function close(refocus = false) {
     if (list.hidden) return;

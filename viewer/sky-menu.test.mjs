@@ -43,6 +43,7 @@ class El {
     return this.children.flatMap((c) => [...(c.matches(selector) ? [c] : []), ...c.querySelectorAll(selector)]);
   }
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+  scrollIntoView(options) { this.lastScroll = options; }
   focus() {
     const before = this.ownerDocument.activeElement;
     this.ownerDocument.activeElement = this;
@@ -64,6 +65,7 @@ class El {
 function setup(value = "springAfterRain") {
   const doc = new El(null);
   doc.ownerDocument = doc;
+  doc.defaultView = new El(doc);
   const root = new El(doc);
   const button = new El(doc, { "aria-haspopup": "listbox", "aria-expanded": "false" });
   const label = new El(doc, { "data-sky-label": "" });
@@ -200,4 +202,22 @@ test("keyboard shortcuts with a modifier are left alone", () => {
   for (const modifier of ["ctrlKey", "metaKey", "altKey"])
     assert.equal(s.button.press("ArrowDown", { [modifier]: true }).defaultPrevented, false);
   assert.deepEqual(state(s), SHUT);
+});
+
+test("rotation and a repeated End reveal the focused option without changing the selection", () => {
+  const s = setup("day");
+  const last = s.option("live");
+  s.button.press("End");
+  for (const reveal of [() => s.doc.defaultView.fire("resize"), () => last.press("End")]) {
+    last.lastScroll = null;
+    reveal();
+    assert.equal(last.lastScroll?.block, "nearest");
+    assert.equal(s.focused(), "live");
+    assert.equal(s.root.dataset.value, "day");
+  }
+  s.menu.close();
+  last.lastScroll = null;
+  s.doc.defaultView.fire("resize");
+  assert.equal(last.lastScroll, null);
+  assert.deepEqual(s.changes, []);
 });

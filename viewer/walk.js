@@ -1741,7 +1741,8 @@ function controls() {
     if (
       $("views").contains(e.target) ||
       $("placeSettings").contains(e.target) ||
-      $("lightPicker").contains(e.target) ||
+      skyMenu.isOpen ||
+      ($("lightPicker").contains(e.target) && e.defaultPrevented) ||
       e.target === q ||
       list.contains(e.target) ||
       e.metaKey ||
@@ -1957,6 +1958,8 @@ function controls() {
   skyMenu = createSkyMenu($("lightPicker"), {
     onOpen() {
       setWalk(false);
+      held.clear();
+      pauseRide();
       closeTurnMenu();
       list.replaceChildren();
       $("views").open = $("placeSettings").open = false;
