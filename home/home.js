@@ -1,11 +1,11 @@
 const byId = id => document.getElementById(id);
 const views = {
-  'street-view': ['walk/layers-day.jpg', 'A Cambridge street lined with bay windows and trees',
-    'Drag to see the street at dusk. We’re still adding details across the city.', 'Walk Cambridge', 'walk.html'],
-  buildings: ['home/model.jpg', 'A miniature of Central Square with colorful rooftops and street trees',
+  'street-view': ['home/previews/day.webp', 'Mass Ave in Central Square, looking across the crosswalk in daylight',
+    'Drag across Mass Ave to see Central Square at dusk.', 'Walk Cambridge', 'walk.html#street=central'],
+  buildings: ['home/previews/atlas.webp', 'A miniature of Central Square with colorful rooftops',
     'Zoom in on Central Square. Can you find your favorite storefront?', 'Explore Central Square', 'Cambridge.html#central'],
-  lots: ['home/lots.svg', 'Lots, sidewalks, trees and buildings on a Cambridge block',
-    'Find lot boundaries, buildings, trees and sidewalks across Cambridge.', 'Open 2026 map', 'baseline.html']
+  lots: ['home/previews/parcels.webp', 'Parcel lines and building footprints near Central Square',
+    'See how each building sits within the parcel lines.', 'Open 2026 map', 'baseline.html#x=1500&y=-2800&w=2400&air=0']
 };
 const buttons = document.querySelectorAll('[data-view]');
 const slider = byId('reveal');
@@ -14,7 +14,7 @@ function reveal() {
   slider.setAttribute('aria-valuetext', slider.value + '% daylight, ' + (100-slider.value) + '% dusk');
   document.querySelector('.start').hidden = slider.value < 25;
   document.querySelector('.end').hidden = slider.value > 75;
-  byId('jump').href = slider.value < 48 ? 'walk.html?light=rain' : slider.value > 48 ? 'walk.html?light=day' : 'walk.html';
+  byId('jump').href = slider.value < 48 ? 'walk.html?light=rain#street=central' : slider.value > 48 ? 'walk.html?light=day#street=central' : 'walk.html#street=central';
 }
 slider.addEventListener('input', reveal);
 function display(hash) {
@@ -128,3 +128,32 @@ async function trafficComparison() {
   byId('flows').hidden = false;
 }
 trafficComparison().catch(() => { byId('flows').hidden = true; });
+
+// Keep the film and silent previews from playing over one another.
+const players = document.querySelectorAll('video');
+for (const player of players) {
+  player.addEventListener('play', () => {
+    for (const other of players) if (other !== player && !other.paused) other.pause();
+  });
+}
+
+// Use the still as a play button. Keep native controls as the no-script fallback.
+for (const video of document.querySelectorAll('.demo')) {
+  const cover = document.createElement('button');
+  cover.type = 'button';
+  cover.className = 'demo cover';
+  cover.setAttribute('aria-label', 'Play ' + video.getAttribute('aria-label'));
+  const image = new Image();
+  image.alt = '';
+  image.loading = 'lazy';
+  image.src = video.poster;
+  cover.append(image);
+  video.before(cover);
+  video.hidden = true;
+  cover.addEventListener('click', () => {
+    cover.hidden = true;
+    video.hidden = false;
+    video.focus({preventScroll:true});
+    video.play().catch(() => { video.controls = true; });
+  });
+}
