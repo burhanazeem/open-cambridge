@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mass Ave &amp; Prospect · Traffic replay · Open Cambridge</title>
+  <meta name="description" content="Replay a day of Cambridge traffic counts at Mass Ave and Prospect in Central Square. Explore each 15-minute interval by vehicle type and direction.">
+  <link rel="icon" href="home/block.svg">
+  <link rel="stylesheet" href="viewer/central.css">
+  <script src="walk/traffic.js?v=190e94b4ac" defer></script>
+</head>
+<body data-study="central">
+  <header>
+    <a class="brand" href="./"><img src="home/block.svg" width="44" height="44" alt=""><span>Open Cambridge</span></a>
+    <div class="place">
+      <h1>Mass Ave &amp; Prospect</h1>
+      <div>Traffic replay · Dec 16, 2026</div>
+    </div>
+    <nav>
+      <a href="walk.html#place=central">Walk Central Square ↗</a>
+      <button id="about">Data &amp; limits</button>
+    </nav>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="view" tabindex="0" aria-label="Historical traffic illustration. Drag or use the arrow keys to look around. Scroll to zoom."></canvas>
+      <div id="loading" role="status">Building Central Square…</div>
+      <div class="cameras" role="group" aria-label="Camera angle">
+        <button data-view="aerial" aria-pressed="true">Aerial</button>
+        <button data-view="curb">Curbside</button>
+        <button data-view="plan">Overhead</button>
+      </div>
+      <div id="zoom">
+        <button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="caption" id="simulation">Simulated movement</div>
+      <button id="clear" hidden></button>
+    </div>
+    <aside aria-label="Traffic counts">
+      <section class="summary">
+        <div>
+          <div class="eyebrow">Counted <span id="interval"></span></div>
+          <h2><span id="total"></span> <span id="unit">movements</span></h2>
+        </div>
+        <button id="turns" aria-expanded="false" aria-controls="directions">Directions</button>
+      </section>
+      <div id="classes">
+        <div><strong id="car"></strong>Light vehicles</div>
+        <div><strong id="bus"></strong>Buses</div>
+        <div><strong id="truck"></strong>Trucks</div>
+        <div><strong id="bike"></strong>Bikes</div>
+      </div>
+      <section id="directions">
+        <div class="row">
+          <h3>By direction</h3>
+          <button id="all">Show all</button>
+        </div>
+        <div class="columns eyebrow"><span>From</span><span></span><span>To</span><span>Count</span></div>
+        <div id="routes" role="group" aria-label="Filter the replay by direction"></div>
+        <p>Choose a row to replay just that movement.</p>
+      </section>
+    </aside>
+  </main>
+  <footer aria-label="Playback">
+    <div id="controls">
+      <div class="group">
+        <button id="play" aria-label="Play" title="Play or pause (space)"></button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="1">1×</option><option value="3">3×</option>
+          <option value="10">10×</option><option value="60">60×</option>
+          <option value="300">300×</option>
+        </select>
+        <div id="time">
+          <time id="clock"></time>
+          <span title="As published by the City. The local time offset is unconfirmed.">Source time</span>
+        </div>
+      </div>
+      <div id="scale"><strong id="sum"></strong> movements · 15 min per bar</div>
+      <div class="group jumps">
+        <button id="prev" aria-label="Previous 15 minutes">−15 min</button>
+        <button id="next" aria-label="Next 15 minutes">+15 min</button>
+        <button id="peak">Busiest interval</button>
+        <button id="bikes">Most bikes</button>
+      </div>
+    </div>
+    <div id="chart">
+      <div id="bars" aria-hidden="true"></div>
+      <div id="cursor"></div>
+      <input id="seek" type="range" min="0" max="86399" step="1" value="0" aria-label="Time as published by the City. Use arrow keys for seconds or Page Up and Page Down for 15 minutes.">
+      <div id="tip" hidden></div>
+    </div>
+    <div id="axis" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+  </footer>
+  <dialog id="notes" aria-labelledby="notes-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="notes-title">Reading the replay</h2>
+    <p>The <a href="https://data.cambridgema.gov/d/jwtp-n65u">City of Cambridge’s Miovision sensor</a> at Mass Ave and Prospect counted <b>20,156 motor vehicle movements</b> and <b>897 bicycle movements</b> on December 16, 2026, as published. Each bar shows the count for 15 minutes. A vehicle can appear more than once in a day.</p>
+    <p>The clock follows the source timestamps. Row identifiers suggest UTC, but the City’s time column leaves the zone unspecified. These times may differ from Cambridge local time.</p>
+    <p>Each movement gets one simulated crossing. Paths, speeds, queues, the 90-second signal cycle and exact arrival times are illustrative. The 3D scene uses fixed daylight and street geometry from several dates. Bus counts include all buses that the sensor classified, independent of live MBTA service.</p>
+    <p>Mass Ave west leads toward Harvard and east toward MIT. “Square” groups the south approaches at Central Square and Western Ave. The count rows identify street legs only. Individual lanes are approximate.</p>
+    <p>The <a href="https://data.cambridgema.gov/d/7zcp-kyfg">separate pedestrian series</a> reports 12,297 counts for the date. It has no quarter-hour breakdown here, so pedestrians stay out of the animation.</p>
+    <a href="sources/Central-Square-turns-2026-12-16.csv" download>Download the City rows (CSV)</a>
+    <a href="streets.html">Try Hampshire &amp; Prospect →</a>
+  </dialog>
+  <noscript>Enable JavaScript to run the replay or <a href="sources/Central-Square-turns-2026-12-16.csv">read the City counts</a>.</noscript>
+</body>
+</html>
