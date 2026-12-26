@@ -303,8 +303,8 @@ const fragmentShader = `
     vec3 coat = mix(vec3(.69,.78,.88),vec3(.54,.65,.73),office*variation);
     // The continuous band at 675 Mass Ave reads as nearly black below
     // the buff fins. Keep a faint bronze reflection and hints of lights.
-    inside *= 1.-.93*smoked;
-    coat *= mix(vec3(1.),vec3(.155,.121,.112),smoked);
+    inside *= 1.-.82*smoked;
+    coat *= mix(vec3(1.),vec3(.32,.275,.24),smoked);
     vec3 glass = mix(inside,view*coat,coating);
     vec2 reveal = size-abs(at);
     float edge = min(reveal.x,reveal.y);

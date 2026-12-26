@@ -1,3 +1,5 @@
+import { studyFor } from "./avenue-catalog.mjs";
+import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { onAvenue, avenueLayer } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
@@ -395,8 +397,13 @@ async function loadBlock(force = false) {
       surfaces.mats.glass = { ...mats.glass, mat: glass };
     }
   }
-  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
-  const street = !state.plain && state.avenue && onAvenue(streets, x, y)
+  // Four of the pilot sites also have a street study. Choose a single
+  // owner before either generator emits walls, and leave the pilot alone
+  // if a building ID no longer identifies one and only one footprint.
+  const along = !state.plain && state.avenue && onAvenue(streets, x, y);
+  const omit = along ? new Set(group.filter(b => studyFor(b) && byId.get(b[0]) === b).map(b => b[0])) : null;
+  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass, omit);
+  const street = along
     ? avenueLayer({
         all: B, near: group, streets, x, y, ground: g, group: h, mats: groundMats,
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail,
@@ -413,9 +420,22 @@ async function loadBlock(force = false) {
     );
     const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
     points.sort((a, b) => distance(a) - distance(b));
-    for (const p of points.slice(0, maxTrees)) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+    const detailed = points.slice(0, maxTrees);
+    for (const p of detailed) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+    // Keep the next blocks shaded. The far crowns share the same three
+    // batches, colors and tree inventory as the full branch geometry.
+    if (street) {
+      const nearTrees = new Set(detailed);
+      const compact = innerWidth < 700;
+      const farTrees = streets.trees.filter(p => !nearTrees.has(p) &&
+        distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
+      farTrees.sort((a, b) => distance(a) - distance(b));
+      for (const p of farTrees.slice(0, compact ? 70 : 175))
+        flora.tree(p[0]/10, -p[1]/10, p[2] || 11, true);
+    }
     flora.finish();
     lighting.tintTrees(t);
+    if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
   evening?.dispose();
   evening = null;
@@ -669,7 +689,7 @@ async function goPlace(place,onStreet=false,initial=false){
   $("detail").hidden=true;$("notice").hidden=true;
   $("cover").hidden=false;$("loading").textContent="Opening "+place.title+"…";
   state.roof=false;state.plain=false;selected=-1;focusB=null;chosen=null;
-  pos=resume||streetEntry(nav,place);
+  pos=place.position||resume||streetEntry(nav,place);
   if(!resume)foot=null;
   $("atlas").href="Cambridge.html";
   turnToPath();
@@ -769,7 +789,7 @@ function draw() {
   }
   const longView = avenue && !state.roof;
   if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
-    city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00066;
+    city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00056;
   }
   const far = longView ? 2200 : 1450;
   if (cam.far !== far) {
@@ -1143,6 +1163,7 @@ function applyLighting() {
   renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
   if (trees) {
     lighting.tintTrees(trees);
+    if (avenue?.brookTrees) lighting.tintTrees(avenue.brookTrees);
     lighting.aim(...shadowCenter);
   }
   renderer.shadowMap.needsUpdate = true;
@@ -1503,6 +1524,16 @@ function controls() {
   placeAddressTip();
   const q = $("search"),
     list = $("results");
+  const stops = $("avenueStops");
+  for (const [id, title] of avenueStops) stops.add(new Option(title, id));
+  stops.onchange = () => {
+    const id = stops.value;
+    stops.value = "";
+    $("views").open = false;
+    $("views").querySelector("summary").focus();
+    if (location.hash === "#massave=" + id) goPlace(avenuePlace(nav, id), true, true).catch(error);
+    else location.hash = "massave=" + id;
+  };
   for(const place of places){
     const button=document.createElement("button");
     button.textContent=place.title;button.dataset.id=place.id;
@@ -2118,6 +2149,8 @@ async function start() {
   async function locate() {
     const requestedHash = location.hash;
     const [loc, ...modes] = requestedHash.slice(1).split("~");
+    const stop = loc.startsWith("massave=") && avenuePlace(nav, loc.slice(8));
+    if (stop) return goPlace(stop, true, true);
     const place=/^(place|street)=([a-z]+)$/.exec(loc);
     if(place&&placeFor(place[2]))return goPlace(placeFor(place[2]),place[1]==="street",true);
     releasePlace(false);

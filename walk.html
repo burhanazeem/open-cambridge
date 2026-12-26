@@ -815,6 +815,8 @@
       #places button[aria-pressed=true] {background:#b4d3c8}
       #places button[aria-pressed=true]:after {content:"✓"}
       #destinations a {color:var(--pine);white-space:normal}
+      #avenueStops {width:100%;min-width:0;font:inherit;font-size:14px;color:var(--pine);
+        border:1px solid var(--edge);border-radius:9px;background:var(--paper);padding:10px;margin:0 0 6px}
       #trafficGame {margin-top:6px;border-top:1px solid var(--edge);border-radius:0 0 9px 9px}
       #placeOptions {right:0;padding:16px}
       #placeOptions,#citySettings,#sceneSettings {gap:13px}
@@ -1026,6 +1028,9 @@
         <summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Views</summary>
         <nav id="destinations" class="card" aria-label="Walk Cambridge destinations">
           <a href="?light=autumn#street=central" id="massAve">Walk Mass Ave <span>→</span></a>
+          <select id="avenueStops" aria-label="Jump to a stop on Mass Ave">
+            <option value="" disabled selected>Mass Ave stops · 4.51 mi</option>
+          </select>
           <div id="places"></div>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
@@ -1224,6 +1229,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=f812b940f9"></script>
+    <script defer src="walk/app.js?v=79dc878f37"></script>
   </body>
 </html>

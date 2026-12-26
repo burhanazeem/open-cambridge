@@ -61,9 +61,10 @@ function signFace(ctx, idx, text, bg, fg, ratio) {
   ctx.strokeStyle = tint(fg) + "72";
   ctx.strokeRect(8, 7, 496, 82);
   ctx.fillStyle = tint(fg);
-  const classic = /Leader|TAVERN|SAVINGS|Florist|HARDWARE|PHOENIX|Eastern|SEVEN STARS|CENTRAL SQUARE/i.test(
-    text,
-  );
+  const classic =
+    /Leader|TAVERN|SAVINGS|Florist|HARDWARE|PHOENIX|Eastern|SEVEN STARS|CENTRAL SQUARE|HARVARD BOOK STORE|INSTITVTE|FOVNDER|THE COOP|CAMBRIDGE CITY HALL/i.test(
+      text,
+    );
   ctx.font = classic ? "bold 57px Georgia" : "800 60px Helvetica Neue,Arial,sans-serif";
   ctx.translate(256, 50);
   const max = 448;

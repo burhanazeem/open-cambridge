@@ -3,7 +3,10 @@
 // snapshot. Compare walk/AVENUE-REFERENCES.md and walk/MASS-AVE.md.
 // [id, treatment, suggested finish, illustrated fallback feet, lettering, floors]
 // The fourth value applies ONLY to unmatched extrusions, never a City mesh.
-export const catalog = {
+import { northCatalog } from "./avenue-north.mjs";
+import { southCatalog } from "./avenue-south.mjs";
+
+export const centralCatalog = {
   14175: ["644-5", "shop", 0xb57a58, 0, "MARIPOSA BAKERY|MoreFun"],
   15494: ["632-10", "shop", 0xc19d7e, 0, "Si Cara|JAHO"],
   17026: ["644-3", "shop", 0xb6a596, 0, "CENTRAL SQUARE THEATER|VEGGIE GALAXY"],
@@ -49,6 +52,8 @@ export const catalog = {
   14536: ["570-5", "shop", 0xac5f48, 0, "LIFE ALIVE|1369 COFFEE HOUSE"],
 };
 
+export const catalog = { ...centralCatalog, ...northCatalog, ...southCatalog };
+
 export function studyFor(b) {
   const entry = catalog[b[4]];
   return entry && b[0] === entry[0] && b[2] === "BLDG" ? entry : null;
@@ -63,7 +68,7 @@ export function illustrationHeight(b) {
 export function axisSegments(paths) {
   const result = [];
   for (const [name, points] of paths) {
-    if (name !== "Massachusetts Ave") continue;
+    if (name !== "Massachusetts Ave" && name !== "Harvard Bridge") continue;
     for (let i = 2; i < points.length; i += 2) {
       const x = points[i - 2] / 10,
         y = points[i - 1] / 10,

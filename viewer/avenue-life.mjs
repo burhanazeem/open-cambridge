@@ -216,6 +216,54 @@ function station(group, x, y) {
   group.add(rails);
 }
 
+// Short overhead spans in North Cambridge. Infer a run only between
+// consecutive timber poles on the same side with matching crossarms.
+// No inference about electrification, service, trolley lines or ownership.
+function spans(group, poles) {
+  const coordinates = [];
+  for (const [, a, b, , , angle] of poles) {
+    const u = Math.cos(angle),
+      v = Math.sin(angle);
+    let next,
+      distance = 146;
+    for (const [, c, d, , , other] of poles) {
+      const dx = (c - a) / 10,
+        dy = (d - b) / 10;
+      const len = Math.hypot(dx, dy);
+      if (
+        len < 35 ||
+        len >= distance ||
+        dy >= 0 ||
+        Math.abs(dx * v - dy * u) > 10 ||
+        Math.abs(Math.cos(angle - other)) < 0.97
+      )
+        continue;
+      next = [c, d, other];
+      distance = len;
+    }
+    if (!next) continue;
+    const [c, d, other] = next;
+    const face = Math.sign(Math.cos(angle - other));
+    for (const offset of [-2.8, 2.8]) {
+      const x0 = a / 10 - offset * v,
+        z0 = -b / 10 - offset * u;
+      const x1 = c / 10 - offset * Math.sin(other) * face,
+        z1 = -d / 10 - offset * Math.cos(other) * face;
+      const point = (t) => [x0 + (x1 - x0) * t, 29.68 - distance * 0.058 * t * (1 - t), z0 + (z1 - z0) * t];
+      for (let i = 0; i < 6; i++) coordinates.push(...point(i / 6), ...point((i + 1) / 6));
+    }
+  }
+  if (!coordinates.length) return;
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.Float32BufferAttribute(coordinates, 3));
+  const cables = new T.LineSegments(
+    geometry,
+    new T.LineBasicMaterial({ color: 0x38342f, transparent: true, opacity: 0.68 }),
+  );
+  cables.name = "Mass Ave · illustrative spans on mapped poles";
+  group.add(cables);
+}
+
 export function avenueLife(group, streets, x, y, mats, mobile = false) {
   // The source features already include the avenue bearing and support
   // points. Skip allocations when looking at a different part of Cambridge.
@@ -227,5 +275,10 @@ export function avenueLife(group, streets, x, y, mats, mobile = false) {
   if (!nearby.length) return;
   drawFurniture(group, nearby, x, y, mats, { avenue: true, mobile, main: "green", other: "red" });
   snapshot(group, selectFigures(x, y, mobile));
+  if (y > 4350)
+    spans(
+      group,
+      nearby.filter(([k, a]) => k === "pole" && a < -29000),
+    );
   station(group, x, y);
 }

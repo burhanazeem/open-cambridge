@@ -35,13 +35,18 @@ float apNoise(vec2 p){
   vec4 h = apHash(floor(p));
   return mix(mix(h.x,h.y,t.x),mix(h.z,h.w,t.x),t.y)-.5;
 }
-float apAcross(vec2 p){
+float apAcross(vec2 p, out vec2 tangent){
+  tangent = vec2(.781,-.625);
   float d2=2500.;
   for(int i=0; i<AP_COUNT; i++){
     vec4 s=apSection[i];
     vec2 q=p-s.xy;
     q-=s.zw*clamp(dot(q,s.zw)/dot(s.zw,s.zw),0.,1.);
-    d2=min(d2,dot(q,q));
+    float here=dot(q,q);
+    if(here < d2){
+      d2=here;
+      tangent=normalize(s.zw);
+    }
   }
   return sqrt(d2);
 }
@@ -60,16 +65,17 @@ const weathering = `
   float mid = apNoise(p*.32);
   float grit = clamp((diffuseColor.g-.198)*6.,-.5,.5);
   float age = clamp(.42 + cloud*.56 + mid*.19, .018,.99);
-  float offset = apAcross(p) + .52*cloud + .11*mid;
+  vec2 along;
+  float offset = apAcross(p,along) + .52*cloud + .11*mid;
   float tyre = (1.-smoothstep(.28,1.65,abs(abs(offset-6.1)-2.74)))*road;
-  float dust = smoothstep(13.,26.,offset)*(1.-smoothstep(28.,39.,offset))*road;
+  float dust = smoothstep(15.,26.,offset)*(1.-smoothstep(28.,39.,offset))*road;
   #ifdef USE_AOMAP
     dust = max(dust,1.-texture2D(aoMap,vAoMapUv).r);
   #endif
 
-  // Staggered saw cuts in the direction of the Central blocks. A warped,
+  // Align staggered saw cuts with the nearest avenue segment. A warped,
   // antialiased rim suggests sealant. Do not affect the separate paint batch.
-  vec2 st = mat2(.781,.625,.625,-.781)*(p-vec2(2187.6,4507.));
+  vec2 st = vec2(dot(p,along),dot(p,vec2(-along.y,along.x)));
   vec2 span = vec2(37.,13.);
   vec2 cell = st/span;
   cell.x += floor(cell.y)*.371;
@@ -96,9 +102,9 @@ const weathering = `
   vec3 fresh = vec3(.112,.111,.113);
   vec3 old = vec3(.207,.200,.188);
   vec3 stone = mix(fresh,old,.055+.819*age);
-  stone *= 1.+.19*cloud+.089*mid-dark;
+  stone *= 1.+.24*cloud+.125*mid-dark;
   stone = mix(stone,fresh*(.695+.417*cloud+.223*mid+.457*age),skin*.976);
-  stone *= 1.+grit*.56+.085*mid;
+  stone *= 1.+grit*.63+.11*mid;
   stone = mix(stone,vec3(.037,.032,.032)*(.83+.577*mid),.756*pitch);
   stone = mix(stone,vec3(.237,.187,.133)*(.87+grit+mid*.421),dust*max(0.,.22+.39*cloud));
   diffuseColor.rgb = mix(diffuseColor.rgb,max(vec3(.0034),stone),fade*.84);

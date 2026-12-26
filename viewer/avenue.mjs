@@ -6,6 +6,10 @@ import { closest, axisSegments, studyFor, illustrationHeight } from "./avenue-ca
 import { roofField, shaded, streetShade } from "./avenue-light.mjs";
 import { facadeBatches } from "./avenue-batches.mjs";
 import { design } from "./avenue-design.mjs";
+import { avenueBrook } from "./avenue-brook.mjs";
+import { avenueTransit } from "./avenue-transit.mjs";
+import { avenuePaint } from "./avenue-paint.mjs";
+import { avenueBridge } from "./avenue-bridge.mjs";
 import { avenueLife } from "./avenue-life.mjs";
 
 const cache = new WeakMap();
@@ -13,8 +17,8 @@ function axis(streets) {
   if (!cache.has(streets)) cache.set(streets, axisSegments(streets.paths));
   return cache.get(streets);
 }
-export function onAvenue(streets, x, y) {
-  return closest(axis(streets), x, y)?.dist < 325;
+export function onAvenue(streets, x, y, radius = 325) {
+  return closest(axis(streets), x, y)?.dist < radius;
 }
 
 function within(r, x, y) {
@@ -27,15 +31,22 @@ function within(r, x, y) {
 }
 
 export function frontFrame(b, r, tris, lines) {
-  const w = r.max - r.min,
-    mid = (r.max + r.min) / 2;
-  if (w < 10 || !Number.isFinite(w) || r.lo > 0.46 || r.cut < 10) return;
+  // Straus Hall has a small notch next to the gabled end. Stop before it.
+  const min = b[4] === 7623 && studyFor(b) && r.max - r.min > 165 ? r.min + 3.2 : r.min;
+  const w = r.max - min,
+    mid = (r.max + min) / 2;
+  // Pemberton's long, low shop wing and four deeper civic/retail fronts.
+  // Keep the same footprint, facing and full triangle support checks.
+  const row = studyFor(b) ? b[4] : 0;
+  if (w < (row === 3800 ? 4 : 10) || !Number.isFinite(w) || r.lo > 0.46 || r.cut < (row === 12992 ? 8.5 : 10))
+    return;
   const [px, py] = tris[0][0][0];
   const d = r.nx * px + r.ny * py;
   const cx = d * r.nx + mid * r.ny,
     cy = d * r.ny - mid * r.nx;
   const road = closest(lines, cx, cy);
-  if (!road || road.dist > 140) return;
+  const campus = row === 17061 || row === 17174;
+  if (!road || road.dist > (campus ? 166 : 140)) return;
   // Stored normals can have either sign. Test both sides of the plane, using
   // the footprint only for orientation, never as the wall itself.
   const inside = (delta) =>
@@ -51,13 +62,17 @@ export function frontFrame(b, r, tris, lines) {
   }
   const u = -r.ny * sign,
     v = r.nx * sign;
-  const front = road.dx * v - road.dy * u > 0.78 * road.dist && road.dist < 122;
-  const h = Math.min(r.cut, r.hi);
+  const setback = campus ? 166 : [3922, 11891, 13950].includes(row) ? 140 : 122;
+  // The station wall turns toward Somerville Avenue. At Smith the low
+  // horizontal courses stop at the first step in the roofline.
+  const facing = row === 11891 ? 0.75 : row === 16736 ? 0.685 : 0.78;
+  const front = road.dx * v - road.dy * u > facing * road.dist && road.dist < setback;
+  const h = Math.min(r.cut, r.hi, row === 7110 ? 109.2 : row === 7623 ? 32.1 : Infinity);
   if (!wallSupports(tris, mid, w - 0.16, h - 0.2)) return;
   return { X: cx - (u * w) / 2, Y: cy - (v * w) / 2, u, v, w, h, row: b[4], front, dist: road.dist };
 }
 
-// Intentionally conservative away from the Central Square studies. Only
+// Away from the individual studies, only
 // draw anonymous fronts for a commercial use facing the mapped avenue.
 function genericStudy(b) {
   if (!/ Massachusetts Ave\b/i.test(b.address || "") || b[9] || b.residential || b[2] !== "BLDG") return;
@@ -144,12 +159,17 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
   const skyline = horizon(group, all, near, x, y, mobile);
   const life = new T.Group();
   avenueLife(life, streets, x, y, mats, mobile);
+  avenuePaint(life, x, y, mobile, streets, lines);
+  avenueTransit(life, streets, x, y, mats, mobile);
+  avenueBridge(life, streets, x, y, mats, mobile, ground);
+  const brookTrees = avenueBrook(life, streets, x, y, mats, mobile);
   group.add(life);
   return {
     field,
     affected,
     life,
     skyline,
+    brookTrees,
     mats: textured ? streetShade(ground, mats, field, mobile) : mats,
     height(b) {
       const estimate = !b[6] && studyFor(b)?.[3];
@@ -195,12 +215,31 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
         if (!planes.has(face[2])) planes.set(face[2], []);
         planes.get(face[2]).push(face);
       }
+      // The two triangles at 13950 share a diagonal but fall into different
+      // normal bins. Project onto a common basis before checking coverage.
+      if (named && b[4] === 13950) {
+        for (const [reg, tris] of planes) {
+          if (tris.length !== 1) continue;
+          const [points] = tris[0];
+          const level = ([x, y]) => x * reg.nx + y * reg.ny;
+          for (const [other, pair] of planes) {
+            if (reg === other || pair.length !== 1) continue;
+            const [pts] = pair[0];
+            if (!pts.every((p) => Math.abs(level(p) - level(points[0])) < 0.01)) continue;
+            if (pts.filter((p) => points.some((v) => p.every((q, i) => q === v[i]))).length !== 2) continue;
+            tris.push([pts, pts.map(([x, y]) => x * reg.ny - y * reg.nx), other]);
+            planes.delete(other);
+            break;
+          }
+        }
+      }
       const candidates = [];
       for (const [reg, tris] of planes) {
         const f = frontFrame(b, reg, tris, lines);
         if (!f) continue;
-        // Only the two tower studies wrap their corner signs around a return.
-        if (!f.front && (!named || f.dist > 102 || f.w < 16)) continue;
+        // Keep side returns close to the street. The drawing decides which signs wrap.
+        const dorm = b[4] === 3800;
+        if (!f.front && (!named || f.dist > (dorm ? 125 : 102) || f.w < (dorm ? 4 : 16))) continue;
         f.fine = distance < (mobile ? 145 : 247);
         candidates.push({ f, reg, score: f.w - Math.abs(f.dist - 50) * 1.6 });
       }
@@ -210,13 +249,14 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
       const color = new T.Color(study[2]);
       for (const candidate of candidates) {
         const { f, reg } = candidate;
-        if (f.front && candidate !== best && f.dist > best.f.dist + 14) continue;
+        if (f.front && candidate !== best && f.dist > best.f.dist + (named && b[4] === 17064 ? 25 : 14))
+          continue;
         const useShops = candidate === best && (!!named || b.use !== "Office");
         const art = study.slice();
         if (candidate !== best) art[4] = "";
         if (!f.front && ["savings", "dowse", "essex", "station", "frieze"].includes(art[1])) art[1] = "shop";
         design(f, pens.writer(f), art, useShops);
-        reg.avenue = { material: wall, color };
+        for (const [, , plane] of planes.get(reg)) plane.avenue = { material: wall, color };
       }
       affected.set(b[4], { named: !!named, estimate: (!b[6] && study[3]) || 0 });
       return true;

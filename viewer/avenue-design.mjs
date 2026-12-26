@@ -1,5 +1,7 @@
 // Illustrative finishes and relief, in feet on a street-facing wall.
 // Local x runs to the right. All y values are lower edges, z projects out.
+import { northDesign } from "./avenue-north.mjs";
+import { southDesign } from "./avenue-south.mjs";
 import { displaySeed } from "./avenue-glass.mjs";
 
 const ivory = 0xeee5d7,
@@ -185,6 +187,19 @@ function tower(f, pen, labels) {
 function western(f, pen, labels) {
   const { box, glass } = pen,
     { w, h, fine } = f;
+  // EX-3 in the 678 filing shows brick and louvres on the back,
+  // with the lettered shop fascia returning on the Western Ave side only.
+  if (!f.front && f.v < 0) {
+    box(w / 2, 0.4, 0.13, w, h - 0.4, 0.32, 0x945445);
+    for (let i = 0; i < 9; i++) {
+      const lower = 16 + (i * (h - 19)) / 9;
+      box(0.68 * w, lower, 0.44, 7.4, 5.1, 0.36, 0x252825);
+      if (fine)
+        for (let k = 0; k < 9; k++) box(0.68 * w, lower + 0.2 + k * 0.55, 0.73, 7.25, 0.17, 0.38, 0x464b48);
+    }
+    box(w - 0.66, 0.4, 0.43, 1.32, h - 0.4, 0.76, 0xd1c4ab);
+    return;
+  }
   const n = Math.max(1, Math.round(w / 16)),
     step = (w - 0.9) / n;
   const base = 13.9,
@@ -263,11 +278,14 @@ function savings(f, pen) {
   sign(w / 2, 36.47, 0.65, Math.min(w * 0.62, 41), 2.52, "SAVINGS BANK BUILDING", 0xe1dbce, 0x877e72);
 }
 
+const tools = { storefront, arch };
+
 export function design(f, pen, study, shops) {
+  if (northDesign(f, pen, study, shops, tools) || southDesign(f, pen, study, shops, tools)) return;
   const { w, h, fine, front } = f,
     { box, glass } = pen;
   const [, kind, , , lettering, stories] = study;
-  const labels = front ? lettering.split("|") : kind === "leader" ? ["Leader Bank", ""] : [""];
+  const labels = front ? lettering.split("|") : kind === "leader" && f.v > 0 ? ["Leader Bank", ""] : [""];
   if (kind === "leader" && h > 150 && w > 60) return tower(f, pen, labels);
   if (kind === "western" && h > 90 && w > 32) return western(f, pen, labels);
   if (kind === "savings" && front && w > 70) return savings(f, pen);

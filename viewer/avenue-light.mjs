@@ -127,8 +127,9 @@ const paint = `
     float bits=aveGrain(floor(uvPaint*14.7));
     float tooth=aveGrain(floor(vec2(uvPaint.x+uvPaint.y,uvPaint.y-uvPaint.x)*3.92));
     float sharp = 1.-smoothstep(.08,.38,length(fwidth(uvPaint)));
-    float chips = smoothstep(.78,1.,.51*bits+.26*tooth+.23*debris);
-    float coat = .83+sharp*(.15*(bits-.49)+.06*(tooth-.5)-.79*chips);
+    float wear = aveGrain(floor(uvPaint*vec2(.51,.84)));
+    float chips = smoothstep(.689,.89,.42*bits+.28*tooth+.17*debris+.13*wear);
+    float coat = .88+sharp*(.23*(bits-.49)+.13*(tooth-.5)-.72*chips);
     diffuseColor.rgb *= coat;
   }
 `;

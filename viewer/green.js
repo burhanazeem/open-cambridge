@@ -314,7 +314,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       last = start;
     }
   }
-  function tree(x, z, dbh = 14) {
+  function tree(x, z, dbh = 14, distant = false) {
     const d = clamp(Number(dbh) || 14, 4, 40);
     const r = random((Math.round(x * 131 + z * 32277) ^ Math.round(919 * d)) | 0);
     const radius = d / 28;
@@ -331,6 +331,17 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       [1.21, 1.09, 0.81],
       [0.83, 0.88, 0.77],
     ][Math.floor(r() * 4)];
+    if (distant) {
+      limb([p0, pt(x+sx, center, z+sz)], [radius, radius*.55], 5, r);
+      for (let n=0;n<11;n++) {
+        const angle = n * 2.4;
+        const shell = n < 8 ? .46*size : .21*size;
+        const c = pt(x+sx+Math.sin(angle)*shell, center+size*(n/11-.42), z+sz+Math.cos(angle)*shell);
+        card(c, size*1.57, size*1.43, angle, 1.02+.5*r(), r()-.5, .65+.046*n, n%4, palette);
+      }
+      crown=null;
+      return;
+    }
     const trunk = [],
       widths = [];
     const heights = [
@@ -557,9 +568,9 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
               #include <color_fragment>
               if (autumn && season < .87) {
                 float l = dot(diffuseColor.rgb,vec3(.27,.64,.09));
-                vec3 rust = mix(vec3(2.71,.26,.04), vec3(2.15,.072,.032), season * 3.);
+                vec3 rust = mix(vec3(2.35,.255,.04), vec3(1.96,.105,.038), min(1.,season * 3.));
                 vec3 gold = mix(vec3(2.49,.79,.054),vec3(1.9,1.27,.083),season);
-                vec3 amber = mix(rust,gold,smoothstep(.26,.41,season));
+                vec3 amber = mix(rust,gold,smoothstep(.18,.38,season));
                 diffuseColor.rgb = mix(l*amber, diffuseColor.rgb*.72,smoothstep(.68,.87,season));
               }`);
           shader.vertexShader = "attribute float leafTone; varying float season; attribute vec3 crownOffset; uniform vec3 crownSun;\n" +

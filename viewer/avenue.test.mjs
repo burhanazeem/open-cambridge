@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { fallback } from "./houses.js";
-import { catalog, studyFor, axisSegments, closest, illustrationHeight } from "./avenue-catalog.mjs";
+import { northCatalog } from "./avenue-north.mjs";
+import { southCatalog } from "./avenue-south.mjs";
+import { catalog, centralCatalog, studyFor, axisSegments, closest, illustrationHeight } from "./avenue-catalog.mjs";
 import { frontFrame, onAvenue } from "./avenue.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { design } from "./avenue-design.mjs";
@@ -15,7 +17,8 @@ const rows = new Map(read("sites.dat").B.map((b) => [b[4], b]));
 const studies = Object.keys(catalog).map((n) => rows.get(Number(n)));
 
 test("every illustrated shop has its original snapshot row, structure class and building ID", () => {
-  assert.equal(studies.length, 43);
+  assert.equal(Object.keys(centralCatalog).length, 43);
+  assert.equal(studies.length, 43 + Object.keys(northCatalog).length + Object.keys(southCatalog).length);
   for (const b of studies) {
     assert.equal(studyFor(b), catalog[b[4]], "recheck " + b[4]);
     const mismatch = b.slice();
@@ -36,7 +39,7 @@ test("only unmatched buildings use a drawn height, and the roof stays on the wal
   for (const b of studies) {
     const suggested = studyFor(b)[3];
     if (!suggested) continue;
-    count++;
+    if (centralCatalog[b[4]]) count++;
     assert.equal(b[6], null, "City mesh now available for " + b[4]);
     const snapshot = structuredClone(b);
     const projected = illustrationHeight(b);
@@ -132,8 +135,10 @@ test("street elevations have finite dimensions, stable inscriptions and four ban
       },
     };
     design({ front: true, fine: true, w: 90, h: illustrationHeight(b), row: b[4] }, pen, entry, true);
-    assert.deepEqual(text, entry[4].split("|"));
-    assert.equal(columns, b[4] === 17034 ? 4 : 0);
+    if (centralCatalog[b[4]]) {
+      assert.deepEqual(text, entry[4].split("|"));
+      assert.equal(columns, b[4] === 17034 ? 4 : 0);
+    }
   }
 });
 
