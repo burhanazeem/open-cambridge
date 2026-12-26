@@ -1,9 +1,10 @@
 /* North-up in decifeet. The renderer never feeds a measurement back into the screen. */
-window.createLotMap = function createLotMap(data, onSelect, nameFor, status) {
+window.createLotMap = function createLotMap(data, onSelect, nameFor, status, options) {
   'use strict';
+  options = options || {};
   const byId = id => document.getElementById(id);
   const canvas = byId('map'), ctx = canvas.getContext('2d'), tooltip = byId('hover');
-  const palette = {flag:'#df704a',review:'#e6c487',match:'#419889',outside:'#a8b8bf'};
+  const palette = options.palette || {flag:'#df704a',review:'#e6c487',match:'#419889',outside:'#a8b8bf'};
   const city = [79822,75394,339309,261035];
   const all = data.lots;
   const limits = rings => {
@@ -169,7 +170,7 @@ window.createLotMap = function createLotMap(data, onSelect, nameFor, status) {
       if (a>x1 || b>y1 || c<x0 || d<y0) continue;
       const match = matches.has(p);
       ctx.globalAlpha = !match ? .14 : selected && selected!==p && local ? .32 : 1;
-      ctx.fillStyle = match ? palette[p.result] : '#93a1a4';
+      ctx.fillStyle = local && p === selected && options.footprint ? '#aadacc' : match ? palette[p.result] : '#93a1a4';
       ctx.fill(p.outline,'evenodd');
       if (zoom > .004) {
         ctx.strokeStyle = local ? '#677574' : '#fffcf2';
@@ -188,6 +189,18 @@ window.createLotMap = function createLotMap(data, onSelect, nameFor, status) {
       ctx.strokeStyle = 'white';ctx.lineWidth = 6/zoom;ctx.stroke(p.outline);
       ctx.strokeStyle = '#152e41';ctx.lineWidth = 3/zoom;ctx.stroke(p.outline);
       if (zoom >= .025) {
+        if (options.footprint) {
+          const rings=options.footprint(p);
+          if (rings) {
+            const plan=path(rings);
+            ctx.fillStyle='#fff5c4';ctx.fill(plan,'evenodd');
+            if (p.bodies.length) {
+              ctx.fillStyle='#405b66';ctx.fill(p.wallPath ||= path(p.bodies),'evenodd');
+            }
+            ctx.strokeStyle='#fff9d2';ctx.lineWidth=4/zoom;ctx.stroke(plan);
+            ctx.strokeStyle='#9a4610';ctx.lineWidth=2/zoom;ctx.stroke(plan);
+          }
+        }
         if (showGround && p.example) {
           const rect=p.rectPath ||= path(p.example[2]);
           ctx.fillStyle='#adf3c9';ctx.fill(rect);
@@ -268,7 +281,7 @@ window.createLotMap = function createLotMap(data, onSelect, nameFor, status) {
       const p = hit(x,y);
       tooltip.hidden = !p;
       if (!p) return;
-      tooltip.textContent = nameFor(p)+' · '+status[p.result];
+      tooltip.textContent = options.tooltip ? options.tooltip(p) : nameFor(p)+' · '+status[p.result];
       tooltip.style.left = Math.max(5,Math.min(width-tooltip.offsetWidth-6,x+14))+'px';
       tooltip.style.top = Math.max(5,y-tooltip.offsetHeight-14)+'px';
     }

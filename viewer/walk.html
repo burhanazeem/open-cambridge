@@ -332,15 +332,16 @@
       #envelope summary { font-weight:600; cursor:pointer; height:auto; padding:6px; border-radius:6px; box-shadow:none; }
       #envelope .scenarioRow { display:grid; grid-template-columns:103px 1fr 48px; gap:5px; align-items:center; margin-top:8px; font-size:12px; }
       .scenarioRow i { display:block; height:9px; border-radius:4px; }
-      #envelope .proposal { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0; }
-      #envelope .proposal input { width:100%; min-width:0; padding:5px; font-size:16px; }
+      #envelope .proposal { display:grid; align-items:end; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0; }
+      #envelope .proposal input { display:block; width:100%; scroll-margin-bottom:5em; min-width:0; padding:5px; font-size:16px; }
       #envelope .proposal label { min-width:0; }
+      #envelope .scenario output { display:block; line-height:1.4; }
       #envelope .extraHeight input { width:auto; vertical-align:middle; accent-color:var(--pine); }
       .envelopeModes { display: flex; align-items: center; border: 1px solid var(--edge); border-radius: 11px; }
       .envelopeModes button { flex: auto; padding: 10px 5px; font-size: 13px; white-space: normal; }
       .envelopeModes span { padding-left: 10px; font-size: 13px; }
       .envelopeKey i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; background: #2a8a98; }
-      .envelopeKey i + i { margin-left: 9px; background: #f0a63c; }
+      .envelopeKey #conditionalKey i { margin-left: 9px; background: #f0a63c; }
       button.addressLink, button.addressLink:hover { all: unset; cursor: pointer; font-size: 12px; opacity: .75; text-decoration: underline dotted; text-underline-offset: 3px; }
       button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
       #addressTip { position: fixed; inset: auto; margin: 0; padding: 8px 11px; border: 0; border-radius: 8px; background: #263752; color: white; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; box-shadow: 0 4px 16px #0004; }

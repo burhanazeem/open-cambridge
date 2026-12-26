@@ -10,9 +10,9 @@ export function siteMessages(data, loc) {
   else if (site.nearWetland) items.push("Within 100 ft of a mapped wetland. Check jurisdiction before siting work.");
   if (site.historic) items.push(site.historic + " historic district.");
   if (site.conservation) items.push(site.conservation + " neighborhood conservation district.");
-  if (site.landmark) items.push("Mapped landmark or preservation easement. Check demolition and alteration review.");
-  if (site.cases) items.push("Special permit records: " + site.cases.map(([id, status]) =>
-    [id, status].filter(Boolean).join(" · ")).join(", ") + ". Check decisions and conditions.");
+  if (site.landmark) items.push("City preservation records overlap this parcel. Check for a landmark, preservation easement, agreement or restriction.");
+  if (site.cases) items.push("Planning Board records include " + site.cases.map(([id, status, type]) =>
+    [id, type, status].filter(Boolean).join(" · ")).join(", ") + ". Check decisions and conditions.");
   return items;
 }
 
@@ -29,7 +29,7 @@ export function floodNote(levels) {
   const [ten, one, page] = levels;
   const ft = n => n == null ? "N/A" : n.toFixed(1) + " ft";
   return "2070 flood elevations · 10% annual chance " + ft(ten) + " · 1% " + ft(one) +
-    ". City table p. " + page + ". Elevations above Cambridge City Base, not water depths. Compare surveyed grade. N/A does not establish safety.";
+    ". City table p. " + page + ". These are elevations above Cambridge City Base. They do not measure water depth. Compare surveyed grade in the same datum. N/A does not establish safety.";
 }
 
 export function showChecks(el, data, loc) {
@@ -41,8 +41,8 @@ export function showChecks(el, data, loc) {
   const body = el.querySelector("div");
   body.replaceChildren();
   for (const line of [...messages, floodNote(data?.levels?.[loc]),
-    "City map overlaps are screening clues. Confirm the legal lot, easements and current permits.",
-    "Not checked: flood design, riverfront limits, drainage, protected trees, contamination, demolition eligibility and building code."]) {
+    "Confirm the legal lot, easements and current permits with the City. Map overlaps alone cannot establish which rules apply.",
+    "These checks omit flood design, riverfront limits, drainage, protected trees, contamination, demolition eligibility and building code."]) {
     const p = document.createElement("p");
     p.textContent = line;
     body.append(p);

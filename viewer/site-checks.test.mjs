@@ -8,7 +8,7 @@ const data = JSON.parse(gunzipSync(readFileSync(new URL("../walk/site-checks.jso
 test("overlapping preservation layers survive the join", () => {
   const notes = siteMessages(data, "F_759007_2961748").join(" ");
   assert.match(notes, /Old Cambridge historic/);
-  assert.match(notes, /landmark or preservation easement/);
+  assert.match(notes, /landmark, preservation easement/);
 });
 test("wetland proximity differs from overlap and map failure differs from no flags", () => {
   assert.match(siteMessages(data, "F_760518_2954747").join(" "), /Within 100 ft/);
@@ -27,4 +27,15 @@ test("future flood levels preserve unmatched, N/A and measured values", () => {
   assert.equal(Object.keys(data.levels).length, 12492);
   assert.deepEqual(data.levels.F_766939_2960510, [21,23.3,203]);
   assert.deepEqual(data.levels.F_756426_2969462, [null,36.9,14]);
+});
+
+test("Planning Board reviews keep case types and distinct statuses", () => {
+  const message = loc => siteMessages(data, loc).join(" ");
+  assert.match(message("F_748721_2968928"), /AHO-007 · Affordable Housing Overlay Design Review/);
+  assert.match(message("F_758876_2965398"), /PBAC-002 · Planning Board Advisory Consultation/);
+  assert.match(message("F_749653_2969310"), /PB-410 · Planning Board Special Permit/);
+  assert.equal(data.sites.F_766397_2959232.cases.filter(([id]) => id === "PB-009").length, 2);
+  for (const { cases = [] } of Object.values(data.sites)) {
+    assert.equal(new Set(cases.map(c => JSON.stringify(c))).size, cases.length);
+  }
 });

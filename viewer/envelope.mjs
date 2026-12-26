@@ -97,7 +97,7 @@ export function envelopeNotes({ rules, lots }, loc, peak) {
     if (open) {
       const from = district.startsWith("CAM-") ? 7 : district.startsWith("MAS-") ? 9 : 0;
       lines.push("Reserve " + open + "% of the lot for open space" + (from ? " from " + from + " stories" : "") +
-        (publicShare ? ", including " + publicShare + "% of the lot with public access from 9 stories" : "") + ".");
+        (publicShare ? ", including " + publicShare + "% of the lot for public or publicly beneficial use from 9 stories" : "") + ".");
     }
   }
   if (shapes.length) {
@@ -145,7 +145,7 @@ export function scenarios(data, loc, area) {
 export function projectChecks(rule, { stories, height, units, residential }) {
   const reasons = [];
   if (rule[10] && (stories > rule[10] || height > (rule[10] === 7 ? 85 : 75))) reasons.push("corridor height");
-  if (units >= 10) reasons.push("10+ new units");
-  if (residential >= 10000) reasons.push("10,000+ ft² of new residential space");
+  if (units >= 10) reasons.push("10+ units");
+  if (residential >= 10000) reasons.push("10,000+ ft² of residential gross floor area");
   return reasons;
 }

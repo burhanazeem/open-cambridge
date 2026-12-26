@@ -1,3 +1,4 @@
+import { seatEnvelopeGround } from "./envelope-ground.mjs";
 import { showChecks } from "./site-checks.mjs";
 import { scenarioPanel, wireProposal } from "./scenarios.mjs";
 import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
@@ -857,10 +858,12 @@ function parcelOverlay() {
 }
 // "allowed" remains the URL key for existing links. Only the opaque estimate
 // hides mapped buildings, and only when a shape exists for this parcel.
-let siteMaps, baseOnly = false;
+// Keep one proposal while the same lot is redrawn or switched to Compare.
+let siteMaps, comparison;
 let envelopes, envelopesLoading, envelope, envelopeHeight, envelopeShown = "", cleared = -1;
 function setEnvelopeMode(mode) {
   state.envelope = mode;
+  if (!mode) comparison = null;
   const url = new URL(location.href);
   if (mode) url.searchParams.set("envelope", mode);
   else url.searchParams.delete("envelope");
@@ -892,10 +895,10 @@ function fitEnvelope() {
   state.range = clamp(Math.max(Math.min(Math.max(e - w, n - s) * 2, 480), fit), 240, 950);
 }
 function seatEnvelope() {
-  const [w, s, e, n] = P[selected].box;
-  envelope.position.y = terrain.elevationAt((w + e) / 2, (s + n) / 2);
+  seatEnvelopeGround(envelope, terrain, P[selected].box);
 }
 function envelopeOverlay(loc = "") {
+  const baseOnly = !!comparison?.baseOnly;
   const key = loc && loc + state.envelope + baseOnly;
   if (key === envelopeShown) return;
   dispose(envelope);
@@ -954,33 +957,48 @@ async function showEnvelope() {
       envelopes = data;
       if (!el.isConnected || $("detail").hidden || state.envelope !== mode) return;
     }
+    if (comparison?.loc !== loc) comparison = { loc, baseOnly: false };
     const notes = envelopeNotes(envelopes, loc, chosen?.[1] || 0);
     const { sections, links } = envelopeSources(envelopes, loc);
     drawn = notes.drawn;
     envelopeOverlay(drawn ? loc : "");
-    const key = '<p class="envelopeKey"><i></i>Base estimate' + (notes.conditional ? '<i></i>Conditional' : "") + '</p>';
+    const key = '<p class="envelopeKey"><i></i>Base estimate' +
+      (notes.conditional ? '<span id="conditionalKey"' + (comparison.baseOnly ? " hidden" : "") + '><i></i>Conditional</span>' : "") + "</p>";
     render('<div class="envelopeModes" role="group" aria-label="Housing estimate">' +
       (drawn ? button("allowed", "Est. shape") + button("compare", "Compare") : '<span>No shape drawn</span>') +
       button("", "Hide") + "</div>" + (drawn ? key : "") + linksToLot +
       '<details id="siteChecks"><summary>Checking site maps…</summary><div></div></details>' +
-      scenarioPanel(envelopes, loc, p[5], baseOnly) +
+      scenarioPanel(envelopes, loc, p[5], comparison.baseOnly) +
       notes.lines.map((line) => "<p>" + clean(line) + "</p>").join("") +
       (links.length ? "<small>City maps and ordinances through " + clean(envelopes.through) + ". § " +
         clean(sections.join(", ")) + " · " + links.map(([name, url]) => '<a href="' + clean(url) +
         '" target="_blank" rel="noopener">' + clean(name) + " ↗</a>").join(" ") +
         ' <a href="https://github.com/burhanazeem/open-cambridge/blob/main/ZONING.md" target="_blank" rel="noopener">Method ↗</a></small>' : ""));
     const checks = el.querySelector("#siteChecks");
-    siteMaps ??= dataFile("walk/site-checks.json.gz?v=@@CHECKS@@").catch(() => {
+    checks.open = !!comparison.checks?.open;
+    comparison.checks = checks;
+    siteMaps ??= dataFile("walk/site-checks.json.gz?v=@@CHECKS@@").then(data => {
+      if (!data?.sites || !data.levels) throw Error("Invalid site maps");
+      return data;
+    }).catch(() => {
       siteMaps = null;
       return null;
     });
     siteMaps.then(data => {
       if (checks.isConnected) showChecks(checks, data, loc);
     });
-    wireProposal(el, envelopes, loc);
+    // Reuse the inputs and their listeners. loadBlock() can rebuild the
+    // entire parcel card, even with no change to the selected parcel.
+    const panel = el.querySelector(".scenario");
+    if (panel && comparison.panel) panel.replaceWith(comparison.panel);
+    else if (panel) {
+      comparison.panel = panel;
+      wireProposal(el, envelopes, loc);
+    }
     const toggle = el.querySelector("#extraHeight");
     if (toggle) toggle.onchange = () => {
-      baseOnly = !toggle.checked;
+      comparison.baseOnly = !toggle.checked;
+      el.querySelector("#conditionalKey").hidden = comparison.baseOnly;
       envelopeOverlay(loc);
     };
   } catch (e) {
@@ -2560,6 +2578,7 @@ function controls(locate) {
       skyMenu.isOpen ||
       ($("lightPicker").contains(e.target) && e.defaultPrevented) ||
       (e.target.type === "range" && e.key.startsWith("Arrow")) ||
+      (e.target.type === "number" && e.key !== "Escape") ||
       (e.target === $("riverStop") && e.key !== "Escape") ||
       e.target === q ||
       list.contains(e.target) ||
