@@ -1,7 +1,7 @@
 # Compiled viewers and derived data. Review the source modules and builders.
 Cambridge.html linguist-generated=true
 walk.html linguist-generated=true
-memorial.html linguist-generated=true -diff
+/memorial.html linguist-generated=true -diff
 walk/memorial-buildings.json linguist-generated=true -diff
 walk/memorial-ground.json linguist-generated=true -diff
 walk/memorial-route.json linguist-generated=true
