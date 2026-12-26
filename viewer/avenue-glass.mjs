@@ -184,7 +184,7 @@ const projection = `
 // Take geometrically spaced steps, then bisect the first crossing. The field
 // is in local survey feet. Its silhouettes follow the block, while the window
 // pattern on a reflected wall is only an illustration. No extra scene pass.
-const mirror = `
+export const mirror = `
   uniform sampler2D roof;
   uniform vec2 fieldCenter;
   uniform float fieldSpan;

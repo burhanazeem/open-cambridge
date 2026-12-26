@@ -1,3 +1,4 @@
+import { shopColors, fittings, shopWindow, windowScene } from "./midway-fronts.mjs";
 import { harvard } from "./avenue-harvard.mjs";
 // Illustrative finishes and relief, in feet on a street-facing wall.
 // Local x runs to the right. All y values are lower edges, z projects out.
@@ -68,7 +69,8 @@ function storefront(f, pen, entryHeight, labels, style) {
   for (let j = 0; j < count; j++) {
     const cx = width * (j + 0.5),
       label = labels[j];
-    const [bg, fg] = western ? [0x1a2527, 0xf7f5e8] : palette(label, row + j);
+    const custom = f.front && f.X >= -1860 && f.X < 2340 && label;
+    const [bg, fg] = custom && shopColors(label) || (western ? [0x1a2527, 0xf7f5e8] : palette(label, row + j));
     const frame = leader || western || essex ? iron : style === "station" ? green : bg;
     const pier = western ? 1.01 : dowse ? 1.03 : leader ? 1.25 : 0.66;
     const bayWidth = width - 2 * pier + 0.08;
@@ -83,7 +85,9 @@ function storefront(f, pen, entryHeight, labels, style) {
         entry = k === door;
       const sill = entry ? 0.48 : 1.28,
         z = entry ? 0.42 : 0.54;
-      glass(mid, sill, z, span - 0.23, display - sill - 0.09, entry ? 3 : 2, seed);
+      const [scene, id] = custom ? windowScene(label, entry, seed) : [entry ? 3 : 2, seed];
+      glass(mid, sill, z, span - 0.23, display - sill - 0.09, scene, id);
+      if (custom && fine && !entry) shopWindow(pen, label, mid, span, display, bg);
       box(mid - span / 2, 0.43, 0.55, 0.16, display - 0.38, 0.28, iron);
       if (!entry) box(mid, 0.46, 0.47, span - 0.1, 0.82, 0.28, frame);
       if (entry) {
@@ -121,6 +125,7 @@ function storefront(f, pen, entryHeight, labels, style) {
       box(cx, top + 0.05, 0.55, width, 1.14, 1.13, 0xdac5ac);
       box(cx, entryHeight - 0.22, 0.91, width, 0.29, 1.82, ivory);
     }
+    if (custom) fittings(f, pen, label, cx, bayWidth, top, display, bg, fg, door);
     const awning = /CHEAPO|target|TAVERN|CANTAB|CAFFÈ|DOSA|VIALE|Life Alive/i.test(label);
     if (awning) {
       const cloth = label === "target" ? 0xb82729 : label.includes("CHEAPO") ? 0xdd952d : bg;
@@ -291,7 +296,7 @@ function fanlights(f, { box, glass, sign }, height, label) {
       width = span * 0.815,
       rise = width * 0.41;
     box(x, 0.42, 0.24, span, height - 0.42, 0.56, stone);
-    glass(x, 1.26, 0.62, width, 7.79, 2, 0.94);
+    glass(x, 1.26, 0.62, width, 7.79, 6, 0.62);
     box(x, 0.4, 0.72, width + 1.24, 0.96, 0.85, 0xb3a693);
     box(x, 8.98, 0.68, width, 0.48, 0.42, leaf);
     for (const d of [-1, 1]) {
@@ -308,6 +313,15 @@ function fanlights(f, { box, glass, sign }, height, label) {
       box(x + dx, 9 + lift, 0.76, (Math.PI * width * 0.51) / slices, 0.65, 0.72, 0x96553c, Math.PI / 2 - a);
       if (fine && j > 0 && j < slices - 1)
         box(x + dx * 0.69, 9.29 + lift * 0.69, 0.806, width * 0.154, 0.068, 0.061, 0xc4af82, a);
+    }
+    if (fine) {
+      for (const d of [-1,1]) {
+        const side = x+d*width*.54;
+        box(side,8.62,.87,.84,.47,.62,0xa3583d);
+        box(side,9.02,.88,1.01,.18,.74,0xe5b490);
+        for(let j=0;j<7;j++)box(side,1.58+j*.96,.77,.64,.045,.13,0x694234);
+      }
+      box(x,8.74+rise,.94,.92,.9,.64,0xcd8562);
     }
     if (label && !i) sign(x, 6.36, 0.89, width * 0.91, 1.74, label, null, 0xfdf1d5);
   }
@@ -392,6 +406,16 @@ export function design(f, pen, study, shops) {
           if (essex || ww > 7) for (const k of [-1, 1]) box(mid + k * ww * 0.306, y, 0.56, 0.2, wh, 0.17, iron);
         }
         for (const h0 of [y - 0.53, y + wh + 0.18]) box(mid, h0, 0.42, ww + 1.01, 0.36, 0.93, ivory);
+        if (fine && front && f.X>=-1860 && f.X<2340 && !essex && !dowse && kind==="shop" && wh>4.5) {
+          box(mid,y-.66,.64,ww+1.17,.19,1.04,bronze);
+          if(f.row%3===1){
+            for(const s of [-1,1])box(mid+s*ww*.17,y,.565,.072,wh,.14,iron);
+            box(mid,y+wh*.81,.56,ww,.104,.16,iron);
+          }else if(f.row%3===2 && sh-wh>2.44) {
+            arch(box,mid,y+wh+.51,ww+.85,.69,.62,.46,0xb5805a);
+            box(mid,y+wh+.67,.78,.62,.74,.55,stone);
+          }
+        }
         if (essex) arch(box, mid, y + wh + 0.11, ww + 0.8, 1.24, 0.55, 0.81, ivory);
       }
       if (essex) {

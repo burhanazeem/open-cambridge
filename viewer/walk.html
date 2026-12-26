@@ -901,6 +901,9 @@
       #placeOptions select {font:inherit;color:inherit;padding:6px;border-radius:6px;background:var(--paper)}
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
       #stopSignNote {display:block;margin:3px 0 0 25px;font-size:12px;line-height:1.35;color:#475566}
+      #busJump {margin:6px 0 0 25px}
+      #busJump small {display:block;color:#475566;margin-bottom:6px;line-height:1.3}
+      #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
@@ -1138,9 +1141,9 @@
         #search:not(:focus)::-webkit-search-cancel-button {display:none}
         #level button {padding-inline:6px}
       }
-          #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
-      #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
-      #trainTip p {margin:3px 0 0;color:#4d5a5b}
+          :is(#trainTip,#treeTip) {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
+      :is(#trainTip,#treeTip) strong {display:block;font-size:13px;margin-bottom:3px}
+      :is(#trainTip,#treeTip) p {margin:3px 0 0;color:#4d5a5b}
       .storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
       .storeIcon{flex:none;display:block}
       #detail .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -1299,9 +1302,10 @@
     <canvas
       id="scene"
       tabindex="0"
-      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a building to inspect its sources."
+      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a tree or building to inspect its sources."
     ></canvas>
     <div id="crosshair" aria-hidden="true" hidden></div>
+    <div id="treeTip" role="status" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
     <p id="estimateNote" role="status" hidden><strong>Housing estimate using height and setbacks.</strong>
@@ -1390,7 +1394,14 @@
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
-              <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+              <div>
+                <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+                <div id="busJump" hidden>
+                  <small id="busStatus" role="status"></small>
+                  <button id="routeOne" type="button" title="View the nearest Route 1 bus with a fresh report">Find Route 1</button>
+                  <button id="nearestBus" type="button" title="View the nearest bus on any Cambridge route">Nearest bus</button>
+                </div>
+              </div>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>

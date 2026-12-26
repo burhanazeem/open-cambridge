@@ -1,3 +1,5 @@
+import blade from "../evidence/records/avenue-mcdonough-sign.json" with { type: "json" };
+import relief from "../evidence/records/avenue-mcdonough-parapet.json" with { type: "json" };
 // Link to the source in its own context. No photograph bytes in the viewer.
 import grid from "../evidence/records/avenue-675-window-grid.json" with { type: "json" };
 import corner from "../evidence/records/avenue-675-mass-ave.json" with { type: "json" };
@@ -102,6 +104,7 @@ const details = {
     ["Tower clock · 2007", clock],
   ],
   4990: [["YMCA · 2017", ymca]],
+  5168: [["Parapet · 2023 awards", relief, 106], ["Bottled Liquors · 2023 awards", blade, 107]],
   5325: [["Wall panels · 2010", panels]],
   5541: [["Window bands · 2022", ribbons]],
   5929: [["Glazing · 2020", glazing]],

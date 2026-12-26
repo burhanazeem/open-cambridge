@@ -70,6 +70,7 @@ import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
+import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import { generateTrees, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
@@ -78,7 +79,7 @@ import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { walkTrains } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
-import { walkBuses } from "./walk-buses.js";
+import { walkBuses, stopStatus } from "./walk-buses.js";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
 import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
@@ -217,15 +218,25 @@ function showTrainCard(info, x, y) {
   const layer = info?.bus ? buses : trains;
   transitTip = info && { layer, retrieved: layer.retrieved, vehicle: info.vehicle };
   if (!info) return void (tip.hidden = true);
-  if (info.bus) return showCard(busCard(info.route, info.vehicle), x, y);
+  if (info.bus) {
+    const {vehicle} = info;
+    const card = busCard(info.route, {...vehicle, status: null});
+    const status = stopStatus(vehicle.status, buses.stops.get(vehicle.stop));
+    if (status) card.lines.splice(1, 0, status);
+    return showCard(card, x, y);
+  }
   const route = trains.data.routes.find((r) => r.id === info.route);
   const card = trainCard({ fleet: trains.fleet, vehicle: info.vehicle, routeName: route?.name || info.route, car: info,
     where: info.depth != null ? "Underground, about " + Math.round(info.depth) + " ft down"
       : info.height != null ? "Elevated, about " + Math.round(info.height) + " ft up" : "" });
   showCard(card, x, y);
 }
-function showCard(card, x, y) {
-  const tip = $("trainTip");
+function hideTreeCard() { $("treeTip").hidden = true; }
+function showTreeCard(card, x, y) {
+  showTrainCard(null);
+  showCard(card, x, y, $("treeTip"));
+}
+function showCard(card, x, y, tip = $("trainTip")) {
   tip.replaceChildren();
   const title = document.createElement("strong");
   title.textContent = card.title;
@@ -323,15 +334,60 @@ async function showShops(on) {
 }
 let trainRequest = 0, trainFailure = false;
 let busRequest = 0, busFailure = false;
+function busStatus() {
+  const ready = buses?.visible && buses.retrieved && !buses.error;
+  const text = buses?.error ? "MBTA unavailable · Retrying" : !ready ? "Checking the MBTA…" :
+    buses.count + (buses.count === 1 ? " bus" : " buses") + " within half a mile";
+  if ($("busStatus").textContent !== text) $("busStatus").textContent = text;
+  for (const id of ["routeOne", "nearestBus"]) if ($(id).disabled === !!ready) $(id).disabled = !ready;
+}
+
+async function visitBus(routeId) {
+  const here = at(), report = buses?.nearestReport(here.x, here.y, routeId);
+  if (!report) {
+    const text = routeId ? "No recent Route 1 report nearby." : "No recent bus reports nearby.";
+    $("busStatus").textContent = text;
+    $("placeSettings").open = false;
+    notice(text, 3200);
+    return;
+  }
+  $("placeSettings").open = false;
+  if (utilities.mode) setUnderground("");
+  changeView(false);
+  const { at: [x,y], heading, vehicle, route } = report;
+  const dx = Math.sin(heading), dy = Math.cos(heading);
+  // Try the curb side a short distance ahead of the bus. At a corner
+  // retreat to the road if a building would block the line of sight.
+  let eye;
+  const offsets = innerWidth < 650
+    ? [[49,14], [49,10], [48,-14], [42,6], [38,0]]
+    : [[37,19], [39,13], [37,-14], [34,6], [30,0]];
+  for (const [advance, side] of offsets) {
+    const e = x + advance*dx + side*dy, n = y + advance*dy - side*dx;
+    if ([.35,.65,.85,1].some(t => walls.inside(x+(e-x)*t,y+(n-y)*t))) continue;
+    eye = [e,n];
+    break;
+  }
+  if (!eye) { notice("No clear street view near this report.", 2700); return; }
+  const [e,n] = eye;
+  const target = { focus: [x,y], yaw: ang(x+6*dx-e,y+6*dy-n), tilt: .026 };
+  await goPoint(e,n,"",null,false,target);
+  if (focusB !== target.focus || !buses.visible) return;
+  history.replaceState(null, "", viewLink("point=" + Math.round(e) + "," + Math.round(n), state));
+  notice("Route " + (route?.name || vehicle.route) + " · MBTA report · Select bus for details", 3300);
+}
+
 async function showBuses(on) {
   const request = ++busRequest;
+  $("busJump").hidden = !on;
+  if (on) busStatus();
   dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
   if (on) url.searchParams.set("buses", "1");
   else url.searchParams.delete("buses");
   history.replaceState(null, "", url);
   if (on) {
-    busesLoading ??= walkBuses(city, nav, terrain);
+    busesLoading ??= walkBuses(city, nav, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
     try {
       const loaded = await busesLoading;
       if (request !== busRequest || !$("buses").checked) return;
@@ -379,7 +435,7 @@ async function showTrains(on) {
   else url.searchParams.delete("trains");
   history.replaceState(null, "", url);
   if (on) {
-    trainsLoading ??= walkTrains(city, water, terrain);
+    trainsLoading ??= walkTrains(city, water, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
     try {
       const loaded = await trainsLoading;
       if (request !== trainRequest || !$("trains").checked) return;
@@ -491,6 +547,7 @@ const requestBuildings = geometryJobs(
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
+let inventory, treeRecords;
 function blockTrees(x, y, along, local) {
   const ordered = [];
   const tree = (...point) => ordered.push(point);
@@ -501,7 +558,7 @@ function blockTrees(x, y, along, local) {
   const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
   points.sort((a, b) => distance(a) - distance(b));
   const detailed = points.slice(0, maxTrees);
-  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11, false, ...(treeRecords.get(p) || []));
   // Keep the next blocks shaded. The far crowns share the same three
   // batches, colors and tree inventory as the full branch geometry.
   if (along) {
@@ -512,7 +569,7 @@ function blockTrees(x, y, along, local) {
       distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
     farTrees.sort((a, b) => distance(a) - distance(b));
     for (const p of farTrees.slice(0, compact ? 70 : 175))
-      tree(p[0]/10, -p[1]/10, p[2] || 11, true);
+      tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...(treeRecords.get(p) || []));
   }
   return ordered;
 }
@@ -747,6 +804,7 @@ async function buildBlock(seq, x, y, force) {
   $("stopSigns").disabled = !illustratedStreet;
   $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
+  hideTreeCard();
   trees = t;
   trees.visible = !state.roof;
   ids = pilot;
@@ -1795,6 +1853,7 @@ function frame() {
     const s = at(), n = buses.update(s.x, s.y);
     if (buses.error && !busFailure) notice("Live buses unavailable. Retrying automatically.");
     busFailure = !!buses.error;
+    if ($("placeSettings").open) busStatus();
     expireTransitTip(buses, n);
     if (buses.changed) dirty = true;
   }
@@ -2370,7 +2429,15 @@ function pick(x, y) {
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   if(network.pick(ray))return;
   const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
-  for (let hit of ray.intersectObject(solids, true)) {
+  const walls = ray.intersectObject(solids, true);
+  if (!state.roof && !network.mode && !utilities.mode && inventory) {
+    const record = treeHit(ray, trees, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
+    if (record !== undefined) {
+      showTreeCard(treeCard(inventory, record), x, y);
+      return;
+    }
+  }
+  for (let hit of walls) {
     if (hit.distance > wall) return;
     const d = hit.object.userData,
       b = d.bldgID
@@ -2643,6 +2710,9 @@ function controls(locate) {
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
+  document.addEventListener("pointerdown", hideTreeCard, true);
+  document.addEventListener("keydown", hideTreeCard);
+  canvas.addEventListener("wheel", hideTreeCard);
   canvas.onpointerdown = (e) => {
     if (captured()) {
       if (e.button === 0) {
@@ -2667,7 +2737,7 @@ function controls(locate) {
   let hoverWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
-      if (!utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
+      if ($("treeTip").hidden && !utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
         hoverWait = performance.now();
         showTrainCard(vehicleAt(e.clientX, e.clientY), e.clientX, e.clientY);
       }
@@ -2929,6 +2999,8 @@ function controls(locate) {
     xrayGround(e.target.checked && $("trains").checked);
     dirty = true;
   };
+  $("routeOne").onclick = () => visitBus("1").catch(error);
+  $("nearestBus").onclick = () => visitBus(null).catch(error);
   $("buses").onchange = (e) =>
     showBuses(e.target.checked).catch((err) => {
       console.error(err);
@@ -3171,11 +3243,13 @@ async function start() {
     return null;
   });
   let cityData;
-  [cityData, sidewalkData, paintData] = await Promise.all([
+  [cityData, sidewalkData, inventory, paintData] = await Promise.all([
     readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
+    supplement("walk/tree-inventory.json.gz?v=@@TREE_INVENTORY@@"),
     supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
   ]);
   ({ P, B, water, streets } = cityData);
+  treeRecords = treeIndex(streets.trees, inventory);
   const measured = await elevation;
   if (measured) {
     try {

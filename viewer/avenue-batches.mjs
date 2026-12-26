@@ -50,11 +50,32 @@ function tint(value) {
   return "#" + value.toString(16).padStart(6, "0");
 }
 
-function signFace(ctx, idx, text, bg, fg, ratio) {
+function signFace(ctx, idx, text, bg, fg, ratio, oval) {
   const X = (idx % 4) * 512,
     Y = (idx >> 2) * 96;
   ctx.save();
   ctx.translate(X, Y);
+  if (oval) {
+    // A painted hanging oval or a paper decal on the bookshop glass.
+    // Leave the corners transparent so the same small sign sheet suffices.
+    ctx.fillStyle = tint(bg);
+    ctx.strokeStyle = tint(fg);
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(256, 48, 248, 44, 0, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = tint(fg);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const lines = text.split("\n");
+    ctx.font = lines.length > 1 ? "bold 27px Georgia" : "bold 38px Georgia";
+    ctx.translate(256, 48);
+    ctx.scale(3.7 / ratio, 1);
+    for (const [i, line] of lines.entries()) ctx.fillText(line, 0, (i - (lines.length - 1) / 2) * 29, 107 * ratio);
+    ctx.restore();
+    return;
+  }
   if (bg !== null) {
     ctx.fillStyle = tint(bg);
     ctx.fillRect(0, 0, 512, 96);
@@ -132,8 +153,8 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
       const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
       panel(panes, x, y, z, w, h, [w, h, id, kind], turn);
     }
-    function sign(x, y, z, w, h, text, bg, fg, turn = 0) {
-      const key = text + "/" + bg + "/" + fg;
+    function sign(x, y, z, w, h, text, bg, fg, turn = 0, oval = false) {
+      const key = text + "/" + bg + "/" + fg + "/" + oval;
       if (!labels.has(key)) {
         if (labels.size >= 64) return;
         if (!canvas) {
@@ -142,7 +163,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
           canvas.height = 1536;
           ctx = canvas.getContext("2d");
         }
-        signFace(ctx, labels.size, text, bg, fg, w / h);
+        signFace(ctx, labels.size, text, bg, fg, w / h, oval);
         labels.set(key, labels.size);
       }
       const i = labels.get(key),
