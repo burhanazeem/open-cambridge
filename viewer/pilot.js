@@ -20,8 +20,12 @@ function noise(c,w,h,amt){
 }
 function fill(c,col,x,y,w,h){c.fillStyle=col;c.fillRect(x,y,w,h)}
 const gray=v=>'rgb('+[v,v,v]+')';
-function materials(){
- let out={},make=(key,w,h,map)=>out[key]={mat:new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide}),w,h};
+// Five fixed maps use the same seed on every block. House numbers and
+// reflection uniforms still belong to the individual block.
+let finishes;
+function paintFinishes(){
+ seed=7809;
+ const out=[],make=(key,w,h,map)=>out.push({key,w,h,map});
  make('solid',1,1,null);
  make('boards',9,8,tile(512,512,(c,w,h)=>{
   for(let i=0;i<h;i+=32){
@@ -85,8 +89,13 @@ export function addPilot(scene,x,y,radius=450,finishGlass){
    return Math.hypot(x-b.at[0],y+b.at[1])<=radius+extent;
  });
  if(!selected.length)return drawn;
- seed=7809;
- const mats=materials(),bins=new Map();
+ const paints=typeof document==='undefined'?paintFinishes():(finishes??=paintFinishes());
+ const mats={},bins=new Map();
+ for(const {key,w,h,map} of paints){
+   const mat=new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide});
+   mat.userData.sharedMap=true;
+   mats[key]={mat,w,h};
+ }
  finishGlass?.(mats.glass.mat);
  let ox=0,oz=0,a=0,cs=1,sn=0;
  function origin(x=0,z=0,ang=0){ox=x;oz=z;a=ang;cs=cos(a);sn=sin(a)}
