@@ -1,0 +1,11 @@
+{
+  "place": "290 Binney St, Cambridge, MA (cambridge-2026-12-23, row 17973, building 591-3, address ID 32824, primary parcel F_767676_2958560 on lot 30-45, also overlaps 30-51)",
+  "period": "Development program attached to the October 28, 2025 decision, filed January 27, 2026",
+  "claim": "The Phase 3 entry for Commercial Building C at 290 Binney Street lists a planned height of 250 feet and up to 17 floors.",
+  "source": "https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp315/amend3/sp315_decision_20260127.pdf#page=18",
+  "credit": "City of Cambridge Planning Board, case 315 Amendment 3, Notice of Decision",
+  "source_date": "2026-01-27",
+  "locator": "Appendix B, Development Summary, Table 1B, Phase 3, Commercial Building C, 290 Binney St column, Height (Feet) and Floors rows. The cover lists decision and filing dates.",
+  "checked": "2026-12-26",
+  "limits": "The amendment concerns Phase 4. Its summary includes Phase 3 for context and supplies no as-built survey or equipment elevations. See binney-290-stories.json for the later in-service count."
+}

@@ -1,6 +1,7 @@
 // An illustrative entry occupies one repeated window bay. Input faces and the
 // City's geometry stay untouched. East and north are local US survey feet.
 import * as T from "three";
+import { pointIndex } from "./point-index.mjs";
 import { shadeArchitecture } from "./architecture.js";
 
 const finish = shadeArchitecture(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
@@ -21,13 +22,33 @@ function inside(r, x, y) {
 }
 
 const norm = (s) => s?.toLowerCase().replace(/[^a-z0-9]/g, "");
+// The snapshot's street paths are immutable. Expand once by the search
+// distance so an address needs one bucket, with original tie order intact.
+const pathIndexes = new WeakMap();
+const reach = 145;
+function candidates(paths, x, y) {
+  if (paths.length < 64) return paths;
+  if (!pathIndexes.has(paths)) {
+    const index = pointIndex(256);
+    for (const line of paths) {
+      if (!line.box) {
+        pathIndexes.set(paths, null);
+        return paths;
+      }
+      const [w, s, e, n] = line.box;
+      index.add(w - reach, s - reach, e + reach, n + reach, line);
+    }
+    pathIndexes.set(paths, index);
+  }
+  return pathIndexes.get(paths)?.at(x, y) ?? paths;
+}
 function frontage(streets, x, y, address) {
   const name = norm(address?.replace(/^\d+[A-Za-z]?(?:-\d+[A-Za-z]?)?\s+/, ""));
   let best = Infinity,
     road;
-  for (const line of streets.paths) {
+  for (const line of candidates(streets.paths, x, y)) {
     const box = line.box;
-    if (box && (box[2] < x - 145 || box[0] > x + 145 || box[3] < y - 145 || box[1] > y + 145)) continue;
+    if (box && (box[2] < x - reach || box[0] > x + reach || box[3] < y - reach || box[1] > y + reach)) continue;
     const a = line[1],
       penalty = name && norm(line[0]) !== name ? 38 : 0;
     for (let i = 2; i < a.length; i += 2) {
@@ -41,7 +62,7 @@ function frontage(streets, x, y, address) {
       const X = u + dx * t,
         Y = v + dy * t,
         d = Math.hypot(X, Y);
-      if (d > 145 || d < 9 || d + penalty >= best) continue;
+      if (d > reach || d < 9 || d + penalty >= best) continue;
       best = d + penalty;
       road = { dx: X / d, dy: Y / d, d, named: !!name && !penalty };
     }
@@ -51,8 +72,8 @@ function frontage(streets, x, y, address) {
 
 // Clip the projected triangles against the whole surround. A bounding box
 // alone can span a gap between two wings, a raised floor or a roof slope.
-function backed(triangles, center, width, top) {
-  const target = width * (top - 0.46);
+function backed(triangles, center, width, top, bottom = 0.46) {
+  const target = width * (top - bottom);
   let area = 0;
   for (const [pts, s] of triangles) {
     let poly = pts.map((p, i) => [s[i] - center, p[2]]);
@@ -60,7 +81,7 @@ function backed(triangles, center, width, top) {
       [0, 1, width / 2],
       [0, -1, width / 2],
       [1, 1, top],
-      [1, -1, -0.46],
+      [1, -1, -bottom],
     ]) {
       const out = [];
       for (let i = 0; i < poly.length; i++) {
@@ -402,16 +423,20 @@ export function planEntry({
     ring = b[3][0][0];
   const height = b[6]?.[4] || b[1];
   const limit = features ? 125 : 103;
+  const larger = b.homeDetail && b.detailed && features &&
+    (features.steps?.length || features.porches?.length);
   if (
-    !(height >= 10 && height <= (features ? 60 : 52)) ||
-    Math.max(e - w, n - s) > limit ||
+    !(height >= 10 && height <= (larger ? 98 : features ? 60 : 52)) ||
+    Math.max(e - w, n - s) > (larger ? 190 : limit) ||
     Math.min(e - w, n - s) < 12
   )
     return;
   let area = 0;
   for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2)
     area += ring[j] * ring[i + 1] - ring[j + 1] * ring[i];
-  if (Math.abs(area) / 200 > (features ? 4400 : 3100) || Math.abs(area) / 200 < 250) return;
+  const sqft = Math.abs(area) / 200;
+  if (sqft > (larger ? 14000 : features ? 4400 : 3100) || sqft < 250) return;
+  const requireGuide = height > 60 || Math.max(e-w,n-s) > limit || sqft > 4400;
   const road = frontage(streets, x, y, b.address);
   if (!road) return;
   const regs = new Map();
@@ -480,6 +505,7 @@ export function planEntry({
       if (front < -4 || road.d - front < 5.5) continue;
       const opt = { ...wall, X, Y, center, width, top };
       const evidence = matchEvidence(opt, features);
+      if (requireGuide && !opt.step && opt.porch?.kind !== "porches") continue;
       if (evidence === 0 && (Math.abs(facing) < 0.73 || front < 3)) continue;
       if (front < 1.0 && evidence < 13) continue;
       const address = target === null ? -0.43 * Math.abs(side) : 26 - 3.4 * Math.abs(side - target);

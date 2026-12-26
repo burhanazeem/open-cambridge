@@ -1,0 +1,11 @@
+{
+  "place": "585 Kendall St, Cambridge, MA (cambridge-2026-12-23, row 17977, building 620-4, address ID 32506, primary parcel F_768990_2957973 on lot 14-67, also overlaps 14-68)",
+  "period": "Project described on the undated property page checked in December 2026",
+  "claim": "BioMed Realty describes 585 Kendall Street as a 250-foot, 16-story building with three curved tiers and arts and cultural spaces on floors one through three.",
+  "source": "https://www.biomedrealty.com/properties/585-kendall",
+  "credit": "BioMed Realty, 585 Kendall property profile",
+  "source_date": "unknown",
+  "locator": "Address below the 585 Kendall heading and both paragraphs under Lab and Office Building with Expansive Arts and Culture.",
+  "checked": "2026-12-26",
+  "limits": "The profile gives no elevation datum, tier dimensions or completion date. The snapshot parcel label is 315 Kendall St. In data/addresses.csv, 585 Kendall St and 330 Third St (address ID 32493) share building 620-4 and lot 14-67."
+}

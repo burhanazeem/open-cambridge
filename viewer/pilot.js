@@ -150,6 +150,7 @@ export function mountPilot(scene,batches,finishGlass,anisotropy=4){
    mesh.receiveShadow=true;
    mesh.castShadow=key!=='glass'&&!key.startsWith('number');
    mesh.userData.bldgID=id;mesh.userData.pilotGlass=key==='glass';
+   if(key==='shingle')mesh.userData.pilotRoof=true;
    mesh.name='Pilot '+id;
    scene.add(mesh);
    drawn.add(id)
