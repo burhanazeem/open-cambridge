@@ -1,3 +1,7 @@
+import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
+import { parkwayTraffic } from "./parkway-traffic.mjs";
+import { streetsideLife } from "./streetside-life.mjs";
+import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
@@ -26,6 +30,7 @@ import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
@@ -59,7 +64,7 @@ import { staleReport, trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
-import { furnishPlaza, nearSquare, pavePlaza } from "./walk-car-free.js";
+import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
 import { walkStorefronts } from "./walk-storefronts.js";
 import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
@@ -83,6 +88,10 @@ const city = new T.Scene(),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
 let avenue, river, riverStreets, bankRows;
+let contact, life, traffic;
+let streetMotion = false, streetTime = 0, streetWait = 0;
+const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let renderer,
   lighting,
   liveLook,
@@ -121,6 +130,7 @@ let state = {
   ...walkSettings(new URLSearchParams(location.search), location.hash),
   auto: false,
   showBars: true,
+  envelope: "",
 };
 let bike = createBikeState(),
   bikeMouseYaw = 0,
@@ -285,6 +295,7 @@ let trainRequest = 0, trainFailure = false;
 let busRequest = 0, busFailure = false;
 async function showBuses(on) {
   const request = ++busRequest;
+  dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
   if (on) url.searchParams.set("buses", "1");
   else url.searchParams.delete("buses");
@@ -313,6 +324,7 @@ async function showBuses(on) {
 // Where to stand to look down the Brattle Street block from the Mass Ave end.
 const brattleEnd = () => ({ id: "brattle", title: "Brattle Street", position: nav.nearest(-2056, -1670, { dx: -1, dy: -0.24 }), look: [-2012, -1662, -1.81, 0.02] });
 async function showSquare(view, move = false) {
+  if (move && state.plain) return;
   const request = ++squareRequest, on = view !== "today";
   const url = new URL(location.href);
   if (on) url.searchParams.set("square", view);
@@ -327,7 +339,7 @@ async function showSquare(view, move = false) {
   if (request !== squareRequest) return;
   square = next;
   // From the plaza the block is around the corner, so picking it walks you there.
-  if (view === "brattle" && move && !state.roof && Math.hypot(at().x + 2160, at().y + 1695) > 140) return goPlace(brattleEnd(), true);
+  if (view === "brattle" && move && !state.plain && !state.roof && Math.hypot(at().x + 2160, at().y + 1695) > 140) return goPlace(brattleEnd(), true);
   await loadBlock(true);
 }
 async function showTrains(on) {
@@ -363,6 +375,7 @@ async function showTrains(on) {
 function setup() {
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
+  contact = streetContact(renderer);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -476,11 +489,15 @@ async function buildBlock(seq, x, y, force) {
   const g = new T.Group(),
     h = new T.Group(),
     t = new T.Group();
-  const group = B.filter((b) => near(b.box, x, y, 760));
+  // Exclude the lot before dispatching shells or selecting the illustrated
+  // facades. The Avenue skyline and Memorial's linked wings can also draw
+  // buildings outside the local block.
+  const keep = (b) => cleared < 0 || b[5][0]?.[0] !== cleared;
+  const group = B.filter((b) => near(b.box, x, y, 760) && keep(b));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
-  const nextMats = detail ? surfaces.mats : mats;
   const along = !state.plain && state.avenue && onAvenue(streets, x, y);
+  const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront : surfaces.mats;
   if (bank) riverStreets ??= localStreets(streets);
   const local = bank ? riverStreets : streets;
   const harvard = !state.plain && nearHarvard(x, y);
@@ -493,7 +510,10 @@ async function buildBlock(seq, x, y, force) {
   // if a building ID no longer identifies one and only one footprint.
   const studies = along ? group.filter(studyFor) : [];
   const omit = along ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
-  const sites = state.plain ? [] : selectPilot(x, y, 485, omit);
+  const sites = state.plain ? [] : selectPilot(x, y, 485, omit).filter(({ id }) => {
+    const b = byId.get(id);
+    return !b || keep(b);
+  });
   let buildings;
   if (!force && !state.plain) {
     const ids = new Set(sites.map((site) => site.id));
@@ -502,8 +522,8 @@ async function buildBlock(seq, x, y, force) {
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank, harvard ? twinGlobe : undefined);
-  const plaza = square && nearSquare(x, y, 1700) ? square : null;
+  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined);
+  const plaza = visiblePlaza(square, state.plain, x, y);
   // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
   const finished = !!plaza?.service_lanes;
   if (harvard) {
@@ -540,14 +560,16 @@ async function buildBlock(seq, x, y, force) {
   const ordinary = addLandmarks(h, group, state.plain);
   // Reserve named Avenue facades before houses() draws them. The Avenue's
   // affected map is populated during that draw, too late to decide ownership.
-  const nextBankRows = records ? illustrateBank(h, ordinary, byRow, records, pilot, new Set(studies.map(b => b[4]))) : null;
+  const reserved = new Set(studies.map(b => b[4]));
+  if (records && cleared >= 0) for (const b of B) if (!keep(b)) reserved.add(b[4]);
+  const nextBankRows = records ? illustrateBank(h, ordinary, byRow, records, pilot, reserved) : null;
   // Killian Court can span the edge of the loaded block. Keep its far wings
   // out of the Avenue's background wall batch as well.
   const loaded = along && nextBankRows ? new Set(group) : null;
   if (loaded) for (const row of nextBankRows) loaded.add(byRow.get(row));
   const street = along
     ? avenueLayer({
-        all: B, near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
+        all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail, square: harvard,
       })
     : null;
@@ -579,6 +601,11 @@ async function buildBlock(seq, x, y, force) {
       for (const [east, north] of furnishPlaza(h, plaza, group)) added.tree(east, -north, 9);
       added.finish();
     }
+    if (along) {
+      canopyLight(t);
+      g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
+      if (g.userData.leaves) g.add(g.userData.leaves);
+    }
     lighting.tintTrees(t);
     if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
@@ -589,6 +616,7 @@ async function buildBlock(seq, x, y, force) {
   // worker job. A newer camera can supersede this block while it waits.
   if (bank) river ??= riverPark(city, true);
   if (river) river.visible = bank;
+  lighting.corridor(bank || along);
   bankRows = nextBankRows;
   avenue = street;
   transparentStreet(ground,null);
@@ -769,6 +797,138 @@ function parcelOverlay() {
   }
   if(mark)mark.visible = state.roof;
 }
+// "allowed" remains the URL key for existing links. Only the opaque estimate
+// hides mapped buildings, and only when a shape exists for this parcel.
+let envelopes, envelopesLoading, envelope, envelopeHeight, envelopeShown = "", cleared = -1;
+function setEnvelopeMode(mode) {
+  state.envelope = mode;
+  const url = new URL(location.href);
+  if (mode) url.searchParams.set("envelope", mode);
+  else url.searchParams.delete("envelope");
+  if (url.href !== location.href) history.replaceState(null, "", url);
+}
+function frameEnvelope(p) {
+  const [left, south, right, north] = p.box;
+  focusB = [(left + right) / 2, (south + north) / 2];
+  state.range = clamp(Math.max(right - left, north - south) * 2, 240, 480);
+  state.angle = 38 * rad;
+}
+// Aim at the space between the estimate note and the card, which moves
+// below the drawing on a phone. Keep pointer picking in the same projection.
+function fitEnvelope() {
+  if (!envelope || !state.roof) {
+    if (cam.view?.enabled) cam.clearViewOffset();
+    return;
+  }
+  if (cam.view?.enabled && cam.view.width === innerWidth && cam.view.height === innerHeight) return;
+  const card = $("detail").getBoundingClientRect();
+  const left = card.width < innerWidth / 2 ? card.right : 0;
+  const top = $("estimateNote").getBoundingClientRect().bottom;
+  const bottom = left ? $("nav").getBoundingClientRect().top : card.top;
+  cam.setViewOffset(innerWidth, innerHeight, -left / 2, (innerHeight - top - bottom) / 2, innerWidth, innerHeight);
+  const room = Math.max(100, Math.min(innerWidth - left, bottom - top));
+  const [w, s, e, n] = P[selected].box;
+  const span = Math.max(e - w, n - s, envelopeHeight);
+  const fit = span * innerHeight / (1.65 * room * Math.tan(cam.fov * rad / 2));
+  state.range = clamp(Math.max(Math.min(Math.max(e - w, n - s) * 2, 480), fit), 240, 950);
+}
+function envelopeOverlay(loc = "") {
+  const key = loc && loc + state.envelope;
+  if (key === envelopeShown) return;
+  dispose(envelope);
+  if (cam.view?.enabled && !(loc && envelopeShown.startsWith(loc))) cam.clearViewOffset();
+  envelope = null;
+  envelopeShown = "";
+  $("estimateNote").hidden = true;
+  dirty = true;
+  if (!loc) return;
+  envelope = envelopeMesh(envelopes.lots[loc][0], state.envelope === "compare");
+  envelopeHeight = new T.Box3().setFromObject(envelope).max.y;
+  city.add(envelope);
+  envelopeShown = key;
+  $("estimateNote").hidden = false;
+}
+async function clearLot(next = -1) {
+  if (next === cleared) return;
+  cleared = next;
+  await loadBlock(true);
+}
+// A jump already requests a new block. Reset the lot without starting a second rebuild.
+function leaveLot() {
+  envelopeOverlay();
+  cleared = -1;
+  setEnvelopeMode("");
+}
+async function showEnvelope() {
+  const el = $("envelope"), p = P[selected], mode = state.envelope;
+  if (!el || !p) {
+    setEnvelopeMode("");
+    envelopeOverlay();
+    return clearLot();
+  }
+  const loc = p[2], id = encodeURIComponent(loc);
+  const linksToLot = '<div class="lotTools"><a href="lots/#' + id + '">Check this lot →</a></div>';
+  const start = '<button class="pine" data-envelope="allowed">Estimate what you could build</button>';
+  const button = (key, label) => '<button data-envelope="' + key + '"' + (key ? ' aria-pressed="' +
+    (mode === key) + '"' + (mode === key ? ' class="on"' : "") : "") + ">" + label + "</button>";
+  const render = (html) => {
+    el.innerHTML = html;
+    for (const b of el.querySelectorAll("button")) b.onclick = () => chooseEnvelope(b.dataset.envelope).catch(error);
+  };
+  if (!mode) {
+    envelopeOverlay();
+    render(start + linksToLot);
+    return clearLot();
+  }
+  let drawn;
+  try {
+    if (!envelopes) {
+      render('<div class="envelopeModes"><span role="status">Loading estimate…</span>' + button("", "Hide") + '</div>' + linksToLot);
+      envelopesLoading ??= dataFile("walk/envelopes.json.gz?v=@@ENVELOPES@@");
+      const data = await envelopesLoading;
+      if (!data?.lots || !data.rules) throw Error("Invalid zoning data");
+      envelopes = data;
+      if (!el.isConnected || $("detail").hidden || state.envelope !== mode) return;
+    }
+    const notes = envelopeNotes(envelopes, loc, chosen?.[1] || 0);
+    const { sections, links } = envelopeSources(envelopes, loc);
+    drawn = notes.drawn;
+    envelopeOverlay(drawn ? loc : "");
+    const key = '<p class="envelopeKey"><i></i>Base estimate' + (notes.conditional ? '<i></i>Conditional' : "") + '</p>';
+    render('<div class="envelopeModes" role="group" aria-label="Housing estimate">' +
+      (drawn ? button("allowed", "Est. shape") + button("compare", "Compare") : '<span>No shape drawn</span>') +
+      button("", "Hide") + "</div>" + (drawn ? key : "") + linksToLot +
+      notes.lines.map((line) => "<p>" + clean(line) + "</p>").join("") +
+      (links.length ? "<small>City maps and ordinances through " + clean(envelopes.through) + ". § " +
+        clean(sections.join(", ")) + " · " + links.map(([name, url]) => '<a href="' + clean(url) +
+        '" target="_blank" rel="noopener">' + clean(name) + " ↗</a>").join(" ") +
+        ' <a href="https://github.com/burhanazeem/open-cambridge/blob/main/ZONING.md" target="_blank" rel="noopener">Method ↗</a></small>' : ""));
+  } catch (e) {
+    envelopesLoading = null;
+    if (!el.isConnected || $("detail").hidden || state.envelope !== mode) return;
+    console.warn("Zoning estimate unavailable", e);
+    envelopes = null;
+    envelopeOverlay();
+    setEnvelopeMode("");
+    render('<p role="alert">The estimate could not load.</p>' + button(mode, "Try again") + linksToLot);
+    return clearLot();
+  }
+  return clearLot(drawn && mode === "allowed" ? selected : -1);
+}
+async function chooseEnvelope(mode) {
+  const i = selected;
+  if (mode && !state.envelope) {
+    frameEnvelope(P[i]);
+    changeView(true);
+  }
+  setEnvelopeMode(mode);
+  updateLink();
+  await showEnvelope();
+  if (selected === i && !$("detail").hidden && (!state.envelope || mode === state.envelope)) {
+    const el = $("envelope");
+    (el?.querySelector("[aria-pressed=true]") || el?.querySelector("button"))?.focus({ preventScroll: true });
+  }
+}
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
 const riverRide = {id:"memorial", title:"Memorial Drive", hint:"Ride & race"};
@@ -779,6 +939,9 @@ function launchRide() {
   setWalk(false);
   held.clear();
   pauseRide();
+  // Release the parent view's multisampled buffers while the embedded
+  // ride owns a second WebGL renderer. draw() recreates them on return.
+  contact.dispose();
   const ride = document.createElement("iframe");
   ride.title = "Memorial Drive";
   const embedded = $("memorialPage");
@@ -807,7 +970,7 @@ function launchRide() {
 let pendingVisit; // Only the latest Back/Forward destination matters during a place load.
 const placeHash=p=>"#place="+placeKey(p);
 function syncPlaces(s){
-  $("squareBar").hidden=!!localView||!nearSquare(s.x,s.y);
+  $("squareBar").hidden = state.plain || !!localView || !nearSquare(s.x, s.y);
   const p=localView?.place;
   let next=p||nearbyPlace(s);
   if(next?.id==="river" && !onBlock(s.x,s.y)) next=null;
@@ -1003,6 +1166,7 @@ async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
   }
   showMode();
   if(!initial&&location.hash!==hash) history.pushState(null,"",hash);
+  leaveLot();
   try{
     await loadBlock(true);
     if (pendingVisit) return;
@@ -1068,20 +1232,22 @@ function draw() {
   if (utilities.mode&&!utilities.valid(at())) setUnderground("");
   const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
+  fitEnvelope();
   if (shops) shops.visible = $("shops").checked && !state.roof;
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
   if (state.roof) {
     const pivot = focusB || [s.x, s.y],
+      height = envelope ? envelopeHeight / 2 : 15,
       hor = state.range * Math.cos(state.angle);
     cam.up.set(0, 1, 0);
     cam.position.set(
       pivot[0] - dx * hor,
-      state.range * Math.sin(state.angle) + 15,
+      state.range * Math.sin(state.angle) + height,
       -pivot[1] + dy * hor,
     );
-    cam.lookAt(pivot[0], 15, -pivot[1]);
+    cam.lookAt(pivot[0], height, -pivot[1]);
   } else {
     const riding = bikeActive();
     const eyeY = riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT;
@@ -1101,6 +1267,14 @@ function draw() {
     if (avenue.skyline) avenue.skyline.visible = !state.roof;
   }
   const longView = (avenue || river?.visible) && !state.roof;
+  if (river?.visible) {
+    river.userData.autumn.value = state.light === "autumn";
+    // The same clock holds the water still during reduced-motion redraws.
+    riverStreets.riverWater().uniforms.time.value = streetTime;
+  }
+  const leaves = ground.userData.leaves;
+  if (leaves) leaves.visible = !!avenue && !state.roof && state.light === "autumn" &&
+    !state.plain && !utilities.mode && !network.mode;
   if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
     city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00056;
   }
@@ -1115,6 +1289,19 @@ function draw() {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
+  streetMotion = !!longView && !state.plain && !utilities.mode && !network.mode &&
+    !(trains?.visible && trains.xray) && $("activity").checked;
+  if (streetMotion) {
+    const areas = { avenue: !!avenue, memorial: !!river?.visible };
+    life ??= streetsideLife(city, pocket.matches);
+    life.update(cam, streetTime, areas);
+    if (!$("buses").checked) {
+      traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
+      traffic.update(cam, streetTime, areas);
+    }
+  }
+  if (!streetMotion && life) life.group.visible = false;
+  if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
   const glow = wet || liveLook?.nightFactor > 0;
   const reflective = wet && !utilities.mode && !network.mode;
   if (evening && (!glow || evening.wet !== reflective)) {
@@ -1127,7 +1314,8 @@ function draw() {
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
-  else renderer.render(city, cam);
+  else contact.draw(city, cam, !state.roof && state.grade && !state.plain &&
+    (avenue || river?.visible) && !pocket.matches && !wet && state.light !== "live");
   disposeMaterials(previousMaterials);
   refreshHUD(s);
   dirty = false;
@@ -1394,6 +1582,16 @@ function frame() {
     expireTransitTip(buses, n);
     if (buses.changed) dirty = true;
   }
+  // Keep idle views cheap. Resume with the same stride when returning from
+  // a menu, a hidden tab or any of the analytical layers.
+  if (!localView && streetMotion && !document.hidden && !reducedMotion.matches) {
+    // An empty frustum must still advance until the next passer-by arrives.
+    const interval = life.active || traffic?.group.visible ? 1 / 18 : .4;
+    streetTime += dt;
+    streetWait += dt;
+    if (streetWait >= interval) dirty = true;
+    if (dirty) streetWait = 0;
+  }
   const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
   else {
@@ -1404,12 +1602,18 @@ function frame() {
 }
 function closeDetails() {
   $("detail").hidden = true;
-  if (!chosen) return;
+  if (!chosen && !state.envelope) return;
+  if (state.envelope) {
+    setEnvelopeMode("");
+    envelopeOverlay();
+    clearLot().catch(error);
+  }
   chosen = null;
   updateLink();
 }
 function updateLink() {
-  if (P[selected]) history.replaceState(null, "", lotLink(selected, P[selected][2], state, chosen, matched));
+  if (P[selected]) history.replaceState(null, "", lotLink(selected, P[selected][2], state, chosen, matched) +
+    (state.envelope && !state.roof ? "~street" : ""));
   else {
     const link = pointViewLink(location.hash, state);
     if (link) history.replaceState(null, "", link);
@@ -1539,6 +1743,7 @@ function showMode() {
   $("avenue").disabled = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
+  $("activity").disabled = state.plain;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -1564,6 +1769,7 @@ async function goPoint(x, y, address = "", building, riverbend = false) {
   $("results").replaceChildren();
   selected = -1;
   chosen = null;
+  leaveLot();
   const target = (focusB = [x, y]);
   approach(x, y, splitAddress(address).street);
   const s = at();
@@ -1599,6 +1805,8 @@ async function jump(i, initial = false, targetRow, address) {
   const p = P[i];
   selected = i;
   chosen = null;
+  envelopeOverlay();
+  cleared = -1;
   matched = targetRow || null;
   let x = p[3],
     y = p[4];
@@ -1661,6 +1869,7 @@ async function jump(i, initial = false, targetRow, address) {
     notice("Large site. The closest mapped street may be outside this view.");
   }
   if (initial && bikeActive() && !location.hash) turnToPath();
+  if (state.envelope) frameEnvelope(p);
   $("atlas").href = "Cambridge.html#" + p[2];
   showMode();
   if (!initial) updateLink();
@@ -1669,6 +1878,8 @@ async function jump(i, initial = false, targetRow, address) {
   trees.visible = !state.roof;
   if (!initial && dist <= 470)
     notice((address || p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
+  if (!p.main && (!initial || state.envelope)) describeLot(i);
+  else if (!initial && state.envelope) describe(target);
   dirty = true;
 }
 // Every selection gets its own destination node. A slow fetch for a previous
@@ -1764,6 +1975,7 @@ function describe(b) {
       ' in 3D →</a>' + (landmark.id === "668-32" ?
       ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
     '<div id="lotAddresses"></div>' +
+    (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
     (landmark ? line("Parcel address",site) : "") +
@@ -1846,8 +2058,39 @@ function describe(b) {
   $("detail").hidden = false;
   if (changedBuilding) $("detail").scrollTop = 0;
   if ($("walkEvidence")) reportEvidence($("walkEvidence"), b, p);
-  focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
+  if (p && state.envelope) {
+    if (changedBuilding) frameEnvelope(p);
+  } else focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
+  showEnvelope().catch(error);
   dirty = true;
+}
+// A lot with no primary building can still be selected from the ground.
+function describeLot(i) {
+  const p = P[i];
+  chosen = null;
+  selected = i;
+  setWalk(false);
+  $("parcel").innerHTML = "<h2>" + clean(p[0] || "Lot " + p[1]) + '</h2><div id="envelope"></div><dl><dt>Map–lot</dt><dd>' +
+    clean(p[1]) + "</dd><dt>Land area</dt><dd>" + (p[5] ? fmt(p[5]) + " ft²" : "Unknown") + "</dd><dt>Base districts</dt><dd>" +
+    clean(p[6] || "None") + '</dd></dl><p><small>No building is assigned to this lot in the map.</small></p><div id="refs"><a href="Cambridge.html#' +
+    p[2] + '">Parcel details →</a></div>';
+  $("detail").hidden = false;
+  $("detail").scrollTop = 0;
+  $("atlas").href = "Cambridge.html#" + p[2];
+  if (state.envelope) frameEnvelope(p);
+  else focusB = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2];
+  updateLink();
+  showEnvelope().catch(error);
+  dirty = true;
+}
+// Even-odd test, so a ring inside a polygon counts as a hole. Lots use tenths of a foot.
+function covers(p, x, y) {
+  let inside = false;
+  if (near(p.box, x / 10, y / 10, 0))
+    for (const r of p[8].flat())
+      for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2)
+        if (r[i + 1] > y !== r[j + 1] > y && x < ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) inside = !inside;
+  return inside;
 }
 function pick(x, y) {
   if(localView){
@@ -1857,7 +2100,9 @@ function pick(x, y) {
   if(utilities.pick(ray,x,y,cam))return;
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   if(network.pick(ray))return;
+  const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
   for (let hit of ray.intersectObject(solids, true)) {
+    if (hit.distance > wall) return;
     const d = hit.object.userData,
       b = d.bldgID
         ? byId.get(d.bldgID)
@@ -1867,6 +2112,10 @@ function pick(x, y) {
       return;
     }
   }
+  if (wall !== undefined) return;
+  const ground = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0)), new T.Vector3());
+  const lot = state.roof && ground ? P.findIndex((p) => covers(p, ground.x * 10, -ground.z * 10)) : -1;
+  if (lot >= 0) return P[lot].main ? describe(P[lot].main) : describeLot(lot);
   closeDetails();
 }
 function controls(locate) {
@@ -2163,7 +2412,7 @@ function controls(locate) {
     (e) => {
       e.preventDefault();
       setWalk(false);
-      if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, 480);
+      if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, envelope ? 950 : 480);
       else {
         const feet = clamp(-e.deltaY * 0.065, -24, 24);
         roam(bearing(new Set(["w"]), state.yaw), feet);
@@ -2327,7 +2576,7 @@ function controls(locate) {
     showMode();
     setWalk(false);
     await loadBlock(true);
-    if (chosen && (landmarkFor(chosen) || isFoundry(chosen))) describe(chosen);
+    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen))) describe(chosen);
     trees.visible = !state.roof;
   }
   for (const name of ["textures", "grade"]) {
@@ -2438,6 +2687,7 @@ function controls(locate) {
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };
+  $("activity").onchange = () => { dirty = true; };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);
@@ -2633,10 +2883,14 @@ async function start() {
     }
     const index = P.findIndex((p) => p[2] === loc);
     const { token, building: target } = linkedBuilding(modes, byRow, index);
+    const mode = new URLSearchParams(location.search).get("envelope");
+    setEnvelopeMode((index >= 0 || !loc) && (!token || target) && ["allowed", "compare"].includes(mode) ? mode : "");
+    if (state.envelope && !modes.includes("street")) state.roof = true;
     await jump(index >= 0 ? index : home, true, target);
     if (location.hash !== requestedHash) return;
     if (target && selected === index) describe(target);
     else if (token) notice("This footprint could not be matched to the selected lot.");
+    else if (state.envelope && P[selected]?.main) describe(P[selected].main);
   }
   await locate();
   controls(locate);

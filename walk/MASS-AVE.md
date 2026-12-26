@@ -4,6 +4,7 @@ Open **Views → Mass Ave stops** to jump to any of 30 locations on a continuous
 
 **Views → Walk Mass Ave** opens Prospect Street facing City Hall in Autumn sun. Drag to look around. The Frank’s, station entrance, City Hall and MIT views start across from the subject. Walking brings you back to the regular street line. Click a building to compare its illustrated finish and source values. The cards for 41 buildings have links to 54 images or source documents.
 
+- **Display → Simulated street life** shows or hides [moving people and vehicles](STREET-DETAILS.md).
 - **Display → Mass Ave street details** switches off the whole treatment, including its height estimates. Other citywide finishes stay available.
 - **Geometry** restores the source view, including the original fallback heights. The parcel inspector keeps the City values in both modes.
 - **Central Square** in Views still opens the separate camera study, including the 1916 comparison. No current business or street fixture is evidence for the historical model.

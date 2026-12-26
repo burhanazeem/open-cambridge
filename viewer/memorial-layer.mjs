@@ -5,6 +5,7 @@ import route from "../walk/memorial-route.json" with { type: "json" };
 import inventory from "../walk/memorial-park.json" with { type: "json" };
 import { addPark } from "./memorial-park.mjs";
 import { addRiver } from "./memorial-river.mjs";
+import { riverWater, isCharles } from "./memorial-water.mjs";
 import { addLandmarks } from "./memorial-landmarks.mjs";
 import { buildingFinish } from "./memorial-buildings-finish.mjs";
 import { buildingSectors } from "./memorial-buildings.mjs";
@@ -14,7 +15,7 @@ import { addWaterfront } from "./memorial-waterfront.mjs";
 export function riverPark(scene, flat = false) {
   const bank = new T.Group();
   bank.name = "Cambridge waterfront";
-  addPark(bank, route);
+  bank.userData.autumn = addPark(bank, route).userData.autumn;
   addPaths(bank, route, undefined, flat);
   addRiver(bank, route);
   addWaterfront(bank, route, { flat });
@@ -30,6 +31,8 @@ const planted = contains([...inventory.trees, ...walkExclusions]),
 export function localStreets(streets) {
   return {
     ...streets,
+    riverWater,
+    isCharles,
     lights: (streets.lights || []).filter((p) => !lit(p)),
     trees: streets.trees.filter((p) => !planted(p)),
   };
@@ -61,6 +64,16 @@ export function memorialRecords() {
       return null;
     }));
 }
+// The full circuit can prepare this shared texture while the clock is stopped.
+// Walk continues to allocate it only after a successful waterfront lookup.
+export function bankFinish(renderer) {
+  if (!finish) {
+    finish = buildingFinish(renderer);
+    finish.userData.shared = true;
+  }
+  return finish;
+}
+
 const mit = new Map([
   [17066, "668-1"],
   [17068, "668-2"],
@@ -79,10 +92,9 @@ export function illustrateBank(group, nearby, byRow, records, skip, reserved = n
     selection.push(data);
   }
   if (selection.length) {
-    finish ??= buildingFinish();
-    finish.userData.shared = true;
+    const material = bankFinish();
     for (const sector of buildingSectors(route, selection).values()) {
-      const mesh = sector.finish(finish);
+      const mesh = sector.finish(material);
       const ids = (mesh.userData.rows = new Uint32Array(mesh.geometry.index.count / 3));
       sector.rows.forEach(([start, id], i) => ids.fill(id, start, sector.rows[i + 1]?.[0] ?? ids.length));
       group.add(mesh);

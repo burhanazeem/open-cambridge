@@ -19,11 +19,12 @@ def main():
     if not __debug__:
         parser.error("Use Python without -O so validation assertions are enabled.")
     python = sys.executable
-    for folder in (".", "layers", "examples/amendment-bridge", "evidence"):
+    for folder in (".", "layers", "examples/amendment-bridge", "evidence", "lots"):
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
     run(python, "evidence/check.py")
     run(python, "layers/check.py")
     run(python, "baseline.py", "--check")
+    run(python, "envelopes.py", "--check")
     run(python, "verify/build.py", "--check")
     run(python, "check_tasks.py")
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
@@ -32,6 +33,10 @@ def main():
             run("node", "--check", script)
         tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "journey/central", "tour", "tour/people", "tour/then", "tour/stata")
                        for p in (ROOT / folder).glob("*.test.mjs"))
+        for script in ("lots/app.js", "lots/map.js"):
+            run("node", "--check", script)
+        workbooks = sorted(p.relative_to(ROOT) for p in (ROOT / "lots").glob("test_*.cjs"))
+        run("node", "--test", *map(str, workbooks))
         run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
         run("node", "--test", "shadow/engine.test.cjs", "shadow/neighbors.test.cjs")
         run("node", "viewer/coverage.cjs", "--check")

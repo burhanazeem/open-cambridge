@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { change, streetCard, streetStyle, version, viewName } from "./car-free.js";
-import { furnish, inside } from "./walk-car-free.js";
+import { furnish, inside, visiblePlaza } from "./walk-car-free.js";
 
 const data = JSON.parse(await readFile(new URL("../data/car-free-harvard-square.json", import.meta.url)));
 
@@ -75,4 +75,14 @@ test("illustrated furniture stays on the paving and out of the openings", () => 
   for (const lane of data.service_lanes) for (const [a, b] of lane.line)
     for (const [x, y] of [...items.map(i => [i.x, i.y]), ...posts, ...people]) assert.ok(Math.hypot(x - a, y - b) > lane.feet / 2 + 1, "lane is clear");
   for (const { x, y } of items) for (const p of posts) assert.ok(Math.hypot(p[0] - x, p[1] - y) > 25);
+});
+
+test("Geometry never displays a proposed plaza, including a saved Brattle link", () => {
+  for (const name of ["brattle", "car-free"]) {
+    const selection = version(data, name);
+    assert.equal(visiblePlaza(selection, false, -1960, -1600), selection);
+    assert.equal(visiblePlaza(selection, true, -1960, -1600), null);
+    assert.equal(visiblePlaza(selection, false, 5844, -2475), null);
+  }
+  assert.equal(visiblePlaza(null, false, -1960, -1600), null);
 });
