@@ -67,7 +67,8 @@ def main():
         .replace(b'@@WORKER@@',worker_version.encode())
         .replace(b'@@MEMORIAL@@',hashlib.sha256((output/'memorial-buildings.json').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BUILDINGS@@',buildings_version.encode())
-        .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode()))
+        .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@ENVELOPES@@',hashlib.sha256((output/'envelopes.json.gz').read_bytes()).hexdigest()[:12].encode()))
     v=hashlib.sha256((output/'app.js').read_bytes()).hexdigest()[:10]
     page = (viewer/'walk.html').read_text().replace('@@APP@@', 'walk/app.js?v=' + v)
     (root/'walk.html').write_text(page.replace('@@SITES@@', sites_version))

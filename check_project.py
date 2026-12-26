@@ -24,6 +24,7 @@ def main():
     run(python, "evidence/check.py")
     run(python, "layers/check.py")
     run(python, "baseline.py", "--check")
+    run(python, "envelopes.py", "--check")
     run(python, "verify/build.py", "--check")
     run(python, "check_tasks.py")
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
