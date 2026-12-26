@@ -314,18 +314,30 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       const best = candidates.find((c) => c.f.front);
       if (!best) return;
       const color = new T.Color(study[2]);
+      const limit = b[4] === 5235 ? Infinity : best.f.dist + (named && b[4] === 17064 ? 25 : 14);
+      // The MIT wings turn at secondary street faces. Continue the
+      // campus windows only from a front that is actually drawn.
+      const wings = study[1] === "institute"
+        ? candidates.filter(c => c.f.front && c.f.dist <= limit)
+        : null;
       for (const candidate of candidates) {
-        const { f, reg } = candidate;
-        if (f.front && candidate !== best && b[4] !== 5235 && f.dist > best.f.dist + (named && b[4] === 17064 ? 25 : 14))
-          continue;
-        if (candidate.extra && !exposedReturn(b, f, best.f, near)) continue;
+        const { reg } = candidate;
+        let { f } = candidate;
+        if (f.front && f.dist > limit) continue;
+        if (candidate.extra && wings) {
+          if (!wings.some(c => exposedReturn(b, f, c.f, near))) continue;
+          // The pier caps extend .24 ft past the edge. Leave room at
+          // each seam, including slightly angled adjoining wings.
+          const inset = .35;
+          f = { ...f, X: f.X + inset * f.u, Y: f.Y + inset * f.v, w: f.w - 2 * inset };
+        } else if (candidate.extra && !exposedReturn(b, f, best.f, near)) continue;
         const useShops = candidate === best && (!!named || b.use !== "Office");
         const art = study.slice();
         if (candidate !== best) art[4] = "";
         if (!f.front && ["savings", "dowse", "essex", "station", "frieze"].includes(art[1])) art[1] = "shop";
         // Generic returns share the front's finish but never repeat a
         // named storefront, door, sign or other site-specific drawing.
-        if (candidate.extra) {
+        if (candidate.extra && !wings) {
           art[1] = study[1] === "office" ? "office" : "shop";
           design({ ...f, row: 0 }, pens.writer(f), art, false);
         } else design(f, pens.writer(f), art, useShops);

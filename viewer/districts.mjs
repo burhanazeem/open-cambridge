@@ -53,7 +53,7 @@ export function districtStudy(b) {
 // Decide before either the distant building worker or the waterfront can
 // claim the same wall. When a City mesh is missing, leave its normal
 // fallback intact rather than projecting surveyed details onto an extrusion.
-export function districtSites(near, x, y, mobile, hasModel, owned) {
+export function districtSites(near, x, y, mobile, hasModel, owned, distantSites) {
   const sites = new Map();
   for (const b of near) {
     const study = districtStudy(b);
@@ -61,6 +61,9 @@ export function districtSites(near, x, y, mobile, hasModel, owned) {
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
     if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505)) sites.set(b[4], study);
+    // Keep the same palette on a distant shell without asking for facade
+    // geometry or a lighting atlas. Only the active sites own custom drawings.
+    else if (b[2] === "BLDG" && !study.dependsOn) distantSites?.set(b[4], study);
   }
   // At Friends Meeting the neighboring mesh already contains the link
   // roof. Keep the independent fallback if either outline changes, or

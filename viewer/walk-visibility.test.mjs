@@ -3,7 +3,7 @@ import test from "node:test";
 import * as T from "three";
 import { runSlices, finishNow } from "./slices.mjs";
 import { housesSteps, shellInputs } from "./houses.js";
-import { avenueRange, shadowTile, streetDensity, stride, walkDetail } from "./walk-visibility.mjs";
+import { needsBlock, outsideOverlap, avenueRange, shadowTile, streetDensity, stride, walkDetail } from "./walk-visibility.mjs";
 
 test("the camera settles into neighborhood haze before a corridor can unload", () => {
   for (const spring of [true, false]) {
@@ -49,4 +49,16 @@ test("an aborted build cannot alter the visible building's window count or picki
   Object.assign(b, staged.get(b));
   assert.equal(b.windows, 0);
   assert.equal(b.detailed, false);
+});
+
+test("a distant ride waits for its block and a new trip supersedes an old one", () => {
+  const walk = [600, -800], bus = [3200, 1000], rail = [-3500, 400];
+  assert.ok(needsBlock(bus, walk, null));
+  assert.ok(outsideOverlap(bus, walk));
+  assert.ok(!needsBlock([bus[0] + 60, bus[1]], walk, bus));
+  assert.ok(needsBlock(rail, walk, bus));
+  assert.ok(needsBlock(walk, walk, bus), "cancel a ride during the first load");
+  assert.ok(!needsBlock(walk, walk, null));
+  assert.ok(needsBlock(walk, bus, null));
+  assert.ok(!outsideOverlap([walk[0] + stride + 30, walk[1]], walk));
 });

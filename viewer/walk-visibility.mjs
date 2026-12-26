@@ -29,3 +29,14 @@ export function streetDensity(base, distance, spring) {
 export function shadowTile(x, y) {
   return [Math.round(x / 112) * 112, Math.round(y / 112) * 112];
 }
+
+// The active block covers a full stride plus overlap. A distant transit
+// report can land well outside it. Hold the last frame while assembling
+// that destination, but do not restart the job for every small GPS change.
+export function outsideOverlap([x, y], center) {
+  return Math.hypot(x - center[0], y - center[1]) > 2 * stride;
+}
+export function needsBlock(point, anchor, pending) {
+  if (pending) return outsideOverlap(point, pending);
+  return Math.hypot(point[0] - anchor[0], point[1] - anchor[1]) >= stride;
+}

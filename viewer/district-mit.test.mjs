@@ -222,6 +222,21 @@ test("Short corner walls are glazed at Tang Hall and solid at Westgate", () => {
   }
 });
 
+test("Westgate garden shells keep the long walls' brick finish and the closer return colors", () => {
+  const pen = { box() {}, glass() {}, column() {} };
+  for (const row of [15775, 15776, 16562, 16563]) {
+    const { frames, study } = sites.get(row);
+    assert.equal(study.kind, "brick");
+    assert.equal(study.tone, 0xaa6450);
+    for (const frame of frames) {
+      const f = { ...frame, dist: 45, mobile: false, fine: true };
+      assert.ok(draw(f, pen, study));
+      assert.equal(f.kind, "brick");
+      assert.equal(f.tone, f.w < 44 ? 0xaa604b : study.tone);
+    }
+  }
+});
+
 test("The boathouse entrance fits the bank opening and the floating docks stay in clear water", () => {
   const ops = trace(3488);
   const entrance = ops.find((op) => op.name === "apron");

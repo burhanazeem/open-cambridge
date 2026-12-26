@@ -3,7 +3,7 @@
 import * as T from "three";
 import { facadeCanvas, FACADE_KINDS } from "./facades.js";
 import { shadeArchitecture } from "./architecture.js";
-import { distantWindows, windowProfile } from "./window-mask.mjs";
+import { distantWindows, paintedWall, windowProfile } from "./window-mask.mjs";
 import { finishNow } from "./slices.mjs";
 import { commercialWalls } from "./commercial-walls.mjs";
 import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
@@ -111,7 +111,7 @@ class Batch {
     }
     this.endFace(row, eave, room, frame);
   }
-  append(vertices, triangle, row, eave, room, roofTint, wallTint, frame) {
+  append(vertices, triangle, row, eave, room, roofTint, paintTint, frame) {
     let i = triangle * TRIANGLE_FLOATS;
     const courses = roofTint && residentialRoofUV([i, i+6, i+12].map(k =>
       [vertices[k],-vertices[k+2],vertices[k+1]]));
@@ -121,7 +121,7 @@ class Batch {
       else this.uv.push(vertices[i + 3], vertices[i + 4]);
       const shade = vertices[i + 5];
       if (roofTint) this.cols.push(roofTint[0]*shade,roofTint[1]*shade,roofTint[2]*shade);
-      else if (wallTint) this.cols.push(wallTint.r * shade, wallTint.g * shade, wallTint.b * shade);
+      else if (paintTint) this.cols.push(paintTint.r * shade, paintTint.g * shade, paintTint.b * shade);
       else this.cols.push(shade, shade, shade);
     }
     this.endFace(row, eave, room, frame);
@@ -208,7 +208,7 @@ export function raiseLink(shape, design) {
 export function houses(...args) {
   return finishNow(housesSteps(...args));
 }
-export function* housesSteps(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district, detail = defaultDetail, appearances) {
+export function* housesSteps(group, near, skip, mats, plain, streets, x, y, study, avenue, shells, district, detail = defaultDetail, appearances, distantSites) {
   const groups = new Map();
   // Keep display adjustments on this block, separate from the source records.
   const heightAdjustments = (group.userData.heightAdjustments = new Map());
@@ -239,7 +239,8 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const view = appearances ? Object.create(b) : b;
     appearances?.set(b, view);
     const ready = shells?.rows.get(row);
-    const design = !plain && district?.sites.get(row);
+    const distant = !plain && distantSites?.get(row);
+    const design = !plain && (district?.sites.get(row) ?? distant);
     const housing = view.homeDetail = !!(!plain && b.housing && !replaceFront && !design);
     const work = !plain && !replaceFront && !design && b.business;
     view.workDetail = view.workFront = null;
@@ -290,41 +291,52 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // Choose the paint from the building alone. The anchor only controls
     // whether a window projects or is drawn on the same wall.
     const variant = b[9]?.tone ?? row % 4;
-    const body = !canDetail ? null : key === "wood"
+    // Only studies marked blank paint the entire shell. A color specified
+    // for one frontage must not spread around its ordinary side walls.
+    const painted = design?.blank;
+    const body = painted ? paintedWall() : !canDetail ? null : key === "wood"
       ? housing && type === "shingle" ? cedarShingles() : mats.boards.mat
       : key === "brick" ? mats.brick.mat : wallMaterial(key, variant, true);
-    const baseTint = body && paint(key === "wood" || b[9]?.wall ? style.wall : style.masonry || 0xfefefe);
-    const profile = body && windowProfile(style);
-    const wall = plain ? neutral : body ? distantWindows(body, key === "wood", profile)
+    const baseTint = painted ? paint(design.tone)
+      : body && paint(key === "wood" || b[9]?.wall ? style.wall : style.masonry || 0xfefefe);
+    const profile = painted && modernWall(design.kind) ? "modern" : body && windowProfile(style);
+    const wood = (painted ? design.kind : key) === "wood";
+    const wall = plain ? neutral : body ? distantWindows(body, wood, profile)
       : wallMaterial(key, variant, aux);
-    const frame = body && paint(profile === "modern" ? style.accent : style.trim);
+    const frame = body && paint((painted ? design.frame ?? design.trim : null)
+      ?? (profile === "modern" ? style.accent : style.trim));
     const tint = (housing || work) && !aux ? residentialRoofTint(b) : null;
     const roof = plain ? neutral :
       ((housing || work) && !aux && flatCover(b, !!project)) || mats.shingle.mat;
     const interior = (b.residential ? 0 : 2) + ((row * 0.618) % 1) * 0.4;
+    const top = design?.crown;
+    const upperWall = distant && top && paint(top[1]);
+    const crownColor = top?.[3] && new T.Color(top[1]).multiplyScalar(1 / .55);
+    const roofColor = design?.roof != null && new T.Color(design.roof).multiplyScalar(1 / .55);
     if (ready) {
       let blank;
       for (let i = ready.start; i < ready.end; i++) {
         const surface = shells.surfaces[i];
-        const material = surface === ROOF ? roof : surface === BLANK
+        const k = i * TRIANGLE_FLOATS;
+        const upper = top && shells.vertices[k + 1] >= top[0] &&
+          shells.vertices[k + 7] >= top[0] && shells.vertices[k + 13] >= top[0];
+        const color = surface === ROOF ? (upper && crownColor || roofColor) : upper && upperWall;
+        const material = color ? neutral : surface === ROOF ? roof : surface === BLANK
           ? (blank ??= body ?? wallMaterial(key, variant, true)) : wall;
         batch(material).append(shells.vertices, i, row, shells.eaves[i], surface === ROOF ? 0 : interior,
-          surface === ROOF && tint, surface === ROOF ? null : baseTint, frame);
+          surface === ROOF && tint, color || (surface !== ROOF && baseTint), frame);
       }
       view.shop = null;
       view.windows = 0;
       continue;
     }
     const slopes = housing && view.detailed && distance < (detail.finish ?? 145) ? [] : null;
-    const roofFaces = design?.seams ? [] : null;
-    const top = design?.crown;
-    const crownColor = top?.[3] && new T.Color(top[1]);
-    const roofColor = design?.roof != null && new T.Color(design.roof);
+    const roofFaces = !distant && design?.seams ? [] : null;
     const drawRoof = (pts, shade) => {
       roofFaces?.push(pts);
-      const color = crownColor && pts.every(p => p[2] >= top[0]) ? crownColor : roofColor;
+      const color = crownColor && pts.every(p => Math.fround(p[2]) >= top[0]) ? crownColor : roofColor;
       if (color) {
-        const c = color.toArray().map(v => v * shade / .55);
+        const c = color.toArray().map(v => v * Math.fround(shade));
         batch(neutral).face(pts, row, [c, c, c], roofUV(pts));
         return;
       }
@@ -342,7 +354,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // The normal facade heuristic estimates a floor count separately
     // per wall. Keep the documented total across all tiers of a project.
     if (project) for (const [, , reg] of faces) reg.band = (project - .6) / work.stories;
-    const illustrated = design && district.draw(b, faces, roofFaces);
+    const illustrated = design && !distant && district.draw(b, faces, roofFaces);
     const avenueFront = !illustrated && avenue?.draw(b, faces, distance);
     if (illustrated || avenueFront) view.detailed = false;
     // Authored Avenue fronts retain ownership of the walls. Fit surveyed
@@ -367,7 +379,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     }
     wallTriangles(faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
       const art = reg.district ?? reg.avenue;
-      const material = art?.material ?? (view.detailed
+      const upper = upperWall && tri.every(p => Math.fround(p[2]) >= top[0]);
+      const wallTint = upper ? upperWall : baseTint;
+      const material = art?.material ?? (upper ? neutral : view.detailed
         ? body
         : plain
           ? neutral
@@ -383,10 +397,10 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
             const {r,g,b:blue} = art.color;
             return [r*l,g*l,blue*l];
           }
-          if (baseTint) {
+          if (wallTint) {
             // The worker emits float32 shades. Round in the same order here.
             const shade = Math.fround(l);
-            return [baseTint.r * shade, baseTint.g * shade, baseTint.b * shade];
+            return [wallTint.r * shade, wallTint.g * shade, wallTint.b * shade];
           }
           return plain
             ? official

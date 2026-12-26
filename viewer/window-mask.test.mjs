@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as T from "three";
 import { readCity } from "./context.js";
-import { houses, housesSteps, shellInputs, ensureTiles } from "./houses.js";
+import { houses, housesSteps, shellInputs, ensureTiles, hasModel } from "./houses.js";
+import { districtSites, districtLayer } from "./districts.mjs";
 import { buildShells } from "./building-geometry.mjs";
 import { distantWindows } from "./window-mask.mjs";
 import { cedarShingles } from "./residential-finish.mjs";
@@ -77,6 +78,64 @@ test("block swaps keep wall and roof finishes, colors and texture coordinates", 
     assert.deepEqual(draw(x - 500, true), close);
     assert.deepEqual(draw(x), close);
   }
+});
+
+test("district walls, crowns and roofs retain the illustrated palette beyond the drawing range", async t => {
+  t.mock.method(globalThis, "fetch", async file =>
+    new Response(readFileSync(new URL("../" + file.split("?")[0], import.meta.url))));
+  const { B, streets } = await readCity();
+  const row = 3474; // Tang Hall has distinct concrete walls, a crown and a painted roof.
+  const b = B.find(b => b[4] === row);
+  const [x, y] = b.box;
+  assert.equal(await ensureTiles(x, y), 0);
+  function draw(d, worker = false) {
+    const group = new T.Group(), distant = new Map();
+    const sites = districtSites([b], x - d, y, false, hasModel, null, distant);
+    assert.equal(sites.has(row), !d);
+    assert.equal(distant.has(row), !!d);
+    const layer = districtLayer({ sites, group, near: [b], x: x - d, y, streets, field: {} });
+    const shells = worker ? buildShells(shellInputs([b], x - d, y, undefined, walkDetail).houses) : null;
+    if (worker) assert.ok(shells.rows.has(row));
+    houses(group, [b], new Set(), mats, false, streets, x - d, y,
+      null, null, shells, layer, walkDetail, new Map(), distant);
+    const colors = [];
+    for (const mesh of group.children) {
+      if (!mesh.userData.rows || mesh.name) continue;
+      const { position, color } = mesh.geometry.attributes;
+      if (mesh.material.map) {
+        // A colored map would multiply the already painted vertex color.
+        assert.equal(mesh.material.map.image.data.length, 4);
+        assert.ok(mesh.material.map.image.data.every(v => v === 255));
+      }
+      for (let i = 0; i < color.count; i++) {
+        colors.push([position.getX(i), position.getY(i), position.getZ(i),
+          ...[color.getX(i), color.getY(i), color.getZ(i)].map(v => v.toFixed(5))].join(","));
+      }
+    }
+    assert.ok(colors.length);
+    return colors.sort();
+  }
+  const near = draw(0);
+  assert.deepEqual(draw(510), near);
+  assert.deepEqual(draw(510, true), near);
+  const rejected = new Map();
+  districtSites([b], x - 510, y, false, () => false, null, rejected);
+  districtSites([b], x - 510, y, false, hasModel, () => true, rejected);
+  assert.equal(rejected.size, 0, "missing or already owned buildings must not receive district paint");
+});
+
+test("a frontage-only study never tints the entire shell or changes geometry view", () => {
+  const b = Object.assign(["sample", 24, "BLDG", [[[0, 0, 300, 0, 300, 200, 0, 200]]], 90000],
+    { box: [0, 0, 30, 20] });
+  function draw(plain, distant) {
+    const group = new T.Group();
+    houses(group, [b], new Set(), mats, plain, {}, -510, 0,
+      null, null, null, null, walkDetail, new Map(), distant);
+    return group.children.map(m => [m.material.uuid, m.geometry.attributes.color.array]);
+  }
+  const front = { tone: 0xff0000, kind: "brick" };
+  assert.deepEqual(draw(false, new Map([[b[4], front]])), draw(false));
+  assert.deepEqual(draw(true, new Map([[b[4], { ...front, blank: true, roof: 0xaa3322 }]])), draw(true));
 });
 
 test("distant windows share six masks with antialiased glass and a clear strip for hills", () => {

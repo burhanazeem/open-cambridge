@@ -7,7 +7,8 @@ import { fallback } from "./houses.js";
 import { northCatalog } from "./avenue-north.mjs";
 import { southCatalog } from "./avenue-south.mjs";
 import { catalog, centralCatalog, studyFor, axisSegments, closest, illustrationHeight } from "./avenue-catalog.mjs";
-import { frontFrame, onAvenue } from "./avenue.mjs";
+import { avenueLayer, frontFrame, onAvenue } from "./avenue.mjs";
+import { dimensions, wallPlanes } from "./building-geometry.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { design } from "./avenue-design.mjs";
 import { createLighting, lightName } from "./lighting.js";
@@ -114,6 +115,27 @@ test("relief faces the road only on supported, outward-facing wall planes", () =
   assert.equal(frontFrame(b, r, tris, []), undefined);
   const rear = tris.map(([pts, s]) => [pts.map(([x, , z]) => [x, 20, z]), s]);
   assert.equal(frontFrame(b, r, rear, lines).front, false);
+});
+
+test("the exposed wing at MIT keeps its side trim on a secondary frontage", t => {
+  const b = rows.get(17066);
+  const shape = fallback(b, illustrationHeight(b));
+  const { faces } = wallPlanes(shape, dimensions(shape), 4, null, null, () => {});
+  const side = faces.find(([, , r]) => r.max - r.min > 171 && r.max - r.min < 172)?.[2];
+  assert.ok(side);
+  // Empty field off the route isolates draw() from street furniture.
+  const ctx = { setTransform() {} };
+  const previous = globalThis.document;
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  t.after(() => {
+    if (previous) globalThis.document = previous;
+    else delete globalThis.document;
+  });
+  const layer = avenueLayer({ all: [], near: [], streets: read("streets.json.gz"),
+    x: 1e5, y: -1e5, group: new T.Group() });
+  assert.ok(layer.draw(b, faces, 30));
+  assert.ok(side.avenue);
+  layer.field.texture.dispose();
 });
 
 test("street elevations have finite dimensions, stable inscriptions and four bank columns", () => {

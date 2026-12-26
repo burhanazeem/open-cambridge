@@ -15,7 +15,7 @@ import { stationWork, districtStudy, districtSites, districtLayer, districtHeigh
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { stride, walkDetail, avenueRange, streetDensity, shadowTile } from "./walk-visibility.mjs";
+import { stride, walkDetail, avenueRange, streetDensity, shadowTile, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
 import { avenueDistance, onAvenue, avenueLayerSteps, isAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { networkViewer, modes as gridModes } from "./city-layers.js";
@@ -174,6 +174,7 @@ let sharpness = 4,
   anchor = [Infinity, Infinity],
   stamp = 0,
   building = false,
+  pendingCenter = null,
   dirty = true,
   lastDraw = 0,
   held = new Set(),
@@ -291,7 +292,14 @@ function xrayGround(on, g = ground) {
     if (!o.isMesh) return;
     if (on && !o.userData.solidMaterial) {
       o.userData.solidMaterial = o.material;
-      const see = (m) => Object.assign(m.clone(), { transparent: true, opacity: 0.16, depthWrite: false });
+      // River ripples write opaque alpha and own shared texture uniforms.
+      // A cutaway needs only a translucent water surface, never a second clock.
+      const see = (m) => {
+        const copy = m.isShaderMaterial && m.name === "Charles River ripples"
+          ? new T.MeshBasicMaterial({ color: 0x517983, side: m.side })
+          : m.clone();
+        return Object.assign(copy, { transparent: true, opacity: 0.16, depthWrite: false });
+      };
       o.material = Array.isArray(o.material) ? o.material.map(see) : see(o.material);
     } else if (!on && o.userData.solidMaterial) {
       for (const m of [o.material].flat()) m.dispose();
@@ -527,7 +535,7 @@ function leaveRide() {
   cam.clearViewOffset();
   showTrainCard(null);
   updateBikeUI();
-  if (pose) loadBlock(true).catch(error);
+  if (pose) loadBlock().catch(error);
   lastUI = 0;
   dirty = true;
 }
@@ -572,14 +580,11 @@ function advanceRide(dt) {
   }
   const pose = layer.pose;
   const yaw = rideHeading(ride.yaw, pose.heading, dt);
-  if (!ride.pose) {
-    document.body.dataset.riding = ride.rail ? "train" : "bus";
-    lastUI = 0;
-  }
+  if (!ride.pose) lastUI = 0;
   if (ride.pose !== pose || ride.yaw !== yaw) dirty = true;
   ride.pose = pose;
   ride.yaw = yaw;
-  if (Math.hypot(pose.at[0] - anchor[0], pose.at[1] - anchor[1]) > 155) loadBlock().catch(error);
+  if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
 }
 
 function setup() {
@@ -704,15 +709,21 @@ function blockTrees(x, y, along, local) {
   return ordered;
 }
 async function loadBlock(force = false) {
-  const s = at(),
-    [x, y] = blockCenter(s);
-  if (!force && (building || Math.hypot(x - anchor[0], y - anchor[1]) < stride)) return;
+  const center = blockCenter(at());
+  if (!force && !needsBlock(center, anchor, pendingCenter)) return;
+  pendingCenter = center;
+  const [x, y] = center;
   const seq = ++stamp;
   building = true;
+  canvas.setAttribute("aria-busy", "true");
   try {
     await buildBlock(seq, x, y, force);
   } finally {
-    if (seq === stamp) building = false;
+    if (seq === stamp) {
+      building = false;
+      pendingCenter = null;
+      canvas.removeAttribute("aria-busy");
+    }
   }
   // Movement or a view change may have shifted the center while waiting.
   if (seq === stamp && !localView) {
@@ -772,8 +783,9 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (bank) riverStreets ??= localStreets(streets);
   const local = bank ? riverStreets : streets;
   const harvard = !state.plain && nearHarvard(x, y);
+  const distantSites = new Map();
   const frontages = !state.plain && state.districts
-    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere) : null;
+    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites) : null;
   yield;
   const points = state.plain ? [] : blockTrees(x, y, along, local);
   courtPlantings(frontages, {
@@ -792,11 +804,17 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const b = byId.get(id);
     return !b || keep(b);
   });
+  // Nearby and distant views must agree about who draws each shell.
+  // Retain the waterfront studies for authored wings, towers and terraces.
+  const houseRows = new Set();
+  if (records) for (const b of group)
+    if (b.business?.peak || useHouseShell(b, records.get(b[4]), hasModel(b[4]))) houseRows.add(b[4]);
   let buildings;
   if (!force && !state.plain) {
     const ids = new Set(sites.map((site) => site.id));
     const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
-      ids.has(b[0]) || frontages?.has(b[4]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)), walkDetail);
+      ids.has(b[0]) || frontages?.has(b[4]) || (records?.has(b[4]) && !houseRows.has(b[4]) && !distantSites.has(b[4])) ||
+      isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)), walkDetail);
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
   yield;
@@ -846,10 +864,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Reserve named Avenue facades before houses() draws them. The Avenue's
   // affected map is populated during that draw, too late to decide ownership.
   const reserved = new Set(studies.map(b => b[4]));
-  // Hand ordinary shells back to the detailed renderer near the camera.
-  if (records) for (const b of ordinary)
-    if (b.business?.peak || (near(b.box, x, y, walkDetail.entry) && useHouseShell(b, records.get(b[4]), hasModel(b[4]))))
-      reserved.add(b[4]);
+  for (const row of houseRows) reserved.add(row);
+  for (const row of distantSites.keys()) reserved.add(row);
   if (records && cleared >= 0) for (const b of B) if (!keep(b)) reserved.add(b[4]);
   if (frontages) for (const row of frontages.keys()) reserved.add(row);
   const nextBankRows = records ? illustrateBank(h, station ? ordinary.filter(b => records.has(b[4])) : ordinary, byRow, records, pilot, reserved) : null;
@@ -890,7 +906,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   });
   yield;
   const appearances = new Map();
-  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances);
+  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites);
   yield;
   if (!state.plain && (nextBankRows || pilot.size))
     studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
@@ -1666,19 +1682,30 @@ function draw() {
     dirty=false;
     return;
   }
+  // A ride, a trip change, or a return to the sidewalk can jump miles.
+  // Never render the new camera against the previous neighborhood.
+  if (pendingCenter && ground && outsideOverlap(blockCenter(at()), anchor)) return;
   if (utilities.mode&&!utilities.valid(at())) setUnderground("");
   const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
+  // Following a vehicle temporarily borrows the street camera without
+  // changing the visitor's rooftop setting when the trip ends.
+  const roof = state.roof && !ride?.pose;
+  if (trees.visible === roof) {
+    trees.visible = !roof;
+    renderer.shadowMap.needsUpdate = true;
+  }
   if (!ride?.pose) fitEnvelope();
-  if (shops) shops.visible = $("shops").checked && !state.roof;
+  if (shops) shops.visible = $("shops").checked && !roof;
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
   if (ride?.pose) {
     cam.near = STREET_NEAR;
     cam.up.set(0, 1, 0);
+    if (!document.body.dataset.riding) document.body.dataset.riding = ride.rail ? "train" : "bus";
     frameRide(cam, ride, $("tripPanel").getBoundingClientRect(), innerWidth, innerHeight);
-  } else if (state.roof) {
+  } else if (roof) {
     const pivot = focusB || [s.x, s.y],
       hor = state.range * Math.cos(state.angle),
       level = terrain.elevationAt(...pivot) + (envelope ? envelopeHeight / 2 : 15),
@@ -1708,28 +1735,28 @@ function draw() {
     const roll = riding ? cameraRoll(bike.lean, wet) : 0;
     if (roll) cam.rotateZ(roll);
   }
-  yieldTraffic(state.roof ? null : s);
-  lighting.setFog(state.plain, state.roof);
+  yieldTraffic(roof ? null : s);
+  lighting.setFog(state.plain, roof);
   if (avenue) {
-    avenue.life.visible = !state.roof;
-    if (avenue.skyline) avenue.skyline.visible = !state.roof;
+    avenue.life.visible = !roof;
+    if (avenue.skyline) avenue.skyline.visible = !roof;
   }
-  const longView = (avenue || river?.visible) && !state.roof;
+  const longView = (avenue || river?.visible) && !roof;
   if (river?.visible) {
     river.userData.autumn.value = state.light === "autumn";
     // The same clock holds the water still during reduced-motion redraws.
     riverStreets.riverWater().uniforms.time.value = streetTime;
   }
   const leaves = ground.userData.leaves;
-  if (leaves) leaves.visible = !!avenue && !state.roof && state.light === "autumn" &&
+  if (leaves) leaves.visible = !!avenue && !roof && state.light === "autumn" &&
     !state.plain && !utilities.mode && !network.mode;
-  if (!state.plain && !state.roof &&
+  if (!state.plain && !roof &&
       ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
     const distance = Math.min(avenue ? avenueDistance(streets, s.x, s.y) : Infinity,
       river?.visible ? memorialDistance(s.x, s.y) : Infinity);
     city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
   }
-  const far = state.plain || state.roof ? 1450 : 2200;
+  const far = state.plain || roof ? 1450 : 2200;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
@@ -1759,10 +1786,11 @@ function draw() {
   if (!streetMotion && life) life.group.visible = false;
   if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
-  network.syncOverhead(s, !localView && !state.roof && (!state.plain || network.mode) &&
+  network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life.userData, terrain);
   const glow = wet || liveLook?.nightFactor > 0 || timedLook?.nightFactor > 0;
-  const reflective = wet && !utilities.mode && !network.mode;
+  // The transparent X-ray copies have no mirror sampler.
+  const reflective = wet && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
   if (evening && (!glow || evening.wet !== reflective)) {
     evening.dispose();
     evening = null;
@@ -1773,7 +1801,7 @@ function draw() {
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
-  else contact.draw(city, cam, !state.roof && state.grade && !state.plain &&
+  else contact.draw(city, cam, !roof && state.grade && !state.plain &&
     !pocket.matches && !wet && state.light !== "live" && !timedLook);
   disposeMaterials(previousMaterials);
   refreshHUD(s);
@@ -2030,7 +2058,7 @@ function frame() {
     if (n || trainCount) dirty = true;
     trainCount = n;
   }
-  if (shops && $("shops").checked && !localView && !state.roof) {
+  if (shops && $("shops").checked && !localView && (!state.roof || ride?.pose)) {
     const s = at();
     shops.visible = true;
     if (shops.update(s.x, s.y)) {

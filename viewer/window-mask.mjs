@@ -8,6 +8,19 @@ import { detailBay, period } from "./details.js";
 const masks = new Map();
 const materials = new WeakMap();
 
+// District colors already include the wall finish. A white texel lets the
+// same window shader carry their full tint without a second coat of brick.
+let painted;
+export function paintedWall() {
+  if (!painted) {
+    const map = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+    map.needsUpdate = true;
+    painted = shadeArchitecture(new T.MeshLambertMaterial({ map, side: T.DoubleSide, vertexColors: true }));
+    painted.userData.shared = true;
+  }
+  return painted;
+}
+
 // A representative bay for each opening shape. The close pass still fits
 // each sill, paired sash and entry to the actual width and height available.
 export function windowProfile(style) {
