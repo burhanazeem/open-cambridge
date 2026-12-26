@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fcf4e5">
+<title>Evidence library · Open Cambridge</title>
+<meta name="description" content="Browse, search and filter the public evidence records behind Open Cambridge. Each record keeps one claim, one source, a locator and its limits.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="browse.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#q">Skip to search</a>
+<a class="skip" href="#results">Skip to records</a>
+<header>
+<a class="brand" href="../"><img src="../home/block.svg" width="40" height="40" alt="">Open Cambridge</a>
+<nav aria-label="Evidence library">
+<a href="README.md">How to add a record</a>
+<a href="../verify/">Check a building</a>
+<a href="https://github.com/burhanazeem/open-cambridge/blob/main/evidence/README.md">Method ↗</a>
+</nav>
+</header>
+<main id="library">
+<p class="kicker">Public records</p>
+<h1>Evidence library</h1>
+<p class="lede">These notes keep one claim and one source. A record does not change the map. Check the source, date and limits yourself before you rely on a finding.</p>
+<form id="search" class="tools" role="search" autocomplete="off">
+<label class="grow">Search
+<input type="search" id="q" name="q" placeholder="Place, claim, source or row" aria-label="Search evidence records" disabled>
+</label>
+<label>Period
+<select id="period" aria-label="Filter by period" disabled>
+<option value="all">All periods</option>
+</select>
+</label>
+<label>Place
+<select id="place" aria-label="Filter by place" disabled>
+<option value="all">All places</option>
+</select>
+</label>
+<label>Source
+<select id="source" aria-label="Filter by source availability" disabled>
+<option value="all">All sources</option>
+<option value="https">Public HTTPS link</option>
+<option value="photo">Original photo</option>
+<option value="dated">Dated source</option>
+<option value="undated">Undated source</option>
+</select>
+</label>
+<label>Footprint
+<select id="footprint" aria-label="Filter by footprint row" disabled>
+<option value="all">All records</option>
+<option value="yes">Names a footprint row</option>
+<option value="no">No footprint row</option>
+</select>
+</label>
+<button type="button" id="reset" disabled>Clear</button>
+</form>
+<p id="count" role="status" aria-live="polite">Loading evidence records…</p>
+<p id="problem" role="alert" hidden>Couldn’t load the evidence library. Try reloading this page, or open the <a href="README.md">evidence guide</a> and the <a href="records/">record files</a>.</p>
+<div class="layout">
+<section aria-labelledby="resultsTitle">
+<h2 id="resultsTitle">Records</h2>
+<ul id="results" tabindex="-1"></ul>
+</section>
+<section id="detailPane" aria-labelledby="detailTitle" aria-live="polite">
+<p class="empty">Choose a record to read the claim, source and limits.</p>
+</section>
+</div>
+</main>
+<noscript>
+<p class="noscript">This library uses JavaScript to search and filter records. You can still open the <a href="README.md">evidence guide</a> or a <a href="records/central-square-theater-names.json">sample record</a>.</p>
+</noscript>
+<footer>
+<p>Human review is still required. Leave out personal details, faces, plates and location metadata when you share a finding.</p>
+</footer>
+</body>
+</html>
