@@ -3,8 +3,20 @@
 Start with a place and a date. A resident looking at Harvard Square should be able to hide a train, a proposed bus route, or the evening light and still inspect the same dated map. The [layer catalog](catalog.json) records what each part depends on. It is an index for contributors. The Central Square overlay uses a local snapshot. It works without contacting a live transit service.
 
 - **Published** entries point to current files. The [source register](../data/source-dates.csv) and [model dates](../data/building-dates.csv) describe their evidence. Dates vary within the 2026 map.
-- **Probe** means an offline experiment. The MBTA reader below keeps a separate station and stop graph.
-- **Planned** entries are design notes. Surveyed tracks and tunnels, terrain, timetables, live positions and vehicle playback are future work.
+- **Probe** marks an experimental layer. Most use pinned files. The live vehicle view requests current positions while it is on.
+- **Planned** entries are design notes. They include surveyed tracks and tunnels, terrain, timetables and vehicle playback.
+
+## Where to make a change
+
+| Change | Edit or check here | What it affects |
+| --- | --- | --- |
+| Municipal geometry, intersections or dates | [Source register](../data/source-dates.csv), [footprints](../buildings.md), [parcel matches](../data/building-parcel-overlaps.csv) and [City models](../walk/MESHES.md) | A dated snapshot. Keep all intersections, including small ones. |
+| Independent evidence | [Evidence records](../evidence/README.md) | A submission stays separate until someone checks the source and its match. |
+| Checked building information | [History](../data/site-history.json), [assessor notes](../data/assessment-notes.json) and [exterior descriptions](../data/exterior-observations.json) | [Building review](../verify/README.md) and the Walk cards. The [wall families](../walk/tiles/facades.json) come from the assessment import. |
+| Artwork and lighting | [Landmark styles](../viewer/landmark-styles.json), [houses](../viewer/houses.js) and [lighting](../viewer/lighting.js) | Walk appearance. The [coverage audit](../COVERAGE.md) counts the details the renderer draws. |
+| Applications and simulations | [Review](../verify/), [Walk](../viewer/walk.js), [scenarios](../viewer/scenario.mjs), [examples](../examples/) and [historical scenes](../journey/) | Consumers of the snapshot. An app link never adds a source note. |
+
+For example, the Longfellow House description names yellow walls and green shutters. Its precise paint colors are an artist’s choice. `street_build.py` combines the two only when packaging `walk/tiles/observations.json` and `walk/sites.dat`. Edit the source files above and [rebuild Walk](../README.md#rebuild-the-snapshot). The geometry view also uses a level plane and schematic street furniture. Read the dated source fields for measurements.
 
 [Use the city in another engine](SCENES.md). The optional scene exporter links each 3D volume to its footprint and parcel overlaps. The walk, a planning study and a game can each use a different rendering of the same records.
 
@@ -78,6 +90,8 @@ The [depth record](../data/rail-depth.json) marks each vertex of a service shape
 | Harvard, Ashmont/Braintree platform | 73 | 47 ft |
 | Central | 33 to 40 | 23 to 27 ft |
 | Kendall/MIT | 28 to 32 | 20 to 23 ft |
+
+Where the source grade is missing, depth and height stay null. Walk can bridge a gap for display when both ends are underground or both are elevated. It leaves ambiguous gaps undrawn.
 
 A tunnel between stations need not follow a straight line in depth. Use a published profile or survey to replace the interpolation. Keep its datum and date.
 

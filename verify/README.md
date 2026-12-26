@@ -17,7 +17,7 @@ Use the primary lot and source row together, as in [35 Harvey Street](../walk.ht
 
 ## Build an application
 
-[buildings.json](buildings.json) contains `columns`, `rows` and SHA-256 checksums of the input files. Use the column names, then join by row **within the same snapshot** and confirm the building ID and parcel. The same ID can represent multiple shapes. Missing values stay empty. The following standard-library example lists Cambridgepark Drive records.
+[buildings.json](buildings.json) contains `snapshot`, `columns`, `rows` and SHA-256 checksums of the input files. Use the column names, then join by row **within the same snapshot** and confirm the building ID and parcel. The same ID can represent multiple shapes. Missing values stay empty. The following standard-library example lists Cambridgepark Drive records.
 
 ```python
 import json
@@ -29,9 +29,12 @@ for values in index['rows']:
         print(b['row'], b['address'], b['model_date'], b['flags'])
 ```
 
-- `sources` lists the title or event category, URL and date checked for an individual observation in [exterior notes](../walk/tiles/observations.json), [site history](../data/site-history.json) or [individually checked assessor cards](../data/assessment-notes.json). Source-note counts include each footprint once. Bulk GIS attributes alone do not contribute to this count.
+- `sources` lists the title or event category, URL and date checked for an individual observation in [exterior notes](../data/exterior-observations.json), [site history](../data/site-history.json) or [individually checked assessor cards](../data/assessment-notes.json). Source-note counts include each footprint once. Bulk GIS attributes alone do not contribute to this count.
 - `flags` includes the [model date checks](../BASELINE.md). The 2010 label describes imagery, not the age of the building. The [method](../walk/MESHES.md) distinguishes ID plus shape matches from spatial matches. Wall families are [assessment hints](../walk/FACADES.md). Unknowns are not visual guesses.
+- On a shared primary lot, `secondary` means another BLDG assigned to that lot covers more square feet of it in the [intersection table](../data/building-parcel-overlaps.csv). Ties stay unflagged. This comparison says nothing about official use, street frontage or which entrance to use.
 - `demo` links matched records in the [amendment prototype](../examples/amendment-bridge/README.md). Some links open an entire street. The example covers several feature types. Only its BLDG matches appear here. The [1916 reconstruction](../journey/README.md) is a separate historical application. Neither contributes simulated values to the present-day database.
+
+To build an index without the example application, call `verify.build.build(include_demo=False)` from Python. The demo column stays empty. Neither build reads the renderer’s coverage tables, paint choices or bundled scene. See [where each layer belongs](../layers/README.md#where-to-make-a-change).
 
 The [original parcel review pilot](../START.md) has its own claim process. Building checks do not create reservations or post to GitHub.
 

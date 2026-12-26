@@ -4,9 +4,9 @@ from datetime import date
 import gzip
 import json
 from pathlib import Path
-import re
 import sys
-from urllib.parse import urlsplit
+
+from layers.observations import exteriors
 
 ROOT = Path(__file__).resolve().parent
 CHECK = '--check' in sys.argv
@@ -79,20 +79,17 @@ def sources():
 
 def building_dates():
     data = json.loads(gzip.decompress((WALK / 'sites.dat').read_bytes()))
-    observed = json.loads((WALK / 'tiles' / 'observations.json').read_text())
+    identities = {b[4]: (b[0], data['P'][b[5][0][0]][2] if b[5] else '')
+                  for b in data['B'] if b[2] == 'BLDG'}
+    observed = exteriors(DATA / 'exterior-observations.json', 'cambridge-' + EDITION, identities)
     models = {int(r['row']):r for r in csv.DictReader((WALK/'tiles'/'models.csv').open())}
     assert len(data['P'])==12920 and len(data['B'])==18234 and len(models)==13567
     rows=[]
-    for bid, peak, kind, _, key, lots, mesh, assessment, _, site in data['B']:
+    for bid, peak, kind, _, key, lots, mesh, assessment, _, _ in data['B']:
         p = data['P'][lots[0][0]] if lots else None
         model = models.get(key,{})
         built = (assessment or [None]*4)[3] or ''
-        assert site == observed.get(str(key))
-        site = site or {}
-        if site:
-            assert urlsplit(site['source']).scheme == 'https' and urlsplit(site['source']).hostname
-            assert site['name'] and site['feature'] and date.fromisoformat(site['reviewed'])
-            assert all(re.fullmatch(r'#[a-fA-F0-9]{6}',site[k]) for k in ('wall','trim','accent') if k in site)
+        site = observed.get(key, {})
         completed = site.get('completed','')
         when = model.get('date','')
         assert bool(when) == bool(mesh)
