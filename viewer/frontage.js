@@ -5,6 +5,8 @@ import * as T from "three";
 import { detailBay, belt } from "./details.js";
 import { storefront } from "./shop.js";
 import { streetDirection, wallSupports, shopClearance } from "./entry.js";
+import { supportedRuns } from "./wall-runs.mjs";
+import { wallDirection } from "./district-frames.mjs";
 import { keepShader } from "./window-sky.js";
 import { HOME, SHOP, OFFICE, instanceRooms } from "./rooms.js";
 import { deepBay, entryReveal, depthLimits } from "./depth.js";
@@ -128,6 +130,51 @@ export function finish(mat) {
   }
   return surfaces.get(mat);
 }
+// Use the backing at the window height. A high parapet on a narrow pier
+// can overstate the height of a whole one-storey wall. A lintel can also
+// join two wings with opposite outward directions across an open passage.
+function reliefRuns(b, planes, entry, shop, lobby) {
+  const additions = [];
+  for (const [r, tris] of planes) {
+    if (tris.length <= 2 || r === entry || r === shop || r === lobby ||
+        r.lo > .35 || r.cut < 7 || r.max - r.min < 7 || r.max - r.min > 290) continue;
+    let cut = r.cut;
+    if (Math.round((cut - .65) / r.band) === 1) {
+      // A wide horizontal edge identifies the lower roof line. Require
+      // the nominal top to lack enough backing for a standard bay.
+      let ledge = 0;
+      for (const [pts, s] of tris) for (let i = 0; i < 3; i++) {
+        const j = (i + 1) % 3, z = pts[i][2];
+        if (z <= cut - .65 && z >= Math.max(7, cut * .65) &&
+            Math.abs(z - pts[j][2]) < .02 && Math.abs(s[i] - s[j]) >= 7)
+          ledge = Math.max(ledge, Math.min(z, pts[j][2]));
+      }
+      if (ledge && !supportedRuns(tris, .5, cut - .65).some(([a, b]) => b - a >= 5))
+        cut = ledge;
+    }
+    if (cut === r.cut && r.hi <= cut + .05) continue;
+    const spans = supportedRuns(tris, .5, cut - .05);
+    if (cut === r.cut) {
+      if (spans.length < 2) continue;
+      // Require a through-opening and positive evidence that the wings
+      // face opposite ways before changing their shared bay spacing.
+      const base = supportedRuns(tris, .5, 1);
+      if (base.length !== spans.length || spans.some(([a, b], i) =>
+        a - base[i][0] > .05 || base[i][1] - b > .05)) continue;
+      const [x, y] = tris[0][0][0], d = x * r.nx + y * r.ny;
+      const sides = spans.map(([l, h]) => {
+        const s = (l + h) * .5;
+        return wallDirection(b, r.nx * d + r.ny * s, r.ny * d - r.nx * s, r.nx, r.ny, h - l);
+      });
+      if (!sides.includes(1) || !sides.includes(-1)) continue;
+    } else if (!spans.some(([a, b]) => b - a >= 7)) continue;
+    planes.delete(r);
+    for (const [min, max] of spans)
+      additions.push([{ ...r, min, max, cut }, tris]);
+  }
+  for (const [r, tris] of additions) planes.set(r, tris);
+}
+
 export function relief(group, mats, opts = {}) {
   // Near-wall depth (heads, sills, entrance reveals). Mobile limits follow walk.js's 700 px rule.
   const mobile = opts.mobile ?? (globalThis.innerWidth ?? 1024) < 700;
@@ -186,9 +233,10 @@ export function relief(group, mats, opts = {}) {
       planes.get(r).push([pts, s]);
     }
     const work = b.workDetail && !b.residential && b[2] === "BLDG" ? b.workDetail : null;
+    const trim = (b.homeDetail ? opts.residential : undefined) ?? opts.trim ?? 105;
     const scheme = work && workFinish(style, work);
     const stats = work && { bays: 0, doors: 0, awnings: 0, lights: 0, courses: 0 };
-    const choose = !site && dist < 155;
+    const choose = !site && dist < (opts.shop ?? 155);
     let shop = choose ? shopWall(b, planes, faces, streets, style) : null;
     const beforeJoin = planes.size;
     if (b.homeDetail || work) joinHomeWalls(planes, site?.reg, shop?.reg);
@@ -231,19 +279,33 @@ export function relief(group, mats, opts = {}) {
         placed++;
       }
     }
+    reliefRuns(b, planes, site?.reg, shop?.reg, lobby?.reg);
     for (const [r, tris] of planes) {
       const w = r.max - r.min,
         end = r.cut;
       if (r.lo > 3 || w < 2 || end < 5 || w > 290) continue;
-      const [x, y] = tris[0][0][0],
-        d = x * r.nx + y * r.ny;
-      if (tris.some(([ps]) => ps.some((p) => Math.abs(p[0] * r.nx + p[1] * r.ny - d) > 0.055)))
-        continue;
-      const side = Math.sign(d - cx * r.nx - cy * r.ny) || 1,
+      // Detached runs can inherit their normal from a slightly different
+      // wing. Centre the projection on this run, preserving the wall fit.
+      const [x, y] = tris[0][0][0];
+      let d = x * r.nx + y * r.ny;
+      let back = d, face = d;
+      for (const [pts] of tris) for (const p of pts) {
+        const offset = p[0] * r.nx + p[1] * r.ny;
+        back = Math.min(back, offset);
+        face = Math.max(face, offset);
+      }
+      if (d - back > .055 || face - d > .055) {
+        if ((face - back) * .5 > .038) continue;
+        d = (back + face) * .5;
+      }
+      // The bounding-box centre can be in a courtyard or outside an L-shaped
+      // house. Test the footprint on both sides before placing the glazing.
+      const center = (r.min + r.max) / 2;
+      const side = wallDirection(b, d * r.nx + r.ny * center, d * r.ny - r.nx * center, r.nx, r.ny, w)
+          ?? (Math.sign(d - cx * r.nx - cy * r.ny) || 1),
         nx = side * r.nx,
         ny = side * r.ny;
-      // Use the side facing away from the building center for the relief.
-      const near = dist < 105,
+      const near = dist < trim,
         front = site ? nx * site.u + ny * site.v > 0.6 : true;
       const low = style.kind === "wood" && end > 14 ? 1.75 : 0.65;
       const count = Math.max(1, Math.min(20, Math.round((end - 0.65) / r.band)));
@@ -261,7 +323,7 @@ export function relief(group, mats, opts = {}) {
           }
           return !above || !below;
         });
-      let mid = (r.min + r.max) / 2,
+      let mid = center,
         bottom = low;
       const kind = style.kind === "glass" || style.kind === "metal" || !b.residential ? OFFICE : HOME;
       let room = null;
@@ -415,7 +477,7 @@ export function relief(group, mats, opts = {}) {
             if (wide) {
               const [ex, ey] = opts.eye || [cx, cy];
               const close = near && Math.hypot(r.nx*d+r.ny*mid-ex, r.ny*d-r.nx*mid-ey, bottom) <
-                (mobile ? 60 : 110);
+                (opts.finish ?? (mobile ? 60 : 110));
               if (entranceWall && level === 0 && i === Math.floor(n/2)) {
                 bottom = .31;
                 room[1] = lobby.height;
@@ -428,7 +490,7 @@ export function relief(group, mats, opts = {}) {
             } else if (b.homeDetail && p.quality) {
               const [ex, ey] = opts.eye || [cx, cy];
               const range = Math.hypot(r.nx*d+r.ny*mid-ex, r.ny*d-r.nx*mid-ey, bottom);
-              homeWindow(p, style.seed, box, pane, enhanced ? lim : null, range < (mobile ? 60 : 110));
+              homeWindow(p, style.seed, box, pane, enhanced ? lim : null, range < (opts.finish ?? (mobile ? 60 : 110)));
             } else {
               const deep = enhanced ? deepBay(box, pane, lim) : null;
               detailBay(p, deep ? deep.box : box, deep ? deep.pane : pane);

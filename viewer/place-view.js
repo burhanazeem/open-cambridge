@@ -131,6 +131,9 @@ export async function placeView(renderer,place,refresh){
     },
     dispose(){
       stopped=true;
+      // The controls outlive the study. Release their references to its scene.
+      people.onchange = traffic.onchange = quality.onchange = null;
+      el("resetPlace").onclick = null;
       draw.dispose?.();
       free(model);
       if(populating)populating.catch(()=>{});

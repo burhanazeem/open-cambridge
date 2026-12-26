@@ -11,7 +11,8 @@ function inside(r, x, y) {
   return hit;
 }
 
-function direction(b, X, Y, nx, ny, w, inset) {
+export function wallDirection(b, X, Y, nx, ny, w, inset) {
+  if (!b[3]?.length) return;
   const test = (s, t) =>
     b[3].some((poly) => {
       const x = (X + nx * t + ny * s) * 10,
@@ -30,9 +31,8 @@ function direction(b, X, Y, nx, ny, w, inset) {
   }
 }
 
-// Quantized normals in the base renderer can put halves of the same quad
-// in different bins. Compare the actual corners with the first plane. Keep
-// the original triangles and their identity for rendering and picking.
+// Refit drawing spans separately from wall UV regions. Keep the original
+// triangles and their identity for rendering and picking.
 function planes(faces) {
   const result = [];
   for (const face of faces) {
@@ -201,7 +201,7 @@ function fit(b, { nx, ny, d }, span, study, minH, faces) {
     cx = d * nx + mid * ny,
     cy = d * ny - mid * nx;
   const upper = study.section && base ? sectionDirection(faces, cx, cy, nx, ny, w, base, h) : undefined;
-  const sign = upper ?? direction(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
+  const sign = upper ?? wallDirection(b, cx, cy, nx, ny, w, base ? study.inset : study.groundInset);
   if (!sign) return;
   const u = -ny * sign,
     v = nx * sign;

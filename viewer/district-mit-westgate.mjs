@@ -6,6 +6,7 @@ const cream = 0xd9cfba,
   dark = 0x303637,
   spandrel = 0x545354;
 const red = 0xaa604b,
+  gardenBrick = 0xaa6450,
   brick = 0xb26f54,
   edge = 0xede6d2,
   aluminum = 0xd0cec0;
@@ -17,7 +18,7 @@ const apartment = {
   roof: 0x85847b,
 };
 function garden(id, side, bearing) {
-  return { ...apartment, id, name: "Westgate • " + side, tone: gray, roof: 0x949189, floors: 3, bearing };
+  return { ...apartment, id, name: "Westgate • " + side, kind: "brick", tone: gardenBrick, roof: 0x949189, floors: 3, bearing };
 }
 export const westgateStudies = {
   3474: {
@@ -209,7 +210,7 @@ function gardenWall(f, p) {
     return true;
   }
   f.kind = "brick";
-  f.tone = 0xaa6450;
+  f.tone = gardenBrick;
   const stairs = w > 144 ? 3 : 2,
     pitch = w / stairs,
     story = (h - 3.55) / 3;

@@ -2,6 +2,8 @@
 // the crosswalk cannot quietly put a model on another campus.
 import { createWidener, widenerSite } from "./widener.mjs";
 import { createStata, stataSite } from "./stata.mjs";
+import { isStataData, unpackStata } from "./stata-transfer.mjs";
+import { oneShotWorker } from "../one-shot-worker.mjs";
 import { environment } from "./skyline.mjs";
 
 export const landmarks = [
@@ -28,13 +30,31 @@ export const landmarkFor = (b) =>
   landmarks.find((l) => l.site.row === b[4] && l.id === b[0] && b[2] === "BLDG");
 
 let reflection;
-export function addLandmarks(group, rows, plain) {
+// Generate the folded walls and textures only when walking into Stata's
+// neighborhood for the first time. Consecutive blocks reuse the live model.
+// A superseding camera can share the pending buffers. The one-shot worker
+// releases its scratch arrays even when its requesting block was cancelled.
+const requestStata = oneShotWorker(isStataData);
+export function prepareStata(rows, previous, launch) {
+  if (!rows.some(b => landmarkFor(b)?.site === stataSite) ||
+      previous?.children.some(o => o.userData.landmarkRow === stataSite.row)) return null;
+  return requestStata(launch);
+}
+
+export function addLandmarks(group, rows, plain, previous, stata) {
   if (plain) return rows;
   const found = rows.filter(landmarkFor);
   if (!found.length) return rows;
   for (const b of found) {
     const { site, build } = landmarkFor(b);
-    const model = build();
+    // A landmark spans several consecutive walking blocks. Stage just
+    // its transform for terrain seating until the new block is published.
+    // The live meshes keep rendering in the old group, even on cancellation.
+    const existing = previous?.children.find(child => child.userData.landmarkRow === site.row);
+    const model = existing ? existing.clone(false)
+      : stata && site === stataSite ? unpackStata(stata) : build();
+    model.userData.landmarkRow = site.row;
+    if (existing) model.userData.reuse = existing;
     model.scale.setScalar(3937 / 1200);
     model.rotation.y = site.yaw;
     model.position.set(site.origin[0] - 761000, 0.35, 2963000 - site.origin[1]);
@@ -49,4 +69,14 @@ export function addLandmarks(group, rows, plain) {
     group.add(model);
   }
   return rows.filter((b) => !found.includes(b));
+}
+
+export function publishLandmarks(group) {
+  for (const staged of group.children.slice()) {
+    const model = staged.userData.reuse;
+    if (!model) continue;
+    model.position.copy(staged.position);
+    group.remove(staged);
+    group.add(model);
+  }
 }

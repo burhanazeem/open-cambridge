@@ -82,8 +82,9 @@ async function liveBus(t, terrain) {
   const trip = { type: "trip", id: "trip", attributes: {} };
   const vehicle = { id: "bus", attributes, relationships: { route: { data: { id: "1" } }, trip: { data: { id: trip.id } } } };
   const target = { route: "1", vehicleId: "bus", tripId: trip.id };
+  const feed = { data: [vehicle], included: [trip] };
   t.mock.method(globalThis, "fetch", async url =>
-    Response.json(url === "data/bus-routes.json" ? { routes } : { data: [vehicle], included: [trip] }));
+    Response.json(url === "data/bus-routes.json" ? { routes } : feed));
   let poll;
   t.mock.method(globalThis, "setTimeout", fn => { poll = fn; });
   const noop = () => {};
@@ -100,8 +101,54 @@ async function liveBus(t, terrain) {
   buses.visible = true;
   await new Promise(resolve => setImmediate(resolve));
   t.after(() => { buses.visible = false; });
-  return { x, y, buses, nearest, attributes, trip, target, vehicle, poll: () => poll() };
+  return { x, y, buses, nearest, attributes, trip, target, vehicle, feed, poll: () => poll() };
 }
+
+test("bus labels protect parked vehicles, release old boards and repaint after a layer switch", async t => {
+  const { x, y, buses, feed, vehicle, poll } = await liveBus(t);
+  const boards = () => buses.group.children.filter(m => m.isMesh && !m.isInstancedMesh && m.visible);
+  buses.update(x, y);
+  const parked = boards()[0].material;
+  for (let i = 0; i < 20; i++) {
+    const id = "extra-" + i, bus = structuredClone(vehicle);
+    bus.id = bus.relationships.trip.data.id = id;
+    feed.data.push(bus);
+    feed.included.push({ type: "trip", id, attributes: { headsign: id } });
+  }
+  await poll();
+  assert.equal(buses.update(x, y), 21);
+  const labels = new Set(boards().map(m => m.material));
+  assert.equal(labels.size, 22, "one route number and 21 shared front and side signs");
+  let textures = 0, materials = 0;
+  for (const label of labels) {
+    assert.ok(label.map, "visible destinations take priority over the cache limit");
+    label.map.addEventListener("dispose", () => textures++);
+    label.addEventListener("dispose", () => materials++);
+  }
+  feed.data.length = 1;
+  await poll();
+  assert.equal(buses.update(x, y), 1);
+  assert.deepEqual([textures, materials], [6, 6]);
+  assert.equal(boards()[0].material, parked);
+  assert.equal(parked.map.image.text, "1  HARVARD SQUARE");
+  buses.update(x + 500, y);
+  const badge = buses.group.children.find(m => m.isSprite && m.visible);
+  const oldBadge = badge.material;
+  oldBadge.map.addEventListener("dispose", () => textures++);
+  oldBadge.addEventListener("dispose", () => materials++);
+  buses.update(x, y);
+  assert.equal(boards()[0].material, parked);
+  buses.visible = false;
+  assert.deepEqual([textures, materials], [23, 23]);
+  buses.visible = true;
+  await new Promise(resolve => setImmediate(resolve));
+  buses.update(x + 500, y);
+  assert.notEqual(badge.material, oldBadge);
+  assert.equal(badge.material.map.image.text, "1");
+  buses.update(x, y);
+  assert.notEqual(boards()[0].material, parked);
+  assert.equal(boards()[0].material.map.image.text, "1  HARVARD SQUARE");
+});
 
 test("a ride follows the snapped lane at the rendered height and stops if the report becomes invalid", async t => {
   const terrain = { enabled: true, elevationAt: () => 36 };

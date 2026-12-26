@@ -21,17 +21,17 @@ node viewer/coverage.cjs --check --housing /tmp/housing-render.json --commercial
 | City type `BLDG` | 14,206 | 13,312 |
 | Original study buildings | 238 | 233 |
 | Other buildings tested for new detail | 13,968 | 13,079 |
-| Other buildings with new windows | 13,184 | 12,329 |
-| Regular window bays across those buildings | 744,175 | 689,515 |
-| Other buildings with residential entrances | 7,449 | 7,449 |
-| Other buildings with both regular windows and a residential entrance | 7,448 | 7,448 |
-| Other buildings with a storefront door | 100 | 100 |
-| Storefront bays on those buildings | 233 | 233 |
+| Other buildings with new windows | 13,185 | 12,330 |
+| Regular window bays across those buildings | 793,710 | 737,816 |
+| Other buildings with residential entrances | 7,703 | 7,703 |
+| Other buildings with both regular windows and a residential entrance | 7,702 | 7,702 |
+| Other buildings with a storefront door | 103 | 103 |
+| Storefront bays on those buildings | 241 | 241 |
 | Other buildings with any new window, trim or entry geometry | 13,520 | 12,662 |
 
 The original four-street study produces geometry for **304** IDs. It includes 238 buildings plus 66 outbuildings, walkways and mobile structures. The list includes all 304 and leaves the new layout fields blank for them. Street totals count these other 66 only in `pilot_other`. A study building can belong to a cross street in the parcel data.
 
-There are 706 street and place labels. New window geometry appears under 677 and new entrances under 583. The last summary row has an empty street. It accounts for 894 buildings, including 838 with no parcel overlap and 56 with no address on the selected parcel. The 13,312 labeled buildings include 28 street names without a number. One parcel uses the number zero.
+There are 706 street and place labels. New window geometry appears under 677 and new entrances under 586. The last summary row has an empty street. It accounts for 894 buildings, including 838 with no parcel overlap and 56 with no address on the selected parcel. The 13,312 labeled buildings include 28 street names without a number. One parcel uses the number zero.
 
 ## What each field measures
 

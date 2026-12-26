@@ -52,7 +52,7 @@ function shade(h, f) {
 const num = (v, d) => (Number.isFinite(+v) ? +v : d);
 
 // Cambridge housing-stock period from the assessor style string, kind and year
-function period(style, kind, year) {
+export function period(style, kind, year) {
   const s = String(style || "").toUpperCase();
   if (kind === "glass" || kind === "metal") return "modern";
   if (/MODERN|CONTEMP|CONDO-?MID|OFFICE|LAB/.test(s) || year >= 1960) return "modern";

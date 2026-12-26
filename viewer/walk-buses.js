@@ -15,6 +15,7 @@ import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 // - The generic 40 ft bus has a close exterior and a cheaper distance model.
 //   Door locations, livery and roof equipment are illustrative.
 import { busGeometry, busSign, destinationBoard } from "./fleet-detail.mjs";
+import { labelMaterials } from "./label-materials.mjs";
 import * as T from "three";
 import { reportedPattern } from "./bus.js";
 import { riding } from "./ride-camera.js";
@@ -131,51 +132,47 @@ export async function walkBuses(scene, nav, terrain, environment) {
   contact.count = 0;
   contact.raycast = () => {};
   group.add(contact);
-  const signs = new Map(), boards = [], panel = new T.PlaneGeometry(7.33, .91);
+  const signs = labelMaterials(16, destinationBoard), boards = [], panel = new T.PlaneGeometry(7.33, .91);
   const offsets = [
     new T.Matrix4().makeTranslation(0, 8.31, 19.928),
     new T.Matrix4().makeRotationY(-Math.PI / 2).scale(new T.Vector3(.93, .95, 1)).setPosition(-4.44, 8.08, 11.34),
     new T.Matrix4().makeRotationY(Math.PI).scale(new T.Vector3(.45, 1, 1)).setPosition(0, 7.76, -19.96),
   ];
   function boardAt(i, text, matrix) {
-    if (!signs.has(text)) signs.set(text, destinationBoard(text));
+    const material = signs.get(text);
     if (!boards[i]) {
-      boards[i] = new T.Mesh(panel, signs.get(text));
+      boards[i] = new T.Mesh(panel, material);
       boards[i].matrixAutoUpdate = false;
       group.add(boards[i]);
     }
     const board = boards[i];
     board.visible = true;
-    board.material = signs.get(text);
+    board.material = material;
     board.matrix.multiplyMatrices(matrix, offsets[i % 3]);
     board.matrixWorldNeedsUpdate = true;
   }
-  // Route badges: one material per route, drawn once on a canvas; a pool of sprites, one per bus shown.
-  const badgeMaterials = new Map();
-  function badgeMaterial(text) {
-    if (!badgeMaterials.has(text)) {
-      const c = document.createElement("canvas"), g = c.getContext("2d");
-      c.width = 128;
-      c.height = 64;
-      g.fillStyle = "#ffc72c";
-      g.strokeStyle = "#2b2100";
-      g.lineWidth = 5;
-      g.beginPath();
-      g.roundRect(4, 4, 120, 56, 14);
-      g.fill();
-      g.stroke();
-      g.fillStyle = "#2b2100";
-      g.font = "800 " + (text.length > 3 ? 34 : 42) + "px system-ui, sans-serif";
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      g.fillText(text, 64, 35);
-      const map = new T.CanvasTexture(c);
-      map.colorSpace = T.SRGBColorSpace;
-      map.anisotropy = 4;
-      badgeMaterials.set(text, new T.SpriteMaterial({ map, fog: false }));
-    }
-    return badgeMaterials.get(text);
-  }
+  // Buses on the same route share a badge. Only paint one when a distant bus needs it.
+  const badgeMaterials = labelMaterials(32, text => {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    c.width = 128;
+    c.height = 64;
+    g.fillStyle = "#ffc72c";
+    g.strokeStyle = "#2b2100";
+    g.lineWidth = 5;
+    g.beginPath();
+    g.roundRect(4, 4, 120, 56, 14);
+    g.fill();
+    g.stroke();
+    g.fillStyle = "#2b2100";
+    g.font = "800 " + (text.length > 3 ? 34 : 42) + "px system-ui, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(text, 64, 35);
+    const map = new T.CanvasTexture(c);
+    map.colorSpace = T.SRGBColorSpace;
+    map.anisotropy = 4;
+    return new T.SpriteMaterial({ map, fog: false });
+  });
   const badges = [];
   function badgeAt(i) {
     if (!badges[i]) {
@@ -257,6 +254,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
       const badgeMoved = badge.userData.bus !== vehicle.id || badge.userData.route !== vehicle.route;
       badge.userData.bus = vehicle.id;
       badge.userData.route = vehicle.route;
+      if (!detailed && (badgeMoved || !badge.visible)) badge.material = badgeMaterials.get(badgeText(route, vehicle));
       badge.visible = !detailed;
       if (badgeMoved || !previous || previous.vehicle.id !== vehicle.id || previous.vehicle.route !== vehicle.route ||
           (detailed && previous.title !== bus.info.title) || !samePose(shown, bus.shown)) {
@@ -271,7 +269,6 @@ export async function walkBuses(scene, nav, terrain, environment) {
           boardAt(slot * 3 + 1, title, m);
           boardAt(slot * 3 + 2, badgeText(route, vehicle), m);
         }
-        badge.material = badgeMaterial(badgeText(route, vehicle));
         badge.position.set(at[0], road.y + BADGE_Y, -at[1]);
         changed = true;
       }
@@ -290,6 +287,10 @@ export async function walkBuses(scene, nav, terrain, environment) {
     contact.count = close;
     for (let i = close * 3; i < boards.length; i++) boards[i].visible = false;
     for (let i = n; i < badges.length; i++) badges[i].visible = false;
+    if (changed) {
+      signs.trim(boards);
+      badgeMaterials.trim(badges);
+    }
     return n;
   }
 
@@ -348,6 +349,8 @@ export async function walkBuses(scene, nav, terrain, environment) {
         for (const mesh of [near, far]) mesh.count = mesh.userData.buses.length = 0;
         for (const board of boards) board.visible = false;
         for (const badge of badges) badge.visible = false;
+        signs.clear();
+        badgeMaterials.clear();
       }
     },
     get visible() { return group.visible; },

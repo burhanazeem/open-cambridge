@@ -33,7 +33,8 @@ export function facadeCanvas(kind, variant = 0, blank = false) {
   let c = cache.get(key);
   if (c) return c;
   c = makeCanvas();
-  const ctx = c.getContext("2d");
+  // Each window mask reads and writes its glass region before upload.
+  const ctx = c.getContext("2d", { willReadFrequently: !blank });
   const wallRng = rng(hash("wall:" + kind + v));
   const winRng = rng(hash("win:" + kind + v));
   openings = [];

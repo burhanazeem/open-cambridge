@@ -45,20 +45,22 @@ export function studyRoofs(group, byId, byRow, rows, records, x, y) {
   // walls, opening positions and every vertex from the four-street pilot.
   for (const mesh of group.children) {
     const b=byId.get(mesh.userData.bldgID);
-    if (!(b?.housing || b?.business) || distance(b)>=230 || !mesh.name.startsWith("Pilot ")) continue;
+    if (!(b?.housing || b?.business) || !mesh.name.startsWith("Pilot ")) continue;
     const roof=mesh.userData.pilotRoof;
     const {position:p,color:c,wallInfo} = mesh.geometry.attributes;
     if (!roof && !wallInfo) continue;
-    if (!parts.has(b)) parts.set(b,{vertices:[],index:[]});
-    const shape=parts.get(b), offset=shape.vertices.length/3;
-    for(let i=0;i<p.count;i++) shape.vertices.push(p.getX(i),-p.getZ(i),p.getY(i));
-    for (const i of mesh.geometry.index.array) shape.index.push(offset+i);
+    // The roof keeps its color when the projecting trim drops out of range.
     if(roof) {
       const [r,g,t]=residentialRoofTint(b);
       for(let i=0;i<c.count;i++) c.setXYZ(i,c.getX(i)*r,c.getY(i)*g,c.getZ(i)*t);
       c.needsUpdate=true;
       targets.add(b[4]);
     }
+    if (distance(b)>=230) continue;
+    if (!parts.has(b)) parts.set(b,{vertices:[],index:[]});
+    const shape=parts.get(b), offset=shape.vertices.length/3;
+    for(let i=0;i<p.count;i++) shape.vertices.push(p.getX(i),-p.getZ(i),p.getY(i));
+    for (const i of mesh.geometry.index.array) shape.index.push(offset+i);
   }
   for(const [b,shape] of parts) detail(b,shape);
   survey.flush();

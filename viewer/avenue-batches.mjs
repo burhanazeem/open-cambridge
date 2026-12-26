@@ -120,7 +120,6 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
     panes = new Panels(),
     type = new Panels(),
     labels = new Map();
-  let canvas, ctx;
   function writer(frame) {
     const { X, Y, u, v, row, base = 0 } = frame;
     const place = (list, x, y, z, w, h, d, color, tilt = 0, turn = 0) => {
@@ -157,24 +156,13 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
       const key = text + "/" + bg + "/" + fg + "/" + oval;
       if (!labels.has(key)) {
         if (labels.size >= 64) return;
-        if (!canvas) {
-          canvas = document.createElement("canvas");
-          canvas.width = 2048;
-          canvas.height = 1536;
-          ctx = canvas.getContext("2d");
-        }
-        signFace(ctx, labels.size, text, bg, fg, w / h, oval);
-        labels.set(key, labels.size);
+        labels.set(key, { i: labels.size, text, bg, fg, ratio: w / h, oval });
       }
-      const i = labels.get(key),
+      // Store pixel coordinates until the final number of signs is known.
+      const { i } = labels.get(key),
         l = (i % 4) * 512,
         t = (i >> 2) * 96;
-      panel(type, x, y, z, w, h, null, turn, [
-        (l + 3) / 2048,
-        1 - (t + 93) / 1536,
-        (l + 509) / 2048,
-        1 - (t + 3) / 1536,
-      ]);
+      panel(type, x, y, z, w, h, null, turn, [l + 3, t + 93, l + 509, t + 3]);
     }
     return { box, column, glass, sign };
   }
@@ -201,6 +189,18 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
     if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
     if (type.owner.length) {
+      // Each label keeps its full resolution. Avoid allocating and uploading
+      // a full 64-label canvas on blocks with just a handful of signs.
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.min(labels.size, 4) * 512;
+      canvas.height = Math.ceil(labels.size / 4) * 96;
+      const ctx = canvas.getContext("2d");
+      for (const { i, text, bg, fg, ratio, oval } of labels.values())
+        signFace(ctx, i, text, bg, fg, ratio, oval);
+      for (let i = 0; i < type.uv.length; i += 2) {
+        type.uv[i] /= canvas.width;
+        type.uv[i + 1] = 1 - type.uv[i + 1] / canvas.height;
+      }
       const map = new T.CanvasTexture(canvas);
       map.colorSpace = T.SRGBColorSpace;
       map.anisotropy = 4;
@@ -209,6 +209,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
         new T.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.015, depthWrite: false }),
         label + " lettering",
       );
+      return map;
     }
   }
   return { writer, finish };

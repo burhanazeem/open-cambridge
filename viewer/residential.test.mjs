@@ -249,6 +249,11 @@ test("waterfront and pilot detailing leaves the two source shells in place", () 
   const roof = new T.Mesh(geometry);
   roof.name = "Pilot roof";
   roof.userData = { bldgID: pilot[0], pilotRoof: true };
+  const distant = new T.Group(), farRoof = roof.clone();
+  farRoof.geometry = geometry.clone();
+  distant.add(farRoof);
+  draw(distant, record, 300);
+  assert.equal(distant.children.length, 1);
   const before = position.array.slice(), index = geometry.index.array.slice();
   const group = new T.Group();
   group.add(roof);
@@ -257,6 +262,7 @@ test("waterfront and pilot detailing leaves the two source shells in place", () 
   assert.deepEqual(position.array,before);
   assert.deepEqual(geometry.index.array,index);
   assert.ok(color.array.every(Number.isFinite) && color.array.some(c => c !== 0.5));
+  assert.deepEqual(farRoof.geometry.attributes.color.array, color.array);
   const trim = group.getObjectByName("Residential roof trim");
   assert.ok(trim.count > 0 && trim.userData.instances.every(row => row === b[4]));
   assert.equal(group.children.length, 2);

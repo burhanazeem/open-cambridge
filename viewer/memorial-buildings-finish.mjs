@@ -273,14 +273,26 @@ function patternedWall(kind, surface, mask, random) {
     }
 }
 
-function makeAtlas() {
-  const size = 512,
-    surface = document.createElement("canvas"),
-    mask = document.createElement("canvas");
-  surface.width = surface.height = mask.width = mask.height = size;
+const size = 512;
+export const atlasBytes = size * size * 4 * names.length;
+
+function canvas(side) {
+  // Use the same rasterizer for a direct visit and a streamed block.
+  // Edge antialiasing can differ between DOM and offscreen canvases.
+  if (typeof OffscreenCanvas !== "undefined") {
+    const offscreen = new OffscreenCanvas(side, side);
+    if (offscreen.getContext("2d", { willReadFrequently: true })) return offscreen;
+  }
+  const c = document.createElement("canvas");
+  c.width = c.height = side;
+  return c;
+}
+
+export function paintAtlas(create = canvas) {
+  const surface = create(size), mask = create(size);
   let seed = 991739;
   const random = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-  const data = new Uint8Array(size * size * 4 * names.length);
+  const data = new Uint8Array(atlasBytes);
   for (const [id, kind] of names.entries()) {
     patternedWall(kind, surface, mask, random);
     const color = surface.getContext("2d").getImageData(0, 0, size, size).data;
@@ -292,6 +304,10 @@ function makeAtlas() {
     }
     data.set(color, id * size * size * 4);
   }
+  return data;
+}
+
+function makeAtlas(data) {
   const atlas = new T.DataArrayTexture(data, size, size, names.length);
   atlas.wrapS = atlas.wrapT = T.RepeatWrapping;
   atlas.magFilter = T.LinearFilter;
@@ -305,8 +321,8 @@ function makeAtlas() {
 
 // Keep Lambert lighting, shadow maps, fog and color management intact. The
 // small view-dependent glint is an illustrated horizon, not a captured scene.
-export function buildingFinish(renderer) {
-  const atlas = makeAtlas();
+export function buildingFinish(renderer, pixels) {
+  const atlas = makeAtlas(pixels ?? paintAtlas());
   renderer?.initTexture(atlas);
   const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
   mat.onBeforeCompile = (shader) => {

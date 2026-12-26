@@ -16,7 +16,7 @@ Checked 2026-12-26. These sources provide examples of local design. No images or
 
 A small difference between the normals of two triangles can put the halves of a rectangular wall in different groups. The local window layout reunites isolated triangles only where they share an exact diagonal and the two remaining corners match within 0.01 ft. It keeps the entry's coordinate frame and leaves the selected shop front alone. This can recover bays and increase the trim count on affected walls. Otherwise profile geometry replaces stock pieces one for one and the two glass surfaces still share a room.
 
-The renderer batches the shapes by profile and retains building rows for terrain seating and picking. On near buildings, profiles apply within 110 ft of the view focus, or 60 ft on phones. Distances use Walk's local feet. Distant walls and large buildings outside the detail range retain simpler treatments. Run `node --test viewer/residential-windows.test.mjs` from the repository root.
+The renderer batches the shapes by profile and retains building rows for terrain seating and picking. Walk keeps window profiles within 210 ft of the loaded block center so the closest façades retain their trim for an entire 155 ft stride. Other viewers use a 110 ft profile radius, or 60 ft on phones. Distances use Walk's local feet. Distant walls and large buildings outside the detail range retain simpler treatments. Run `node --test viewer/residential-windows.test.mjs` from the repository root.
 
 Review examples for snapshot `cambridge-2026-12-23` use the [City overlap table](../data/building-parcel-overlaps.csv). Each has one recorded overlap and a mesh dated 2010-04-14.
 

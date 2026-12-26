@@ -122,11 +122,11 @@ function mount(group, items, mat, glazing) {
   group.add(mesh);
 }
 
-export function commercialWalls(group, mats, {eye} = {}) {
+export function commercialWalls(group, mats, {eye, commercial = 190, trim, finish} = {}) {
   const metal = [], glass = [];
   const mobile = (globalThis.innerWidth ?? 1024) < 700;
   function building(b, faces, levels, style, distance, streets) {
-    if (!b.business || b.detailed || distance >= 190) return null;
+    if (!b.business || b.detailed || distance >= commercial) return null;
     const walls = sections(b, faces, eye, streets);
     if (!walls.length) return null;
     const {kind} = b.business;
@@ -145,8 +145,8 @@ export function commercialWalls(group, mats, {eye} = {}) {
     const before = metal.length;
     for (const wall of walls) {
       const {reg, X,Y,u,v,side,mid,width,low,high,base,range,facing} = wall;
-      const near = range < (mobile ? 110 : 160);
-      const close = range < (mobile ? 64 : 115);
+      const near = range < (trim ?? (mobile ? 110 : 160));
+      const close = range < (finish ?? (mobile ? 64 : 115));
       const door = entry?.wall === wall;
       // Match the texture grid in wallTriangles, including truncated spans.
       const full = reg.max-reg.min;
