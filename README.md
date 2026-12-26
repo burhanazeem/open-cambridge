@@ -8,6 +8,8 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 [![Open Cambridge citywide atlas](preview.png)](https://burhanazeem.github.io/open-cambridge/Cambridge.html)
 
+[**Every Lot**](lots/) compares the mapped use and dimensions of every FY2027 parcel with selected November 2026 zoning rules. Try [6 Harrington Road](lots/#F_755629_2969907) and its neighbor [8 Harrington Road](lots/#F_755631_2969872). Read the [methods and limits](lots/README.md) before using the results.
+
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
 
 ## Help get a block right

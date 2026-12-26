@@ -1,0 +1,445 @@
+{
+  "base_districts": 57,
+  "checks": {
+    "accessory": {
+      "info": 3711,
+      "review": 85
+    },
+    "active": {
+      "info": 88,
+      "review": 243
+    },
+    "active-use": {
+      "info": 334
+    },
+    "aho": {
+      "info": 12728
+    },
+    "alewife": {
+      "review": 43
+    },
+    "alewife-open": {
+      "review": 150
+    },
+    "alewife-permeable": {
+      "review": 150
+    },
+    "alewife-retail": {
+      "info": 15
+    },
+    "alewife-small": {
+      "review": 5
+    },
+    "animals": {
+      "info": 10704
+    },
+    "approval": {
+      "info": 1197
+    },
+    "area": {
+      "review": 2414
+    },
+    "article-22": {
+      "info": 123
+    },
+    "band": {
+      "review": 956
+    },
+    "basement": {
+      "info": 355,
+      "review": 288
+    },
+    "bikes": {
+      "info": 9586
+    },
+    "boundary": {
+      "review": 121
+    },
+    "bza": {
+      "info": 4703
+    },
+    "central-bank": {
+      "review": 1
+    },
+    "central-far": {
+      "review": 12
+    },
+    "central-front": {
+      "review": 65
+    },
+    "central-height": {
+      "review": 204
+    },
+    "central-yards": {
+      "review": 204
+    },
+    "consultation": {
+      "info": 1385
+    },
+    "cool": {
+      "info": 12839
+    },
+    "corner": {
+      "info": 3078
+    },
+    "corridor-design": {
+      "review": 478
+    },
+    "corridor-housing": {
+      "review": 1
+    },
+    "corridor-parking": {
+      "info": 9
+    },
+    "development-log": {
+      "info": 172
+    },
+    "dimension-use": {
+      "review": 70
+    },
+    "dimensions": {
+      "review": 812
+    },
+    "district": {
+      "review": 324
+    },
+    "district-open": {
+      "review": 28
+    },
+    "ecce": {
+      "review": 3
+    },
+    "echo": {
+      "review": 94
+    },
+    "existing": {
+      "info": 12381
+    },
+    "far": {
+      "info": 10696,
+      "review": 1331
+    },
+    "flood": {
+      "info": 12839
+    },
+    "floodplain": {
+      "review": 116
+    },
+    "formula-business": {
+      "review": 226
+    },
+    "front": {
+      "flag": 558,
+      "info": 432,
+      "pass": 2328,
+      "review": 8732
+    },
+    "frontage": {
+      "flag": 7,
+      "info": 18,
+      "pass": 5897,
+      "review": 6917
+    },
+    "grand-junction": {
+      "review": 9
+    },
+    "green-buffer": {
+      "review": 4
+    },
+    "green-building": {
+      "info": 205
+    },
+    "green-roof": {
+      "info": 205
+    },
+    "green-yards": {
+      "review": 23
+    },
+    "hammond": {
+      "review": 1
+    },
+    "harvard-bank": {
+      "review": 1
+    },
+    "harvard-height": {
+      "review": 184
+    },
+    "harvard-historic": {
+      "review": 159
+    },
+    "harvard-retail": {
+      "review": 64
+    },
+    "harvard-yards": {
+      "review": 184
+    },
+    "height": {
+      "flag": 34,
+      "pass": 4961,
+      "review": 7096
+    },
+    "incentive": {
+      "info": 1346
+    },
+    "inclusionary": {
+      "info": 11342
+    },
+    "institutional": {
+      "info": 373,
+      "review": 3
+    },
+    "kirkland": {
+      "review": 6
+    },
+    "length": {
+      "review": 6
+    },
+    "lesley": {
+      "review": 9
+    },
+    "loading": {
+      "info": 2135
+    },
+    "lot": {
+      "review": 5729
+    },
+    "lot-area": {
+      "review": 2
+    },
+    "lot-width": {
+      "review": 2
+    },
+    "mass-main": {
+      "review": 13
+    },
+    "massing": {
+      "info": 27
+    },
+    "memorial": {
+      "review": 15
+    },
+    "minimums": {
+      "info": 12589
+    },
+    "missing": {
+      "review": 458
+    },
+    "mixed-dimensions": {
+      "review": 359
+    },
+    "mxr": {
+      "info": 45,
+      "review": 34
+    },
+    "neighbor-meeting": {
+      "info": 103
+    },
+    "open": {
+      "info": 1004,
+      "review": 11585
+    },
+    "orientation": {
+      "review": 2110
+    },
+    "out-height": {
+      "info": 2964,
+      "review": 483
+    },
+    "out-yard": {
+      "info": 43,
+      "review": 3385
+    },
+    "parking": {
+      "info": 12839
+    },
+    "parking-cap": {
+      "info": 45
+    },
+    "parkway": {
+      "info": 7,
+      "review": 60
+    },
+    "parkway-height": {
+      "review": 60
+    },
+    "pathway": {
+      "review": 9
+    },
+    "permeable": {
+      "review": 10620
+    },
+    "plan": {
+      "review": 212
+    },
+    "planning-board": {
+      "info": 221
+    },
+    "porter": {
+      "review": 32
+    },
+    "portion": {
+      "info": 1886
+    },
+    "private": {
+      "review": 10620
+    },
+    "project-review": {
+      "info": 978
+    },
+    "prospect": {
+      "review": 136
+    },
+    "prospect-active": {
+      "review": 136
+    },
+    "pud-1": {
+      "info": 7
+    },
+    "pud-2": {
+      "info": 9
+    },
+    "pud-3": {
+      "info": 20
+    },
+    "pud-3a": {
+      "info": 4
+    },
+    "pud-4": {
+      "info": 19
+    },
+    "pud-4a": {
+      "info": 6
+    },
+    "pud-4b": {
+      "info": 18
+    },
+    "pud-4c": {
+      "info": 10
+    },
+    "pud-5": {
+      "info": 18
+    },
+    "pud-6": {
+      "info": 48
+    },
+    "pud-7": {
+      "info": 11
+    },
+    "pud-8": {
+      "info": 4
+    },
+    "pud-cdk": {
+      "info": 9
+    },
+    "pud-ks": {
+      "info": 11
+    },
+    "pud-por": {
+      "info": 13
+    },
+    "quad": {
+      "review": 107
+    },
+    "quad-yards": {
+      "review": 107
+    },
+    "rear": {
+      "flag": 277,
+      "info": 3099,
+      "pass": 3655,
+      "review": 4996
+    },
+    "rebuild": {
+      "info": 7049
+    },
+    "rectangle": {
+      "info": 7225
+    },
+    "school": {
+      "review": 48
+    },
+    "scope": {
+      "review": 81
+    },
+    "side": {
+      "flag": 1938,
+      "info": 602,
+      "pass": 2051,
+      "review": 7436
+    },
+    "signs": {
+      "info": 10040
+    },
+    "site-plan": {
+      "info": 170
+    },
+    "sliver": {
+      "info": 735
+    },
+    "spacing": {
+      "flag": 3,
+      "review": 243
+    },
+    "split": {
+      "review": 922
+    },
+    "split-far": {
+      "review": 268
+    },
+    "stepbacks": {
+      "review": 12
+    },
+    "stories": {
+      "flag": 4,
+      "info": 823,
+      "pass": 4124,
+      "review": 7076
+    },
+    "street-use": {
+      "review": 2
+    },
+    "transfer": {
+      "info": 374
+    },
+    "use": {
+      "flag": 13,
+      "info": 125,
+      "pass": 5793,
+      "review": 6908
+    },
+    "walden": {
+      "info": 1
+    }
+  },
+  "flagged_lots_by_reason": {
+    "front": 558,
+    "frontage": 7,
+    "height": 34,
+    "rear": 277,
+    "side": 1938,
+    "spacing": 3,
+    "stories": 4,
+    "use": 13
+  },
+  "gis": "2026-12-23",
+  "ordinance": "November 2026 · Supplement 9",
+  "results": {
+    "flag": 2340,
+    "match": 693,
+    "outside": 81,
+    "review": 9806
+  },
+  "rows": 12920,
+  "sha256_payload": "2bff4e00befcdb37dbdf2ff33490c3cd40784e87042b9d79e57853770b561f33",
+  "split": 935,
+  "unresolved_lots": 7637,
+  "unresolved_reference_differences": {
+    "far": 63,
+    "front": 5737,
+    "height": 316,
+    "open": 510,
+    "permeable": 445,
+    "rear": 1252,
+    "side": 4971
+  }
+}
