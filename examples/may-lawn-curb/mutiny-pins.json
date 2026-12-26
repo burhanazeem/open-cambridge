@@ -1,0 +1,30 @@
+{
+  "pin": "702b1396f7872d344e6f062bf861fd12c7ef4f55",
+  "files": [
+    {
+      "path": "packages/bim-pack-civil/src/swept-path.ts",
+      "blob": "36d6eb1e0a7ca4e6d1630cd300152d15746fd511"
+    },
+    {
+      "path": "packages/bim-pack-civil/src/feature-lines.ts",
+      "blob": "222b83a972e2dd86b15efdddba5cac8714c5b6ba"
+    },
+    {
+      "path": "packages/bim-pack-civil/src/site-zoning.ts",
+      "blob": "e5da0bbbec33c785bc512e82d3731ba960e7e994"
+    },
+    {
+      "path": "packages/bim-pack-civil/src/swept-path-terrain.ts",
+      "blob": "4461bf0d084d984e3392cdbde3cdaa2e2fbe9d5e"
+    },
+    {
+      "path": "packages/bim-pack-civil/src/index.ts",
+      "blob": "78295a7d70f01a4950a04f0cc88da30bdef51674"
+    },
+    {
+      "path": "packages/bim-pack/src/index.ts",
+      "blob": "241ffd2547845468d9e3c878e4a2f0f844e4d7e7"
+    }
+  ],
+  "node": "24.24.0"
+}
