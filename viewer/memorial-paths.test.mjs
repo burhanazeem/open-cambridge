@@ -123,3 +123,48 @@ test("All bike segments clear bridge decks, guardrails, fences and low park geom
   });
   assert.deepEqual([...hits], []);
 });
+
+test("Gravel edges preserve the mapped area and sit flush with Walk's footpaths", () => {
+  // Compute the source area independently, with inner rings subtracted.
+  let source = 0;
+  for (const [concrete, holes, points] of data.paving) {
+    if (concrete) continue;
+    const starts = [0, ...holes, points.length / 3];
+    for (let r = 1; r < starts.length; r++) {
+      let twice = 0;
+      for (let i = starts[r - 1]; i < starts[r]; i++) {
+        const j = i + 1 === starts[r] ? starts[r - 1] : i + 1;
+        twice += points[i * 3] * points[j * 3 + 1] - points[j * 3] * points[i * 3 + 1];
+      }
+      source += (Math.abs(twice) / 200) * (r === 1 ? 1 : -1);
+    }
+  }
+  const paths = addPaths(new T.Scene(), route, undefined, true);
+  let total = 0,
+    inside = 0,
+    edge = 0;
+  for (const mesh of paths.children) {
+    const { position: p, uv } = mesh.geometry.attributes;
+    const ix = mesh.geometry.index.array;
+    for (let i = 0; i < ix.length; i += 3) {
+      const a = ix[i],
+        b = ix[i + 1],
+        c = ix[i + 2];
+      if (uv.getX(a) !== 2) continue;
+      for (const id of [a, b, c]) {
+        assert.equal(uv.getX(id), 2);
+        assert.ok(Math.abs(p.getY(id) - 0.365) < 1e-6);
+        const d = uv.getY(id);
+        assert.ok(d >= 0 && d <= 3.201);
+        if (d < 0.001) edge++;
+        if (d > 0.7) inside++;
+      }
+      total +=
+        Math.abs(
+          (p.getX(b) - p.getX(a)) * (p.getZ(c) - p.getZ(a)) - (p.getX(c) - p.getX(a)) * (p.getZ(b) - p.getZ(a)),
+        ) / 2;
+    }
+  }
+  assert.ok(inside > 100 && edge > 100);
+  assert.ok(Math.abs(total / source - 1) < 0.0001, [total, source]);
+});

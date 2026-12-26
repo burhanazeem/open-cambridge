@@ -66,3 +66,28 @@ test("Park generates finite near and far geometry and a clear driver view", () =
   );
   assert.deepEqual([...hits], []);
 });
+
+test("The distant park uses the same tree transforms and tones with fewer triangles", () => {
+  const park = addPark(new T.Scene(), route);
+  let closeCount = 0,
+    farCount = 0,
+    instances = 0;
+  for (const lod of park.children) {
+    if (!lod.isLOD) continue;
+    const [{ object: near }, { object: far }] = lod.levels;
+    const solid = near.children.filter((m) => !m.material.transparent);
+    assert.deepEqual(near.position.toArray(), far.position.toArray());
+    assert.equal(solid.length, far.children.length);
+    for (const [i, mesh] of solid.entries()) {
+      const low = far.children[i];
+      assert.equal(low.count, mesh.count);
+      assert.deepEqual(low.instanceMatrix.array, mesh.instanceMatrix.array);
+      assert.deepEqual(low.instanceColor.array, mesh.instanceColor.array);
+      instances += mesh.count;
+      closeCount += mesh.geometry.index.count * mesh.count;
+      farCount += low.geometry.index.count * mesh.count;
+    }
+  }
+  assert.equal(instances, 2 * (site.trees.length + site.illustrative.length));
+  assert.ok(farCount < closeCount * 0.55);
+});

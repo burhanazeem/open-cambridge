@@ -1,3 +1,4 @@
+import { poleSpans } from "./avenue-life.mjs";
 // West Cambridge, illustrated circuit only. Feet east, north. Surveyed centres,
 // estimated fittings and frontage studies are separated in CIRCUIT-WEST.md.
 import * as T from "three";
@@ -174,6 +175,7 @@ export function circuitWest(group, x, y, mobile = false, along = false) {
     fittings.name = "West circuit City fixtures";
     drawFurniture(fittings, nearby, x, y, { solid: { mat: material } }, { avenue: true, mobile });
     for (const m of fittings.children) m.name = m.name.replace(/^Mass Ave /, "West circuit ");
+    poleSpans(fittings, nearby.filter(([kind]) => kind === "pole"), "West circuit");
     group.add(fittings);
   }
   const b = batches(group, x, y, mobile);

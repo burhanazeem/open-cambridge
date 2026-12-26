@@ -4,6 +4,7 @@
 // This also works on a phone without float buffers or a depth pre-pass.
 import * as T from "three";
 import { asphalt } from "./avenue-asphalt.mjs";
+import { streetStone, sidewalkStone } from "./paving-stone.mjs";
 
 export function roofField(buildings, x, y, mobile, height) {
   const span = 1600,
@@ -69,34 +70,6 @@ float bsAccess(vec3 eye,vec3 N){
   return 1.-(.63-.17*facing)*cutoff*block;
 }`;
 
-const pavement = `
-  // Local axes along the Central Square blocks, with staggered brick courses.
-  vec3 pAve = cameraPosition - vViewPosition * mat3(viewMatrix);
-  vec2 ave = pAve.xz - vec2(2187.6,4507.);
-  vec2 st = mat2(-.782,.623,-.623,-.782) * ave;
-  float along = (1.-smoothstep(56.,91.,abs(st.y))) *
-     smoothstep(-1110.,-920.,st.x)*(1.-smoothstep(510.,590.,st.x));
-  // Thin clay bands beside the MIT sidewalks, clipped to the actual walk
-  // polygons. The walk across the width of Lobby 7 remains light concrete.
-  vec2 mit = pAve.xz - vec2(5008.,6873.);
-  vec2 campus = mat2(.41,.912,.912,-.41) * mit;
-  if (abs(campus.x)<255. && abs(campus.y)<62.) {
-    float border = abs(abs(campus.y)-35.8);
-    along = (1.-smoothstep(2.7,3.1,border)) * smoothstep(22.,25.,abs(campus.x));
-    st = campus;
-  }
-  vec2 joint = st * vec2(1.5,3.);
-  joint.x += floor(joint.y)*.5;
-  vec2 edgeAve = min(fract(joint),1.-fract(joint));
-  float aaAve = clamp(length(fwidth(st)),.002,1.);
-  float mortar = 1.-smoothstep(.005,.024+aaAve,min(edgeAve.x*.66,edgeAve.y*.33));
-  float redAve = fract(sin(dot(floor(joint),vec2(.0131,1.809)))*613.01);
-  vec3 clay = mix(vec3(.23,.076,.043),vec3(.48,.196,.122),redAve);
-  clay = mix(clay,vec3(.23,.181,.15),.63*mortar);
-  clay = mix(clay,vec3(.33,.134,.086),smoothstep(.1,.42,aaAve));
-  diffuseColor.rgb = mix(diffuseColor.rgb,clay*(.64+diffuseColor.rgb*.68),along);
-`;
-
 // Grain is anchored to the survey grid so it stays still when walking.
 // Suited to face materials, instanced trim and the existing City paint mesh.
 const grit = `
@@ -133,23 +106,8 @@ const masonry = `
     diffuseColor.rgb *= 1.+.056*(wash-.5)*fade;
   }
 `;
-const paint = `
-  vec3 p = cameraPosition - vViewPosition * mat3(viewMatrix);
-  if(p.y>.013 && p.y<.036) {
-    vec2 uvPaint = p.xz;
-    float debris=aveGrain(floor(uvPaint*1.37));
-    float bits=aveGrain(floor(uvPaint*14.7));
-    float tooth=aveGrain(floor(vec2(uvPaint.x+uvPaint.y,uvPaint.y-uvPaint.x)*3.92));
-    float sharp = 1.-smoothstep(.08,.38,length(fwidth(uvPaint)));
-    float wear = aveGrain(floor(uvPaint*vec2(.51,.84)));
-    float chips = smoothstep(.689,.89,.42*bits+.28*tooth+.17*debris+.13*wear);
-    float coat = .88+sharp*(.23*(bits-.49)+.13*(tooth-.5)-.72*chips);
-    diffuseColor.rgb *= coat;
-  }
-`;
-
 export function shaded(material, field, mobile, finish = "facade") {
-  material.customProgramCacheKey = () => "oc-avenue-4-" + +mobile + "-" + finish;
+  material.customProgramCacheKey = () => "oc-avenue-5-" + +mobile + "-" + finish;
   material.onBeforeCompile = (s) => {
     s.uniforms.bsRoof = { value: field.texture };
     s.uniforms.bsPlan = { value: new T.Vector3(field.center.x, field.center.y, 1 / field.span) };
@@ -169,10 +127,11 @@ export function shaded(material, field, mobile, finish = "facade") {
     `,
       );
     if (finish === "pave") asphalt(s, mobile, field.paths, field.alignment);
+    else if (finish === "walk") sidewalkStone(s);
+    else if (finish === "solid") streetStone(s);
     else {
-      const texture = finish === "walk" ? pavement : finish === "solid" ? paint : masonry;
       s.fragmentShader =
-        grit + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n" + texture);
+        grit + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n" + masonry);
     }
   };
   return material;

@@ -1,3 +1,6 @@
+import { chaseReflection } from "./circuit-optics.mjs";
+import { streetsideLife } from "./streetside-life.mjs";
+import { streetContact } from "./street-contact.mjs";
 import * as T from "three";
 import { createWorld } from "./circuit-world.mjs";
 import { makeCircuitCar } from "./circuit-car.mjs";
@@ -98,9 +101,12 @@ function racingLine(scene, course) {
 export async function createRenderer(canvas, course, progress) {
   const mobile = matchMedia("(max-width:760px), (pointer:coarse)").matches;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  const finishView = streetContact(renderer, { film: true });
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(59, 1, 0.37, 1800);
-  const cars = Array.from({ length: 4 }, (_, i) => makeCircuitCar(i));
+  const optics = mobile ? null : chaseReflection();
+  const sunlight = { value: new T.Vector3() };
+  const cars = Array.from({ length: 4 }, (_, i) => makeCircuitCar(i, sunlight, !i && optics));
   // The block shadow map is cached. Dynamic cars use their own contact
   // shadow so a cached silhouette never hangs back after a pass.
   for (const car of cars) {
@@ -124,6 +130,8 @@ export async function createRenderer(canvas, course, progress) {
   }
   resize();
   const world = await createWorld(scene, renderer, course, mobile, progress);
+  sunlight.value = world.towardSun;
+  const life = streetsideLife(scene, mobile);
   function render(state, mode, view) {
     const p = state.player,
       d = p.d;
@@ -167,8 +175,11 @@ export async function createRenderer(canvas, course, progress) {
     );
     cam.fov = preview ? (portrait ? 70 : 49) : (portrait ? 74 : 56) + zoom * 7 + (state.boost ? 4 : 0);
     cam.updateProjectionMatrix();
-    world.update(d, cam, mode === "running" || mode === "count");
-    renderer.render(scene, cam);
+    world.update(d, cam, mode === "running" || mode === "count", state.time);
+    life.update(cam, state.time, { memorial: true, avenue: true, west: true });
+    optics?.update(renderer, scene, cars, scale === 1 && !nose);
+    finishView.draw(scene, cam, !mobile && scale === 1);
+    world.afterDraw();
   }
   return {
     render,
