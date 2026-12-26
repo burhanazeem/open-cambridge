@@ -35,9 +35,12 @@ async function run(browser, phone) {
   page.on("response", r => { if (r.status() >= 400) errors.push(r.url()); });
 
   await visit("#detours");
-  const paths = await $(".outings a").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
-  assert.deepEqual(paths, ["postcards/", "trees/"]);
-  await page.waitForFunction(() => [...document.querySelectorAll(".outings img")].every(img => img.naturalWidth > 0));
+  const paths = await $(".outings article .links a:first-child").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
+  assert.deepEqual(paths, ["circuit.html", "trees/", "postcards/"]);
+  for (const img of await $(".outings .cover img").all()) {
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate(el => el.decode());
+  }
   await click('.outings a[href="postcards/"]');
   await $("#save:enabled").waitFor();
   const pixels = () => $("#card").evaluate(canvas => canvas.toDataURL("image/jpeg", .1).slice(0, 30000));
