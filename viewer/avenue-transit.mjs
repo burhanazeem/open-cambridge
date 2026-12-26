@@ -307,8 +307,9 @@ export function avenueTransit(life, streets, x, y, mats, mobile = false) {
     screens = [],
     faces = [];
   const nearby = ([, a, b]) => Math.hypot(a - x, b - y) < (mobile ? 350 : 470);
-  for (const row of transit.roofs)
-    if (nearby(row)) shelter(frame(row[1], row[2], row[3], solid, screens, faces), row, mobile);
+  life.userData.avenueRoofs = transit.roofs.filter(nearby);
+  for (const row of life.userData.avenueRoofs)
+    shelter(frame(row[1], row[2], row[3], solid, screens, faces), row, mobile);
   for (const row of transit.poles)
     if (nearby(row)) pole(frame(row[1], row[2], row[3] + Math.PI * 0.36, solid, screens, faces), row[4]);
   mount(life, solid, false);

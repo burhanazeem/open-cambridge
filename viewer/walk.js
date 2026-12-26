@@ -4,6 +4,7 @@ import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { onAvenue, avenueLayer } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
+import { networkViewer, modes as gridModes } from "./city-layers.js";
 import { utilityViewer, transparentStreet } from "./river-cutaway.js";
 import { riverPatch, walkingHeight } from "./river-street.js";
 import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from "./river-route.mjs";
@@ -198,7 +199,7 @@ function showCard(card, x, y) {
 // street while buildings keep hiding what is behind them. Ground materials are shared with buildings,
 // so each mesh gets its own copy, and the original comes back when X-ray turns off.
 function xrayGround(on, g = ground) {
-  if (utilities?.mode) on = false;
+  if (utilities?.mode || network?.mode) on = false;
   // Train X-ray must borrow the dry material, never a wet reflection shader.
   if (evening?.wet) {
     evening.dispose();
@@ -751,8 +752,36 @@ function localStep(feet){
   dirty=true;
   return true;
 }
-let riverDesign=false, riverRoute=null, utilities=null;
+let riverDesign=false, riverRoute=null, utilities=null, network=null;
+function setNetwork(next,update=true){
+  if(next){
+    if(utilities.mode)setUnderground("");
+    if(riverDesign || riverRoute){
+      riverRoute=null;riverDesign=false;$("riverStop").value="";
+      loadBlock(true).catch(error);
+    }
+    if(state.roof)changeView(false);
+    closeDetails();
+    $("placeSettings").open=false;
+    $("trainTip").hidden=true;
+    if(document.pointerLockElement)document.exitPointerLock();
+  }
+  evening?.dispose();evening=null;
+  transparentStreet(ground,null);
+  xrayGround(false);
+  network.setView(next);
+  if(!next && trains?.visible && trains.xray)xrayGround(true);
+  if(update){
+    const s=at();
+    const target="point="+Math.round(s.x)+","+Math.round(s.y)+(next&&foot?"~field":"");
+    if(next || location.hash.startsWith("#point="))
+      history.replaceState(null,"",viewLink(target,state)+(next?"~"+next:""));
+  }
+  renderer.shadowMap.needsUpdate=true;
+  dirty=true;
+}
 function setUnderground(next,update=true){
+  if(next && network?.mode)setNetwork("",false);
   if(!utilities)return;
   // Return borrowed materials before swapping display modes or rebuilding.
   evening?.dispose();evening=null;
@@ -794,6 +823,7 @@ function stepRiver(feet) {
   focusB=null;closeDetails();dirty=true;
 }
 async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
+  if(network?.mode)setNetwork("",false);
   if(placeBusy)return;
   setWalk(false);clearBike();clearTurn();
   showTrainCard(null);
@@ -956,7 +986,7 @@ function draw() {
     shadowCenter = [cx, cy];
   }
   const glow = wet || liveLook?.nightFactor > 0;
-  const reflective = wet && !utilities.mode;
+  const reflective = wet && !utilities.mode && !network.mode;
   if (evening && (!glow || evening.wet !== reflective)) {
     evening.dispose();
     evening = null;
@@ -965,7 +995,8 @@ function draw() {
     evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, reflective);
     evening.beforeDraw(cam);
   }
-  if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
+  if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData);
+  else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else renderer.render(city, cam);
   disposeMaterials(previousMaterials);
   refreshHUD(s);
@@ -1240,7 +1271,7 @@ function frame() {
   if (dirty) draw();
   else {
     if (pendingHUD) refreshHUD(pendingHUD);
-    if (weatherFrame) { if(utilities.mode)draw();else renderer.render(city, cam); }
+    if (weatherFrame) { if(utilities.mode || network.mode)draw();else renderer.render(city, cam); }
   }
   requestAnimationFrame(frame);
 }
@@ -1256,6 +1287,7 @@ function updateLink() {
     history.replaceState(null, "", viewLink(location.hash.slice(1).split("~")[0], state));
 }
 function changeView(roof) {
+  if(roof && network?.mode)setNetwork("");
   if (state.roof === roof) return;
   showTrainCard(null);
   state.roof = roof;
@@ -1390,6 +1422,7 @@ function approach(x, y, street) {
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
 async function goPoint(x, y, address = "", building) {
+  if(network?.mode)setNetwork("",false);
   releasePlace(false);
   setWalk(false);
   clearBike();
@@ -1418,6 +1451,7 @@ async function goPoint(x, y, address = "", building) {
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
+  if(network?.mode)setNetwork("",false);
   releasePlace(false);
   setWalk(false);
   clearBike();
@@ -1682,6 +1716,7 @@ function pick(x, y) {
   }
   if(utilities.pick(ray,x,y,cam))return;
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  if(network.pick(ray))return;
   for (let hit of ray.intersectObject(solids, true)) {
     const d = hit.object.userData,
       b = d.bldgID
@@ -1726,6 +1761,7 @@ function controls(locate) {
     else goPlace(placeFor("river"),true).catch(error);
   };
   $("riverCompare").onclick=()=>{
+    if(network.mode)setNetwork("");
     setWalk(false);riverDesign=!riverDesign;
     syncPlaces(at());loadBlock(true).catch(error);
   };
@@ -1924,7 +1960,7 @@ function controls(locate) {
         immediate();
         setWalk(false);
         pauseRide();
-        const sign = !utilities.mode && shopAt(innerWidth / 2, innerHeight / 2);
+        const sign = !utilities.mode && !network.mode && shopAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
         else pick(innerWidth / 2, innerHeight / 2);
         if (sign || chosen) notice("Press Esc to use the panel.");
@@ -1933,7 +1969,7 @@ function controls(locate) {
     }
     // Browsers reject pointer capture once a lock is pending, so take it first.
     canvas.setPointerCapture(e.pointerId);
-    if (!utilities.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
+    if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
     pointer = [e.clientX, e.clientY, state.yaw, state.roof ? state.angle : state.tilt];
   };
   canvas.onpointerleave = (e) => {
@@ -1942,7 +1978,7 @@ function controls(locate) {
   let hoverWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
-      if (!utilities.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
+      if (!utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
         hoverWait = performance.now();
         showTrainCard(vehicleAt(e.clientX, e.clientY), e.clientX, e.clientY);
       }
@@ -1963,8 +1999,8 @@ function controls(locate) {
       setWalk(false);
       immediate();
       pauseRide();
-      const car = !utilities.mode && vehicleAt(e.clientX, e.clientY);
-      const sign = !utilities.mode && !car && shopAt(e.clientX, e.clientY);
+      const car = !utilities.mode && !network.mode && vehicleAt(e.clientX, e.clientY);
+      const sign = !utilities.mode && !network.mode && !car && shopAt(e.clientX, e.clientY);
       if (car) showTrainCard(car, e.clientX, e.clientY);
       else if (sign) showShopCard(sign);
       else {
@@ -2016,6 +2052,8 @@ function controls(locate) {
     )
       return;
     if (e.key === "Escape") {
+      if(network.selected){network.clear();return;}
+      if(network.mode){setNetwork("");return;}
       if(utilities.selected){utilities.clear();dirty=true;return;}
       if(utilities.mode){setUnderground("");return;}
       closeTurnMenu();
@@ -2133,7 +2171,7 @@ function controls(locate) {
     turnToPath();
   };
   $("center").onclick = () => turnToPath();
-  $("street").onclick = () => {if(utilities.mode)setUnderground("");changeView(false)};
+  $("street").onclick = () => {if(network.mode)setNetwork("");if(utilities.mode)setUnderground("");changeView(false)};
   $("roof").onclick = () => {if(utilities.mode)setUnderground("");changeView(true)};
   async function style(value) {
     if (value === state.plain) return;
@@ -2375,6 +2413,8 @@ async function start() {
   const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
   if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000);
   setup();
+  network=networkViewer(city,()=>{dirty=true;},setNetwork,()=>streets.lights||[]);
+  $("networkShow").onclick=()=>setNetwork(network.mode?"":"utilities");
   utilities=utilityViewer({
     scene:city, redraw:()=>{dirty=true}, stopWalk:()=>setWalk(false),
     switchMode:mode=>{
@@ -2408,7 +2448,21 @@ async function start() {
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
-    if (point) return goPoint(+point[1], +point[2]);
+    if (point) {
+      const layer=modes.find(m=>gridModes.includes(m));
+      await goPoint(+point[1],+point[2]);
+      if(layer && focusB?.[0]===+point[1] && focusB[1]===+point[2]){
+        pos=nav.nearest(+point[1],+point[2]);
+        if(modes.includes("field") && pos.dist<2500){
+          foot=[+point[1],+point[2]];
+          await loadBlock(true);
+          notice("Off-street view · nearest street shown · WASD to move",3800);
+        }
+        turnToPath();
+        setNetwork(layer);
+      }
+      return;
+    }
     const index = P.findIndex((p) => p[2] === loc);
     const { token, building: target } = linkedBuilding(modes, byRow, index);
     await jump(index >= 0 ? index : home, true, target);

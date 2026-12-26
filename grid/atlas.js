@@ -1,0 +1,477 @@
+"use strict";
+const $=id=>document.getElementById(id), canvas=$("map"), ctx=canvas.getContext("2d");
+const number=n=>n.toLocaleString("en-US");
+const sets={
+  mains:[
+    ["Water & branches","#58bcff","water"],["Storm drainage","#4fe1bd","storm trench culvert"],
+    ["Sanitary sewer","#ff9968","sewer"],["Combined sewer","#e598ff","combined"],
+    ["Manholes & access","#e3e9ed","manhole"],["Catch basins","#b2dcd8","inlet"],
+    ["Valves & fittings","#d1e983","valve fitting"],["Outfalls & pumps","#66ecf7","pump outfall"],
+    ["Structure footprints","#fde087","vault"],["Stormwater practices","#76c589","green"],
+    ["Retired records","#ac978d","retired"]
+  ],
+  street:[
+    ["Roads & bridges","#688797","road bridge lot"],["Sidewalks & paths","#9bb0aa","walk path plaza pedestrian"],
+    ["Curbs & driveways","#b4b9bb","curb drive"],["Pavement markings","#f9ecbf","paint"],
+    ["Bike facilities","#66e2c6","bike"],["Ramps","#fbac66","ramp"],["Signals","#f48677","signal"],
+    ["20 mph signs","#ffdc68","sign"],["Overhead signs","#f1b991","overheadSign"],
+    ["Street & park lights","#ffefac","lamp extraLight"],["Hydrants","#f96955","hydrant"],
+    ["Poles","#ceb2ef","pole"],["Trees with wire notes","#ebadf6","wireTree"],["Other trees","#77b99a","tree"],
+    ["Benches & barrels","#7cceb9","bench bin"],["Bus & subway access","#faab63","shelter station"],
+    ["Metered & accessible spaces","#87b5ed","meter access"],["Walls, stairs & fences","#b4b8bd","wall stairs fence"],
+    ["Water & channels","#5fa8cd","river channel"],["Utility facilities","#d499c8","facility"],
+    ["Billboards & markers","#efc588","billboard marker"],["Street intersections","#e3e6e0","junction"],
+    ["Planned or other status","#c39c84","pending plannedBike unknownPole"]
+  ],
+  refs:[["Street references","#ffbd75","drawing"]],
+  plans:[["Project segments","#ffab73","project"]]
+};
+const colors={},order={},off=new Set(["retired","pending","plannedBike","unknownPole","fence","wall","stairs","junction","pedestrian","tree","marker","billboard"]);
+for(const group of Object.values(sets))group.forEach(([,color,list],i)=>{
+  for(const t of list.split(" ")){colors[t]=color;order[t]=i;}
+});
+const refNames=["All","Electric","Comcast","Verizon","Data","LAN","HistoricGas","Water","Sewer"];
+const neighborhoods=[["Alewife",-8265,6316],["Porter",-1906,3793],["Harvard",-1881,-1674],
+  ["Central",2374,-4533],["Kendall",6974,-5568],["Inman",3252,-1431],["East Cambridge",8796,-2498],
+  ["Cambridgeport",335,-7750],["North Cambridge",-4352,7280],["West Cambridge",-9450,-405]];
+let info,cells,keys,core,drawings,surface,loading,roads,side,w,h,fit,zoom=1,cx,cy,focus,tab="mains",ref="All",picks=[],chosen,street,frame;
+const X=x=>w/2+(x-cx)*zoom,Y=y=>h/2-(y-cy)*zoom;
+const world=(x,y)=>[cx+(x-w/2)/zoom,cy-(y-h/2)/zoom];
+const coord=(x,y)=>[Math.round(x/side),Math.round(-y/side)].join(",");
+const total=(obj,list)=>list.split(" ").reduce((n,key)=>n+(obj[key]||0),0);
+const drawingMatch=r=>ref==="All" || (ref==="Sewer"?Object.keys(r[9]).some(k=>k.startsWith(ref)):!!r[9][ref]);
+const regular=(p,tag,str,cls)=>{
+  const node=document.createElement(tag);if(cls)node.className=cls;
+  if(str)node.textContent=str;p.append(node);return node;
+};
+function button(p,str,fn,cls){
+  const b=regular(p,"button",str,cls);b.type="button";b.onclick=fn;return b;
+}
+function link(p,str,url){
+  const a=regular(p,"a",str);
+  if(/^https?:\/\//i.test(url)){a.target="_blank";a.rel="noopener";}
+  else if(!/^(\.\.\/|[\w.-]+\.csv)/.test(url))return a;
+  a.href=url;return a;
+}
+function details(p,text,count){
+  const d=regular(p,"details"),s=regular(d,"summary",text);
+  if(count!==undefined)regular(s,"small",String(count));return d;
+}
+async function get(name){
+  const r=await fetch(name);
+  if(!r.ok)throw Error(name+" · HTTP "+r.status);
+  if(!name.endsWith(".gz"))return r.json();
+  const b=new Uint8Array(await r.arrayBuffer()),stream=new Response(b).body;
+  return new Response(b[0]===31?stream.pipeThrough(new DecompressionStream("gzip")):stream).json();
+}
+function onScreen(p){
+  const ids=new Set(),[x0,y0]=world(-10,-10),[x1,y1]=world(w+10,h+10);
+  for(let i=Math.round(x0/side);i<=Math.round(x1/side);i++)
+    for(let j=Math.round(-y0/side);j<=Math.round(-y1/side);j++)
+      for(const id of p.cells[i+","+j]||[])ids.add(id);
+  return Array.from(ids,i=>p.rows[i]);
+}
+function trace(paths,close=false){
+  ctx.beginPath();
+  for(const p of paths){
+    ctx.moveTo(X(p[0]/10),Y(p[1]/10));
+    for(let i=2;i<p.length;i+=2)ctx.lineTo(X(p[i]/10),Y(p[i+1]/10));
+    if(close)ctx.closePath();
+  }
+}
+function paint(row,color,size,alpha,save=true){
+  const paths=row[8];
+  ctx.globalAlpha=alpha;
+  if(paths[0].length===2){
+    const x=X(paths[0][0]/10),y=Y(paths[0][1]/10);
+    if(x< -5||x>w+5||y< -5||y>h+5)return;
+    ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+    if(size>=2.5){ctx.strokeStyle="#081f2c";ctx.lineWidth=.85;ctx.stroke();}
+  }else{
+    trace(paths);ctx.lineWidth=size;ctx.strokeStyle=color;ctx.stroke();
+  }
+  if(save)picks.push(row);
+}
+function label(text,x,y,sm=false,angle=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+  ctx.font=(sm?"12":"14")+"px Instrument, system-ui";ctx.textAlign="center";
+  ctx.lineWidth=4;ctx.strokeStyle="#0b2331";ctx.strokeText(text,0,0);
+  ctx.fillStyle=sm?"#dce8df":"#fffbe9";ctx.fillText(text,0,0);ctx.restore();
+}
+function repaint(){
+  if(!frame)frame=requestAnimationFrame(()=>{frame=null;draw();});
+}
+function draw(){
+  if(!info)return;
+  ctx.clearRect(0,0,w,h);
+  ctx.lineCap=ctx.lineJoin="round";ctx.globalAlpha=1;
+  const px=side*zoom,detail=px>116,overview=px<60;
+  const groups=sets[tab], shown=new Set(groups.flatMap(g=>g[2].split(" ")).filter(k=>!off.has(k)));
+  const count=c=>tab==="refs" && ref!=="All"?c.records[ref]||0:Array.from(shown).reduce((n,t)=>n+(c.counts[t]||0),0);
+  const legend=$("legend");legend.replaceChildren();
+  for(const [name,color,kinds] of groups.filter(g=>!off.has(g[2].split(" ")[0])).slice(0,4)){
+    const item=regular(legend,"span");regular(item,"i").style.setProperty("--color",color);
+    item.append(tab==="refs"?(ref==="All"?"Drawing index":ref+" references"):name.split(" &")[0]);
+  }
+  legend.hidden=!legend.childElementCount;
+  const size=[1,2,5,10,20,50,100,200,500,1000].filter(n=>n*zoom*3.280833<=78).pop()||1;
+  $("scale").style.width=size*zoom*3.280833+"px";$("scale").textContent=size+" m";
+  $("guide").textContent=tab==="street" && !surface && loading?"Loading street detail…":overview?
+    "256 m grid  ·  Select a square to explore":tab==="refs"?"Street index only  ·  Select a line for drawings":"Select a feature for its source  ·  Drag to pan";
+  ctx.save();
+  trace(info.outline,true);ctx.fillStyle="#203f4c";ctx.fill("evenodd");
+  ctx.strokeStyle="#74a6ae";ctx.lineWidth=1.2;ctx.stroke();ctx.clip("evenodd");
+  const max=Math.max(...keys.map(k=>count(cells[k])),1);
+  for(const k of keys){
+    const c=cells[k],x=X((c.i-.5)*side),y=Y((-c.j+.5)*side),n=count(c);
+    if(x+px<0||x>w||y+px<0||y>h)continue;
+    ctx.fillStyle=n?"#4db4a3":"#071d2c";ctx.globalAlpha=n?Math.sqrt(n/max)*(detail?.10:.4):.47;
+    ctx.fillRect(x,y,px,px);
+    ctx.strokeStyle="#bbd6d8";ctx.lineWidth=.75;ctx.globalAlpha=overview?.34:.25;ctx.strokeRect(x,y,px,px);
+  }
+  const nearRoads=detail?onScreen(core).filter(r=>r[0]==="street"):roads;
+  picks=[];
+  for(const r of nearRoads)paint(r,"#a0b5bf",detail?Math.max(2,zoom*15):1,detail?.21:.44,false);
+  if(detail&&tab!=="street")for(const r of nearRoads)paint(r,"#c0c8cb",.8,.28,false);
+  let rows;
+  if(tab==="refs"||tab==="plans")rows=onScreen(drawings);
+  else if(tab==="street" && !detail)rows=core.rows.filter(r=>["sign","signal","shelter","overheadSign"].includes(r[0]));
+  else if(tab==="mains"&&!detail)rows=core.rows.filter(r=>["water","storm","sewer","combined","retired","culvert","trench"].includes(r[0]));
+  else rows=[...onScreen(core),...(tab==="street"&&surface?onScreen(surface):[])];
+  rows=rows.filter(r=>shown.has(r[0]) && (r[0]!=="drawing" || drawingMatch(r)));
+  rows.sort((a,b)=>order[a[0]]-order[b[0]]);
+  for(const row of rows){
+    const k=row[0],point=row[8][0].length===2;
+    const refLine=k==="project"||k==="drawing";
+    const width=point?(detail?Math.min(4,1.7+zoom):1.55):refLine?(detail?4:1.5):
+      tab==="street"?(k==="paint"?1.1:.9):detail?Math.min(5,1.4+zoom*1.9):overview?.7:1.15;
+    paint(row,colors[k],width,detail?.91:refLine?.89:.69,detail);
+  }
+  if(tab==="plans"){
+    for(const r of nearRoads)if(r[9]?.length)paint(r,"#74ecd3",detail?2.5:1.5,.94,detail);
+    const mark=regular(legend,"span");regular(mark,"i").style.setProperty("--color","#74ecd3");mark.append("Traffic plans");
+  }
+  if(chosen)paint(chosen,"#fff7ae",chosen[8][0].length===2?6:4.7,1,false);
+  ctx.restore();
+  const c=cells[focus],x=X((c.i-.5)*side),y=Y((-c.j+.5)*side);
+  ctx.strokeStyle="#ffc06c";ctx.lineWidth=2;ctx.strokeRect(x,y,px,px);
+  ctx.fillStyle="#ffc06c";ctx.fillRect(x-1,y-1,6,6);ctx.fillRect(x+px-5,y+px-5,6,6);
+  if(!detail){
+    for(const [name,xx,yy] of neighborhoods.slice(0,w<600?5:10))label(name,X(xx),Y(yy),w<740);
+  }else{
+    const drawn=[],names=new Set();
+    for(const r of nearRoads){
+      if(names.has(r[3]))continue;
+      const p=r[8][0];let best=0,placement;
+      for(let i=2;i<p.length;i+=2){
+        const a=X(p[i-2]/10),b=Y(p[i-1]/10),u=X(p[i]/10),v=Y(p[i+1]/10);
+        const len=Math.hypot(u-a,v-b),tx=(a+u)/2,ty=(b+v)/2;
+        if(tx<35||ty<70||tx>w-35||ty>h-38||len<r[3].length*5||len<=best)continue;
+        if(drawn.some(([xx,yy])=>Math.abs(xx-tx)<90&&Math.abs(yy-ty)<35))continue;
+        best=len;placement=[tx,ty,true,Math.atan((v-b)/(u-a))];
+      }
+      if(placement){label(r[3],...placement);names.add(r[3]);drawn.push(placement);}
+    }
+    ctx.fillStyle="#ffc06c";ctx.font="12px Instrument,system-ui";ctx.fillText(focus,x+7,y+18);
+  }
+}
+function resize(){
+  const dpr=Math.min(2,devicePixelRatio||1),wasHome=zoom===fit;
+  w=canvas.clientWidth;h=canvas.clientHeight;canvas.width=w*dpr;canvas.height=h*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  fit=Math.min((w-35)/(33*side),Math.max(100,h-(w<600?86:148))/(23.5*side));
+  if(!zoom||wasHome)reset();else repaint();
+}
+function reset(){zoom=fit;cx=-.5*side;cy=14/zoom;repaint();}
+function magnify(f,x=w/2,y=h/2){
+  const [a,b]=world(x,y);zoom=Math.max(fit,Math.min(6,zoom*f));
+  if(zoom===fit)return reset();
+  cx=a-(x-w/2)/zoom;cy=b+(y-h/2)/zoom;repaint();
+}
+function nearest(x,y){
+  let dist=9/zoom,result;
+  for(const r of picks)for(const p of r[8]){
+    for(let i=0;i<p.length;i+=2){
+      const dx=p[i]/10-x,dy=p[i+1]/10-y;
+      const u=i?p[i-2]/10-x-dx:0,v=i?p[i-1]/10-y-dy:0;
+      const t=Math.min(1,Math.max(0,-(u*dx+v*dy)/(u*u+v*v||1)));
+      const d=Math.hypot(dx+t*u,dy+t*v);
+      if(d<=dist){result=r;dist=d;}
+    }
+  }
+  return result;
+}
+
+function docs(parent,id){
+  const project=info.plans[id];
+  if(!project)return;
+  link(parent,project.title+" ↗",project.url);
+  for(const doc of project.documents)link(parent,doc.title+" · PDF",doc.sourceUrl);
+}
+function planLinks(parent,i){
+  const plan=info.traffic[i], box=regular(parent,"div");
+  link(box,plan.title+" ↗",plan.sourceUrl);
+  regular(box,"small",[plan.street,plan.fromStreet,plan.toStreet].filter(Boolean).join(" · "));
+  for(const [name,title] of [["signPlanPages","Sign plan"],["signSchedulePages","Sign schedule"],["markingPlanPages","Markings"]]){
+    const pages=plan[name];if(!pages)continue;
+    link(box,title+" · p. "+[...new Set(pages)].join("–"),plan.sourceUrl+"#page="+pages[0]);
+  }
+}
+const refTitle=k=>k.replace(/([a-z])([A-Z0-9])/g,"$1 $2");
+function references(parent,r){
+  const fileDir="https://www.cambridgema.gov/TheWorks/documents/";
+  for(const [k,v] of Object.entries(r[9])){
+    const text=refTitle(k)+" · "+v;
+    if(/\.(pdf|jpg|tiff?|zip|png|dwg)$/i.test(v) && !/[\\/]/.test(v))link(parent,text+" ↗",fileDir+encodeURIComponent(v));
+    else regular(parent,"p",text);
+  }
+  link(parent,"GeoIndex record "+r[2]+" ↗",info.sources.index.url+"/query?objectIds="+r[2]+"&outFields=*&returnGeometry=false&f=pjson");
+}
+function inspect(row){
+  const p=$("record");p.replaceChildren();p.hidden=!row;chosen=row;
+  if(row){
+    const [kind,src,id,name,note,diam,a,b]=row,source=info.sources[src];
+    button(p,"×",()=>inspect(null)).setAttribute("aria-label","Close feature");
+    regular(p,"strong",name||source.label);
+    if(note)regular(p,"p",note);
+    if(a||b)regular(p,"p","Center depth · "+[a,b].map(n=>n?n.toFixed(1)+" ft":"unknown").join(" → "));
+    if(diam)regular(p,"p","Nominal diameter · "+diam+" in");
+    link(p,source.label+" · "+id+" ↗",source.url);
+    if(kind==="drawing")references(p,row);
+    if(kind==="project")docs(p,row[9]);
+    if(kind==="street")for(const i of row[9]||[])planLinks(p,i);
+    $("sheet").scrollTop=0;
+  }
+  repaint();
+}
+function jumpPoint(c,name){
+  if(!name)return c.anchor;
+  const x=c.i*side,y=-c.j*side;
+  let candidate,dist=Infinity;
+  for(const id of core.cells[focus]){
+    const r=core.rows[id];if(r[0]!=="street"||r[3]!==name)continue;
+    for(const p of r[8])for(let i=2;i<p.length;i+=2){
+      // Liang–Barsky clip to the local cell so searches land on this street.
+      const a=p[i-2]/10,b=p[i-1]/10,u=p[i]/10-a,v=p[i+1]/10-b;
+      let lo=0,hi=1;
+      for(const [t,s] of [[a-x,u],[b-y,v]]){
+        if(!s){if(Math.abs(t)>side/2)hi=-1;continue;}
+        const l=(-side/2-t)/s,h=(side/2-t)/s;
+        lo=Math.max(lo,Math.min(l,h));hi=Math.min(hi,Math.max(l,h));
+      }
+      if(hi<lo)continue;
+      const q=(hi+lo)/2,m=a+u*q,n=b+v*q,d=Math.hypot(m-x,n-y);
+      if(d<dist){candidate=[m,n];dist=d;}
+    }
+  }
+  return candidate||c.anchor;
+}
+function panel(){
+  const c=cells[focus],place=$("place"),walk=$("walk"),box=$("layers"),plans=$("plans");
+  for(const el of [place,walk,box,plans])el.replaceChildren();
+  $("locate").textContent="Cell "+(keys.indexOf(focus)+1)+" of "+keys.length+"  ·  Zoom in";
+  regular(place,"div","Grid "+focus+"   /   "+number(Math.round(c.area))+" m²","tag");
+  regular(place,"h2",street||c.streets[0]||"No named street");
+  if(c.streets.length>1){
+    const d=details(place,c.streets.length+" streets in this cell");
+    for(const st of c.streets)button(d,st,()=>select(focus,true,st));
+  }
+  const anchor=jumpPoint(c,street);
+  if(anchor){
+    const url="../walk.html#point="+anchor.map(Math.round).join(",")+"~";
+    for(const [mode,label] of [["fixtures","Walk 3D"],["utilities","X-ray"],["beneath","Below"]])link(walk,label,url+mode);
+  }else if(c.field){
+    regular(place,"p","Off-street GIS viewpoint. Walk shows the nearest street name. Use WASD to explore.","small");
+    const url="../walk.html#point="+c.field.join(",")+"~field~";
+    link(walk,"Off-street X-ray",url+"utilities");link(walk,"Below",url+"beneath");
+  }else regular(walk,"small","No named street entry here. Inspect any mapped features in plan view.");
+  if(focus==="1,6")link(place,"River & Pleasant · detailed pilot ↗","../walk.html#place=river~underground");
+  const records=(drawings.cells[focus]||[]).map(i=>drawings.rows[i]);
+  const refs=records.filter(r=>r[0]==="drawing"&&drawingMatch(r)), projects=records.filter(r=>r[0]==="project");
+  if(tab==="refs"){
+    regular(box,"h3","Drawing index");
+    const selectType=regular(box,"select");selectType.setAttribute("aria-label","Reference type");
+    for(const tag of refNames){
+      const count=tag==="All"?c.counts.drawing:c.records[tag];
+      const o=regular(selectType,"option",refTitle(tag)+" · "+(count||0));o.value=tag;o.selected=tag===ref;
+    }
+    selectType.onchange=()=>{ref=selectType.value;inspect(null);panel();};
+    regular(box,"p","Lines locate street records. They do not establish cable, conduit or gas routes. Files are leads and may be historical or unavailable.","small");
+    if(!refs.length)regular(box,"p","No matching references here.");
+    for(const r of refs.sort((a,b)=>a[3].localeCompare(b[3]))){
+      const d=details(box,r[3]||"Unnamed street","#"+r[2]);
+      d.ontoggle=()=>{if(d.open){chosen=r;repaint();}};
+      references(d,r);
+    }
+  }else if(tab==="plans"){
+    regular(box,"h3","Street project segments · "+projects.length);
+    regular(box,"p","Project years and proposed work do not establish current conditions.","small");
+    for(const r of projects){
+      const d=details(box,r[3],"#"+r[2]);
+      regular(d,"p",r[4]);docs(d,r[9]);
+      link(d,"DPW project record ↗",info.sources.work.url+"/query?objectIds="+r[2]+"&outFields=Street_Name,StreetFrom,StreetTo,YearProposed,YearCompleted,Webpage&returnGeometry=false&f=pjson");
+      d.ontoggle=()=>{if(d.open){chosen=r;repaint();}};
+    }
+  }else{
+    regular(box,"h3",tab==="mains"?"Utility records in this cell":"Street records in this cell");
+    for(const [label,color,list] of sets[tab]){
+      const types=list.split(" ");
+      const item=button(box,"",()=>{
+        for(const t of types)if(off.has(t))off.delete(t);else off.add(t);
+        if(chosen&&types.includes(chosen[0]))inspect(null);
+        item.setAttribute("aria-pressed",String(!off.has(types[0])));repaint();
+      },"item");
+      item.setAttribute("aria-pressed",String(!off.has(types[0])));
+      regular(item,"i").style.setProperty("--color",color);item.append(label);
+      regular(item,"b",number(total(c.counts,list)));
+    }
+    regular(box,"p",tab==="mains"?
+      c.estimates+" estimated pipe ends on intersecting records. Other depths are schematic. Zero records means no match in these sources.":
+      "Zoom in for individual objects. Locations and symbols are approximate. Greenery, outlines and planned work can be toggled above.","small");
+    const d=button(box,"Drawing references","item");regular(d,"b",String(c.counts.drawing||0));d.onclick=()=>setTab("refs");
+    const p=button(box,"DPW project segments","item");regular(p,"b",String(projects.length));p.onclick=()=>setTab("plans");
+  }
+  const streets=new Set(c.streets), leads=[];
+  if(streets.has("Fayerweather St") && (streets.has("Ivy St")||streets.has("Walden St")))leads.push(3);
+  if(streets.has("Vassal Ln"))leads.push(4);
+  if(streets.has("Hampshire St")&&streets.has("Cambridge St"))leads.push(5);
+  if(streets.has("Third St")||streets.has("Kendall St"))leads.push(1,2);
+  if(leads.length && info.leads){
+    regular(plans,"h3","Utility plans to check");
+    for(const i of leads)link(regular(plans,"div"),info.leads[i][0]+" ↗",info.leads[i][1]);
+  }
+  if(c.traffic.length){
+    regular(plans,"h3","Nearby plan references");
+    regular(plans,"p","Some plans cover only a crossing or frontage. Check drawing limits and dates.","small");
+    for(const i of c.traffic)planLinks(plans,i);
+  }
+  regular(plans,"p","Counts refer to records touching this cell. A line crossing a boundary appears in both cells. No excavation use.","small");
+}
+function catalog(){
+  const box=$("credits");box.replaceChildren();
+  regular(box,"p","City of Cambridge, Massachusetts · "+info.date);
+  regular(box,"p",keys.length+" cells of 256 × 256 m clipped to the City boundary, including water. "+keys.filter(k=>cells[k].anchor).length+" have a named street entry. Each row retains its source and record number.");
+  const menus=regular(box,"div",null,"links");
+  for(const [title,url] of [["Coverage CSV","coverage.csv"],["By source CSV","audit.csv"],["Source links CSV","sources.csv"]])link(menus,title,url).download=url;
+  regular(box,"h3","Reading the records");
+  regular(box,"p","City GIS records and design plans vary in date, status and accuracy. The street model uses a flat local ground plane. Only matched gravity pipe ends have depth estimates. Other depths, symbol dimensions and some orientations are illustrative. Never use these layers for excavation.");
+  regular(box,"p","The drawing index is a street locator. Electric, cable, communications, data and historical gas codes are references. Private service lines are excluded. The River & Pleasant study is separate.");
+  link(box,"Explore River & Pleasant ↗","../walk.html#place=river~underground");
+  regular(box,"h3","63 source layers");
+  regular(box,"p","Dates are source dates where provided or retrieval dates for live services. Counts below show input records before filtering. Terms vary by source. Public access alone does not establish redistribution rights.","small");
+  for(const [key,m] of Object.entries(info.sources).sort((a,b)=>a[1].label.localeCompare(b[1].label))){
+    const d=details(box,m.label,number(m.count));link(d,key+" · "+(m.date||"source date unavailable")+" ↗",m.url);
+    if(m.zip)link(d,"City shapefile ↗",m.zip);
+    regular(d,"p",m.note);
+  }
+  regular(box,"h3","Construction and traffic plan library");
+  for(const [id,project] of Object.entries(info.plans)){
+    const d=details(box,project.title,project.documents.length+" PDFs");docs(d,id);
+  }
+  regular(box,"h3","Electric, steam and utility drawings");
+  for(const [label,url] of info.leads||[])link(regular(box,"p"),label+" ↗",url);
+}
+
+function select(key,move=true,name=""){
+  if(!cells[key])return;
+  focus=key;street=name;
+  if(move){
+    cx=cells[key].i*side;cy=-cells[key].j*side;
+    zoom=Math.max(.17,Math.min((w-52)/side,(h-104)/side)*.89);
+  }
+  history.replaceState(null,"","#"+focus+"~"+tab);
+  $("sheet").scrollTop=0;inspect(null);panel();repaint();
+}
+function setTab(name){
+  tab=name;
+  for(const b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
+  if(tab==="street"&&!surface&&!loading){
+    loading=get("surface.json.gz").then(data=>{surface=data;repaint();}).catch(e=>{
+      loading=null;$("guide").textContent="Detail unavailable. Try Streets again. "+e.message;
+    });
+  }
+  select(focus,zoom===fit&&tab==="street",street);
+}
+function events(){
+  $("plus").onclick=()=>magnify(1.7);
+  $("minus").onclick=()=>magnify(1/1.7);
+  $("home").onclick=reset;
+  $("prev").onclick=()=>select(keys[(keys.indexOf(focus)-1+keys.length)%keys.length]);
+  $("next").onclick=()=>select(keys[(keys.indexOf(focus)+1)%keys.length]);
+  $("locate").onclick=()=>select(focus,true,street);
+  $("catalog").onclick=()=>{$("sources").showModal();};
+  $("closeSources").onclick=()=>$("sources").close();
+  for(const b of document.querySelectorAll("[data-tab]"))b.onclick=()=>setTab(b.dataset.tab);
+  const term=$("term"),results=$("results");
+  const norm=t=>t.toLowerCase().replace(/[.,]/g,"").replace(/\bstreet\b/,"st").replace(/\bavenue\b/,"ave")
+    .replace(/\broad\b/,"rd").replace(/\bdrive\b/,"dr").replace(/\bplace\b/,"pl").replace(/\blane\b/,"ln").trim();
+  const names=keys.flatMap(k=>[...new Set([...cells[k].streets,...(drawings.cells[k]||[]).map(i=>drawings.rows[i])
+    .filter(r=>r[0]==="drawing"&&r[3]).map(r=>r[3])])].map(n=>[n,k,norm(n)]));
+  term.oninput=()=>{
+    const q=norm(term.value),code=term.value.replace(/\s/g,"");results.replaceChildren();results.hidden=!q;
+    if(!q)return;
+    function add(n,k){
+      const c=cells[k],cross=c.streets.find(t=>t!==n);
+      button(results,(n||"Grid "+k)+(cross?" · "+cross:"")+(n?"  ("+k+")":""),()=>{
+        results.hidden=true;term.value="";
+        const mapped=c.streets.includes(n);
+        select(k,true,mapped?n:"");
+        if(n&&!mapped)setTab("refs");
+      });
+    }
+    if(cells[code])add("",code);
+    const score=t=>t===q?0:t.startsWith(q)?1:2;
+    for(const [s,k] of names.filter(a=>a[2].includes(q)).sort((a,b)=>score(a[2])-score(b[2])||a[0].localeCompare(b[0])))add(s,k);
+    if(!results.childElementCount)regular(results,"p","No street or grid match.");
+  };
+  $("search").onsubmit=e=>{e.preventDefault();results.querySelector("button")?.click();};
+  document.addEventListener("pointerdown",e=>{if(!e.target.closest("#search"))results.hidden=true;});
+  term.onkeydown=e=>{if(e.key==="Escape")results.hidden=true;};
+  canvas.addEventListener("wheel",e=>{e.preventDefault();magnify(Math.exp(-Math.max(-150,Math.min(e.deltaY,150))*.006),e.offsetX,e.offsetY);},{passive:false});
+  const points=new Map();
+  let drag=0;
+  function separation(){
+    if(points.size!==2)return 0;
+    const [a,b]=points.values();return Math.hypot(a[0]-b[0],a[1]-b[1]);
+  }
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.offsetX,e.offsetY]);drag=points.size>1?50:0;
+  };
+  canvas.onpointermove=e=>{
+    if(!points.has(e.pointerId))return;
+    const last=points.get(e.pointerId),d=separation();
+    points.set(e.pointerId,[e.offsetX,e.offsetY]);
+    if(d){magnify(separation()/d);return;}
+    const a=e.offsetX-last[0],b=e.offsetY-last[1];drag+=Math.abs(a)+Math.abs(b);
+    if(drag>4){cx-=a/zoom;cy+=b/zoom;repaint();}
+  };
+  canvas.onpointercancel=e=>points.delete(e.pointerId);
+  canvas.onpointerup=e=>{
+    points.delete(e.pointerId);
+    if(drag>4)return;
+    const [x,y]=world(e.offsetX,e.offsetY),k=coord(x,y);
+    if(!cells[k])return;
+    if(zoom*side<=116){select(k);return;}
+    const hit=nearest(x,y);
+    if(k!==focus)select(k,!hit);
+    inspect(hit||null);
+  };
+  canvas.onkeydown=e=>{
+    const delta={ArrowRight:[48,0],ArrowLeft:[-48,0],ArrowUp:[0,48],ArrowDown:[0,-48]}[e.key];
+    if(delta){e.preventDefault();cx+=delta[0]/zoom;cy+=delta[1]/zoom;repaint();}
+    if(["+","="].includes(e.key))magnify(1.5);if(e.key==="-")magnify(1/1.5);
+    if(e.key==="Escape")reset();
+  };
+  window.addEventListener("resize",resize);
+}
+async function init(){
+  [info,core,drawings]=await Promise.all([get("index.json"),get("core.json.gz"),get("records.json.gz")]);
+  cells=info.cells;side=info.width;keys=Object.keys(cells);
+  roads=core.rows.filter(r=>r[0]==="street");
+  const [key,mode]=location.hash.slice(1).split("~");
+  focus=cells[key]?key:"1,6";
+  resize();reset();catalog();events();
+  if(cells[key])select(key);
+  setTab(Object.hasOwn(sets,mode)?mode:"mains");
+}
+init().catch(e=>{$("guide").textContent="Could not load this grid. "+e.message;console.error(e);});

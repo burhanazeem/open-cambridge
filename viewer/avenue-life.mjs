@@ -162,6 +162,7 @@ export function avenueLife(group, streets, x, y, mats, mobile = false) {
     const limit = kind === "signal" ? (mobile ? 390 : 610) : mobile ? 260 : 420;
     return d2 < limit * limit;
   });
+  group.userData.avenueFixtures = nearby;
   if (!nearby.length) return;
   drawFurniture(group, nearby, x, y, mats, { avenue: true, mobile, main: "green", other: "red" });
   const figures = selectFigures(x, y, mobile);

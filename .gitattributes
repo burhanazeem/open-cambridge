@@ -11,6 +11,9 @@ central-traffic.html linguist-generated=true
 walk/central-counts.json linguist-generated=true
 walk/traffic/*.json linguist-generated=true
 walk/traffic.js linguist-generated=true -diff
+grid/*.json.gz binary linguist-generated=true
+grid/index.json linguist-generated=true
+grid/*.csv linguist-generated=true
 
 journey/hammett/scene.js linguist-generated=true -diff
 journey/central/view.js linguist-generated=true -diff

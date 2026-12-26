@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b242f">
+<title>Street atlas · Open Cambridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../walk.html" title="Walk Cambridge"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M1 6L13 1L21 6L31 2V26L21 30L13 25L1 30Z" fill="#108474"/><path d="M1 21L13 10L21 15L31 6M13 1V25M21 6V30" stroke="#fffdf4" stroke-width="1.7"/></svg>Open Cambridge</a>
+  <h1>Street atlas</h1>
+  <form id="search"><input type="search" id="term" placeholder="Find a street or grid cell" aria-label="Street name or grid coordinates" autocomplete="off"><div id="results" hidden></div></form>
+  <button id="catalog">Sources <span>↗</span></button>
+</header>
+<main>
+  <section class="map" aria-label="Interactive map">
+    <canvas id="map" tabindex="0" aria-label="Cambridge street grid. Select a cell, then a feature. Use the plus or minus keys to zoom and arrow keys to pan."></canvas>
+    <nav id="views" aria-label="Map layers">
+      <button data-tab="mains">Utilities</button><button data-tab="street">Streets</button><button data-tab="refs">Drawings</button><button data-tab="plans">Projects</button>
+    </nav>
+    <div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home">City</button></div>
+    <div id="guide">Reading the City GIS layers…</div>
+    <div id="legend"></div>
+    <div id="scale"></div>
+  </section>
+  <aside>
+    <div class="pager">
+      <button id="prev" aria-label="Previous cell">←</button>
+      <button id="locate" title="Zoom to selected grid cell"></button>
+      <button id="next" aria-label="Next cell">→</button>
+    </div>
+    <div id="sheet">
+      <div id="place"></div>
+      <div id="walk"></div>
+      <div id="record" hidden></div>
+      <div id="layers"></div>
+      <div id="plans"></div>
+    </div>
+  </aside>
+</main>
+<dialog id="sources"><div class="title"><h2>Sources &amp; coverage</h2><button id="closeSources">Close</button></div>
+<div id="credits"></div></dialog>
+<script src="atlas.js"></script>
+</body>
+</html>
