@@ -93,21 +93,18 @@ function signFace(ctx, idx, text, bg, fg, ratio) {
   ctx.restore();
 }
 
-export function facadeBatches(group, sky, field, mobile) {
+export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
   const cubes = [],
     rounds = [],
     panes = new Panels(),
     type = new Panels(),
     labels = new Map();
-  const canvas = document.createElement("canvas");
-  canvas.width = 2048;
-  canvas.height = 1536;
-  const ctx = canvas.getContext("2d");
+  let canvas, ctx;
   function writer(frame) {
-    const { X, Y, u, v, row } = frame;
+    const { X, Y, u, v, row, base = 0 } = frame;
     const place = (list, x, y, z, w, h, d, color, tilt = 0, turn = 0) => {
       if (Math.min(w, h, d) <= 0.001) return;
-      const pos = new T.Vector3(X + u * x + v * z, y + h / 2, -Y - v * x + u * z);
+      const pos = new T.Vector3(X + u * x + v * z, y + base + h / 2, -Y - v * x + u * z);
       const rotation = new T.Quaternion().setFromEuler(new T.Euler(0, Math.atan2(v, u) + turn, tilt, "YXZ"));
       list.push([new T.Matrix4().compose(pos, rotation, new T.Vector3(w, h, d)), color, row]);
     };
@@ -117,23 +114,10 @@ export function facadeBatches(group, sky, field, mobile) {
     function column(x, y, z, d, h, color) {
       place(rounds, x, y, z, d, h, d, color);
     }
-    function glass(x, y, z, w, h, kind = 1, seed = null) {
-      if (w < 0.25 || h < 0.25) return;
-      const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
-      panes.add(frame, x, y, z, w, h, [w, h, id, kind]);
-    }
-    function sign(x, y, z, w, h, text, bg, fg, turn = 0) {
-      const key = text + "/" + bg + "/" + fg;
-      if (!labels.has(key)) {
-        if (labels.size >= 64) return;
-        signFace(ctx, labels.size, text, bg, fg, w / h);
-        labels.set(key, labels.size);
-      }
-      const i = labels.get(key),
-        l = (i % 4) * 512,
-        t = (i >> 2) * 96;
-      // A two-sided pole sign turns about its own center. Only its frame
-      // changes. Opposite sides use the same atlas cell and source row.
+    // Sign boards and angled panes turn about their own center. Rotate
+    // the normal as well as the four vertices so reflections follow the
+    // new plane. The frame's row still owns both triangles.
+    function panel(batch, x, y, z, w, h, tag, turn, uv) {
       let face = frame;
       if (turn) {
         const a = Math.cos(turn),
@@ -141,7 +125,30 @@ export function facadeBatches(group, sky, field, mobile) {
         face = { X: X + u * x + v * z, Y: Y + v * x - u * z, u: u * a - v * b, v: v * a + u * b, row };
         x = z = 0;
       }
-      type.add(face, x, y, z, w, h, null, [
+      batch.add(face, x, y + base, z, w, h, tag, uv);
+    }
+    function glass(x, y, z, w, h, kind = 1, seed = null, turn = 0) {
+      if (w < 0.25 || h < 0.25) return;
+      const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
+      panel(panes, x, y, z, w, h, [w, h, id, kind], turn);
+    }
+    function sign(x, y, z, w, h, text, bg, fg, turn = 0) {
+      const key = text + "/" + bg + "/" + fg;
+      if (!labels.has(key)) {
+        if (labels.size >= 64) return;
+        if (!canvas) {
+          canvas = document.createElement("canvas");
+          canvas.width = 2048;
+          canvas.height = 1536;
+          ctx = canvas.getContext("2d");
+        }
+        signFace(ctx, labels.size, text, bg, fg, w / h);
+        labels.set(key, labels.size);
+      }
+      const i = labels.get(key),
+        l = (i % 4) * 512,
+        t = (i >> 2) * 96;
+      panel(type, x, y, z, w, h, null, turn, [
         (l + 3) / 2048,
         1 - (t + 93) / 1536,
         (l + 509) / 2048,
@@ -151,7 +158,7 @@ export function facadeBatches(group, sky, field, mobile) {
     return { box, column, glass, sign };
   }
   function mount(list, shape, name) {
-    const mat = shaded(new T.MeshLambertMaterial(), field, mobile);
+    const mat = shaded(new T.MeshLambertMaterial(), field, mobile, label === "District" ? "trim" : "facade");
     const mesh = new T.InstancedMesh(shape, mat, list.length);
     const rows = (mesh.userData.instances = new Uint32Array(list.length));
     const color = new T.Color();
@@ -162,12 +169,13 @@ export function facadeBatches(group, sky, field, mobile) {
     });
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.name = name;
+    if (label === "District") mesh.userData.seatTrim = true;
     group.add(mesh);
   }
   function finish() {
-    if (cubes.length) mount(cubes, new T.BoxGeometry(), "Avenue masonry and trim");
-    if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), "Savings Bank columns");
-    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), "Avenue glass");
+    if (cubes.length) mount(cubes, new T.BoxGeometry(), label + " masonry and trim");
+    if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");
+    if (panes.owner.length) panes.mount(group, avenueGlass(T, sky, field, mobile), label + " glass");
     if (type.owner.length) {
       const map = new T.CanvasTexture(canvas);
       map.colorSpace = T.SRGBColorSpace;
@@ -175,7 +183,7 @@ export function facadeBatches(group, sky, field, mobile) {
       type.mount(
         group,
         new T.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.015, depthWrite: false }),
-        "Avenue lettering",
+        label + " lettering",
       );
     }
   }

@@ -6,6 +6,8 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { streetsideLife } from "./streetside-life.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
+import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
+import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
@@ -93,7 +95,7 @@ const city = new T.Scene(),
   cam = new T.PerspectiveCamera(61, 1, STREET_NEAR, 1450),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
-let avenue, river, riverStreets, bankRows;
+let district, avenue, river, riverStreets, bankRows;
 let contact, life, traffic;
 let streetMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
@@ -519,9 +521,17 @@ async function loadBlock(force = false) {
     if (Math.hypot(cx - x, cy - y) > 155) return loadBlock();
   }
 }
+// The Carleton podium and tower are already modeled for Memorial Drive.
+// They have no base height in Walk. Let those same designs meet the
+// completed station on Main Street, respecting both visibility controls.
+const carleton = new Map((typeof OC_CARLETON === "undefined" ? [] : OC_CARLETON).map(b => [b[0], b]));
 async function buildBlock(seq, x, y, force) {
   const bank = !state.plain && state.memorial && nearMemorial(x, y);
-  const [missing, records] = await Promise.all([ensureTiles(x, y), bank ? memorialRecords() : null]);
+  const station = !bank && !state.plain && state.districts && state.memorial &&
+    byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
+  const [missing, records] = await Promise.all([
+    ensureTiles(x, y), bank ? memorialRecords() : station ? carleton : null,
+  ]);
   if (seq !== stamp) return;
   const g = new T.Group(),
     h = new T.Group(),
@@ -547,6 +557,8 @@ async function buildBlock(seq, x, y, force) {
   // if a building ID no longer identifies one and only one footprint.
   const studies = along ? group.filter(studyFor) : [];
   const omit = along ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
+  const frontages = !state.plain && state.districts
+    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere) : null;
   const sites = state.plain ? [] : selectPilot(x, y, 485, omit).filter(({ id }) => {
     const b = byId.get(id);
     return !b || keep(b);
@@ -555,7 +567,7 @@ async function buildBlock(seq, x, y, force) {
   if (!force && !state.plain) {
     const ids = new Set(sites.map((site) => site.id));
     const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
-      ids.has(b[0]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)));
+      ids.has(b[0]) || frontages?.has(b[4]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)));
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
@@ -575,7 +587,8 @@ async function buildBlock(seq, x, y, force) {
   const surfaceCount = g.children.length;
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, nextMats, (...run) => (foundry && oldFence(...run)) || oldPlaza(...run));
+  if (!state.plain) streetscape(g, streets, x, y, nextMats, (...run) =>
+    (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run));
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -600,7 +613,8 @@ async function buildBlock(seq, x, y, force) {
   // affected map is populated during that draw, too late to decide ownership.
   const reserved = new Set(studies.map(b => b[4]));
   if (records && cleared >= 0) for (const b of B) if (!keep(b)) reserved.add(b[4]);
-  const nextBankRows = records ? illustrateBank(h, ordinary, byRow, records, pilot, reserved) : null;
+  if (frontages) for (const row of frontages.keys()) reserved.add(row);
+  const nextBankRows = records ? illustrateBank(h, station ? ordinary.filter(b => records.has(b[4])) : ordinary, byRow, records, pilot, reserved) : null;
   // Killian Court can span the edge of the loaded block. Keep its far wings
   // out of the Avenue's background wall batch as well.
   const loaded = along && nextBankRows ? new Set(group) : null;
@@ -609,6 +623,7 @@ async function buildBlock(seq, x, y, force) {
     ? avenueLayer({
         all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail, square: harvard,
+        displayHeight: state.districts ? districtHeight : undefined,
       })
     : null;
   // The bridge reads flat water and fence heights before the block moves onto terrain.
@@ -634,7 +649,17 @@ async function buildBlock(seq, x, y, force) {
   const squareStart = h.children.length;
   const mine = harvard ? addHarvardSquare(h, remaining, x, y, nextMats, finished, along ? isAvenueStudy : null) : remaining;
   if (harvard) drapeSquareDetails(h, squareStart, terrain);
-  houses(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells);
+  const nextDistrict = districtLayer({
+    sites: frontages, group: h, near: group, streets, x, y, ground: g, walk: nextMats.walk, terrain,
+    sky: lighting.windowSky, mobile: innerWidth < 700, field: street?.field,
+    riseAt: terrain.enabled ? (b, east, north) => {
+      if (!terrainSites.has(b)) terrainSites.set(b, buildingSite(b, terrain, streets));
+      return terrain.elevationAt(east, north) - terrainSites.get(b).base;
+    } : undefined,
+  });
+  houses(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict);
+  const aprons = nextDistrict?.finish();
+  if (aprons) aprons.geometry = drapeGeometry(aprons.geometry, terrain, [x, y]);
   street?.finish();
   seatBuildings(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
     streets, mats: nextMats, plain: state.plain, sites: terrainSites });
@@ -666,6 +691,8 @@ async function buildBlock(seq, x, y, force) {
   if (detail) nearestFirst(g, h);
   evening?.dispose();
   evening = null;
+  district?.dispose();
+  district = nextDistrict;
   avenue?.field.texture.dispose();
   // Publish the river, picking rows and block together after any pending
   // worker job. A newer camera can supersede this block while it waits.
@@ -674,7 +701,7 @@ async function buildBlock(seq, x, y, force) {
     drapeDetails(river, terrain);
   }
   if (river) river.visible = bank;
-  lighting.corridor(bank || along);
+  lighting.corridor(bank || along || !!district);
   bankRows = nextBankRows;
   avenue = street;
   transparentStreet(ground,null);
@@ -1408,6 +1435,10 @@ function draw() {
   if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
     city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00056;
   }
+  if (district && !longView && !state.plain && !state.roof &&
+      ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
+    city.fog.density = Math.min(city.fog.density, 0.00148);
+  }
   const far = longView ? 2200 : 1450;
   if (cam.far !== far) {
     cam.far = far;
@@ -1450,7 +1481,7 @@ function draw() {
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else contact.draw(city, cam, !state.roof && state.grade && !state.plain &&
-    (avenue || river?.visible) && !pocket.matches && !wet && state.light !== "live");
+    (avenue || river?.visible || district) && !pocket.matches && !wet && state.light !== "live");
   disposeMaterials(previousMaterials);
   refreshHUD(s);
   dirty = false;
@@ -1876,6 +1907,8 @@ function showMode() {
   $("memorial").disabled = state.plain;
   $("avenue").checked = state.avenue;
   $("avenue").disabled = state.plain;
+  $("districts").checked = state.districts;
+  $("districts").disabled = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
   $("activity").disabled = state.plain;
@@ -1892,7 +1925,7 @@ function approach(x, y, street) {
   if (nav.sample(pos2).name === q.name) pos = pos2;
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
-async function goPoint(x, y, address = "", building, riverbend = false) {
+async function goPoint(x, y, address = "", building, riverbend = false, stop) {
   if(network?.mode)setNetwork("",false);
   releasePlace(false);
   setWalk(false);
@@ -1905,14 +1938,22 @@ async function goPoint(x, y, address = "", building, riverbend = false) {
   selected = -1;
   chosen = null;
   leaveLot();
-  const target = (focusB = [x, y]);
-  approach(x, y, splitAddress(address).street);
-  const s = at();
-  state.yaw = ang(x - s.x, y - s.y);
-  const height = (building && byId.get(building)?.[1]) || 0,
-    rise = terrain.elevationAt(x, y) - terrain.elevationAt(s.x, s.y);
-  state.tilt = clamp(Math.atan2(height * 0.42 - 5 + rise, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
-  state.range = 155;
+  const target = (focusB = stop ? districtFocus(stop, byRow.get(stop.row)) : [x, y]);
+  if (stop) {
+    state.yaw = stop.yaw;
+    state.tilt = stop.tilt;
+    state.range = 220;
+    pos = nav.nearest(x, y, { dx: Math.sin(stop.yaw), dy: Math.cos(stop.yaw) });
+    foot = walls.inside(x, y) ? null : [x, y];
+  } else {
+    approach(x, y, splitAddress(address).street);
+    const s = at();
+    state.yaw = ang(x - s.x, y - s.y);
+    const height = (building && byId.get(building)?.[1]) || 0,
+      rise = terrain.elevationAt(x, y) - terrain.elevationAt(s.x, s.y);
+    state.tilt = clamp(Math.atan2(height * 0.42 - 5 + rise, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
+    state.range = 155;
+  }
   const point = "point=" + Math.round(x) + "," + Math.round(y);
   $("atlas").href = "Cambridge.html#" + point;
   if (riverbend) {
@@ -1921,11 +1962,11 @@ async function goPoint(x, y, address = "", building, riverbend = false) {
     state.tilt = 0;
   }
   showMode();
-  if (!riverbend) history.replaceState(null, "", viewLink(point, state));
+  if (!riverbend && !stop) history.replaceState(null, "", viewLink(point, state));
   await loadBlock(true);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
-  if (!riverbend) notice((address || "Map location") + " · City map point, no lot", 2300);
+  if (!riverbend && !stop) notice((address || "Map location") + " · City map point, no lot", 2300);
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
@@ -2092,7 +2133,13 @@ function describe(b) {
   const foundry = !state.plain && isFoundry(b) && matched;
   const redrawn = !state.plain && !avenue?.affected.has(b[4]) && squareBuilding(b);
   const facade = !state.plain && avenue?.affected.get(b[4]);
-  const notes = facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :
+  const exterior = !state.plain && district?.affected.get(b[4]);
+  const notes = exterior ? clean(exterior.name) + " · Illustrated façade. Windows, finishes and entrances are approximate. " +
+    (exterior.height ? "Illustrated height " + fmt(exterior.height) + " ft" +
+      (exterior.peak ? " at base, with an upper volume at " + fmt(exterior.peak) + " ft" : "") + ". " : "") +
+    (exterior.soffit ? "Illustrated underside " + fmt(exterior.soffit) + " ft above grade. " : "") +
+    "Choose Geometry to see the source shape."
+    : facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :
     "Mass Ave illustration. Shop names span different dates. Signs, windows and interiors are approximate. ") +
     (facade.estimate ? "Illustrated height " + fmt(facade.estimate) + " ft. " : "") +
     "Choose Geometry to see the source shape."
@@ -2265,6 +2312,18 @@ function controls(locate) {
   placeAddressTip();
   const q = $("search"),
     list = $("results");
+  const tour = $("districtStops");
+  for (const stop of districtStops) tour.add(new Option(stop.name, stop.id));
+  tour.onchange = () => {
+    const stop = districtStop(tour.value);
+    tour.value = "";
+    $("views").open = false;
+    $("views").querySelector("summary").focus();
+    if (!stop) return;
+    const link = "#district=" + stop.id;
+    if (location.hash === link) locate().catch(error);
+    else location.hash = link;
+  };
   const stops = $("avenueStops");
   for (const [id, title] of avenueStops) stops.add(new Option(title, id));
   stops.onchange = () => {
@@ -2716,7 +2775,7 @@ function controls(locate) {
     showMode();
     setWalk(false);
     await loadBlock(true);
-    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen))) describe(chosen);
+    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen) || districtStudy(chosen))) describe(chosen);
     trees.visible = !state.roof;
   }
   for (const name of ["textures", "grade"]) {
@@ -2826,6 +2885,16 @@ function controls(locate) {
     else url.searchParams.set("avenue", "0");
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
+  };
+  $("districts").onchange = (e) => {
+    state.districts = e.target.checked;
+    const url = new URL(location.href);
+    if (state.districts) url.searchParams.delete("districts");
+    else url.searchParams.set("districts", "0");
+    history.replaceState(null, "", url);
+    loadBlock(true).then(() => {
+      if (chosen && districtStudy(chosen)) describe(chosen);
+    }).catch(error);
   };
   $("activity").onchange = () => { dirty = true; };
   $("surfaces").onchange = (e) => {
@@ -3028,6 +3097,8 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
+    const view = loc.startsWith("district=") && districtStop(loc.slice(9));
+    if (view && byRow.has(view.row)) return goPoint(view.x, view.y, "", null, false, view);
     if (loc === "riverbend") return goPoint(-3716.99, -1971.95, "Riverbend Park", null, true);
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
     if (point) {
