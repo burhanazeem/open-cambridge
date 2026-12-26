@@ -89,6 +89,36 @@ const regular=(p,tag,str,cls)=>{
 function button(p,str,fn,cls){
   const b=regular(p,"button",str,cls);b.type="button";b.onclick=fn;return b;
 }
+// Keyboard movement through search suggestions, matching Walk and the atlas maps.
+// ArrowDown from the field focuses the first suggestion. ArrowDown and ArrowUp
+// move through the list, and ArrowUp from the first suggestion returns to the
+// field. Escape closes the list and puts focus back in the field.
+function bindSearchKeys(input,list,{close,open}={}){
+  const shown=()=>open?open():true;
+  const buttons=()=>[...list.querySelectorAll("button")];
+  input.addEventListener("keydown",e=>{
+    if(e.isComposing)return;
+    if(e.key==="ArrowDown"&&shown()){
+      const first=buttons()[0];
+      if(first){e.preventDefault();first.focus();}
+    }
+    if(e.key==="Escape"){close?.();input.focus();}
+  });
+  list.addEventListener("keydown",e=>{
+    const all=buttons();
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();
+      const from=all.indexOf(e.target.closest?.("button")||e.target);
+      const to=from+(e.key==="ArrowDown"?1:-1);
+      if(to<0)input.focus();
+      else all[Math.min(to,all.length-1)]?.focus();
+    }else if(e.key==="Escape"){
+      e.preventDefault();
+      input.focus();
+      close?.();
+    }
+  });
+}
 function link(p,str,url){
   const a=regular(p,"a",str);
   if(/^https?:\/\//i.test(url)){a.target="_blank";a.rel="noopener";}
@@ -637,7 +667,7 @@ function events(){
   };
   $("search").onsubmit=e=>{e.preventDefault();results.querySelector("button")?.click();};
   document.addEventListener("pointerdown",e=>{if(!e.target.closest("#search"))results.hidden=true;});
-  term.onkeydown=e=>{if(e.key==="Escape")results.hidden=true;};
+  bindSearchKeys(term,results,{close:()=>{results.hidden=true;},open:()=>!results.hidden});
   canvas.addEventListener("wheel",e=>{e.preventDefault();magnify(Math.exp(-Math.max(-150,Math.min(e.deltaY,150))*.006),e.offsetX,e.offsetY);},{passive:false});
   const points=new Map();
   let drag=0;

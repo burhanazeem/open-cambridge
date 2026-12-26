@@ -178,6 +178,9 @@ header h1 {
   border: 0;
   font-size: 13px;
 }
+#suggest button:focus-visible {
+  outline-offset: -2px;
+}
 #busy {
   text-align: center;
   padding: 15vh 0;
