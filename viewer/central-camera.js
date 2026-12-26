@@ -1,22 +1,22 @@
 import * as T from "three";
 import { buildIntersection } from "./intersection-scene.js";
-import { center, centralPath } from "./central-paths.mjs";
+
 import { clamp } from "./finishes.js";
 
-const [x, y] = center;
+
 const rad = Math.PI / 180;
 
 // A selected movement stays legible even during gaps between vehicles.
-function routeRibbon(pair) {
-  const path = centralPath(pair[0], pair[1], "car"), points = [];
+function routeRibbon(path) {
+  const points = [];
   function vertex(s, side) {
     const {x, y, dx, dy} = path.at(s);
     points.push(x + dy * side, 0.14, -y + dx * side);
   }
-  for (let s = -154; s < 154; s += 2) {
+  for (let s = -Math.min(154, Math.floor(path.before)); s + 2 <= Math.min(154, path.after); s += 2) {
     vertex(s, 1.7); vertex(s, -1.7); vertex(s + 2, 1.7);
     vertex(s, -1.7); vertex(s + 2, -1.7); vertex(s + 2, 1.7);
-    if (s % 46 === 0) {
+    if (Math.abs(s % 46) < 2 && s + 8 <= path.after) {
       vertex(s, -5); vertex(s, 5); vertex(s + 8, 0);
     }
   }
@@ -27,16 +27,19 @@ function routeRibbon(pair) {
   }));
 }
 
-export async function centralCamera(canvas, initial, invalidate) {
+export async function replayCamera(canvas, site, initial, invalidate) {
   const city = new T.Scene();
   const camera = new T.PerspectiveCamera(49, 1, 0.48, 1300);
-  const { renderer, displayAgents, skybox, trees, missing } = await buildIntersection(canvas, city, x, y);
+  const world = await buildIntersection(canvas, city, ...site.center);
+  const {renderer, displayAgents, skybox} = world;
+  let trees = world.trees;
   const buttons = document.querySelectorAll("[data-view]");
   let yaw, pitch, zoom, mode, drag, highlight, selected = "";
   function setMode(next) {
     mode = next;
     zoom = 1;
-    yaw = mode === "curb" ? -8 * rad : mode === "plan" ? Math.atan2(4,5) : 0;
+    const [x,y] = site.center, [cx,cy] = site.curb;
+    yaw = mode === "curb" ? Math.atan2(x - cx, y - cy) : mode === "plan" ? site.yaw : site.aerial ?? 0;
     pitch = (mode === "curb" ? 4 : mode === "plan" ? 89.95 : 55) * rad;
     for (const b of buttons) b.setAttribute("aria-pressed", b.dataset.view === mode);
     trees.visible = mode !== "plan";
@@ -45,7 +48,7 @@ export async function centralCamera(canvas, initial, invalidate) {
     invalidate(mode);
   }
   for (const b of buttons) b.onclick = () => setMode(b.dataset.view);
-  setMode(initial);
+
   function adjust(factor) {
     zoom = clamp(zoom * factor, 0.5, 1.65);
     invalidate();
@@ -79,36 +82,47 @@ export async function centralCamera(canvas, initial, invalidate) {
     else adjust(e.key === "ArrowUp" ? 0.88 : 1.14);
   };
 
-  // Project the four sensor legs near the frame edges in overhead view.
-  const labels = Object.entries({
-    W: ["Mass Ave W", -1, 0], E: ["Mass Ave E", 1, 0],
-    N: ["Prospect St", 0, 1], S: ["Square", 0, -1],
-  }).map(([key, [name, u, v]]) => {
-    const el = document.createElement("span");
-    el.className = "street";
-    el.textContent = name;
-    canvas.parentElement.append(el);
-    return { key, el, u, v };
-  });
-  let width = 0, height = 0;
+  let width = 0, height = 0, labels = [];
+  function prepare(next, preset) {
+    site = next;
+    selected = null;
+    for (const {el} of labels) el.remove();
+    labels = site.axes.map(axis => {
+      const el = document.createElement("span");
+      el.className = "street";
+      el.textContent = axis.label;
+      canvas.parentElement.append(el);
+      return {...axis, el};
+    });
+    setMode(preset);
+  }
+  async function move(next, preset) {
+    const block = await world.move(...next.center);
+    trees = block.trees;
+    prepare(next, preset);
+    return block.missing;
+  }
+  prepare(site, initial);
   function labelStreets(route) {
-    const angle = yaw - Math.atan2(4, 5);
     const inset = width < 740 ? 88 : 54;
-    for (const {el, u, v, key} of labels) {
-      const dx = u * Math.cos(angle) - v * Math.sin(angle);
-      const dy = u * Math.sin(angle) + v * Math.cos(angle);
-      const r = Math.min((width / 2 - 58) / Math.abs(dx), (height / 2 - inset) / Math.abs(dy));
+    const occupied = [];
+    for (const {el, angle, keys} of labels) {
+      const dx = Math.sin(angle - yaw), dy = Math.cos(angle - yaw);
+      const r = Math.min((width / 2 - 64) / Math.abs(dx), (height / 2 - inset) / Math.abs(dy));
       const left = width / 2 + r * dx, top = height / 2 - r * dy;
       el.hidden = mode !== "plan" || zoom < 0.68 || r < 80 ||
         (top < 77 && (left < 332 || left > width - 100)) ||
-        (top > height - 61 && (left < 202 || route && left > width - 265));
+        (top > height - 61 && (left < 202 || route && left > width - 265)) ||
+        occupied.some(([x,y]) => Math.abs(left-x) < 115 && Math.abs(top-y) < 35);
       if (el.hidden) continue;
-      el.classList.toggle("highlight", route.includes(key));
+      occupied.push([left,top]);
+      el.classList.toggle("highlight", keys.has(route));
       el.style.left = left + "px";
       el.style.top = top + "px";
     }
   }
   function draw(actors, route) {
+    const [x,y] = site.center;
     if (selected !== route) {
       if (highlight) {
         city.remove(highlight);
@@ -116,7 +130,7 @@ export async function centralCamera(canvas, initial, invalidate) {
         highlight.material.dispose();
       }
       selected = route;
-      highlight = route ? routeRibbon(route) : null;
+      highlight = route ? routeRibbon(site.routes.get(route).path) : null;
       if (highlight) city.add(highlight);
     }
     if (width !== canvas.clientWidth || height !== canvas.clientHeight) {
@@ -127,13 +141,13 @@ export async function centralCamera(canvas, initial, invalidate) {
     }
     const dx = Math.sin(yaw), dy = Math.cos(yaw);
     if (mode === "curb") {
-      // From the plaza sidewalk, between the two marked crossings.
+      const [cx,cy] = site.curb;
       camera.fov = clamp(67 * zoom, 35, 85);
-      camera.position.set(2192.3, 5.5, 4562);
-      camera.lookAt(2192.3 + dx, 5.5 + Math.tan(pitch), 4562 - dy);
+      camera.position.set(cx, 5.5, -cy);
+      camera.lookAt(cx + dx, 5.5 + Math.tan(pitch), -cy - dy);
     } else {
       camera.fov = 49;
-      const range = (mode === "plan" ? 244 : 211) * zoom / Math.min(1, camera.aspect ** 0.65);
+      const range = (mode === "plan" ? 244 : 211) * (site.scale || 1) * zoom / Math.min(1, camera.aspect ** 0.65);
       const d = Math.cos(pitch) * range;
       camera.position.set(x - dx * d, Math.sin(pitch) * range, -y + dy * d);
       camera.lookAt(x, 0, -y);
@@ -144,5 +158,5 @@ export async function centralCamera(canvas, initial, invalidate) {
     displayAgents(actors);
     renderer.render(city, camera);
   }
-  return { draw, missing };
+  return {draw, move, setMode, missing: world.missing, streets: world.streets, water: world.water};
 }

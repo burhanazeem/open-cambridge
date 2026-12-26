@@ -25,7 +25,7 @@ This independent volunteer project uses a December 23, 2026 snapshot with 12,920
 
 [Take the full tour](TOUR.md) · [Download parcel data](data/cambridge-parcels-fy2027.csv) · [Layer catalog](layers/catalog.json) · [Try a sample block](https://burhanazeem.github.io/open-cambridge/examples/berkshire/) · [Parcel pilot](START.md)
 
-[Replay traffic at Mass Ave and Prospect](https://burhanazeem.github.io/open-cambridge/central-traffic.html) using a day of City counts. Each 15-minute interval preserves the recorded mix and directions. [See the sources and simulation limits](docs/central-counts.md).
+[Replay traffic at 19 Cambridge intersections](https://burhanazeem.github.io/open-cambridge/central-traffic.html) using a day of City counts. Each 15-minute interval preserves the recorded mix and directions. [See the sources and simulation limits](docs/traffic-counts.md).
 
 ## Try it locally
 

@@ -1,5 +1,7 @@
 # Central Square movement counts
 
+Mass Ave and Prospect is the starting view for the [19-intersection replay](traffic-counts.md). Choose another location from the title to compare the same source time.
+
 The [City of Cambridge directional table](https://data.cambridgema.gov/d/jwtp-n65u) reports **20,156 motor vehicle movements and 897 bicycle movements** at Prospect Street and Massachusetts Avenue for the source date December 16, 2026. Its 96 quarter-hour intervals contain 1,738 rows. The busiest interval begins at 23:15 on the source clock, with 425 movements across all five classes.
 
 | City class | Movements |

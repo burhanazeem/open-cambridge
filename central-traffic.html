@@ -4,27 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mass Ave &amp; Prospect · Traffic replay · Open Cambridge</title>
-  <meta name="description" content="Replay a day of Cambridge traffic counts at Mass Ave and Prospect in Central Square. Explore each 15-minute interval by vehicle type and direction.">
+  <meta name="description" content="Replay a day of traffic counts at 19 Cambridge intersections. Explore each 15-minute interval by vehicle type and direction.">
   <link rel="icon" href="home/block.svg">
   <link rel="stylesheet" href="viewer/central.css">
-  <script src="walk/traffic.js?v=190e94b4ac" defer></script>
+  <script src="walk/traffic.js?v=57d89b0889" defer></script>
 </head>
 <body data-study="central">
   <header>
     <a class="brand" href="./"><img src="home/block.svg" width="44" height="44" alt=""><span>Open Cambridge</span></a>
     <div class="place">
-      <h1>Mass Ave &amp; Prospect</h1>
-      <div>Traffic replay · Dec 16, 2026</div>
+      <h1><button id="choose" aria-haspopup="dialog" aria-controls="picker" title="Choose an intersection">
+        <span id="location">Mass Ave &amp; Prospect</span>
+        <svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 1.5 7.5 8 14 1.5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+      </button></h1>
+      <div>Dec 16, 2026 · <button id="browse" aria-haspopup="dialog" aria-controls="picker">19 intersections</button></div>
     </div>
     <nav>
-      <a href="walk.html#place=central">Walk Central Square ↗</a>
+      <a id="walk" href="walk.html#place=central">Walk here ↗</a>
       <button id="about">Data &amp; limits</button>
     </nav>
   </header>
   <main>
     <div id="stage">
       <canvas id="view" tabindex="0" aria-label="Historical traffic illustration. Drag or use the arrow keys to look around. Scroll to zoom."></canvas>
-      <div id="loading" role="status">Building Central Square…</div>
+      <div id="loading" role="status">Loading traffic counts…</div>
+      <div id="gap" role="status" hidden>No count for this quarter hour</div>
       <div class="cameras" role="group" aria-label="Camera angle">
         <button data-view="aerial" aria-pressed="true">Aerial</button>
         <button data-view="curb">Curbside</button>
@@ -39,7 +43,7 @@
     <aside aria-label="Traffic counts">
       <section class="summary">
         <div>
-          <div class="eyebrow">Counted <span id="interval"></span></div>
+          <div class="eyebrow"><span id="status">Counted</span> <span id="interval"></span></div>
           <h2><span id="total"></span> <span id="unit">movements</span></h2>
         </div>
         <button id="turns" aria-expanded="false" aria-controls="directions">Directions</button>
@@ -48,8 +52,10 @@
         <div><strong id="car"></strong>Light vehicles</div>
         <div><strong id="bus"></strong>Buses</div>
         <div><strong id="truck"></strong>Trucks</div>
+        <div id="unclassified" hidden title="Motorized vehicles without a more specific classification"><strong id="other"></strong>Other motor</div>
         <div><strong id="bike"></strong>Bikes</div>
       </div>
+      <div id="coverage" hidden></div>
       <section id="directions">
         <div class="row">
           <h3>By direction</h3>
@@ -58,6 +64,7 @@
         <div class="columns eyebrow"><span>From</span><span></span><span>To</span><span>Count</span></div>
         <div id="routes" role="group" aria-label="Filter the replay by direction"></div>
         <p>Choose a row to replay just that movement.</p>
+        <p id="leg-note" hidden></p>
       </section>
     </aside>
   </main>
@@ -91,17 +98,41 @@
     </div>
     <div id="axis" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
   </footer>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <form method="dialog"><button aria-label="Close intersection list">×</button></form>
+    <h2 id="picker-title">Choose an intersection</h2>
+    <div class="date">Dec 16, 2026 · Select a location to keep the same playback time.</div>
+    <div class="picker-body">
+      <section id="map-panel" aria-label="Cambridge sensor locations">
+        <div id="map">
+          <canvas id="network" width="1400" height="1050" aria-hidden="true"></canvas>
+          <div id="pins"></div>
+        </div>
+        <div id="highlight"><h3 id="pin-title"></h3><div id="pin-info"></div></div>
+      </section>
+      <section id="options">
+        <div class="sortable" role="group" aria-label="Sort the intersections">
+          <button data-sort="title">Intersection</button><button data-sort="total">Total</button><button data-sort="bicycle">Bikes</button>
+        </div>
+        <div id="locations"></div>
+        <p>Total includes bikes. * Some intervals are missing.</p>
+      </section>
+    </div>
+  </dialog>
   <dialog id="notes" aria-labelledby="notes-title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="notes-title">Reading the replay</h2>
-    <p>The <a href="https://data.cambridgema.gov/d/jwtp-n65u">City of Cambridge’s Miovision sensor</a> at Mass Ave and Prospect counted <b>20,156 motor vehicle movements</b> and <b>897 bicycle movements</b> on December 16, 2026, as published. Each bar shows the count for 15 minutes. A vehicle can appear more than once in a day.</p>
-    <p>The clock follows the source timestamps. Row identifiers suggest UTC, but the City’s time column leaves the zone unspecified. These times may differ from Cambridge local time.</p>
-    <p>Each movement gets one simulated crossing. Paths, speeds, queues, the 90-second signal cycle and exact arrival times are illustrative. The 3D scene uses fixed daylight and street geometry from several dates. Bus counts include all buses that the sensor classified, independent of live MBTA service.</p>
-    <p>Mass Ave west leads toward Harvard and east toward MIT. “Square” groups the south approaches at Central Square and Western Ave. The count rows identify street legs only. Individual lanes are approximate.</p>
-    <p>The <a href="https://data.cambridgema.gov/d/7zcp-kyfg">separate pedestrian series</a> reports 12,297 counts for the date. It has no quarter-hour breakdown here, so pedestrians stay out of the animation.</p>
-    <a href="sources/Central-Square-turns-2026-12-16.csv" download>Download the City rows (CSV)</a>
+    <p>The <a href="https://data.cambridgema.gov/d/jwtp-n65u">City of Cambridge Miovision data</a> track movements by entry, exit and vehicle class. Each bar shows one quarter hour. Someone passing two sensors counts at both.</p>
+    <p id="day-counts"></p>
+    <p>The clock follows the published timestamps. Row identifiers suggest UTC, but the City’s time column leaves the zone unspecified. These times may differ from Cambridge local time.</p>
+    <p>Each recorded motor vehicle or bicycle movement gets one simulated crossing. Speeds, queues, signals, lane choices and exact arrival times are illustrative. Street geometry comes from several dates. Daylight is fixed. The bus counts are independent of live MBTA service.</p>
+    <p id="interpretation"></p>
+    <p>Hatched bars mark missing reports. Other intervals can still have partial coverage. An empty direction means no movements were reported for that pair in the interval.</p>
+    <p><span id="pedestrians"></span> <a href="https://data.cambridgema.gov/d/7zcp-kyfg">Daily pedestrian counts ↗</a></p>
+    <a id="download" download>Download counts</a>
+    <a id="source" target="_blank" rel="noopener">City rows ↗</a>
     <a href="streets.html">Try Hampshire &amp; Prospect →</a>
   </dialog>
-  <noscript>Enable JavaScript to run the replay or <a href="sources/Central-Square-turns-2026-12-16.csv">read the City counts</a>.</noscript>
+  <noscript>Enable JavaScript to run the replay or <a href="https://data.cambridgema.gov/d/jwtp-n65u">read the City counts</a>.</noscript>
 </body>
 </html>

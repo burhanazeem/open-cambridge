@@ -1,5 +1,6 @@
 import * as T from "three";
 import { readCity } from "./context.js";
+import { dispose } from "./dispose.js";
 import { drawGround } from "./ground.js";
 import { materials, sky } from "./finishes.js";
 import { houses, ensureTiles } from "./houses.js";
@@ -142,8 +143,6 @@ export async function buildIntersection(canvas, city, x, y) {
   const skybox = sky(city);
   skybox.scale.setScalar(1.34);
   const sun = new T.DirectionalLight(0xfff0db, 2.6);
-  sun.position.set(x + 125, 293, -y + 113);
-  sun.target.position.set(x, 8, -y);
   city.add(sun, sun.target, new T.HemisphereLight(0xf6fbff, 0xeadac8, 1.66));
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(2048);
@@ -159,27 +158,43 @@ export async function buildIntersection(canvas, city, x, y) {
   sun.shadow.bias = -0.00049;
   sun.shadow.normalBias = 0.09;
   const mats = materials();
-  const [{ B, P, streets, water }, missing] = await Promise.all([
-    readCity(),
-    ensureTiles(x, y),
-  ]);
+  // One renderer and one decoded city per page, even when browsing many sites.
+  for (const {mat} of Object.values(mats)) mat.userData.shared = true;
+  const [{ B, P, streets, water }, missing] = await Promise.all([readCity(), ensureTiles(x,y)]);
   const byRow = new Map(B.map((b) => [b[4], b]));
-  const scene = new T.Group();
-  const blocks = new T.Group();
-  const trees = new T.Group();
-  city.add(scene, blocks, trees);
-  drawGround(scene, streets, water, x, y, mats);
-  const lights = streetscape(scene, streets, x, y, mats);
-  const near = B.filter(
-    (b) => x > b.box[0] - 690 && x < b.box[2] + 690 && y > b.box[1] - 690 && y < b.box[3] + 690,
-  );
-  houses(blocks, near, new Set(), mats, false, streets, x, y);
-  const flora = greenery(T, trees, 0);
-  for (const p of streets.trees)
-    if (Math.hypot(p[0] / 10 - x, p[1] / 10 - y) < 295) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
-  flora.finish();
+  const actors = actorDisplay(city);
+  let previous;
+  function build(x, y) {
+    if (previous) {
+      actors.clearAgents();
+      for (const group of previous) dispose(group);
+    }
+    sun.position.set(x + 125, 293, -y + 113);
+    sun.target.position.set(x, 8, -y);
+    renderer.shadowMap.needsUpdate = true;
+    const scene = new T.Group();
+    const blocks = new T.Group();
+    const trees = new T.Group();
+    city.add(scene, blocks, trees);
+    drawGround(scene, streets, water, x, y, mats);
+    const lights = streetscape(scene, streets, x, y, mats);
+    const near = B.filter(
+      (b) => x > b.box[0] - 690 && x < b.box[2] + 690 && y > b.box[1] - 690 && y < b.box[3] + 690,
+    );
+    houses(blocks, near, new Set(), mats, false, streets, x, y);
+    const flora = greenery(T, trees, 0);
+    for (const p of streets.trees)
+      if (Math.hypot(p[0] / 10 - x, p[1] / 10 - y) < 295) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+    flora.finish();
+    previous = [scene, blocks, trees];
+    return {trees, blocks, lights};
+  }
+  async function move(x,y) {
+    const missing = await ensureTiles(x,y);
+    return {...build(x,y), missing};
+  }
   return {
-    renderer, skybox, trees, blocks, lights, missing, P, byRow,
-    ...actorDisplay(city),
+    renderer, skybox, missing, P, byRow, move, streets, water,
+    ...build(x,y), ...actors,
   };
 }

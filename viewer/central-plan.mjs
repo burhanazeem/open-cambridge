@@ -1,7 +1,3 @@
-import { center, centralPath } from "./central-paths.mjs";
-
-// Rotate the same paths used in 3D so Mass Ave reads left to right.
-const angle = Math.atan2(4, 5);
 const ink = "#263752", teal = "#176e7b", cream = "#fffaf1";
 const colors = { car: ink, bus: "#874f61", truck: "#ad5b23", articulated: "#ad5b23", bike: teal };
 
@@ -19,13 +15,14 @@ function trace(path) {
   return line;
 }
 
-export function planView(canvas) {
+export function planView(canvas, site) {
+  const {center, yaw: angle} = site;
   const c = canvas.getContext("2d");
   const roads = new Path2D(), bikes = new Path2D(), movements = new Map();
-  for (const key of ["EN", "EW", "NS", "NW", "SE", "SN", "WE", "WS"]) {
-    const path = centralPath(key[0], key[1], "car"), line = trace(path);
+  for (const {key, from, to, path, rows} of site.entries) {
+    const line = trace(path);
     roads.addPath(line);
-    bikes.addPath(trace(centralPath(key[0], key[1], "bike")));
+    if (rows.some(row => row.bike)) bikes.addPath(trace(site.path(from,to,"bike")));
     movements.set(key, { line, path });
   }
   const orient = () => {
@@ -44,7 +41,7 @@ export function planView(canvas) {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(w * ratio)) canvas.width = Math.round(w * ratio);
     if (canvas.height !== Math.round(h * ratio)) canvas.height = Math.round(h * ratio);
-    const scale = Math.min(w / 306, h / 244);
+    const scale = Math.min(w / 306, h / 244) / (site.scale || 1);
     c.setTransform(ratio, 0, 0, ratio, 0, 0);
     c.fillStyle = "#dae6dd";
     c.fillRect(0, 0, w, h);
@@ -59,19 +56,6 @@ export function planView(canvas) {
       stroke(bikes, color, 9 + edge);
     }
     stroke(bikes, "#93bbb2", 4.6);
-    c.restore();
-    // Schematic crossings in the rotated street grid, drawn below the vehicles.
-    c.fillStyle = cream;
-    for (const [x, y, n, vertical] of [
-      [-16, -43, 7, false], [-35, 45, 13, false],
-      [-58, -20, 12, true], [36, -24, 12, true],
-    ]) {
-      for (let i = 0; i < n * 4; i += 4) {
-        if (vertical) c.fillRect(x - 4, y + i, 8, 1.7);
-        else c.fillRect(x + i, y - 4, 1.7, 8);
-      }
-    }
-    orient();
     for (const [key, { line, path }] of movements) {
       if (route && route !== key) continue;
       if (route) stroke(line, "#f8d484", 9);
@@ -109,24 +93,21 @@ export function planView(canvas) {
     const size = w < 545 || h < 300 ? 12 : 15;
     c.font = '600 ' + size + 'px Instrument, system-ui, sans-serif';
     c.textBaseline = "middle";
-    function label(leg, name, left, y) {
-      const x = Math.min(w - c.measureText(name).width - size * (leg === "S" ? 2.35 : 3), left);
-      c.fillStyle = route.includes(leg) ? ink : teal;
+    const occupied = [];
+    for (const {angle: bearing, label, keys} of site.axes) {
+      const dx = Math.sin(bearing-angle), dy = Math.cos(bearing-angle);
+      const half = c.measureText(label).width / 2 + 10;
+      const r = Math.min((w/2 - half - 6) / Math.abs(dx), (h/2 - 22) / Math.abs(dy));
+      const x = w/2 + r*dx, y = Math.min(h/2 - r*dy, h - (route ? 97 : 60));
+      if (occupied.some(([u,v]) => Math.abs(x-u) < 2*half && Math.abs(y-v) < 27)) continue;
+      occupied.push([x,y]);
+      c.fillStyle = keys.has(route) ? "#f8d484" : cream;
       c.beginPath();
-      c.arc(x + size * 0.8, y, size * 0.8, 0, 2 * Math.PI);
+      c.roundRect(x-half,y-size,2*half,2*size,6);
       c.fill();
       c.textAlign = "center";
-      c.fillStyle = route.includes(leg) ? "#f8d484" : cream;
-      c.fillText(leg, x + size * 0.8, y);
-      c.textAlign = "left";
       c.fillStyle = ink;
-      c.fillText(name, x + size * 2, y);
+      c.fillText(label,x,y);
     }
-    label("N", "Prospect St", w / 2 + 28 * scale, size * 1.9);
-    label("W", "Mass Ave", size, h / 2 + 38 * scale + size);
-    label("E", "Mass Ave", w, h / 2 - 38 * scale - size);
-    // The route chip sits above the caption on phones and beside it on wider screens.
-    const inset = route && matchMedia("(min-width: 761px)").matches ? 66 : size * 1.9;
-    label("S", "Central Sq", Math.max(232, w / 2 + 28 * scale), h - inset);
   };
 }

@@ -8,6 +8,7 @@ walk/streets.json.gz binary
 streets.html linguist-generated=true
 central-traffic.html linguist-generated=true
 walk/central-counts.json linguist-generated=true
+walk/traffic/*.json linguist-generated=true
 walk/traffic.js linguist-generated=true -diff
 
 journey/hammett/scene.js linguist-generated=true -diff
