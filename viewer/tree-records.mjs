@@ -43,23 +43,37 @@ export function shapeCrown(batch,start,x,z,bottom,size,form,foliage){
   }
 }
 
+// Many named records have no short label. Keep the original taxonomy on
+// the card even when we use the genus to select an approximate crown.
+const byGenus=new Map();
+for(const [form,genera] of Object.entries({
+  spreading:"Quercus Fagus Aesculus Celtis Catalpa Carya Juglans Salix",
+  airy:"Gleditsia Robinia Fraxinus Gymnocladus Styphnolobium Cladrastis Betula",
+  spire:"Pyrus Populus Carpinus Liquidambar Ostrya Nyssa Liriodendron",
+  cone:"Pinus Picea Abies Thuja Juniperus Tsuga Cedrus Taxus Taxodium Metasequoia",
+  vase:"Ulmus Zelkova",
+  compact:"Prunus Amelanchier Syringa Cornus Malus Cercis Magnolia Crataegus Hamamelis",
+  plane:"Platanus", rounded:"Acer Tilia", fan:"Ginkgo",
+}))for(const genus of genera.split(" "))byGenus.set(genus,form);
+
 // Only identify an exact snapshot match, including diameter, position and
 // source order. Coincident stems can have different IDs and species.
 export function treeIndex(points,data){
   const index=new WeakMap();
   if(!Array.isArray(data?.records)||data.records.length!==points.length||!Array.isArray(data.names))return index;
+  const habits=data.names.map(row=>Array.isArray(row)?treeForm(row[0])||byGenus.get(row[2]?.split(" ")[0])||"":null);
   for(const [i,p] of points.entries()){
     const row=data.records[i];
     if(!row||p[0]!==row[0]||p[1]!==row[1]||p[2]!==row[2]||!Array.isArray(data.names[row[3]]))continue;
-    index.set(p,[treeForm(data.names[row[3]][0]),i]);
+    index.set(p,[habits[row[3]],i]);
   }
   return index;
 }
 export function treeCard(data,i){
   const [, , diameter,key,id,row]=data.records[i];
   const [group,name,latin]=data.names[key];
-  const title=name||group||"Species unrecorded";
-  return {title,lines:[latin,diameter>0?"Trunk diameter · "+diameter+" in":null,
+  const title=name||group||latin||"Species unrecorded";
+  return {title,lines:[latin===title?null:latin,diameter>0?"Trunk diameter · "+diameter+" in":null,
     "Cambridge GIS · "+(id?"Tree "+id:"Row "+row)+" · "+data.date,
     "Illustrated shape and height"].filter(Boolean)};
 }

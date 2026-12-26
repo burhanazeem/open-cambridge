@@ -623,6 +623,20 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
   const [, kind, color, , text, floors] = study;
   const { w, h, front, row } = f,
     { box } = pen;
+  // At 950 the older mesh steps back around a lawn. Use the shop only
+  // on the leading wing. Fit the returns to each supported rectangle.
+  if (row === 5235 && !shops) {
+    masonry(f, pen, .76, 7);
+    if (w > 22 && h > 28) {
+      box(w/2, .33, .29, w, 1.24, .76, 0x60483b);
+      for (const t of [-1,1]) {
+        const x = w/2 + t*(w/2-.58);
+        box(x, .46, .23, .91, h-1.54, .66, 0x824031);
+        for (let j = 1; j < 7; j++) box(x, h*j/7, .56, 1.09, .39, .62, sand);
+      }
+    }
+    return true;
+  }
   if (kind === "garage") return garage(f, pen, study);
   if (kind === "w11") religiousCenter(f, pen);
   else if (kind === "lee") leeBuilding(f, pen);
@@ -665,6 +679,12 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
     const pitch = w / Math.max(1, Math.round(w / 10.5));
     for (let x = pitch / 2; x < w; x += pitch) {
       box(x, 14.1, 0.25, pitch - 1.31, h - 16.45, 0.35, 0x989584);
+      if (f.fine) {
+        for (const offset of [-.64,.64]) {
+          box(x,17.56+offset,.44,pitch-1.38,.071,.076,0x605c54);
+          box(x+offset,14.16,.44,.078,h-16.64,.076,0x605c54);
+        }
+      }
       for (const dir of [-1, 1])
         for (const side of [-1, 1]) box(x + dir * 0.67, 17.56 + side * 0.64, 0.52, 0.71, 0.78, 0.32, iron);
       box(x - pitch * 0.44, h - 2.19, 0.52, 1.14, 1.08, 0.44, 0x738276);

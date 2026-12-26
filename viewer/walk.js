@@ -2647,7 +2647,7 @@ function controls(locate) {
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
-  document.addEventListener("pointerdown", hideTreeCard);
+  document.addEventListener("pointerdown", hideTreeCard, true);
   document.addEventListener("keydown", hideTreeCard);
   canvas.addEventListener("wheel", hideTreeCard);
   canvas.onpointerdown = (e) => {

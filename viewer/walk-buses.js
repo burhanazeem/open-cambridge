@@ -1,4 +1,4 @@
-import { fleetPaint } from "./fleet-glass.mjs";
+import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 // Live buses in the street view. Positions come from the MBTA V3 API, requested from the browser
 // every 15 seconds only while buses are shown, for the routes in data/bus-routes.json (rail.js
 // fetchLive and vehiclesUrl). No timetable.
@@ -92,7 +92,27 @@ export async function walkBuses(scene, nav, terrain, environment) {
     group.add(mesh);
     return mesh;
   }
-  const near = batch(busGeometry(), fleetPaint(environment)), far = batch(carGeometry(BUS, "car"));
+  const near = batch(busGeometry(), fleetPaint(environment, "bus")), far = batch(carGeometry(BUS, "car"));
+  // A soft footprint follows pitch without re-rendering the whole city's
+  // shadow map on every position update. The surveyed road is unchanged.
+  const contact = new T.InstancedMesh(
+    new T.PlaneGeometry(12, 43).rotateX(-Math.PI / 2).translate(0, .13, 0),
+    new T.ShaderMaterial({
+      transparent:true, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1,
+      vertexShader:`varying vec2 at;
+        void main(){at=uv;gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
+      fragmentShader:`varying vec2 at;
+        void main(){
+          vec2 d=abs(at-.5)*2.;
+          float shade=(1.-smoothstep(.52,1.,d.x))*(1.-smoothstep(.79,1.,d.y));
+          gl_FragColor=vec4(.022,.024,.029,.52*shade);
+        }`,
+    }), MAX);
+  contact.instanceMatrix = near.instanceMatrix;
+  contact.frustumCulled = false;
+  contact.count = 0;
+  contact.raycast = () => {};
+  group.add(contact);
   const signs = new Map(), boards = [], panel = new T.PlaneGeometry(7.33, .91);
   const offsets = [
     new T.Matrix4().makeTranslation(0, 8.31, 19.928),
@@ -209,6 +229,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
       const detailed = Math.hypot(bus.shown.at[0] - x, bus.shown.at[1] - y) < 420;
       const mesh = detailed ? near : far, slot = detailed ? close++ : distant++;
       const previous = mesh.userData.buses[slot];
+      if (detailed && fleetNumber(mesh, slot, vehicle.label)) changed = true;
       const badge = badgeAt(n++);
       const badgeMoved = badge.userData.bus !== vehicle.id || badge.userData.route !== vehicle.route;
       badge.userData.bus = vehicle.id;
@@ -238,6 +259,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
       mesh.count = mesh.userData.buses.length = size;
       if (changed) mesh.instanceMatrix.needsUpdate = true;
     }
+    contact.count = close;
     for (let i = close * 3; i < boards.length; i++) boards[i].visible = false;
     for (let i = n; i < badges.length; i++) badges[i].visible = false;
     return n;
@@ -270,6 +292,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
       else {
         feed.stop();
         buses.clear();
+        contact.count = 0;
         error = null;
         for (const mesh of [near, far]) mesh.count = mesh.userData.buses.length = 0;
         for (const board of boards) board.visible = false;

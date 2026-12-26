@@ -88,7 +88,7 @@ function bark(T) {
 // their twigs. Backlit edges, dark undersides and veins survive at eye level.
 function bough(g, variant) {
   const r = random(5733 + 617 * variant),
-    bush = variant >= 4;
+    bush = variant === 4 || variant === 5;
   const branch = (x, y, u, v, w, color) => {
     g.strokeStyle = color;
     g.lineWidth = w;
@@ -111,6 +111,36 @@ function bough(g, variant) {
     g.fillStyle = "rgb(" + R + "," + G + "," + B + ")";
     g.beginPath();
     g.moveTo(x, y);
+    if (variant === 6) {
+      // A short petiole and two lobes with a shallow central notch.
+      g.lineTo(x+dx*.36,y+dy*.36);
+      for (const [u,v] of [[.76,.87],[1,.65],[1.09,.2],[.86,0],[1.09,-.2],[1,-.65],[.76,-.87],[.36,0]])
+        g.lineTo(x+dx*u+wx*v,y+dy*u+wy*v);
+      g.fill();
+      return;
+    }
+    if (variant === 7) {
+      // Needled spray on a short woody shoot.
+      for (let i=0; i<7; i++) {
+        const u=i*.1, side=i%2 ? 1 : -1;
+        g.moveTo(x+u*dx,y+u*dy);
+        g.lineTo(x+(u+.51)*dx+side*wx*.52,y+(u+.51)*dy+side*wy*.52);
+        g.lineTo(x+(u+.18)*dx,y+(u+.18)*dy);
+      }
+      g.fill();
+      return;
+    }
+    if (variant === 8) {
+      // Smaller, paired leaflets leave more daylight through a fine crown.
+      for (const side of [-1,1]) for (let i=0;i<3;i++) {
+        const u=.32*i, ox=x+u*dx, oy=y+u*dy;
+        g.moveTo(ox,oy);
+        g.quadraticCurveTo(ox+dx*.055+wx*.44*side,oy+dy*.055+wy*.44*side,ox+dx*.37+wx*.48*side,oy+dy*.37+wy*.48*side);
+        g.quadraticCurveTo(ox+dx*.29+wx*.04*side,oy+dy*.29+wy*.04*side,ox,oy);
+      }
+      g.fill();
+      return;
+    }
     g.quadraticCurveTo(x + dx * 0.45 + wx, y + dy * 0.45 + wy, x + dx, y + dy);
     g.quadraticCurveTo(x + dx * 0.61 - wx * 0.85, y + dy * 0.61 - wy * 0.85, x, y);
     g.fill();
@@ -162,8 +192,8 @@ function bough(g, variant) {
   }
 }
 function foliage(T) {
-  return sheet(T, 1536, 1024, (g) => {
-    for (let k = 0; k < 6; k++) {
+  return sheet(T, 1536, 1536, (g) => {
+    for (let k = 0; k < 9; k++) {
       g.save();
       g.translate((k % 3) * 512 + 256, Math.floor(k / 3) * 512 + 256);
       g.scale(0.93, 0.93);
@@ -242,6 +272,7 @@ function treeGeometry(T, curb, castShadows) {
   const crownVectors = [], autumnColors = [];
   let crown;
   function card(c, w, h, az, tilt, roll, tone, variant, palette) {
+    variant = crown?.spray ?? variant;
     const a = pt(Math.cos(az), 0, -Math.sin(az));
     const b = pt(Math.sin(az) * Math.sin(tilt), Math.cos(tilt), Math.cos(az) * Math.sin(tilt));
     const side = a
@@ -265,7 +296,7 @@ function treeGeometry(T, curb, castShadows) {
         leaves,
         p,
         ((variant % 3) + 0.005 + u * 0.99) / 3,
-        ((variant < 3 ? 1 : 0) + 0.005 + v * 0.99) / 2,
+        ((2 - Math.floor(variant / 3)) + 0.005 + v * 0.99) / 3,
         l * palette[0],
         l * palette[1],
         l * palette[2],
@@ -334,6 +365,11 @@ function treeGeometry(T, curb, castShadows) {
     const sx = (r() - 0.5) * 2.6,
       sz = (r() - 0.5) * 2.6;
     crown = {x:x+sx, y:center, z:z+sz, r:size, tone:random(Math.round(x*1573-z*991))()};
+    // Keep evergreen habit and separate fan-shaped gold from maple reds.
+    if (form === "cone") { crown.tone = 1; crown.spray = 7; }
+    if (form === "fan") { crown.tone = .54; crown.spray = 6; }
+    if (form === "airy") crown.spray = 8;
+    if (form === "rounded") crown.tone *= .42;
     const p0 = pt(x, 0, z);
     const palette = [
       [1.12, 1, 0.81],
@@ -341,8 +377,33 @@ function treeGeometry(T, curb, castShadows) {
       [1.21, 1.09, 0.81],
       [0.83, 0.88, 0.77],
     ][Math.floor(r() * 4)];
+    function conifer() {
+      // A single leader and whorls of drooping branches, with one taper
+      // shared by the near geometry and the inexpensive distant sprays.
+      const base = bottom*.47, top = bottom + size*1.99;
+      const leader = (y) => pt(x + sx*y/top, y, z + sz*y/top);
+      limb([leader(center),leader(top)], [radius*.22,.025], 5, r);
+      const levels = distant ? 5 : 10;
+      for (let k=0; k<levels; k++) {
+        const t=k/(levels-1), y=base+(top-base)*t;
+        const origin=leader(y);
+        const spread=size*(.67-.46*t);
+        for(let j=0; j<(distant?3:6); j++){
+          const a=k*2.4+j*TAU/(distant?3:6)+.14*r();
+          const tip=origin.clone().add(pt(Math.sin(a)*spread, -spread*(.12+r()*.17), Math.cos(a)*spread));
+          if(!distant)limb([origin,tip], [radius*(.23-.12*t),.018], 4, r);
+          const at=origin.clone().lerp(tip,.61);
+          card(at,spread*(distant?2.35:1.88),size*(distant?1.31:.82),a,.43+r()*.6,(r()-.5)*.46,.69+.46*t,7,palette);
+        }
+      }
+      finishTree();
+      crown = null;
+      if (!distant) shadePatch(x-size*.73,z-size*.42,size*2.15,size*1.95,.5);
+      return;
+    }
     if (distant) {
       limb([p0, pt(x+sx, center, z+sz)], [radius, radius*.55], 5, r);
+      if (form === "cone") return conifer();
       for (let n=0;n<11;n++) {
         const angle = n * 2.4;
         const shell = n < 8 ? .46*size : .21*size;
@@ -382,6 +443,7 @@ function treeGeometry(T, curb, castShadows) {
       );
     }
     limb(trunk, widths, 12, r, true);
+    if (form === "cone") return conifer();
     const bearing = r() * TAU;
     const branchCount = d > 20 ? 8 : d > 11 ? 7 : 5;
     for (let i = 0; i < branchCount; i++) {

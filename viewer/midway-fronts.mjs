@@ -16,8 +16,8 @@ export function shopColors(label){
 export function windowScene(label,entry,seed){
   const style=/PLOUGH|CANTAB|CELLAR|SINGH|TAVERN|WAYPOINT|SAKANA|Pammy|DUMPLING|TANJORE|SUSHI|ASMARA|HONG KONG/i.test(label)?3
     :/DINER|COFFEE|Zinneken|TEA|dado|TATTE|Bartley/i.test(label)?2
-    :/TIBET|ATTIC|MARKET|SEVEN STARS/i.test(label)?1
-    :/HARDWARE|JEWELER|DANA HILL/i.test(label)?0:null;
+    :/HARDWARE|JEWELER|DANA HILL/i.test(label)?0
+    :/TIBET|ATTIC|MARKET|SEVEN STARS/i.test(label)?1:null;
   if(style===null)return [entry?3:2,seed];
   return [entry?7:6,(style+seed*.98)/4];
 }
@@ -36,7 +36,7 @@ function canopy(box,x,y,w,c,stripe){
   }
   for(const s of [-1,1])box(x+s*(w/2-.26),y-1.54,1.81,.085,.1,2.36,iron);
 }
-export function fittings(f,pen,label,x,w,top,display,bg,fg){
+export function fittings(f,pen,label,x,w,top,display,bg,fg,door){
   if(!f.fine||!label||w<8||display<7.8)return;
   const {box}=pen;
   const pub=/PLOUGH|CANTAB|CELLAR|TAVERN/i.test(label);
@@ -64,7 +64,7 @@ export function fittings(f,pen,label,x,w,top,display,bg,fg){
     canopy(box,x,display,w-.33,diner?iron:/Pammy/i.test(label)?0x647368:bg,/Zinneken|Bartley|PILL/i.test(label)?cream:null);
   if(pub||food||tea||book){
     // Framed menu or notice in the window beside the door, not across it.
-    const at=x-w*.5+1.44;
+    const at=x+(door===0?1:-1)*(w*.5-1.44);
     box(at,3.02,.76,1.53,2.19,.098,book?iron:brass);
     box(at,3.13,.831,1.33,1.97,.053,pub?0x1b302a:cream);
     for(let i=0;i<8;i++)
@@ -134,15 +134,27 @@ export function mcdonough(f,p){
   }
   const x=w*.607,y=h-6.9;
   for(const height of [y+.58,y+5.52])box(x,height,2.53,.24,.26,4.7,iron);
-  box(x,y,5.12,.69,10.76,2.42,cream);
-  box(x,y+.23,5.12,.75,10.34,2.02,red);
+  // The outer border leans toward the street and curls around the foot.
+  // Turn a local elevation through 90 degrees to build the sloping rail.
+  box(x,y+.12,5.12,.69,10.73,1.96,cream);
+  box(x,y+.23,5.12,.75,10.34,1.88,red);
+  box(x,y+.18,6.71, .66,10.88,.56,cream,.148,Math.PI/2);
+  box(x,y+.24,6.71,.54,10.73,.62,cream,.148,Math.PI/2);
+  box(x,y+10.49,6.81,1.46,.48,.58,cream,.05,Math.PI/2);
+  for(let k=0;k<7;k++){
+    const a=(k+.5)*Math.PI/7;
+    box(x,y+.82-.96*Math.sin(a),5.08+.93*Math.cos(a),.48,.29,.65,cream,Math.PI/2-a,Math.PI/2);
+  }
   box(x,y+7.29,4.22,.85,2.32,5.94,0xc73b1f);
   for(const s of [-1,1]){
     const turn=s*Math.PI/2;
     sign(x+s*.438,y+7.36,4.22,5.73,2.18,"BOTTLED",0xbf371b,0xfff9dc,turn);
     for(const [i,l] of [..."LIQUORS"].entries())
       sign(x+s*.391,y+5.95-i*.934,5.12,1.46,.893,l,0xaa321c,0xfff9dc,turn);
-    if(fine)for(let j=0;j<29;j++)
-      box(x+s*.378,y+.21+j*.36,6.214,.082,.118,.118,0xfff4b1);
+    if(fine)for(let j=0;j<29;j++)for(const side of [-1,1]){
+      const at=y+.59+j*.351, z=5.986+j*.052+side*.129;
+      box(x+s*.316,at,z,.099,.163,.164,0x9a6739);
+      box(x+s*.374,at+.016,z,.09,.129,.128,0xfff4b1);
+    }
   }
 }
