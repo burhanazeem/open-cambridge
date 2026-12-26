@@ -43,7 +43,7 @@ const choose = (random, list) => list[Math.floor(random() * list.length)];
 
 // One indexed vertex-colored mesh per actor. Moving parts are ranges in the
 // same vertex buffer. A bicycle and its rider stay in a single draw call.
-function model() {
+function model(axles) {
   let p = [],
     c = [],
     ix = [],
@@ -197,10 +197,11 @@ function model() {
     p = c = ix = colors = null;
     return geo;
   }
-  return { face, link, cap, box, end, side, tube, profile, moving, finish };
+  return { face, link, cap, box, end, side, tube, profile, moving, finish, axles, count: () => p.length / 3 };
 }
 
 function wheel(g, x, y, z, r, w, s, fleet = false) {
+  const start = g.count();
   const n = fleet ? 14 : 12;
   function rim(offset, radius) {
     const pts = [];
@@ -241,6 +242,23 @@ function wheel(g, x, y, z, r, w, s, fleet = false) {
     }
     g.cap(rim(0.07, r * 0.17), 0x909da1);
   }
+  g.axles?.push([start, g.count(), y, -z]);
+}
+
+// The moving street layer shares one immutable geometry per paint scheme.
+// Store wheel centers alongside the original vertices so each instance can
+// roll at its own speed in the shader without allocating a second mesh.
+export function rollingGeometry(coach, id) {
+  const axles = [], g = model(axles);
+  if (coach) bus(g, rng("bus/" + id));
+  else car(g, rng("car/" + id));
+  const geo = g.finish();
+  const hubs = new T.BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2);
+  for (const [start, end, y, z] of axles) {
+    for (let i = start; i < end; i++) hubs.setXY(i, y, z);
+  }
+  geo.setAttribute("hub", hubs);
+  return geo;
 }
 
 // Wrapped body cross sections, roof pillars and glazing keep the silhouette

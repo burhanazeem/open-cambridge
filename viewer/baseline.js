@@ -921,6 +921,7 @@ function select(i, b) {
         "Layer dates describe revisions. Actual survey dates may differ. Parcel areas use the mapped polygon and the city land use record.";
   if (p) {
     link("3D parcel →", "Cambridge.html#" + p[2]);
+    link("Check zoning →", "lots/#" + p[2]);
     const exact = b?.[2] === "BLDG" && b[5][0]?.[0] === i;
     link("Street view →", "walk.html#" + p[2] + (exact ? "~row-" + b[4] : ""));
   }

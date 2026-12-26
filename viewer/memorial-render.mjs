@@ -1,7 +1,10 @@
+import { parkwayTraffic } from "./parkway-traffic.mjs";
+import { streetsideLife } from "./streetside-life.mjs";
+import { streetContact } from "./street-contact.mjs";
 import { addFences } from "./memorial-fences.mjs";
 import { addCrossings } from "./memorial-crossings.mjs";
 import { riverPark } from "./memorial-layer.mjs";
-import { createActor, poseActor } from "./vehicles.js";
+import { streetRider } from "./streetside-figure.mjs";
 import { makeSweeper } from "./memorial-sweeper.mjs";
 import { travel, routePoint, turn } from "./memorial-mobility.mjs";
 import records from "../walk/memorial-buildings.json" with { type: "json" };
@@ -57,6 +60,7 @@ export async function makeRenderer(canvas, progress = () => {}) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
+  const finishView = streetContact(renderer, { stencil: true, film: true });
   const scene = new T.Scene(),
     cam = new T.PerspectiveCamera(57, 1, 0.42, 3200);
   scene.fog = new T.Fog(0xc7dae8, 315, 1770);
@@ -73,11 +77,11 @@ export async function makeRenderer(canvas, progress = () => {}) {
   sun.shadow.normalBias = 0.12;
   scene.add(sun, sun.target, hemi);
   const grain = noise(),
-    { sky, water, uniforms } = addSky(scene, grain, dir);
+    { sky, water, uniforms, daylight } = addSky(scene, dir);
   const mirror = new T.PerspectiveCamera();
   const reflectionMap = new T.WebGLRenderTarget(720, 405);
   uniforms.mirrored.value = reflectionMap.texture;
-  let reflections = true;
+  let reflections = true, contacts = true;
   const models = fastback();
   addRoad(scene, grain, water);
   addCrossings(scene);
@@ -98,8 +102,10 @@ export async function makeRenderer(canvas, progress = () => {}) {
     const sphere = source.boundingSphere.clone().applyMatrix4(m.matrixWorld);
     sectors.push({ m, center: sphere.center, r2: (sphere.radius + 1780) ** 2 });
   });
+  const life = streetsideLife(scene, compact);
+  const traffic = parkwayTraffic(scene, compact, dir);
   const { car, wheels, lamp } = await models;
-  const rider = createActor("bike", 617),
+  const { rider, pose: pedal } = streetRider(),
     bicycle = new T.Group(),
     sweeper = makeSweeper();
   bicycle.add(rider);
@@ -135,6 +141,7 @@ export async function makeRenderer(canvas, progress = () => {}) {
     previousZ = Infinity,
     boost = 1;
   function resize(quality = "auto") {
+    contacts = !compact && quality !== "fast";
     reflections = quality !== "fast" && (!compact || quality === "fine");
     const w = canvas.clientWidth,
       h = canvas.clientHeight;
@@ -148,12 +155,12 @@ export async function makeRenderer(canvas, progress = () => {}) {
   function light(mode) {
     const amber = mode === "gold",
       morning = mode === "am";
+    daylight.set(amber ? "golden" : morning ? "morning" : "day", compact);
     dir.set(morning ? 0.72 : -0.52, amber ? 0.39 : 0.77, amber ? 0.68 : 0.53).normalize();
     sun.color.set(amber ? 0xffca83 : morning ? 0xfff6eb : 0xffedcf);
     sun.intensity = amber ? 2.92 : 2.32;
     hemi.color.set(amber ? 0xc6daf9 : 0xe1efff);
     hemi.intensity = amber ? 1.76 : 1.98;
-    uniforms.amber.value = amber ? 0.84 : 0;
     scene.fog.color.set(amber ? 0xe8ccb4 : 0xc7dae8);
     previousX = Infinity;
   }
@@ -248,7 +255,7 @@ export async function makeRenderer(canvas, progress = () => {}) {
     const actor = bike ? bicycle : truck ? sweeper.body : car;
     for (const o of [car, bicycle, sweeper.body]) o.visible = o === actor && (chase || preview);
     ink.uniforms.floorY.value = s.h + 0.055;
-    if (bike) poseActor(rider, 0, 0, 0, distance / 16);
+    if (bike) pedal(distance);
     if (truck) sweeper.animate(d, t, view.brake);
     actor.position.set(s.x, s.h + (bike ? 0.01 : truck ? 0.09 : 0.127), -s.y);
     actor.rotation.set(
@@ -294,6 +301,9 @@ export async function makeRenderer(canvas, progress = () => {}) {
       renderer.shadowMap.needsUpdate = true;
     }
     for (const { m, center, r2 } of sectors) m.visible = cam.position.distanceToSquared(center) < r2;
+    life.update(cam, state.seconds ?? 0, { memorial: true });
+    if (bike) traffic.update(cam, state.seconds ?? 0, { memorial: true, graded: true });
+    else traffic.group.visible = false;
     uniforms.time.value = t;
     // Reflect the actual bank and bridge silhouettes across the Charles.
     // No recursion, bias or moving-camera lag. The small offscreen pass
@@ -314,7 +324,7 @@ export async function makeRenderer(canvas, progress = () => {}) {
       water.visible = true;
       sky.position.copy(cam.position);
     }
-    renderer.render(scene, cam);
+    finishView.draw(scene, cam, contacts);
   }
   resize();
   return { render, resize, light, renderer, scene, cam };

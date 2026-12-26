@@ -264,6 +264,12 @@ def _coverage(grid, pack, roads):
              ["cell","entryStreet","pole","surveyPole","wire","sources"], audit)
 
 
+def _display_span(span, ids, mounts):
+    # Drawing a span on a nearby pole cannot resolve an ambiguous GIS match.
+    return dict(span, mountIds=ids, mounts=[mounts[i] for i in ids],
+                status="historical", basis="overhead line with two pole matches")
+
+
 def build_wires(grid, folder, roads, core, surface):
     """Write an independent grid pack. The separate underground pack is untouched."""
     folder = Path(folder)
@@ -320,8 +326,7 @@ def build_wires(grid, folder, roads, core, surface):
         ident = f'{src}-wire-{span["handle"]}-{span["segment"]}'
         # The decifoot path is always the unadjusted drawing. Only visual
         # attachments use the exact coordinates of the displayed pole rows.
-        extra = dict(span, poleIds=ids, mounts=[mounts[i] for i in ids],
-                     status="historical", basis="overhead line with two pole matches")
+        extra = _display_span(span, ids, mounts)
         grid.add(src, ident, line, "wire", street+" · Overhead wire",
                  "Historical survey. Height and sag are illustrative. Service and owner unknown.",
                  extra=extra, group="overhead")

@@ -1,18 +1,24 @@
+import traffic from "../walk/parkway-traffic.json" with { type: "json" };
 // Only for the illustrative street layer. This snapshot does not modify the
 // navigation graph, camera, parking inventory or live transportation feeds.
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
+import { streetFigure } from "./streetside-figure.mjs";
 import { drawFurniture } from "./furniture.js";
 import avenue from "../walk/avenue-life.json" with { type: "json" };
 import { station } from "./avenue-subway.mjs";
 
 const actors = new Map();
-function portrait(kind, id) {
+function portrait(kind, id, detail) {
   // Keep only a small set of CPU templates. Release the original actor and
   // material normally, and give the merged mesh to the block's disposer.
-  const variant = id % (kind === "car" ? 11 : 23);
-  const key = kind + variant;
+  const variant = id % (kind === "car" ? 11 : 41);
+  const key = kind + variant + detail;
+  if (kind === "ped" && !actors.has(key)) {
+    const { geometry, scale } = streetFigure("stand", variant, detail);
+    actors.set(key, geometry.scale(scale, scale, scale));
+  }
   if (!actors.has(key)) {
     const actor = createActor(kind, variant + 113);
     poseActor(actor, 0, 0, 0, (variant * 0.382 + 0.09) % 1);
@@ -39,11 +45,11 @@ export function selectFigures(x, y, mobile = false) {
       .slice(0, count);
   return {
     people: near(avenue.people, mobile ? 260 : 385, mobile ? 18 : 44),
-    cars: near(avenue.cars, mobile ? 345 : 455, mobile ? 5 : 10),
+    cars: near(avenue.cars.filter((car) => !traffic.omit.includes(car[3])), mobile ? 345 : 455, mobile ? 5 : 10),
   };
 }
 
-function snapshot(group, figures) {
+function snapshot(group, figures, mobile) {
   const bodies = [],
     contacts = [];
   const up = new T.Vector3(0, 1, 0);
@@ -52,9 +58,13 @@ function snapshot(group, figures) {
     ["car", figures.cars],
   ]) {
     const walker = kind === "ped";
-    for (const { a, b, bearing, id, step = 0.39 } of items) {
-      const heading = bearing - Math.PI / 2;
-      const body = portrait(kind, id).clone();
+    for (const { a, b, bearing, id, range = 0, step = 0.39 } of items) {
+      // The paired sidewalk samples describe companions. Let them look
+      // toward one another, while solo figures watch the street or wait.
+      const friend = walker && items.find((p) => p.id !== id && (p.a - a) ** 2 + (p.b - b) ** 2 < 4.1 ** 2);
+      const angle = friend ? Math.atan2(friend.b - b, friend.a - a) + 0.17 : bearing;
+      const heading = angle - Math.PI / 2;
+      const body = portrait(kind, id, walker && range < (mobile ? 50 : 87)).clone();
       body.rotateY(heading);
       body.translate(a, walker ? step : 0, -b);
       bodies.push(body);
@@ -106,6 +116,56 @@ function snapshot(group, figures) {
   group.add(shadows);
 }
 
+// Short overhead spans in North Cambridge. Infer a run only between
+// consecutive timber poles on the same side with matching crossarms.
+// No inference about electrification, service, trolley lines or ownership.
+export function poleSpans(group, poles, name = "Mass Ave") {
+  const coordinates = [];
+  for (const [, a, b, , , angle] of poles) {
+    const u = Math.cos(angle),
+      v = Math.sin(angle);
+    let next,
+      distance = 146;
+    for (const [, c, d, , , other] of poles) {
+      const dx = (c - a) / 10,
+        dy = (d - b) / 10;
+      const len = Math.hypot(dx, dy);
+      if (
+        len < 35 ||
+        len >= distance ||
+        dy >= 0 ||
+        Math.abs(dx * v - dy * u) > 10 ||
+        Math.abs(Math.cos(angle - other)) < 0.97
+      )
+        continue;
+      next = [c, d, other];
+      distance = len;
+    }
+    if (!next) continue;
+    const [c, d, other] = next;
+    const face = Math.sign(Math.cos(angle - other));
+    for (const offset of [-2.8, 2.8, 0]) {
+      const x0 = a / 10 - offset * v,
+        z0 = -b / 10 - offset * u;
+      const x1 = c / 10 - offset * Math.sin(other) * face,
+        z1 = -d / 10 - offset * Math.cos(other) * face;
+      const height = offset ? 29.68 : 24.08;
+      const sag = distance * (offset ? .058 : .097);
+      const point = (t) => [x0+(x1-x0)*t, height - sag*t*(1-t), z0+(z1-z0)*t];
+      for (let i = 0; i < 6; i++) coordinates.push(...point(i / 6), ...point((i + 1) / 6));
+    }
+  }
+  if (!coordinates.length) return;
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.Float32BufferAttribute(coordinates, 3));
+  const cables = new T.LineSegments(
+    geometry,
+    new T.LineBasicMaterial({ color: 0x38342f, transparent: true, opacity: 0.68 }),
+  );
+  cables.name = name + " · illustrative spans on mapped poles";
+  group.add(cables);
+}
+
 export function avenueLife(group, streets, x, y, mats, mobile = false) {
   // The source features already include the avenue bearing and support
   // points. Skip allocations when looking at a different part of Cambridge.
@@ -139,6 +199,6 @@ export function avenueLife(group, streets, x, y, mats, mobile = false) {
       });
     }
   }
-  snapshot(group, figures);
+  snapshot(group, figures, mobile);
   station(group, x, y, mobile);
 }

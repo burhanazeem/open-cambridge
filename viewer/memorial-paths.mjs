@@ -1,6 +1,9 @@
 // Cambridge's shared path, pedestrian track and sidewalks. Measurements,
 // illustration choices and source dates are in walk/memorial-paths.md.
 import * as T from "three";
+import { lawnShader } from "./memorial-lawn.mjs";
+import { pavingGLSL, pavingGrain } from "./paving-grain.mjs";
+import { slabAxis, stoneGLSL } from "./paving-stone.mjs";
 import earcut from "earcut";
 import paths from "../walk/memorial-paths.json" with { type: "json" };
 import { noise } from "./memorial-sky.mjs";
@@ -13,14 +16,24 @@ const { widths } = paths;
 function surface(grain) {
   const material = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
   material.onBeforeCompile = (shader) => {
+    shader.uniforms.pvBed = { value: pavingGrain() };
     shader.uniforms.pathNoise = { value: grain };
     shader.vertexShader =
       "varying vec4 pathInfo;\n" +
-      shader.vertexShader.replace(
-        "#include <begin_vertex>",
-        "#include <begin_vertex>\npathInfo=vec4(position.xz,uv);",
-      );
+      shader.vertexShader
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\npathInfo=vec4(position.xz,uv);")
+        .replace(
+          "#include <project_vertex>",
+          `
+        #include <project_vertex>
+        // Bias only the gravel by a few depth units over the source layer.
+        if (uv.x == 2.) gl_Position.z -= .00000048 * gl_Position.w;
+      `,
+        );
     shader.fragmentShader =
+      pavingGLSL +
+      stoneGLSL +
+      lawnShader(shader) +
       "uniform sampler2D pathNoise; varying vec4 pathInfo;\n" +
       shader.fragmentShader.replace(
         "#include <color_fragment>",
@@ -33,12 +46,25 @@ function surface(grain) {
       vec3 grain=texture2D(pathNoise,p*.054).rgb-.5;
       vec3 pebbles=texture2D(pathNoise,p*.006).rgb-.5;
       vec3 fade=texture2D(pathNoise,p*.00023).rgb-.5;
+      vec4 stone=texture2D(pvBed,p*.092);
+      vec4 bed=texture2D(pvBed,p*.0176);
+      float pixel=length(fwidth(p));
       if(side<1.5){
-        // An irregular shoulder on the older, narrower path.
+        // Ground-in grit and twin subdued, polished lines on the two-way
+        // path. The older western material has a wider eroded shoulder.
         float old=smoothstep(17390.,17510.,d);
-        float worn=smoothstep(.7,1.,side+pebbles.x*.12+grain.y*.05);
-        diffuseColor.rgb+=worn*vec3(.07,.051,.026)*(.35+old);
-        diffuseColor.rgb*=1.+grain.r*.68+pebbles.r*.21+fade.r*.28;
+        float margin=side+.11*(bed.b-.5)+.04*grain.y;
+        float dust=smoothstep(.79-old*.14,1.025,margin);
+        float abrasion=smoothstep(.93-old*.02,.99,margin+.067*(stone.g-.5));
+        float track=1.-smoothstep(.0,.217,abs(side-.44-.034*fade.r));
+        float finishTone=1.+.84*(stone.r-.47)+.18*grain.r+.31*(bed.b-.5)+.39*fade.r;
+        vec3 tar=diffuseColor.rgb*finishTone*(1.-track*(.058+.073*bed.b));
+        float mend=smoothstep(.25,.76,bed.a+grain.y*.1);
+        tar*=1.-mend*(.27+.36*old)*nearDetail;
+        tar+=dust*vec3(.041,.027,.014)*(.71+old);
+        vec3 sand=vec3(.27,.175,.092)*(.66+.55*stone.r+.48*pebbles.b);
+        tar=mix(tar,sand,abrasion*(.42+.31*old));
+        diffuseColor.rgb=pvDebris(tar,p,dust,pixel);
         // Hairline fissures and worn edges along the older western pavement.
         if(old>.01){
           float seamStrength=texture2D(pathNoise,vec2((floor(d*.057)+.5)/512.,.23)).x;
@@ -48,24 +74,109 @@ function surface(grain) {
           diffuseColor.rgb*=1.-crack*old*nearDetail*.55*smoothstep(.64,.8,seamStrength);
         }
       }else if(side<2.5){
-        diffuseColor.rgb*=1.+grain.r*.55+pebbles.b*.23+fade.r*.26;
+        // Compacted gravel, with tufts showing through the worn outer inches.
+        float fringe=.17+.18*pebbles.g+.11*grain.g+.29*fade.r+.21*(bed.b-.5);
+        vec3 blades=turf(p,vec3(.17,.24,.09));
+        float wear=1.-smoothstep(fringe,fringe+.53,d);
+        vec3 sand=diffuseColor.rgb*vec3(.86,.84,.81);
+        sand*=1.+grain.r*.43+pebbles.b*.53+fade.r*.42+.89*(stone.r-.48)+.32*(bed.b-.5);
+        vec3 dirt=mix(vec3(.11,.085,.039),sand,.28+.43*stone.g);
+        vec3 worn=pvDebris(mix(sand,dirt,wear),p,wear,pixel);
+        diffuseColor.rgb=mix(blades,worn,smoothstep(fringe-.08,fringe+.11,d));
       }else if(side<3.5){
-        float joint=abs(fract(d*.2)-.5);
-        float seam=1.-smoothstep(.003,.011+min(.025,fwidth(d)*.04),joint);
-        diffuseColor.rgb*=1.+grain.g*.21+pebbles.b*.10+fade.g*.12-seam*.32*nearDetail;
+        float c=cos(d),s=sin(d);
+        diffuseColor.rgb=pvConcrete(p,mat2(c,-s,s,c)*vec2(p.x,-p.y)/5.);
       }else if(side>4.5){
         float edge=side-5.;
         float wear=.48+pebbles.g*.12+fade.r*.84+grain.g*.16;
         if(edge>wear)discard;
         diffuseColor.rgb*=1.+grain.r*.85+pebbles.b*.34+fade.b*.4;
         diffuseColor.rgb*=1.-.42*smoothstep(wear-.08,wear,edge);
+      }else if(diffuseColor.r>.72){
+        // White and yellow markings. The same batch carries the darker
+        // shoulder, railing and parapet, which keep their own finishes.
+        diffuseColor.rgb=pvPaint(diffuseColor.rgb,p);
       }else{
-        diffuseColor.rgb*=1.+grain.g*.22+pebbles.b*.13+fade.g*.2;
+        vec2 face=vec2(d,(vViewPosition*mat3(viewMatrix)).y-cameraPosition.y);
+        float patina=texture2D(pvBed,face*.071).r;
+        diffuseColor.rgb*=1.+.36*(patina-.47)+.16*pebbles.b;
       }
       `,
       );
   };
   return material;
+}
+
+// Each gravel polygon was clipped to cells for streaming. Ignore the
+// coincident cut edges so no grass appears across a continuing path.
+function gravelBoundary() {
+  const all = new Map(),
+    groups = new Map();
+  for (const [concrete, holes, points] of paths.paving) {
+    if (concrete) continue;
+    const ring = [];
+    const stops = [0, ...holes, points.length / 3];
+    for (let k = 1; k < stops.length; k++) {
+      for (let i = stops[k - 1]; i < stops[k]; i++) {
+        const j = i + 1 < stops[k] ? i + 1 : stops[k - 1];
+        const a = points[3 * i],
+          b = points[3 * i + 1],
+          x = points[3 * j],
+          y = points[3 * j + 1];
+        const key = a < x || (a === x && b < y) ? [a, b, x, y].join() : [x, y, a, b].join();
+        const edge = { a, b, dx: x - a, dy: y - b, key };
+        all.set(key, (all.get(key) || 0) + 1);
+        ring.push(edge);
+      }
+    }
+    groups.set(points, ring);
+  }
+  for (const [points, edges] of groups)
+    groups.set(
+      points,
+      edges.filter((e) => all.get(e.key) === 1),
+    );
+  return groups;
+}
+
+// Earcut vertices all lie on the boundary. Sample inside each triangle
+// too, so the shader can interpolate distance to a bank without a mask
+// texture. Outlines and holes retain the paving source values.
+function gravel(batch, points, holes, edges, vertex, height) {
+  const indices = new Map();
+  function at(x, y) {
+    const key = x + "/" + y;
+    if (indices.has(key)) return indices.get(key);
+    let nearest = 32 * 32;
+    for (const { a, b, dx, dy } of edges) {
+      const u = x - a,
+        v = y - b;
+      const t = Math.max(0, Math.min(1, (u * dx + v * dy) / (dx * dx + dy * dy || 1)));
+      nearest = Math.min(nearest, (u - t * dx) ** 2 + (v - t * dy) ** 2);
+    }
+    const id = batch.p.length / 3;
+    vertex(batch, [x / 10, y / 10, height], 0xc3ac87, 2, Math.sqrt(nearest) / 10);
+    indices.set(key, id);
+    return id;
+  }
+  const tri = earcut(points, holes, 3);
+  for (let i = 0; i < tri.length; i += 3) {
+    const a = tri[i] * 3,
+      b = tri[i + 1] * 3,
+      c = tri[i + 2] * 3;
+    const center = at(
+      (points[a] + points[b] + points[c]) / 3,
+      (points[a + 1] + points[b + 1] + points[c + 1]) / 3,
+    );
+    for (const [u, v] of [
+      [a, b],
+      [b, c],
+      [c, a],
+    ]) {
+      const mid = at((points[u] + points[v]) / 2, (points[u + 1] + points[v + 1]) / 2);
+      batch.ix.push(at(points[u], points[u + 1]), mid, center, mid, at(points[v], points[v + 1]), center);
+    }
+  }
 }
 
 export function addPaths(scene, route, grain = noise(), flat = false) {
@@ -86,17 +197,20 @@ export function addPaths(scene, route, grain = noise(), flat = false) {
     batch.c.push(color.r, color.g, color.b);
     batch.uv.push(u, d);
   }
+  const edges = gravelBoundary();
   for (const [concrete, holes, points] of paths.paving) {
     const batch = cell(points[0] / 10, points[1] / 10);
+    if (!concrete) {
+      // Match the GIS paving height to avoid a second edge at grazing angles.
+      gravel(batch, points, holes, edges.get(points), vertex, flat ? 0.365 : 0.32);
+      continue;
+    }
     const first = batch.p.length / 3;
+    const outer = points.slice(0, holes.length ? holes[0] * 3 : points.length);
+    const [u, v] = slabAxis(outer.filter((_, i) => i % 3 !== 2));
+    const angle = Math.atan2(v, u);
     for (let i = 0; i < points.length; i += 3) {
-      vertex(
-        batch,
-        [points[i] / 10, points[i + 1] / 10, concrete ? 0.447 : 0.423],
-        concrete ? 0xd0c6b3 : 0xc3ac87,
-        concrete ? 3 : 2,
-        points[i + 2] / 10,
-      );
+      vertex(batch, [points[i] / 10, points[i + 1] / 10, 0.447], 0xd0c6b3, 3, angle);
     }
     for (const idx of earcut(points, holes, 3)) batch.ix.push(first + idx);
   }

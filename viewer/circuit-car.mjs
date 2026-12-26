@@ -1,5 +1,6 @@
 // Original compact rally coupe. All dimensions are in feet, centered above
 // the road. +X is the driver's right, -Z is forward and +Y is up.
+import { reflectionGLSL, coupeShadow } from "./circuit-optics.mjs";
 import * as T from "three";
 
 const tau = 2 * Math.PI,
@@ -677,19 +678,22 @@ function wheel(accent) {
 // MeshPhong keeps the walk's lighting, shadows, fog and display transform.
 // Add a simple analytic environment on the paint and glass. The skyline
 // stays in world coordinates when the driver turns or the camera moves.
-function finishMaterial(brake) {
+function finishMaterial(brake, optics) {
   const material = new T.MeshPhongMaterial({
     vertexColors: true,
     side: T.DoubleSide,
     specular: 0x717989,
     shininess: 58,
   });
+  material.customProgramCacheKey = () => optics ? "chase" : "road";
   material.onBeforeCompile = (shader) => {
+    if (optics) Object.assign(shader.uniforms, optics.uniforms);
     shader.uniforms.braking = brake;
     shader.vertexShader =
       "attribute float finish; varying float coating;\n" +
       shader.vertexShader.replace("#include <color_vertex>", "#include <color_vertex>\n coating=finish;");
     shader.fragmentShader =
+      (optics ? reflectionGLSL : "") +
       "varying float coating; uniform float braking;\n" +
       shader.fragmentShader
         .replace(
@@ -713,6 +717,13 @@ function finishMaterial(brake) {
           float sheen = .5+.5*sin(16.*r.x + 2.*r.z + 4.*r.y);
           float streak = smoothstep(.76,.987,sheen);
           reflection += (.055*sheen+.069*streak)*vec3(.81,.918,1.0);
+          ${optics ? `if(envBlend>=0.) {
+            float blur=coating>1.5?.49:1.48;
+            vec3 old=streetLight(envPrevious,projectPrevious,r,reflection,blur);
+            vec3 now=streetLight(envCurrent,projectCurrent,r,reflection,blur);
+            reflection=mix(reflection,mix(old,now,envBlend),.94);
+            sun=mix(sun,1.,.73);
+          }` : ""}
           if(coating>1.5) {
             outgoingLight=outgoingLight*.34+reflection*sun*(.34+.57*fresnel)*(.66+.41*smoothstep(.7,1.,r.y));
           } else {
@@ -759,7 +770,7 @@ function contact() {
   return mesh;
 }
 
-export function makeCircuitCar(liveryIndex = 0) {
+export function makeCircuitCar(liveryIndex = 0, sun, optics) {
   const number =
     Number.isInteger(liveryIndex) && liveryIndex >= 0 && liveryIndex < liveries.length ? liveryIndex : 0;
   const livery = liveries[number],
@@ -772,7 +783,7 @@ export function makeCircuitCar(liveryIndex = 0) {
   rear(p, livery, number);
   front(p, accent);
   const brake = { value: 0 },
-    finish = finishMaterial(brake);
+    finish = finishMaterial(brake, optics);
   const chassis = new T.Mesh(p.finish(), finish);
   chassis.name = "Circuit · shell";
   const wheels = new T.InstancedMesh(wheel(accent), finish, 4);
@@ -782,7 +793,7 @@ export function makeCircuitCar(liveryIndex = 0) {
     part.castShadow = true;
     part.receiveShadow = true;
   }
-  const patch = contact();
+  const patch = sun ? coupeShadow(sun) : contact();
   group.add(chassis, wheels, patch);
   const pose = new T.Object3D();
   function animate(speedFtPerSec = 0, steer = 0, braking = false, distanceFtTotal = 0) {

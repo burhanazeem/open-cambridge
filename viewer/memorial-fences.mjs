@@ -1,6 +1,7 @@
 // Decorative only. The clipped municipal lines, observation dates, and
 // estimated section profiles are described in walk/memorial-fences.md.
 import * as T from "three";
+import { pavingGrain } from "./paving-grain.mjs";
 import lines from "../walk/memorial-fences.json" with { type: "json" };
 
 function hedgeMap() {
@@ -26,6 +27,53 @@ function hedgeMap() {
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
   return map;
+}
+
+// Existing instanced blocks include the mortar, granite and continuous
+// coping. Fit the weathering to feet so a short return has the same
+// grain as a long wall. Leave slim painted metalwork unchanged.
+function stoneFinish(shader) {
+  shader.uniforms.masonryTile = { value: pavingGrain() };
+  shader.vertexShader =
+    "varying vec4 brick;\n" +
+    shader.vertexShader.replace(
+      "#include <begin_vertex>",
+      `
+      #include <begin_vertex>
+      vec3 scaleFt=vec3(length(instanceMatrix[0].xyz),instanceMatrix[1].y,length(instanceMatrix[2].xyz));
+      brick=vec4(position.x*scaleFt.x,position.y*scaleFt.y,scaleFt.xy);
+    `,
+    );
+  shader.fragmentShader =
+    "uniform sampler2D masonryTile; varying vec4 brick;\n" +
+    shader.fragmentShader.replace(
+      "#include <color_fragment>",
+      `
+      #include <color_fragment>
+      if(diffuseColor.r>.144 && diffuseColor.r>diffuseColor.b && brick.z>.22){
+        vec3 q=cameraPosition-vViewPosition*mat3(viewMatrix);
+        vec3 n=abs(vNormal*mat3(viewMatrix));
+        vec2 p=n.y>.5 ? q.xz : vec2(n.z>n.x?q.x:q.z,q.y);
+        vec4 grain=texture2D(masonryTile,p*.128);
+        vec4 age=texture2D(masonryTile,p*.037);
+        // The long cap is made from separate stones. Preserve the
+        // original running bond and mortar on the lower courses.
+        vec2 span=brick.zw*.5-abs(brick.xy);
+        bool coping=brick.w<.30;
+        float joint=coping?abs(fract(brick.x/4.4)-.5)*4.4:min(span.x,span.y);
+        joint+=.037*(grain.g-.5);
+        float aa=clamp(length(fwidth(p))*.47,.005,.21);
+        float edge=1.-smoothstep(.01,.073+aa,joint);
+        float seam=1.-smoothstep(.003,.026+aa,joint);
+        float side=sign(brick.y);
+        float relief=(coping?.12:.245*side)*edge-.49*seam;
+        float stain=1.-smoothstep(.36,1.11,q.y+.71*(age.b-.5));
+        float grit=1.+.62*(grain.r-.47)+.56*(grain.b-.5)+.38*(age.b-.5);
+        diffuseColor.rgb*=mix(vec3(1.),vec3(.60,.67,.57),stain)
+          *max(.16,grit+relief*(1.-smoothstep(.08,.21,aa)));
+      }
+    `,
+    );
 }
 
 export function addFences(scene, route) {
@@ -122,6 +170,7 @@ export function addFences(scene, route) {
   const block = new T.BoxGeometry(),
     solid = new T.MeshLambertMaterial(),
     hedges = new T.MeshLambertMaterial({ map: hedgeMap() });
+  solid.onBeforeCompile = stoneFinish;
   const color = new T.Color();
   for (const { items, hedge } of blocks.values()) {
     if (!items.length) continue;

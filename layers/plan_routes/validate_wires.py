@@ -15,8 +15,16 @@ def main(folder, grid):
     core = read(grid/"core.json.gz")
     surface = read(grid/"surface.json.gz")
     result = wires.overhead(folder, core, surface, stems=wires.WIRE_STEMS)
-    ids = {(r["stem"], r["handle"], r["segment"]) for r in result}
-    assert len(ids) == len(result) and result
+    # Compare the published evidence with the survey matches before display
+    # mounts are chosen. Some candidates can fall outside the city boundary.
+    matches = {(s["stem"], s["handle"], s["segment"]): s for s in result}
+    assert len(matches) == len(result) and result
+    for row in read(grid/"overhead.json.gz")["rows"]:
+        if row[0] == "wire":
+            span = row[9]
+            key = (span["stem"], span["handle"], span["segment"])
+            for field, value in matches[key].items():
+                assert span[field] == value, (key, field)
     by_kind = {kind:{r[2]:[x/10 for x in r[8][0]] for r in pack["rows"] if r[0]==kind}
                for kind, pack in [("pole",core),("unknownPole",surface)]}
     for stem in sorted({r["stem"] for r in result}):

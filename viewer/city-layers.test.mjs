@@ -479,11 +479,11 @@ test("wire records have two distinct pole matches, intact source positions and a
     poles.set(row[2],row[8][0].map(n=>n/10));
   }
   for(const row of aerial.rows.filter(r=>r[0]==="wire")){
-    const x=row[9], key=x.poleIds.map(String).sort().join("/");
+    const x=row[9], key=x.mountIds.map(String).sort().join("/");
     assert.ok(!pairs.has(key),key);
     pairs.add(key);
-    assert.ok(x.handle && x.layer && x.poleIds.length===2 && x.poleIds[0]!==x.poleIds[1]);
-    assert.deepEqual(x.mounts,x.poleIds.map(id=>poles.get(id)));
+    assert.ok(x.handle && x.layer && x.mountIds.length===2 && x.mountIds[0]!==x.mountIds[1]);
+    assert.deepEqual(x.mounts,x.mountIds.map(id=>poles.get(id)));
     for(const i of [0,1]){
       assert.ok(x.gaps[i]<=4);
       const [u,v]=x.points[i];
@@ -509,6 +509,29 @@ test("wire records have two distinct pole matches, intact source positions and a
   }
   assert.equal(seen.size,aerial.rows.length);
   t.diagnostic(poles.size+" poles and "+pairs.size+" documented overhead spans");
+});
+
+test("wire evidence retains unambiguous GIS matches separately from display poles",()=>{
+  const poles=core.rows.filter(r=>r[0]==="pole").map(r=>[r[2],r[8][0].map(n=>n/10)]);
+  let matchedPairs=0;
+  for(const row of aerial.rows.filter(r=>r[0]==="wire")){
+    const {points,poleIds,poleSupports,gaps,mountIds}=row[9];
+    assert.equal(poleIds.length,2);
+    if(poleIds.every(Number.isInteger))matchedPairs++;
+    else assert.ok(poleSupports.every(Boolean),row[2]);
+    for(const [i,[x,y]] of points.entries()){
+      const distance=([a,b])=>Math.hypot(x-a,y-b);
+      const nearby=poles.filter(([,p])=>distance(p)<=4).sort((a,b)=>distance(a[1])-distance(b[1]));
+      const [id,point]=nearby[0]||[];
+      const unique=point && nearby.every(([,p])=>Math.hypot(p[0]-point[0],p[1]-point[1])<=.3);
+      assert.equal(poleIds[i],unique?id:null,row[2]);
+      if(unique)assert.equal(mountIds[i],id,row[2]);
+      // Source coordinates and gaps are independently rounded to hundredths of a foot.
+      const gap=distance(unique?point:poleSupports[i].point);
+      assert.ok(Math.abs(gap-gaps[i])<.02,row[2]);
+    }
+  }
+  assert.equal(matchedPairs,66);
 });
 
 test("suspended cables attach at both ends, sag above grade and remain selectable",()=>{

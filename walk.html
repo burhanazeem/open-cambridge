@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
-    <script defer src="walk/app.js?v=9963538588" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=a3f1f26932" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -302,6 +302,36 @@
         text-decoration: underline;
         text-underline-offset: 2px;
       }
+      #estimateNote {
+        position: fixed;
+        z-index: 1;
+        top: 84px;
+        left: 346px;
+        right: 18px;
+        margin: 0 auto;
+        max-width: 390px;
+        padding: 8px 13px;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 12px;
+        box-shadow: var(--shade);
+        text-align: center;
+        font-size: 13px;
+        text-wrap: balance;
+        pointer-events: none;
+      }
+      #envelope { margin: 10px 0 14px; overflow-wrap: anywhere; }
+      #envelope .pine { width: 100%; white-space: normal; }
+      #envelope p { font-size: 13px; line-height: 1.42; margin: 7px 0 0; }
+      #envelope small { display: block; margin-top: 8px; }
+      #envelope small a { display: inline; padding: 0; color: var(--pine); font-size: 12px; white-space: normal; text-decoration: underline; text-underline-offset: 2px; }
+      .lotTools { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; }
+      .lotTools a { font-size: 13px; padding: 6px 0; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+      .envelopeModes { display: flex; align-items: center; border: 1px solid var(--edge); border-radius: 11px; }
+      .envelopeModes button { flex: auto; padding: 10px 5px; font-size: 13px; white-space: normal; }
+      .envelopeModes span { padding-left: 10px; font-size: 13px; }
+      .envelopeKey i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; background: #2a8a98; }
+      .envelopeKey i + i { margin-left: 9px; background: #f0a63c; }
       button.addressLink, button.addressLink:hover { all: unset; cursor: pointer; font-size: 12px; opacity: .75; text-decoration: underline dotted; text-underline-offset: 3px; }
       button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
       #addressTip { position: fixed; inset: auto; margin: 0; padding: 8px 11px; border: 0; border-radius: 8px; background: #263752; color: white; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; box-shadow: 0 4px 16px #0004; }
@@ -921,6 +951,21 @@
         #nav {bottom:14px}
         #notice {bottom:200px}
         #detail {max-height:calc(100dvh - 202px)}
+        #estimateNote {top:111px;left:10px;right:10px;padding:6px 9px;font-size:12px}
+        #detail:has(.envelopeModes) {top:auto;bottom:calc(76px + env(safe-area-inset-bottom));max-height:34dvh;padding:9px 14px;width:calc(100% - 20px)}
+        #detail:has(.envelopeModes) h2 {font-size:24px;margin:3px 0 6px}
+        body:has(#detail:not([hidden]) .envelopeModes) :is(#junction,#map) {display:none}
+      }
+      @media(min-width:791px) and (max-width:1000px) {
+        #estimateNote {right:220px;left:330px}
+      }
+      @media(max-height:530px) and (min-width:600px) {
+        #detail:has(.envelopeModes) {top:112px;bottom:auto;max-height:calc(100dvh - 185px);width:265px}
+        #estimateNote {left:287px;top:112px}
+        body:has(#detail:not([hidden]) .envelopeModes) #map {display:none}
+      }
+      @media(max-width:350px) {
+        body:has(#detail:not([hidden]) .envelopeModes) #nav #faster {display:none}
       }
       @media(max-width:390px){
         #views summary svg {display:none}
@@ -1156,6 +1201,8 @@
     <div id="crosshair" aria-hidden="true" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
+    <p id="estimateNote" role="status" hidden><strong>Housing estimate using height and setbacks.</strong>
+      Open space, overlays and permits can change what fits.</p>
     <header>
       <div class="card" id="searchbox">
         <a id="atlas" href="Cambridge.html" title="Open the parcel atlas">← Atlas</a
@@ -1225,6 +1272,7 @@
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
               <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
               <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
+              <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses hide simulated traffic."><input id="activity" type="checkbox" checked> Simulated street life</label>
               <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>

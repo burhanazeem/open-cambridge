@@ -41,7 +41,7 @@ export function overheadGeometry(rows,street){
     const pts=wirePath(row[9].mounts);
     for(let i=1;i<pts.length;i++)cylinder(row,pts[i-1],pts[i],.087);
     for(const [i,p] of [pts[0],pts.at(-1)].entries()){
-      const id=row[9].poleIds[i];
+      const id=row[9].mountIds[i];
       if(collars.has(id))continue;
       collars.add(id);
       cylinder(row,p.clone().addScaledVector(up,-.21),p.clone().addScaledVector(up,.21),.409);
