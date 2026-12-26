@@ -168,7 +168,7 @@ export function shaded(material, field, mobile, finish = "facade") {
       reflectedLight.indirectSpecular*=.42+.58*bsFree;
     `,
       );
-    if (finish === "pave") asphalt(s, mobile, field.paths);
+    if (finish === "pave") asphalt(s, mobile, field.paths, field.alignment);
     else {
       const texture = finish === "walk" ? pavement : finish === "solid" ? paint : masonry;
       s.fragmentShader =
