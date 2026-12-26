@@ -188,6 +188,7 @@ export function createTimeMachine(root, { change, live, aim, view }) {
   return {
     get instant() { return ms; },
     get active() { return !root.hidden; },
+    collapse() { expand(false); },
     restore(params) {
       root.hidden = true;
       clearCopy();

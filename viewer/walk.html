@@ -1089,6 +1089,19 @@
         #timeMachine :is(select,input:not([type=range])) {padding-inline:3px;font-size:12px}
         #timeMachine .skyBodies button {font-size:11.5px;padding-inline:3px;gap:3px}
       }
+      #domeBar {
+        position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:4;
+        padding:6px;gap:4px;max-width:calc(100vw - 16px)
+      }
+      #domeBar a {display:block;padding:0 12px;line-height:1.4}
+      #domeBar:has(#domeReturn:not([hidden])) a:first-child {display:none}
+      #domeBar small {display:block;color:var(--pine);font-weight:500}
+      #domeBar button[aria-pressed=true] {background:var(--pine);color:white}
+      body:has(#domeBar:not([hidden])) :is(#map,#nav,#placeBar,#junction) {display:none}
+      @media(max-width:650px) {
+        #domeBar {bottom:12px;gap:1px;font-size:12px}
+        #domeBar a,#domeBar button {padding-inline:7px}
+      }
       #liveWeather {
         position:absolute;
         right:0;
@@ -1333,6 +1346,7 @@
             <option value="" disabled selected>Architecture tour</option>
           </select>
           <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
+          <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack · 1994 <span>→</span></a>
           <div id="places"></div>
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
@@ -1462,10 +1476,12 @@
               Moon <span></span><b id="skyLit"></b>
             </button>
           </div>
-          <small>Clear sky · City unchanged
+          <small>Clear sky · Modern city model
             <button id="skyAbout" aria-expanded="false" aria-controls="skyNotes">How it works</button>
           </small>
           <p id="skyNotes" hidden>
+            The <a href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">MIT dome hack</a>
+            appears May 9, 1994, from 5 to 10 am. The hours are approximate. The campus stays modern.
             Tap the Sun or Moon to look toward it. Buildings may block the view.
             The clock uses New York time rules from 1600 to 2200. Early dates use the modern calendar.
             <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
@@ -1659,6 +1675,18 @@
           <circle cx="590" cy="24" r="2.6" fill="#dfb05c" stroke="#263752" stroke-width="1.6" />
         </g>
       </svg>
+    </div>
+    <div id="domeBar" class="card" role="group" aria-label="Great Dome camera views" hidden>
+      <a href="https://hacks.mit.edu/Hacks/by_year/1994/cp_car/" target="_blank" rel="noopener"
+         title="Read MIT’s account of the replica cruiser. The model uses an estimated 5–10 am window.">
+        MIT Great Dome <small>May 9, 1994 ↗</small>
+      </a>
+      <a id="domeReturn" hidden href="?light=time&amp;sky=1994-05-09T11:00:00Z#dome~roof">
+        MIT Great Dome <small>See 1994 hack →</small>
+      </a>
+      <button id="domeClose" data-dome="cruiser">Cruiser</button>
+      <button data-dome="dome">Dome</button>
+      <button data-dome="court">Court</button>
     </div>
     <div id="nav">
       <div class="card">

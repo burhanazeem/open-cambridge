@@ -40,6 +40,7 @@ import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
+import { domeCamera, domeStop, domeViews, finishCrown, mountCruiser, showsCruiser } from "./dome-hack.mjs";
 import { createTimedSky } from "./timed-sky.mjs";
 import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
@@ -181,6 +182,29 @@ let sharpness = 4,
   shownMap;
 // Created with the other controls, after the opening view.
 let skyMenu, timeMachine, timedSky, timedLook, updateStars;
+let courtMesh, cruiser, beaconLeft, inland = false;
+const domePose = { ...domeViews.cruiser };
+const domeOrbit = () => state.roof && focusB === domeStop.focus && !state.plain && state.memorial && !!courtMesh;
+const hackMorning = () => !!timeMachine?.active && showsCruiser(timeMachine.instant);
+function syncCruiser() {
+  const on = hackMorning() && !state.plain && state.memorial;
+  if (courtMesh && on && !cruiser) {
+    cruiser = mountCruiser(courtMesh);
+    beaconLeft = true;
+  }
+  if (cruiser) cruiser.group.visible = on;
+  if ($("domeReturn").hidden !== on) {
+    $("domeReturn").hidden = on;
+    $("domeClose").textContent = on ? "Cruiser" : "Crown";
+  }
+}
+function frameDome(name) {
+  Object.assign(domePose, domeViews[name]);
+  state.yaw = domePose.yaw;
+  for (const button of $("domeBar").querySelectorAll("button"))
+    button.setAttribute("aria-pressed", String(button.dataset.dome === name));
+  dirty = true;
+}
 const at = () => {
   const s = nav.sample(pos);
   return foot ? { ...s, x: foot[0], y: foot[1] } : s;
@@ -515,7 +539,8 @@ function notice(s, lasting = 3800) {
 // Sunlight is aimed at the local street, so shadows keep their depth range on a hill.
 function aimSun(x, y) {
   lighting.aim(x, y);
-  for (const p of [sun.position, sun.target.position]) p.y += terrain.elevationAt(x, y);
+  const lift = domeOrbit() ? courtMesh.geometry.boundingBox.max.y - 10 : terrain.elevationAt(x, y);
+  for (const p of [sun.position, sun.target.position]) p.y += lift;
 }
 function shadowAt(x, y) {
   aimSun(x, y);
@@ -597,12 +622,19 @@ async function loadBlock(force = false) {
 // They have no base height in Walk. Let those same designs meet the
 // completed station on Main Street, respecting both visibility controls.
 const carleton = new Map((typeof OC_CARLETON === "undefined" ? [] : OC_CARLETON).map(b => [b[0], b]));
+// The court extends inland past the waterfront's loading radius. Reuse
+// its existing five-row ownership checks without loading the whole river.
+const courtOnly = new Map();
+function inlandCourt(x, y) {
+  return !state.plain && state.memorial && (focusB === domeStop.focus || hackMorning()) &&
+    Math.hypot(x - domeStop.focus[0], y - domeStop.focus[1]) < 700 && !nearMemorial(x, y);
+}
 async function buildBlock(seq, x, y, force) {
   const bank = !state.plain && state.memorial && nearMemorial(x, y);
   const station = !bank && !state.plain && state.districts && state.memorial &&
     byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
   const [missing, records] = await Promise.all([
-    ensureTiles(x, y), bank ? memorialRecords() : station ? carleton : null,
+    ensureTiles(x, y), bank ? memorialRecords() : station ? carleton : inlandCourt(x, y) ? courtOnly : null,
   ]);
   if (seq !== stamp) return;
   const g = new T.Group(),
@@ -814,6 +846,12 @@ async function buildBlock(seq, x, y, force) {
   $("stopSigns").disabled = !illustratedStreet;
   $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
+  inland = records === courtOnly;
+  courtMesh = nextBankRows?.has(domeStop.row) ? h.getObjectByName("MIT · Killian Court") : null;
+  if (courtMesh) courtMesh.geometry.computeBoundingBox();
+  if (domeOrbit()) finishCrown(courtMesh);
+  cruiser = null;
+  syncCruiser();
   hideTreeCard();
   trees = t;
   trees.visible = !state.roof;
@@ -1479,6 +1517,17 @@ function refreshHUD(s) {
   pendingHUD = null;
 }
 function draw() {
+  const orbit = domeOrbit() && !localView;
+  // A time edit in an ordinary inland street can enter or leave the one
+  // morning that calls for the illustrated court. Never rebuild per tick.
+  if (!localView && !building && inland !== inlandCourt(...anchor)) loadBlock(true).catch(error);
+  if ($("domeBar").hidden === orbit) $("domeBar").hidden = !orbit;
+  const framing = orbit ? domeCamera(domePose.range, cam.aspect) : null;
+  const zoom = framing?.zoom ?? 1;
+  if (cam.zoom !== zoom) {
+    cam.zoom = zoom;
+    cam.updateProjectionMatrix();
+  }
   if(localView){
     disposeMaterials(previousMaterials);
     localView.render(state);
@@ -1496,17 +1545,21 @@ function draw() {
     dy = Math.cos(state.yaw);
   if (state.roof) {
     const pivot = focusB || [s.x, s.y],
-      hor = state.range * Math.cos(state.angle),
-      level = terrain.elevationAt(...pivot) + (envelope ? envelopeHeight / 2 : 15),
+      { range, angle } = orbit ? domePose : state,
+      hor = range * Math.cos(angle),
+      level = framing ? courtMesh.geometry.boundingBox.max.y + framing.aboveCrown
+        : focusB === domeStop.focus ? terrain.elevationAt(...pivot) + 100
+        : terrain.elevationAt(...pivot) + (envelope ? envelopeHeight / 2 : 15),
       x = pivot[0] - dx * hor,
       y = pivot[1] - dy * hor;
-    if (cam.near !== 4) {
-      cam.near = 4; // Finer depth steps keep paint above the ground from far away
+    const nearPlane = framing ? 1 : 4;
+    if (cam.near !== nearPlane) {
+      cam.near = nearPlane; // Finer depth steps keep paint above the ground from far away
       cam.updateProjectionMatrix();
     }
     cam.up.set(0, 1, 0);
     // Stay clear of a hill behind the camera.
-    cam.position.set(x, Math.max(state.range * Math.sin(state.angle) + level, terrain.elevationAt(x, y) + 30), -y);
+    cam.position.set(x, Math.max(range * Math.sin(angle) + level, terrain.elevationAt(x, y) + 30), -y);
     cam.lookAt(pivot[0], level, -pivot[1]);
   } else {
     if (cam.near !== STREET_NEAR) {
@@ -1791,6 +1844,14 @@ function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
   if(placeBusy || $("course").open){requestAnimationFrame(frame);return}
   timeMachine.tick();
+  if (cruiser?.group.visible && !localView && !document.hidden) {
+    const left = reducedMotion.matches || Math.floor(performance.now() / 520) % 2 === 0;
+    if (left !== beaconLeft) {
+      beaconLeft = left;
+      cruiser.flash(left);
+      dirty = true;
+    }
+  }
   if(localView?.animate(dt))dirty=true;
   if (bikeActive()) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
@@ -1909,6 +1970,10 @@ function changeView(roof) {
   if (state.roof === roof) return;
   showTrainCard(null);
   state.roof = roof;
+  if (focusB === domeStop.focus) {
+    if (roof) frameDome(hackMorning() ? "cruiser" : "dome");
+    else state.tilt = domeStop.tilt;
+  }
   if (roof && document.pointerLockElement) document.exitPointerLock();
   if (roof && $("parcel").querySelector(".storeClock")) closeDetails();
   if (!roof && foot && walls.inside(...foot)) foot = null;
@@ -1977,6 +2042,7 @@ function syncPrecipitation(kind) {
 }
 function applyLighting() {
   syncMusic();
+  syncCruiser();
   if (timeMachine?.active) {
     timedSky ??= createTimedSky(lighting);
     timedLook = timedSky(timeMachine.instant, ...blockCenter(at()));
@@ -2094,6 +2160,11 @@ async function goPoint(x, y, address = "", building, riverbend = false, stop) {
     state.range = 220;
     pos = nav.nearest(x, y, { dx: Math.sin(stop.yaw), dy: Math.cos(stop.yaw) });
     foot = walls.inside(x, y) ? null : [x, y];
+    if (stop === domeStop && state.roof) {
+      const view = location.hash.split("~").find(key => ["cruiser", "wide", "court"].includes(key));
+      const initial = state.light === "time" && showsCruiser(timeMachine.instant) ? "cruiser" : "dome";
+      frameDome(view === "wide" ? "dome" : view ?? initial);
+    }
   } else {
     approach(x, y, splitAddress(address).street);
     const s = at();
@@ -2111,6 +2182,7 @@ async function goPoint(x, y, address = "", building, riverbend = false, stop) {
     state.tilt = 0;
   }
   showMode();
+  if (stop === domeStop && timeMachine.active) timeMachine.collapse();
   if (!riverbend && !stop) history.replaceState(null, "", viewLink(point, state));
   await loadBlock(true);
   if (focusB !== target || !trees) return;
@@ -2459,6 +2531,7 @@ function covers(p, x, y) {
   return inside;
 }
 function pick(x, y) {
+  if (domeOrbit()) return;
   if(localView){
     notice("Choose City streets to select buildings and inspect parcels.",2100);
     return;
@@ -2767,7 +2840,7 @@ function controls(locate) {
     // Browsers reject pointer capture once a lock is pending, so take it first.
     canvas.setPointerCapture(e.pointerId);
     if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
-    pointer = [e.clientX, e.clientY, state.yaw, state.roof ? state.angle : state.tilt];
+    pointer = [e.clientX, e.clientY, state.yaw, domeOrbit() ? domePose.angle : state.roof ? state.angle : state.tilt];
   };
   canvas.onpointerleave = (e) => {
     if (e.pointerType === "mouse") showTrainCard(null);
@@ -2787,7 +2860,8 @@ function controls(locate) {
     const prevYaw = state.yaw;
     state.yaw = pointer[2] - dx * 0.005;
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
-    if (state.roof) state.angle = clamp(pointer[3] + dy * 0.004, 16 * rad, 84 * rad);
+    if (domeOrbit()) domePose.angle = clamp(pointer[3] + dy * .004, domePose.range < 150 ? -.04 : -.11, 84 * rad);
+    else if (state.roof) state.angle = clamp(pointer[3] + dy * 0.004, 16 * rad, 84 * rad);
     else state.tilt = clamp(pointer[3] + dy * 0.004, -1.05, 1.32);
     dirty = true;
   };
@@ -2813,7 +2887,10 @@ function controls(locate) {
     (e) => {
       e.preventDefault();
       setWalk(false);
-      if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, envelope ? 950 : 480);
+      if (domeOrbit()) {
+        domePose.range = clamp(domePose.range * Math.exp(e.deltaY * .002), 14, 610);
+        if (domePose.range < 150) domePose.angle = Math.max(-.04, domePose.angle);
+      } else if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, envelope ? 950 : 480);
       else {
         const feet = clamp(-e.deltaY * 0.065, -24, 24);
         roam(bearing(new Set(["w"]), state.yaw), feet);
@@ -2976,6 +3053,13 @@ function controls(locate) {
   $("center").onclick = () => turnToPath();
   $("street").onclick = () => {if(network.mode)setNetwork("");if(utilities.mode)setUnderground("");changeView(false)};
   $("roof").onclick = () => {if(utilities.mode)setUnderground("");changeView(true)};
+  for (const button of $("domeBar").querySelectorAll("button")) {
+    button.onclick = () => {
+      const view = button.dataset.dome;
+      frameDome(view);
+      history.replaceState(null, "", "#dome~roof~" + (view === "dome" ? "wide" : view));
+    };
+  }
   async function style(value) {
     if (value === state.plain) return;
     state.plain = value;
@@ -3337,6 +3421,7 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
+    if (loc === "dome") return goPoint(domeStop.x, domeStop.y, "MIT Great Dome", null, false, domeStop);
     const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
     if (crossing) return goPoint(crossing.x, crossing.y, "", null, false, crossing);
     const view = loc.startsWith("district=") && districtStop(loc.slice(9));
