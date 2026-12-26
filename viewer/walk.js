@@ -533,7 +533,8 @@ function updateHUD(s) {
   updateMap(s);
   if (s.name !== lastStreet) {
     lastStreet = s.name;
-    $("search").placeholder = localView ? "Find a place" : s.name ? s.name : "Find a parcel";
+    const streetName = s.name === "Massachusetts Ave" && innerWidth < 640 ? "Mass Ave" : s.name;
+    $("search").placeholder = localView ? "Find a place" : streetName || "Find a parcel";
     $("search").title = s.name;
   }
   if (pendingTurn) $("direction").textContent = turnLabel(pendingTurn) + " · " + Math.ceil(pendingTurn.distance) + " ft";
@@ -696,6 +697,12 @@ async function goPlace(place,onStreet=false,initial=false){
   if(!resume)foot=null;
   $("atlas").href="Cambridge.html";
   turnToPath();
+  if (place.position && place.look) {
+    const [x, y, yaw, pitch] = place.look;
+    foot = [x, y];
+    state.yaw = yaw;
+    state.tilt = pitch;
+  }
   if(place.id==="alewife"&&!place.model&&!onStreet){
     const s=at();
     state.yaw=ang(place.origin[0]-s.x,place.origin[1]-s.y);

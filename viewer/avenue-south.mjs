@@ -128,9 +128,24 @@ function stairs(p, x, w, h, n, run, landing) {
     p.box(x, 0, z, w, y, depth + 0.02, 0xb2a797);
     p.box(x, y - 0.12, z, w + 0.06, 0.14, depth + 0.09, limestone);
   }
-  for (const dir of [-1, 1])
-    for (let i = 0; i < n; i += 3)
-      p.column(x + dir * (w * 0.5 - 0.75), h * (1 - i / n), landing + (i + 0.5) * depth, 0.13, 3.11, iron);
+  // The cap follows the stair pitch between the first and last posts.
+  const last = Math.floor((n - 1) / 3) * 3;
+  for (const dir of w > 70 ? [-1, 0, 1] : [-1, 1]) {
+    const at = x + dir * (w * 0.5 - 0.75);
+    for (let i = 0; i <= last; i += 3)
+      p.column(at, h * (1 - i / n), landing + (i + 0.5) * depth, 0.13, 3.11, iron);
+    p.box(
+      at,
+      h * (1 - last / (2 * n)) + 3,
+      landing + ((last + 1) * depth) / 2,
+      (Math.hypot(run, h) * last) / n + 0.34,
+      0.16,
+      0.16,
+      iron,
+      Math.atan2(h, run),
+      half,
+    );
+  }
 }
 
 // The court end of W11 uses the same divided sash as the avenue side.
@@ -215,10 +230,25 @@ function rogers(f, p) {
     const x = c + k * w * 0.184;
     const side = Math.abs(k) === 2;
     if (side) box(x, 9.8, 0.64, 12.66, 45, 0.41, sand);
-    glass(x, side ? 11 : 20, 0.93, side ? 7.5 : 12.9, side ? 27.3 : 23.2, 4);
+    // The recessed lobby reads in two registers behind the shafts.
+    glass(x, side ? 11 : 20, 0.93, side ? 7.5 : 12.9, side ? 27.3 : 27.8, side ? 4 : 1);
+    if (!side && f.fine) {
+      for (let j = -2; j < 2; j++)
+        for (let k = 0; k < 9; k++) {
+          const z = x + j * 2.5 + 1.25;
+          for (const d of [-1, 1]) {
+            box(z, 21.34 + 2.92 * k, 1.19, 1.08, 0.095, 0.09, 0x343b39, d * 0.77);
+          }
+        }
+      for (const edge of [-1, 1]) {
+        box(x + edge * 3.88, 9.82, 1.38, 0.41, 9.08, 0.46, 0xa49373);
+        box(x + edge * 1.83, 10, 1.41, 3.33, 0.48, 0.26, 0x866e54);
+      }
+      box(x, 18.64, 1.47, 8.46, 0.48, 0.64, 0x9a896b);
+    }
     for (let a = -2; a <= 2; a++)
-      box(x + a * (side ? 1.56 : 2.5), side ? 11 : 20, 1.05, 0.19, side ? 27.3 : 23.2, 0.22, iron);
-    for (let y = side ? 11 : 20; y <= (side ? 38.4 : 43.3); y += 2.92)
+      box(x + a * (side ? 1.56 : 2.5), side ? 11 : 20, 1.05, 0.19, side ? 27.3 : 27.8, 0.22, iron);
+    for (let y = side ? 11 : 20; y <= (side ? 38.4 : 47.8); y += 2.92)
       box(x, y, 1.05, side ? 7.55 : 12.98, 0.19, 0.19, iron);
     if (side) light(p, x, 44.4, 5.9, 5.44, 0.97, sand, 4);
     else {
@@ -279,7 +309,23 @@ function rogers(f, p) {
   box(c, 65.92, 2.73, w - 2, 12.75, 5.67, 0xd7cbb7);
   for (const y of [67.36, 74.02, 78.04]) box(c, y, 3.09, w - 1.55, 0.45, 5.92, limestone);
   const [instituteName, founder] = southCatalog[f.row][4].split("|");
-  sign(c, 68.46, 5.65, w - 5, 5.21, instituteName, 0xd0c5b2, 0x7d7263);
+  sign(c, 68.46, 5.65, w - 5, 5.21, instituteName, 0xd0c5b2, 0x837868);
+  for (const dir of [-1, 1]) {
+    // Carved roundels flank the founder inscription.
+    for (let k = 0; k < 16; k++) {
+      const a = (k * Math.PI) / 8;
+      box(
+        c + dir * (w / 2 - 2) + 1.26 * Math.cos(a),
+        59.27 + 1.26 * Math.sin(a),
+        8.3,
+        0.54,
+        0.21,
+        0.27,
+        sand,
+        a + half,
+      );
+    }
+  }
   sign(c, 57.04, 8.21, w - 7, 4.79, founder, 0xb7a994, 0x716757);
 }
 

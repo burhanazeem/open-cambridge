@@ -1,3 +1,4 @@
+import { createWalls, rejoin } from "./roam.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -43,5 +44,27 @@ test("a complete walk reaches the opposite border from either direction", () => 
     const finish = nav.sample(nav.advance(from, length));
     assert.equal(finish.x, nav.sample(to).x);
     assert.equal(finish.y, nav.sample(to).y);
+  }
+});
+
+test("side views have a clear return to the walk line", () => {
+  const { B } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
+  for (const b of B) {
+    const xs = [],
+      ys = [];
+    for (const [p] of b[3])
+      for (let i = 0; i < p.length; i += 2) {
+        xs.push(p[i] / 10);
+        ys.push(p[i + 1] / 10);
+      }
+    b.box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  const walls = createWalls(B);
+  for (const [id] of avenueStops) {
+    const { position, look } = avenuePlace(nav, id);
+    if (!look) continue;
+    const returned = rejoin(walls, look.slice(0, 2), nav.sample(position), 70);
+    assert.equal(returned.foot, null, id);
+    assert.ok(returned.feet > 0);
   }
 });

@@ -170,7 +170,9 @@ export function avenueBrook(group, streets, x, y, mats, mobile) {
     );
   }
   function stroke(t, d, u, v, width, color = wear, h = 0.043) {
-    const f = (0.5 * width) / Math.hypot(u - t, v - d),
+    const length = Math.hypot(u - t, v - d);
+    if (length < 0.01) return;
+    const f = (0.5 * width) / length,
       a = (v - d) * f,
       b = (t - u) * f;
     add(
@@ -244,6 +246,7 @@ export function avenueBrook(group, streets, x, y, mats, mobile) {
   // Stretched road lettering, with the top of each word pointed in the
   // direction of travel. Vector stencils share a draw with the pavement.
   function lettering(t, d, dir, word, turn = false) {
+    // Each digit pair is a pen position on a four by six grid.
     const letters = {
       B: "06003041423344453606 0333",
       U: "000516364540",
@@ -271,21 +274,16 @@ export function avenueBrook(group, streets, x, y, mats, mobile) {
       }
     }
   }
-  for (const [t, d] of [
-    [-52, 26],
-    [-195, 32],
-  ]) {
-    lettering(t, d, -1, "BUS");
-    lettering(t - 11, d + 0.5, -1, "BIKE");
-    lettering(t - 22, d + 1, -1, "ONLY");
-  }
+  lettering(-52, 26, -1, "BUS");
+  lettering(-63, 26.5, -1, "BIKE");
+  lettering(-74, 27, -1, "ONLY");
   lettering(115, 29, -1, "BUS");
   lettering(164, 28.3, -1, "BUS");
   for (const d of [-5, -15.8]) lettering(-113, d, 1, "ONLY");
   lettering(3.3, 120, -1, "ONLY", true);
   lettering(-9.3, -120, 1, "ONLY", true);
-  // The two short bicycle stencils near Columbus and the line near Arlington.
-  function bicycle(t, d) {
+  // Bicycle stencils near Columbus and the line near Arlington.
+  function bicycle(t, d, dir = 1) {
     for (const u of [-1.62, 1.62]) {
       for (let i = 0; i < 12; i++) {
         const wheel = (k) => [
@@ -299,9 +297,10 @@ export function avenueBrook(group, streets, x, y, mats, mobile) {
     stroke(t + 0.16, d + 0.62, t + 1.6, d, 0.16);
     stroke(t + 0.16, d + 0.62, t - 0.43, d - 0.46, 0.22);
     stroke(t - 0.43, d - 0.46, t + 1.06, d - 0.54, 0.2);
-    for (const k of [-1, 1]) stroke(t + 3, d + 1.3 * k, t + 4.34, d, 0.38);
+    for (const k of [-1, 1]) stroke(t + dir * 3, d + 1.3 * k, t + dir * 4.34, d, 0.38);
   }
   bicycle(138.4, -30.3);
+  bicycle(141, 29, -1);
   bicycle(-302, -1.2);
 
   const geo = new T.BufferGeometry();

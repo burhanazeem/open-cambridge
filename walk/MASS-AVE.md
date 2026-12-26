@@ -1,24 +1,40 @@
 # Walking Massachusetts Avenue
 
-In Walk, choose **Views → Walk Mass Ave**. The starting point is the street at Prospect, facing toward City Hall. Drag right to see the corner shops, turn around to walk toward the Middle East, or choose a different light. Click a building to compare its illustrated finish and source values. Several building cards link directly to photographs.
+Open **Views → Mass Ave stops** to jump to any of 26 locations on a continuous 4.51-mile walk. The route follows 112 connected City street sections from Alewife Brook at the Arlington line to the Boston end of the Harvard Bridge. Start at the Arlington line and press Walk to travel toward Boston, or start at the bridge end to walk back. The existing walker handles both directions and the split through Harvard Square. You can still turn off the avenue.
+
+**Views → Walk Mass Ave** opens Prospect Street facing City Hall in Autumn sun. Drag to look around. The City Hall, Porter station stop and MIT entrance views start across from the subject. Walking brings you back to the regular street line. Click a building to compare its illustrated finish and source values. The cards for 30 buildings have links to 36 images or source documents.
 
 - **Display → Mass Ave street details** switches off the whole treatment, including its height estimates. Other citywide finishes stay available.
 - **Geometry** restores the source view, including the original fallback heights. The parcel inspector keeps the City values in both modes.
 - **Central Square** in Views still opens the separate camera study, including the 1916 comparison. No current business or street fixture is evidence for the historical model.
 
-![Mass Ave at Prospect in morning light, with the previous street view on the left and the new illustration on the right](mass-ave-comparison.jpg)
+![Earlier draft on the left and the new walk on the right at Alewife Brook, Harvard Square, City Hall, MIT and the bridge](mass-ave-route.jpg)
 
-*Same camera, facing City Hall. The left side shows the earlier Walk build and the right side shows the new illustration. Both views use Morning light. This screenshot documents the rendering. For photographic evidence, see the [photo guide](AVENUE-REFERENCES.md).*
+*These are renders at the same coordinates, headings and light preset. The earlier draft is commit caf96f7. The first pass also has a [morning comparison at Prospect](mass-ave-comparison.jpg).*
 
 ## Scope and sources
 
-The [photo guide](AVENUE-REFERENCES.md) ties the 43 entries in the [drawing schedule](../viewer/avenue-catalog.mjs) to the December 23, 2026 snapshot. These are studies of specific frontages between about 424 and 765 Massachusetts Avenue. They mix dates. Do not use the drawn signs as a current business directory. At 567 and 605, the permit and business names disagree. The renderer uses the names on the businesses’ sites.
+The three drawing schedules cover **197 individual building rows** in the December 23, 2026 snapshot. Of those, 154 have lettering and 43 are architectural studies without names. The lettering spans multiple dates. A drawn shop name does not establish current occupancy. Other blocks use generic, address-independent materials on suitable walls.
 
-Elsewhere, the viewer can draw anonymous details on a supported commercial wall facing the avenue. It leaves existing custom studies in place. The [street furniture notes](avenue-life.md) describe the mapped fixtures, Central station entrances and illustrative people and cars. Street surfaces, markings, curbs, tree positions and the walking graph come from the existing layers. The weathering, red paving in Central, dark kiosk finish on row 15272, lamp styles, window reflections, furnishings, foliage colors and traffic light phases are artistic choices. Paint wear follows the mapped road without measuring the location of any particular repair.
+| Area | What to inspect | Local link after starting the server |
+| --- | --- | --- |
+| [Arlington boundary](AVENUE-BROOK.md) | Approach, reservation canopy and painted medians | [Alewife Brook](http://127.0.0.1:8000/walk.html?light=autumn#massave=arlington) |
+| [Harvard Square through North Cambridge](AVENUE-NORTH.md) | 82 studies including the Coop, Read Block, Straus Hall, Porter Exchange and Pemberton Farms | [Harvard Square](http://127.0.0.1:8000/walk.html?light=autumn#massave=harvard) |
+| [Prospect and Central Square](AVENUE-REFERENCES.md) | 43 studies from about 424 to 765 Mass Ave. Permit and business names conflict at 567 and 605. The illustration uses the business sites. | [Prospect](http://127.0.0.1:8000/walk.html?light=autumn#massave=prospect) |
+| [City Hall, Mid-Cambridge and MIT](AVENUE-SOUTH.md) | 72 studies on either side of the original Central area, including City Hall, the post office, Harvard Book Store and Building 7 | [City Hall](http://127.0.0.1:8000/walk.html?light=autumn#massave=cityhall) · [MIT](http://127.0.0.1:8000/walk.html?light=autumn#massave=mit) |
+| [Harvard Bridge](AVENUE-BRIDGE.md) | Two sidewalks, lamps, cycle lanes, turn arrows, a Smoot reference and a distant Boston backdrop | [Midspan](http://127.0.0.1:8000/walk.html?light=autumn#massave=river) |
+
+See the [street furniture](avenue-life.md), [shelter and sign](AVENUE-TRANSIT.md) and [pavement](AVENUE-PAINT.md) notes. The transit illustration pairs a 2018 roof inventory with a newer MBTA feed. The street layer uses municipal geometry from several surveys. Wear, light phases, room layouts, people, cable runs, vehicle placement and the skyline beyond the mapped city are approximations. The network ends at the city data limits. No navigation into Arlington or Boston is added.
+
+### Comparison with Boston Drive
+
+We compared autumn views at 19 positions, using the local grid converted to latitude and longitude, a heading corrected for grid convergence and a 66° vertical field of view. The two viewers retain their own eye heights, light settings and map registration. Compare [Prospect](https://acoh64.github.io/Boston-Drive/?time=15.4&season=fall#-2372.68,-1275.97,0.89117,0.89117,0.08726646,66), [MIT](https://acoh64.github.io/Boston-Drive/?time=15.4&season=fall#-1538.87,-556.51,-1.15546,-1.15546,0.36,66) and [midspan](https://acoh64.github.io/Boston-Drive/?time=15.4&season=fall#-1337.15,-46.35,-2.79479,-2.79479,0.08,66). These links open a separate public application that may change.
+
+Fine paint, cloud definition, building-specific windows, overhead lines and street activity made the largest differences at street level. This pass carries the storefront and glazing treatment farther, restores small paint strokes, extends mapped trees into the distance and adapts the layered sky. The comparison still favors Boston Drive for animated activity, the Boston skyline across the Charles and the continuity of street detail on some blocks. Photographs, municipal records and aerials take precedence over the comparison. For example, the 2026 aerial and earlier street photography support white bus lettering over asphalt on the bridge.
 
 ### Where height is uncertain
 
-Twenty entries lack a matched City mesh. Some adjacent footprint records share the same high peak even where photographs show different rooflines. For example, the footprint peak of 193.6 ft at the Savings Bank Building conflicts with the photographed three-story front. The illustration uses the earlier [Central Square study](../journey/central/README.md) for that building and the Dowse building. The remaining values represent approximate bands for the low-rise street wall, chosen from the block views and storey rhythm. A parcel assessment can describe only part of a building. These are drawing dimensions in feet, with no survey precision.
+Across the route, 51 illustrated heights fill gaps in the City mesh coverage. The [northern notes](AVENUE-NORTH.md) list 17 and the [southern notes](AVENUE-SOUTH.md) list 14. The 20 Central Square estimates are listed below. Some adjacent footprint records share the same high peak even where photographs show different rooflines. For example, the footprint peak of 193.6 ft at the Savings Bank Building conflicts with the photographed three-story front. The illustration uses the earlier [Central Square study](../journey/central/README.md) for that building and the Dowse building. The remaining values represent approximate bands for the low-rise street wall, chosen from the block views and storey rhythm. A parcel assessment can describe only part of a building. These are drawing dimensions in feet, with no survey precision.
 
 | Frontage rows | Illustrated height in feet, in row order |
 | --- | --- |
@@ -28,7 +44,7 @@ Twenty entries lack a matched City mesh. Some adjacent footprint records share t
 | 17162, 16876, 16874, 17800, 16878 | 34, 28, 33, 36, 31 |
 | 16885, 16884, 16883, 16882, 16881, 16880 | 41, 38, 38, 39, 37, 31 |
 
-The source arrays and model tiles stay intact. Both row and City ID have to match before an override applies. A registered model takes precedence. Recheck the schedule, photos, parcel overlaps and tests after changing snapshots. A later roof survey, sections or a reliable 3D match would be better evidence.
+The source arrays and model tiles stay intact. Both row and City ID have to match before an override applies. A registered model takes precedence. Four buildings also occur in the older architectural pilot. Only one version is drawn at a time, with the pilot returning when Mass Ave detail is off. Recheck the schedule, photos, parcel overlaps and tests after changing snapshots. A later roof survey, sections or a reliable 3D match would be better evidence.
 
 ## Rendering and reuse
 
@@ -40,6 +56,7 @@ We adapted parts of [Boston Drive](https://github.com/acoh64/Boston-Drive/tree/2
 | --- | --- |
 | `glazing/interior.js`, `daylight/curtain.js`, `cityFinish.js` | [Interior projection, blinds and reflected blocks](../viewer/avenue-glass.mjs) using [locally drawn room artwork](../viewer/avenue-rooms.mjs) |
 | `daylight/overhead.js` | [Roof field and sky exposure](../viewer/avenue-light.mjs) adapted to the local survey grid |
+| `atmosphere.js` | [Autumn sun](../viewer/lighting.js) with two procedural cloud layers and directional shading |
 | `streets/asphalt.js`, `surface/film.js` | [Pavement shading](../viewer/avenue-asphalt.mjs) using Cambridge centerlines |
 
 Boston Drive’s shop schedule was a secondary visual reference. No game models, logos, audio, database exports or photos were imported. See the [upstream credits](https://github.com/acoh64/Boston-Drive/blob/29f2db1478470846ac07c582601fb9fd8493440e/NOTICE.md).
