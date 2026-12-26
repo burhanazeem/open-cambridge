@@ -1,0 +1,260 @@
+stop_id,name,x,y
+101,Massachusetts Ave @ Sidney St,764409.5,2957556.2
+102,Massachusetts Ave @ Prospect St,763346.7,2958390.5
+104,Massachusetts Ave @ Inman St,762693.2,2958929.7
+1055,River St opp Blackstone St,760231.7,2957080.7
+1057,River St @ Kelly Rd,761404.2,2957603.5
+1058,River St opp Kinnaird St,761983.4,2957895.1
+1059,Carl Barron Plaza - Central Square,763048.8,2958358.1
+106,Massachusetts Ave @ Hancock St,761832.2,2959575.6
+1061,Western Ave @ Kinnaird St,761861.7,2958260.1
+1062,Western Ave @ Howard St,761389.6,2958201.8
+1064,Western Ave @ Putnam Ave,760453.7,2958086.1
+107,Massachusetts Ave @ Dana St,761348.6,2959829.5
+108,Massachusetts Ave @ Trowbridge St,760745.7,2960193.1
+109,Massachusetts Ave @ Bow St,760101.5,2960856.7
+110,Massachusetts Ave opp Holyoke St,759483.2,2961222.7
+1123,Green St @ Magazine St,763076.8,2958259.5
+11230,Green St @ Magazine St,763094.1,2958251.9
+11408,Cambridge St @ Columbia St,765825.4,2961139.0
+11410,Cambridge St @ Max Ave,767624.4,2960829.5
+11767,Pearl St @ Putnam Ave,761637.9,2955785.3
+11771,Vassar St @ Massachusetts Ave,765676.6,2956557.1
+11772,Vassar St @ Pacific St Extension,764548.1,2955784.3
+12080,Huron Ave @ Larchwood Dr,751700.7,2963266.4
+12144,Huron Ave opp Fountain Terr,750630.3,2963449.3
+12145,Fresh Pond Golf Course,749739.9,2963953.3
+12147,700 Huron Ave,749543.3,2964046.2
+12231,Galileo Way @ Main St,767059.7,2957665.4
+12232,Main St @ Galileo Way,767196.2,2957487.1
+12301,Massachusetts Ave @ Upland Rd,758931.7,2966778.5
+12439,Prospect St @ Cambridge St,764802.6,2961491.0
+12451,Prospect St @ Cambridge St,764835.2,2961433.5
+12614,Waterhouse St @ Massachusetts Ave,758696.1,2962913.1
+1400,Cambridge St @ Prescott St,760772.7,2961997.1
+1401,Cambridge St @ Trowbridge St,761351.1,2961896.6
+1402,Cambridge St @ Dana St,762307.6,2961735.2
+1403,Cambridge St @ Highland Ave,763027.7,2961617.1
+14031,Cambridge St @ Fayette St,763654.6,2961507.1
+1404,Cambridge St @ Hampshire St,764232.2,2961419.0
+1405,Cambridge St @ Prospect St,764726.6,2961327.0
+1406,Cambridge St @ Norfolk St,765323.2,2961227.0
+1409,Cambridge St @ Berkshire St,767060.2,2960930.3
+1411,Cambridge St @ Sixth St,768330.8,2960716.0
+14112,Alewife,753021.8,2969290.1
+14118,Alewife,752940.5,2969618.8
+14120,Alewife,752998.1,2969463.1
+14121,Alewife,753021.6,2969398.3
+14122,Alewife,753052.2,2969313.5
+14123,Alewife,753076.6,2969243.7
+1413,Cambridge St @ Sciarappa St,769218.7,2960566.1
+1416,Cambridge St @ Third St,769888.0,2960506.8
+1417,Cambridge St @ Sciarappa St,769203.6,2960602.9
+1419,Cambridge St @ Sixth St,768401.7,2960738.9
+1420,Cambridge St @ Lambert St,767569.2,2960897.4
+1421,Cambridge St opp Berkshire St,766972.7,2960980.2
+1422,Cambridge St @ Windsor St,766106.7,2961128.0
+1423,Cambridge St @ Norfolk St,765306.8,2961263.0
+1424,Cambridge St @ Prospect St,764798.6,2961351.0
+1425,Cambridge St @ Springfield St,764152.0,2961464.6
+1427,Cambridge St opp Highland Ave - Cambridge Hospital,763044.3,2961665.0
+1428,Cambridge St @ Hovey Ave,762099.4,2961811.5
+1429,Cambridge St @ Trowbridge St,761565.6,2961900.1
+1430,Felton St @ Cambridge St,760915.6,2961935.1
+1431,Broadway @ Felton St,761026.5,2961429.0
+1764,Pearl St @ William St,762906.5,2957384.5
+1766,Pearl St @ Erie St,762222.9,2956529.6
+1771,Granite St @ Pearl St,761062.6,2954940.9
+1772,Granite St @ Brookline St,761452.5,2954655.1
+1811,Brookline St @ Granite St,761584.2,2954768.3
+1812,Brookline St @ Putnam Ave,762160.8,2955523.2
+1813,Brookline St @ Erie St,762659.7,2956174.2
+1814,Brookline St @ Pacific St,763195.9,2956883.6
+1816,Brookline St @ Green St,763743.6,2957667.9
+2020,Mt Auburn St @ Story St,757964.7,2961363.2
+2021,Mt Auburn St @ Ash St,757325.7,2961666.8
+2023,Mt Auburn St @ Sparks St,756021.6,2961797.1
+2025,Mt Auburn St @ Longfellow Rd,755044.7,2961886.9
+2026,Mt Auburn St @ Traill St,754347.7,2961914.9
+2027,Mt Auburn St opp Coolidge Ave,753451.7,2961900.9
+2028,Mt Auburn St @ Brattle St,752637.0,2962029.0
+2030,Mt Auburn St @ Homer Ave,751203.2,2961865.6
+2064,Mt Auburn St opp Homer Ave,751310.3,2961842.4
+2066,Mt Auburn St opp Brattle St,752638.5,2962008.3
+2067,Mt Auburn St @ Coolidge Ave,753450.0,2961847.3
+2068,Mt Auburn St opp Traill St,754373.7,2961884.0
+2070,Mt Auburn St @ Mt Auburn Hospital,755129.2,2961830.8
+2071,Mt Auburn St opp Sparks St,755952.1,2961758.9
+2073,Mt Auburn St @ Brewer St,757563.6,2961522.1
+2074,Mt Auburn St @ University Rd,758198.7,2961195.1
+2077,Aberdeen Ave @ Mt Auburn St,751882.7,2962076.2
+2078,61 Aberdeen Ave,751717.3,2962587.5
+2080,Huron Ave @ Larch Rd,752547.5,2963782.7
+2082,Huron Ave @ Lakeview Ave,753402.8,2964016.9
+2083,Huron Ave @ Gurney St,753992.6,2964145.9
+2085,Huron Ave @ Appleton St,755072.7,2964235.4
+2090,Huron Ave @ Appleton St,754987.4,2964283.1
+2092,Huron Ave @ Chilton St,753969.5,2964179.3
+2093,Huron Ave @ Lakeview Ave,753373.8,2964044.1
+2095,Huron Ave @ Larch Rd,752428.6,2963790.9
+20951,Huron Ave opp Larchwood Dr,751739.1,2963346.0
+2096,Aberdeen Ave @ Huron Ave,751427.7,2963177.1
+2097,Aberdeen Ave @ Aberdeen Way,751619.3,2962583.1
+2098,Aberdeen Ave @ Mt Auburn St,751789.5,2962053.9
+2117,Belmont St @ St. Mary's St,750018.4,2961837.8
+21174,Vassar St opp Pacific St Extension,764716.7,2955852.5
+2118,Belmont St @ Cushing St,750331.5,2961843.8
+2119,Belmont St @ Sullivan Rd,749647.6,2961930.0
+21248,Huron Ave @ Fountain Terrace,750661.8,2963402.4
+2148,Concord Ave @ Blanchard Rd,748953.0,2967594.0
+2149,Concord Ave opp Spinelli Pl,749600.9,2967504.1
+2150,Concord Ave opp Smith Pl,750510.0,2967352.9
+2151,Concord Ave opp Moulton St,751145.5,2967195.2
+2152,Concord Ave opp Fawcett St,751740.0,2967027.4
+2153,Concord Ave opp Wheeler St,752119.6,2966900.0
+2154,Concord Ave opp New St,752880.1,2966307.4
+2155,Concord Ave opp Fern St,753693.7,2965877.8
+2156,Concord Ave @ Alpine St,754085.7,2965641.5
+2158,Concord Ave @ Walden St,754954.3,2965126.7
+2159,Concord Ave @ Huron Ave,755868.3,2964563.2
+2160,Concord Ave @ Buckingham St,756407.6,2964134.0
+2161,Concord Ave @ Parker St,756832.6,2963826.1
+2162,Concord Ave @ Craigie St,757253.5,2963514.9
+2163,Garden St @ Concord Ave,757848.4,2963052.5
+2166,Quincy St @ Broadway opp Fogg Museum,760313.7,2961800.1
+2167,Quincy St @ Harvard St,760165.2,2961046.1
+2168,Massachusetts Ave @ Johnston Gate,759248.0,2961957.8
+2170,Garden St opp Mason St,758210.0,2962594.6
+2172,Concord Ave @ Chauncy St,757656.7,2963266.0
+2173,Concord Ave opp Craigie St,757326.5,2963503.9
+2174,Concord Ave @ Bond St,756845.7,2963859.0
+2175,Concord Ave opp Buckingham St,756353.1,2964222.0
+2176,Concord Ave @ Huron Ave,755912.6,2964561.9
+2177,Concord Ave @ Walden St,754968.7,2965167.5
+21772,Vassar St @ Audrey St,763205.3,2954860.7
+21773,Vassar St @ Massachusetts Ave,765909.0,2956678.1
+2179,Concord Ave @ Corporal Burns Rd,753990.4,2965749.4
+2180,Concord Ave @ Birch St,753543.8,2966005.9
+2181,Concord Ave @ New St,753018.6,2966334.2
+2182,Concord Ave @ Wheeler St,751982.7,2967003.7
+2184,Concord Ave @ Moulton St,751182.6,2967234.0
+2185,Concord Ave @ Smith Pl,750579.6,2967386.7
+2186,Concord Ave @ Spinelli Pl,749788.3,2967528.9
+2187,799 Concord Ave,749054.0,2967659.7
+22146,Huron Ave @ Grove St,748674.1,2964446.1
+2217,454 Broadway,761098.0,2961353.2
+22173,Amesbury St @ Vassar St,762992.6,2954272.3
+2218,Broadway @ Ellery St,761652.4,2961073.3
+2220,Broadway @ Crawford St,762372.7,2960685.9
+2222,Broadway @ Inman St,763322.2,2960180.8
+2224,Broadway @ Antrim St,763186.5,2960310.7
+2225,Broadway @ Highland Ave,762369.8,2960726.0
+2226,Broadway @ Ellery St,761662.8,2961102.8
+2231,Main St @ Kendall Station - Red Line,768098.0,2957395.2
+22549,Harvard Sq @ Garden St - Dawes Island,759051.6,2962019.2
+2268,Massachusetts Ave @ Magoun St,754667.2,2971171.0
+2269,Massachusetts Ave @ Cottage Park Ave,755261.1,2970797.8
+2270,Massachusetts Ave @ Cedar St,755805.0,2970260.0
+2271,Massachusetts Ave @ Cameron Ave,755922.8,2970260.5
+2273,Massachusetts Ave @ Churchill Ave,755224.6,2970946.3
+2274,Massachusetts Ave @ Gladstone St,754658.1,2971278.4
+2296,Massachusetts Ave @ Norris St,756448.8,2969499.7
+2297,Massachusetts Ave @ Haskell St,756914.7,2968948.2
+2298,Massachusetts Ave @ Rindge Ave,757412.3,2968340.3
+2299,Massachusetts Ave @ Walden St,757952.8,2967794.9
+2300,Massachusetts Ave opp Beech St,758660.3,2967301.7
+2304,Massachusetts Ave @ Linnaean St,758940.2,2965376.2
+2305,Massachusetts Ave @ Shepard St,758852.7,2964328.1
+2307,Massachusetts Ave @ Waterhouse St,758763.3,2962931.9
+2310,Massachusetts Ave opp Waterhouse St,758857.3,2962930.5
+2312,Massachusetts Ave @ Wendell St,758951.1,2964325.3
+2314,Massachusetts Ave @ Exeter Park,759029.0,2965513.6
+23151,Massachusetts Ave @ Porter Red Line Sta,759030.0,2966676.2
+2316,Massachusetts Ave @ Davenport St,758856.7,2967137.5
+2318,Massachusetts Ave opp Walden St,757945.2,2967919.2
+2319,Massachusetts Ave opp Rindge Ave,757489.8,2968409.2
+2320,Massachusetts Ave @ Dover St,756977.7,2969011.5
+2321,Massachusetts Ave @ Shea Rd,756409.9,2969682.1
+2339,Blanchard Rd @ Hamilton Rd,748495.5,2968696.8
+2340,Blanchard Rd @ Merrill Ave,748667.8,2967986.1
+2341,Blanchard Rd opp Merrill Ave,748671.7,2968091.8
+2342,Blanchard Rd @ Normandy Ave,748518.1,2968739.5
+2425,Rindge Ave @ Russell Field,753902.6,2968796.0
+2426,Rindge Ave opp Clifton St,754367.1,2968697.7
+2427,Rindge Ave opp Clay St,755012.8,2968630.9
+2428,Rindge Ave @ Middlesex St,755773.7,2968575.1
+24281,Rindge Ave @ Haskell St,756739.8,2968303.8
+2429,Rindge Ave @ Pemberton St,757362.5,2968286.9
+2438,Beacon St opp Concord Ave,763588.9,2961912.8
+2439,Hampshire St @ Inman St,764224.5,2961210.6
+2440,Prospect St @ St Mary Rd,764246.9,2960407.5
+2441,Prospect St @ Broadway,764018.2,2959973.4
+2442,Prospect St @ Harvard St,763789.8,2959521.9
+2443,Prospect St @ Bishop Allen Dr,763416.7,2958807.0
+2444,Western Ave @ Green St,762850.0,2958379.1
+2446,Prospect St @ Bishop Allen Dr,763450.0,2958793.0
+2447,Prospect St @ Harvard St,763787.7,2959447.9
+2448,Prospect St @ Broadway,763985.7,2959819.1
+24481,Broadway @ Prospect St,764080.1,2959784.2
+24483,Broadway @ Columbia St,765018.6,2959291.9
+24484,Broadway @ Windsor St,765631.3,2958985.1
+24485,Broadway opp Hampshire St,766595.7,2958448.8
+24486,Broadway @ Hampshire St,766634.9,2958493.1
+24487,Broadway @ Windsor St,765460.8,2959099.0
+24488,Broadway @ Columbia St,764934.7,2959377.5
+24489,Broadway @ Tremont St,764222.1,2959764.1
+2449,Prospect St @ Gardner Rd,764277.6,2960386.8
+2451,Hampshire St @ Cambridge St,764138.7,2961362.8
+2461,Rindge Ave @ Massachusetts Ave,757338.6,2968318.8
+24610,Rindge Ave @ Hollis St,756301.9,2968496.9
+2462,Rindge Ave opp Middlesex St,755730.1,2968610.7
+24621,Rindge Ave @ Clay St,755023.7,2968664.1
+2463,Rindge Ave @ Clifton St,754392.4,2968736.8
+24791,Opp 10 Acorn Park Dr,751683.8,2970409.1
+2515,Windsor St @ Lincoln St,765883.5,2960501.9
+2516,Windsor St @ Hampshire St,765662.8,2959699.1
+2518,Hampshire St @ Portland St,766531.6,2958690.2
+2521,Hampshire St @ Cardinal Medeiros Ave,766412.5,2958888.2
+2524,Hampshire St @ Union St,765519.8,2959866.8
+2525,Columbia St @ Cambridge St,765745.7,2961132.1
+2547,Kirkland St opp Trowbridge St,761602.2,2962876.6
+2548,Kirkland St @ Kirkland Place,760768.8,2962618.1
+2550,JFK St @ Eliot St,758508.7,2960567.1
+2565,16 Eliot St,758410.1,2960853.5
+2567,Kirkland St @ Quincy St,760563.8,2962526.0
+2568,Kirkland St @ Irving St,761471.1,2962787.4
+2601,McGrath Hwy @ Twin City Plaza,769257.8,2961355.3
+2755,Green St @ Pearl St,763448.7,2957967.2
+32549,Eliot St @ Bennett St,758367.8,2961007.8
+34579,Ames St @ Main St,767466.5,2957597.4
+66,Mt Auburn St @ DeWolfe St,759941.5,2960428.1
+67,Mt Auburn St @ Putnam Ave,760606.7,2960110.1
+68,Massachusetts Ave @ Bay St,761442.7,2959715.5
+69,Massachusetts Ave opp Lee St,762131.7,2959325.8
+70500,Lechmere,770329.8,2960855.1
+71,Massachusetts Ave opp Inman St,762663.7,2958865.8
+72,Massachusetts Ave @ Pearl St,763436.5,2958253.9
+73,Massachusetts Ave @ Sidney St,764403.6,2957489.1
+730,Franklin St @ Sidney St,764097.7,2957134.9
+74,Massachusetts Ave @ Albany St,765351.8,2956729.7
+75,84 Massachusetts Ave,766021.0,2955991.3
+76121,Harvard,759085.5,2961442.9
+76122,Harvard,759053.0,2961400.4
+76123,Harvard,758961.3,2961368.0
+76124,Harvard,758910.3,2961355.7
+76125,Harvard,758859.5,2961342.7
+76126,Harvard,758812.3,2961330.1
+76127,Harvard,758830.3,2961348.1
+76128,Harvard,758878.6,2961360.3
+76129,Harvard,759031.1,2961403.3
+9070061,Alewife,752983.1,2969444.8
+9070065,Porter - Massachusetts Avenue @ Mount Vernon St,758946.0,2966730.1
+9070068,Harvard - Massachusetts Ave opp Linden St,759722.1,2961143.2
+9070070,Central - Massachusetts Ave opp Pearl St,763627.1,2958183.7
+9070071,Kendall/MIT - Main St opp Dock St,767747.6,2957424.9
+9070072,Harvard - Brattle St @ Palmer St,758794.5,2961324.9
+9070501,Lechmere - Water St @ Lechmere Busway,770268.8,2961104.8
+9070502,Lechmere - Monsignor O'Brien Hwy opp Gore St,770242.8,2960793.1
+9170071,Kendall/MIT - Main St @ Hayward St,768168.9,2957327.1
+97,77 Massachusetts Ave,765975.2,2956237.4
+99,Massachusetts Ave @ Albany St,765430.6,2956748.3

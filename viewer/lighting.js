@@ -106,7 +106,7 @@ const looks = {
 
 export function lightName(value) {
   if (value == null) return "springAfterRain";
-  return value === "live" || Object.hasOwn(looks, value) ? value : "day";
+  return value === "live" || value === "time" || Object.hasOwn(looks, value) ? value : "day";
 }
 
 // Reuse the daytime cloud pattern. Only the skydome needs an extra shader.
@@ -224,7 +224,7 @@ export function createLighting(sun, fill, dome, fog, background) {
   // Wait until the first illustrated block. Preserve Walk's original sky,
   // weather feed and window lookup when leaving the two corridors.
   function selectDome() {
-    if (corridor && dome.visible && selected !== liveDome) {
+    if (corridor && dome.visible && (selected === daylight || selected === tinted)) {
       skyLayer ??= riverDaylight(u.towardSun.value);
       if (skyLayer.set(lightKey, u.lite.value)) {
         dome.material = skyLayer.material;
@@ -235,6 +235,7 @@ export function createLighting(sun, fill, dome, fog, background) {
   }
   return {
     windowSky: u,
+    skyVertex: tinted.vertexShader,
     corridor(on) {
       corridor = on;
       selectDome();
@@ -247,16 +248,17 @@ export function createLighting(sun, fill, dome, fog, background) {
       return true;
     },
     set(name, plain, compact = false, live) {
-      const current = name === "live" && !plain ? live : null;
-      const preset = current?.name ?? (plain || name === "live" ? "day" : lightName(name));
+      const dynamic = name === "live" || name === "time";
+      const current = dynamic && !plain ? live : null;
+      const preset = current?.name ?? (plain || dynamic ? "day" : lightName(name));
       look = looks[preset];
       // Keep the static colors and offsets immutable across live updates.
-      if (current) look = { ...look, offset: current.offset };
+      if (current) look = { ...look, ...current.palette, offset: current.offset };
       // Keep the sky on phones while saving the cost of a shadow pass.
       const mobile = compact ? look.mobile : undefined;
       if (mobile) background?.setHex(mobile.background);
       else background?.copy(defaultBackground);
-      sun.castShadow = !plain && !mobile;
+      sun.castShadow = !plain && !mobile && look.strength > 0;
       sun.color.setHex(look.sun);
       sun.intensity = plain ? 1.65 : (mobile?.strength ?? look.strength);
       fill.color.setHex(look.sky);
@@ -264,12 +266,12 @@ export function createLighting(sun, fill, dome, fog, background) {
       fill.intensity = mobile?.fill ?? look.fill;
       fog.color.setHex(look.haze);
       dome.visible = !plain;
-      selected = current ? liveDome : look === looks.day ? daylight : tinted;
+      selected = current ? current.dome ?? liveDome : look === looks.day ? daylight : tinted;
       lightKey = preset;
       u.autumn.value = look === looks.autumn;
       u.cloudBias.value = current?.cloudBias ?? 0;
       u.nightFactor.value = current?.nightFactor ?? 0;
-      if (current) {
+      if (selected === liveDome) {
         if (current.moon) towardMoon.fromArray(current.moon).normalize();
         veil.value = current.foggy ? 1 : .6 * T.MathUtils.smoothstep(current.cloudBias, .15, .48);
       }

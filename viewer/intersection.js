@@ -1,15 +1,11 @@
 import * as T from "three";
 import { drawFurniture } from "./furniture.js";
 import { drawPerimeters } from "./perimeters.js";
-import objects from "../walk/furniture.json";
+import objects from "../walk/furniture.json" with { type: "json" };
 // Local station and leftward offset in feet from the centerline junction.
 export const atH = (s, t) => [3531.8 + 0.674 * s + 0.739 * t, -2085.4 - 0.739 * s + 0.674 * t];
-export function streetscape(group, streets, x, y, mats, omitRun) {
-  drawPerimeters(group, streets.perimeters, x, y, mats, omitRun);
-  const control = drawFurniture(group, objects, x, y, mats);
-  if (Math.hypot(x - 3531.8, y + 2085.4) > 680) return control;
-  const post = [],
-    paint = [];
+export function hampshirePaint() {
+  const paint = [];
   function rect(a, b, left, right, h, tint) {
     const [x, y] = atH((a + b) / 2, (left + right) / 2);
     paint.push([x, y, h, b - a, right - left, tint]);
@@ -50,6 +46,14 @@ export function streetscape(group, streets, x, y, mats, omitRun) {
     ])
       stripe(a, b, t + offset, z + offset);
   }
+  return paint;
+}
+
+export function streetscape(group, streets, x, y, mats, omitRun) {
+  drawPerimeters(group, streets.perimeters, x, y, mats, omitRun);
+  const control = drawFurniture(group, objects, x, y, mats);
+  if (Math.hypot(x - 3531.8, y + 2085.4) > 680) return control;
+  const post = [];
   for (const [a, b, u] of [
     [-266, -152, -15.52],
     [-119, -109, -14],
@@ -91,7 +95,8 @@ export function streetscape(group, streets, x, y, mats, omitRun) {
     g.setAttribute("color", new T.BufferAttribute(c, 3));
     return g;
   };
-  place(solid(new T.BoxGeometry()), paint);
+  // Detailed Walk batches these with the rest of the painted surface.
+  if (!mats.fittedStreet) place(solid(new T.BoxGeometry()), hampshirePaint());
   const items = [];
   for (const [x, y] of post) {
     for (const [w, z, h, color] of [

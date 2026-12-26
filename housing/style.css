@@ -1,0 +1,76 @@
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSans-Medium.ttf);font-weight:400 500;font-display:swap}
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../home/fonts/Unbounded-Bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#102750;--cream:#fff9ea;--blue:#003da5;--teal:#0b5d58;--orange:#d9660a;--gray:#a9b1bd;--line:#10275026;--muted:#4c5b76}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.5 Instrument,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{padding:16px 24px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;gap:10px;align-items:center;color:var(--blue);font:700 17px Unbounded,Arial,sans-serif;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:36px 24px 70px}
+h1{font:700 clamp(30px,5vw,50px)/1.1 Unbounded,Arial,sans-serif;color:var(--blue);margin:0 0 16px;letter-spacing:-.03em}
+h2{font:700 clamp(21px,2.7vw,27px)/1.25 Unbounded,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:20px;margin:30px 0 4px}
+p,ul{max-width:760px;margin:0 0 14px}.lede{font-size:20px}
+header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+a{color:var(--blue);text-underline-offset:.16em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+section{border-top:1px solid var(--line);padding-top:30px;margin-top:36px}
+.note,figcaption span,.samples span{color:var(--muted);font-size:15px}
+.pair,.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+figure{margin:12px 0}
+figcaption b,figcaption span,.samples>* >*{display:block}
+.plot{--zero:0%;height:196px;display:flex;position:relative;margin:36px 0 24px;gap:2%}
+.plot::after{position:absolute;content:"";bottom:var(--zero);width:100%;border-top:1px solid var(--ink)}
+.plot>div{flex:1;position:relative;text-align:center}
+.plot span,.plot b{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(12px,1.45vw,15px)}
+.plot span{top:calc(100% + 4px)}
+.plot b{bottom:100%;font-weight:600}
+.plot>div>div{background:var(--blue);position:absolute;width:100%;border-radius:3px 3px 0 0}
+#net{--blue:var(--teal)}
+.plot>div.partial>div{background:repeating-linear-gradient(135deg,var(--blue) 0 4px,transparent 4px 7px)}
+.plot>div>.loss b{top:100%;bottom:auto}
+.plot:has(.loss){margin-bottom:44px}
+.plot:has(.loss) span{top:calc(100% + 24px)}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;color:var(--blue)}
+details[open] summary,label{display:block;margin-bottom:12px}
+select,button{font:inherit;padding:6px 12px;background:white;color:var(--ink);border:1px solid;border-radius:5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;margin:12px 0 18px;font-size:15px;width:100%}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child,#projects :is(th,td):nth-child(2){text-align:left}
+thead th{border-bottom:1.5px solid var(--ink);line-height:1.3}
+.samples{padding:18px 0;margin:12px 0 20px;border-block:1px solid var(--line)}
+.samples strong{font-size:24px;color:var(--blue);margin-top:8px}
+.samples>div:first-child strong{color:var(--teal)}
+#sizes{table-layout:fixed;max-width:780px}
+#sizes th:first-child{width:28%;white-space:nowrap}
+#sizes td{position:relative}
+#sizes td i{display:block;height:12px;background:var(--blue);max-width:100%;border-radius:2px}
+#sizes td:nth-child(2) i{background:var(--teal)}
+#sizes td b{display:inline-block;text-align:right;min-width:26px}
+#sizes td{padding-right:36px}
+#sizes td b{position:absolute;right:5px;top:50%;transform:translateY(-50%)}
+caption{text-align:left;font-size:18px;font-weight:600}
+li{margin-bottom:9px}
+@media(max-width:800px){
+  .pair{grid-template-columns:1fr;gap:12px}
+  main{padding:26px 18px 50px}
+  header{padding:12px 18px;font-size:14px}
+  .brand{font-size:15px}
+  .lede{font-size:18px}
+  .samples{gap:12px}
+  .samples strong{font-size:18px}
+  .samples span{font-size:14px}
+  th,td{padding:8px 4px}
+  #sizes{font-size:14px}
+  #sizes th:first-child{width:35%}
+  #sizes td{padding-right:27px}
+}
+@media(max-width:380px){
+  .samples{grid-template-columns:1fr}
+  #sizes{font-size:13px}
+  #sizes th:first-child{width:39%}
+  .plot span,.plot b{font-size:11px}
+  h1{font-size:26px}
+}

@@ -107,7 +107,9 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
       X = detail[1] / 10;
       Y = detail[2] / 10;
     } else if (kind === "ramp") {
-      if (!detail) continue;
+      // Detailed Walk draws fitted plates with the pavement. Keep the
+      // original markers in the stand-alone studies and fixture view.
+      if (mats.fittedStreet || !detail) continue;
       X = detail[0] / 10;
       Y = detail[1] / 10;
       u = Math.cos(detail[2]);
