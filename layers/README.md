@@ -3,8 +3,20 @@
 Start with a place and a date. A resident looking at Harvard Square should be able to hide a train, a proposed bus route, or the evening light and still inspect the same dated map. The [layer catalog](catalog.json) records what each part depends on. It is an index for contributors. The Central Square overlay uses a local snapshot. It works without contacting a live transit service.
 
 - **Published** entries point to current files. The [source register](../data/source-dates.csv) and [model dates](../data/building-dates.csv) describe their evidence. Dates vary within the 2026 map.
-- **Probe** means an offline experiment. The MBTA reader below keeps a separate station and stop graph.
-- **Planned** entries are design notes. Surveyed tracks and tunnels, terrain, timetables, live positions and vehicle playback are future work.
+- **Probe** marks an experimental layer. Most use pinned files. The live vehicle view requests current positions while it is on.
+- **Planned** entries are design notes. They include surveyed tracks and tunnels, timetables and vehicle playback.
+
+## Where to make a change
+
+| Change | Edit or check here | What it affects |
+| --- | --- | --- |
+| Municipal geometry, intersections or dates | [Source register](../data/source-dates.csv), [footprints](../buildings.md), [parcel matches](../data/building-parcel-overlaps.csv) and [City models](../walk/MESHES.md) | A dated snapshot. Keep all intersections, including small ones. |
+| Independent evidence | [Evidence records](../evidence/README.md) | A submission stays separate until someone checks the source and its match. |
+| Checked building information | [History](../data/site-history.json), [assessor notes](../data/assessment-notes.json) and [exterior descriptions](../data/exterior-observations.json) | [Building review](../verify/README.md) and the Walk cards. The [wall families](../walk/tiles/facades.json) come from the assessment import. |
+| Artwork and lighting | [Landmark styles](../viewer/landmark-styles.json), [houses](../viewer/houses.js) and [lighting](../viewer/lighting.js) | Walk appearance. The [coverage audit](../COVERAGE.md) counts the details the renderer draws. |
+| Applications and simulations | [Review](../verify/), [Walk](../viewer/walk.js), [scenarios](../viewer/scenario.mjs), [examples](../examples/) and [historical scenes](../journey/) | Consumers of the snapshot. An app link never adds a source note. |
+
+For example, the Longfellow House description names yellow walls and green shutters. Its precise paint colors are an artist’s choice. `street_build.py` combines the two only when packaging `walk/tiles/observations.json` and `walk/sites.dat`. Edit the source files above and [rebuild Walk](../README.md#rebuild-the-snapshot). The geometry view uses schematic street furniture. The level ground option and utility sections omit terrain. Read the dated source fields for measurements.
 
 [Use the city in another engine](SCENES.md). The optional scene exporter links each 3D volume to its footprint and parcel overlaps. The walk, a planning study and a game can each use a different rendering of the same records.
 
@@ -79,6 +91,8 @@ The [depth record](../data/rail-depth.json) marks each vertex of a service shape
 | Central | 33 to 40 | 23 to 27 ft |
 | Kendall/MIT | 28 to 32 | 20 to 23 ft |
 
+Where the source grade is missing, depth and height stay null. Walk can bridge a gap for display when both ends are underground or both are elevated. It leaves ambiguous gaps undrawn.
+
 A tunnel between stations need not follow a straight line in depth. Use a published profile or survey to replace the interpolation. Keep its datum and date.
 
 ### Shapes, history and sources
@@ -115,11 +129,51 @@ python3 -m unittest layers.test_bus
 node --test viewer/bus.test.mjs viewer/walk-buses.test.mjs
 ```
 
+## A car-free Harvard Square
+
+**Car-free Harvard Square** on the [parcel map](../baseline.html#place=harvard&square=car-free&air=0) switches between today, the [Brattle block](../baseline.html#place=harvard&square=brattle&air=0) alone, and a car-free Square. Yellow is closed to cars, red streets gain traffic, blue streets lose it, and black is the southbound bus route, dashed in the tunnel. Point at a street for its figures. In the [street view](../walk.html?square=car-free#street=harvard), **Today**, **Brattle block** and **Car-free** appear near the Square.
+
+**Brattle block** closes only the block of Brattle Street by Felipe's and makes JFK Street two-way, an option in [the City Council's January 2026 order](https://cambridgerecord.org/items/por-2026-17.html). [The state road inventory](https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventory/MapServer/0) puts eastbound Route 2A on that block, so trucks and southbound buses would need another path, such as JFK Street, and the state would have to agree. The model puts about 755 vehicles an hour in the new southbound lane, close to all one lane can take. Its figures are in `brattle` and `brattle_closed`. The drawn outline stops at the Abbot Building so the mouth of JFK Street stays open.
+
+Both are scenarios to discuss, not City plans. The `today`, `brattle` and `scenario` figures are model estimates for a weekday morning peak hour from the [traffic study](../examples/car-free-harvard-square/README.md), option `outline_buses_in_tunnel`, as corrected on December 25, 2026. Where the figures differ from the study's first version, use these. City counts are listed apart from the estimates in `counts`, each with its date and source. `older` marks a 1998 to 2010 count that was reduced before the model used it. Changes under 40 vehicles an hour are not drawn. The paving follows the City's roadway polygons inside the study outline. Posts, tables, trees and people are illustrations. The switch is off by default and leaves the mapped streets unchanged.
+
+To try another outline, replace `area`, `paving`, `openings` and the modeled `streets` in [the scenario file](../data/car-free-harvard-square.json), then run `node --test viewer/car-free.test.mjs`.
+
+## Local places
+
+**Local places** on the [parcel map](../baseline.html#place=central&shops=1&air=0) and under **Display** in the [street view](../walk.html?shops=1) show cafes, restaurants, food trucks, markets, shops, bookstores, cinemas and theaters. Everything that serves or sells food comes from a City permit. Shops and arts venues without one come from OpenStreetMap alone. Select a marker or sign for today's hours. **Hours & City record** on the card opens the full week, the permit ID and issue date, the hours filed with the permit and a link to each source. The filters are in the address, as `shops=food`, `shops=shops` or `shops=food.open`.
+
+| Field | Source and rule |
+| --- | --- |
+| Food places | [Food Establishment Permits](https://data.cambridgema.gov/d/iect-ma2e) and [Mobile Food Truck Permits](https://data.cambridgema.gov/d/qweb-m8r8), PDDL. Every row reads "Complete", which is the application status, so "current" means issued in the 15 months before the check date: one yearly renewal and three months of lag. The newest filing under a permit ID replaces older ones, then one record is kept per business name and street address. |
+| Shops and arts | `listings`: named OpenStreetMap shops, bookstores, cinemas, theaters and arts centers (ODbL) with an address, hours or a website. No City record confirms them, and the card says so. A listing that repeats a permit holder is dropped. OpenStreetMap food places that match no current permit are also left out and counted. Of the 146 on 2026-12-25, 42 share a name and place with a permit holder already shown. The others have only an older permit or one elsewhere (50), or none under that name (54), so some open places can be missing. |
+| Category | `category` and `label` choose the icon and heading only. They come from the matched OpenStreetMap kind, else words in the name, else the permit type. With nothing to go on the label is the broad "Food & drink". |
+| Not included | Services such as hair, repair, laundry and storage, and shops for cannabis, tobacco or adult goods. |
+| Left out | Daycare, institution and wholesale permit types, and by name or land use: schools, child care, meal programs, places of worship, care homes, workplace and campus food service and private clubs. The rules can miss cases and can be wrong. The record counts what they removed. |
+| Parcel and building | The permit's parcel number (`mbl`) or the City address list, only when the coordinates agree with that lot. A footprint only when the address list names it, the point falls in it or the lot has one building. Otherwise `lot` and `row` are null. An OpenStreetMap listing without an address takes the one footprint it stands in. |
+| Open or closed | OpenStreetMap `opening_hours` (ODbL, © OpenStreetMap contributors) where the name and position of exactly one listing agree with the permit. Without one, or with a form the reader does not cover, the state is unknown. |
+| Filed hours | What the applicant wrote on the permit. Shown on the card as written and never used for open or closed. It often differs from OpenStreetMap, and neither has been checked at the door. |
+
+Limits. A permit is an approval on one date, not proof that a business is open. A closed business can keep a recent permit. OpenStreetMap hours may be old, and the card gives the date they were checked when the listing records one. On Christmas, Thanksgiving and New Year's Day, hours are unknown unless the listing has a holiday rule. Most food trucks file places such as "MIT" or "various", so only a filed street address that the City lists is drawn, and trucks have no open or closed state. A street view sign stands on the side of the matched footprint facing the address's street. It is not a surveyed entrance.
+
+Add `?at=2026-12-28T13:00` before the `#` in either page to read open and closed as of another Cambridge time. The card and map say that it is a preview.
+
+Rebuild. The first command downloads the two permit tables with only the columns used, the City boundary and one Overpass query. Applicant names and food truck business addresses are not requested. Keep the inputs outside the repository. Without Overpass the build still runs and every `opening_hours` is null.
+
+```sh
+python3 -m layers.storefronts --fetch /path/to/inputs
+python3 -m layers.storefronts /path/to/inputs --checked 2026-12-25 --write data/storefronts.json
+python3 -m unittest layers.test_storefronts
+node --test viewer/storefronts.test.mjs
+```
+
+The OpenStreetMap parts of `data/storefronts.json` (all of `listings`, and `opening_hours`, `website` and `osm` in `places`) stay under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), not this repository's MIT license.
+
 ## Build the next layer
 
 | Question | Evidence and implementation |
 | --- | --- |
-| Where is the ground? | The viewer uses a level surface. [City XY](../STREETS.md) uses EPSG:2249, with a local origin and US survey feet. Street files store tenths of a foot. [Building models](../walk/MESHES.md) retain ground elevations in NAVD88 feet. Keep a future terrain survey's datum, units and acquisition date explicit. Preserve heights above local ground separately. |
+| Where is the ground? | The walk uses [measured ground](../data/terrain.json) from USGS lidar flown in spring 2021, in NAVD88 feet. That file carries its own source record: service request, lidar project, flight dates, date checked and digest of the raster. [`terrain.py`](terrain.py) builds it and [`terrain.js`](../viewer/terrain.js) places the scene on it. Other views stay level. [City XY](../STREETS.md) uses EPSG:2249, with a local origin and US survey feet. Street files store tenths of a foot. [Building models](../walk/MESHES.md) retain ground elevations in NAVD88 feet. Keep the datum, units and acquisition date explicit in any new survey. Preserve heights above local ground separately. |
 | Where is the infrastructure? | Save original WGS84 stop coordinates. Transform them to the common grid only at the boundary with the map. A crossing of a road and rail line need not be a junction. For the Longfellow Bridge, distinguish water, bridge deck, tracks, tunnel portals and adjacent streets. Use measured profiles for slopes and clearances. Leave unknown stretches unmeasured. |
 | What runs here? | [GTFS Schedule](https://gtfs.org/documentation/schedule/reference/) provides routes, trips, calendars, stop sequences and service shapes. Retain each direction, branch, service date, agency time zone and times beyond 24:00. A service shape can guide a line drawing. It cannot establish a surveyed track centerline, elevation or bus lane. |
 | Where was a vehicle? | Keep [GTFS Realtime](https://gtfs.org/documentation/realtime/reference/) vehicle measurements, predictions and alerts separate. Record vehicle measurement time, feed generation and retrieval independently. Handle missing or stale observations explicitly. Preserve the raw position separately from any route match. |

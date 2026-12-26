@@ -1,8 +1,9 @@
 // An illustrative entry occupies one repeated window bay. Input faces and the
 // City's geometry stay untouched. East and north are local US survey feet.
 import * as T from "three";
+import { shadeArchitecture } from "./architecture.js";
 
-const finish = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+const finish = shadeArchitecture(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }));
 finish.userData.shared = true;
 const colors = new Map(),
   surfaces = new WeakMap();

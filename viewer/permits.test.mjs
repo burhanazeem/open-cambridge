@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { groupPins, permitCard, permitLines, permitNamed, permitSites, permitSteps, permitSummary, permitURL, permitsFor } from "./permits.mjs";
 import { massingFor, massingNotes, outside } from "./massing.mjs";
+import { groundSite, groundWalls, modelSite, onLot } from "./permit-ground.mjs";
 import { openingsOf, permitShape, wallsOf } from "./permit-shape.mjs";
 
 const at = (name) => new URL("../" + name, import.meta.url);
@@ -193,4 +194,26 @@ test("pins that would touch share one pin and none are lost", () => {
   const pins = [{ u: 0, v: 0 }, { u: 5, v: 0 }, { u: 100, v: 0 }, { u: 100, v: 30 }], groups = groupPins(pins, 17);
   assert.deepEqual(groups.map((g) => g.pins.length), [2, 1, 1]);
   assert.deepEqual(groupPins([], 17), []);
+});
+
+test("a building sits at its average ground and its footing reaches the lowest", () => {
+  const slope = { enabled: true, elevationAt: (x) => 20 + x / 10 }, ring = [[0, 0], [100, 0], [100, 50], [0, 50]];
+  const { base, bottom } = groundSite([ring], slope);
+  assert.ok(Math.abs(base - 25) < 0.01);
+  assert.ok(Math.abs(base + bottom - 18.5) < 0.01);
+  assert.deepEqual(groundSite([ring], { enabled: false }), { base: 0, bottom: 0 });
+  assert.deepEqual(groundSite([ring]), { base: 0, bottom: 0 });
+});
+
+test("every model has walls to carry down to the ground, on its own lot", () => {
+  const flat = { enabled: true, elevationAt: () => 12 };
+  for (const model of models) {
+    assert.ok(groundWalls(model).length >= 3, model.title);
+    assert.ok(Math.abs(modelSite(model, flat).base - 12) < 1e-6, model.title);
+    const lot = P.find((p) => p[2] === model.parcel);
+    for (const { a } of groundWalls(model)) {
+      const [x, y] = onLot(model.placement, a);
+      assert.ok(Math.hypot(x - lot[3], y - lot[4]) < 400, model.title);
+    }
+  }
 });

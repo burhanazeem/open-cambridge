@@ -1,10 +1,11 @@
 // Draw an approved building from its permit drawings. Illustrated view only.
 import * as T from "three";
 import { permitShape } from "./permit-shape.mjs";
+import { groundWalls, modelSite } from "./permit-ground.mjs";
 
 const colors = { panel: "#dcdddb", cement: "#cfcfca", ascot: "#f3f1ea", dove: "#a3a5a5", charcoal: "#55565a",
   coping: "#3f4246", frame: "#25282c", door: "#5e6467", roof: "#b9b8b2", soffit: "#6d6963", screen: "#9b9fa1",
-  sedum: "#7f9a68", boardwalk: "#8a6243", glass: "#5f7785", storefront: "#5f7785" };
+  sedum: "#7f9a68", boardwalk: "#8a6243", footing: "#a7a197", glass: "#5f7785", storefront: "#5f7785" };
 function canvas(w, h, draw) {
   const c = document.createElement("canvas");
   c.width = w;
@@ -117,9 +118,18 @@ function material(finish, model, finishGlass) {
   return made;
 }
 
-export function permitModel(model, finishGlass) {
+export function permitModel(model, finishGlass, terrain) {
   const group = new T.Group(), { east, north, turn } = model.placement;
-  for (const [finish, { positions, uvs }] of permitShape(model)) {
+  const parts = permitShape(model), { base, bottom } = modelSite(model, terrain);
+  // Continue the walls down to sloping ground.
+  const footing = { positions: [], uvs: [] };
+  if (terrain?.enabled) for (const { a: [x, y], b: [u, v], top } of groundWalls(model)) {
+    if (top <= bottom) continue;
+    footing.positions.push(x, bottom, -y, u, bottom, -v, u, top, -v, x, bottom, -y, u, top, -v, x, top, -y);
+    footing.uvs.push(...Array(12).fill(0));
+  }
+  if (footing.positions.length) parts.set("footing", footing);
+  for (const [finish, { positions, uvs }] of parts) {
     const g = new T.BufferGeometry();
     g.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
     g.setAttribute("uv", new T.Float32BufferAttribute(uvs, 2));
@@ -132,7 +142,7 @@ export function permitModel(model, finishGlass) {
     mesh.name = `Permit ${model.id} ${finish}`;
     group.add(mesh);
   }
-  group.position.set(east, 0, -north);
+  group.position.set(east, base, -north);
   group.rotation.y = (turn * Math.PI) / 180;
   return group;
 }

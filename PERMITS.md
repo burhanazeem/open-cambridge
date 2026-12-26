@@ -130,7 +130,7 @@ We fitted the corners of the lot on each site plan to the FY2027 parcel by turni
 - We read lengths from the written dimensions where we could, and from the scale of the drawings where we couldn't.
 - Many sets don't name colors. Each file says when a color is our choice.
 - Some sets are schematic or marked as drafts, so the finished building may differ. Those files say so.
-- Panel joints, board widths and railings are illustrative. The walk's ground is flat, so slopes across a lot are missing. Rooftop equipment, planting and bike racks are left out.
+- Panel joints, board widths and railings are illustrative. The walk's ground is a coarse terrain grid. Each building's average grade sits at the average ground around it, and a plain footing fills the gap on the low side of a slope. The high side can cover the bottom of a wall. Rooftop equipment, planting and bike racks are left out.
 - An issued permit doesn't show that a building was started or finished.
 
 ### Heights

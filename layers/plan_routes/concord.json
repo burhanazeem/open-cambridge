@@ -1,0 +1,886 @@
+[
+  {
+    "kind": "gas",
+    "label": "Fayerweather Street · 12-inch IP gas",
+    "note": "Construction plan, by others. From station 3120+00 past Ivy Street toward Walden Street.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/09u1u21concordconformeddrawings.pdf",
+    "page": 7,
+    "sheet": "U-7",
+    "date": "2014-02",
+    "status": "proposed",
+    "points": [
+      [
+        -6116.45,
+        2743.6
+      ],
+      [
+        -6098.42,
+        2735.78
+      ],
+      [
+        -6065.02,
+        2723.27
+      ],
+      [
+        -6000.92,
+        2697.24
+      ],
+      [
+        -5915.89,
+        2662.02
+      ],
+      [
+        -5809.86,
+        2620.1
+      ],
+      [
+        -5716.61,
+        2583.0
+      ],
+      [
+        -5674.83,
+        2566.71
+      ],
+      [
+        -5657.6,
+        2560.36
+      ],
+      [
+        -5650.01,
+        2555.75
+      ],
+      [
+        -5635.51,
+        2550.02
+      ],
+      [
+        -5621.97,
+        2545.36
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Ivy Street · 2-inch plastic IP gas",
+    "note": "Construction plan, by others. Between Fayerweather Street and Garden Street.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/09u1u21concordconformeddrawings.pdf",
+    "page": 21,
+    "sheet": "U-21",
+    "date": "2014-02",
+    "status": "proposed",
+    "points": [
+      [
+        -5914.43,
+        2666.11
+      ],
+      [
+        -5886.91,
+        2713.15
+      ],
+      [
+        -5826.19,
+        2816.41
+      ],
+      [
+        -5794.65,
+        2869.8
+      ],
+      [
+        -5792.63,
+        2874.61
+      ],
+      [
+        -5793.87,
+        2879.43
+      ],
+      [
+        -5791.13,
+        2884.08
+      ],
+      [
+        -5785.34,
+        2885.57
+      ],
+      [
+        -5780.04,
+        2895.0
+      ],
+      [
+        -5773.66,
+        2909.5
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Concord Avenue · north electric bank",
+    "note": "(12) 4-inch E, QL-B. Center of bank through Chilton and Fayerweather streets.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6778.96,
+        2610.68
+      ],
+      [
+        -6722.79,
+        2577.76
+      ],
+      [
+        -6676.95,
+        2551.17
+      ],
+      [
+        -6659.69,
+        2541.22
+      ],
+      [
+        -6602.49,
+        2507.21
+      ],
+      [
+        -6586.95,
+        2496.36
+      ],
+      [
+        -6557.49,
+        2479.21
+      ],
+      [
+        -6526.26,
+        2461.0
+      ],
+      [
+        -6471.01,
+        2429.34
+      ],
+      [
+        -6458.18,
+        2422.0
+      ],
+      [
+        -6441.49,
+        2413.1
+      ],
+      [
+        -6420.3,
+        2400.11
+      ],
+      [
+        -6390.12,
+        2381.34
+      ],
+      [
+        -6348.38,
+        2356.69
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Concord Avenue · north communications bank",
+    "note": "(6) 4-inch T, QL-B. No provider identified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6781.99,
+        2605.55
+      ],
+      [
+        -6696.06,
+        2554.35
+      ],
+      [
+        -6663.97,
+        2533.97
+      ],
+      [
+        -6642.72,
+        2521.89
+      ],
+      [
+        -6582.83,
+        2486.78
+      ],
+      [
+        -6553.64,
+        2467.15
+      ],
+      [
+        -6512.85,
+        2443.31
+      ],
+      [
+        -6471.11,
+        2418.67
+      ],
+      [
+        -6434.72,
+        2397.89
+      ],
+      [
+        -6394.71,
+        2373.56
+      ],
+      [
+        -6353.7,
+        2347.67
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Concord Avenue · 12-inch gas main",
+    "note": "12-inch gas marked QL-B and QL-C in different portions. Includes jog east of Fayerweather Street.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6790.86,
+        2590.52
+      ],
+      [
+        -6672.22,
+        2519.99
+      ],
+      [
+        -6649.79,
+        2506.27
+      ],
+      [
+        -6625.24,
+        2491.3
+      ],
+      [
+        -6591.81,
+        2471.57
+      ],
+      [
+        -6549.5,
+        2445.87
+      ],
+      [
+        -6494.89,
+        2413.14
+      ],
+      [
+        -6483.02,
+        2409.0
+      ],
+      [
+        -6451.86,
+        2391.08
+      ],
+      [
+        -6426.54,
+        2376.61
+      ],
+      [
+        -6422.15,
+        2384.03
+      ],
+      [
+        -6397.22,
+        2369.31
+      ],
+      [
+        -6355.48,
+        2344.67
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Concord Avenue · south communications bank at Chilton",
+    "note": "(24) 4-inch T, QL-B. No provider identified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6673.47,
+        2517.87
+      ],
+      [
+        -6652.6,
+        2505.55
+      ],
+      [
+        -6622.64,
+        2487.62
+      ],
+      [
+        -6592.86,
+        2469.8
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Concord Avenue · south communications bank at Fayerweather",
+    "note": "(24) 4-inch T, QL-B. No provider identified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6485.32,
+        2405.11
+      ],
+      [
+        -6434.03,
+        2374.83
+      ],
+      [
+        -6404.21,
+        2357.46
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Concord Avenue · south electric bank",
+    "note": "(9) 4-inch E, QL-B. Chilton to Fayerweather. Center of bank.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6678.28,
+        2509.74
+      ],
+      [
+        -6668.05,
+        2503.22
+      ],
+      [
+        -6647.73,
+        2488.36
+      ],
+      [
+        -6633.68,
+        2478.63
+      ],
+      [
+        -6600.06,
+        2457.59
+      ],
+      [
+        -6557.96,
+        2431.54
+      ],
+      [
+        -6512.08,
+        2404.22
+      ],
+      [
+        -6492.73,
+        2392.55
+      ],
+      [
+        -6481.16,
+        2384.29
+      ],
+      [
+        -6466.41,
+        2376.54
+      ],
+      [
+        -6442.15,
+        2362.69
+      ],
+      [
+        -6427.4,
+        2353.74
+      ],
+      [
+        -6403.79,
+        2342.42
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Concord Avenue · communications crossing at Fayerweather",
+    "note": "(2) 4-inch T, QL-C. From a T structure to the opposite bank. No provider identified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6471.11,
+        2418.67
+      ],
+      [
+        -6464.49,
+        2408.08
+      ],
+      [
+        -6448.9,
+        2390.05
+      ],
+      [
+        -6440.39,
+        2382.64
+      ],
+      [
+        -6428.89,
+        2374.65
+      ],
+      [
+        -6418.63,
+        2368.6
+      ],
+      [
+        -6402.86,
+        2359.76
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Concord Avenue · communications crossing at Chilton",
+    "note": "(2) 4-inch T, QL-B. Between T structure and south side of Concord Avenue.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6643.46,
+        2521.85
+      ],
+      [
+        -6654.04,
+        2519.28
+      ],
+      [
+        -6662.83,
+        2517.31
+      ],
+      [
+        -6667.2,
+        2516.79
+      ],
+      [
+        -6672.85,
+        2518.93
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Concord Avenue · north electric line",
+    "note": "E line on the existing conditions survey, east of Fayerweather. No duct count inferred.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6305.2,
+        2331.77
+      ],
+      [
+        -6285.42,
+        2319.93
+      ],
+      [
+        -6222.03,
+        2282.53
+      ],
+      [
+        -6143.08,
+        2237.04
+      ],
+      [
+        -6081.75,
+        2200.07
+      ],
+      [
+        -6024.21,
+        2165.84
+      ],
+      [
+        -5980.04,
+        2138.16
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Concord Avenue · north communications line",
+    "note": "T line on the existing conditions survey, east of Fayerweather. No provider identified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6310.58,
+        2322.59
+      ],
+      [
+        -6259.59,
+        2292.97
+      ],
+      [
+        -6208.17,
+        2262.33
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Concord Avenue · 12-inch gas main",
+    "note": "12-inch gas line east of Fayerweather, along the Concord Avenue survey baseline.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6312.71,
+        2318.96
+      ],
+      [
+        -6277.29,
+        2298.72
+      ],
+      [
+        -6184.68,
+        2244.97
+      ],
+      [
+        -6106.07,
+        2198.91
+      ],
+      [
+        -6069.6,
+        2176.51
+      ],
+      [
+        -6011.3,
+        2141.83
+      ],
+      [
+        -5978.89,
+        2122.59
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Concord Avenue · south communications line",
+    "note": "T line on the existing conditions survey, east of Fayerweather. No provider identified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6317.75,
+        2310.35
+      ],
+      [
+        -6259.7,
+        2274.8
+      ],
+      [
+        -6233.6,
+        2257.96
+      ],
+      [
+        -6196.29,
+        2234.81
+      ],
+      [
+        -6170.72,
+        2218.8
+      ],
+      [
+        -6130.92,
+        2194.2
+      ],
+      [
+        -6100.48,
+        2173.79
+      ],
+      [
+        -6046.45,
+        2140.59
+      ],
+      [
+        -6027.33,
+        2129.38
+      ],
+      [
+        -5999.32,
+        2112.72
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Concord Avenue · south electric line",
+    "note": "E line on the existing conditions survey, east of Fayerweather. No duct count inferred.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6324.7,
+        2298.49
+      ],
+      [
+        -6313.32,
+        2290.29
+      ],
+      [
+        -6301.04,
+        2279.23
+      ],
+      [
+        -6236.53,
+        2240.67
+      ],
+      [
+        -6199.81,
+        2219.15
+      ],
+      [
+        -6160.65,
+        2196.97
+      ],
+      [
+        -6119.25,
+        2172.46
+      ],
+      [
+        -6079.42,
+        2148.35
+      ],
+      [
+        -6053.45,
+        2133.9
+      ],
+      [
+        -6021.08,
+        2117.24
+      ],
+      [
+        -6006.01,
+        2104.82
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Fayerweather Street · 10-inch gas",
+    "note": "West side of the Concord Avenue crossing, 10-inch gas QL-B.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6425.42,
+        2425.11
+      ],
+      [
+        -6434.78,
+        2409.54
+      ],
+      [
+        -6457.88,
+        2371.5
+      ],
+      [
+        -6466.43,
+        2356.74
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Fayerweather Street · 6-inch gas",
+    "note": "East side of the Concord Avenue crossing, 6-inch G QL-B.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6405.52,
+        2411.1
+      ],
+      [
+        -6421.5,
+        2384.31
+      ],
+      [
+        -6436.99,
+        2359.16
+      ],
+      [
+        -6445.92,
+        2344.31
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Fayerweather Street · electric crossing",
+    "note": "Between E structures west of the intersection on Concord Avenue. Duct count omitted.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6458.05,
+        2422.47
+      ],
+      [
+        -6481.22,
+        2384.31
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Fayerweather Street · south electric bank",
+    "note": "(3) 4-inch E, QL-C. From E structure southwest of the intersection.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6481.22,
+        2384.31
+      ],
+      [
+        -6477.52,
+        2381.32
+      ],
+      [
+        -6472.77,
+        2375.46
+      ],
+      [
+        -6471.5,
+        2370.52
+      ],
+      [
+        -6471.23,
+        2367.15
+      ],
+      [
+        -6473.19,
+        2360.57
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Chilton Street · 6-inch gas",
+    "note": "6-inch G, QL-B, north of the Concord Avenue gas main.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6603.56,
+        2527.23
+      ],
+      [
+        -6619.26,
+        2500.1
+      ],
+      [
+        -6624.52,
+        2491.46
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Chilton Street · 10-inch gas",
+    "note": "10-inch gas, QL-B, south of the Concord Avenue gas main.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6632.66,
+        2495.94
+      ],
+      [
+        -6651.27,
+        2464.43
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Chilton Street · communications crossing",
+    "note": "T, QL-B, from T structure on Concord Avenue. No provider identified.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/alewifesewerseparationconcordaveneighborhood/04ec1ec7concordconformeddrawings.pdf",
+    "page": 3,
+    "sheet": "EC-3",
+    "date": "2014-02",
+    "status": "existing",
+    "points": [
+      [
+        -6642.54,
+        2521.74
+      ],
+      [
+        -6650.76,
+        2506.47
+      ],
+      [
+        -6655.88,
+        2494.52
+      ],
+      [
+        -6667.62,
+        2474.08
+      ]
+    ]
+  }
+]

@@ -1,0 +1,467 @@
+{
+ "0": [
+  {
+   "type": "corridor",
+   "rows": [
+    614,
+    1485,
+    10,
+    5,
+    4,
+    3,
+    1484,
+    80,
+    909,
+    158,
+    157,
+    156,
+    153,
+    152,
+    151,
+    2514
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "1": [
+  {
+   "type": "corridor",
+   "rows": [
+    2106,
+    2121,
+    566,
+    2107,
+    2108,
+    2109,
+    1927
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "2": [
+  {
+   "type": "corridor",
+   "rows": [
+    1817,
+    2110,
+    2111,
+    525,
+    526,
+    2112,
+    2479,
+    530,
+    531,
+    532,
+    2113,
+    2115,
+    499,
+    1924
+   ],
+   "note": "Western Mount Auburn junction via Fresh Pond Parkway."
+  }
+ ],
+ "3": [
+  {
+   "type": "corridor",
+   "rows": [
+    398,
+    397,
+    1144,
+    1145,
+    471,
+    472,
+    393,
+    1150,
+    395,
+    394,
+    561,
+    392,
+    2133,
+    391,
+    562,
+    390
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "4": [
+  {
+   "type": "partial",
+   "rows": [
+    2541,
+    2581
+   ],
+   "note": "Ends before Memorial Drive. Eastbound approach only."
+  }
+ ],
+ "5": [
+  {
+   "type": "corridor",
+   "rows": [
+    2006,
+    1956,
+    880,
+    881,
+    879,
+    2002,
+    2003,
+    2000
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "6": [
+  {
+   "type": "corridor",
+   "rows": [
+    150,
+    839,
+    134,
+    135,
+    148,
+    149,
+    2349,
+    2564,
+    2565
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "7": [
+  {
+   "type": "corridor",
+   "rows": [
+    2348,
+    2347,
+    2345,
+    2346,
+    2337,
+    2339,
+    2336,
+    996,
+    840,
+    841,
+    7,
+    8,
+    997,
+    998,
+    842,
+    844,
+    843,
+    1300,
+    1302,
+    1301,
+    2394,
+    2393,
+    437,
+    655,
+    656,
+    438,
+    1303,
+    1304,
+    1305
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "8": [
+  {
+   "type": "intersection",
+   "rows": [
+    437,
+    655,
+    666
+   ],
+   "note": "Broadway at Trowbridge St. Only the intersection end of each approach."
+  }
+ ],
+ "9": [
+  {
+   "type": "intersection",
+   "rows": [
+    437,
+    2250,
+    2251,
+    2393
+   ],
+   "note": "Broadway at Ellery St. Only the intersection end of each approach."
+  }
+ ],
+ "10": [
+  {
+   "type": "intersection",
+   "rows": [
+    642,
+    1166,
+    2337,
+    2339
+   ],
+   "note": "Broadway at Prospect St. Only the intersection end of each approach."
+  }
+ ],
+ "11": [
+  {
+   "type": "corridor",
+   "rows": [
+    1881
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "12": [
+  {
+   "type": "corridor",
+   "rows": [
+    2491,
+    2490
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "13": [
+  {
+   "type": "corridor",
+   "rows": [
+    1765,
+    1764,
+    1763,
+    1762,
+    1761,
+    1760,
+    1759,
+    1758,
+    1757
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "14": [
+  {
+   "type": "partial",
+   "rows": [
+    1879,
+    1802
+   ],
+   "note": "Quincy Street portions at Broadway and Harvard Street. The dogleg is omitted."
+  },
+  {
+   "type": "partial",
+   "rows": [
+    1424,
+    658,
+    1426,
+    2486,
+    2227
+   ],
+   "note": "DeWolfe Street from Bow Street to Memorial Drive."
+  }
+ ],
+ "15": [
+  {
+   "type": "frontage",
+   "rows": [
+    1050
+   ],
+   "note": "Only the 600 Main Street frontage, within the Albany to Portland block."
+  }
+ ],
+ "16": [
+  {
+   "type": "partial",
+   "rows": [
+    1939
+   ],
+   "note": "Western portion of the block from Albany Street to the Technology Square drive."
+  }
+ ],
+ "17": [
+  {
+   "type": "corridor",
+   "rows": [
+    2365,
+    1054,
+    1053,
+    1052,
+    1049
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "18": [
+  {
+   "type": "intersection",
+   "rows": [
+    2364,
+    2365,
+    2366
+   ],
+   "note": "Main St at Sidney St Ext. Only the intersection end of each approach."
+  }
+ ],
+ "19": [
+  {
+   "type": "corridor",
+   "rows": [
+    84,
+    85,
+    86,
+    1332,
+    87,
+    112,
+    111,
+    92,
+    107
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "20": [
+  {
+   "type": "corridor",
+   "rows": [
+    1262
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "21": [
+  {
+   "type": "corridor",
+   "rows": [
+    1964,
+    1965,
+    2569,
+    2571,
+    1982,
+    1980,
+    1981,
+    1978,
+    1979,
+    1976,
+    1977,
+    1975,
+    1974,
+    2333,
+    1971,
+    1972,
+    1973
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "22": [
+  {
+   "type": "corridor",
+   "rows": [
+    2191,
+    2028,
+    2029
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "23": [
+  {
+   "type": "intersection",
+   "rows": [
+    1774,
+    2103,
+    2191
+   ],
+   "note": "Aberdeen Ave at Mt Auburn St. Only the intersection end of each approach."
+  }
+ ],
+ "24": [
+  {
+   "type": "corridor",
+   "rows": [
+    2191,
+    2028,
+    2029
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "25": [
+  {
+   "type": "intersection",
+   "rows": [
+    2026,
+    2027,
+    2029
+   ],
+   "note": "Aberdeen Ave at Huron Ave. Only the intersection end of each approach."
+  }
+ ],
+ "26": [
+  {
+   "type": "corridor",
+   "rows": [
+    2171,
+    2103,
+    1774
+   ],
+   "note": "Drawing covers the named road between the listed streets."
+  }
+ ],
+ "27": [
+  {
+   "type": "intersection",
+   "rows": [
+    1774,
+    2103,
+    2191
+   ],
+   "note": "Aberdeen Ave at Mt Auburn St. Only the intersection end of each approach."
+  }
+ ],
+ "28": [
+  {
+   "type": "partial",
+   "rows": [
+    1939
+   ],
+   "note": "Eastern portion from the Technology Square drive to Galilei Way."
+  },
+  {
+   "type": "corridor",
+   "rows": [
+    1940
+   ],
+   "note": ""
+  }
+ ],
+ "29": [
+  {
+   "type": "intersection",
+   "rows": [
+    5,
+    10,
+    852,
+    853
+   ],
+   "note": "Hampshire St at Prospect St. Only the intersection end of each approach."
+  }
+ ],
+ "30": [
+  {
+   "type": "intersection",
+   "rows": [
+    172,
+    295,
+    296,
+    2444
+   ],
+   "note": "Massachusetts Ave at Albany St. Only the intersection end of each approach."
+  }
+ ],
+ "31": [
+  {
+   "type": "partial",
+   "rows": [
+    2340
+   ],
+   "note": "Only the Grove Street block facing Fresh Pond Reservation. Draft stops before the next marked crossing."
+  }
+ ]
+}

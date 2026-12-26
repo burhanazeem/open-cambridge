@@ -4,6 +4,8 @@
 // Local Three.js frame in US survey feet [E - 761000, height above ground, 2963000 - N].
 // The four street frames are pre-rotated into this common frame in sites[].at.
 import * as T from 'three';
+import { shadeArchitecture } from './architecture.js';
+import { paneRooms } from './rooms.js';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const pi=Math.PI,half=pi/2,cos=Math.cos,sin=Math.sin;
 let seed=7809;
@@ -20,10 +22,14 @@ function noise(c,w,h,amt){
 }
 function fill(c,col,x,y,w,h){c.fillStyle=col;c.fillRect(x,y,w,h)}
 const gray=v=>'rgb('+[v,v,v]+')';
-function materials(){
- let out={},make=(key,w,h,map)=>out[key]={mat:new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide}),w,h};
- make('solid',1,1,null);
- make('boards',9,8,tile(512,512,(c,w,h)=>{
+// Five fixed maps use the same seed on every block. House numbers and
+// reflection uniforms still belong to the individual block.
+let finishes;
+function paintFinishes(){
+ seed=7809;
+ const out=[],make=(key,map)=>out.push({key,map});
+ make('solid',null);
+ make('boards',tile(512,512,(c,w,h)=>{
   for(let i=0;i<h;i+=32){
    const g=c.createLinearGradient(0,i,0,i+32);
    g.addColorStop(0,'#8f8f8c');g.addColorStop(.1,'#cececa');g.addColorStop(.35,'#e9e8e6');g.addColorStop(.95,'#fcfbf9');g.addColorStop(1,'#fffefa');
@@ -31,7 +37,7 @@ function materials(){
    for(let j=0;j<65;j++)fill(c,'#7051340c',rand()*w,i+rand()*32,rand()*80,1);
   }noise(c,w,h,7)
  }));
- make('shingle',10,8,tile(512,512,(c,w,h)=>{
+ make('shingle',tile(512,512,(c,w,h)=>{
   fill(c,'#686765',0,0,w,h);
   for(let y=0;y<512;y+=32)for(let x=(y%64?-32:0);x<w;x+=64){
    fill(c,gray(between(167,225)),x,y,63,30);
@@ -39,14 +45,14 @@ function materials(){
    fill(c,'#ffffff44',x,y+29,63,1);
   }noise(c,w,h,35)
  }));
- make('brick',8,8,tile(576,576,(c,w,h)=>{
+ make('brick',tile(576,576,(c,w,h)=>{
   fill(c,'#dbc4ac',0,0,w,h);
   for(let y=0;y<h;y+=16)for(let x=y%32?-24:0;x<w;x+=48){
    fill(c,`rgb(${between(163,202)},${between(71,112)},${between(52,82)})`,x,y,46,14.4);
    fill(c,'#451f1f66',x,y,46,1.5)
   }noise(c,w,h,21)
  }));
- make('tan',8,8,tile(384,384,(c,w,h)=>{
+ make('tan',tile(384,384,(c,w,h)=>{
  fill(c,'#c3b5a1',0,0,w,h);
  for(let y=0;y<h;y+=12)for(let x=y%24?0:-18;x<w;x+=36){
   let v=between(-15,16);
@@ -54,7 +60,7 @@ function materials(){
   fill(c,'#4129143d',x,y,35,1)
  }noise(c,w,h,22)
  }));
- make('glass',1,1,tile(192,288,(c,w,h)=>{
+ make('glass',tile(192,288,(c,w,h)=>{
   let g=c.createLinearGradient(0,0,12,h);g.addColorStop(0,'#263941');g.addColorStop(.35,'#466071');g.addColorStop(.65,'#91a4ad');g.addColorStop(1,'#3d484b');fill(c,g,0,0,w,h);
   for(let i=0;i<85;i++){
    const x=rand()*w,y=between(100,310);let a=y-85;
@@ -77,24 +83,94 @@ function tint(value,f){return col(value).clone().multiplyScalar(f)}
  * Returns the exact City building IDs included, for excluding duplicate context geometry.
  * Each mesh carries userData.bldgID and materials are shared within a single invocation.
  */
-export function addPilot(scene,x,y,radius=450,finishGlass){
- const drawn=new Set();
- const selected=sites.filter(b=>{
+export function addPilot(scene,x,y,radius=450,finishGlass,omit){
+ return mountPilot(scene,buildPilot(selectPilot(x,y,radius,omit)),finishGlass)
+}
+
+// Keep the complete site inventory on the main thread. Only matching records
+// cross into the geometry worker, in their original drawing order.
+export function selectPilot(x,y,radius=450,omit){
+ return sites.filter(b=>{
+   if(omit?.has(b.id))return false;
    const [l,f,r,d]=b.limit;
    const extent=Math.hypot(Math.max(Math.abs(l),Math.abs(r)),Math.max(Math.abs(f),Math.abs(d)));
    return Math.hypot(x-b.at[0],y+b.at[1])<=radius+extent;
  });
- if(!selected.length)return drawn;
- seed=7809;
- const mats=materials(),bins=new Map();
- finishGlass?.(mats.glass.mat);
+}
+
+export function pilotTransfers(batches){
+ const transfer=[];
+ for(const b of batches){
+   transfer.push(b.pos.buffer,b.col.buffer,b.uv.buffer,b.normal.buffer,b.ind.buffer);
+   if(b.wallInfo)transfer.push(b.wallInfo.buffer);
+   if(b.room)transfer.push(b.room.buffer,b.pane.buffer)
+ }
+ return transfer
+}
+
+function numberMaterial(n){
+ const map=tile(128,40,(g,w,h)=>{
+   fill(g,'#fbf7ea',0,0,w,h);
+   g.fillStyle='#1b2528';g.font='bold 32px Helvetica';g.textAlign='center';g.fillText(n,64,31)
+ });
+ return new T.MeshLambertMaterial({map,side:T.DoubleSide,vertexColors:true})
+}
+
+export function mountPilot(scene,batches,finishGlass,anisotropy=4){
+ const drawn=new Set();
+ if(!batches.length)return drawn;
+ const paints=typeof document==='undefined'?paintFinishes():(finishes??=paintFinishes());
+ const mats={};
+ for(const {key,map} of paints){
+   const mat=new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide});
+   mat.userData.sharedMap=true;
+   if(key!=='glass')shadeArchitecture(mat);
+   if(map)map.anisotropy=anisotropy;
+   mats[key]=mat;
+ }
+ finishGlass?.(mats.glass);
+ for(const {id,key,pos,col,uv,normal,ind,sphere,wallInfo,room,pane} of batches){
+   // The typed arrays span their full buffers. Wrap them without copying.
+   const g=new T.BufferGeometry();
+   g.setAttribute('position',new T.Float32BufferAttribute(pos.buffer,3));
+   g.setAttribute('color',new T.Float32BufferAttribute(col.buffer,3));
+   g.setAttribute('uv',new T.Float32BufferAttribute(uv.buffer,2));
+   g.setAttribute('normal',new T.BufferAttribute(normal,3));
+   g.attributes.normal.needsUpdate=true;
+   if(wallInfo)g.setAttribute('wallInfo',new T.BufferAttribute(wallInfo,2));
+   if(room){
+     g.setAttribute('room',new T.BufferAttribute(room,4));
+     g.setAttribute('pane',new T.BufferAttribute(pane,4))
+   }
+   const Index=ind instanceof Uint32Array?T.Uint32BufferAttribute:T.Uint16BufferAttribute;
+   g.setIndex(new Index(ind.buffer,1));
+   g.boundingSphere=new T.Sphere(new T.Vector3().fromArray(sphere),sphere[3]);
+   if(key.startsWith('number'))mats[key]??=numberMaterial(key.slice(6));
+   const mesh=new T.Mesh(g,mats[key]);
+   mesh.receiveShadow=true;
+   mesh.castShadow=key!=='glass'&&!key.startsWith('number');
+   mesh.userData.bldgID=id;mesh.userData.pilotGlass=key==='glass';
+   mesh.name='Pilot '+id;
+   scene.add(mesh);
+   drawn.add(id)
+ }
+ return drawn
+}
+
+// Numerical geometry only. Repeat dimensions are in local survey feet.
+export function buildPilot(selected){
+ const batches=[],bins=new Map();
+ const mats={
+   solid:{w:1,h:1},boards:{w:9,h:8},shingle:{w:10,h:8},
+   brick:{w:8,h:8},tan:{w:8,h:8},glass:{w:1,h:1},
+ };
  let ox=0,oz=0,a=0,cs=1,sn=0;
  function origin(x=0,z=0,ang=0){ox=x;oz=z;a=ang;cs=cos(a);sn=sin(a)}
  function point(x,y,z){return [ox+cs*x+sn*z,y,oz-sn*x+cs*z]}
  function face(ps,co,key='solid',w=1,h=1,uv=null){
-  const m=mats[key],idx=key;
-  if(!bins.has(idx))bins.set(idx,{mat:m.mat,pos:[],col:[],uv:[],ind:[]});
-  let b=bins.get(idx),c=col(co),n=b.pos.length/3;
+  const m=mats[key];
+  if(!bins.has(key))bins.set(key,{pos:[],col:[],uv:[],ind:[]});
+  let b=bins.get(key),c=col(co),n=b.pos.length/3;
   w/=m.w;h/=m.h;const tex=uv||[0,0,w,0,w,h,0,h];
   for(let j=0;j<ps.length;j++){b.pos.push(...point(...ps[j]));b.col.push(c.r,c.g,c.b);b.uv.push(tex[2*j],tex[2*j+1])}
   b.ind.push(n,n+1,n+2);if(ps.length===4)b.ind.push(n,n+2,n+3)
@@ -126,11 +202,32 @@ export function addPilot(scene,x,y,radius=450,finishGlass){
    }
  }
  function flush(id){
-  for(let b of bins.values()){
-   let g=new T.BufferGeometry();
-   for(let [k,att,n] of [['position',b.pos,3],['color',b.col,3],['uv',b.uv,2]])g.setAttribute(k,new T.Float32BufferAttribute(att,n));
+  // The pilot uses its highest cladding as the cornice. Porches have no eave.
+  const cladding=['boards','brick','tan'];
+  let eave=0;
+  for(const key of cladding){
+   const pos=bins.get(key)?.pos;
+   if(pos)for(let i=1;i<pos.length;i+=3)eave=Math.max(eave,pos[i]);
+  }
+  for(const [key,b] of bins){
+   const g=new T.BufferGeometry();
+   g.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));
    g.setIndex(b.ind);g.computeVertexNormals();g.computeBoundingSphere();
-   const mesh=new T.Mesh(g,b.mat);mesh.receiveShadow=true;mesh.castShadow=(b.mat===mats.solid.mat||b.mat===mats.boards.mat||b.mat===mats.brick.mat||b.mat===mats.tan.mat||b.mat===mats.shingle.mat);mesh.userData.bldgID=id;mesh.userData.pilotGlass=b.mat===mats.glass.mat;mesh.name='Pilot '+id;scene.add(mesh)
+   const batch={
+     id,key,pos:g.attributes.position.array,col:new Float32Array(b.col),uv:new Float32Array(b.uv),
+     normal:g.attributes.normal.array,ind:g.index.array,
+     sphere:[...g.boundingSphere.center.toArray(),g.boundingSphere.radius],
+   };
+   if(cladding.includes(key)){
+     batch.wallInfo=new Float32Array(g.attributes.position.count*2);
+     for(let i=0;i<batch.wallInfo.length;i+=2)batch.wallInfo[i]=eave
+   }
+   if(key==='glass'){
+     const {room,pane}=paneRooms(g.attributes.position);
+     batch.room=room.array;
+     batch.pane=pane.array
+   }
+   batches.push(batch)
   }bins.clear()
  }
  function topSurface(rings,y,c,k='solid',sign=1){
@@ -233,7 +330,7 @@ export function addPilot(scene,x,y,radius=450,finishGlass){
 
  function houseNumber(n){
   const k='number'+n;
-  if(!mats[k])mats[k]={mat:new T.MeshLambertMaterial({map:tile(128,40,(g,w,h)=>{fill(g,'#fbf7ea',0,0,w,h);g.fillStyle='#1b2528';g.font='bold 32px Helvetica';g.textAlign='center';g.fillText(n,64,31)}),side:T.DoubleSide,vertexColors:true}),w:1.58,h:.51};
+  mats[k]??={w:1.58,h:.51};
   return k
  }
 
@@ -649,9 +746,9 @@ export function addPilot(scene,x,y,radius=450,finishGlass){
  for(const b of selected){
    seed=137+Math.imul(b.i+1,65537);
    home(b);
-   if(bins.size){flush(b.id);drawn.add(b.id)}
+   if(bins.size)flush(b.id)
  }
- return drawn
+ return batches
 }
 
 const sites=[

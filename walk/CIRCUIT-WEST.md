@@ -1,0 +1,41 @@
+# Return through West Cambridge
+
+Checked 25 December 2026. [The circuit renderer](../viewer/circuit-west.mjs) adds scenery between Gerry’s Landing and Putnam Square. All distances are local survey feet, east then north, relative to (761000, 2963000) in EPSG 2249. It leaves the dated City records, walk, vehicle path and collision model unchanged. The scene mixes vintages. The signs, traffic lights and painted lines are unsuitable for navigation.
+
+## What the photographs support
+
+The studies use endpoints on vertical faces of the Walk tile meshes, or footprint segments when a mesh is missing. Ornament, colours, furnishings, lighting and the depth of openings are illustrative. No source photograph is bundled.
+
+| City row | Observation and rendering decision |
+| --- | --- |
+| 10877 | [Cambridge Honda, undated](../evidence/records/circuit-west-honda.json) and [the 2026 lot](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=752710,2964838,753130,2965258&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image) show the low corner dealership and its setback. Two glazed returns, a blue corner pier and a row of display cars indicate its use. The five cars are invented. Neighbouring service island roofs 2057 and 2305 retain the mapped outlines. Dispensers and trim are estimates. |
+| 11578 | [Marc Levy’s 2022 photograph](../evidence/records/circuit-west-armory.json) confirms a low brick entrance, dark name band, pale doors and two staffs at the [Concord Avenue armory](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=753125,2965705,753655,2966235&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image). The window count and full inscription are extrapolated. |
+| 8758 | [Kenneth C. Zirkel’s 31 August 2024 photograph](../evidence/records/circuit-west-commander.json) establishes the different treatments of the two seven-bay wings at the Sheraton Commander. The [2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=757825,2962625,758129,2962929&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image) locates the court. Blue awnings, projecting ironwork, arched glazing and the covered entrance follow the photograph. The walk’s 2010 mesh closes the sides of the canopy. |
+| 16996 | [Marina Qu’s 2023 street view](../evidence/records/circuit-west-cardullos.json) and [Margaret F. Ross’s earlier view](https://www.thecrimson.com/article/2017/12/20/asana-buys-brattle/) show a red Cardullo’s awning and deep glass storefront. The street view and [building detail](../data/building-detail.csv) agree on three floors. The illustration estimates 43 feet for the retail wing in place of the 101.7-foot fallback shared with a neighbour. The shop’s exact frontage is uncertain. |
+| 16653 | [The 2014 Crimson photograph](../evidence/records/circuit-west-paul.json) shows the dial, arched openings and upper lantern of Saint Paul’s. [SAH Archipedia](https://sah-archipedia.org/buildings/MA-01-HS6) places the rear on Mount Auburn Street. The [2026 view from above](../evidence/records/circuit-west-school.json) and 2010 tile locate the tower beside DeWolfe Street. The rose window therefore stays off the Mount Auburn elevation. The clock hands show an arbitrary time. |
+| 16652, 16953, 16954 | All three fallback solids inherit the campanile’s 162.7-foot peak. The aerial separates the connector and adjacent flat school roofs from that single tower. The circuit estimates 25, 43 and 47 feet respectively. These heights remain uncertain. Only unmatched shapes with the specific City IDs, row numbers and original peak receive this adjustment. |
+
+### Other storefronts
+
+The [City permit inventory](../data/storefronts.json) was checked on 25 December 2026. A food permit establishes a name and address at issue, without verifying occupancy today. Named storefronts below refer to matching permit rows. Except for the individual studies above, the illustration invents the graphics, opening widths, awning positions and colours, and approximates which bays each business occupies.
+
+* At Walden, Concord and Huron, rows 10841, 10795, 17016, 10541, 16803 and 10288 carry Talulla, Concord Avenue Cafe, House of Chang, La Royal, Hi-Rise and Sarah’s. The [City’s doorway example](https://www.cambridgema.gov/Departments/commissionforpersonswithdisabilities/resourcesforbusinesses) supports dark frames at Sarah’s. The [aerial at the fork](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=755652,2964441,755972,2964761&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image) separates the two low shops.
+* On Brattle, rows 16991, 16990 and 7213 carry Lou’s, Felipe’s, Bluestone Lane, Cava and El Jefe’s. Around Mount Auburn Street, rows 16980, 7093, 6705, 6626 and 6312 carry sweetgreen, Tasty Burger, Tenoch, Dig, Insomnia Cookies, The Sea Hag, Tommy’s and Daedalus. The clustered businesses on large parcels are especially approximate.
+
+## Street inventory
+
+[The extractor](circuit-west.py) reads the pinned [streets](../STREETS.md) path indices through all six return streets. An 84-foot buffer selects features. Source IDs and coordinates in tenths of a foot remain in [the inventory](circuit-west.json), with the decompressed streets hash. Layer checks use [the Walk archive digests and dates](furniture.py). The 610 items consist of 248 grates, 92 utility poles, 69 cycle racks, 66 bins, 54 hydrants, 52 signal heads at 15 junctions and 29 benches. Supports are fitted to nearby mapped pavement clear of roads and major fixtures. Sight lines, cross-street labels and mast positions are approximations. Unsurveyed cycles, cabinet hardware and signal phasing are illustrative. The code omits Hampshire duplicates and defers to the avenue layer for fixtures within its active draw radius.
+
+The supplementary [non-City-owned light layer](https://gis.cambridgema.gov/download/shp/INFRA_StreetLightsNotCityOwned.shp.zip) carries a 23 June 2020 metadata date. We keep 78 points near the parkway after road and obstruction checks. The dark pendant fittings draw on [John S. Allen’s photo tour](https://www.bikexprt.com/massfacil/cambridge/freshpond/parkpath.htm), especially the rotary, Huron and waterworks views. The 54 warm stripes are individual continuous members of close pairs within nine feet of the road axis. Colour is inferred from spacing in the same pavement-marking archive used by the Walk.
+
+The City tree layer leaves gaps on parkland. These 2026 orthophotos informed 20 canopy bands around [Gerry’s Landing](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=753890,2961230,754750,2962090&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image), [Brattle](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=752955,2962012,753535,2962592&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image), [Huron](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=751791,2963553,752701,2964463&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image), [the waterworks](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=752270,2964392,753150,2965272&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image) and [Fresh Pond](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=752525,2965017,753495,2965987&bboxSR=2249&imageSR=2249&size=760,760&format=jpg&f=image). We fit 92 illustrative trees in those bands after screening against streets, walks, paths, drives, parking, building footprints, other trees and fixtures. The number, sizes and positions are estimates.
+
+## Reproduce
+
+From the repository root, pass the original Cambridge shapefile archives to the builder. It verifies archive contents and the path length before writing. The tests exercise the desktop and phone geometry along the fitted race, local culling and the height guards.
+
+```sh
+python3 walk/circuit-west.py --raw /path/to/city-archives
+node --test viewer/circuit-west.test.mjs
+python3 evidence/check.py
+```

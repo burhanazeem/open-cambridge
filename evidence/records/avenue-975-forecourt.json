@@ -1,0 +1,11 @@
+{
+  "place": "975 Massachusetts Avenue at Dana Street (cambridge-2026-12-23, row 438, building 493-10, primary parcel F_761454_2959826)",
+  "period": "City of Cambridge 2026 aerial layer",
+  "claim": "A light paved apron separates the garage from Massachusetts Avenue. Two dark fixtures share a narrow uncovered island parallel to the building. A separate upright element nearer the sidewalk casts a rectangular sign-shaped shadow.",
+  "source": "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=761368,2959722,761531,2959885&bboxSR=2249&imageSR=2249&size=978,978&format=jpg&f=image",
+  "credit": "City of Cambridge GIS, Images / Cambridge_2026 MapServer",
+  "source_date": "2026",
+  "locator": "North-up aerial, NAD83 Massachusetts Mainland feet (EPSG 2249). Look near 761444 east and 2959805 north for the island. Dana Street is to the left. The sign shadow extends toward the upper left.",
+  "checked": "2026-12-25",
+  "limits": "The year is the City layer label. The aerial does not resolve pump details, sign copy, wall colors, the number of bay doors or operating status."
+}

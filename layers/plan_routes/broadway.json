@@ -1,0 +1,911 @@
+[
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-8 STD. Midline between 405DC and 40A43. Label handles 41546. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40A43",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "41546"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        5235.557,
+        -4334.27
+      ],
+      [
+        5387.516,
+        -4413.554
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-8 STD. Midline between 40A34 and 405D5. Label handles 414EB, 414EC. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "405D5",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "414EB",
+      "414EC"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        4489.754,
+        -3942.252
+      ],
+      [
+        4548.435,
+        -3973.687
+      ],
+      [
+        4585.678,
+        -3993.193
+      ],
+      [
+        4616.875,
+        -4009.134
+      ],
+      [
+        4799.723,
+        -4105.57
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-8 STD. Midline between 40A34 and 40631. Label handles 414B7, 414BF. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40631",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "414B7",
+      "414BF"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        4227.496,
+        -3803.913
+      ],
+      [
+        4483.207,
+        -3937.447
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-8 STD. Midline between 40A34 and 41495. Label handles 414C0. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "41495",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "414C0"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        3970.684,
+        -3670.133
+      ],
+      [
+        3993.397,
+        -3681.352
+      ],
+      [
+        4028.405,
+        -3699.475
+      ],
+      [
+        4220.408,
+        -3800.203
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-8 STD. Midline between 40A47 and 40A46. Label handles 4153B, 4153D. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40A46",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "4153B",
+      "4153D"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        4806.727,
+        -4109.444
+      ],
+      [
+        4823.453,
+        -4118.556
+      ],
+      [
+        4827.668,
+        -4120.772
+      ],
+      [
+        4840.404,
+        -4127.243
+      ],
+      [
+        4903.924,
+        -4159.908
+      ],
+      [
+        5000.766,
+        -4211.061
+      ],
+      [
+        5228.459,
+        -4330.544
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON FIBRE DUCT-10. Midline between 40A4F and 40A4E. Label handles 4156E. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40A4E",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "4156E"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        5402.087,
+        -4421.296
+      ],
+      [
+        5572.199,
+        -4511.746
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-9 STD. Midline between 413F1 and 40634. Label handles 414C2, 414C3. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40634",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "414C2",
+      "414C3"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        3737.13,
+        -3545.027
+      ],
+      [
+        3927.921,
+        -3645.848
+      ],
+      [
+        3930.19,
+        -3647.115
+      ],
+      [
+        3941.442,
+        -3653.626
+      ],
+      [
+        3966.164,
+        -3668.004
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-9 STD. Midline between 413F1 and 40635. Label handles 414C4, 414C5. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40635",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "414C4",
+      "414C5"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        3519.965,
+        -3431.097
+      ],
+      [
+        3715.367,
+        -3533.544
+      ],
+      [
+        3730.056,
+        -3541.291
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Broadway · Verizon duct bank",
+    "note": "VERIZON DUCT-9 STD. Midline between 413F1 and 40636. Label handles 414C6, 414C7. Depth and current use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40636",
+    "layer": "CEA-UTIL VERIZON TELCO LINE",
+    "annotations": [
+      "414C6",
+      "414C7"
+    ],
+    "status": "historical",
+    "points": [
+      [
+        3273.447,
+        -3305.704
+      ],
+      [
+        3512.853,
+        -3427.365
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · LEVEL 3 DATA LINE",
+    "note": "Drawing layer CEA-UTIL LEVEL 3 DATA LINE, style UG_TEL_LINE, handle 3FA8F. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "3FA8F",
+    "layer": "CEA-UTIL LEVEL 3 DATA LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3067.22,
+        -3176.33
+      ],
+      [
+        3804.507,
+        -3562.254
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · LEVEL 3 DATA LINE",
+    "note": "Drawing layer CEA-UTIL LEVEL 3 DATA LINE, style UG_TEL_LINE, handle 3FA90. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "3FA90",
+    "layer": "CEA-UTIL LEVEL 3 DATA LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3816.869,
+        -3568.826
+      ],
+      [
+        4650.763,
+        -4006.905
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Market St · LEVEL 3 DATA LINE",
+    "note": "Drawing layer CEA-UTIL LEVEL 3 DATA LINE, style UG_TEL_LINE, handle 3FA91. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "3FA91",
+    "layer": "CEA-UTIL LEVEL 3 DATA LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        4664.89,
+        -4014.416
+      ],
+      [
+        5324.592,
+        -4360.069
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · LEVEL 3 DATA LINE",
+    "note": "Drawing layer CEA-UTIL LEVEL 3 DATA LINE, style UG_TEL_LINE, handle 3FA92. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "3FA92",
+    "layer": "CEA-UTIL LEVEL 3 DATA LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        5338.719,
+        -4367.58
+      ],
+      [
+        5525.399,
+        -4465.392
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · LEVEL 3 DATA LINE",
+    "note": "Drawing layer CEA-UTIL LEVEL 3 DATA LINE, style UG_TEL_LINE, handle 3FAA4. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "3FAA4",
+    "layer": "CEA-UTIL LEVEL 3 DATA LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        2860.787,
+        -3068.173
+      ],
+      [
+        3054.859,
+        -3169.757
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Broadway · MBTA-ELECTRIC LINE",
+    "note": "Drawing layer CEA-UTIL MBTA-ELECTRIC LINE, style UG_ELEC_LINE, handle 4058C. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "4058C",
+    "layer": "CEA-UTIL MBTA-ELECTRIC LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        5456.647,
+        -4339.212
+      ],
+      [
+        5439.469,
+        -4379.818
+      ],
+      [
+        5431.719,
+        -4400.168
+      ],
+      [
+        5424.456,
+        -4417.888
+      ],
+      [
+        5410.128,
+        -4450.073
+      ],
+      [
+        5400.417,
+        -4473.952
+      ],
+      [
+        5388.758,
+        -4501.435
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Columbia St · MBTA-ELECTRIC LINE",
+    "note": "Drawing layer CEA-UTIL MBTA-ELECTRIC LINE, style UG_ELEC_LINE, handle 405BF. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "405BF",
+    "layer": "CEA-UTIL MBTA-ELECTRIC LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        4024.509,
+        -3579.287
+      ],
+      [
+        4013.365,
+        -3603.549
+      ],
+      [
+        4008.176,
+        -3619.361
+      ],
+      [
+        4002.256,
+        -3634.977
+      ],
+      [
+        3996.466,
+        -3648.731
+      ],
+      [
+        3994.201,
+        -3653.457
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · ATT TELCO LINE",
+    "note": "Drawing layer CEA-UTIL ATT TELCO LINE, style UG_TEL_LINE, handle 4061F. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "4061F",
+    "layer": "CEA-UTIL ATT TELCO LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3054.501,
+        -2976.698
+      ],
+      [
+        2977.06,
+        -3122.344
+      ],
+      [
+        3156.92,
+        -3217.865
+      ],
+      [
+        3176.223,
+        -3227.889
+      ],
+      [
+        3188.049,
+        -3234.102
+      ],
+      [
+        3212.705,
+        -3247.163
+      ],
+      [
+        3228.394,
+        -3255.414
+      ],
+      [
+        3240.712,
+        -3261.691
+      ],
+      [
+        3273.795,
+        -3279.325
+      ],
+      [
+        3295.418,
+        -3290.381
+      ],
+      [
+        3356.255,
+        -3321.935
+      ],
+      [
+        3386.587,
+        -3338.101
+      ],
+      [
+        3458.141,
+        -3375.531
+      ],
+      [
+        3533.112,
+        -3416.177
+      ],
+      [
+        3610.226,
+        -3455.54
+      ],
+      [
+        3740.574,
+        -3525.36
+      ],
+      [
+        3761.369,
+        -3537.071
+      ],
+      [
+        3801.505,
+        -3554.284
+      ],
+      [
+        3940.03,
+        -3628.746
+      ],
+      [
+        3940.03,
+        -3628.746
+      ],
+      [
+        3966.153,
+        -3642.238
+      ],
+      [
+        3990.038,
+        -3654.493
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · NEXTG LINE",
+    "note": "Drawing layer CEA-UTIL NEXTG LINE, style UG_FIBER_LINE, handle 40960. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40960",
+    "layer": "CEA-UTIL NEXTG LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3105.688,
+        -3229.032
+      ],
+      [
+        3111.585,
+        -3217.942
+      ],
+      [
+        3122.244,
+        -3222.334
+      ],
+      [
+        3122.244,
+        -3222.334
+      ],
+      [
+        3198.555,
+        -3262.252
+      ],
+      [
+        3198.555,
+        -3262.252
+      ],
+      [
+        3234.883,
+        -3281.298
+      ],
+      [
+        3265.476,
+        -3297.771
+      ],
+      [
+        3289.336,
+        -3310.718
+      ],
+      [
+        3319.719,
+        -3326.53
+      ],
+      [
+        3356.267,
+        -3345.99
+      ],
+      [
+        3392.292,
+        -3364.512
+      ],
+      [
+        3429.634,
+        -3384.384
+      ],
+      [
+        3468.216,
+        -3404.624
+      ],
+      [
+        3499.416,
+        -3420.5
+      ],
+      [
+        3499.416,
+        -3420.5
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · NEXTG LINE",
+    "note": "Drawing layer CEA-UTIL NEXTG LINE, style UG_FIBER_LINE, handle 40961. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40961",
+    "layer": "CEA-UTIL NEXTG LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3502.977,
+        -3422.323
+      ],
+      [
+        3518.259,
+        -3425.857
+      ],
+      [
+        3589.409,
+        -3463.643
+      ],
+      [
+        3630.354,
+        -3485.659
+      ],
+      [
+        3668.158,
+        -3506.027
+      ],
+      [
+        3698.724,
+        -3521.884
+      ],
+      [
+        3739.947,
+        -3542.207
+      ],
+      [
+        3749.533,
+        -3534.822
+      ],
+      [
+        3782.162,
+        -3499.773
+      ],
+      [
+        3782.162,
+        -3499.773
+      ],
+      [
+        3782.162,
+        -3499.773
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Broadway · ATT TELCO LINE",
+    "note": "Drawing layer CEA-UTIL ATT TELCO LINE, style UG_TEL_LINE, handle 4097C. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "4097C",
+    "layer": "CEA-UTIL ATT TELCO LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3996.056,
+        -3657.634
+      ],
+      [
+        4255.795,
+        -3795.441
+      ],
+      [
+        4270.827,
+        -3803.033
+      ],
+      [
+        4442.202,
+        -3891.14
+      ],
+      [
+        4461.285,
+        -3901.165
+      ],
+      [
+        4492.324,
+        -3917.887
+      ],
+      [
+        4525.801,
+        -3935.363
+      ],
+      [
+        4558.333,
+        -3952.538
+      ],
+      [
+        4591.648,
+        -3971.546
+      ],
+      [
+        4604.018,
+        -3978.148
+      ],
+      [
+        4784.097,
+        -4072.82
+      ],
+      [
+        4844.044,
+        -4103.4
+      ],
+      [
+        4999.861,
+        -4184.145
+      ],
+      [
+        5038.272,
+        -4203.739
+      ],
+      [
+        5038.272,
+        -4203.739
+      ],
+      [
+        5053.792,
+        -4211.336
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Columbia St · MBTA-ELECTRIC LINE",
+    "note": "Drawing layer CEA-UTIL MBTA-ELECTRIC LINE, style UG_ELEC_LINE, handle 40D73. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "40D73",
+    "layer": "CEA-UTIL MBTA-ELECTRIC LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3991.909,
+        -3658.58
+      ],
+      [
+        3988.663,
+        -3666.383
+      ],
+      [
+        3978.167,
+        -3691.779
+      ],
+      [
+        3971.838,
+        -3706.215
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Norfolk St · NEXTG LINE",
+    "note": "Drawing layer CEA-UTIL NEXTG LINE, style UG_FIBER_LINE, handle 410D0. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "410D0",
+    "layer": "CEA-UTIL NEXTG LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3502.977,
+        -3422.323
+      ],
+      [
+        3507.665,
+        -3424.723
+      ],
+      [
+        3510.078,
+        -3430.296
+      ],
+      [
+        3512.896,
+        -3438.205
+      ],
+      [
+        3511.987,
+        -3445.362
+      ],
+      [
+        3511.987,
+        -3445.362
+      ],
+      [
+        3498.141,
+        -3470.558
+      ],
+      [
+        3467.25,
+        -3532.539
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Scouting Way · NEXTG LINE",
+    "note": "Drawing layer CEA-UTIL NEXTG LINE, style UG_FIBER_LINE, handle 413EE. Depth, current owner and use unknown.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip",
+    "sheet": "BroadwayProspectToPortlandSurveyBase2012.dwg",
+    "date": "2012 (filename)",
+    "stem": "001-0",
+    "handle": "413EE",
+    "layer": "CEA-UTIL NEXTG LINE",
+    "annotations": [],
+    "status": "historical",
+    "points": [
+      [
+        3100.098,
+        -3235.904
+      ],
+      [
+        3093.784,
+        -3249.999
+      ],
+      [
+        3066.493,
+        -3302.558
+      ]
+    ]
+  }
+]

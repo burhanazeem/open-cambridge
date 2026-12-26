@@ -7,7 +7,7 @@
     "unit": "US survey foot",
     "origin_east_north": [761000, 2963000],
     "scene_axes": ["east", "up", "south"],
-    "ground": "The walk uses a level plane. Its surface has no measured elevation."
+    "ground": "The walk rests on the optional terrain layer, or on a level plane when it is off or missing. Exports use a level plane."
   },
   "layers": {
     "lots": {
@@ -41,6 +41,17 @@
         "ENVIRONMENTAL_StreetTrees", "INFRA_StreetLights"],
       "coordinates": "Local easting and northing in tenths of a US survey foot"
     },
+    "building-notes": {
+      "kind": "observation", "status": "published", "depends": ["overlaps"],
+      "files": ["data/exterior-observations.json", "data/site-history.json", "data/assessment-notes.json",
+                "walk/tiles/facades.json", "walk/tiles/facade-evidence.json"],
+      "key": "Snapshot, footprint row, building ID and primary parcel for individually checked notes"
+    },
+    "building-review": {
+      "kind": "presentation", "status": "published", "depends": ["building-notes", "buildings", "streets"],
+      "files": ["verify/build.py", "verify/buildings.json", "verify/review.js", "verify/index.html"],
+      "scope": "Search index with review flags and links to applications. Only individually checked notes contribute citations."
+    },
     "scene-export": {
       "kind": "presentation", "status": "published", "optional": true,
       "depends": ["overlaps", "streets"],
@@ -58,17 +69,33 @@
       "kind": "scenario", "status": "published", "depends": ["streets", "counts"],
       "files": ["viewer/scenario.mjs", "walk/STREETS-PILOT.md", "streets.html"]
     },
+    "car-free-harvard-square": {
+      "kind": "scenario", "status": "probe", "optional": true, "depends": ["streets"],
+      "files": ["data/car-free-harvard-square.json", "viewer/car-free.js", "viewer/walk-car-free.js", "examples/car-free-harvard-square/README.md"],
+      "scope": "Two hypothetical closures at Harvard Square, the Brattle Street block alone and the whole Square, with modeled weekday morning peak traffic. Estimates, not counts. Paving and furniture in the street view are illustrations. Off by default and separate from the mapped streets."
+    },
+    "zoning-envelopes": {
+      "kind": "scenario", "status": "published", "depends": ["lots", "streets"],
+      "files": ["data/zoning-rules.csv", "walk/envelopes.json.gz", "envelopes.py", "viewer/envelope.mjs", "ZONING.md"],
+      "sources": ["Base zoning districts", "Zoning overlay districts", "TRANS_Centerlines"],
+      "key": "loc_id within the parcel snapshot",
+      "time": "Ordinances adopted through September 14, 2026. data/zoning-rules.csv names the ordinance and date for each district.",
+      "scope": "Estimated housing height and yards per assessing parcel. Not a zoning lot determination."
+    },
     "walk": {
-      "kind": "presentation", "status": "published", "depends": ["overlaps", "buildings", "streets"],
-      "files": ["walk.html", "viewer/walk.js", "walk/FACADES.md"]
+      "kind": "presentation", "status": "published", "depends": ["overlaps", "buildings", "streets", "building-notes"],
+      "files": ["walk.html", "viewer/walk.js", "viewer/landmark-styles.json", "walk/tiles/observations.json", "walk/FACADES.md"]
     },
     "atmosphere": {
       "kind": "presentation", "status": "published", "depends": ["walk"],
       "files": ["viewer/lighting.js", "viewer/rain.js", "viewer/surfaces.js", "viewer/grain.js", "viewer/oc-materials.js", "viewer/walk.html"]
     },
     "terrain": {
-      "kind": "geometry", "status": "planned", "optional": true, "depends": [], "files": [],
-      "vertical": "Ground surface with a source, acquisition date, units and named vertical datum"
+      "kind": "geometry", "status": "published", "optional": true, "depends": [],
+      "files": ["data/terrain.json", "layers/terrain.py", "viewer/terrain.js"],
+      "coordinates": "Grid of points every 125 US survey feet, local easting and northing",
+      "vertical": "Bare earth in NAVD88 US survey feet, stored in tenths. Lidar flown March 20 to April 24, 2021.",
+      "scope": "All of Cambridge and the ground seen past its edges. Averages about 90 ft around each point. For display, not for drainage, flood or survey work."
     },
     "central-transit": {
       "kind": "geometry", "status": "published", "optional": true, "depends": [],
@@ -102,15 +129,31 @@
     },
     "bus-routes": {
       "kind": "geometry", "status": "probe", "optional": true,
-      "depends": [], "files": ["layers/bus.py", "data/bus-routes.json", "viewer/bus.js"],
+      "depends": [], "files": ["layers/bus.py", "data/bus-routes.json"],
       "scope": "MBTA bus routes with a stop in Cambridge, by route pattern and direction: typicality, days of the week, stops in order inside the City boundary and the service shape clipped to the boundary plus 800 ft. No trips or times. Detours and rail replacement shuttles are left out.",
       "vertical": "None. A service shape is a drawing aid, not a surveyed lane."
     },
+    "storefronts": {
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": [], "files": ["layers/storefronts.py", "data/storefronts.json"],
+      "scope": "City food establishment and food truck permits issued in the 15 months before the check date, with a parcel and footprint where City records agree, and OpenStreetMap opening_hours and website where one listing clearly matches. Shops, bookstores and arts venues without a food permit come from OpenStreetMap alone and are kept apart in listings.",
+      "time": "Permit issue date, date the sources were read and, where OpenStreetMap records it, the date the hours were checked"
+    },
     "vehicle-positions": {
       "kind": "observation", "status": "probe", "optional": true,
-      "depends": [], "files": ["viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json", "viewer/walk-buses.js"],
-      "time": "Vehicle measurement time, feed generation time and retrieval time kept separately",
-      "scope": "Requested from the browser only while live trains or buses are shown. The map draws reported points; the street view lays train cars along the nearest service shape in the reported direction and draws each bus at its reported point and bearing."
+      "depends": [], "files": ["viewer/rail.js"],
+      "time": "Vehicle measurement and browser retrieval times are separate.",
+      "scope": "The browser requests live reports while the layer is active. Only the feed values are observations."
+    },
+    "vehicle-display": {
+      "kind": "presentation", "status": "probe", "optional": true,
+      "depends": ["vehicle-positions", "bus-routes", "service-shapes", "rail-depth"],
+      "files": ["viewer/bus.js", "viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json", "viewer/walk-buses.js"],
+      "scope": "Displayed positions may be adjusted to a route. Train car placement and bus lane offsets are illustrative."
+    },
+    "storefront-display": {
+      "kind": "presentation", "status": "probe", "optional": true, "depends": ["storefronts"],
+      "files": ["viewer/storefronts.js", "viewer/walk-storefronts.js"]
     },
     "vehicle-playback": {
       "kind": "presentation", "status": "planned", "optional": true,
@@ -128,7 +171,7 @@
       "kind": "geometry", "status": "probe", "optional": true,
       "depends": ["mbta-stations"],
       "files": ["layers/underground.py", "data/rail-depth.json"],
-      "vertical": "MassGIS grade per shape vertex. Track depth ESTIMATED from MBTA pathway stair counts at platforms, interpolated between stations and zero at portals. Not a survey or datum."
+      "vertical": "MassGIS grade per shape vertex. Track depth is estimated from MBTA pathway stair counts, interpolated between stations and zero at portals. Missing grades keep null depth and height."
     },
     "building-permits": {
       "kind": "observation", "status": "probe", "optional": true,
@@ -140,14 +183,14 @@
       "kind": "presentation", "status": "probe", "optional": true,
       "depends": ["building-permits", "lots"], "files": ["viewer/massing.mjs", "viewer/massing-model.mjs"],
       "scope": "See-through blocks sized from the height, stories and floor area on permits issued since 2026. Centered on the lot because permits give no position. Not a design, a setback study or a record of what was built.",
-      "vertical": "Permit height drawn from the walk's flat ground"
+      "vertical": "Permit height drawn from the average ground around the block on the walk's terrain"
     },
     "approved-buildings": {
       "kind": "presentation", "status": "probe", "optional": true,
-      "depends": ["building-permits"], "files": ["data/permit-models/1356042.json", "data/permit-models/1362396.json", "data/permit-models/1388909.json", "data/permit-models/1399810.json", "data/permit-models/1402990.json", "data/permit-models/1405905.json", "data/permit-models/1406551.json", "data/permit-models/1407423.json", "data/permit-models/1409168.json", "data/permit-models/1412115.json", "data/permit-models/1412575.json", "data/permit-models/1412594.json", "data/permit-models/1412829.json", "data/permit-models/1413466.json", "data/permit-models/1413713.json", "data/permit-models/1414031.json", "data/permit-models/1414966.json", "data/permit-models/1415405.json", "data/permit-models/1416292.json", "data/permit-models/1418296.json", "data/permit-models/1419135.json", "data/permit-models/1422531.json", "data/permit-models/1423522.json", "data/permit-models/1423524.json", "data/permit-models/1423598.json", "data/permit-models/1424181.json", "data/permit-models/1424863.json", "data/permit-models/1429294.json", "data/permit-models/1431854.json", "data/permit-models/1433089.json", "data/permit-models/1434327.json", "data/permit-models/1436326.json", "data/permit-models/1437801.json", "data/permit-models/1437899.json", "data/permit-models/1438023.json", "data/permit-models/1439901.json", "data/permit-models/1440191.json", "data/permit-models/1440687.json", "data/permit-models/1441890.json", "data/permit-models/1441923.json", "data/permit-models/1442131.json", "data/permit-models/1443140.json", "data/permit-models/1444374.json", "data/permit-models/1446064.json", "data/permit-models/1446460.json", "data/permit-models/1446464.json", "data/permit-models/1450428.json", "data/permit-models/1453043.json", "data/permit-models/1453594.json", "data/permit-models/1469041.json", "data/permit-models/1475689.json", "data/permit-models/1480638.json", "data/permit-models/1488161.json", "viewer/permit-shape.mjs", "viewer/permit-model.mjs", "viewer/permit-pictures.mjs", "permit_pictures.py", "walk/permit-pictures/index.json"],
+      "depends": ["building-permits"], "files": ["data/permit-models/1356042.json", "data/permit-models/1362396.json", "data/permit-models/1388909.json", "data/permit-models/1399810.json", "data/permit-models/1402990.json", "data/permit-models/1405905.json", "data/permit-models/1406551.json", "data/permit-models/1407423.json", "data/permit-models/1409168.json", "data/permit-models/1412115.json", "data/permit-models/1412575.json", "data/permit-models/1412594.json", "data/permit-models/1412829.json", "data/permit-models/1413466.json", "data/permit-models/1413713.json", "data/permit-models/1414031.json", "data/permit-models/1414966.json", "data/permit-models/1415405.json", "data/permit-models/1416292.json", "data/permit-models/1418296.json", "data/permit-models/1419135.json", "data/permit-models/1422531.json", "data/permit-models/1423522.json", "data/permit-models/1423524.json", "data/permit-models/1423598.json", "data/permit-models/1424181.json", "data/permit-models/1424863.json", "data/permit-models/1429294.json", "data/permit-models/1431854.json", "data/permit-models/1433089.json", "data/permit-models/1434327.json", "data/permit-models/1436326.json", "data/permit-models/1437801.json", "data/permit-models/1437899.json", "data/permit-models/1438023.json", "data/permit-models/1439901.json", "data/permit-models/1440191.json", "data/permit-models/1440687.json", "data/permit-models/1441890.json", "data/permit-models/1441923.json", "data/permit-models/1442131.json", "data/permit-models/1443140.json", "data/permit-models/1444374.json", "data/permit-models/1446064.json", "data/permit-models/1446460.json", "data/permit-models/1446464.json", "data/permit-models/1450428.json", "data/permit-models/1453043.json", "data/permit-models/1453594.json", "data/permit-models/1469041.json", "data/permit-models/1475689.json", "data/permit-models/1480638.json", "data/permit-models/1488161.json", "viewer/permit-shape.mjs", "viewer/permit-model.mjs", "viewer/permit-ground.mjs", "viewer/permit-pictures.mjs", "permit_pictures.py", "walk/permit-pictures/index.json"],
       "time": "Drawing date and permit issue date kept separately",
       "scope": "Approved designs measured from permit drawings. One file can cover several permits on a lot. Shown in place of today's buildings only on request. Never a record of what was built.",
-      "vertical": "Heights on the drawing's City of Cambridge datum, drawn above its average grade on the walk's flat ground"
+      "vertical": "Heights on the drawing's City of Cambridge datum, drawn above its average grade, which sits at the average ground around the building on the walk's terrain"
     }
   }
 }

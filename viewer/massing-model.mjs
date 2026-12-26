@@ -1,14 +1,15 @@
 // Draw a permit's simple massing as a see-through block with a line at each floor.
 import * as T from "three";
 import earcut from "earcut";
+import { groundSite } from "./permit-ground.mjs";
 
-export function massingModel(shape, lot) {
-  const { ring, height, storyHeight } = shape, group = new T.Group(), xyz = [], lines = [];
+export function massingModel(shape, lot, terrain) {
+  const { ring, height, storyHeight } = shape, { base, bottom } = groundSite([ring], terrain), group = new T.Group(), xyz = [], lines = [];
   const at = ([x, y], z) => [x, z, -y];
   ring.forEach((a, i) => {
     const b = ring[(i + 1) % ring.length];
-    xyz.push(...at(a, 0), ...at(b, 0), ...at(b, height), ...at(a, 0), ...at(b, height), ...at(a, height));
-    lines.push(...at(a, 0), ...at(a, height));
+    xyz.push(...at(a, bottom), ...at(b, bottom), ...at(b, height), ...at(a, bottom), ...at(b, height), ...at(a, height));
+    lines.push(...at(a, bottom), ...at(a, height));
     for (let z = storyHeight; z < height - 1; z += storyHeight) lines.push(...at(a, z), ...at(b, z));
     lines.push(...at(a, height), ...at(b, height));
   });
@@ -26,5 +27,6 @@ export function massingModel(shape, lot) {
   const edges = new T.LineSegments(wires, new T.LineBasicMaterial({ color: "#1f4e86" }));
   edges.renderOrder = 3;
   group.add(block, edges);
+  group.position.y = base;
   return group;
 }

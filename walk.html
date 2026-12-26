@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
+    <script defer src="walk/app.js?v=74de22e4c7" fetchpriority="high"></script>
+    <!-- Start the four readCity requests while the viewer downloads. -->
+    <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
+    <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
+    <link rel="preload" as="fetch" crossorigin href="walk/porches.json.gz" />
+    <link rel="preload" as="fetch" crossorigin href="walk/ancillaries.json.gz" />
     <style>
       * {
         box-sizing: border-box;
@@ -191,42 +197,69 @@
       }
       #lightPicker {
         position: relative;
-        color: var(--ink);
-        height: 42px;
-        padding: 0;
-        border-radius: 21px;
-      }
-      #lightPicker svg {
-        width: 20px;
-        height: 20px;
-        position: absolute;
-        left: 11px;
-        pointer-events: none;
       }
       #light {
-        cursor: pointer;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        font-weight: 600;
-        padding: 0 8px 0 36px;
-        height: 100%;
-        border: none;
-        border-radius: inherit;
+        justify-content: flex-start;
+        gap: 8px;
+        height: 50px;
+        padding: 0 15px 0 11px;
+        border-radius: 14px;
+        background: var(--paper);
+        box-shadow: var(--shade);
       }
-      #light:focus-visible {
-        outline: 3px solid #176e7b;
+      #light svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
       }
-      @media (max-width: 1080px) {
-        #light {
-          width: 42px;
-          appearance: none;
-          padding: 0;
-          color: transparent;
-        }
-        #light option {
-          color: var(--ink);
-        }
+      #lightMenu {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 8px);
+        z-index: 9;
+        display: grid;
+        gap: 0;
+        width: 212px;
+        padding: 8px;
+        max-height: calc(100dvh - 94px);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      #lightMenu button {
+        justify-content: flex-start;
+        gap: 11px;
+        width: 100%;
+        padding: 12px;
+      }
+      #lightMenu button:focus-visible {
+        outline-offset: -3px;
+      }
+      #lightMenu [aria-selected="true"] {
+        background: #b4d3c8;
+      }
+      #lightMenu [aria-selected="true"]:after {
+        content: "✓";
+        margin-left: auto;
+        color: var(--pine);
+      }
+      #lightMenu hr {
+        width: calc(100% - 8px);
+        margin: 5px 4px;
+        border: 0;
+        border-top: 1px solid var(--edge);
+      }
+      /* A small sample of each sky, from the colors in lighting.js. */
+      #lightMenu i {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(var(--high) 20%, var(--low) 85%);
+        box-shadow: inset 0 0 0 1px #26375233;
+      }
+      #lightMenu [data-value="live"] i {
+        background: radial-gradient(circle, var(--pine) 0 2.5px, transparent 3px);
+        box-shadow: inset 0 0 0 1.5px var(--pine);
       }
       #detail {
         position: fixed;
@@ -293,6 +326,46 @@
       #permits section a { display: inline; padding: 0; color: var(--pine); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
       /* With a building in place, the card shrinks to its switch. The details bring everything back. */
       #detail.compact #parcel > :not(h2, #permits) { display: none; }
+      #estimateNote {
+        position: fixed;
+        z-index: 1;
+        top: 84px;
+        left: 346px;
+        right: 18px;
+        margin: 0 auto;
+        max-width: 390px;
+        padding: 8px 13px;
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 12px;
+        box-shadow: var(--shade);
+        text-align: center;
+        font-size: 13px;
+        text-wrap: balance;
+        pointer-events: none;
+      }
+      #envelope { margin: 10px 0 14px; overflow-wrap: anywhere; }
+      #envelope .pine { width: 100%; white-space: normal; }
+      #envelope p { font-size: 13px; line-height: 1.42; margin: 7px 0 0; }
+      #envelope small { display: block; margin-top: 8px; }
+      #envelope small a { display: inline; padding: 0; color: var(--pine); font-size: 12px; white-space: normal; text-decoration: underline; text-underline-offset: 2px; }
+      .lotTools { display: flex; flex-wrap: wrap; gap: 0 12px; margin-top: 4px; }
+      .lotTools a { font-size: 13px; padding: 6px 0; color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
+      #envelope details, .extraHeight { display:block; margin:8px 0; padding:8px; border-radius:8px; background:#eef3ed; font-size:13px; }
+      #siteChecks a, #envelope .scenario a { display:block; margin-top:6px; font-size:13px; color:var(--pine); text-decoration:underline; }
+      #envelope summary { font-weight:600; cursor:pointer; height:auto; padding:6px; border-radius:6px; box-shadow:none; }
+      #envelope .scenarioRow { display:grid; grid-template-columns:103px 1fr 48px; gap:5px; align-items:center; margin-top:8px; font-size:12px; }
+      .scenarioRow i { display:block; height:9px; border-radius:4px; }
+      #envelope .proposal { display:grid; align-items:end; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0; }
+      #envelope .proposal input { display:block; width:100%; scroll-margin-bottom:5em; min-width:0; padding:5px; font-size:16px; }
+      #envelope .proposal label { min-width:0; }
+      #envelope .scenario output { display:block; line-height:1.4; }
+      #envelope .extraHeight input { width:auto; vertical-align:middle; accent-color:var(--pine); }
+      .envelopeModes { display: flex; align-items: center; border: 1px solid var(--edge); border-radius: 11px; }
+      .envelopeModes button { flex: auto; padding: 10px 5px; font-size: 13px; white-space: normal; }
+      .envelopeModes span { padding-left: 10px; font-size: 13px; }
+      .envelopeKey i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; background: #2a8a98; }
+      .envelopeKey #conditionalKey i { margin-left: 9px; background: #f0a63c; }
       button.addressLink, button.addressLink:hover { all: unset; cursor: pointer; font-size: 12px; opacity: .75; text-decoration: underline dotted; text-underline-offset: 3px; }
       button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
       #addressTip { position: fixed; inset: auto; margin: 0; padding: 8px 11px; border: 0; border-radius: 8px; background: #263752; color: white; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; box-shadow: 0 4px 16px #0004; }
@@ -353,6 +426,7 @@
         height: 155px;
         cursor: crosshair;
         overflow: hidden;
+        z-index: 3;
       }
       #mini {
         width: 100%;
@@ -369,6 +443,7 @@
         display: grid;
         justify-items: center;
         gap: 9px;
+        z-index: 4;
       }
       #nav .card {
         justify-content: center;
@@ -392,6 +467,24 @@
       #nav #walk.on {
         background: #b4d3c8;
       }
+      #nav #bike {
+        border-radius: 11px;
+        min-width: 82px;
+        font-size: 15px;
+        padding: 10px 13px;
+        color: var(--ink);
+        background: #e9f1ea;
+      }
+      #nav #bike:hover {
+        background: #d2e4dc;
+      }
+      #nav #bike.on {
+        background: var(--pine);
+        color: white;
+      }
+      #nav #bike.on:hover {
+        background: var(--ink);
+      }
       #nav #faster {
         padding: 10px;
         min-width: 100px;
@@ -400,6 +493,90 @@
         background: #dfe9db;
       }
       #nav #faster:hover { background: #b4d3c8; }
+      #nav :is(#pedal,#brake) { display:none }
+      @media (any-pointer:coarse), (max-width:790px) {
+        #nav:has(#bikeSpeed:not([hidden])) :is(#prev,#next,#reverse,#center) { display:none }
+        #nav:has(#bikeSpeed:not([hidden])) :is(#pedal,#brake) {
+          display:inline-flex;min-height:44px;min-width:55px;padding:8px;font-size:14px;
+          background:#f3dcd2;color:#762f1f;-webkit-touch-callout:none
+        }
+        #nav:has(#bikeSpeed:not([hidden])) #pedal { background:var(--pine); color:white }
+        #nav :is(#pedal,#brake):active { filter:brightness(.82) }
+      }
+      @media (max-width:370px) {
+        #nav:has(#bikeSpeed:not([hidden])) #bike svg { display:none }
+        #nav:has(#bikeSpeed:not([hidden])) :is(#walk,#bike) { min-width:0; padding-inline:6px }
+      }
+      #bikeSpeed {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 74px;
+        padding: 10px 11px;
+        border-radius: 10px;
+        background: #dfe9db;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      #bikeRig {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        width: min(840px, 94vw);
+        transform: translate3d(-50%, 0, 0);
+        transform-origin: 50% 100%;
+        pointer-events: none;
+        z-index: 2;
+        will-change: transform;
+      }
+      #bikeRig svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        filter: drop-shadow(0 3px 6px #0a232830);
+      }
+      #bikeBell {
+        pointer-events: auto;
+        cursor: pointer;
+        outline: none;
+      }
+      #bikeBell:hover .bellDome {
+        fill: #fae0a5;
+      }
+      #bikeBell:focus-visible .bellDome {
+        stroke: var(--pine);
+        stroke-width: 3;
+      }
+      #bikeBellStriker {
+        transform-box: fill-box;
+        transform-origin: 90% 40%;
+      }
+      #bikeBell.ringing #bikeBellStriker {
+        animation: bikeStriker 0.36s ease-out;
+      }
+      #bikeBellWaves {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: 50% 100%;
+      }
+      #bikeBell.ringing #bikeBellWaves {
+        animation: bikeChime 0.46s ease-out;
+      }
+      @keyframes bikeStriker {
+        0%, 100% { transform: rotate(0deg); }
+        25% { transform: rotate(-22deg); }
+        52% { transform: rotate(4deg); }
+        76% { transform: rotate(-16deg); }
+      }
+      @keyframes bikeChime {
+        0% { opacity: 0; transform: scale(0.84) translateY(3px); }
+        24% { opacity: 0.95; transform: scale(1) translateY(0); }
+        100% { opacity: 0; transform: scale(1.16) translateY(-5px); }
+      }
       #junction {
         position: fixed;
         bottom: 37px;
@@ -409,6 +586,7 @@
         align-items: end;
         gap: 7px;
         max-width: min(255px, 30vw);
+        z-index: 3;
       }
       #nextTurn {
         color: var(--paper);
@@ -612,6 +790,20 @@
           font-size: 13px;
           padding: 10px 7px;
         }
+        #nav #bike {
+          min-width: 68px;
+          font-size: 13px;
+          padding: 9px 9px;
+          gap: 4px;
+        }
+        #bikeSpeed {
+          min-width: 64px;
+          font-size: 13px;
+          padding: 9px 8px;
+        }
+        #bikeRig {
+          width: min(680px, 108vw);
+        }
         #nav #walk {
           padding: 9px 14px;
           font-size: 14px;
@@ -621,7 +813,21 @@
           border-radius: 13px;
         }
       }
+      /* Ride above the toolbar where it would otherwise hide the front wheel. */
+      @media (max-width: 500px) {
+        #bikeRig { width: 135vw; bottom: 32px; }
+        /* Inboard of the junction card, so the bell stays in reach of a thumb. */
+        #bikeBell { transform: translateX(-70px); }
+        body:has(#bikeRig:not([hidden])) #junction > .card:last-child {
+          display: flex;
+          flex-direction: column;
+        }
+      }
+      @media (max-height: 530px) {
+        #bikeRig { width: min(520px, 70vw); bottom: 22px; }
+      }
       @media (max-width: 370px) {
+        #bikeBell { transform: translateX(-118px); }
         #nav button { min-width: 31px; padding-inline: 4px; }
         #nav #walk { min-width: 76px; padding-inline: 7px; }
         #nav #faster { min-width: 80px; font-size: 12px; padding-inline: 5px; }
@@ -684,20 +890,22 @@
       #level {position:static;transform:none;margin-left:auto}
       #toolbar {margin-left:0}
       [data-place] #toolbar {margin-left:auto}
-      #lightPicker {height:50px;border-radius:14px}
-      #lightPicker:after,summary:after {
+      #light:after,summary:after {
         content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;
         transform:translateY(-2px) rotate(45deg);pointer-events:none
       }
-      #lightPicker:after {position:absolute;right:15px}
-      #light {appearance:none;color:var(--ink);width:151px;padding:0 26px 0 38px}
+      #light {width:151px}
+      #light:after {flex:none;margin-left:auto}
       details {position:relative}
       summary {cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
         background:var(--paper);box-shadow:var(--shade);list-style:none;
         font-weight:600;padding:0 16px;border-radius:14px;height:50px}
       summary::-webkit-details-marker {display:none}
       summary:focus-visible {outline:3px solid var(--warm)}
-      details[open] summary:after {transform:translateY(2px) rotate(225deg)}
+      details[open] summary:after,#light[aria-expanded=true]:after {transform:translateY(2px) rotate(225deg)}
+      #light:focus-visible {outline:3px solid var(--warm)}
+      #light:hover {background:var(--pine);color:white}
+      #light[aria-expanded=true] {background:var(--ink);color:var(--paper)}
       #views summary,details[open] summary {background:var(--ink);color:var(--paper)}
       #views summary:hover,summary:hover {background:var(--pine);color:white}
       #destinations,#placeOptions {position:absolute;top:calc(100% + 8px);display:grid;gap:0;
@@ -707,6 +915,8 @@
       #places button[aria-pressed=true] {background:#b4d3c8}
       #places button[aria-pressed=true]:after {content:"✓"}
       #destinations a {color:var(--pine);white-space:normal}
+      #avenueStops {width:100%;min-width:0;font:inherit;font-size:14px;color:var(--pine);
+        border:1px solid var(--edge);border-radius:9px;background:var(--paper);padding:10px;margin:0 0 6px}
       #trafficGame {margin-top:6px;border-top:1px solid var(--edge);border-radius:0 0 9px 9px}
       #placeOptions {right:0;padding:16px}
       #placeOptions,#citySettings,#sceneSettings {gap:13px}
@@ -716,13 +926,30 @@
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
+      #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
+      #squareBar[hidden] {display:none}
+      #squareBar button[aria-pressed="true"] {background:var(--pine);color:#fff}
+      #squareBar small {font-size:13px;padding:2px 10px 5px;line-height:1.35;flex-basis:100%;text-align:center}
+      #squareBar small a {display:inline;padding:0;font-size:inherit;text-decoration:underline}
       #localName,#vicinity {padding:0 12px;font-weight:600}
       #openSpot {background:var(--warm)}
-      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings),
+      #riverControls {display:flex;gap:5px;align-items:center;padding:0 4px}
+      #riverControls select {font:inherit;font-weight:600;color:var(--ink);background:transparent;
+        border:none;padding:8px 2px;cursor:pointer;max-width:125px}
+      #riverControls a {font-size:13px;padding:7px;color:var(--pine)}
+      #riverCompare {background:var(--warm)}
+      #riverControls button {font-size:14px;padding:10px}
+      @media(max-width:660px){#riverControls select,#riverControls button{font-size:12px}
+        #riverControls {gap:2px} #riverControls a{font-size:12px;padding:6px}}
+      #course {margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#10292c}
+      #course iframe {display:block;width:100%;height:100%;border:0}
+      #course > button {position:absolute;top:max(16px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));border-radius:24px;padding:12px 18px;background:#fffdf4;color:#10292c}
+      #course::backdrop {background:#10292c}
+      [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig),
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
       body:has(#results:not(:empty)) :is(#placeBar,#localBar),
-      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar) {display:none}
+      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar,#squareBar,#bikeRig) {display:none}
       #notice {top:auto;bottom:155px;pointer-events:none}
       #nav,#junction,#map {bottom:20px}
       @media(min-width:1200px){
@@ -733,9 +960,7 @@
         #toolbar {gap:6px}
         #searchbox {width:clamp(190px,22vw,245px)}
         header button,#style button,#level button,summary {font-size:13px;padding-inline:9px}
-        #light {width:139px;padding-left:32px;font-size:13px}
-        #lightPicker svg {left:8px}
-        #lightPicker:after {right:11px}
+        #light {width:139px;padding:0 11px 0 8px;font-size:13px}
       }
       @media(min-width:791px) and (max-width:1000px){
         #style {position:absolute;right:0;top:60px}
@@ -753,9 +978,9 @@
         #destinations,#placeOptions,#results {position:fixed;top:61px;right:10px;left:auto;z-index:9;max-height:calc(100dvh - 80px)}
         #results {left:10px;max-height:55dvh}
         #level {order:3;margin-left:0}
-        #lightPicker {order:4;height:42px}
-        #light {font-size:13px;width:147px;padding-left:34px}
-        #lightPicker svg {left:9px}
+        #lightPicker {order:4}
+        #light {height:42px;width:147px;padding:0 13px 0 9px;font-size:13px}
+        #lightMenu {left:auto;right:0;max-height:calc(100dvh - 122px)}
         #style {background:#dfe9db;box-shadow:none}
         #style button {flex:1}
         #placeBar {top:113px}
@@ -765,7 +990,23 @@
         #map,#junction {bottom:83px}
         #nav {bottom:14px}
         #notice {bottom:200px}
+        #squareBar {bottom:auto;top:164px}
         #detail {max-height:calc(100dvh - 202px)}
+        #estimateNote {top:111px;left:10px;right:10px;padding:6px 9px;font-size:12px}
+        #detail:has(.envelopeModes) {top:auto;bottom:calc(76px + env(safe-area-inset-bottom));max-height:34dvh;padding:9px 14px;width:calc(100% - 20px)}
+        #detail:has(.envelopeModes) h2 {font-size:24px;margin:3px 0 6px}
+        body:has(#detail:not([hidden]) .envelopeModes) :is(#junction,#map) {display:none}
+      }
+      @media(min-width:791px) and (max-width:1000px) {
+        #estimateNote {right:220px;left:330px}
+      }
+      @media(max-height:530px) and (min-width:600px) {
+        #detail:has(.envelopeModes) {top:112px;bottom:auto;max-height:calc(100dvh - 185px);width:265px}
+        #estimateNote {left:287px;top:112px}
+        body:has(#detail:not([hidden]) .envelopeModes) #map {display:none}
+      }
+      @media(max-width:350px) {
+        body:has(#detail:not([hidden]) .envelopeModes) #nav #faster {display:none}
       }
       @media(max-width:390px){
         #views summary svg {display:none}
@@ -773,7 +1014,9 @@
         #light {width:147px}
         #nav button {min-width:30px;padding-inline:5px}
         #nav #walk {min-width:72px;padding-inline:7px}
+        #nav #bike {min-width:58px;padding-inline:6px;font-size:12px}
         #nav #faster {min-width:74px;padding-inline:5px}
+        #bikeSpeed {min-width:56px;padding-inline:6px;font-size:12px}
         #junction button,#photos {padding-inline:6px}
       }
       @media(max-width:350px){
@@ -787,7 +1030,37 @@
         #views summary svg{display:block;width:14px}
       }
       #scene.film { filter: url("#filmCurve"); }
+      #lightPicker[data-value=live] #light {width:177px}
+      #liveWeather {
+        position:absolute;
+        right:0;
+        top:calc(100% + 8px);
+        max-width:100%;
+        border-radius:12px;
+        padding:6px 11px;
+        font-size:12px;
+        color:var(--ink);
+        background:var(--paper);
+        box-shadow:var(--shade);
+        text-align:center;
+        text-wrap:balance;
+      }
+      #liveWeather strong {color:var(--pine)}
+      header:has(details[open],#light[aria-expanded=true],#results:not(:empty)) #liveWeather {display:none}
+      @media (max-height:530px) {
+        body:has(#turns:not([hidden]),#turnPlan:not([hidden])) #liveWeather {display:none}
+        #lightMenu button {padding-block:9px}
+      }
+      @media(max-width:1120px){
+        #lightPicker[data-value=live] #light {width:161px}
+      }
+      @media(min-width:791px) and (max-width:1000px){
+        #liveWeather {top:118px}
+      }
       @media(max-width:790px){
+        #liveWeather {font-size:11.5px}
+        body:has(#liveWeather:not([hidden])) #placeBar {top:158px}
+        body:has(#detail:not([hidden])) #liveWeather {display:none}
         header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
         #searchbox,[data-place] #searchbox {width:100%;grid-column:1;grid-row:1}
         #views {grid-column:2;grid-row:1}
@@ -808,7 +1081,140 @@
           #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
       #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
       #trainTip p {margin:3px 0 0;color:#4d5a5b}
+      .storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
+      .storeIcon{flex:none;display:block}
+      #detail .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+      .storeStatus:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#c9b48c}
+      .storeStatus.open{color:#176e7b}
+      .storeStatus.open:before{background:#176e7b}
+      .storeStatus.closed:before{background:#8a8f9e}
+      #detail .storeToday{margin:7px 0 0;font-size:14px;color:#263752}
+      .storeToday b{font-weight:600}
+      #detail .storeAddress{margin:3px 0 0;font-size:14px;color:#263752}
+      #detail .storeQuiet{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:#526763}
+      .storePills,.storeOthers{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+      .storePills:empty,.storeOthers:empty{display:none}
+      #detail .storePills a{padding:7px 14px;border:0;border-radius:99px;background:#f3e6c9;color:#263752;font-size:13px;font-weight:600;line-height:1.3;text-decoration:none}
+      #detail .storePills a:hover{background:#ecdab3}
+      .storeOthers .storeQuiet{width:100%}
+      #detail .storeOthers button{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;padding:4px 6px;margin:0 -6px;border:0;border-radius:8px;background:none;font-size:13.5px;font-weight:600;text-align:left;white-space:normal;overflow-wrap:anywhere}
+      #detail .storeOthers button:hover{background:#f3e6c9}
+      #detail .storeOthers{gap:3px}
+      .storeMore{margin-top:14px;border-top:1px solid #26375222}
+      .storeMore+.storeMore{margin-top:0}
+      #detail .storeMore summary{display:flex;align-items:center;justify-content:space-between;height:auto;padding:12px 3px 8px 0;border-radius:4px;background:none;box-shadow:none;color:#263752;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+      .storeMore summary::-webkit-details-marker{display:none}
+      #detail .storeMore summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+      #detail .storeMore[open] summary:after{transform:translateY(2px) rotate(225deg)}
+      #detail .storeMore .storeOthers{margin:0 0 8px}
+      #detail .storeMore h3{margin:16px 0 5px;font:600 13px/1.3 Instrument,Arial,sans-serif;color:#263752}
+      #detail .storeMore ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+      #detail .storeMore dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px}
+      #detail .storeMore dt{color:#526763}
+      #detail .storeMore dd{margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere}
+      #detail .storeWeek .today{font-weight:700;color:#263752}
+      .storeLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 0}
+      #detail .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
+      #detail .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 </style>
+    <style>
+      #underStreet {background:var(--pine);color:white}
+      #underStreet[aria-pressed=true] {background:var(--ink)}
+      :is(#utilityPanel,#networkPanel),:is(#pipeRecord,#networkRecord){position:fixed;z-index:3;color:#ebf3f6;background:#102633f5;
+        border:1px solid #d4eeee33;box-shadow:0 7px 25px #071d3133;border-radius:15px;
+        font:500 14px/1.32 Instrument,system-ui,sans-serif;width:256px;padding:12px 13px;left:20px;top:86px;
+        max-height:calc(100dvh - 170px);overflow:auto;overscroll-behavior:contain}
+      :is(#utilityPanel,#networkPanel) button,:is(#pipeRecord,#networkRecord) button{border-radius:7px;font:600 13px/1.2 Instrument,system-ui,sans-serif;padding:7px 6px}
+      .cutHeading,.cutSlider{display:flex;align-items:center;justify-content:space-between}
+      :is(#utilityPanel,#networkPanel) :is(#cutFold,#networkFold) {padding:1px;font:600 23px/1.1 Barlow,sans-serif}
+      :is(#cutFold,#networkFold):after {display:inline-block;content:"";border:solid #a9c3cf;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);
+        width:6px;height:6px;position:relative;bottom:2px;margin-left:3px}
+      :is(#cutFold,#networkFold)[aria-expanded=true]:after{transform:rotate(225deg);bottom:-2px}
+      :is(#utilityPanel,#networkPanel) :is(#cutClose,#networkClose),:is(#pipeRecord,#networkRecord) :is(#pipeClose,#networkDismiss){padding:2px 6px;color:#cbdde3;font-size:20px}
+      :is(#utilityPanel,#networkPanel) button:hover,:is(#pipeRecord,#networkRecord) button:hover{background:#365564}
+      :is(#cutTabs,#networkTabs,#networkScope){display:grid;grid-template-columns:1fr 1fr 1.4fr;border-radius:9px;background:#061c28;padding:3px;margin-top:10px}
+      :is(#cutTabs,#networkTabs,#networkScope) button[aria-pressed=true]{background:#ebf4ed;color:#13343c}
+      :is(#lineButtons,#networkFilters) {display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:9px 0}
+      :is(#lineButtons,#networkFilters) button {justify-content:flex-start;background:#29424e;color:#fff;border:1px solid #ffffff0f}
+      :is(#utilityPanel,#networkPanel) #showNetworks{font-size:12px;color:#bce6e1;margin-left:auto;margin-right:5px}
+      :is(#lineButtons,#networkFilters) [data-line]:last-child:nth-child(odd){grid-column:1/-1}
+      :is(#lineButtons,#networkFilters) button{gap:5px;white-space:nowrap}
+      :is(#utilityPanel,#networkPanel) :is(#lineButtons,#networkFilters) button:hover{background:#385a68}
+      @media(max-height:690px){body[data-subsurface=underground]:has(:is(#cutFold,#networkFold)[aria-expanded=true]) #map{display:none}}
+      @media(max-height:770px){body[data-subsurface=below]:has(:is(#cutFold,#networkFold)[aria-expanded=true]) #map{display:none}}
+      :is(#lineButtons,#networkFilters) button:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hue)}
+      :is(#lineButtons,#networkFilters) button[aria-pressed=false]{background:transparent;color:#a8bcc3;text-decoration:line-through}
+      :is(#lineButtons,#networkFilters) button[aria-pressed=false]:before{background:transparent;box-shadow:inset 0 0 0 1px var(--hue)}
+      .cutSlider{flex-wrap:wrap;font-size:13px;gap:3px;margin-top:7px}
+      .cutSlider input{width:100%;margin:2px 0;accent-color:#77dccb;cursor:pointer}
+      .cutSlider output{color:#bce6e1;font-variant-numeric:tabular-nums}
+      :is(#utilityPanel,#networkPanel) p,:is(#pipeRecord,#networkRecord) p {color:#c5d4da;margin:10px 0 0;font-size:12.5px}
+      :is(#pipeRecord,#networkRecord){top:auto;bottom:86px;left:auto;right:20px;width:min(324px,93vw);border-top:3px solid var(--hue)}
+      :is(#pipeRecord,#networkRecord) button{float:right}
+      :is(#pipeRecord,#networkRecord) strong {display:block;color:var(--hue);font-size:16px;margin:3px 0}
+      :is(#pipeRecord,#networkRecord) a{color:#f6ebc7;font-size:13px;padding:10px 0 0;white-space:normal;text-decoration:underline}
+      :is(#pipeRecord,#networkRecord) a+a{margin-left:8px}
+      #stationLabels span {position:fixed;transform:translate(-50%,-50%);color:#ecf8f7;font-size:13px;
+        text-shadow:0 1px 5px #06111b,0 0 7px #06111b;pointer-events:none;font-weight:600}
+      .strolling :is(#utilityPanel,#networkPanel){top:16px}
+      body[data-subsurface=block] #stationLabels span{border-radius:4px;padding:2px 5px;background:#0f2635da}
+      body[data-subsurface=block] :is(#mini,#map,#junction),body:has(#detail:not([hidden])) :is(#pipeRecord,#networkRecord),
+      body:has(#views[open],#placeSettings[open],#light[aria-expanded=true],#results:not(:empty),#turns:not([hidden])) :is(#utilityPanel,#networkPanel,#pipeRecord,#networkRecord){display:none}
+      @media(max-width:1040px){
+        :is(#utilityPanel,#networkPanel){top:145px;left:12px}
+        :is(#pipeRecord,#networkRecord){bottom:129px;right:11px}
+      }
+      @media(max-width:760px){
+        #riverControls {max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+        #riverControls button,#riverControls a {padding:9px 5px;font-size:11.5px}
+        #riverControls select {max-width:94px;font-size:12px}
+        :is(#utilityPanel,#networkPanel){top:164px;padding:8px 10px;max-height:calc(100dvh - 298px);width:232px;left:10px}
+        :is(#utilityPanel,#networkPanel) :is(#cutFold,#networkFold){font-size:19px}
+        :is(#cutTabs,#networkTabs,#networkScope){margin-top:5px}
+        :is(#utilityPanel,#networkPanel) button {padding:6px 5px;font-size:12px}
+        :is(#lineButtons,#networkFilters) {margin:8px 0;gap:5px}
+        :is(#utilityPanel,#networkPanel) p{margin-top:5px;font-size:11.5px}
+        :is(#pipeRecord,#networkRecord) {right:10px;max-height:35dvh;bottom:126px}
+        body:has(:is(#pipeRecord,#networkRecord):not([hidden])) :is(#utilityFields,#networkFields){display:none}
+        body:has(#liveWeather:not([hidden])) :is(#utilityPanel,#networkPanel){top:207px}
+        #stationLabels span {font-size:11px}
+      }
+      @media(max-height:590px){:is(#utilityPanel,#networkPanel){top:79px;max-height:calc(100dvh - 146px)}:is(#pipeRecord,#networkRecord){bottom:65px;max-height:55dvh}}
+      @media(max-width:365px){#riverControls a{display:none}}
+      #quickRace {display:inline-flex;align-items:center;gap:6px;padding:10px 13px;background:var(--warm);color:var(--ink);
+        border-radius:10px;text-decoration:none;box-shadow:var(--shade);font-weight:700;pointer-events:auto}
+      #quickRace:hover { background:var(--paper) }
+      @media(max-width:1210px){#quickRace {display:none}}
+          #networkPanel a,#networkRecord a{display:block;margin-top:9px;color:#a8e8df;font-size:13px}
+      #networkPanel #networkTabs{grid-template-columns:1fr 1fr 1fr}
+      #networkPanel #networkFilters button{white-space:normal}
+      #networkPanel #networkScope{grid-template-columns:1fr 1fr .55fr}
+      #networkPanel #networkScope button{font-size:12px}
+      #networkPanel #networkLegend{color:#ffe1a7;font:12px/1.35 Instrument,system-ui,sans-serif;margin:6px 0}
+      #networkPanel #networkLegend label{display:flex;gap:6px;align-items:center;color:white;font-weight:600;margin:8px 0;cursor:pointer}
+      #networkSubset{width:100%;display:grid;grid-template-columns:1fr 1.3fr 1fr;margin:4px 0;background:#061c28;border-radius:9px;padding:3px}
+      #networkPanel #networkSubset button{font-size:12px}
+      #networkSubset button[aria-pressed=true]{background:#ebf4ed;color:#13343c}
+      #networkPanel #networkFields .aerial{display:flex;align-items:center;gap:6px;color:#edf6f6;font-size:13px;margin-top:9px;cursor:pointer}
+      #networkPanel #wireStatus{font-size:12px;margin:3px 0 0 21px}
+      #networkPanel #networkLegend [hidden]{display:none}
+      #networkPanel :is(#networkInferred,#networkWire){width:15px;height:15px;margin:0;accent-color:#a8e8df}
+      @media(max-height:810px),(max-width:760px){
+        #networkPanel #networkFields p{font-size:11.5px;margin-top:5px;line-height:1.25}
+        #networkPanel #networkFields .aerial,#networkPanel #networkStatus{margin-top:5px}
+        #networkPanel #networkLegend label,#networkPanel #networkFilters{margin:5px 0}
+        #networkPanel :is(#networkTabs,#networkScope){margin-top:5px}
+        #networkPanel :is(#networkTabs,#networkScope,#networkFilters,#networkSubset) button{padding:5px 4px}
+        #networkPanel .cutSlider{margin-top:4px}
+      }
+      #networkRecord a,#networkRecord p{overflow-wrap:anywhere}
+      #networkRecord strong{display:block;max-width:92%;font-size:16px}
+      #layerLinks{display:flex;align-items:center;gap:15px}
+      #layerLinks button{background:var(--pine);color:white;padding:7px 12px}
+      #layerLinks a{color:inherit;font-size:14px}
+      body:has(#networkPanel:not([hidden])) #underStreet{display:none}
+      @media(max-height:960px),(max-width:740px){body:has(#networkPanel:not([hidden]) #networkFold[aria-expanded=true]) #map{display:none}}
+      </style>
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -836,6 +1242,8 @@
     <div id="crosshair" aria-hidden="true" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
+    <p id="estimateNote" role="status" hidden><strong>Housing estimate using height and setbacks.</strong>
+      Open space, overlays and permits can change what fits.</p>
     <header>
       <div class="card" id="searchbox">
         <a id="atlas" href="Cambridge.html" title="Open the parcel atlas">← Atlas</a
@@ -851,29 +1259,45 @@
       <details id="views">
         <summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Views</summary>
         <nav id="destinations" class="card" aria-label="Walk Cambridge destinations">
+          <a href="?light=autumn#street=central" id="massAve">Walk Mass Ave <span>→</span></a>
+          <select id="avenueStops" aria-label="Jump to a stop on Mass Ave">
+            <option value="" disabled selected>Mass Ave stops · 4.51 mi</option>
+          </select>
+          <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
           <div id="places"></div>
+          <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
+          <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
         </nav>
       </details>
+      <a href="circuit.html" id="quickRace" title="Race the Charles Circuit from Mass Ave" aria-label="Race the Charles Circuit from Mass Ave">
+        <svg viewBox="0 0 21 20" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M2 2h2v16H2zM5 2h5v4H5zm5 4h5v4h-5zm5-4h5v4h-5zM5 10h5v4H5zm10 0h5v4h-5z"/></svg>Race</a>
       <div class="card" id="level">
         <button id="street" class="on">Street</button><button id="roof">Rooftops</button>
       </div>
       <div id="toolbar">
-        <label class="card" id="lightPicker" title="Illustrated light only. Shadows are approximate.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" fill="#f6d691"/>
-            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
-          </svg>
-          <select id="light" aria-label="Illustrative sunlight">
-            <option value="morning">Morning</option>
-            <option value="springAfterRain" selected>Spring mist</option>
-            <option value="day">Daylight</option>
-            <option value="golden">Golden hour</option>
-            <option value="blueHourEmber">Blue hour</option>
-            <option value="rain">After rain</option>
-          </select>
-        </label>
+        <div id="lightPicker" data-value="springAfterRain">
+          <button type="button" id="light" aria-haspopup="listbox" aria-expanded="false" aria-controls="lightMenu"
+            aria-label="Illustrative sunlight: Spring mist" title="Illustrated light only. Shadows are approximate.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="#f6d691"/>
+              <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
+            </svg>
+            <span data-sky-label>Spring mist</span>
+          </button>
+          <div id="lightMenu" class="card" role="listbox" aria-label="Illustrative sunlight" hidden>
+            <button type="button" role="option" tabindex="-1" data-value="morning" aria-selected="false"><i aria-hidden="true" style="--high:#518bc0;--low:#ffecce"></i>Morning</button>
+            <button type="button" role="option" tabindex="-1" data-value="springAfterRain" aria-selected="true"><i aria-hidden="true" style="--high:#9dbfe3;--low:#eef0ea"></i>Spring mist</button>
+            <button type="button" role="option" tabindex="-1" data-value="day" aria-selected="false"><i aria-hidden="true" style="--high:#86b8e2;--low:#e7e8dc"></i>Daylight</button>
+            <button type="button" role="option" tabindex="-1" data-value="autumn" aria-selected="false"><i aria-hidden="true" style="--high:#1365a3;--low:#c6d9e6"></i>Autumn sun</button>
+            <button type="button" role="option" tabindex="-1" data-value="golden" aria-selected="false"><i aria-hidden="true" style="--high:#506ba7;--low:#ffc3a4"></i>Golden hour</button>
+            <button type="button" role="option" tabindex="-1" data-value="blueHourEmber" aria-selected="false"><i aria-hidden="true" style="--high:#1e3465;--low:#c68c74"></i>Blue hour</button>
+            <button type="button" role="option" tabindex="-1" data-value="rain" aria-selected="false"><i aria-hidden="true" style="--high:#10254c;--low:#8f87a0"></i>After rain</button>
+            <hr role="presentation" />
+            <button type="button" role="option" tabindex="-1" data-value="live" aria-selected="false"><i aria-hidden="true"></i>Live Cambridge</button>
+          </div>
+        </div>
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
@@ -883,13 +1307,21 @@
             <label><input id="slowWalk" type="checkbox"> Stroll at walking pace</label>
             <label><input id="mouseLook" type="checkbox"> Capture mouse on click (Esc to exit)</label>
             <div id="citySettings">
+              <div id="layerLinks"><button id="networkShow" type="button">Street layers</button><a href="grid/">City grid ↗</a></div>
+              <label><input id="showWires" type="checkbox" checked> Utility poles and surveyed wires</label>
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
+              <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
+              <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
+              <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses hide simulated traffic."><input id="activity" type="checkbox" checked> Simulated street life</label>
               <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
               <label title="Put every approved building with a 3D model on its lot."><input id="construction" type="checkbox"> New construction</label>
+              <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
+              <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
             <div id="sceneSettings">
             <label>Quality <select id="placeQuality">
@@ -903,15 +1335,110 @@
           </div>
         </details>
       </div>
+      <div id="liveWeather" role="status" hidden>
+        <strong>Cambridge now</strong> · <span id="liveConditions"></span>
+      </div>
     </header>
 
+    <dialog id="course" aria-label="Memorial Drive ride"></dialog>
     <div id="placeBar" class="card" hidden>
       <span id="vicinity"></span><button id="openSpot">View potential →</button>
+      <div id="riverControls" hidden>
+        <select id="riverStop" aria-label="Walk from a River Street crossing">
+          <option value="">River Street</option><option value="kinnaird">Kinnaird St</option>
+          <option value="cottage">Cottage St</option><option value="pleasant">Pleasant St</option>
+          <option value="william">William St</option>
+        </select>
+        <button id="riverCompare" aria-label="Toggle 2022 design and City GIS"></button>
+        <button id="underStreet" aria-pressed="false" aria-controls="utilityPanel">Underground</button>
+        <a href="examples/river-pleasant/" target="_blank" rel="noopener">Sources ↗</a>
+      </div>
     </div>
+    <aside id="networkPanel" hidden aria-label="City street layers">
+      <div class="cutHeading">
+        <button id="networkFold" aria-expanded="true" aria-controls="networkFields">Street layers</button>
+        <button id="networkClose" aria-label="Exit street layers">×</button>
+      </div>
+      <div id="networkTabs">
+        <button data-network="fixtures">Street</button>
+        <button data-network="utilities">X-ray</button>
+        <button data-network="beneath">Below</button>
+      </div>
+      <div id="networkFields">
+        <div id="networkWet">
+          <div id="networkScope" role="group" aria-label="Network group">
+            <button data-scope="wet">Water &amp; sewer</button>
+            <button data-scope="dry">Plan routes</button>
+            <button data-scope="all">All</button>
+          </div>
+          <div id="networkFilters" role="group" aria-label="City networks"></div>
+          <div id="networkLegend" hidden>
+            <div id="networkSubset" role="group" aria-label="Plan records">
+              <button data-plan="">Plans</button><button data-plan="ducts">Conduits</button><button data-plan="archive">Archive</button>
+            </div>
+            <label title="Some surveys distinguish overhead wires but do not label burial."><input type="checkbox" id="networkInferred" checked> Include inferred burial</label>
+            <div id="networkNote">Historical plans · proposals dashed. Depths and widths are illustrative.</div>
+          </div>
+          <label class="cutSlider">Street opacity <output id="cityOpacityValue">18%</output>
+            <input id="cityOpacity" type="range" min="0" max="100" value="18">
+          </label>
+          <label class="cutSlider" id="networkHeight">Camera depth <output id="cityDepthValue">14 ft</output>
+            <input id="cityDepth" type="range" min="1" max="48" step=".25" value="14">
+          </label>
+        </div>
+        <label class="aerial"><input id="networkWire" type="checkbox" checked> Utility poles and wires</label>
+        <a href="grid/" id="wireStatus">Wire surveys ↗</a>
+        <p>Tap for source. Wire heights, sag and unmeasured depths are illustrative. No excavation use.</p>
+        <a href="grid/" id="networkStatus">Grid and sources ↗</a>
+      </div>
+    </aside>
+    <aside id="networkRecord" hidden aria-live="polite">
+      <button id="networkDismiss" aria-label="Close record">×</button>
+      <strong id="networkTitle"></strong>
+      <p id="networkInfo"></p>
+      <a target="_blank" rel="noopener" id="networkSource"></a>
+    </aside>
+    <aside id="utilityPanel" hidden aria-label="Underground utilities">
+      <div class="cutHeading">
+        <button id="cutFold" aria-expanded="true" aria-controls="utilityFields">Underground</button>
+        <button id="showNetworks" aria-controls="lineButtons">Hide all</button>
+        <button id="cutClose" aria-label="Exit underground view">×</button>
+      </div>
+      <div id="cutTabs" aria-label="Utility viewpoint">
+        <button data-cut="underground">Walk</button>
+        <button data-cut="below">Below</button>
+        <button data-cut="block">Full block</button>
+      </div>
+      <div id="utilityFields">
+        <div id="lineButtons" role="group" aria-label="Visible networks"></div>
+        <label class="cutSlider" for="paving">Street opacity <output id="pavingValue">23%</output>
+          <input id="paving" type="range" min="0" max="100" value="23" step="1">
+        </label>
+        <label class="cutSlider" id="depthRow" for="belowDepth" hidden>Camera depth <output id="depthValue">6.8 ft</output>
+          <input id="belowDepth" type="range" min="1" max="17" value="6.8" step=".2">
+        </label>
+        <p>Earlier records and design plans. Locations and depths are approximate. Select a line for its source.</p>
+      </div>
+    </aside>
+    <div id="stationLabels" hidden aria-hidden="true">
+      <span data-station="143">Kinnaird</span><span data-station="305">Cottage</span>
+      <span data-station="401">Pleasant</span><span data-station="555">William</span>
+    </div>
+    <aside id="pipeRecord" hidden aria-live="polite">
+      <button id="pipeClose" aria-label="Close utility record">×</button>
+      <strong id="pipeTitle"></strong><span id="pipeMeasure"></span>
+      <p id="pipeDescription"></p><p id="pipeBasis"></p>
+      <a id="pipeSource" target="_blank" rel="noopener"></a>
+      <a id="pipeRelated" target="_blank" rel="noopener" hidden></a>
+    </aside>
     <div id="localBar" class="card" hidden>
       <strong id="localName"></strong>
       <button class="pine" id="alternate" hidden></button>
       <button id="backToCity">City streets →</button>
+    </div>
+    <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
+      <button data-square="today" aria-pressed="true">Today</button><button data-square="brattle" aria-pressed="false">Brattle block</button><button data-square="car-free" aria-pressed="false">Car-free</button>
+      <small id="squareNote" hidden>An idea, not a City plan. <span id="squareTrucks">Eastbound Route 2A uses this block, so trucks would need another path. </span><a href="baseline.html#place=harvard&amp;square=car-free">Where would cars go?</a></small>
     </div>
     <aside id="detail" class="card" hidden>
       <button id="close" aria-label="Close details">×</button>
@@ -920,14 +1447,99 @@
     <div id="map" class="card" title="Click the map to move to a nearby street">
       <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
     </div>
+    <div id="bikeRig" hidden>
+      <svg viewBox="0 0 840 200" fill="none" role="group" aria-label="Bicycle handlebar, front wheel and brass bell">
+        <defs>
+          <linearGradient id="treadFade" gradientUnits="userSpaceOnUse" x1="420" y1="62" x2="420" y2="96">
+            <stop offset="0" stop-color="#d4ded6" stop-opacity="0" />
+            <stop offset="1" stop-color="#d4ded6" stop-opacity="0.9" />
+          </linearGradient>
+        </defs>
+        <!-- Front fork, tire and painted fender. Turns under the handlebar. -->
+        <g id="bikeWheel" aria-hidden="true">
+          <path d="M 396 52 C 393 108, 390 160, 386 236 M 444 52 C 447 108, 450 160, 454 236" stroke="#263752" stroke-width="10" stroke-linecap="round" />
+          <path d="M 394 72 C 392 112, 389 160, 385 232 M 442 72 C 445 112, 448 160, 452 232" stroke="#4f6a8c" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Gum-wall tire curving away from the rider -->
+          <path d="M 401 236 L 403 90 C 404 68, 411 58, 420 58 C 429 58, 436 68, 437 90 L 439 236 Z" fill="#c7956a" stroke="#263752" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M 406 236 L 407 89 C 408 70, 413 62, 420 62 C 427 62, 432 70, 433 89 L 434 236 Z" fill="#1f2a3f" />
+          <path id="bikeTread" d="" stroke="url(#treadFade)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Fender stays -->
+          <path d="M 388 170 L 403 115 M 452 170 L 437 115" stroke="#d4ded6" stroke-width="2.2" stroke-linecap="round" />
+          <!-- Pine-teal mudguard with a hand-drawn cream pinstripe -->
+          <path d="M 398 236 L 401 113 Q 420 100 439 113 L 442 236 Z" fill="#176e7b" stroke="#263752" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M 405 232 L 407 115 Q 420 108 433 115 L 435 232" stroke="#fcf4e5" stroke-width="1.4" stroke-linecap="round" opacity="0.75" />
+          <path d="M 415 232 L 416 117" stroke="#b4d3c8" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+        </g>
+        <!-- Soft curved brake cables dropping to the fork crown -->
+        <path d="M 212 64 Q 300 118 386 184" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+        <path d="M 628 64 Q 540 118 454 184" stroke="#263752" stroke-width="2.6" stroke-linecap="round" opacity="0.72" />
+        <!-- Inner brake levers -->
+        <path d="M 196 67 Q 158 84 122 96" stroke="#263752" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M 196 67 Q 158 84 122 96" stroke="#d4ded6" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M 644 67 Q 682 84 718 96" stroke="#263752" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M 644 67 Q 682 84 718 96" stroke="#d4ded6" stroke-width="2.5" stroke-linecap="round" />
+        <!-- Swept Cambridge commuter handlebar tube -->
+        <path d="M 28 118 C 74 96, 122 77, 175 64 C 242 48, 340 54, 420 55 C 500 54, 598 48, 665 64 C 718 77, 766 96, 812 118" stroke="#263752" stroke-width="16.5" stroke-linecap="round" />
+        <path d="M 28 118 C 74 96, 122 77, 175 64 C 242 48, 340 54, 420 55 C 500 54, 598 48, 665 64 C 718 77, 766 96, 812 118" stroke="#3b5372" stroke-width="11.5" stroke-linecap="round" />
+        <path d="M 168 62 C 238 46, 338 51, 420 52 C 502 51, 602 46, 672 62" stroke="#fcf4e5" stroke-width="2.3" stroke-linecap="round" opacity="0.72" />
+        <!-- Stem faceplate clamp -->
+        <rect x="401" y="43" width="38" height="24" rx="7" fill="#263752" stroke="#1c2a3f" stroke-width="2" />
+        <rect x="405" y="46" width="30" height="5" rx="2.5" fill="#4f6a8c" opacity="0.6" />
+        <circle cx="410" cy="55" r="2.6" fill="#fcf4e5" stroke="#1c2a3f" stroke-width="1.2" />
+        <circle cx="430" cy="55" r="2.6" fill="#fcf4e5" stroke="#1c2a3f" stroke-width="1.2" />
+        <!-- Left warm cork commuter grip -->
+        <path d="M 164 67 C 118 79, 72 97, 26 119" stroke="#263752" stroke-width="23" stroke-linecap="round" />
+        <path d="M 164 67 C 118 79, 72 97, 26 119" stroke="#8c5e3f" stroke-width="17.5" stroke-linecap="round" />
+        <path d="M 161 63 C 116 75, 70 93, 25 114" stroke="#c7956a" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+        <path d="M 167 57 L 172 76" stroke="#f6d691" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 167 57 L 172 76" stroke="#263752" stroke-width="1.5" stroke-linecap="round" />
+        <!-- Right warm cork commuter grip -->
+        <path d="M 676 67 C 722 79, 768 97, 814 119" stroke="#263752" stroke-width="23" stroke-linecap="round" />
+        <path d="M 676 67 C 722 79, 768 97, 814 119" stroke="#8c5e3f" stroke-width="17.5" stroke-linecap="round" />
+        <path d="M 679 63 C 724 75, 770 93, 815 114" stroke="#c7956a" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+        <path d="M 673 57 L 668 76" stroke="#f6d691" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 673 57 L 668 76" stroke="#263752" stroke-width="1.5" stroke-linecap="round" />
+        <!-- Interactive spun-brass bicycle bell -->
+        <g id="bikeBell" role="button" tabindex="0" aria-label="Ring bike bell (B)">
+          <title>Ring bell (B)</title>
+          <circle cx="588" cy="36" r="30" fill="transparent" />
+          <g id="bikeBellWaves" aria-hidden="true">
+            <path d="M 569 19 Q 590 7 611 19" stroke="#176e7b" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M 562 12 Q 590 -3 618 12" stroke="#f6d691" stroke-width="2" stroke-linecap="round" />
+          </g>
+          <!-- Bell mounting band -->
+          <rect x="583" y="45" width="14" height="14" rx="4" fill="#263752" />
+          <!-- Thumb striker lever -->
+          <g id="bikeBellStriker">
+            <path d="M 573 41 L 557 46" stroke="#263752" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 573 41 L 557 46" stroke="#e4b761" stroke-width="2" stroke-linecap="round" />
+            <circle cx="555" cy="46.5" r="3.8" fill="#f6d691" stroke="#263752" stroke-width="1.8" />
+          </g>
+          <!-- Spun-brass bell base and dome -->
+          <ellipse cx="590" cy="44" rx="18" ry="5.5" fill="#bf8d3c" stroke="#263752" stroke-width="2" />
+          <path class="bellDome" d="M 572 44 C 572 22, 608 22, 608 44 Z" fill="#f6d691" stroke="#263752" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M 578 39 C 580 30, 586 27, 592 27" stroke="#fcf4e5" stroke-width="2.4" stroke-linecap="round" opacity="0.88" />
+          <circle cx="590" cy="24" r="2.6" fill="#dfb05c" stroke="#263752" stroke-width="1.6" />
+        </g>
+      </svg>
+    </div>
     <div id="nav">
       <div class="card">
+        <button id="brake" title="Hold to brake">Brake</button>
         <button id="reverse" title="Reverse direction" aria-label="Reverse direction">↶</button
         ><button id="prev" title="Step back" aria-label="Step back">−</button>
         <button id="walk">▶ &nbsp; Walk</button
+        ><button id="bike" aria-pressed="false" title="Bike Cambridge (W/S pedal and brake, Shift sprint, A/D steer, B bell)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="5.5" cy="16.5" r="3.5" />
+            <circle cx="18.5" cy="16.5" r="3.5" />
+            <path d="M5.5 16.5L10 9.5h5l3.5 7M10 9.5l2.5 7M9 6.5h3M15 6.5h2.5l1 3" />
+          </svg>Bike</button
         ><button id="next" title="Step ahead" aria-label="Step ahead">+</button
         ><button id="center" title="Look ahead" aria-label="Look ahead">◎</button>
         <button id="faster">Faster · 1×</button>
+        <span id="bikeSpeed" aria-live="off" hidden>0 mph</span>
+        <button id="pedal" title="Hold to pedal, release to coast">Pedal</button>
       </div>
     </div>
     <div id="junction">
@@ -957,6 +1569,5 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=8610bde04f"></script>
   </body>
 </html>

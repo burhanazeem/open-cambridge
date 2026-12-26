@@ -23,6 +23,17 @@ function matches(r,key){
   if(key==="demo")return !!r.demo;
   return r.flags.includes(key);
 }
+const fold=s=>String(s||"").toLowerCase().replace(/street\b/g,"st").replace(/avenue\b/g,"ave").replace(/road\b/g,"rd").replace(/massachusetts\b/g,"mass").replace(/\s+/g," ").trim();
+// Check the digits at the actual match, including matches inside historical notes.
+// A different occurrence of the same number elsewhere in a note is irrelevant.
+function matchesText(text,query){
+  for(let at=text.indexOf(query);at!==-1;at=text.indexOf(query,at+1)){
+    if(/^\d/.test(query)&&/\d/.test(text.charAt(at-1)))continue;
+    if(/\d$/.test(query)&&/\d/.test(text.charAt(at+query.length)))continue;
+    return true;
+  }
+  return false;
+}
 function url(r){return "https://burhanazeem.github.io/open-cambridge/baseline.html#lot="+encodeURIComponent(r.parcel)+"&row="+r.row+"&dates=1";}
 // Opening an issue draft is a separate, explicit action from local research.
 function correction(r){
@@ -43,6 +54,14 @@ function correction(r){
   ].join("\n"));
   return form.href;
 }
+// Searching GitHub is a separate, explicit action. Opening a card never queries GitHub.
+function related(r){
+  const search=new URL("https://github.com/burhanazeem/open-cambridge/issues");
+  // Handwritten reports may say "row 14586" or "Footprint 14508" and omit the digest.
+  // Keep the snapshot on the card so readers can check which edition a result refers to.
+  search.searchParams.set("q",'is:issue ("row '+r.row+'" OR "Footprint '+r.row+'")');
+  return search.href;
+}
 function brief(r){
   $("title").textContent=(r.address||"Footprint")+" · row "+r.row;
   $("text").value=[
@@ -59,8 +78,8 @@ function link(title,href){
   const a=make("a",title);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;
 }
 function paint(){
-  const filter=$("filter").value,q=$("q").value.trim().toLowerCase(),needle=q.replace(/\s+/g," ");
-  selected=rows.filter(r=>matches(r,filter)&&(q.startsWith("#")?String(r.row)===q.slice(1):r.terms.includes(needle)));
+  const filter=$("filter").value,q=$("q").value.trim().toLowerCase(),needle=fold(q);
+  selected=rows.filter(r=>matches(r,filter)&&(q.startsWith("#")?String(r.row)===q.slice(1):!needle||r.terms.some(text=>matchesText(text,needle))));
   const offset=page*size;
   $("count").textContent=selected.length?(offset+1)+"–"+Math.min(offset+size,selected.length)+" of "+selected.length.toLocaleString("en-US")+" footprints":"No matching buildings. Try a street name or clear the filter.";
   $("prev").disabled=!page;$("next").disabled=offset+size>=selected.length;
@@ -68,7 +87,7 @@ function paint(){
   $("results").replaceChildren();
   for(const r of selected.slice(offset,offset+size)){
     const card=make("section",""),info=make("div",""),facts=make("div",""),go=make("div","","go");
-    info.append(make("h2",r.address||"Unlabeled footprint"),make("small","#"+r.row+" · ID "+r.building+" · "+(r.map_lot?"Lot "+r.map_lot:"No primary lot")));
+    info.append(make("h2",r.address||"Unlabeled footprint"),make("small","#"+r.row+" · ID "+r.building+" · "+(r.map_lot?"Lot "+r.map_lot:"No primary lot")),make("small","Snapshot · Building dates CSV SHA-256 "+digest));
     const flags=r.flags.filter(k=>choices[k]&&k!=="from_2010"&&k!=="no_model"&&k!=="no_wall");
     facts.append(make("div",r.model_date?"Model date · "+r.model_date:"No matching 3D model"),make("small","Wall record · "+(r.wall||"unknown")));
     if(flags.length)facts.append(make("div",flags.map(k=>choices[k]).join(" · "),"flags"));
@@ -86,7 +105,8 @@ function paint(){
     for(const [name,source,checked] of r.sources){
       const a=link((name==="Assessment"?"Assessor card":"Source")+" ↗",source);a.title=name+" · checked "+checked;go.append(a);
     }
-    const task=make("button","Research help");task.onclick=()=>brief(r);go.append(task,link("Suggest a correction ↗",correction(r)));
+    const find=link("Find related issues ↗",related(r));find.title="Search open and closed issues for footprint row "+r.row+" in this snapshot";
+    const task=make("button","Research help");task.onclick=()=>brief(r);go.append(find,task,link("Suggest a correction ↗",correction(r)));
     card.append(info,facts,go);$("results").append(card);
   }
   const params=new URLSearchParams();if(q)params.set("q",$("q").value.trim());if(filter!=="all")params.set("filter",filter);
@@ -97,10 +117,13 @@ async function start(){
   const res=await fetch("buildings.json");
   if(!res.ok)throw Error("Review index missing");
   const data=await res.json();digest=data.inputs["data/building-dates.csv"];
+  const city=data.addresses||{};
   rows=data.rows.map(vals=>{
     const r=Object.fromEntries(data.columns.map((c,i)=>[c,vals[i]]));
     r.notes=data.notes?.[r.row]||[];
-    r.terms=[r.address,r.street,r.parcel,r.building,r.map_lot,...r.notes.map(e=>e.description)].join(" ").toLowerCase();return r;
+    r.terms=[...new Set([r.street,r.parcel,r.building,r.map_lot,r.address,r.wall,
+      ...(city[r.parcel]||[]),...r.notes.map(e=>e.description)].filter(Boolean).flatMap(value=>[value.toLowerCase(),fold(value)]))];
+    return r;
   });
   rows.sort((a,b)=>Number(b.flags.includes("later_date"))-Number(a.flags.includes("later_date"))||
     Number(!a.address)-Number(!b.address)||a.street.localeCompare(b.street)||parseInt(a.address)-parseInt(b.address)||a.row-b.row);

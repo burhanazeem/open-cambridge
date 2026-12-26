@@ -69,7 +69,7 @@ Open [the live map](https://burhanazeem.github.io/open-cambridge/Cambridge.html)
 - [See every positive district overlap](data/parcel-district-intersections.csv). Colors show grouped base districts or one review flag per parcel. Very small intersections are common. The CSV preserves them.
 - [Check the building crosswalk](data/building-parcel-overlaps.csv). Join by source row within this snapshot. Identifiers can repeat. Every positive overlap is retained, including tiny fractions rounded to zero for display. Of 18,234 drawable features, 1,709 overlap two or more parcels by at least 5% of footprint area each. 1,074 lack an overlap, including features in the surrounding fringe. A spatial match alone cannot establish ownership or zoning lot membership.
 - [Pick a review](data/pilot.csv), use the matching file under [tasks](tasks/) or download a new one from any parcel. The last column links to a task when appended to the atlas filename, for example `Cambridge.html#F_766939_2960510~area`. See [how to contribute](CONTRIBUTING.md).
-- [Plan a zoning comparison](DESIGN.md). The current atlas has no approved zoning lot crosswalk or ordinance engine. It does not determine legal capacity or predict construction.
+- [Estimate a housing envelope](ZONING.md) on a parcel. The current atlas has no approved zoning lot crosswalk or reviewed ordinance engine, so [plan a zoning comparison](DESIGN.md) with care. It does not determine legal capacity or predict construction.
 
 ## Volunteer pilot
 

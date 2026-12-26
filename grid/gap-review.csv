@@ -1,0 +1,195 @@
+cell,review,streets,utilityIndexRows,cadArchivesAttempted,cadArchivesParsed,otherFileLeads,otherZipDirectoriesRead,pdfsMachineScreened,filesVisuallyChecked,catalogOnly,planTraces,electric,gas,comcast,verizon,telecom,ofWhichBurialInferred,ofWhichProposed,ofWhichConduits,additionalArchive,gisPoles,surveyPoles,wireSpans,planSources
+"-7,-11",Plan traces added,Alewife Brook Pkwy | Matignon Rd,2,1,1,5,0,0,0,5,1,0,1,0,0,0,0,0,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/CAM400asbuilt2010.zip
+"-13,-10",Plan traces added,Concord Tpk | Acorn Pk,2,2,2,2,1,0,0,1,3,0,0,0,0,3,0,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Rte2atRte16_SurveyBase2014.zip
+"-12,-10",Plan traces added,Concord Tpk,1,1,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Rte2atRte16_SurveyBase2014.zip
+"-9,-10",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,-10",Plan traces added,Alewife Brook Pkwy | Columbus Ave | Massachusetts Ave | Magoun St | Madison Ave | Foch St,15,5,5,35,1,0,0,34,53,24,9,0,0,20,44,0,0,0,4,0,1,https://www.cambridgema.gov/TheWorks/documents/CAM400asbuilt2010.zip | https://www.cambridgema.gov/TheWorks/documents/Cmh7Mass4APlus.zip
+"-6,-10",No verified street alignment in reviewed sources,Clarendon Ave | Washburn Ave | Churchill Ave | Matignon Rd,5,0,0,19,1,0,0,18,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-14,-9",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-13,-9",No verified street alignment in reviewed sources,Acorn Pk,2,1,1,3,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-9",Plan traces added,Acorn Pk,2,2,2,5,4,0,0,1,3,0,3,0,0,0,0,0,0,0,9,0,0,https://www.cambridgema.gov/TheWorks/documents/Rte2atRte16_SurveyBase2014.zip
+"-11,-9",No verified street alignment in reviewed sources,Acorn Pk,2,1,1,3,2,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,-9",Plan traces added,Whittemore Ave | Madison Ave | Harrison Ave | Magoun St | Alewife Pk | Columbus Ave | Kimball St | Alewife Brook Pkwy | Seagrave Rd,17,2,2,41,0,0,0,41,68,4,64,0,0,0,4,0,0,0,5,0,2,https://www.cambridgema.gov/TheWorks/documents/AlewifeSurveyBase.zip | https://www.cambridgema.gov/TheWorks/documents/CAM400asbuilt2010.zip
+"-5,-9",No verified street alignment in reviewed sources,Elmwood St | Cameron Ave,1,0,0,6,0,0,0,6,0,0,0,0,0,0,0,0,0,0,11,0,0,
+"-15,-8",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-14,-8",No named street or accepted trace,,0,1,1,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-13,-8",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-8",No named street or accepted trace,,2,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-11,-8",No named street or accepted trace,,0,0,0,2,2,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,-8",Inferred burial only,Clifton St | Jackson St | Harvey St | Dudley St | Alewife Pk | Theriault Ct,15,1,1,34,3,2,0,29,1,1,0,0,0,0,1,0,0,0,6,0,0,https://www.cambridgema.gov/TheWorks/documents/CAM400asbuilt2010.zip
+"-7,-8",Plan traces added,Harvey St | Dudley St | Clay St | Montgomery St | Reed St | Reed Street Ter | George St | Westley Ave | Dudley Ct | Belmont Ct,27,1,1,51,2,6,2,42,1,0,1,0,0,0,0,0,0,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Mont.zip
+"-5,-8",Plan traces added,Locke St | Shea Rd | Massachusetts Ave | Woodbridge St | Meacham Rd | Norris St | Rice St,15,1,1,42,5,0,0,37,62,25,12,0,0,25,50,0,0,0,39,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7Mass4A.zip
+"-4,-8",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-15,-7",Plan traces added,Blanchard Rd | Normandy Ave | South Normandy Ave | Sunset Rd | Flanders Rd,3,2,2,13,1,4,2,9,2,0,2,0,0,0,0,0,0,0,3,5,9,https://www.cambridgema.gov/TheWorks/documents/CMH6-SurveyBase.zip
+"-14,-7",Plan traces added,Normandy Ave | Loomis St | South Normandy Ave | Griswold St | Mooney St | Normandy Terrace Ext | Normandy Ter | Flanders Rd,5,1,1,23,2,6,3,17,3,0,3,0,0,0,0,0,0,0,2,17,21,https://www.cambridgema.gov/TheWorks/documents/CMH6-SurveyBase.zip
+"-13,-7",No verified street alignment in reviewed sources,Mooney St | Loomis St,3,1,1,8,1,1,1,6,0,0,0,0,0,0,0,0,0,0,8,1,1,
+"-12,-7",No verified street alignment in reviewed sources,Fawcett St | Smith Pl | Cambridgepark Dr | Mooney St,6,2,2,15,4,2,1,9,0,0,0,0,0,0,0,0,0,0,11,0,0,
+"-11,-7",No verified street alignment in reviewed sources,Cambridgepark Dr | Fawcett St | Steel Pl,4,3,3,9,3,5,1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,-7",No verified street alignment in reviewed sources,Steel Pl | Cambridgepark Dr,9,1,1,15,2,1,1,11,0,0,0,0,0,0,0,0,0,0,3,0,0,
+"-9,-7",No verified street alignment in reviewed sources,Alewife Brook Pkwy | Rindge Ave | Cambridgepark Dr,9,0,0,18,1,5,2,10,0,0,0,0,0,0,0,0,0,0,5,0,0,
+"-8,-7",No verified street alignment in reviewed sources,Rindge Ave | Clifton St | Clifton Cir | Clifton Pl | Jackson Pl | Jackson St,5,0,0,22,2,2,1,17,0,0,0,0,0,0,0,0,0,0,5,0,0,
+"-7,-7",Plan traces added,Rindge Ave | Montgomery St | Clay St | Jackson St | Graham Pl | Sherman St | Reed St | Olive Pl | Frances Pl | Reed Street Ct,16,1,1,51,6,4,3,39,1,0,1,0,0,0,0,0,0,0,8,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont25Mont.zip
+"-6,-7",No verified street alignment in reviewed sources,Rindge Ave | Rice St | Cedar St | Reed St | Norris St | McLean Pl | Sargent St | Middlesex St | Drummond Pl | Hollis Pk | Rice Cir | Kimball Ln,28,2,2,56,10,1,2,43,0,0,0,0,0,0,0,0,0,0,11,0,0,
+"-4,-7",Plan traces added,Chester St | Massachusetts Ave | Day St | Dover St | Milton St,8,2,1,30,4,0,0,26,38,19,4,0,0,15,34,0,0,0,8,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7Mass4A.zip
+"-3,-7",No verified street alignment in reviewed sources,Tenney St,1,1,1,6,1,0,0,5,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-12,-6",No verified street alignment in reviewed sources,Wilson Rd | Smith Pl | Moulton St | Adley Rd,8,1,1,14,3,0,0,11,0,0,0,0,0,0,0,0,0,0,13,0,0,
+"-11,-6",No verified street alignment in reviewed sources,Fawcett St,3,2,2,13,2,6,1,10,0,0,0,0,0,0,0,0,0,0,4,0,0,
+"-10,-6",No verified street alignment in reviewed sources,Steel Pl | Terminal Rd | Alewife Brook Pkwy,4,1,1,12,6,10,0,5,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-9,-6",No verified street alignment in reviewed sources,Alewife Brook Pkwy | Steel Pl,3,1,1,4,2,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-8,-6",No verified street alignment in reviewed sources,Clifton Pl | Jackson Pl | Clifton Cir | Graham Pl,0,1,1,2,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-7,-6",No verified street alignment in reviewed sources,Sherman St | Graham Pl | Pemberton St | Clifton Cir,3,2,2,19,4,2,0,13,0,0,0,0,0,0,0,0,0,0,6,0,0,
+"-6,-6",No verified street alignment in reviewed sources,Yerxa Rd | Middlesex St | Sargent St | Pemberton St | Van Norden St | Notre Dame Ave | Verdun St | Wilson Ave | Rindge Ave,22,2,2,42,8,0,1,33,0,0,0,0,0,0,0,0,0,0,3,0,0,
+"-4,-6",Plan traces added,Massachusetts Ave | Cogswell Ave | Pemberton St | Russell St | Milton St | Walden St | Rindge Ave | Warwick Pk | Pemberton Ter | Houston Pk | Cogswell Pl,18,2,1,54,6,0,1,47,147,66,23,0,0,58,124,0,0,0,14,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7Mass4A.zip
+"-3,-6",Plan traces added,Orchard St | Blake St | Hadley St | Miller Ave | Massachusetts Ave | Tenney St | Beech St | Creighton St,19,4,4,58,7,0,1,50,56,25,5,0,0,26,51,0,0,0,9,0,0,https://www.cambridgema.gov/TheWorks/documents/Cmh7Mass4A.zip
+"-2,-6",No verified street alignment in reviewed sources,Beech St | Saginaw Ave | Orchard St,4,1,1,20,2,0,0,18,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-15,-5",Plan traces added,Blanchard Rd,2,2,2,6,0,2,0,4,1,1,0,0,0,0,0,0,1,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/ConcordAvenueExistingConditions2010.zip
+"-9,-5",Inferred burial only,New St,5,1,1,17,4,0,1,12,1,0,1,0,0,0,1,0,0,0,5,0,0,https://www.cambridgema.gov/TheWorks/documents/Danehy_Survey20220825.zip
+"-8,-5",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-7,-5",No verified street alignment in reviewed sources,Bellis Cir | Sherman St | Walden Square Rd | Bolton St | Bellis Ct,16,2,2,28,6,3,0,19,0,0,0,0,0,0,0,0,0,0,9,0,1,
+"-6,-5",No verified street alignment in reviewed sources,Walden Square Rd | Bolton St | Pemberton St | Blair Pl | Yerxa Rd,10,1,1,27,5,0,0,22,0,0,0,0,0,0,0,0,0,0,11,0,0,
+"-16,-4",No verified street alignment in reviewed sources,Grove St,1,0,0,4,0,1,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-15,-4",No verified street alignment in reviewed sources,Blanchard Rd,2,2,2,10,1,4,1,5,0,0,0,0,0,0,0,0,0,0,2,0,0,
+"-14,-4",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-13,-4",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-4",No named street or accepted trace,,1,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-11,-4",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,-4",Plan traces added,Bay State Rd | Concord Ave | New St | Birch St | Fresh Pond Pkwy | Fern St,14,3,3,40,14,7,0,26,24,19,3,0,0,2,22,0,0,0,13,0,0,https://www.cambridgema.gov/TheWorks/documents/Danehy_Survey20220825.zip
+"-8,-4",No verified street alignment in reviewed sources,Field St | Garden St | Fern St | Corporal Burns Rd | Alpine St | Bay State Rd,10,0,0,28,7,7,1,20,0,0,0,0,0,0,0,0,0,0,3,0,0,
+"-7,-4",No verified street alignment in reviewed sources,Garden St | Sherman St | Hazel St,6,1,1,25,5,6,2,16,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-4,-4",No verified street alignment in reviewed sources,Upland Rd | Mt Pleasant St | Washington Ave | Buena Vista Pk | Cambridge Ter | Vincent St | Avon Hill St | Bellevue Ave | Walden St | Herbert St | Hubbard Ave | Arlington St | Walnut Ave,26,0,0,66,6,0,0,60,0,0,0,0,0,0,0,0,0,0,5,0,0,
+"-3,-4",No verified street alignment in reviewed sources,Upland Rd | Arlington St | Mt Vernon St | Walnut Ave | Richdale Ave | Cambridge Ter | Stone Ct,13,0,0,34,4,0,0,30,0,0,0,0,0,0,0,0,0,0,8,0,0,
+"-1,-4",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-16,-3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-15,-3",No named street or accepted trace,,0,0,0,3,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-14,-3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-13,-3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-12,-3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-11,-3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-4,-3",Inferred burial only,Avon Hill St | Washington Ave | Bates St | Hillside Ave | Raymond St | Avon Pl | Wyman St | Arlington St | Robinson St | Hillside Pl | Lancaster St | Linnaean St | Bellevue Ave | Gray Gardens East | Fernald Dr,27,0,0,60,9,0,0,51,1,0,0,0,0,1,1,0,0,0,6,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Gray.zip
+"-15,-2",No verified street alignment in reviewed sources,Huron Ave,1,0,0,3,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-14,-2",No verified street alignment in reviewed sources,Huron Ave,2,0,0,4,0,2,1,2,0,0,0,0,0,0,0,0,0,0,4,0,0,
+"-13,-2",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,
+"-12,-2",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-11,-2",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,-2",Plan traces added,Vassal Ln | Fayerweather St | Chilton St | Granville Rd | Reservoir St | Saville St | Walden St,19,0,0,65,12,15,2,47,3,0,3,0,0,0,0,0,0,0,11,0,0,https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U03.pdf#page=1 | https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U06.pdf#page=1 | https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U16.pdf#page=1
+"-7,-2",Plan traces added,Appleton St | Saville St | Concord Ave | Walden St | Hutchinson St | Royal Ave | Vassal Ln | Huron Ave | Donnell St | Appleton Ter | Kelley St,27,0,0,84,12,14,4,63,3,0,3,0,0,0,0,0,0,0,17,0,0,https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U03.pdf#page=1 | https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U06.pdf#page=1
+"0,-2",No verified street alignment in reviewed sources,Carver St | Hammond St | Museum St | Sacramento St | Wendell St | Francis Ave,11,1,1,52,10,0,2,40,0,0,0,0,0,0,0,0,0,0,3,0,0,
+"1,-2",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,-1",Plan traces added,Reservoir St | Fayerweather St | Huron Ave | Gurney St | Blakeslee St | Lincoln Ln | Chilton St | Granville Rd,19,0,0,70,13,13,2,48,6,0,6,0,0,0,0,0,0,0,11,0,0,https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U03.pdf#page=1 | https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U11.pdf#page=1 | https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U16.pdf#page=1
+"-7,-1",Plan traces added,Appleton St | Huron Ave | Blakeslee St | Highland St | Hemlock Rd | Wyman Rd | Dunstable Rd | Appleton Rd | Royal Ave | Sparks St,21,0,0,59,7,12,2,46,1,0,1,0,0,0,0,0,0,0,12,0,0,https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U03.pdf#page=1
+"-6,-1",No verified street alignment in reviewed sources,Sparks St | Buckingham St | Highland St | Healey St | Parker St | Clement Cir | Concord Ave | Manassas Ave | Hemlock Rd | Wyman Rd,18,1,1,50,5,4,1,41,0,0,0,0,0,0,0,0,0,0,5,0,0,
+"-5,-1",No verified street alignment in reviewed sources,Concord Ave | Parker St | Bond St | Healey St | Craigie Cir | Craigie St | Garden St | Buckingham St,12,0,0,40,4,3,3,30,0,0,0,0,0,0,0,0,0,0,18,0,0,
+"-1,-1",No verified street alignment in reviewed sources,Oxford St | Hammond St | Gorham St | Museum St | Howland St | Mellen St | Everett St,13,2,2,55,10,0,2,43,0,0,0,0,0,0,0,0,0,0,2,0,0,
+"0,-1",No verified street alignment in reviewed sources,Francis Ave | Irving St | Bryant St | Museum St | Hammond St,15,1,1,45,10,0,2,33,0,0,0,0,0,0,0,0,0,0,3,0,0,
+"1,-1",Plan traces added,Scott St | Shady Hill Sq | Bryant St | Holden St,10,2,2,17,1,0,1,15,5,0,3,0,0,2,0,0,2,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip
+"-8,0",Plan traces added,Fayerweather St | Reservoir St | Channing Pl | Brattle St | Highland St | Channing St,10,0,0,36,7,3,2,25,2,0,2,0,0,0,0,0,0,0,4,0,0,https://www.cambridgema.gov/TheWorks/documents/HuronB_Asbuilt201806_U11.pdf#page=1
+"-7,0",No verified street alignment in reviewed sources,Brattle St | Appleton St | Highland St | Brewster St | Kennedy Rd | Hubbard Park Rd | Lowell St,16,0,0,47,9,1,1,37,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-6,0",No verified street alignment in reviewed sources,Sparks St | Brattle St | Riedesel Ave | Brewster St | Buckingham St | Craigie St | Mercer Cir | Buckingham Pl,21,2,2,60,11,1,0,48,0,0,0,0,0,0,0,0,0,0,6,0,0,
+"-4,0",No verified street alignment in reviewed sources,Berkeley St | Garden St | Concord Ave | St Johns Rd | Hastings Ave | Chauncy St | Phillips Pl | Follen St,21,0,0,41,4,0,2,35,0,0,0,0,0,0,0,0,0,0,24,0,0,
+"-2,0",No named street or accepted trace,,1,1,1,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-1,0",No verified street alignment in reviewed sources,Oxford St | Divinity Ave | Frisbie Pl,4,1,1,12,1,0,1,10,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"0,0",Plan traces added,Irving St | Kirkland St | Francis Ave | Kirkland Pl | Kirkland Rd | Scott St | Sumner Rd | Farrar St,18,3,3,48,4,2,5,38,6,1,3,0,0,2,0,0,3,3,6,0,0,https://www.cambridgema.gov/TheWorks/documents/HUA-124.jpg | https://www.cambridgema.gov/TheWorks/documents/HUA-125.jpg | https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip
+"1,0",Plan traces added,Kirkland St | Farrar St | Holden St | Roberts Rd | Trowbridge St | Magnolia Ave | Scott St | Myrtle Ave | Emmons Pl | Sedgwick Rd | Holden Green | Lamont Ave | Hovey Ave,22,3,3,54,8,0,2,44,9,1,1,0,0,7,4,0,4,3,6,2,1,https://www.cambridgema.gov/TheWorks/documents/HUA-125.jpg | https://www.cambridgema.gov/TheWorks/documents/MyrtleMagnoliaSurveyBase2005.zip | https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip
+"2,0",No verified street alignment in reviewed sources,Line St | Myrtle Ave | Magnolia Ave | Kirkland St | Hovey Ave,9,1,1,26,6,0,1,19,0,0,0,0,0,0,0,0,0,0,1,1,1,
+"-14,1",Plan traces added,Thingvalla Ave | Corcoran Ln | Belmont St | Ericsson St,2,1,1,11,2,2,0,9,2,0,2,0,0,0,0,0,0,0,3,0,1,https://www.cambridgema.gov/TheWorks/documents/BelmontStSurveyBase2017.zip
+"-11,1",No verified street alignment in reviewed sources,Mt Auburn St | Aberdeen Ave | Brattle St | Larchwood Dr | Old Dee Rd | Aberdeen Way | Aberdeen Ct,15,1,1,31,3,0,2,26,0,0,0,0,0,0,0,0,0,0,35,0,0,
+"-10,1",No verified street alignment in reviewed sources,Brattle St | Mt Auburn St | Fresh Pond Ln | Larchwood Dr | Larch Rd | Brattle Cir,12,0,0,21,4,0,2,15,0,0,0,0,0,0,0,0,0,0,17,0,0,
+"-7,1",Plan traces added,Mt Auburn St | Lowell St | Gibson St | Longfellow Rd | Foster St | Hubbard Park Rd | Channing St | Channing Cir | Kenway St | Gibson Ter,21,1,1,44,3,1,1,39,23,0,23,0,0,0,0,0,0,0,14,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-MtAuburn.zip
+"-6,1",Plan traces added,Foster St | Mt Auburn St | Sparks St | Hubbard Park Rd | Shaler Ln | Maynard Pl | Bradbury St | Foster Pl | Mercer Cir | Sparks Pl | Kenway St | Sibley Ct | Camden Pl | Doane St | Burns Ct,35,3,3,62,10,2,2,48,10,0,10,0,0,0,0,0,0,0,18,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-MtAuburn.zip
+"-4,1",Plan traces added,Brattle St | Ash St | Mason St | Acacia St | Hawthorn St | Phillips Pl | James St | Ash Street Pl | Fuller Pl | Hilliard St,17,1,1,39,4,0,0,35,3,0,3,0,0,0,0,0,0,0,5,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Contract16_Mason.zip
+"0,1",Archive only,Cambridge St | Irving St | Sumner Rd | Irving Ter | Prescott St | Felton St | Ashton Pl | Kirkland St | Kirkland Rd,18,2,2,43,2,2,4,36,0,0,0,0,0,0,0,0,0,4,8,0,0,https://www.cambridgema.gov/TheWorks/documents/HUA-032.jpg | https://www.cambridgema.gov/TheWorks/documents/HUA-124.jpg
+"1,1",Archive only,Cambridge St | Hovey Ave | Roberts Rd | Trowbridge St | Nichols Pl | Adams Ter | Lamont Ave | Baldwin Street Ct | Ellery St,19,2,2,46,6,0,1,39,0,0,0,0,0,0,0,0,0,2,10,2,1,https://www.cambridgema.gov/TheWorks/documents/HUA-032.jpg
+"2,1",Archive only,Line St | Leonard Ave | Magnolia Ave | Camelia Ave | Cambridge St | Myrtle Ave | Dana St,15,3,3,45,8,0,1,36,0,0,0,0,0,0,0,0,0,1,2,0,2,https://www.cambridgema.gov/TheWorks/documents/HUA-032.jpg
+"3,1",No verified street alignment in reviewed sources,Line St,2,0,0,4,1,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,2",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,2",No verified street alignment in reviewed sources,Coolidge Ave | Coolidge Hill Rd | Coolidge Hill,9,0,0,16,2,0,1,13,0,0,0,0,0,0,0,0,0,0,2,0,0,
+"-8,2",No verified street alignment in reviewed sources,Coolidge Hill | Gerrys Landing Rd | Coolidge Hill Rd,7,0,0,17,2,0,1,14,0,0,0,0,0,0,0,0,0,0,2,0,0,
+"-7,2",No verified street alignment in reviewed sources,Memorial Dr | Gerrys Landing Rd,6,0,0,10,1,0,1,8,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-6,2",No verified street alignment in reviewed sources,Memorial Dr,1,0,0,2,1,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-4,2",Plan traces added,Mt Auburn St | University Rd | Ash St | Hilliard St | Brewer St | Gerry St | Revere St | Memorial Dr | Nutting Rd | Ross St | Chapman Pl | Hilliard Pl | Story St | Bennett St | Fuller Pl,30,2,1,59,9,2,1,47,5,1,4,0,0,0,0,0,1,0,21,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_HvdMemDr.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-MtAuburn.zip
+"0,2",No verified street alignment in reviewed sources,Broadway | Ware St | Trowbridge St | Felton St | Trowbridge Pl | Broadway Ct | Trowbridge Ter | Prescott St,18,1,1,48,2,1,1,44,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"5,2",Plan traces added,Tremont St | Cambridge St | Norfolk St | Elm St | Prospect St | Carlisle St | Clary St | Houghton St,18,6,5,55,7,7,2,46,90,21,44,0,0,25,46,0,0,4,12,0,1,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Elm.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Norfolk.zip | https://www.cambridgema.gov/TheWorks/documents/HUA-030.jpg
+"6,2",Plan traces added,Cambridge St | Columbia St | Windsor St | Evereteze Way | Webster Ave | Elm St | Willow St | Harrington Ter | Wellington Ln,21,6,6,48,6,3,2,40,1,0,1,0,0,0,0,0,0,2,8,0,1,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Elm.zip | https://www.cambridgema.gov/TheWorks/documents/HUA-030.jpg
+"9,2",Plan traces added,Gore St | Rufo Rd | Fifth St | Seventh St | Sixth St | Winter St | Gore Street Pl,14,1,1,31,2,3,0,26,21,0,21,0,0,0,0,0,0,0,5,0,0,https://www.cambridgema.gov/TheWorks/documents/GoreStSurveyBase2018.zip
+"12,2",Plan traces added,Water St | Jacobs St | North First St | Morgan Ave,0,3,1,1,0,1,0,0,119,47,15,0,0,57,0,0,0,0,1,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"13,2",Plan traces added,Water St | Child St | Gilmore Bridge,1,3,0,2,0,0,0,2,28,10,2,0,0,16,0,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"14,2",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,3",No verified street alignment in reviewed sources,Coolidge Ave | Shady Hill Rd | Coolidge Hill,6,0,0,5,1,0,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,3",No verified street alignment in reviewed sources,Coolidge Hill,2,0,0,5,1,0,1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-7,3",No verified street alignment in reviewed sources,Gerrys Lndg | Gerrys Landing Rd | Greenough Blvd | Eliot Bridge | Eliot Cir,7,0,0,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-6,3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-5,3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-4,3",No verified street alignment in reviewed sources,Memorial Dr | University Rd,2,1,1,13,4,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"0,3",No verified street alignment in reviewed sources,Trowbridge St | Harvard St | Ellery St | Massachusetts Ave | Remington St | Mt Auburn St | Putnam Ave | Ware St | Trowbridge Ter | Ellery Pl,20,0,0,55,10,0,1,44,0,0,0,0,0,0,0,0,0,0,7,0,0,
+"5,3",Plan traces added,Elm St | Columbia St | Hampshire St | Norfolk St | Lincoln St | Tremont St | Union St | Union Ter | Union Pl | Citizens Pl | Livermore Pl,24,2,2,63,7,8,3,52,54,18,32,0,0,4,22,0,0,0,13,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Elm.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont26Norfolk.zip
+"6,3",Plan traces added,Windsor St | Willow St | Lincoln St | Webster Ave | Palermo St | Union St | Wellington Ln | Harwell Dr | York St | Lincoln Pl | Livermore Pl | Citizens Pl | Columbia St,27,1,1,56,6,4,2,47,9,0,9,0,0,0,0,0,0,0,6,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209Webster.zip
+"7,3",No verified street alignment in reviewed sources,Berkshire St | Cardinal Medeiros Ave | Marney St | Marcella St | James Way | Hardwick St | Marcella Ct,15,2,2,33,3,0,0,30,0,0,0,0,0,0,0,0,0,0,6,0,0,
+"14,3",Plan traces added,Education St | Education Cir,4,3,2,0,0,0,0,0,11,9,1,0,0,1,2,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPointGoreSt_9608.zip | https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"15,3",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,4",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,4",No verified street alignment in reviewed sources,Coolidge Ave,1,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-8,4",No verified street alignment in reviewed sources,Greenough Blvd,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-7,4",No verified street alignment in reviewed sources,Greenough Blvd,2,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-6,4",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-4,4",No verified street alignment in reviewed sources,Anderson Bridge,1,1,1,3,1,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-3,4",Plan traces added,Memorial Dr | Anderson Bridge | JFK St,2,2,2,15,3,0,0,12,15,12,0,0,0,3,7,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/HarvardSquareSurveyBase.zip
+"-2,4",No verified street alignment in reviewed sources,Memorial Dr | Weeks Footbridge | DeWolfe St | Plympton St | Cowperthwaite St | Grant St,11,0,0,36,5,0,0,31,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,4",No verified street alignment in reviewed sources,Banks St | Flagg St | Grant St | Cowperthwaite St | Memorial Dr | Surrey St | Green St | Fallon Pl | Athens St | Walker Ct,18,2,2,49,9,0,0,40,0,0,0,0,0,0,0,0,0,0,3,0,0,
+"2,4",Plan traces added,Clinton St | Lee St | Bigelow St | Harvard St | Inman St | Hancock St | West St | Hancock Pl | Massachusetts Ave | Broadway Ter,17,1,1,39,4,0,0,35,2,0,2,0,0,0,0,0,0,0,9,0,0,https://www.cambridgema.gov/TheWorks/documents/MassAveNo795_SitePlan-2005.zip
+"6,4",Plan traces added,Webster Ave | Plymouth St | Bristol St | Hampshire St | Windsor St | Portsmouth St | Seckel St | York St | Hamlin St | Berkshire St | Clark St | Crossland St | Berkshire Pl | Market St,31,1,1,82,9,8,3,69,18,0,18,0,0,0,0,0,0,0,2,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209Webster.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Contract24_202012-EC8.pdf#page=1
+"7,4",Plan traces added,Cardinal Medeiros Ave | Berkshire St | Plymouth St | Cornelius Way | York Pl | Vandine St | Berkshire Pl | Michael Way | Bristol St | Binney St | Hardwick St | Memorial Way | York St,26,4,3,78,6,3,1,69,20,2,18,0,0,0,0,0,0,0,8,0,0,https://www.cambridgema.gov/TheWorks/documents/BinneyStormSurveyBase2016.zip | https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip
+"11,4",Plan traces added,Second St | First St | Thorndike St | Spring St | Hurley St,13,2,2,36,0,0,0,36,9,0,9,0,0,0,0,0,0,0,3,0,0,https://www.cambridgema.gov/TheWorks/documents/Ch90Contract16_Second.zip
+"12,4",Plan traces added,Land Blvd | Monsignor OBrien Hwy | Cambridge Pkwy | Canal Pk | Leighton St,7,4,3,15,1,1,0,13,57,29,5,0,0,23,0,0,0,0,5,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPointGoreSt_9608.zip | https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"13,4",Plan traces added,Monsignor OBrien Hwy | Museum Way | Education St | Charlestown Ave | Land Blvd,9,6,4,18,0,0,0,18,42,29,2,0,0,11,8,0,0,0,14,0,0,https://www.cambridgema.gov/TheWorks/documents/NorthPointGoreSt_9608.zip | https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"14,4",No verified street alignment in reviewed sources,Education Cir | Education St,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"15,4",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,5",No verified street alignment in reviewed sources,Coolidge Ave | Greenough Blvd,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-9,5",No verified street alignment in reviewed sources,Greenough Blvd,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,5",No verified street alignment in reviewed sources,Greenough Blvd,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"-7,5",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,5",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,5",No verified street alignment in reviewed sources,Memorial Dr | Banks St | Elmer St | Akron St | Putnam Ave | Walker Ct | Callender St,9,1,1,34,6,0,1,27,0,0,0,0,0,0,0,0,0,0,4,0,0,
+"12,5",No verified street alignment in reviewed sources,Cambridge Pkwy | Land Blvd | Cambridgeside Pl,5,1,1,14,2,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"13,5",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-10,6",No verified street alignment in reviewed sources,Greenough Blvd,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-9,6",No verified street alignment in reviewed sources,Greenough Blvd,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-8,6",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"7,6",Plan traces added,Galilei Way | Broadway,15,5,3,56,10,14,0,42,124,47,16,0,0,61,0,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/Binney2016-9493-GrandJunction.zip | https://www.cambridgema.gov/TheWorks/documents/BinneyStormSurveyBase2016.zip | https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip
+"12,6",No verified street alignment in reviewed sources,Cambridge Pkwy,1,1,1,4,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"13,6",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,7",Archive only,River Street Bridge,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,https://www.cambridgema.gov/-/media/files/cdd/transportation/projects/bridges/riverstandwesternave/605527riverwestern75reduced.pdf#page=23
+"-1,7",Plan traces added,Memorial Dr | River St | Blackstone St | River Street Bridge | Putnam Ave,11,1,1,26,9,9,1,15,8,5,2,0,0,1,0,0,3,3,3,0,0,https://www.cambridgema.gov/-/media/files/cdd/transportation/projects/bridges/riverstandwesternave/605527riverwestern75reduced.pdf#page=23 | https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf#page=37
+"1,7",No verified street alignment in reviewed sources,Magazine St | Kelly Rd | Chalk St | Pleasant St | Fairmont St | Upton St | Corporal McTernan St | Lawrence St | Laurel St | Erie St | Prince St | Pleasant Pl | Rockwell St,26,1,1,75,4,5,2,66,0,0,0,0,0,0,0,0,0,0,4,1,1,
+"5,7",Plan traces added,Massachusetts Ave | State St | Osborn St | Windsor St | Albany St | Front St | Village St | Landsdowne St | Cross St | Purrington St,29,13,10,59,6,1,1,52,137,55,31,0,0,51,97,0,0,0,0,2,2,https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip | https://www.cambridgema.gov/TheWorks/documents/SouthMa_ForestCity_181Mass.zip | https://www.cambridgema.gov/TheWorks/documents/WaverlyEndicottVassar.zip
+"6,7",Plan traces added,Albany St | Vassar St | Portland St | Main St,8,2,2,34,7,3,0,27,1,0,1,0,0,0,0,0,0,0,0,8,8,https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip
+"11,7",No verified street alignment in reviewed sources,Memorial Dr | Longfellow Bridge | First St | Main St,10,0,0,18,3,1,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"12,7",No verified street alignment in reviewed sources,Longfellow Bridge,1,0,0,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"6,8",Plan traces added,Massachusetts Ave | Vassar St,5,4,4,34,8,4,1,25,26,2,18,0,0,6,0,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip | https://www.cambridgema.gov/TheWorks/documents/WaverlyEndicottVassar.zip
+"7,8",No verified street alignment in reviewed sources,Memorial Dr,2,0,0,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"10,8",No matching locator or accepted trace,Memorial Dr,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"11,8",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"12,8",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,9",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,9",No verified street alignment in reviewed sources,Memorial Dr | Riverside Rd | Magazine St,7,3,3,10,1,0,0,9,0,0,0,0,0,0,0,0,0,0,6,0,0,
+"5,9",Plan traces added,Amherst Aly | Memorial Dr | Endicott St | Danforth St | Amherst St,9,4,3,28,7,0,1,20,9,4,3,0,0,2,0,0,6,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_AmherstAlley.zip
+"6,9",Plan traces added,Memorial Dr | Amherst St | Massachusetts Ave | Harvard Bridge | Danforth St,12,4,4,22,4,0,1,17,3,1,1,0,0,1,0,0,2,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_AmherstAlley.zip
+"7,9",No verified street alignment in reviewed sources,Memorial Dr,3,1,1,3,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"8,9",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"9,9",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"10,9",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"11,9",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-2,10",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,10",No verified street alignment in reviewed sources,Memorial Dr,2,1,1,9,1,0,0,8,0,0,0,0,0,0,0,0,0,0,1,0,0,
+"4,10",Plan traces added,Memorial Dr | Amherst Aly | Fowler St,6,1,1,6,1,0,0,5,2,1,0,0,0,1,0,0,2,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/CMH7_AmherstAlley.zip
+"5,10",No verified street alignment in reviewed sources,Memorial Dr | Endicott St,2,0,0,5,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"6,10",No verified street alignment in reviewed sources,Harvard Bridge,1,1,1,4,1,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"7,10",No verified street alignment in reviewed sources,Harvard Bridge,1,1,1,4,1,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"8,10",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"9,10",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"-1,11",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"0,11",No verified street alignment in reviewed sources,Brookline St | BU Bridge,1,1,1,3,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"1,11",Plan traces added,Memorial Dr | BU Bridge | Brookline St,3,1,1,3,0,0,0,2,6,6,0,0,0,0,0,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/GrandJunction2019.zip
+"2,11",Plan traces added,Memorial Dr | Vassar St | Amesbury St,6,1,1,12,3,0,0,9,5,3,2,0,0,0,3,0,0,0,0,2,1,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006.zip
+"3,11",Plan traces added,Memorial Dr,1,1,1,2,0,0,0,2,2,1,1,0,0,0,1,0,0,0,0,0,0,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006.zip
+"4,11",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+"5,11",No named street or accepted trace,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

@@ -2,33 +2,63 @@
 // information or measurements of lamp brightness enter this pass.
 import * as T from "three";
 
-// The viewer has a level ground plane and no camera roll. A second camera
-// below that plane sees the same street mirrored vertically on the screen.
-export function reflectCamera(source, mirror, direction) {
-  mirror.position.copy(source.position);
-  mirror.position.y *= -1;
+// A second camera on the far side of the street plane sees the same street mirrored vertically
+// on the screen. The plane passes through height y0 under the camera. On a hill it also leans with
+// the street, so pavement ahead reflects the buildings beside it. Both default to a level street at 0.
+const UP = new T.Vector3(0, 1, 0),
+  roll = new T.Vector3();
+export function reflectCamera(source, mirror, direction, y0 = 0, normal = UP) {
+  const across = 2 * (source.position.y - y0) * normal.y;
+  mirror.position.copy(source.position).addScaledVector(normal, -across);
   source.getWorldDirection(direction);
-  direction.y *= -1;
+  direction.addScaledVector(normal, -2 * direction.dot(normal));
+  roll.set(0, 1, 0).applyQuaternion(source.quaternion);
+  mirror.up.copy(roll.addScaledVector(normal, -2 * roll.dot(normal)).negate());
   mirror.lookAt(direction.add(mirror.position));
   mirror.projectionMatrix.copy(source.projectionMatrix);
   mirror.projectionMatrixInverse.copy(source.projectionMatrixInverse);
 }
 
-function wetMaterial(source, target, size, pavement) {
+// Foundations and lower blocks stand below the street plane, between it and the mirror camera.
+// Tilt the near plane onto the street to leave them out (Lengyel's oblique near plane).
+const plane = new T.Plane(),
+  clip = new T.Vector4(),
+  far = new T.Vector4();
+export function clipBelowStreet(mirror, source, y0, normal = UP, margin = 0.3) {
+  mirror.updateMatrixWorld();
+  mirror.matrixWorldInverse.copy(mirror.matrixWorld).invert();
+  plane.setFromNormalAndCoplanarPoint(normal, roll.set(source.position.x, y0, source.position.z));
+  plane.constant += margin;
+  plane.applyMatrix4(mirror.matrixWorldInverse);
+  clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+  const e = mirror.projectionMatrix.elements;
+  far.set((Math.sign(clip.x) + e[8]) / e[0], (Math.sign(clip.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]);
+  clip.multiplyScalar(2 / clip.dot(far));
+  e[2] = clip.x;
+  e[6] = clip.y;
+  e[10] = clip.z + 1;
+  e[14] = clip.w;
+  mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert();
+}
+
+function wetMaterial(source, target, size, street, pavement) {
   const material = source.clone();
   // Smooth wet patches catch grazing light. Leave the simpler fallback unchanged.
   if (material.isMeshStandardMaterial) {
     material.roughness = pavement ? 0.77 : 0.61;
     material.normalScale.setScalar(pavement ? 0.82 : 0.63);
   }
-  material.customProgramCacheKey = () => "wet-" + pavement;
-  material.onBeforeCompile = (shader) => {
+  material.customProgramCacheKey = () => "wet-" + pavement + "-" + source.customProgramCacheKey();
+  material.onBeforeCompile = (shader, renderer) => {
+    source.onBeforeCompile(shader, renderer);
     shader.uniforms.reflection = { value: target.texture };
     shader.uniforms.resolution = { value: size };
+    shader.uniforms.street = street;
     shader.fragmentShader =
       `
       uniform sampler2D reflection;
       uniform vec2 resolution;
+      uniform vec4 street; // The mirror plane in view space
       float mottling(vec2 p){
         vec2 i = floor(p), f = fract(p);
         f = f*f*(3.-2.*f);
@@ -59,6 +89,10 @@ function wetMaterial(source, target, size, pavement) {
         pool *= clamp(1.32 - roughnessFactor*.66, .7,1.);
       #endif
       float sheen = (.22 + .78*grazing) * (.16 + .59*pool) * ${pavement ? ".64" : "1."};
+      // One mirror fits the street around the viewer. Pavement on another slope stands off that
+      // plane, where the picture belongs to somewhere else, so it stays wet but loses the mirror.
+      float off = max(0.,abs(dot(street.xyz,-vViewPosition)+street.w)-.6) / length(vViewPosition);
+      sheen *= 1.-smoothstep(.015,.05,off);
       outgoingLight = outgoingLight * (.78-.36*pool) + reflected * sheen;
       #include <opaque_fragment>
     `,
@@ -157,10 +191,10 @@ function lampGlow(positions, height) {
   return new T.Points(geometry, material);
 }
 
-export function afterRain(city, renderer, ground, buildings, mats, dome) {
+export function afterRain(city, renderer, ground, buildings, mats, dome, wet = true) {
   const size = new T.Vector2(),
-    target = new T.WebGLRenderTarget(1, 1);
-  const mirror = new T.PerspectiveCamera(),
+    target = wet ? new T.WebGLRenderTarget(1, 1) : null;
+  const mirror = wet ? new T.PerspectiveCamera() : null,
     dir = new T.Vector3();
   const originals = new Map(),
     materials = new Map();
@@ -170,15 +204,18 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
     if (!materials.has(base)) materials.set(base, make(base));
     mesh.material = materials.get(base);
   }
+  const street = { value: new T.Vector4(0, 1, 0, 0) };
   const surfaces = [];
-  for (const mesh of ground.children) {
+  for (const mesh of wet ? ground.children : []) {
     if (mesh.name !== "Street lights") surfaces.push(mesh);
     const walk = mesh.material === mats.walk.mat;
     if (walk || mesh.material === mats.pave.mat)
-      replace(mesh, (m) => wetMaterial(m, target, size, walk));
+      replace(mesh, (m) => wetMaterial(m, target, size, street, walk));
   }
   for (const mesh of buildings.children) {
     if (mesh.name !== "Glazing" && !mesh.userData.pilotGlass) continue;
+    // Panes with rooms behind them already light their own lamps.
+    if (mesh.material.userData.reflective) continue;
     if (!mesh.geometry.attributes.paneLevel) addPaneLevels(mesh);
     replace(mesh, windowMaterial);
   }
@@ -188,24 +225,41 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
   // Only the nearest fixtures light the surrounding meshes. All lamp heads
   // get a soft halo in the same position as the corresponding light source.
   const lights = Array.from(
-    { length: Math.min(heads.length, 4) },
+    { length: wet ? Math.min(heads.length, 4) : 0 },
     () => new T.PointLight(0xffb260, 0, 77, 2),
   );
+  const ordered = heads.slice(), lastPosition = new T.Vector3(NaN, NaN, NaN);
+  const byDistance = (a, b) => a.distanceToSquared(lastPosition) - b.distanceToSquared(lastPosition);
   city.add(glow, ...lights);
   return {
-    beforeDraw(camera) {
+    wet,
+    // On measured terrain pass the street elevation under the camera and its normal.
+    beforeDraw(camera, y0 = 0, normal) {
       renderer.getDrawingBufferSize(size);
-      const scale = Math.min(0.5, 760 / Math.max(size.x, size.y));
-      target.setSize(Math.max(1, Math.round(size.x * scale)), Math.max(1, Math.round(size.y * scale)));
-      const ordered = heads
-        .slice()
-        .sort((a, b) => a.distanceToSquared(camera.position) - b.distanceToSquared(camera.position));
-      for (let i = 0; i < lights.length; i++) {
-        lights[i].position.copy(ordered[i]);
-        const fade = T.MathUtils.smoothstep(ordered[i].distanceTo(camera.position), 62, 125);
-        lights[i].intensity = 990 * (1 - fade);
+      // Dry nights need only the warm panes and one batch of lamp halos.
+      if (!wet) {
+        height.value = size.y;
+        return;
       }
-      reflectCamera(camera, mirror, dir);
+      const scale = Math.min(0.5, 760 / Math.max(size.x, size.y));
+      const w = Math.max(1, Math.round(size.x * scale)), h = Math.max(1, Math.round(size.y * scale));
+      if (target.width !== w || target.height !== h) target.setSize(w, h);
+      if (!lastPosition.equals(camera.position)) {
+        lastPosition.copy(camera.position);
+        // Keep the original tie order for equidistant lamps.
+        for (let i = 0; i < heads.length; i++) ordered[i] = heads[i];
+        ordered.sort(byDistance);
+        for (let i = 0; i < lights.length; i++) {
+          lights[i].position.copy(ordered[i]);
+          const fade = T.MathUtils.smoothstep(ordered[i].distanceTo(lastPosition), 62, 125);
+          lights[i].intensity = 990 * (1 - fade);
+        }
+      }
+      reflectCamera(camera, mirror, dir, y0, normal);
+      plane.setFromNormalAndCoplanarPoint(normal || UP, roll.set(camera.position.x, y0, camera.position.z));
+      plane.applyMatrix4(camera.matrixWorldInverse);
+      street.value.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant);
+      if (normal) clipBelowStreet(mirror, camera, y0, normal);
       for (const mesh of surfaces) mesh.visible = false;
       dome.position.copy(mirror.position);
       height.value = target.height;
@@ -227,7 +281,81 @@ export function afterRain(city, renderer, ground, buildings, mats, dome) {
       city.remove(glow, ...lights);
       glow.geometry.dispose();
       glow.material.dispose();
-      target.dispose();
+      target?.dispose();
     },
   };
+}
+
+// One static buffer. Wrap the world-space field around the eye, so moving down
+// the street gives parallax without streaming positions from the CPU.
+export function precipitation(kind, pixelRatio = 1) {
+  const snow = kind === "snow";
+  const seeds = new Float32Array(400 * 3);
+  for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random();
+  const geometry = new T.BufferGeometry();
+  geometry.setAttribute("position", new T.BufferAttribute(seeds, 3));
+  const material = new T.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: {
+      time: { value: 0 }, drift: { value: new T.Vector2() }, snow: { value: snow },
+      pixelRatio: { value: pixelRatio }, wind: { value: new T.Vector2() },
+      // Street under the eye: elevation, then rise per foot toward the east and north.
+      street: { value: new T.Vector3() },
+    },
+    vertexShader: `
+      uniform float time, pixelRatio;
+      uniform vec2 drift, wind;
+      uniform vec3 street;
+      uniform bool snow;
+      varying float opacity;
+      varying vec2 streak;
+      void main(){
+        float seed = fract(position.x*37. + position.z*19.);
+        vec3 p = position * 46.;
+        p.xz += drift;
+        float speed = (snow ? 3.2 : 29.) * (.75 + .5*seed);
+        p.y -= time * speed;
+        streak = vec2(0.,1.);
+        if (snow) {
+          float phase = time * (1.1 + .6*seed) + position.y*63.;
+          vec2 sway = wind / max(4.,length(wind));
+          p.xz += vec2(.42*sin(phase),.32*cos(phase)) + .66*sway*sin(.78*phase);
+        } else {
+          vec3 fall = mat3(viewMatrix) * vec3(wind.x,-speed,wind.y);
+          if (length(fall.xy) > 1.) streak = normalize(vec2(fall.x,-fall.y));
+        }
+        p = mod(p - cameraPosition + 23.,46.) - 23.;
+        float dist = length(p);
+        opacity = smoothstep(1.,4.,dist) * (1.-smoothstep(12.,23.,dist));
+        float ground = street.x + street.y*p.x - street.z*p.z;
+        opacity *= smoothstep(0.,1.,p.y + cameraPosition.y - ground) * (.74 + .26*seed);
+        gl_Position = projectionMatrix * vec4(mat3(viewMatrix)*p,1.);
+        // Clamp in CSS pixels before scaling to the drawing buffer.
+        float size = snow ? clamp((73. + 38.*seed)/max(dist,1.),3.,11.)
+                          : clamp(248./max(dist,1.),9.,26.);
+        gl_PointSize = size * pixelRatio;
+      }`,
+    fragmentShader: `
+      uniform bool snow;
+      varying float opacity;
+      varying vec2 streak;
+      void main(){
+        vec2 p = gl_PointCoord - .5;
+        if (snow) {
+          float flake = 1. - smoothstep(.065,.5,length(p));
+          gl_FragColor = vec4(1.,.965,.89,.86*flake*opacity);
+        } else {
+          float across = abs(dot(p,vec2(streak.y,-streak.x)));
+          float along = dot(p,streak);
+          float line = (1.-smoothstep(.012,.065,across)) * smoothstep(-.5,.20,along);
+          gl_FragColor = vec4(.62,.77,.94,.7*line*(1.-smoothstep(.32,.5,along))*opacity);
+        }
+        #include <colorspace_fragment>
+      }`,
+  });
+  const drops = new T.Points(geometry, material);
+  drops.frustumCulled = false;
+  drops.renderOrder = 10;
+  drops.name = kind;
+  return drops;
 }

@@ -1,0 +1,326 @@
+[
+  {
+    "kind": "electric",
+    "label": "River Street Bridge · 115 kV, north trace",
+    "note": "Shown on the 2013 bridge plan. Bridge crossing, vertical position and current status unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/cdd/transportation/projects/bridges/riverstandwesternave/605527riverwestern75reduced.pdf",
+    "page": 23,
+    "sheet": "605527 sheet 23",
+    "date": "2013-01",
+    "status": "historical",
+    "points": [
+      [
+        -1350.7,
+        -6139.3
+      ],
+      [
+        -1293.4,
+        -6113.4
+      ],
+      [
+        -1196.7,
+        -6070.1
+      ],
+      [
+        -1170.2,
+        -6060.4
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "River Street Bridge · 115 kV, south trace",
+    "note": "Shown on the 2013 bridge plan. Bridge crossing, vertical position and current status unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/cdd/transportation/projects/bridges/riverstandwesternave/605527riverwestern75reduced.pdf",
+    "page": 23,
+    "sheet": "605527 sheet 23",
+    "date": "2013-01",
+    "status": "historical",
+    "points": [
+      [
+        -1349.5,
+        -6142.3
+      ],
+      [
+        -1292.0,
+        -6116.3
+      ],
+      [
+        -1206.1,
+        -6077.7
+      ],
+      [
+        -1167.8,
+        -6066.3
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "River Street Bridge · 30-inch crossing",
+    "note": "Existing 30-inch gas line marked for replacement. Bridge crossing, vertical position and current status unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/cdd/transportation/projects/bridges/riverstandwesternave/605527riverwestern75reduced.pdf",
+    "page": 23,
+    "sheet": "605527 sheet 23",
+    "date": "2013-01",
+    "status": "historical",
+    "points": [
+      [
+        -1337.0,
+        -6172.1
+      ],
+      [
+        -1287.5,
+        -6151.2
+      ],
+      [
+        -1208.0,
+        -6117.7
+      ],
+      [
+        -1155.5,
+        -6095.5
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Memorial Drive at River Street · 115 kV, north trace",
+    "note": "Electric line labeled EVR QL-B on the preconstruction survey. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1133.4,
+        -6050.6
+      ],
+      [
+        -1086.1,
+        -6029.5
+      ],
+      [
+        -1032.5,
+        -6007.2
+      ],
+      [
+        -991.8,
+        -5989.0
+      ],
+      [
+        -942.7,
+        -5961.7
+      ],
+      [
+        -923.6,
+        -5952.4
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Memorial Drive at River Street · 115 kV, south trace",
+    "note": "Electric line labeled EVR QL-B on the preconstruction survey. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1132.1,
+        -6053.4
+      ],
+      [
+        -1060.7,
+        -6020.9
+      ],
+      [
+        -989.1,
+        -5990.1
+      ],
+      [
+        -935.6,
+        -5960.7
+      ],
+      [
+        -922.6,
+        -5954.5
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Memorial Drive at River Street · Memorial Drive north conduit",
+    "note": "Electric line labeled EVR QL-B on the preconstruction survey. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1086.8,
+        -5990.3
+      ],
+      [
+        -1088.9,
+        -5969.7
+      ],
+      [
+        -1091.1,
+        -5950.6
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Memorial Drive at River Street · Crossing to River Street",
+    "note": "Electric line labeled EVR QL-B on the preconstruction survey. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1086.6,
+        -5990.3
+      ],
+      [
+        -1049.7,
+        -5991.0
+      ],
+      [
+        -1013.9,
+        -5990.6
+      ]
+    ]
+  },
+  {
+    "kind": "electric",
+    "label": "Memorial Drive at River Street · Memorial Drive south conduit",
+    "note": "Electric line labeled EVR QL-B on the preconstruction survey. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1008.5,
+        -6037.8
+      ],
+      [
+        -1005.4,
+        -6061.6
+      ],
+      [
+        -1002.9,
+        -6088.3
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Memorial Drive at River Street · 36-inch gas main",
+    "note": "Existing 36-inch line labeled NGRD QL-B. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1122.7,
+        -6073.7
+      ],
+      [
+        -1111.2,
+        -6069.3
+      ],
+      [
+        -1071.8,
+        -6052.3
+      ],
+      [
+        -1006.9,
+        -6018.2
+      ],
+      [
+        -974.5,
+        -6003.0
+      ],
+      [
+        -922.8,
+        -5979.8
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Memorial Drive at River Street · 30-inch gas main",
+    "note": "Existing 30-inch line labeled NGRD QL-B. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1121.3,
+        -6076.9
+      ],
+      [
+        -1105.8,
+        -6070.2
+      ],
+      [
+        -1062.9,
+        -6051.3
+      ],
+      [
+        -973.5,
+        -6009.0
+      ],
+      [
+        -920.8,
+        -5984.1
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Memorial Drive at River Street · Telephone duct",
+    "note": "Telephone bank labeled T VRZ QL-B. Provider unconfirmed. Ends at the selected survey limit. Current status and depth unknown.",
+    "source": "https://www.cambridgema.gov/-/media/files/publicworksdepartment/engineering/cityprojects/riverstreet/riverstreetplansforweb2.pdf",
+    "page": 37,
+    "sheet": "EX-1.01",
+    "date": "2022-04",
+    "status": "historical",
+    "points": [
+      [
+        -1068.1,
+        -6012.0
+      ],
+      [
+        -1050.0,
+        -6003.2
+      ],
+      [
+        -1015.6,
+        -5987.8
+      ],
+      [
+        -960.1,
+        -5962.2
+      ],
+      [
+        -926.2,
+        -5945.9
+      ]
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "place": "City Hall, Cambridge, MA (cambridge-2026-12-23, row 5030, building 517-38, map-lot 118-33, parcel F_762736_2959059)",
+  "period": "FY2016–FY2027",
+  "claim": "The Cambridge Property Database extract assesses map-lot 118-33, PID 8790, as 815 Massachusetts Ave for every year from FY2016 through FY2027. Each of those rows lists owner_coownername CITY HALL and owner_address 795 MASSACHUSETTS AVE.",
+  "source": "https://data.cambridgema.gov/resource/eey2-rv59.json?gisid=118-33&$select=pid,gisid,address,yearofassessment,owner_coownername,owner_address&$order=yearofassessment",
+  "credit": "Cambridge Assessing Department, Cambridge Property Database FY2016-FY2027",
+  "source_date": "FY2027 extract, rows updated 2026-11-18",
+  "locator": "Dataset eey2-rv59, gisid 118-33, PID 8790. Each assessment year from 2016 through 2027 lists address 815 Massachusetts Ave, owner_coownername CITY HALL, and owner_address 795 MASSACHUSETTS AVE.",
+  "checked": "2026-12-25",
+  "limits": "The Property Database page for PID 8790 is headed 815 Massachusetts Ave and shows the same owner mailing block. The Master Addresses List uses 795 Massachusetts Ave for this lot. Neither source settles which number is on the door."
+}

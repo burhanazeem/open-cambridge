@@ -30,13 +30,13 @@ Open `data/cambridge-parcels-fy2027.csv` as UTF-8. Import identifiers as text, p
 
 ## Address search
 
-The CDD layer gives each parcel one address, so other doors on the same lot are missing. The atlas and street viewer also search the City's [Master Addresses List](https://data.cambridgema.gov/d/vup6-kpwv), stored in `data/addresses.csv` under the same license. The parcel inventory above is unchanged.
+The CDD layer gives each parcel one address, so other doors on the same lot are missing. The atlas, parcel map, street viewer and building index also search the City's [Master Addresses List](https://data.cambridgema.gov/d/vup6-kpwv), stored in `data/addresses.csv` under the same license. The parcel inventory above is unchanged.
 
-`python3 addresses.py` links each address to a parcel in `walk/addresses.json.gz` by map-lot only, never by proximity or a similar address. About 50 addresses do not name exactly one numbered parcel. Most of those are parks, kiosks and utility equipment standing in a street. They keep the City's own coordinates and no lot. The script also places the result in the built atlas and walk, so new data needs no rebuild. Use `--check` to verify all of it.
+`python3 addresses.py` links each address to a parcel in `walk/addresses.json.gz` by map-lot only, never by proximity or a similar address. About 50 addresses do not name exactly one numbered parcel. Most of those are parks, kiosks and utility equipment standing in a street. They keep the City's own coordinates and no lot. The script also places the result in the built atlas and walk, so these viewers need no separate rebuild. Use `--check` to verify all of it.
 
 Search suggests a street when its name is misspelled. House numbers must match exactly. When a number is not on the typed street, search lists the nearest real ones there, then the same number on a street with a longer name. Enter opens the first result, but never another street.
 
-The City refreshes the list weekly. To update this copy run `python3 addresses.py --fetch`, then `python3 check_project.py --viewer`.
+The City refreshes the list weekly. To update this copy run `python3 addresses.py --fetch`, `python3 verify/build.py`, then `python3 check_project.py --viewer`.
 
 ## Review flags and intersection details
 

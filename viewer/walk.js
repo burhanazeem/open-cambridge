@@ -1,16 +1,39 @@
+import { seatEnvelopeGround } from "./envelope-ground.mjs";
+import { showChecks } from "./site-checks.mjs";
+import { scenarioPanel, wireProposal } from "./scenarios.mjs";
+import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
+import { parkwayTraffic } from "./parkway-traffic.mjs";
+import { streetsideLife } from "./streetside-life.mjs";
+import { streetContact } from "./street-contact.mjs";
+import { campusCanopy } from "./avenue-campus.mjs";
+import { studyFor } from "./avenue-catalog.mjs";
+import { avenueStops, avenuePlace } from "./avenue-route.mjs";
+import { photoLinks } from "./avenue-sources.mjs";
+import { onAvenue, avenueLayer, isAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
+import { networkViewer, modes as gridModes } from "./city-layers.js";
+import { utilityViewer, transparentStreet } from "./river-cutaway.js";
+import { riverPatch, walkingHeight } from "./river-street.js";
+import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from "./river-route.mjs";
 import { placeView } from "./place-view.js";
+import { addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
+import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
 import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
+import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
+  isFoundry, oldVestibule } from "./foundry.mjs";
 import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
-import { setWallFinish, trialTextures } from "./oc-materials.js";
+import { setWallFinish } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
-import { afterRain } from "./rain.js";
+import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
+import { watchLiveWeather } from "./live-weather.js";
+import { createSkyMenu } from "./sky-menu.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { linkedBuilding, lotLink, searchedBuilding } from "./links.mjs";
+import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
 import { massingFor, massingNotes } from "./massing.mjs";
@@ -18,18 +41,41 @@ import { massingModel } from "./massing-model.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
-import { faster, followTurn, readPace, turnLabel, walkRate } from "./walking.mjs";
-import { alongPath, bearing, createWalls, look, rejoin } from "./roam.mjs";
+import { faster, followTurn, turnLabel, walkRate } from "./walking.mjs";
+import { alongPath, bearing, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
+import {
+  BIKE_EYE_HEIGHT,
+  WALK_EYE_HEIGHT,
+  bikeInput,
+  cameraRoll,
+  createBikeState,
+  resetBike,
+  rigPose,
+  ringBell,
+  speedMph,
+  stepBike,
+  treadPath,
+} from "./bike.mjs";
 import { drawGround } from "./ground.js";
+import { buildingSite, createTerrain, drapeGeometry, drapeGround, drapeDetails, drapeSquareDetails, drapeProps, drapeTrees, seatBuildings } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { houses, ensureTiles, hasModel } from "./houses.js";
-import { greenery } from "./green.js";
-import { addPilot } from "./pilot.js";
+import { houses, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
+import { art } from "./architecture.js";
+import { dispose, disposeMaterials } from "./dispose.js";
+import { generateTrees, greenery } from "./green.js";
+import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
+import { geometryJobs } from "./geometry-jobs.mjs";
+import { riverPark, nearMemorial, memorialRecords, illustrateBank, localStreets } from "./memorial-layer.mjs";
+import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { walkTrains } from "./walk-trains.js";
-import { trainCard } from "./rail.js";
+import { staleReport, trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
 import { busCard } from "./bus.js";
+import { carFreeData, version, viewName } from "./car-free.js";
+import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
+import { walkStorefronts } from "./walk-storefronts.js";
+import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
   canvas = $("scene"),
   mini = $("mini"),
@@ -46,12 +92,22 @@ const clean = (t) =>
     .replaceAll("|", ", ");
 const fmt = (x) => Number(x).toLocaleString("en-US", { maximumFractionDigits: 1 });
 const near = (b, x, y, r) => x + r >= b[0] && x - r <= b[2] && y + r >= b[1] && y - r <= b[3];
+const STREET_NEAR = 0.35; // ft to the near plane while walking
 const city = new T.Scene(),
-  cam = new T.PerspectiveCamera(61, 1, 0.35, 1450),
+  cam = new T.PerspectiveCamera(61, 1, STREET_NEAR, 1450),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
+let avenue, river, riverStreets, bankRows;
+let contact, life, traffic;
+let streetMotion = false, streetTime = 0, streetWait = 0;
+const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let renderer,
+  sun,
   lighting,
+  liveLook,
+  stopWeather,
+  drops,
   evening,
   skybox,
   mats,
@@ -60,6 +116,8 @@ let renderer,
   nav,
   streets,
   water,
+  // Measured ground (terrain.js). A level plane until the data loads, or if it cannot.
+  terrain = { enabled: false, elevationAt: () => 0, slopeAt: () => [0, 0] },
   P,
   B,
   byId,
@@ -82,14 +140,18 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
-  pace: readPace(new URLSearchParams(location.search).get("pace")),
-  grade: (new URLSearchParams(location.search).get("grade") ?? "film") === "film",
-  textures: trialTextures(location.search),
-  textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
-  light: lightName(new URLSearchParams(location.search).get("light")),
+  ...walkSettings(new URLSearchParams(location.search), location.hash),
   auto: false,
+  showBars: true,
+  terrain: new URLSearchParams(location.search).get("terrain") !== "0",
+  envelope: "",
 };
-let anchor = [Infinity, Infinity],
+let bike = createBikeState(),
+  bikeMouseYaw = 0,
+  lastMph = -1,
+  bellTimer;
+let sharpness = 4,
+  anchor = [Infinity, Infinity],
   stamp = 0,
   building = false,
   dirty = true,
@@ -101,7 +163,10 @@ let anchor = [Infinity, Infinity],
   statusTimer,
   lastStreet = "",
   lastUI = 0,
+  pendingHUD = null,
   shownMap;
+// Created with the other controls, after the opening view.
+let skyMenu;
 const at = () => {
   const s = nav.sample(pos);
   return foot ? { ...s, x: foot[0], y: foot[1] } : s;
@@ -113,8 +178,7 @@ let trains = null,
   trainCount = 0;
 // Live buses (viewer/walk-buses.js), loaded the same way.
 let buses = null,
-  busesLoading = null,
-  busCount = 0;
+  busesLoading = null;
 // The card for the train car under the pointer, as on the parcel map (viewer/rail.js trainCard).
 function trainAt(x, y) {
   if (!trains?.visible || localView) return null;
@@ -126,10 +190,22 @@ function busAt(x, y) {
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   return buses.pick(ray);
 }
+// The Harvard Square what-ifs (viewer/walk-car-free.js). Null shows the streets as mapped.
+let square = null,
+  squareRequest = 0;
 // A train car or a bus under the pointer, trains first.
 const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y);
+// Only expire the visible card when its own feed changes or the report ages out.
+let transitTip;
+function expireTransitTip(layer, count) {
+  if (!transitTip || transitTip.layer !== layer) return;
+  if (!count || layer.error || layer.retrieved !== transitTip.retrieved || staleReport(transitTip.vehicle))
+    showTrainCard(null);
+}
 function showTrainCard(info, x, y) {
   const tip = $("trainTip");
+  const layer = info?.bus ? buses : trains;
+  transitTip = info && { layer, retrieved: layer.retrieved, vehicle: info.vehicle };
   if (!info) return void (tip.hidden = true);
   if (info.bus) return showCard(busCard(info.route, info.vehicle), x, y);
   const route = trains.data.routes.find((r) => r.id === info.route);
@@ -157,6 +233,12 @@ function showCard(card, x, y) {
 // street while buildings keep hiding what is behind them. Ground materials are shared with buildings,
 // so each mesh gets its own copy, and the original comes back when X-ray turns off.
 function xrayGround(on, g = ground) {
+  if (utilities?.mode || network?.mode) on = false;
+  // Train X-ray must borrow the dry material, never a wet reflection shader.
+  if (evening?.wet) {
+    evening.dispose();
+    evening = null;
+  }
   g?.traverse((o) => {
     if (!o.isMesh) return;
     if (on && !o.userData.solidMaterial) {
@@ -171,34 +253,114 @@ function xrayGround(on, g = ground) {
   });
   dirty = true;
 }
+// Local place signs (viewer/walk-storefronts.js), loaded the first time the option is turned on.
+// ?at=2026-12-28T13:00 shows open and closed as of another Cambridge time.
+const shopAtTime = new URLSearchParams(location.search).get("at");
+const shopPreview = fromCambridge(shopAtTime);
+const shopDate = () => shopPreview || new Date();
+let shops = null, shopsLoading = null, shopRequest = 0;
+// The nearest point on the street an address names, for the side of a building a sign goes on.
+function shopStreet([x, y], address) {
+  const s = nav.sample(targetPos(x, y, splitAddress(address || "").street));
+  return [s.x, s.y];
+}
+// The ground a sign's height counts from: the pavement, or the floor of its building where that is higher.
+function shopLevel(at, building) {
+  const ground = terrain.elevationAt(...at);
+  return building ? Math.max(ground, buildingSite(building, terrain, streets).base) : ground;
+}
+function shopAt(x, y) {
+  if (!shops?.visible || localView) return null;
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  return shops.pick(ray);
+}
+function showShopCard(items) {
+  closeDetails();
+  setWalk(false);
+  showTrainCard(null);
+  showPlaces($("parcel"), items, shops.data, { date: shopDate(), preview: !!shopPreview,
+    links: (item) => placeLinks(item, false, shopAtTime) });
+  $("detail").hidden = false;
+  $("detail").scrollTop = 0;
+}
+async function showShops(on) {
+  const request = ++shopRequest;
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("shops", "1");
+  else url.searchParams.delete("shops");
+  history.replaceState(null, "", url);
+  if (on) {
+    shopsLoading ??= walkStorefronts(city, { byRow, buildings: B, streetPoint: shopStreet,
+      inside: (p) => walls.inside(...p), date: shopDate, level: shopLevel });
+    try {
+      const loaded = await shopsLoading;
+      if (request !== shopRequest || !$("shops").checked) return;
+      shops = loaded;
+    } catch (err) {
+      // A failed load must be retried even if the layer was switched off while waiting.
+      shopsLoading = null;
+      if (request !== shopRequest) return;
+      throw err;
+    }
+    const s = at();
+    shops.visible = !state.roof;
+    shops.update(s.x, s.y);
+  } else if (shops) {
+    shops.visible = false;
+    if ($("parcel").querySelector(".storeClock")) closeDetails();
+  }
+  dirty = true;
+}
 let trainRequest = 0, trainFailure = false;
 let busRequest = 0, busFailure = false;
 async function showBuses(on) {
   const request = ++busRequest;
+  dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
   if (on) url.searchParams.set("buses", "1");
   else url.searchParams.delete("buses");
   history.replaceState(null, "", url);
   if (on) {
-    busesLoading ??= walkBuses(city, nav);
+    busesLoading ??= walkBuses(city, nav, terrain);
     try {
       const loaded = await busesLoading;
       if (request !== busRequest || !$("buses").checked) return;
       buses = loaded;
     } catch (err) {
-      if (request !== busRequest) return;
       busesLoading = null;
+      if (request !== busRequest) return;
       throw err;
     }
     const s = at();
-    busCount = buses.update(s.x, s.y);
+    buses.update(s.x, s.y);
   }
   if (buses) buses.visible = on;
   if (!on) {
     busFailure = false;
-    $("trainTip").hidden = true;
+    expireTransitTip(buses, 0);
   }
   dirty = true;
+}
+// Where to stand to look down the Brattle Street block from the Mass Ave end.
+const brattleEnd = () => ({ id: "brattle", title: "Brattle Street", position: nav.nearest(-2056, -1670, { dx: -1, dy: -0.24 }), look: [-2012, -1662, -1.81, 0.02] });
+async function showSquare(view, move = false) {
+  if (move && state.plain) return;
+  const request = ++squareRequest, on = view !== "today";
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("square", view);
+  else url.searchParams.delete("square");
+  history.replaceState(null, "", url);
+  for (const b of $("squareBar").querySelectorAll("button"))
+    b.setAttribute("aria-pressed", String(b.dataset.square === view));
+  $("squareNote").hidden = !on;
+  $("squareTrucks").hidden = view !== "brattle";
+  $("squareNote").querySelector("a").href = "baseline.html#place=harvard&square=" + view;
+  const next = on ? version(await carFreeData(), view) : null;
+  if (request !== squareRequest) return;
+  square = next;
+  // From the plaza the block is around the corner, so picking it walks you there.
+  if (view === "brattle" && move && !state.plain && !state.roof && Math.hypot(at().x + 2160, at().y + 1695) > 140) return goPlace(brattleEnd(), true);
+  await loadBlock(true);
 }
 async function showTrains(on) {
   const request = ++trainRequest;
@@ -207,14 +369,14 @@ async function showTrains(on) {
   else url.searchParams.delete("trains");
   history.replaceState(null, "", url);
   if (on) {
-    trainsLoading ??= walkTrains(city, water);
+    trainsLoading ??= walkTrains(city, water, terrain);
     try {
       const loaded = await trainsLoading;
       if (request !== trainRequest || !$("trains").checked) return;
       trains = loaded;
     } catch (err) {
-      if (request !== trainRequest) return;
       trainsLoading = null;
+      if (request !== trainRequest) return;
       throw err;
     }
     trains.xray = $("xray").checked;
@@ -225,7 +387,7 @@ async function showTrains(on) {
   if (trains) trains.visible = on;
   if (!on) {
     trainFailure = false;
-    $("trainTip").hidden = true;
+    expireTransitTip(trains, 0);
     xrayGround(false);
   }
   dirty = true;
@@ -233,6 +395,7 @@ async function showTrains(on) {
 function setup() {
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
+  contact = streetContact(renderer);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -240,7 +403,7 @@ function setup() {
   city.fog = new T.FogExp2("#e7e8dc", 0.0039);
   skybox = sky(city);
   skybox.scale.setScalar(1.32);
-  const sun = new T.DirectionalLight();
+  sun = new T.DirectionalLight();
   const fill = new T.HemisphereLight();
   city.add(sun, sun.target, fill);
   lighting = createLighting(sun, fill, skybox, city.fog, city.background);
@@ -258,6 +421,10 @@ function setup() {
   sun.shadow.normalBias = 0.08;
   sun.shadow.bias = -0.00046;
   mats = materials();
+  // Oblique views down a street are the common case here. Eight samples keep slabs and siding crisp.
+  sharpness = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  setFacadeSharpness(sharpness);
+  for (const { mat } of Object.values(mats)) if (mat.map) mat.map.anisotropy = sharpness;
   for (const v of Object.values(mats)) v.mat.userData.shared = true;
   function size() {
     renderer.setSize(innerWidth, innerHeight, false);
@@ -270,33 +437,74 @@ function setup() {
   size();
   addEventListener("resize", size);
 }
-function dispose(group) {
-  if (!group) return;
-  city.remove(group);
-  let materials = new Set();
-  group.traverse((o) => {
-    if (o.isInstancedMesh) o.dispose();
-    o.geometry?.dispose();
-    if (o.material && !o.material.userData.shared) materials.add(o.material);
-  });
-  for (let m of materials) {
-    m.map?.dispose();
-    m.dispose();
-  }
-}
 function notice(s, lasting = 3800) {
   clearTimeout(statusTimer);
   $("notice").textContent = s;
   $("notice").hidden = false;
   statusTimer = setTimeout(() => ($("notice").hidden = true), lasting);
 }
-function shadowAt(x, y) {
+// Sunlight is aimed at the local street, so shadows keep their depth range on a hill.
+function aimSun(x, y) {
   lighting.aim(x, y);
+  for (const p of [sun.position, sun.target.position]) p.y += terrain.elevationAt(x, y);
+}
+function shadowAt(x, y) {
+  aimSun(x, y);
   renderer.shadowMap.needsUpdate = true;
 }
 let shadowCenter = [Infinity, Infinity];
 function blockCenter(s) {
   return state.roof && focusB ? focusB : [s.x, s.y];
+}
+// Trees and trim hide the glass, glass hides the walls and buildings hide the ground. Drawing in
+// that order skips shading for anything already covered. The picture is the same.
+function nearestFirst(ground, buildings) {
+  for (const mesh of buildings.children) {
+    if (mesh.renderOrder) continue;
+    if (mesh.name === "Glazing" || mesh.userData.pilotGlass) mesh.renderOrder = 1;
+    else if (mesh.geometry?.attributes.wallInfo) mesh.renderOrder = 2;
+  }
+  for (const mesh of ground.children)
+    if (mesh.isMesh && !mesh.renderOrder && !mesh.material.transparent) mesh.renderOrder = 3;
+}
+const requestTrees = geometryJobs(
+  () => new Worker("walk/tree-worker.js?v=@@WORKER@@"),
+  (output) => output.wood && output.leaves,
+);
+const requestBuildings = geometryJobs(
+  () => new Worker("walk/building-worker.js?v=@@BUILDINGS@@"),
+  ({ shells, pilot }, input) =>
+    shells.rows instanceof Map && shells.rows.size === input.houses.length &&
+    shells.vertices instanceof Float32Array && shells.surfaces instanceof Uint8Array &&
+    shells.vertices.length === shells.surfaces.length * TRIANGLE_FLOATS &&
+    shells.eaves instanceof Float32Array && shells.eaves.length === shells.surfaces.length &&
+    Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
+);
+const previousMaterials = new Set();
+function blockTrees(x, y, along, local) {
+  const ordered = [];
+  const tree = (...point) => ordered.push(point);
+  const maxTrees = innerWidth < 650 ? 50 : 85;
+  const points = local.trees.filter(
+    (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
+  );
+  const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
+  points.sort((a, b) => distance(a) - distance(b));
+  const detailed = points.slice(0, maxTrees);
+  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+  // Keep the next blocks shaded. The far crowns share the same three
+  // batches, colors and tree inventory as the full branch geometry.
+  if (along) {
+    campusCanopy({ tree }, x, y, innerWidth < 700);
+    const nearTrees = new Set(detailed);
+    const compact = innerWidth < 700;
+    const farTrees = local.trees.filter(p => !nearTrees.has(p) &&
+      distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
+    farTrees.sort((a, b) => distance(a) - distance(b));
+    for (const p of farTrees.slice(0, compact ? 70 : 175))
+      tree(p[0]/10, -p[1]/10, p[2] || 11, true);
+  }
+  return ordered;
 }
 async function loadBlock(force = false) {
   const s = at(),
@@ -304,21 +512,80 @@ async function loadBlock(force = false) {
   if (!force && (building || Math.hypot(x - anchor[0], y - anchor[1]) < 155)) return;
   const seq = ++stamp;
   building = true;
-  const missing = await ensureTiles(x, y);
+  try {
+    await buildBlock(seq, x, y, force);
+  } finally {
+    if (seq === stamp) building = false;
+  }
+  // Movement or a view change may have shifted the center while waiting.
+  if (seq === stamp && !localView) {
+    const [cx, cy] = blockCenter(at());
+    if (Math.hypot(cx - x, cy - y) > 155) return loadBlock();
+  }
+}
+async function buildBlock(seq, x, y, force) {
+  const bank = !state.plain && state.memorial && nearMemorial(x, y);
+  const [missing, records] = await Promise.all([ensureTiles(x, y), bank ? memorialRecords() : null]);
   if (seq !== stamp) return;
   const g = new T.Group(),
     h = new T.Group(),
     t = new T.Group();
-  const standing = state.plain ? [] : await approvedNear(x, y);
+  // Approved buildings take the place of today's footprints. A lot cleared for a zoning
+  // estimate shows the estimate alone.
+  const standing = (state.plain ? [] : await approvedNear(x, y)).filter((m) => cleared < 0 || m.lot !== cleared);
   if (seq !== stamp) return;
   const gone = new Set(standing.flatMap((m) => m.replaces));
-  const group = B.filter((b) => near(b.box, x, y, 760) && !gone.has(b[4]));
+  // Exclude the lot before dispatching shells or selecting the illustrated
+  // facades. The Avenue skyline and Memorial's linked wings can also draw
+  // buildings outside the local block.
+  const keep = (b) => !gone.has(b[4]) && (cleared < 0 || b[5][0]?.[0] !== cleared);
+  const group = B.filter((b) => near(b.box, x, y, 760) && keep(b));
   const detail = !state.plain && state.textured;
-  if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
-  groundMats = detail ? surfaces.mats : mats;
-  drawGround(g, streets, water, x, y, groundMats);
-  if (detail) surfaces.bake(g, group, x, y);
-  if (!state.plain) streetscape(g, streets, x, y, mats);
+  if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
+  const along = !state.plain && state.avenue && onAvenue(streets, x, y);
+  const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront : surfaces.mats;
+  if (bank) riverStreets ??= localStreets(streets);
+  const local = bank ? riverStreets : streets;
+  const harvard = !state.plain && nearHarvard(x, y);
+  const points = state.plain ? [] : blockTrees(x, y, along, local);
+  // Only movement can keep drawing the previous block. Opening the page,
+  // jumping to a distant camera or changing modes must never wait on a worker.
+  const pending = !force && points.length && requestTrees(seq, points);
+  // Four of the pilot sites also have a street study. Choose a single
+  // owner before either generator emits walls, and leave the pilot alone
+  // if a building ID no longer identifies one and only one footprint.
+  const studies = along ? group.filter(studyFor) : [];
+  const omit = along ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
+  const sites = state.plain ? [] : selectPilot(x, y, 485, omit).filter(({ id }) => {
+    const b = byId.get(id);
+    return !b || keep(b);
+  });
+  let buildings;
+  if (!force && !state.plain) {
+    const ids = new Set(sites.map((site) => site.id));
+    const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
+      ids.has(b[0]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)));
+    if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
+  }
+  const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
+  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined);
+  const plaza = visiblePlaza(square, state.plain, x, y);
+  // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
+  const finished = !!plaza?.service_lanes;
+  if (harvard) {
+    paveSquare(g, x, y, finished);
+    squareLamps(g, streets.lights);
+  }
+  if (plaza) pavePlaza(g, plaza, nextMats);
+  // Capture only the pavement meshes. The shared AO canvas still belongs
+  // to the visible block until this one is ready to take its place.
+  const pavement = { children: g.children.slice(), userData: g.userData };
+  if (fittings) g.add(fittings);
+  const surfaceCount = g.children.length;
+  const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
+  const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
+  if (!state.plain) streetscape(g, streets, x, y, nextMats, (...run) => (foundry && oldFence(...run)) || oldPlaza(...run));
+  if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
     if (!surfaces.mats.glass.mat.userData.reflective) {
@@ -328,28 +595,110 @@ async function loadBlock(force = false) {
       surfaces.mats.glass = { ...mats.glass, mat: glass };
     }
   }
-  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass);
-  houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y);
+  // Pilot meshes come before the landmark and street layers. On blocks
+  // without a pilot, overlap those layers with the ordinary roof and wall job.
+  let prepared = sites.length && buildings ? await buildings : null;
+  if (seq !== stamp) {
+    dispose(g);
+    dispose(h);
+    return;
+  }
+  const pilot = mountPilot(h, prepared?.pilot ?? buildPilot(sites), finishGlass, sharpness);
+  const ordinary = addLandmarks(h, group, state.plain);
+  // Reserve named Avenue facades before houses() draws them. The Avenue's
+  // affected map is populated during that draw, too late to decide ownership.
+  const reserved = new Set(studies.map(b => b[4]));
+  if (records && (cleared >= 0 || gone.size)) for (const b of B) if (!keep(b)) reserved.add(b[4]);
+  const nextBankRows = records ? illustrateBank(h, ordinary, byRow, records, pilot, reserved) : null;
+  // Killian Court can span the edge of the loaded block. Keep its far wings
+  // out of the Avenue's background wall batch as well.
+  const loaded = along && nextBankRows ? new Set(group) : null;
+  if (loaded) for (const row of nextBankRows) loaded.add(byRow.get(row));
+  const street = along
+    ? avenueLayer({
+        all: cleared < 0 && !gone.size ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
+        sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail, square: harvard,
+      })
+    : null;
+  // The bridge reads flat water and fence heights before the block moves onto terrain.
+  drapeGround(pavement, terrain, x, y);
+  drapeProps(g, terrain, surfaceCount);
+  if (fittings) drapeDetails(fittings, terrain);
+  if (street) drapeDetails(street.life, terrain);
+  // Give the current view a frame during a move. Detailed pilot generation
+  // already yields to the camera unless it fell back to the renderer.
+  if (!force && !document.hidden && (along || (!prepared && points.length)))
+    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  if (!sites.length && buildings) prepared = await buildings;
+  const buffers = pending ? await pending : null;
+  if (seq !== stamp) {
+    street?.field.texture.dispose();
+    dispose(g);
+    dispose(h);
+    return;
+  }
+  if (detail) surfaces.bake(pavement, group, x, y);
+  const remaining = nextBankRows ? ordinary.filter(b => !nextBankRows.has(b[4])) : ordinary;
+  // The Avenue draws its own named fronts, so the Square adds only the buildings it leaves out.
+  const squareStart = h.children.length;
+  const mine = harvard ? addHarvardSquare(h, remaining, x, y, nextMats, finished, along ? isAvenueStudy : null) : remaining;
+  if (harvard) drapeSquareDetails(h, squareStart, terrain);
+  houses(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells);
+  street?.finish();
+  seatBuildings(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
+    streets, mats: nextMats, plain: state.plain, sites: terrainSites });
+  // These seat themselves, so they join after the City's buildings have moved onto the ground.
   for (const m of standing)
     if (near([m.placement.east, m.placement.north, m.placement.east, m.placement.north], x, y, 760))
-      h.add(m.shape ? massingModel(m.shape, m.lot) : permitModel(m, finishGlass));
+      h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
+  groundMats = street?.mats ?? nextMats;
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
-    const maxTrees = innerWidth < 650 ? 50 : 85;
-    const points = streets.trees.filter(
-      (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
-    );
-    const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
-    points.sort((a, b) => distance(a) - distance(b));
-    for (const p of points.slice(0, maxTrees)) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
-    flora.finish();
+    flora.finish(buffers ?? generateTrees(T, points, 0, true));
+    if (plaza) {
+      const added = greenery(T, t, 0, { castShadows: true });
+      if (harvard && finished) for (const [east, north] of squareTrees()) added.tree(east, -north, 8);
+      const furnitureStart = h.children.length;
+      for (const [east, north] of furnishPlaza(h, plaza, group)) added.tree(east, -north, 9);
+      drapeSquareDetails(h, furnitureStart, terrain);
+      added.finish();
+    }
+    drapeTrees(t, terrain);
+    if (along) {
+      canopyLight(t);
+      g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
+      if (g.userData.leaves) {
+        drapeDetails(g.userData.leaves, terrain);
+        g.add(g.userData.leaves);
+      }
+    }
     lighting.tintTrees(t);
+    if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
+  art.on.value = detail ? 1 : 0;
+  if (detail) nearestFirst(g, h);
   evening?.dispose();
   evening = null;
-  dispose(ground);
-  dispose(solids);
-  dispose(trees);
+  avenue?.field.texture.dispose();
+  // Publish the river, picking rows and block together after any pending
+  // worker job. A newer camera can supersede this block while it waits.
+  if (bank && !river) {
+    river = riverPark(city, true);
+    drapeDetails(river, terrain);
+  }
+  if (river) river.visible = bank;
+  lighting.corridor(bank || along);
+  bankRows = nextBankRows;
+  avenue = street;
+  transparentStreet(ground,null);
+  xrayGround(false,ground);
+  // Three releases a shader program when its last material is disposed.
+  // Drop old geometry now, but let the next draw reuse matching programs.
+  // A second swap before that draw still retains at most one block.
+  disposeMaterials(previousMaterials);
+  dispose(ground, previousMaterials);
+  dispose(solids, previousMaterials);
+  dispose(trees, previousMaterials);
   ground = g;
   solids = h;
   trees = t;
@@ -358,7 +707,6 @@ async function loadBlock(force = false) {
   city.add(g, h, t);
   if (trains?.visible && trains.xray) xrayGround(true, g);
   anchor = [x, y];
-  building = false;
   shadowAt(x, y);
   shadowCenter = [x, y];
   mapRoads = streets.paths.filter((r) => near(r.box, x, y, 555));
@@ -448,7 +796,8 @@ function updateHUD(s) {
   updateMap(s);
   if (s.name !== lastStreet) {
     lastStreet = s.name;
-    $("search").placeholder = localView ? "Find a place" : s.name ? s.name : "Find a parcel";
+    const streetName = s.name === "Massachusetts Ave" && innerWidth < 640 ? "Mass Ave" : s.name;
+    $("search").placeholder = localView ? "Find a place" : streetName || "Find a parcel";
     $("search").title = s.name;
   }
   if (pendingTurn) $("direction").textContent = turnLabel(pendingTurn) + " · " + Math.ceil(pendingTurn.distance) + " ft";
@@ -460,6 +809,7 @@ function updateHUD(s) {
     84,
   );
 }
+const terrainSites = new Map(); // Building elevations, kept between blocks
 let mark,
   marked = -1;
 function parcelOverlay() {
@@ -517,7 +867,7 @@ function parcelOverlay() {
       g.setAttribute("position", new T.Float32BufferAttribute(points, 3));
       mark.add(
         new T.Mesh(
-          g,
+          drapeGeometry(g, terrain),
           new T.MeshBasicMaterial({
             color: 0xff872e,
             side: T.DoubleSide,
@@ -579,6 +929,20 @@ async function readSites() {
   return permitSites(all, P.map((p) => p[2])).filter((s) => s.model);
 }
 let siteTurn = 0;
+// Open the approved buildings that a link names, on first load and on Back or Forward.
+async function readPermitLink(params) {
+  const turn = ++siteTurn, pick = ++approving, record = params.get("permit"), on = params.get("construction") === "1";
+  const next = on ? sites || await readSites().catch((e) => (console.warn("New construction unavailable", e), null)) : null;
+  let single = null;
+  if (record && !(next && permitNamed(permits, record)?.model))
+    single = await loadApproved(record).catch((e) => (console.warn("Permit drawing unavailable", e), null));
+  if (turn !== siteTurn || pick !== approving) return;
+  if (!next !== !sites) setBack.clear();
+  sites = next;
+  approved = single;
+  switched = -1;
+  $("construction").checked = !!sites;
+}
 async function showSites(on) {
   const turn = ++siteTurn, next = on ? await readSites() : null;
   if (turn !== siteTurn) return;
@@ -587,6 +951,7 @@ async function showSites(on) {
   approving++;
   switched = -1;
   setBack.clear();
+  if (on && state.envelope) leaveLot();
   const url = new URL(location.href);
   url.searchParams.delete("permit");
   if (on) url.searchParams.set("construction", "1");
@@ -619,7 +984,7 @@ function showPermits() {
   const views = list.map((r) => ({ r, id: r.model || r.record, massing: massingFor(r, p[8]) })).filter((v) => v.r.model || v.massing.shape);
   const first = views.find((v) => v.r.model) || views[0];
   const current = state.plain ? null : n >= 0 ? (setBack.has(sites[n].model) ? null : first) : views.find((v) => v.id === approved?.id);
-  const compact = !!first && (n >= 0 || !!current || switched === lot);
+  const compact = !!first && !state.envelope && (n >= 0 || !!current || switched === lot);
   if (current) switched = lot;
   const name = first?.r.model ? "Approved" : "Massing";
   const choice = (record, on, label) => '<button data-permit="' + record + '" aria-pressed="' + on + '">' + label + "</button>";
@@ -663,7 +1028,10 @@ function showPermits() {
 }
 async function switchSite(model, today) {
   if (today) setBack.add(model);
-  else setBack.delete(model);
+  else {
+    setBack.delete(model);
+    if (state.envelope) leaveLot();
+  }
   if (state.plain) {
     state.plain = false;
     updateLink();
@@ -675,6 +1043,7 @@ async function switchSite(model, today) {
 }
 async function goSite(n, step) {
   const { lot } = sites[n];
+  if (state.envelope) leaveLot();
   setBack.clear();
   permitsOpen = false;
   state.roof = true;
@@ -685,6 +1054,7 @@ async function goSite(n, step) {
 async function chooseApproved(record) {
   const turn = ++approving, next = record ? await loadApproved(record) : null;
   if (turn !== approving) return;
+  if (next && state.envelope) leaveLot();
   approved = next;
   const url = new URL(location.href);
   if (approved) {
@@ -700,12 +1070,237 @@ async function chooseApproved(record) {
   showPermits();
   $("permits")?.querySelector('.permitSwitch [aria-pressed="true"]')?.focus({ preventScroll: true });
 }
+// "allowed" remains the URL key for existing links. Only the opaque estimate
+// hides mapped buildings, and only when a shape exists for this parcel.
+// Keep one proposal while the same lot is redrawn or switched to Compare.
+let siteMaps, comparison;
+let envelopes, envelopesLoading, envelope, envelopeHeight, envelopeShown = "", cleared = -1;
+function setEnvelopeMode(mode) {
+  state.envelope = mode;
+  if (!mode) comparison = null;
+  const url = new URL(location.href);
+  if (mode) url.searchParams.set("envelope", mode);
+  else url.searchParams.delete("envelope");
+  if (url.href !== location.href) history.replaceState(null, "", url);
+}
+function frameEnvelope(p) {
+  const [left, south, right, north] = p.box;
+  focusB = [(left + right) / 2, (south + north) / 2];
+  state.range = clamp(Math.max(right - left, north - south) * 2, 240, 480);
+  state.angle = 38 * rad;
+}
+// Aim at the space between the estimate note and the card, which moves
+// below the drawing on a phone. Keep pointer picking in the same projection.
+function fitEnvelope() {
+  if (!envelope || !state.roof) {
+    if (cam.view?.enabled) cam.clearViewOffset();
+    return;
+  }
+  if (cam.view?.enabled && cam.view.width === innerWidth && cam.view.height === innerHeight) return;
+  const card = $("detail").getBoundingClientRect();
+  const left = card.width < innerWidth / 2 ? card.right : 0;
+  const top = $("estimateNote").getBoundingClientRect().bottom;
+  const bottom = left ? $("nav").getBoundingClientRect().top : card.top;
+  cam.setViewOffset(innerWidth, innerHeight, -left / 2, (innerHeight - top - bottom) / 2, innerWidth, innerHeight);
+  const room = Math.max(100, Math.min(innerWidth - left, bottom - top));
+  const [w, s, e, n] = P[selected].box;
+  const span = Math.max(e - w, n - s, envelopeHeight);
+  const fit = span * innerHeight / (1.65 * room * Math.tan(cam.fov * rad / 2));
+  state.range = clamp(Math.max(Math.min(Math.max(e - w, n - s) * 2, 480), fit), 240, 950);
+}
+function seatEnvelope() {
+  seatEnvelopeGround(envelope, terrain, P[selected].box);
+}
+function envelopeOverlay(loc = "") {
+  const baseOnly = !!comparison?.baseOnly;
+  const key = loc && loc + state.envelope + baseOnly;
+  if (key === envelopeShown) return;
+  dispose(envelope);
+  if (cam.view?.enabled && !(loc && envelopeShown.startsWith(loc))) cam.clearViewOffset();
+  envelope = null;
+  envelopeShown = "";
+  $("estimateNote").hidden = true;
+  dirty = true;
+  if (!loc) return;
+  envelope = envelopeMesh(envelopes.lots[loc][0], state.envelope === "compare", baseOnly);
+  envelopeHeight = new T.Box3().setFromObject(envelope).max.y;
+  seatEnvelope();
+  city.add(envelope);
+  envelopeShown = key;
+  $("estimateNote").hidden = false;
+}
+async function clearLot(next = -1) {
+  if (next === cleared) return;
+  cleared = next;
+  await loadBlock(true);
+}
+// A jump already requests a new block. Reset the lot without starting a second rebuild.
+function leaveLot() {
+  envelopeOverlay();
+  cleared = -1;
+  setEnvelopeMode("");
+}
+async function showEnvelope() {
+  const el = $("envelope"), p = P[selected], mode = state.envelope;
+  if (!el || !p) {
+    setEnvelopeMode("");
+    envelopeOverlay();
+    return clearLot();
+  }
+  const loc = p[2], id = encodeURIComponent(loc);
+  const linksToLot = '<div class="lotTools"><a href="lots/#' + id + '">Check this lot →</a></div>';
+  const start = '<button class="pine" data-envelope="allowed">Estimate what you could build</button>';
+  const button = (key, label) => '<button data-envelope="' + key + '"' + (key ? ' aria-pressed="' +
+    (mode === key) + '"' + (mode === key ? ' class="on"' : "") : "") + ">" + label + "</button>";
+  const render = (html) => {
+    el.innerHTML = html;
+    for (const b of el.querySelectorAll("button")) b.onclick = () => chooseEnvelope(b.dataset.envelope).catch(error);
+  };
+  if (!mode) {
+    envelopeOverlay();
+    render(start + linksToLot);
+    return clearLot();
+  }
+  let drawn;
+  try {
+    if (!envelopes) {
+      render('<div class="envelopeModes"><span role="status">Loading estimate…</span>' + button("", "Hide") + '</div>' + linksToLot);
+      envelopesLoading ??= dataFile("walk/envelopes.json.gz?v=@@ENVELOPES@@");
+      const data = await envelopesLoading;
+      if (!data?.lots || !data.rules) throw Error("Invalid zoning data");
+      envelopes = data;
+      if (!el.isConnected || $("detail").hidden || state.envelope !== mode) return;
+    }
+    if (comparison?.loc !== loc) comparison = { loc, baseOnly: false };
+    const notes = envelopeNotes(envelopes, loc, chosen?.[1] || 0);
+    const { sections, links } = envelopeSources(envelopes, loc);
+    drawn = notes.drawn;
+    envelopeOverlay(drawn ? loc : "");
+    const key = '<p class="envelopeKey"><i></i>Base estimate' +
+      (notes.conditional ? '<span id="conditionalKey"' + (comparison.baseOnly ? " hidden" : "") + '><i></i>Conditional</span>' : "") + "</p>";
+    render('<div class="envelopeModes" role="group" aria-label="Housing estimate">' +
+      (drawn ? button("allowed", "Est. shape") + button("compare", "Compare") : '<span>No shape drawn</span>') +
+      button("", "Hide") + "</div>" + (drawn ? key : "") + linksToLot +
+      '<details id="siteChecks"><summary>Checking site maps…</summary><div></div></details>' +
+      scenarioPanel(envelopes, loc, p[5], comparison.baseOnly) +
+      notes.lines.map((line) => "<p>" + clean(line) + "</p>").join("") +
+      (links.length ? "<small>City maps and ordinances through " + clean(envelopes.through) + ". § " +
+        clean(sections.join(", ")) + " · " + links.map(([name, url]) => '<a href="' + clean(url) +
+        '" target="_blank" rel="noopener">' + clean(name) + " ↗</a>").join(" ") +
+        ' <a href="https://github.com/burhanazeem/open-cambridge/blob/main/ZONING.md" target="_blank" rel="noopener">Method ↗</a></small>' : ""));
+    const checks = el.querySelector("#siteChecks");
+    checks.open = !!comparison.checks?.open;
+    comparison.checks = checks;
+    siteMaps ??= dataFile("walk/site-checks.json.gz?v=@@CHECKS@@").then(data => {
+      if (!data?.sites || !data.levels) throw Error("Invalid site maps");
+      return data;
+    }).catch(() => {
+      siteMaps = null;
+      return null;
+    });
+    siteMaps.then(data => {
+      if (checks.isConnected) showChecks(checks, data, loc);
+    });
+    // Reuse the inputs and their listeners. loadBlock() can rebuild the
+    // entire parcel card, even with no change to the selected parcel.
+    const panel = el.querySelector(".scenario");
+    if (panel && comparison.panel) panel.replaceWith(comparison.panel);
+    else if (panel) {
+      comparison.panel = panel;
+      wireProposal(el, envelopes, loc);
+    }
+    const toggle = el.querySelector("#extraHeight");
+    if (toggle) toggle.onchange = () => {
+      comparison.baseOnly = !toggle.checked;
+      el.querySelector("#conditionalKey").hidden = comparison.baseOnly;
+      envelopeOverlay(loc);
+    };
+  } catch (e) {
+    envelopesLoading = null;
+    if (!el.isConnected || $("detail").hidden || state.envelope !== mode) return;
+    console.warn("Zoning estimate unavailable", e);
+    envelopes = null;
+    envelopeOverlay();
+    setEnvelopeMode("");
+    render('<p role="alert">The estimate could not load.</p>' + button(mode, "Try again") + linksToLot);
+    return clearLot();
+  }
+  return clearLot(drawn && mode === "allowed" ? selected : -1);
+}
+async function chooseEnvelope(mode) {
+  const i = selected;
+  if (mode && !state.envelope) {
+    frameEnvelope(P[i]);
+    changeView(true);
+  }
+  setEnvelopeMode(mode);
+  updateLink();
+  showPermits();
+  await showEnvelope();
+  if (selected === i && !$("detail").hidden && (!state.envelope || mode === state.envelope)) {
+    const el = $("envelope");
+    (el?.querySelector("[aria-pressed=true]") || el?.querySelector("button"))?.focus({ preventScroll: true });
+  }
+}
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
+const riverRide = {id:"memorial", title:"Memorial Drive", hint:"Ride & race"};
+function launchRide() {
+  const dialog = $("course");
+  if (dialog.open) return;
+  $("views").open = false;
+  setWalk(false);
+  held.clear();
+  pauseRide();
+  // Release the parent view's multisampled buffers while the embedded
+  // ride owns a second WebGL renderer. draw() recreates them on return.
+  contact.dispose();
+  const ride = document.createElement("iframe");
+  ride.title = "Memorial Drive";
+  const embedded = $("memorialPage");
+  if (embedded) {
+    const bytes = Uint8Array.from(atob(embedded.textContent), c => c.charCodeAt(0));
+    ride.srcdoc = new TextDecoder().decode(bytes);
+  } else ride.src = "memorial.html";
+  // Keep an exit outside the iframe until its first rendered frame. The
+  // response may be missing, or WebGL may be unavailable on this device.
+  const back = document.createElement("button");
+  back.textContent = "← Back to city";
+  back.onclick = () => dialog.close();
+  ride.addEventListener("rideready", () => {
+    back.remove();
+    if (dialog.open) ride.focus();
+  }, { once: true });
+  dialog.replaceChildren(ride, back);
+  dialog.showModal();
+  dialog.onclose = () => {
+    dialog.replaceChildren();
+    canvas.focus({ preventScroll:true });
+    clock.getDelta();
+    dirty = true;
+  };
+}
+let pendingVisit; // Only the latest Back/Forward destination matters during a place load.
 const placeHash=p=>"#place="+placeKey(p);
 function syncPlaces(s){
+  $("squareBar").hidden = state.plain || !!localView || !nearSquare(s.x, s.y);
   const p=localView?.place;
-  const next=p||nearbyPlace(s);
+  let next=p||nearbyPlace(s);
+  if(next?.id==="river" && !onBlock(s.x,s.y)) next=null;
+  if(!next && !state.plain && state.memorial && nearMemorial(s.x,s.y,180)) next=riverRide;
+  const river=next?.id==="river";
+  const design = riverDesign && !state.plain;
+  if (nearby === next && (!river || ($("riverCompare").disabled === state.plain &&
+      $("riverCompare").getAttribute("aria-pressed") === String(design)))) return;
+  $("riverControls").hidden=!river;
+  $("openSpot").hidden=$("vicinity").hidden=river;
+  if(river){
+    $("riverCompare").textContent=design?"2022 design ⇄":"City GIS ⇄";
+    $("riverCompare").disabled=state.plain;
+    $("riverCompare").setAttribute("aria-pressed",String(design));
+    $("riverCompare").title=state.plain?"Choose Illustrated to compare the plans":riverDesign?
+      "Show the original GIS at this camera":"Show the 2022 design study at this camera";
+  }
   if(nearby===next)return;
   nearby=next;
   for(const btn of $("places").children){
@@ -727,6 +1322,7 @@ function restoreCity(){
   $("placeSettings").open=false;
   lastStreet="";lastUI=0;nearby=null;
   showMode();
+  updateBikeUI();
 }
 function releasePlace(update=true){
   if(!localView)return;
@@ -759,15 +1355,118 @@ function localStep(feet){
   dirty=true;
   return true;
 }
-async function goPlace(place,onStreet=false,initial=false){
+let riverDesign=false, riverRoute=null, utilities=null, network=null;
+// The utility sections use depths relative to a level street. Keep the
+// preference in the link and restore it when returning above ground.
+function syncTerrain(rebuild = false) {
+  const cutaway = !!(network?.mode || utilities?.mode);
+  const enabled = !!terrain.data && state.terrain && !cutaway;
+  $("terrain").disabled = !terrain.data || cutaway;
+  $("terrain").checked = enabled;
+  $("terrain").title = !terrain.data ? "Elevation unavailable" : cutaway ? "Utility sections use level ground" : "";
+  if (terrain.enabled === enabled) return;
+  terrain.enabled = enabled;
+  terrainSites.clear();
+  marked = -1;
+  trains?.layTrack();
+  if (shops) shops.visible = false;
+  if (river) {
+    dispose(river);
+    river = null;
+  }
+  if (envelope) seatEnvelope();
+  if (rebuild && ground) loadBlock(true).catch(error);
+  dirty = true;
+}
+function setNetwork(next,update=true,scope){
+  if(next){
+    if(utilities.mode)setUnderground("");
+    if(riverDesign || riverRoute){
+      riverRoute=null;riverDesign=false;$("riverStop").value="";
+      loadBlock(true).catch(error);
+    }
+    if(state.roof)changeView(false);
+    closeDetails();
+    $("placeSettings").open=false;
+    $("trainTip").hidden=true;
+    if(document.pointerLockElement)document.exitPointerLock();
+  }
+  evening?.dispose();evening=null;
+  transparentStreet(ground,null);
+  xrayGround(false);
+  network.setView(next,scope);
+  syncTerrain(true);
+  if(!next && trains?.visible && trains.xray)xrayGround(true);
+  if(update){
+    const s=at();
+    const target="point="+Math.round(s.x)+","+Math.round(s.y)+(next&&foot?"~field":"");
+    const filter=(network.scope==="dry"?"~routes":network.scope==="all"?"~networks":"")+
+      (network.subset?"~"+network.subset:$("networkInferred").checked?"":"~direct")+
+      ($("networkWire").checked?(next==="fixtures"?"~wires":""):"~no-wires");
+    if(next || location.hash.startsWith("#point="))
+      history.replaceState(null,"",viewLink(target,state)+(next?filter+"~"+next:""));
+  }
+  renderer.shadowMap.needsUpdate=true;
+  dirty=true;
+}
+function setUnderground(next,update=true){
+  if(next && network?.mode)setNetwork("",false);
+  if(!utilities)return;
+  // Return borrowed materials before swapping display modes or rebuilding.
+  evening?.dispose();evening=null;
+  transparentStreet(ground,null);
+  xrayGround(false);
+  utilities.setView(next);
+  syncTerrain(true);
+  if (next) $("trainTip").hidden = true;
+  if(!utilities.mode && trains?.visible && trains.xray) xrayGround(true);
+  if(update && /^#(?:place|street)=river(?:~|$)/.test(location.hash)){
+    const base=location.hash.replace(/~(underground|below|block)$/,"");
+    history.replaceState(null,"",base+(utilities.mode?"~"+utilities.mode:""));
+  }
+  renderer.shadowMap.needsUpdate=true;
+  lastUI=0;dirty=true;
+}
+const onRiverWalk = () => riverRoute && riverRoute.foot===foot && !state.bike;
+function setRiverFoot(u,dir) {
+  foot=sidewalk(u);
+  riverRoute={u,dir,foot};
+  const [dx,dy]=[Math.sin(riverYaw)*dir,Math.cos(riverYaw)*dir];
+  pos=nav.nearest(...riverGrid(u,0),{dx,dy});
+}
+function aimRiver() {
+  const glance = innerWidth < 650 ? .29 : .38;
+  state.yaw=riverYaw+(riverRoute.dir===1?glance:Math.PI-glance);
+  state.tilt=-.095;
+  dirty=true;
+}
+function stepRiver(feet) {
+  const {u,dir}=riverRoute;
+  const target=u+feet*dir;
+  setRiverFoot(clamp(target,8,593),dir);
+  if(target!==riverRoute.u){
+    setWalk(false);
+    notice("End of the sidewalk study. Reverse or use WASD to keep exploring.");
+  }
+  const s=at();
+  if (Math.hypot(s.x-anchor[0],s.y-anchor[1])>155) loadBlock().catch(error);
+  focusB=null;closeDetails();dirty=true;
+}
+async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
+  if(network?.mode)setNetwork("",false);
   if(placeBusy)return;
-  setWalk(false);held.clear();clearTurn();
+  setWalk(false);clearBike();clearTurn();
+  showTrainCard(null);
   const same=localView?.place.id===place.id;
   const resume=!onStreet&&nearby?.id===place.id&&!state.roof?pos:null;
   const match=same&&place.id==="central"
     ? {distance:localView.d,dir:localView.dir,yaw:state.yaw,tilt:state.tilt}
     : null;
-  const hash=onStreet?"#street="+place.id:placeHash(place);
+  const river=place.id==="river"&&!onStreet;
+  const cut=place.id==="river"?(view??utilities.mode):"";
+  const hash=(onStreet?"#street="+place.id:placeHash(place)+(river&&stop!=="pleasant"?"~"+stop:""))+(cut?"~"+cut:"");
+  utilities.clear();
+  setUnderground(cut,false);
   releasePlace(false);
   placeBusy=true;
   $("placeSettings").open=false;
@@ -775,21 +1474,44 @@ async function goPlace(place,onStreet=false,initial=false){
   $("detail").hidden=true;$("notice").hidden=true;
   $("cover").hidden=false;$("loading").textContent="Opening "+place.title+"…";
   state.roof=false;state.plain=false;selected=-1;focusB=null;chosen=null;
-  pos=resume||streetEntry(nav,place);
+  pos=place.position||resume||streetEntry(nav,place);
   if(!resume)foot=null;
   $("atlas").href=atlasLink();
   turnToPath();
+  if (place.position && place.look) {
+    const [x, y, yaw, pitch] = place.look;
+    foot = [x, y];
+    state.yaw = yaw;
+    state.tilt = pitch;
+  }
+  if(river){
+    if(state.bike)setBike(false,false);
+    riverDesign=true;
+    const [u,tilt,glance]=stops[stop];
+    setRiverFoot(u,1);
+    aimRiver();
+    if(glance) state.yaw=riverYaw+glance;
+    state.tilt=tilt;
+    $("riverStop").value=stop;
+  } else {
+    riverRoute=null;
+    riverDesign=false;
+    $("riverStop").value="";
+  }
   if(place.id==="alewife"&&!place.model&&!onStreet){
     const s=at();
     state.yaw=ang(place.origin[0]-s.x,place.origin[1]-s.y);
   }
   showMode();
   if(!initial&&location.hash!==hash) history.pushState(null,"",hash);
+  leaveLot();
   try{
     await loadBlock(true);
+    if (pendingVisit) return;
     if(place.model&&!onStreet){
       try{
         localView=await placeView(renderer,place,()=>{dirty=true});
+        syncLighting();
         document.body.dataset.place=place.model;
         $("localBar").hidden=false;
         $("localName").textContent=place.title;
@@ -813,24 +1535,43 @@ async function goPlace(place,onStreet=false,initial=false){
       }
     }
     nearby=null;lastUI=0;dirty=true;
+    updateBikeUI();
     draw();
   }finally{
     placeBusy=false;
     $("cover").hidden=true;
     clock.getDelta();
+    const visit = pendingVisit;
+    pendingVisit = null;
+    visit?.();
   }
 }
 
+// Keep the last sample so a short drag or key press gets a final HUD update
+// even when the scene no longer needs a frame.
+function refreshHUD(s) {
+  const now = performance.now();
+  if (lastUI && now - lastUI < 80) {
+    pendingHUD = s;
+    return;
+  }
+  updateHUD(s);
+  lastUI = now;
+  pendingHUD = null;
+}
 function draw() {
   if(localView){
+    disposeMaterials(previousMaterials);
     localView.render(state);
-    if(!lastUI||performance.now()-lastUI>120){
-      updateHUD(localView.sample());lastUI=performance.now();
-    }
+    refreshHUD(localView.sample());
     dirty=false;
     return;
   }
+  if (utilities.mode&&!utilities.valid(at())) setUnderground("");
+  const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
+  fitEnvelope();
+  if (shops) shops.visible = $("shops").checked && !state.roof;
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
@@ -839,38 +1580,165 @@ function draw() {
     const covered = innerWidth < 650 && !$("detail").hidden && $("detail").classList.contains("compact");
     const pivot = focusB || [s.x, s.y],
       range = state.range * (covered ? 1.4 : 1),
-      hor = range * Math.cos(state.angle);
-    cam.position.set(
-      pivot[0] - dx * hor,
-      range * Math.sin(state.angle) + 15,
-      -pivot[1] + dy * hor,
-    );
-    const below = covered ? range * 0.2 : 0;
-    cam.lookAt(pivot[0] + dx * below, 15 + below * 0.35, -pivot[1] - dy * below);
+      hor = range * Math.cos(state.angle),
+      below = covered ? range * 0.2 : 0,
+      level = terrain.elevationAt(...pivot) + (envelope ? envelopeHeight / 2 : 15),
+      x = pivot[0] - dx * hor,
+      y = pivot[1] - dy * hor;
+    if (cam.near !== 4) {
+      cam.near = 4; // Finer depth steps keep paint above the ground from far away
+      cam.updateProjectionMatrix();
+    }
+    cam.up.set(0, 1, 0);
+    // Stay clear of a hill behind the camera.
+    cam.position.set(x, Math.max(range * Math.sin(state.angle) + level, terrain.elevationAt(x, y) + 30), -y);
+    cam.lookAt(pivot[0] + dx * below, level + below * 0.35, -pivot[1] - dy * below);
   } else {
-    cam.position.set(s.x, 5.75, -s.y);
-    cam.lookAt(s.x + dx, 5.75 + Math.tan(state.tilt), -s.y - dy);
+    if (cam.near !== STREET_NEAR) {
+      cam.near = STREET_NEAR;
+      cam.updateProjectionMatrix();
+    }
+    const riding = bikeActive();
+    const eyeY = terrain.elevationAt(s.x, s.y) + (riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT);
+    cam.up.set(0, 1, 0);
+    // Keep the eye at the same elevation when comparing the two views.
+    const floor = ((riverDesign&&!state.plain) || onRiverWalk()) ? walkingHeight(s.x,s.y) : 0;
+    cam.position.set(s.x, eyeY+floor, -s.y);
+    const dip = riding ? bike.brakeDip * 0.012 : 0;
+    cam.lookAt(s.x + dx, eyeY + floor + Math.tan(state.tilt - dip), -s.y - dy);
+    const roll = riding ? cameraRoll(bike.lean, wet) : 0;
+    if (roll) cam.rotateZ(roll);
   }
+  yieldTraffic(state.roof ? null : s);
   lighting.setFog(state.plain, state.roof);
+  if (avenue) {
+    avenue.life.visible = !state.roof;
+    if (avenue.skyline) avenue.skyline.visible = !state.roof;
+  }
+  const longView = (avenue || river?.visible) && !state.roof;
+  if (river?.visible) {
+    river.userData.autumn.value = state.light === "autumn";
+    // The same clock holds the water still during reduced-motion redraws.
+    riverStreets.riverWater().uniforms.time.value = streetTime;
+  }
+  const leaves = ground.userData.leaves;
+  if (leaves) leaves.visible = !!avenue && !state.roof && state.light === "autumn" &&
+    !state.plain && !utilities.mode && !network.mode;
+  if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
+    city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00056;
+  }
+  const far = longView ? 2200 : 1450;
+  if (cam.far !== far) {
+    cam.far = far;
+    cam.updateProjectionMatrix();
+  }
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
   if (Math.hypot(cx - shadowCenter[0], cy - shadowCenter[1]) > 86) {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
-  if (!state.plain && state.light === "rain") {
-    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox);
-    evening.beforeDraw(cam);
-  } else if (evening) {
+  const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
+  if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
+  streetMotion = !!longView && !state.plain && !utilities.mode && !network.mode &&
+    !(trains?.visible && trains.xray) && $("activity").checked;
+  if (streetMotion) {
+    const areas = { terrain, avenue: !!avenue, memorial: !!river?.visible };
+    life ??= streetsideLife(city, pocket.matches);
+    life.update(cam, streetTime, areas);
+    if (!$("buses").checked) {
+      traffic ??= parkwayTraffic(city, pocket.matches, lighting.windowSky.towardSun.value);
+      traffic.update(cam, streetTime, areas);
+    }
+  }
+  if (!streetMotion && life) life.group.visible = false;
+  if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
+  // The pavement mirror and the main view must share the current wire layer.
+  network.syncOverhead(s, !localView && !state.roof && (!state.plain || network.mode) &&
+    !utilities.mode && !riverDesign, avenue?.life.userData, terrain);
+  const glow = wet || liveLook?.nightFactor > 0;
+  const reflective = wet && !utilities.mode && !network.mode;
+  if (evening && (!glow || evening.wet !== reflective)) {
     evening.dispose();
     evening = null;
   }
-  renderer.render(city, cam);
-  if (!state.auto || !lastUI || performance.now() - lastUI > 140) {
-    updateHUD(s);
-    lastUI = performance.now();
+  if (glow) {
+    evening ??= afterRain(city, renderer, ground, solids, groundMats, skybox, reflective);
+    evening.beforeDraw(cam, y0, terrain.enabled ? terrain.normalAt(eastFt, -southFt) : undefined);
   }
+  if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
+  else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
+  else contact.draw(city, cam, !state.roof && state.grade && !state.plain &&
+    (avenue || river?.visible) && !pocket.matches && !wet && state.light !== "live");
+  disposeMaterials(previousMaterials);
+  refreshHUD(s);
   dirty = false;
+}
+function bikeActive() {
+  return state.bike && !state.roof && !localView;
+}
+function updateBikeUI() {
+  const active = bikeActive();
+  $("bike").classList.toggle("on", active);
+  $("bike").setAttribute("aria-pressed", String(active));
+  $("bikeRig").hidden = !active || !state.showBars;
+  $("bikeSpeed").hidden = !active;
+  $("faster").hidden = active;
+  if (active) {
+    const mph = Math.round(speedMph(bike.speed));
+    if (mph !== lastMph) {
+      lastMph = mph;
+      $("bikeSpeed").textContent = mph + " mph";
+    }
+    const pose = rigPose(bike);
+    $("bikeRig").style.transform =
+      `translate3d(calc(-50% + ${pose.x.toFixed(1)}px), ${pose.y.toFixed(1)}px, 0) ` +
+      `rotate(${pose.roll.toFixed(2)}deg) scale(${pose.scale.toFixed(4)})`;
+    $("bikeWheel").setAttribute("transform", `rotate(${pose.wheel.toFixed(2)} 420 196)`);
+    $("bikeTread").setAttribute("d", treadPath(bike.wheelPhase));
+  }
+}
+function pauseRide() {
+  if (!bikeActive()) return;
+  clearBike();
+  dirty = true;
+}
+function clearBike() {
+  // Reset keyboard and touch input together so a held key cannot carry into another mode.
+  held.clear();
+  bike = resetBike();
+  bikeMouseYaw = 0;
+  lastMph = -1;
+  updateBikeUI();
+}
+function setBike(on, announce = true) {
+  if (on && localView) releasePlace();
+  if (on && state.roof) changeView(false);
+  if (on) {
+    setWalk(false);
+    if (!state.bike && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
+  }
+  state.bike = on;
+  clearBike();
+  history.replaceState(null, "", bikeLink(location.href, on));
+  if (on && announce) {
+    canvas.focus({ preventScroll: true });
+    notice($("pedal").offsetWidth
+      ? "Hold Pedal to ride · Drag to steer · Hold Brake to stop"
+      : "W/S to pedal and brake · Shift to sprint · A/D to steer · B for bell", 4200);
+  }
+  dirty = true;
+}
+function soundBell() {
+  if (!bikeActive()) return;
+  ringBell();
+  const bell = $("bikeBell");
+  if (!bell) return;
+  clearTimeout(bellTimer);
+  bell.classList.remove("ringing");
+  void bell.getBoundingClientRect();
+  bell.classList.add("ringing");
+  bellTimer = setTimeout(() => bell.classList.remove("ringing"), 480);
 }
 let pendingTurn = null;
 function closeTurnMenu() {
@@ -883,7 +1751,10 @@ function clearTurn() {
   closeTurnMenu();
 }
 function setWalk(run) {
-  if (run) closeTurnMenu();
+  if (run) {
+    closeTurnMenu();
+    if (state.bike) setBike(false, false);
+  }
   state.auto = run;
   document.body.classList.toggle("strolling", run && state.light === "rain" && !state.plain);
   $("walk").classList.toggle("on", run);
@@ -892,6 +1763,7 @@ function setWalk(run) {
 }
 function turnToPath() {
   if(localView)return facePlace();
+  if(onRiverWalk())return aimRiver();
   let s = at();
   state.yaw = ang(s.dx, s.dy);
   state.tilt = 5 * rad;
@@ -901,12 +1773,14 @@ function turnToPath() {
 function step(feet) {
   if(placeBusy||localStep(feet))return;
   if (!$("turns").hidden) closeTurnMenu();
+  if(onRiverWalk()&&!pendingTurn&&!state.roof)return stepRiver(feet);
   const prev = at();
   if (state.roof) foot = null;
   if (foot) {
     const result = rejoin(walls, foot, nav.sample(pos), feet);
     if (result.blocked) {
       setWalk(false);
+      pauseRide();
       notice("Building in the way. Use WASD to go around it or tap the map to return to the street.");
       return;
     }
@@ -966,56 +1840,149 @@ function roam(dir, feet) {
   if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
   dirty = true;
 }
+let weatherElapsed = 0;
+function animateWeather(dt) {
+  const wind = liveLook.wind;
+  const drifting = lighting.drift(wind, dt);
+  if (!drops && !drifting) return false;
+  if (drops) {
+    const u = drops.material.uniforms;
+    u.time.value += dt;
+    u.drift.value.x += wind[0] * dt;
+    u.drift.value.y += wind[1] * dt;
+  }
+  // Follow every navigation frame. At rest reuse the mirror, shadows and HUD.
+  weatherElapsed += dt;
+  const interval = drops ? 1 / 30 : 1 / 8;
+  if (!dirty && weatherElapsed < interval) return false;
+  weatherElapsed = dirty ? 0 : weatherElapsed % interval;
+  return true;
+}
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
-  if(placeBusy){requestAnimationFrame(frame);return}
+  if(placeBusy || $("course").open){requestAnimationFrame(frame);return}
   if(localView?.animate(dt))dirty=true;
-  if (held.has("ArrowLeft")) {
-    state.yaw -= 1.25 * dt;
-    dirty = true;
+  if (bikeActive()) {
+    // Pedal along the selected route until the junction. Steering takes over immediately.
+    if (pendingTurn && (bikeMouseYaw || bikeInput(held).steer)) clearTurn();
+    const s = at(),
+      prevYaw = state.yaw,
+      out = stepBike(bike, {
+        held,
+        dt,
+        yaw: state.yaw,
+        x: s.x,
+        y: s.y,
+        turnDelta: bikeMouseYaw,
+        walls: pendingTurn ? null : walls,
+      });
+    bikeMouseYaw = 0;
+    bike = out.state;
+    state.yaw = out.yaw;
+    if (pendingTurn && out.moved > 1e-5) {
+      step(out.moved);
+    } else if (out.moved > 1e-5) {
+      const next = [out.x, out.y];
+      const road = nav.nearest(...next, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
+      if (road.dist <= farthest || road.dist <= nav.nearest(s.x, s.y).dist) {
+        clearTurn();
+        pos = road;
+        foot = next;
+        focusB = null;
+        closeDetails();
+        if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
+      } else {
+        bike = { ...bike, speed: 0 };
+      }
+      dirty = true;
+    } else if (out.active || Math.abs(out.yaw - prevYaw) > 1e-6) {
+      dirty = true;
+    }
+    if (dirty || out.active) updateBikeUI();
+  } else {
+    if (held.has("ArrowLeft")) {
+      state.yaw -= 1.25 * dt;
+      dirty = true;
+    }
+    if (held.has("ArrowRight")) {
+      state.yaw += 1.25 * dt;
+      dirty = true;
+    }
+    const dir = bearing(held, state.yaw);
+    if (dir) roam(dir, dt * walkRate(state, 1));
+    else if (state.auto) step(dt * walkRate(state, 0));
   }
-  if (held.has("ArrowRight")) {
-    state.yaw += 1.25 * dt;
-    dirty = true;
-  }
-  const dir = bearing(held, state.yaw);
-  if (dir) roam(dir, dt * walkRate(state, 1));
-  else if (state.auto) step(dt * walkRate(state, 0));
   if (trains?.visible && !localView && (trainWait += dt) > 0.1) {
     trainWait = 0;
     const s = at(), n = trains.update(s.x, s.y);
     if (trains.error && !trainFailure) notice("Live trains unavailable. Retrying automatically.");
     trainFailure = !!trains.error;
-    if ((!n && !busCount) || trainFailure) $("trainTip").hidden = true;
+    expireTransitTip(trains, trains.count);
     if (n || trainCount) dirty = true;
     trainCount = n;
+  }
+  if (shops && $("shops").checked && !localView && !state.roof) {
+    const s = at();
+    shops.visible = true;
+    if (shops.update(s.x, s.y)) {
+      if (!$("detail").hidden) refreshPlaces($("parcel"), shopDate());
+      dirty = true;
+    }
   }
   if (buses?.visible && !localView) {
     const s = at(), n = buses.update(s.x, s.y);
     if (buses.error && !busFailure) notice("Live buses unavailable. Retrying automatically.");
     busFailure = !!buses.error;
-    if ((!n && !trainCount) || busFailure) $("trainTip").hidden = true;
-    if (n || busCount) dirty = true;
-    busCount = n;
+    expireTransitTip(buses, n);
+    if (buses.changed) dirty = true;
   }
+  // Keep idle views cheap. Resume with the same stride when returning from
+  // a menu, a hidden tab or any of the analytical layers.
+  if (!localView && streetMotion && !document.hidden && !reducedMotion.matches) {
+    // An empty frustum must still advance until the next passer-by arrives.
+    const interval = life.active || traffic?.group.visible ? 1 / 18 : .4;
+    streetTime += dt;
+    streetWait += dt;
+    if (streetWait >= interval) dirty = true;
+    if (dirty) streetWait = 0;
+  }
+  const weatherFrame = liveLook && animateWeather(dt);
   if (dirty) draw();
+  else {
+    if (pendingHUD) refreshHUD(pendingHUD);
+    if (weatherFrame) { if(utilities.mode || network.mode)draw();else renderer.render(city, cam); }
+  }
   requestAnimationFrame(frame);
 }
 function closeDetails() {
   $("detail").hidden = true;
-  if (!chosen) return;
+  if (!chosen && !state.envelope) return;
+  if (state.envelope) {
+    setEnvelopeMode("");
+    envelopeOverlay();
+    clearLot().catch(error);
+  }
   chosen = null;
   updateLink();
 }
 function updateLink() {
-  if (P[selected]) history.replaceState(null, "", lotLink(selected, P[selected][2], state, chosen, matched));
+  if (P[selected]) history.replaceState(null, "", lotLink(selected, P[selected][2], state, chosen, matched) +
+    (state.envelope && !state.roof ? "~street" : ""));
+  else {
+    const link = pointViewLink(location.hash, state);
+    if (link) history.replaceState(null, "", link);
+  }
 }
 function changeView(roof) {
+  if(roof && network?.mode)setNetwork("");
   if (state.roof === roof) return;
+  showTrainCard(null);
   state.roof = roof;
   if (roof && document.pointerLockElement) document.exitPointerLock();
+  if (roof && $("parcel").querySelector(".storeClock")) closeDetails();
   if (!roof && foot && walls.inside(...foot)) foot = null;
   setWalk(false);
+  clearBike();
   $("street").classList.toggle("on", !roof);
   $("roof").classList.toggle("on", roof);
   trees.visible = !roof;
@@ -1029,16 +1996,24 @@ function changeView(roof) {
   }
   dirty = true;
 }
+// A street can have many segments. Keep source order for equal-distance matches.
+let pathsByName;
 function targetPos(x, y, name) {
   const defaultPos = nav.nearest(x, y);
   if (!name) return defaultPos;
   const n = norm(name.replace(/^[0-9.]+[a-zA-Z]?(?:-[0-9]+[a-zA-Z]?)?\s+/, ""));
   if (!n || n === norm(streets.paths[defaultPos.i][0])) return defaultPos;
+  if (!pathsByName) {
+    pathsByName = new Map();
+    streets.paths.forEach(([label], i) => {
+      const key = norm(label);
+      if (!pathsByName.has(key)) pathsByName.set(key, []);
+      pathsByName.get(key).push(i);
+    });
+  }
   let winner = null;
-  for (let i = 0; i < streets.paths.length; i++) {
-    const r = streets.paths[i];
-    if (norm(r[0]) !== n) continue;
-    const a = r[1];
+  for (const i of pathsByName.get(n) || []) {
+    const a = streets.paths[i][1];
     let d = 0;
     for (let j = 2; j < a.length; j += 2) {
       let u = a[j - 2] / 10,
@@ -1055,9 +2030,49 @@ function targetPos(x, y, name) {
   }
   return winner && winner.dist < Math.max(250, defaultPos.dist * 2) ? winner : defaultPos;
 }
+function syncPrecipitation(kind) {
+  if (drops && drops.name !== kind) {
+    dispose(drops);
+    cam.layers.disable(1);
+    drops = null;
+  }
+  if (kind && !drops) {
+    drops = precipitation(kind, renderer.getPixelRatio());
+    // Keep falling particles out of the pavement mirror.
+    drops.layers.set(1);
+    cam.layers.enable(1);
+    city.add(drops);
+  }
+}
 function applyLighting() {
-  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700);
+  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
+  if (trees) {
+    lighting.tintTrees(trees);
+    if (avenue?.brookTrees) lighting.tintTrees(avenue.brookTrees);
+    aimSun(...shadowCenter);
+  }
   renderer.shadowMap.needsUpdate = true;
+  dirty = true;
+}
+function syncLighting() {
+  const chip = $("liveWeather");
+  chip.hidden = state.light !== "live" || state.plain || !!localView;
+  if (chip.hidden) {
+    stopWeather?.();
+    stopWeather = liveLook = null;
+    syncPrecipitation(null);
+  } else if (!stopWeather) {
+    stopWeather = watchLiveWeather((look, status, source) => {
+      liveLook = look;
+      syncPrecipitation(look.precipitation);
+      if (drops) drops.material.uniforms.wind.value.fromArray(look.wind);
+      $("liveConditions").textContent = status;
+      chip.title = source ?? "Cambridge solar time";
+      applyLighting();
+    });
+    return;
+  }
+  if (!localView) applyLighting();
 }
 function showFinishes() {
   for (const name of ["textures", "grade"]) {
@@ -1072,11 +2087,17 @@ function showMode() {
   showFinishes();
   $("roof").classList.toggle("on", state.roof);
   $("street").classList.toggle("on", !state.roof);
-  applyLighting();
-  $("light").value = state.light;
+  syncLighting();
+  skyMenu?.show(state.light);
+  if (state.plain) skyMenu?.close();
   $("lightPicker").hidden = state.plain;
+  $("memorial").checked = state.memorial;
+  $("memorial").disabled = state.plain;
+  $("avenue").checked = state.avenue;
+  $("avenue").disabled = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
+  $("activity").disabled = state.plain;
   $("raw").classList.toggle("on", state.plain);
   $("art").classList.toggle("on", !state.plain);
 }
@@ -1090,42 +2111,57 @@ function approach(x, y, street) {
   if (nav.sample(pos2).name === q.name) pos = pos2;
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
-async function goPoint(x, y, address = "", building) {
+async function goPoint(x, y, address = "", building, riverbend = false) {
+  if(network?.mode)setNetwork("",false);
   releasePlace(false);
   setWalk(false);
+  clearBike();
   clearTurn();
+  showTrainCard(null);
   $("detail").hidden = true;
   $("search").value = "";
   $("results").replaceChildren();
   selected = -1;
   chosen = null;
+  leaveLot();
   const target = (focusB = [x, y]);
   approach(x, y, splitAddress(address).street);
   const s = at();
   state.yaw = ang(x - s.x, y - s.y);
-  const height = (building && byId.get(building)?.[1]) || 0;
-  state.tilt = clamp(Math.atan2(height * 0.42 - 5, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
+  const height = (building && byId.get(building)?.[1]) || 0,
+    rise = terrain.elevationAt(x, y) - terrain.elevationAt(s.x, s.y);
+  state.tilt = clamp(Math.atan2(height * 0.42 - 5 + rise, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
   state.range = 155;
-  const link = "#point=" + Math.round(x) + "," + Math.round(y);
-  $("atlas").href = atlasLink(link);
+  const point = "point=" + Math.round(x) + "," + Math.round(y);
+  $("atlas").href = atlasLink("#" + point);
+  if (riverbend) {
+    foot = [x, y];
+    state.yaw = -0.74;
+    state.tilt = 0;
+  }
   showMode();
-  history.replaceState(null, "", link);
+  if (!riverbend) history.replaceState(null, "", viewLink(point, state));
   await loadBlock(true);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
-  notice((address || "Map location") + " · City map point, no lot", 2300);
+  if (!riverbend) notice((address || "Map location") + " · City map point, no lot", 2300);
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
+  if(network?.mode)setNetwork("",false);
   releasePlace(false);
   setWalk(false);
+  clearBike();
   clearTurn();
+  showTrainCard(null);
   $("detail").hidden = true;
   $("search").value = "";
   $("results").replaceChildren();
   const p = P[i];
   selected = i;
   chosen = null;
+  envelopeOverlay();
+  cleared = -1;
   matched = targetRow || null;
   let x = p[3],
     y = p[4];
@@ -1140,6 +2176,12 @@ async function jump(i, initial = false, targetRow, address) {
     pos = nav.advance(nav.nearest(5855, -2447, { dx: 1, dy: 1 }), -30);
     x = 5899;
     y = -2469;
+  } else if (isFoundry(target) && !state.roof) {
+    // Look between the street trees. Allow more room for the sign in portrait.
+    [x, y] = foundryDoor;
+    const portrait = innerWidth < innerHeight;
+    pos = targetPos(x - (portrait ? 32.5 : 27), y - 32, "Rogers St");
+    if (portrait) x -= 4;
   } else {
     // A corner lot can have doors on two streets. Face the one that was searched.
     approach(x, y, address ? splitAddress(address).street : p[0]);
@@ -1148,7 +2190,10 @@ async function jump(i, initial = false, targetRow, address) {
   state.yaw = ang(x - s.x, y - s.y);
   if (i === home) state.yaw -= innerWidth < 640 ? 0.35 : 0.48;
   const dist = Math.hypot(x - s.x, y - s.y);
-  state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5, dist), 0.04, 0.42);
+  const base = target ? buildingSite(target, terrain, streets).base : terrain.elevationAt(x, y),
+    rise = base - terrain.elevationAt(s.x, s.y);
+  state.tilt = clamp(Math.atan2((target?.[1] || 30) * 0.42 - 5 + rise, dist), 0.04, 0.42);
+  if (isFoundry(target) && !state.roof) state.tilt = Math.atan2(14, dist);
   if (i === home && state.light === "rain" && !state.plain && !state.roof) {
     // Frame the pavement as well as the roofs in the evening opening view.
     state.yaw -= innerWidth < 640 ? 0.42 : 0.14;
@@ -1176,9 +2221,12 @@ async function jump(i, initial = false, targetRow, address) {
   }
   if (dist > 470) {
     state.roof = true;
+    updateBikeUI();
     focusB = [p[3], p[4]];
     notice("Large site. The closest mapped street may be outside this view.");
   }
+  if (initial && bikeActive() && !location.hash) turnToPath();
+  if (state.envelope) frameEnvelope(p);
   $("atlas").href = atlasLink("#" + p[2]);
   showMode();
   if (!initial) updateLink();
@@ -1187,9 +2235,11 @@ async function jump(i, initial = false, targetRow, address) {
   trees.visible = !state.roof;
   if (!initial && dist <= 470)
     notice((address || p[0] || p[1]) + " · " + (state.roof ? "Roof view" : "From " + s.name), 2300);
+  if (!p.main && (!initial || state.envelope)) describeLot(i);
+  else if (!initial && state.envelope) describe(target);
   // Open the card on arrival when a lot has permits, from the street as well as the roof.
   loadPermits().then((all) => {
-    if (selected !== i || chosen || localView || !permitsFor(all, p[2]).length) return;
+    if (selected !== i || localView || !$("detail").hidden || !permitsFor(all, p[2]).length) return;
     if (p.main?.[5][0]?.[0] === i) describe(p.main);
     else describeLot(i);
     $("detail").classList.add("arrival");
@@ -1221,12 +2271,25 @@ async function reportEvidence(panel, b, p) {
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
   const campus = !state.plain && landmarkFor(b);
+  if (!state.plain && isFoundry(b) && hasModel(foundryRow)) {
+    const photo = append("a", "Foundry facade · City photo ↗");
+    photo.href = foundryPhoto;
+    photo.target = "_blank";
+    photo.rel = "noopener noreferrer";
+  }
   if (campus) {
     const source = append("a", campus.id === "668-32" ? "MIT Capital Projects ↗" : "Harvard University Archives ↗");
     source.href = campus.id === "668-32" ? "https://capitalprojects.mit.edu/node/34"
       : "https://hollisarchives.lib.harvard.edu/catalog/hua22016";
     source.target = "_blank";
     source.rel = "noopener noreferrer";
+  }
+  for (const photo of photoLinks(b)) {
+    const link = append("a", photo.name + " ↗");
+    link.href = photo.url;
+    link.title = photo.description;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
   }
   if (!panel.childElementCount && !b[9]?.source) {
     append("small", "This footprint still needs a building-specific source.");
@@ -1253,30 +2316,42 @@ function describe(b) {
     matched = !!model && hasModel(b[4]);
   const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
   const landmark = !state.plain && landmarkFor(b);
-  const notes = landmark ? "Illustrative architecture. Choose Geometry for the city model." : pilot
+  const foundry = !state.plain && isFoundry(b) && matched;
+  const redrawn = !state.plain && !avenue?.affected.has(b[4]) && squareBuilding(b);
+  const facade = !state.plain && avenue?.affected.get(b[4]);
+  const notes = facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :
+    "Mass Ave illustration. Shop names span different dates. Signs, windows and interiors are approximate. ") +
+    (facade.estimate ? "Illustrated height " + fmt(facade.estimate) + " ft. " : "") +
+    "Choose Geometry to see the source shape."
+    : bankRows?.has(b[4]) ? "Memorial Drive illustration. Façades are approximate. Some roofs use earlier city models. Choose Geometry for the source shape."
+    : foundry ? "Illustrated Rogers Street entrance. Choose Geometry for the 2018 city model."
+    : landmark ? "Illustrative architecture. Choose Geometry for the city model."
+    : redrawn ? redrawn.note + " Choose Geometry for the city model." : pilot
     ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
     : matched
       ? ""
       : "A registered city mesh is unavailable here.";
   let html =
     "<h2>" +
-    clean(landmark ? landmark.title : site) +
+    clean(foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
     "</h2>" +
+    (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
       ' in 3D →</a>' + (landmark.id === "668-32" ?
       ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
     '<div id="lotAddresses"></div>' +
     (p ? '<div id="permits"></div>' : "") +
+    (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
     (landmark ? line("Parcel address",site) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
-      line("Map–lot", p[1]) +
+      line("Map-lot", p[1]) +
       line("Land area", p[5] ? fmt(p[5]) + " ft²" : "Unknown") +
       line("Base districts", p[6] || "None");
-  if (b[1]) html += line("Footprint peak", fmt(b[1]) + " ft");
+  html += line("Footprint peak", b[1] ? fmt(b[1]) + " ft" : "Unknown");
   if (matched)
     html +=
       line("City model date", model[0] || "Unknown") +
@@ -1304,6 +2379,12 @@ function describe(b) {
   if (b[9]?.feature) html += line("Exterior record", b[9].feature);
 
   const flags = [];
+  const display = solids?.userData.heightAdjustments?.get(b[4]);
+  if (display?.drop)
+    flags.push("The viewer lowers this model by " + fmt(display.drop) +
+      " ft to sit on level ground. The displayed peak is " + fmt(display.peak) + " ft.");
+  else if (display)
+    flags.push("Height unknown. The " + display.peak.toFixed(2) + " ft thickness only marks the footprint.");
   if (p && b[5][0][1] < 90)
     flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");
   if (matched && b[1] && Math.abs(b[1] - model[4]) >= 5)
@@ -1344,34 +2425,53 @@ function describe(b) {
   $("detail").hidden = false;
   if (changedBuilding) $("detail").scrollTop = 0;
   if ($("walkEvidence")) reportEvidence($("walkEvidence"), b, p);
-  focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
+  if (p && state.envelope) {
+    if (changedBuilding) frameEnvelope(p);
+  } else focusB = [(b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2];
+  showEnvelope().catch(error);
   dirty = true;
 }
-// A lot without a building still has permits to read.
+// A lot with no primary building can still be selected from the ground, and may have permits to read.
 function describeLot(i) {
   const p = P[i];
   chosen = null;
   selected = i;
   $("detail").classList.remove("arrival");
   setWalk(false);
-  $("parcel").innerHTML = "<h2>" + clean(p[0] || "Lot " + p[1]) + '</h2><div id="permits"></div><dl><dt>Map–lot</dt><dd>' +
+  $("parcel").innerHTML = "<h2>" + clean(p[0] || "Lot " + p[1]) + '</h2><div id="permits"></div><div id="envelope"></div><dl><dt>Map–lot</dt><dd>' +
     clean(p[1]) + "</dd><dt>Land area</dt><dd>" + (p[5] ? fmt(p[5]) + " ft²" : "Unknown") + "</dd><dt>Base districts</dt><dd>" +
-    clean(p[6] || "None") + '</dd></dl>' + (p.main ? "" : "<p><small>No building is mapped on this lot.</small></p>") + '<div id="refs"><a href="' + atlasLink("#" + p[2]) + '">Parcel details →</a></div>';
+    clean(p[6] || "None") + '</dd></dl>' + (p.main ? "" : "<p><small>No building is assigned to this lot in the map.</small></p>") +
+    '<div id="refs"><a href="' + atlasLink("#" + p[2]) + '">Parcel details →</a></div>';
   showPermits();
   $("detail").hidden = false;
   $("detail").scrollTop = 0;
   $("atlas").href = atlasLink("#" + p[2]);
-  focusB = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2];
+  if (state.envelope) frameEnvelope(p);
+  else focusB = [(p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2];
   updateLink();
+  showEnvelope().catch(error);
   dirty = true;
+}
+// Even-odd test, so a ring inside a polygon counts as a hole. Lots use tenths of a foot.
+function covers(p, x, y) {
+  let inside = false;
+  if (near(p.box, x / 10, y / 10, 0))
+    for (const r of p[8].flat())
+      for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2)
+        if (r[i + 1] > y !== r[j + 1] > y && x < ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) inside = !inside;
+  return inside;
 }
 function pick(x, y) {
   if(localView){
     notice("Choose City streets to select buildings and inspect parcels.",2100);
     return;
   }
+  if(utilities.pick(ray,x,y,cam))return;
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  if(network.pick(ray))return;
+  const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
   for (let hit of ray.intersectObject(solids, true)) {
+    if (hit.distance > wall) return;
     const d = hit.object.userData;
     if (d.permitLot >= 0) return P[d.permitLot].main ? describe(P[d.permitLot].main) : describeLot(d.permitLot);
     const b = d.bldgID
@@ -1382,25 +2482,61 @@ function pick(x, y) {
       return;
     }
   }
+  if (wall !== undefined) return;
+  const hit = state.roof && (terrain.enabled ? ray.intersectObjects(ground.children, false)[0]?.point
+    : ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0)), new T.Vector3()));
+  const lot = hit ? P.findIndex((p) => covers(p, hit.x * 10, -hit.z * 10)) : -1;
+  if (lot >= 0) return P[lot].main ? describe(P[lot].main) : describeLot(lot);
   closeDetails();
 }
-function controls() {
+function controls(locate) {
+  // Discrete actions should refresh on their first draw, even during motion.
+  const immediate = () => { lastUI = 0; };
+  addEventListener("click", immediate, true);
+  addEventListener("change", immediate, true);
   placeAddressTip();
   const q = $("search"),
     list = $("results");
+  const stops = $("avenueStops");
+  for (const [id, title] of avenueStops) stops.add(new Option(title, id));
+  stops.onchange = () => {
+    const id = stops.value;
+    stops.value = "";
+    $("views").open = false;
+    $("views").querySelector("summary").focus();
+    if (location.hash === "#massave=" + id) goPlace(avenuePlace(nav, id), true, true).catch(error);
+    else location.hash = "massave=" + id;
+  };
   for(const place of places){
     const button=document.createElement("button");
     button.textContent=place.title;button.dataset.id=place.id;
     button.title=place.title+" · "+place.hint;
-    button.onclick=()=>{ $("views").open=false; $("views").querySelector("summary").focus(); goPlace(place).catch(error); };
+    button.onclick=()=>{ $("views").open=false; canvas.focus({preventScroll:true}); goPlace(place).catch(error); };
     button.setAttribute("aria-pressed",String(nearby?.id===place.id));
     $("places").append(button);
   }
+  $("riverStop").onchange=()=>{
+    const stop=$("riverStop").value;
+    if(stop) goPlace(placeFor("river"),false,false,stop).catch(error);
+    else goPlace(placeFor("river"),true).catch(error);
+  };
+  $("riverCompare").onclick=()=>{
+    if(network.mode)setNetwork("");
+    setWalk(false);riverDesign=!riverDesign;
+    syncPlaces(at());loadBlock(true).catch(error);
+  };
+  $("riverRace").onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    launchRide();
+  };
+  $("riverBend").onclick = () => { $("views").open = false; };
   $("openSpot").onclick=()=>{
+    if (nearby === riverRide) return launchRide();
     if(nearby)goPlace(nearby.id==="alewife"?placeFor("deck"):nearby).catch(error);
   };
   $("backToCity").onclick=()=>{setWalk(false);releasePlace()};
-  let search = createSearch(P), found = [];
+  let search, found = [];
   // Search works from parcel labels alone until the City's fuller list arrives, or if it cannot load.
   dataFile("walk/addresses.json.gz?v=@@ADDRESSES@@").then((addresses) => {
     search = createSearch(P, addresses);
@@ -1428,14 +2564,27 @@ function controls() {
         .map((s) => P.findIndex((p) => p[0] === s || p[0].endsWith(" " + s)))
         .filter((i) => i !== -1)
         .map((i) => ({ lot: i, label: P[i][0] }));
-    } else hits = search(q.value);
+    } else {
+      // Only build a temporary parcel index if someone searches before the address list arrives.
+      search ??= createSearch(P);
+      hits = search(q.value);
+    }
+    if (query.length >= 3 && ["thefoundry", "foundry101", "cambridgefoundry"].some(name => name.startsWith(query))) {
+      const b = byRow.get(foundryRow);
+      if (isFoundry(b)) {
+        const lot = b[5][0]?.[0];
+        if (P[lot]?.[2] === foundryLot)
+          hits = [{ lot, label: "The Foundry · 101 Rogers St", building: b[0] },
+            ...hits.filter(h => h.lot !== lot && !h.corrected && !h.nearby)];
+      }
+    }
     const campus = landmarks.filter(l => !query || (query.length >= 3 && l.search.split(" ").some(name => name.startsWith(query))));
     const tunnels = !query || (query.length >= 3 && ["tunnels", "mittunnels", "statatunnels", "mit", "stata"].some(name => name.startsWith(query)));
     const matches=matchPlaces(query);
     // A named place is a real match. Skip spelling suggestions, such as State St for Stata.
     if ((hits[0]?.corrected || hits[0]?.nearby) && (campus.length || tunnels || matches.length)) hits = [];
     found = hits;
-    if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map–lot.</span>";
+    if (!hits.length) list.innerHTML = "<span>No match. Try another number, street or map-lot.</span>";
     else
       list.innerHTML =
         (!query ? "<span>Explore a street</span>" : "") +
@@ -1473,6 +2622,7 @@ function controls() {
   window.visualViewport?.addEventListener("scroll", fitSearch);
   q.onfocus = () => {
     setWalk(false);
+    clearBike();
     results();
   };
   q.oninput = results;
@@ -1557,39 +2707,56 @@ function controls() {
     pointer = null;
     $("crosshair").hidden = !captured();
     if (!captured()) $("mouseLook").checked = false;
-    if (captured()) notice("WASD to walk · Click a building for details · Esc to release the mouse");
+    if (captured())
+      notice(
+        bikeActive()
+          ? "W/S to pedal and brake · Shift to sprint · Mouse to steer · B for bell · Esc to exit"
+          : "WASD to walk · Click a building for details · Esc to release the mouse",
+      );
   });
   document.addEventListener("mousemove", (e) => {
     if (!captured() || state.roof || placeBusy) return;
+    const prevYaw = state.yaw;
     Object.assign(state, look(state, e.movementX, e.movementY));
+    if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
   canvas.onpointerdown = (e) => {
     if (captured()) {
       if (e.button === 0) {
+        immediate();
         setWalk(false);
-        pick(innerWidth / 2, innerHeight / 2);
-        if (chosen) notice("Press Esc to use the building panel.");
+        pauseRide();
+        const sign = !utilities.mode && !network.mode && shopAt(innerWidth / 2, innerHeight / 2);
+        if (sign) showShopCard(sign);
+        else pick(innerWidth / 2, innerHeight / 2);
+        if (sign || chosen) notice("Press Esc to use the panel.");
       }
       return;
     }
     // Browsers reject pointer capture once a lock is pending, so take it first.
     canvas.setPointerCapture(e.pointerId);
-    if ($("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
+    if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
     pointer = [e.clientX, e.clientY, state.yaw, state.roof ? state.angle : state.tilt];
+  };
+  canvas.onpointerleave = (e) => {
+    if (e.pointerType === "mouse") showTrainCard(null);
   };
   let hoverWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
-      if (e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
+      if (!utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
         hoverWait = performance.now();
         showTrainCard(vehicleAt(e.clientX, e.clientY), e.clientX, e.clientY);
       }
       return;
     }
+    if (utilities.mode === "block") return;
     const dx = e.clientX - pointer[0],
       dy = e.clientY - pointer[1];
+    const prevYaw = state.yaw;
     state.yaw = pointer[2] - dx * 0.005;
+    if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     if (state.roof) state.angle = clamp(pointer[3] + dy * 0.004, 16 * rad, 84 * rad);
     else state.tilt = clamp(pointer[3] + dy * 0.004, -1.05, 1.32);
     dirty = true;
@@ -1597,10 +2764,14 @@ function controls() {
   canvas.onpointerup = (e) => {
     if (pointer && !capturing && Math.hypot(e.clientX - pointer[0], e.clientY - pointer[1]) < 5) {
       setWalk(false);
-      const car = vehicleAt(e.clientX, e.clientY);
+      immediate();
+      pauseRide();
+      const car = !utilities.mode && !network.mode && vehicleAt(e.clientX, e.clientY);
+      const sign = !utilities.mode && !network.mode && !car && shopAt(e.clientX, e.clientY);
       if (car) showTrainCard(car, e.clientX, e.clientY);
+      else if (sign) showShopCard(sign);
       else {
-        $("trainTip").hidden = true;
+        showTrainCard(null);
         pick(e.clientX, e.clientY);
       }
     }
@@ -1612,7 +2783,7 @@ function controls() {
     (e) => {
       e.preventDefault();
       setWalk(false);
-      if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, 480);
+      if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, envelope ? 950 : 480);
       else {
         const feet = clamp(-e.deltaY * 0.065, -24, 24);
         roam(bearing(new Set(["w"]), state.yaw), feet);
@@ -1624,6 +2795,7 @@ function controls() {
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (skyMenu.isOpen) return skyMenu.close(true);
       for (const menu of [$("views"), $("placeSettings")]) {
         if (menu.open) {
           menu.open=false;
@@ -1633,9 +2805,13 @@ function controls() {
       }
     }
     if (
-      $("views").contains(e.target) ||
-      $("placeSettings").contains(e.target) ||
-      e.target === $("light") ||
+      ($("views").open && $("views").contains(e.target)) ||
+      ($("placeSettings").open && $("placeSettings").contains(e.target)) ||
+      skyMenu.isOpen ||
+      ($("lightPicker").contains(e.target) && e.defaultPrevented) ||
+      (e.target.type === "range" && e.key.startsWith("Arrow")) ||
+      (e.target.type === "number" && e.key !== "Escape") ||
+      (e.target === $("riverStop") && e.key !== "Escape") ||
       e.target === q ||
       list.contains(e.target) ||
       e.metaKey ||
@@ -1644,24 +2820,38 @@ function controls() {
     )
       return;
     if (e.key === "Escape") {
+      if(network.selected){network.clear();return;}
+      if(network.mode){setNetwork("");return;}
+      if(utilities.selected){utilities.clear();dirty=true;return;}
+      if(utilities.mode){setUnderground("");return;}
       closeTurnMenu();
       closeDetails();
       setWalk(false);
+      clearBike();
     }
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "a", "s", "w", "d"].includes(key(e))) {
+    if (e.key === "Shift" && !e.repeat) held.add("Shift");
+    if (pressMovement(held, key(e), e.repeat)) {
       e.preventDefault();
-      setWalk(false);
-      held.add(key(e));
+      if (!e.repeat) setWalk(false);
     }
-    if (e.key === " " && e.target === canvas) {
+    if (bikeActive() && key(e) === "b" && !e.repeat) {
       e.preventDefault();
-      if (!e.repeat) $("walk").click();
+      soundBell();
+    }
+    if (e.key === " ") {
+      if (bikeActive() && (e.target === canvas || e.target === document.body)) {
+        e.preventDefault();
+        if (!e.repeat) held.add(" ");
+      } else if (e.target === canvas) {
+        e.preventDefault();
+        if (!e.repeat) $("walk").click();
+      }
     }
   });
   addEventListener("keyup", (e) => held.delete(key(e)));
   addEventListener("blur", () => {
-    held.clear();
     setWalk(false);
+    clearBike();
     pointer = null;
   });
   $("close").onclick = closeDetails;
@@ -1669,8 +2859,10 @@ function controls() {
     menu.addEventListener("toggle", () => {
       if (!menu.open) return;
       setWalk(false);
+      clearBike();
       closeTurnMenu();
       list.replaceChildren();
+      skyMenu.close();
       (menu.id === "views" ? $("placeSettings") : $("views")).open=false;
     });
     menu.addEventListener("focusout", e => {
@@ -1686,26 +2878,69 @@ function controls() {
   fitDisplay();
   $("walk").onclick = () => {
     if (state.roof) changeView(false);
+    if (state.bike) setBike(false, false);
     if (!localView && !state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
     setWalk(!state.auto);
   };
+  $("bike").onclick = () => setBike(!bikeActive());
+  for (const action of ["pedal", "brake"]) {
+    const button = $(action);
+    button.onpointerdown = (e) => {
+      if (e.button !== 0 || !bikeActive()) return;
+      button.setPointerCapture(e.pointerId);
+      held.add(action);
+    };
+    const release = () => held.delete(action);
+    button.onpointerup = button.onpointercancel = button.onlostpointercapture = release;
+    button.onkeydown = (e) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (!e.repeat) held.add(action);
+    };
+    button.onkeyup = (e) => {
+      if (e.key === " " || e.key === "Enter") release();
+    };
+    button.onblur = release;
+    button.oncontextmenu = (e) => e.preventDefault();
+  }
+  $("bikeBell").onclick = (e) => {
+    e.stopPropagation();
+    soundBell();
+    if (e.detail > 0) canvas.focus({ preventScroll: true });
+  };
+  $("bikeBell").onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopPropagation();
+      soundBell();
+    }
+  };
+  $("showBars").onchange = (e) => {
+    state.showBars = e.target.checked;
+    updateBikeUI();
+  };
   $("prev").onclick = () => {
     setWalk(false);
+    clearBike();
     step(-28);
   };
   $("next").onclick = () => {
     setWalk(false);
+    clearBike();
     step(28);
   };
   $("reverse").onclick = () => {
     clearTurn();
+    clearBike();
     if(localView)localView.dir*=-1;
+    if(onRiverWalk())riverRoute.dir*=-1;
     pos.dir *= -1;
     turnToPath();
   };
   $("center").onclick = () => turnToPath();
-  $("street").onclick = () => changeView(false);
-  $("roof").onclick = () => changeView(true);
+  $("street").onclick = () => {if(network.mode)setNetwork("");if(utilities.mode)setUnderground("");changeView(false)};
+  $("roof").onclick = () => {if(utilities.mode)setUnderground("");changeView(true)};
   async function style(value) {
     if (value === state.plain) return;
     state.plain = value;
@@ -1713,7 +2948,7 @@ function controls() {
     showMode();
     setWalk(false);
     await loadBlock(true);
-    if (chosen && landmarkFor(chosen)) describe(chosen);
+    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen))) describe(chosen);
     else if (!$("detail").hidden) showPermits();
     trees.visible = !state.roof;
   }
@@ -1745,14 +2980,13 @@ function controls() {
   }
   showPace();
   $("faster").onclick = () => setPace(faster(state.pace));
-  $("trains").checked = new URLSearchParams(location.search).get("trains") === "1";
   $("trains").onchange = (e) =>
     showTrains(e.target.checked).catch((err) => {
       console.error(err);
       e.target.checked = false;
+      showTrains(false);
       notice("Live trains could not load.");
     });
-  $("xray").checked = new URLSearchParams(location.search).get("xray") === "1";
   $("xray").onchange = async (e) => {
     const url = new URL(location.href);
     if (e.target.checked) url.searchParams.set("xray", "1");
@@ -1762,16 +2996,18 @@ function controls() {
       $("trains").checked = true;
       await $("trains").onchange({ target: $("trains") });
     }
-    if (trains) trains.xray = e.target.checked;
+    if (trains) {
+      expireTransitTip(trains, 0);
+      trains.xray = e.target.checked;
+    }
     xrayGround(e.target.checked && $("trains").checked);
     dirty = true;
   };
-  if ($("trains").checked) $("trains").onchange({ target: $("trains") });
-  $("buses").checked = new URLSearchParams(location.search).get("buses") === "1";
   $("buses").onchange = (e) =>
     showBuses(e.target.checked).catch((err) => {
       console.error(err);
       e.target.checked = false;
+      showBuses(false);
       notice("Live buses could not load.");
     });
   if ($("buses").checked) $("buses").onchange({ target: $("buses") });
@@ -1782,7 +3018,57 @@ function controls() {
       e.target.checked = !!sites;
       notice("New construction could not load.");
     });
+  $("shops").onchange = (e) =>
+    showShops(e.target.checked).catch((err) => {
+      console.error(err);
+      e.target.checked = false;
+      showShops(false);
+      notice("Local places could not load.");
+    });
+  function restoreLayers(params) {
+    // X-ray is also a saved preference when trains are off. Restoring it
+    // must not trigger the click handler that turns trains on.
+    const xray = params.get("xray") === "1";
+    $("xray").checked = xray;
+    for (const name of ["trains", "buses", "shops"]) {
+      const control = $(name), on = params.get(name) === "1";
+      if (control.checked === on) continue;
+      control.checked = on;
+      control.onchange({ target: control });
+    }
+    if (trains?.visible && trains.xray !== xray) {
+      trains.xray = xray;
+      xrayGround(xray);
+    }
+  }
+  restoreLayers(new URLSearchParams(location.search));
+  for (const b of $("squareBar").querySelectorAll("button"))
+    b.onclick = () => showSquare(b.dataset.square, true).catch((err) => {
+      console.error(err);
+      showSquare("today").catch(error);
+      notice("That version of the Square could not load.");
+    });
+  const squareAsked = viewName(new URLSearchParams(location.search).get("square"));
+  if (squareAsked !== "today") showSquare(squareAsked).catch(error);
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
+  $("memorial").onchange = (e) => {
+    state.memorial = e.target.checked;
+    const url = new URL(location.href);
+    if (state.memorial) url.searchParams.delete("memorial");
+    else url.searchParams.set("memorial", "0");
+    history.replaceState(null, "", url);
+    loadBlock(true).catch(error);
+  };
+  if (location.protocol === "file:") $("riverRace").href = "Memorial-Drive.html";
+  $("avenue").onchange = (e) => {
+    state.avenue = e.target.checked;
+    const url = new URL(location.href);
+    if (state.avenue) url.searchParams.delete("avenue");
+    else url.searchParams.set("avenue", "0");
+    history.replaceState(null, "", url);
+    loadBlock(true).catch(error);
+  };
+  $("activity").onchange = () => { dirty = true; };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);
@@ -1791,22 +3077,54 @@ function controls() {
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };
-  $("light").onchange = (e) => {
-    setWalk(false);
-    state.light = lightName(e.target.value);
+  // Compare the measured hills with a level street from the same spot.
+  $("terrain").onchange = (e) => {
+    state.terrain = e.target.checked;
     const url = new URL(location.href);
-    if (state.light === "springAfterRain") url.searchParams.delete("light");
-    else url.searchParams.set("light", state.light);
+    if (state.terrain) url.searchParams.delete("terrain");
+    else url.searchParams.set("terrain", "0");
     history.replaceState(null, "", url);
-    applyLighting();
-    lighting.tintTrees(trees);
-    shadowAt(...shadowCenter);
-    dirty = true;
+    syncTerrain(true);
   };
+  skyMenu = createSkyMenu($("lightPicker"), {
+    onOpen() {
+      setWalk(false);
+      clearBike();
+      closeTurnMenu();
+      list.replaceChildren();
+      $("views").open = $("placeSettings").open = false;
+    },
+    onChange(value) {
+      immediate();
+      setWalk(false);
+      state.light = lightName(value);
+      const url = new URL(location.href);
+      if (state.light === "springAfterRain") url.searchParams.delete("light");
+      else url.searchParams.set("light", state.light);
+      history.replaceState(null, "", url);
+      syncLighting();
+    },
+  });
+  skyMenu.show(state.light);
+  watchWalkLinks(window, function visit(params) {
+    // A detailed scene owns the renderer until it has finished loading.
+    if (placeBusy) {
+      pendingVisit = () => visit(params);
+      return;
+    }
+    skyMenu.close();
+    Object.assign(state, walkSettings(params, location.hash));
+    state.terrain = params.get("terrain") !== "0";
+    syncTerrain();
+    showPace();
+    restoreLayers(params);
+    locate().catch(error);
+  });
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
     if (!$("turns").hidden) return closeTurnMenu();
+    pauseRide();
     setWalk(false);
     held.clear();
     releasePlace();
@@ -1834,7 +3152,10 @@ function controls() {
           pendingTurn = item;
           turnToPath();
           lastUI = 0;
-          setWalk(true);
+          if (bikeActive()) {
+            closeTurnMenu();
+            notice("Pedal to follow your turn · Steer to cancel", 2400);
+          } else setWalk(true);
           $("nextTurn").focus();
         });
       }
@@ -1857,6 +3178,7 @@ function controls() {
     // Jump to the chosen street's entry node. Let Walk continue from there.
     pos = pendingTurn.pos;
     foot = null;
+    clearBike();
     clearTurn();
     turnToPath();
     closeDetails();
@@ -1865,6 +3187,7 @@ function controls() {
   mini.onclick = (e) => {
     if (!shownMap) return;
     clearTurn();
+    clearBike();
     const b = mini.getBoundingClientRect(),
       x = shownMap.x + (((e.clientX - b.left) / b.width - 0.5) * 344) / 0.49,
       y = shownMap.y - (((e.clientY - b.top) / b.height - 0.5) * 344) / 0.49;
@@ -1889,14 +3212,39 @@ function error(e) {
 }
 let home;
 async function start() {
-  setup();
   // Start the opening block's mesh requests alongside city data, for any parcel link.
   // A parcel id is its point in state-plane feet, F_<x + 761000>_<y + 2963000> in
   // walk coordinates (median offset exactly that across all 12,920 parcels). loadBlock
   // shares the in-flight tile promises and retries any failed requests.
   const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
   if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000);
+  const elevation = fetch("data/terrain.json", { signal: AbortSignal.timeout?.(8000) })
+    .then(response => {
+      if (!response.ok) throw Error("Missing elevation grid");
+      return response.json();
+    })
+    .catch((e) => console.warn("Terrain unavailable. Showing level ground.", e));
+  setup();
+  network=networkViewer(city,()=>{dirty=true;},setNetwork,()=>streets.lights||[]);
+  $("networkShow").onclick=()=>setNetwork(network.mode?"":"utilities");
+  utilities=utilityViewer({
+    scene:city, redraw:()=>{dirty=true}, stopWalk:()=>setWalk(false),
+    switchMode:mode=>{
+      if(state.roof)changeView(false);
+      if(mode)closeDetails();
+      setUnderground(mode);
+    }
+  });
   ({ P, B, water, streets } = await readCity());
+  const measured = await elevation;
+  if (measured) {
+    try {
+      terrain = createTerrain(measured, water);
+    } catch (e) {
+      console.warn("Invalid elevation grid. Showing level ground.", e);
+    }
+  }
+  syncTerrain();
   // Pilot meshes carry an ID only. A reused ID cannot identify a single
   // footprint. The city meshes use their exact source row instead.
   byId = new Map();
@@ -1905,33 +3253,59 @@ async function start() {
   nav = createNavigator(streets.paths);
   walls = createWalls(B);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
-  const requested = new URLSearchParams(location.search).get("permit");
-  if (new URLSearchParams(location.search).get("construction") === "1")
-    sites = await readSites().catch((e) => (console.warn("New construction unavailable", e), null));
-  if (requested && !(sites && permitNamed(permits, requested)?.model)) {
-    approved = await loadApproved(requested).catch((e) => (console.warn("Permit drawing unavailable", e), null));
-  }
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
     const requestedHash = location.hash;
+    await readPermitLink(new URLSearchParams(location.search));
+    if (location.hash !== requestedHash) return;
     const [loc, ...modes] = requestedHash.slice(1).split("~");
+    const stop = loc.startsWith("massave=") && avenuePlace(nav, loc.slice(8));
+    if (stop) return goPlace(stop, true, true);
+    if (loc === "street=brattle") return goPlace(brattleEnd(), true, true);
     const place=/^(place|street)=([a-z]+)$/.exec(loc);
-    if(place&&placeFor(place[2]))return goPlace(placeFor(place[2]),place[1]==="street",true);
+    if(place&&placeFor(place[2]))return goPlace(placeFor(place[2]),place[1]==="street",true,
+      Object.hasOwn(stops,modes[0])?modes[0]:"pleasant",
+      modes.find(m=>["underground","below","block"].includes(m))||"");
     releasePlace(false);
+    if(utilities.mode)setUnderground("",false);
+    riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
+    if (loc === "riverbend") return goPoint(-3716.99, -1971.95, "Riverbend Park", null, true);
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
-    if (point) return goPoint(+point[1], +point[2]);
+    if (point) {
+      const scope=modes.includes("routes")?"dry":modes.includes("networks")?"all":"wet";
+      const layer=modes.find(m=>gridModes.includes(m)) || (scope!=="wet"?"utilities":"");
+      await goPoint(+point[1],+point[2]);
+      if(layer && focusB?.[0]===+point[1] && focusB[1]===+point[2]){
+        pos=nav.nearest(+point[1],+point[2]);
+        if(modes.includes("field") && pos.dist<2500){
+          foot=[+point[1],+point[2]];
+          await loadBlock(true);
+          notice("Off-street view · nearest street shown · WASD to move",3800);
+        }
+        turnToPath();
+        $("networkInferred").checked=!modes.includes("direct");
+        network.subset=modes.includes("archive")?"archive":modes.includes("ducts")?"ducts":"";
+        $("showWires").checked=$("networkWire").checked=!modes.includes("no-wires");
+        setNetwork(layer,true,scope);
+      }
+      return;
+    }
     const index = P.findIndex((p) => p[2] === loc);
     const { token, building: target } = linkedBuilding(modes, byRow, index);
+    const mode = new URLSearchParams(location.search).get("envelope");
+    setEnvelopeMode((index >= 0 || !loc) && (!token || target) && ["allowed", "compare"].includes(mode) ? mode : "");
+    if (state.envelope && !modes.includes("street")) state.roof = true;
     await jump(index >= 0 ? index : home, true, target);
     if (location.hash !== requestedHash) return;
     if (target && selected === index) describe(target);
     else if (token) notice("This footprint could not be matched to the selected lot.");
+    else if (state.envelope && P[selected]?.main) describe(P[selected].main);
   }
   await locate();
-  controls();
-  addEventListener("hashchange", () => locate().catch(error));
+  controls(locate);
+  updateBikeUI();
   if(!localView)renderer.compile(city, cam);
   clock.start();
   frame();
