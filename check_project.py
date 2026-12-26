@@ -32,10 +32,14 @@ def main():
     run(python, "check_tasks.py")
     run(python, "check_review.py", "CAM-01", "examples/112-berkshire-area.json")
     if args.viewer:
-        for script in ("examples/berkshire/block.js", "verify/review.js", "housing/app.js"):
+        for script in ("examples/berkshire/block.js", "verify/review.js", "housing/app.js",
+                       "postcards/studio.mjs", "trees/finder.mjs"):
             run("node", "--check", script)
-        tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "parking", "journey/central", "tour", "tour/people", "tour/then", "tour/stata")
-                       for p in (ROOT / folder).glob("*.test.mjs"))
+        run("node", "postcards/build.mjs", "--check")
+        run(python, "trees/build.py", "--check")
+        folders = ("viewer", "parking", "journey/central", "tour", "tour/people", "tour/then", "tour/stata",
+                   "postcards", "trees")
+        tests = sorted(p.relative_to(ROOT) for folder in folders for p in (ROOT / folder).glob("*.test.mjs"))
         for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js"):
             run("node", "--check", script)
         workbooks = sorted(p.relative_to(ROOT) for p in (ROOT / "lots").glob("test_*.cjs"))

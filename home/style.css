@@ -232,3 +232,30 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 #flows :is(td,th){padding:6px 2px;border-bottom:1px solid var(--line)}
 #flows th:first-child{text-align:left}
 #flows tbody td:last-child{font-weight:700;color:var(--teal)}
+
+/* Keep the two previews light. Each destination loads its own map data. */
+#detours{padding:clamp(37px,4.2vw,64px) 0;border-bottom:2px dashed var(--line)}
+#detour-title{margin-bottom:clamp(22px,2.2vw,32px)}
+.outings{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.outings a{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:5%;text-decoration:none;color:var(--ink);font:500 clamp(16px,1.3vw,19px)/1.38 Instrument,Arial,sans-serif}
+.outings span{display:grid;place-items:center;aspect-ratio:1.5;overflow:hidden;border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+.outings img{display:block;width:100%;height:auto;transition:transform .25s}
+.outings .print{background:var(--mint)}
+.outings .print img{width:84%;transform:rotate(-6deg);box-shadow:2px 5px 6px #1027504d}
+.outings strong{display:block;text-wrap:balance;color:var(--teal);margin-bottom:9px;font:600 clamp(21px,1.75vw,26px)/1.16 Instrument,Arial,sans-serif;letter-spacing:-.025em}
+.outings a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:.2em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .outings a:hover img{transform:scale(1.07)}
+  .outings a:hover .print img{transform:rotate(-2deg) scale(1.06)}
+}
+@media(max-width:1000px){
+  nav .detour-link{display:none}
+  .outings a{display:block}
+  .outings strong{margin:18px 0 7px}
+}
+@media(max-width:520px){
+  .outings{grid-template-columns:1fr;gap:25px}
+  .outings a{display:grid;grid-template-columns:41% 1fr;gap:5%;font-size:15px}
+  .outings strong{margin:0 0 5px;font-size:18px}
+  .outings span{border-radius:8px}
+}

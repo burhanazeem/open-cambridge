@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cambridge postcards · Open Cambridge</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6da">
+<meta name="description" content="Find a favorite Cambridge street and turn its buildings and trees into a postcard.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="studio.mjs"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="../"><img src="../home/block.svg" width="44" height="44" alt="">Open Cambridge</a>
+  <a href="#about">How it’s drawn</a>
+</header>
+<main class="wrap">
+  <h1>Postcards from <span>Cambridge</span></h1>
+  <p class="intro">Find your block. Give it a title. Keep a little piece of the city.</p>
+  <div class="desk">
+    <div class="print">
+      <div class="frame">
+        <canvas id="card" width="2400" height="1600" tabindex="0" aria-label="Postcard preview" aria-describedby="drag"></canvas>
+        <article id="back" aria-labelledby="address" hidden>
+          <div class="byline">
+            <div>
+              <p id="number"></p>
+              <h2 id="address" tabindex="-1"></h2>
+              <p id="miles"></p>
+            </div>
+            <canvas width="600" height="350" aria-hidden="true" id="postmark"></canvas>
+          </div>
+          <div class="note" aria-live="polite" aria-atomic="true">
+            <span class="sr" id="spoken"></span>
+            <p id="date"></p>
+            <p id="story"></p>
+            <p id="limits"></p>
+          </div>
+          <div class="source">
+            <a id="publisher" rel="noreferrer" target="_blank"></a>
+            <a id="record">Building record ↗</a>
+          </div>
+          <div class="turn">
+            <button id="center">Draw this building</button>
+            <button id="another">Next story →</button>
+          </div>
+        </article>
+        <p id="busy" role="status">Drawing Cambridge…</p>
+      </div>
+      <div class="under">
+        <p id="drag">Drag or use arrow keys to reframe.</p>
+        <button id="flip" aria-controls="back" aria-expanded="false" disabled>Flip for a story ↻</button>
+        <p id="problem" role="status" hidden></p>
+      </div>
+    </div>
+    <div class="tools">
+      <label for="q">Start somewhere</label>
+      <div class="search">
+        <input type="search" autocomplete="off" spellcheck="false" id="q" placeholder="Address or landmark" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false" disabled>
+        <ul id="results" role="listbox" hidden></ul>
+      </div>
+      <div id="picks" aria-label="Starting views"></div>
+      <fieldset disabled id="settings">
+        <legend>Choose your colors</legend>
+        <div id="swatches"></div>
+        <div class="adjust">
+          <div role="group" aria-label="Rotation">
+            <button id="left" aria-label="Turn left" title="Turn left">↶</button>
+            <button id="right" aria-label="Turn right" title="Turn right">↷</button>
+          </div>
+          <div role="group" aria-label="Scale">
+            <button id="out" aria-label="Zoom out" title="Zoom out">−</button>
+            <button id="in" aria-label="Zoom in" title="Zoom in">+</button>
+          </div>
+          <button id="reset">Reset view</button>
+        </div>
+        <label for="title">Postcard title</label>
+        <input id="title" maxlength="38" placeholder="Cambridge" autocomplete="off">
+        <button id="save" disabled>Save postcard ↓</button>
+      </fieldset>
+      <p id="status" role="status">2400 × 1600 PNG · Made on your device</p>
+    </div>
+  </div>
+  <div id="links" hidden>
+    <strong id="place"></strong>
+    <a id="walk">Walk here ↗</a><a id="lot" hidden>See this lot ↗</a><a id="records" hidden>Check the building ↗</a>
+  </div>
+  <details id="about">
+    <summary>How it’s drawn</summary>
+    <p>The postcard uses the same City building models, footprints, streets and tree points as <a href="../walk.html">Walk Cambridge</a>. The December 23, 2026 snapshot combines records from different years. Many buildings are based on 2010 imagery. Unmatched buildings use footprint outlines and available heights.</p>
+    <p>Colors, windows, shadows and tree shapes are drawn for the print. Everything sits on a flat plane. A search may center a whole lot, even if several buildings share it. The links below the print follow the selected place as you frame it.</p>
+    <p>Flip the print to read five entries from <a href="../data/site-history.json">Cambridge site history</a>. If the selected building has an entry, it comes first. We include the nearest entry outside the permit records, then fill in by distance. Distances are straight lines from the center of the view at ground level to the middle of each building’s footprint bounds. Some buildings will be outside the picture. Saving a postcard downloads only the illustration.</p>
+    <p>The title starts with a street or place name. Only the text in the preview appears on the print. The search and title stay in this tab. Your browser downloads the model tiles needed for the area.</p>
+    <p><a href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/MESHES.md">Building sources ↗</a> · <a href="https://github.com/burhanazeem/open-cambridge/blob/main/STREETS.md">Street sources ↗</a></p>
+  </details>
+  <noscript>Turn on JavaScript to draw this postcard.</noscript>
+</main>
+</body>
+</html>
