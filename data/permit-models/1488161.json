@@ -1,0 +1,191 @@
+{
+ "id": "1488161",
+ "title": "162 Otis St",
+ "parcel": "F_768019_2960465",
+ "maplot": "34-79",
+ "replaces": [6098],
+ "source": {
+  "title": "162 Otis Street permit set",
+  "author": "Guzman Architects",
+  "drawn": "2026-09-15",
+  "url": "https://cambridgema.portal.opengov.com/records/1488161",
+  "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit drawings, February 24, 2026, with revisions to September 15, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1488161": "2026-10-01"},
+   "version": 1
+  },
+  "sheets": {
+   "C101": "Place on the lot, ground levels and floor elevation",
+   "A1.0": "Parts of the old house that come down",
+   "A2.0": "Floor outlines, balconies and stairs",
+   "A2.1": "Floor heights and window sizes",
+   "A2.2": "Long section with stairs and balconies",
+   "A3.0": "All four elevations"
+  }
+ },
+ "notes": [
+  "The old two-family house comes down to its foundation. The new house stands on most of the old brick foundation walls and runs 9 feet farther back.",
+  "The floor heights are written on the drawings, and the first floor elevation is tied to the city datum. We measured windows, balconies and stairs from drawings at 1/4 inch to the foot.",
+  "The roof slopes about 4 inches from one side to the other. We drew it level at the middle height.",
+  "The balcony railings have horizontal bars on the drawings, and the model shows upright ones. The lower part of the glass beside the front balconies is hidden behind the railing, so we drew it down to the floor like the doors.",
+  "The set names materials but no colors, so the colors are ours."
+ ],
+ "units": "feet",
+ "datum": "City of Cambridge",
+ "grade": 21.15,
+ "base": 19.8,
+ "placement": {"east": 7033.72, "north": -2494.06, "turn": 170.234, "method": "Four lot corners on the site plan were fitted to the FY2027 parcel by rotation and shift, without scaling. They differ by up to 1.5 ft."},
+ "levels": {"1": 26.39, "2": 36.31, "3": 46.23},
+ "roof": 56.4,
+ "finishes": {
+  "siding": {"color": "#c9cfd1", "pattern": "clapboard"},
+  "concrete": {"color": "#a9a59e"},
+  "trim": {"color": "#f0f0ec"},
+  "roof": {"color": "#e4e4e1"}
+ },
+ "volumes": [
+  {
+   "name": "Foundation",
+   "bottom": 19.8,
+   "top": 24.65,
+   "roof": false,
+   "outline": [
+    [0.77, 0.0, "concrete"],
+    [12.17, 0.0, "concrete"],
+    [12.17, 10.85, "concrete"],
+    [16.17, 10.85, "concrete"],
+    [16.17, 62.05, "concrete"],
+    [0.0, 62.05, "concrete"],
+    [0.0, 29.5, "concrete"],
+    [0.77, 29.5, "concrete"]
+   ]
+  },
+  {
+   "name": "First floor",
+   "bottom": 24.65,
+   "top": 34.96,
+   "roof": false,
+   "outline": [
+    [0.77, 0.0, "siding"],
+    [12.17, 0.0, "siding"],
+    [12.17, 10.85, "siding"],
+    [16.17, 10.85, "siding"],
+    [16.17, 62.05, "siding"],
+    [0.0, 62.05, "siding"],
+    [0.0, 29.5, "siding"],
+    [0.77, 29.5, "siding"]
+   ]
+  },
+  {
+   "name": "Second and third floor",
+   "bottom": 34.96,
+   "top": 55.75,
+   "roof": false,
+   "soffit": "trim",
+   "outline": [
+    [0.77, 0.0, "siding"],
+    [12.17, 0.0, "siding"],
+    [12.17, 6.42, "siding"],
+    [16.17, 6.42, "siding"],
+    [16.17, 62.05, "siding"],
+    [0.0, 62.05, "siding"],
+    [0.0, 29.5, "siding"],
+    [0.77, 29.5, "siding"]
+   ]
+  },
+  {
+   "name": "Roof",
+   "bottom": 55.75,
+   "top": 56.4,
+   "soffit": "trim",
+   "outline": [
+    [0.67, -0.1, "trim"],
+    [16.27, -0.1, "trim"],
+    [16.27, 62.15, "trim"],
+    [-0.1, 62.15, "trim"],
+    [-0.1, 29.4, "trim"],
+    [0.67, 29.4, "trim"]
+   ]
+  }
+ ],
+ "windowTypes": {
+  "A": {"width": 3, "bottom": 1.64, "top": 6.64, "rail": 4.08},
+  "C": {"width": 3.4, "bottom": 3.64, "top": 6.64, "mullion": true}
+ },
+ "windows": [
+  {"side": "-x", "type": "A", "at": 59.17, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "A", "at": 54.55, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "A", "at": 40.47, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "A", "at": 36.1, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "A", "at": 9.83, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "A", "at": 4.23, "levels": [1, 2, 3]},
+  {"side": "-x", "type": "C", "at": 19.33, "levels": [1, 2, 3]},
+  {"side": "-y", "type": "A", "at": 4.7, "levels": [1, 2, 3]},
+  {"side": "-y", "type": "A", "at": 8.2, "levels": [1, 2, 3]}
+ ],
+ "doors": [
+  {"side": "-x", "at": 40.47, "width": 3, "bottom": 21.75, "top": 24.65, "glazed": true},
+  {"side": "-x", "at": 36.1, "width": 3, "bottom": 21.75, "top": 24.65, "glazed": true},
+  {"side": "-x", "at": 19.33, "width": 3.4, "bottom": 21.75, "top": 24.65, "glazed": true},
+  {"side": "-x", "at": 9.83, "width": 3, "bottom": 21.75, "top": 24.65, "glazed": true},
+  {"side": "-x", "at": 4.23, "width": 3, "bottom": 21.75, "top": 24.65, "glazed": true},
+  {"side": "-y", "at": 4.7, "width": 3, "bottom": 21.75, "top": 24.65, "glazed": true},
+  {"side": "-y", "at": 8.2, "width": 3, "bottom": 21.75, "top": 24.65, "glazed": true},
+  {"side": "-y", "at": 14, "width": 3, "bottom": 25.89, "top": 33.05},
+  {"side": "-y", "at": 14.2, "width": 2.95, "bottom": 35.910000000000004, "top": 42.96, "glazed": true},
+  {"side": "+x", "at": 3.2, "width": 5.4, "bottom": 35.910000000000004, "top": 42.81, "bars": [2.7], "glazed": true},
+  {"side": "+y", "at": 10.27, "width": 5.05, "bottom": 35.910000000000004, "top": 43.010000000000005, "bars": [2.52], "glazed": true},
+  {"side": "-y", "at": 14.2, "width": 2.95, "bottom": 45.83, "top": 52.879999999999995, "glazed": true},
+  {"side": "+x", "at": 3.2, "width": 5.4, "bottom": 45.83, "top": 52.73, "bars": [2.7], "glazed": true},
+  {"side": "+y", "at": 10.27, "width": 5.05, "bottom": 45.83, "top": 52.93, "bars": [2.52], "glazed": true},
+  {"side": "+y", "at": 5.82, "width": 5.05, "bottom": 25.89, "top": 32.99, "bars": [2.52], "glazed": true},
+  {"side": "+y", "at": 13.55, "width": 2.7, "bottom": 23.36, "top": 24.65},
+  {"side": "+y", "at": 13.55, "width": 2.7, "bottom": 24.65, "top": 30.0}
+ ],
+ "canopies": [
+  {"outline": [ [0.72, -0.05], [1.22, -0.05], [1.22, 0.45], [0.72, 0.45] ], "bottom": 24.669999999999998, "top": 55.75, "finish": "trim"},
+  {"outline": [ [11.72, -0.05], [12.22, -0.05], [12.22, 0.45], [11.72, 0.45] ], "bottom": 24.669999999999998, "top": 55.75, "finish": "trim"},
+  {"outline": [ [-0.05, 61.6], [0.45, 61.6], [0.45, 62.1], [-0.05, 62.1] ], "bottom": 24.669999999999998, "top": 55.75, "finish": "trim"},
+  {"outline": [ [15.72, 61.6], [16.22, 61.6], [16.22, 62.1], [15.72, 62.1] ], "bottom": 24.669999999999998, "top": 55.75, "finish": "trim"},
+  {"outline": [ [15.72, 10.8], [16.22, 10.8], [16.22, 11.3], [15.72, 11.3] ], "bottom": 24.669999999999998, "top": 34.9, "finish": "trim"},
+  {"outline": [ [-0.05, 29.45], [0.45, 29.45], [0.45, 29.95], [-0.05, 29.95] ], "bottom": 24.669999999999998, "top": 55.75, "finish": "trim"},
+  {"outline": [ [12.19, -0.02], [16.17, -0.02], [16.17, 6.4], [12.19, 6.4] ], "bottom": 35.010000000000005, "top": 35.81, "finish": "boardwalk"},
+  {"outline": [ [0.0, 62.07], [16.17, 62.07], [16.17, 66.55], [0.0, 66.55] ], "bottom": 34.99, "top": 35.85, "finish": "boardwalk"},
+  {"outline": [ [15.87, 0.0], [16.17, 0.0], [16.17, 0.3], [15.87, 0.3] ], "bottom": 35.81, "top": 44.93, "finish": "trim"},
+  {"outline": [ [12.19, -0.02], [16.17, -0.02], [16.17, 6.4], [12.19, 6.4] ], "bottom": 44.93, "top": 45.73, "finish": "boardwalk"},
+  {"outline": [ [0.0, 62.07], [16.17, 62.07], [16.17, 66.55], [0.0, 66.55] ], "bottom": 44.91, "top": 45.769999999999996, "finish": "boardwalk"},
+  {"outline": [ [15.87, 0.0], [16.17, 0.0], [16.17, 0.3], [15.87, 0.3] ], "bottom": 45.73, "top": 55.75, "finish": "trim"},
+  {"outline": [ [0.0, 62.07], [11.67, 62.07], [11.67, 66.55], [0.0, 66.55] ], "bottom": 24.97, "top": 25.82, "finish": "boardwalk"},
+  {"outline": [ [12.2, 6.42], [16.17, 6.42], [16.17, 10.83], [12.2, 10.83] ], "bottom": 24.930000000000003, "top": 25.830000000000002, "finish": "boardwalk"},
+  {"outline": [ [12.2, 5.5], [16.17, 5.5], [16.17, 6.42], [12.2, 6.42] ], "bottom": 19.8, "top": 25.24, "finish": "boardwalk"},
+  {"outline": [ [12.2, 4.58], [16.17, 4.58], [16.17, 5.5], [12.2, 5.5] ], "bottom": 19.8, "top": 24.65, "finish": "boardwalk"},
+  {"outline": [ [12.2, 3.66], [16.17, 3.66], [16.17, 4.58], [12.2, 4.58] ], "bottom": 19.8, "top": 24.06, "finish": "boardwalk"},
+  {"outline": [ [12.2, 2.74], [16.17, 2.74], [16.17, 3.66], [12.2, 3.66] ], "bottom": 19.8, "top": 23.47, "finish": "boardwalk"},
+  {"outline": [ [12.2, 1.82], [16.17, 1.82], [16.17, 2.74], [12.2, 2.74] ], "bottom": 19.8, "top": 22.87, "finish": "boardwalk"},
+  {"outline": [ [12.2, 0.9], [16.17, 0.9], [16.17, 1.82], [12.2, 1.82] ], "bottom": 19.8, "top": 22.28, "finish": "boardwalk"},
+  {"outline": [ [12.2, -0.02], [16.17, -0.02], [16.17, 0.9], [12.2, 0.9] ], "bottom": 19.8, "top": 21.69, "finish": "boardwalk"},
+  {"outline": [ [11.9, 62.07], [15.3, 62.07], [15.3, 65.05], [11.9, 65.05] ], "bottom": 19.8, "top": 23.3, "finish": "boardwalk"},
+  {"outline": [ [11.9, 65.05], [15.3, 65.05], [15.3, 65.97], [11.9, 65.97] ], "bottom": 19.8, "top": 22.8, "finish": "boardwalk"},
+  {"outline": [ [11.9, 65.97], [15.3, 65.97], [15.3, 66.89], [11.9, 66.89] ], "bottom": 19.8, "top": 22.3, "finish": "boardwalk"},
+  {"outline": [ [11.9, 66.89], [15.3, 66.89], [15.3, 67.81], [11.9, 67.81] ], "bottom": 19.8, "top": 21.8, "finish": "boardwalk"}
+ ],
+ "railings": [
+  {"line": [ [12.3, 0.12], [16.05, 0.12], [16.05, 6.3] ], "bottom": 35.81, "top": 38.81, "finish": "railing"},
+  {"line": [ [0.12, 62.1], [0.12, 66.4], [16.05, 66.4], [16.05, 62.1] ], "bottom": 35.85, "top": 38.81, "finish": "railing"},
+  {"line": [ [12.3, 0.12], [16.05, 0.12], [16.05, 6.3] ], "bottom": 45.73, "top": 48.73, "finish": "railing"},
+  {"line": [ [0.12, 62.1], [0.12, 66.4], [16.05, 66.4], [16.05, 62.1] ], "bottom": 45.769999999999996, "top": 48.73, "finish": "railing"},
+  {"line": [ [0.12, 62.1], [0.12, 66.4], [11.55, 66.4], [11.55, 62.1] ], "bottom": 25.82, "top": 28.79, "finish": "railing"},
+  {"line": [ [16.05, 10.8], [16.05, 6.5] ], "bottom": 25.830000000000002, "top": 28.830000000000002, "finish": "railing"},
+  {"line": [ [16.05, 6.4], [16.05, 4.3] ], "bottom": 25.080000000000002, "top": 28.28, "finish": "railing"},
+  {"line": [ [16.05, 4.3], [16.05, 2.2] ], "bottom": 23.75, "top": 26.950000000000003, "finish": "railing"},
+  {"line": [ [16.05, 2.2], [16.05, 0.1] ], "bottom": 22.42, "top": 25.62, "finish": "railing"},
+  {"line": [ [12.0, 62.1], [12.0, 65.0] ], "bottom": 23.3, "top": 26.3, "finish": "railing"},
+  {"line": [ [12.0, 65.05], [12.0, 67.75] ], "bottom": 22.2, "top": 25.2, "finish": "railing"},
+  {"line": [ [15.2, 62.1], [15.2, 65.0] ], "bottom": 23.3, "top": 26.3, "finish": "railing"},
+  {"line": [ [15.2, 65.05], [15.2, 67.75] ], "bottom": 22.2, "top": 25.2, "finish": "railing"}
+ ],
+ "slopes": []
+}

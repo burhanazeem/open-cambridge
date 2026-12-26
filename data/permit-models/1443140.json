@@ -1,0 +1,240 @@
+{
+ "id": "1443140",
+ "title": "30 Dudley St",
+ "parcel": "F_756073_2969518",
+ "maplot": "192-34",
+ "replaces": [13341],
+ "source": {
+  "title": "30 Dudley Street permit set",
+  "author": "LR Designs",
+  "drawn": "2026-06-29",
+  "url": "https://cambridgema.portal.opengov.com/records/1443140",
+  "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, April 1, 2026, with permit updates to June 29, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1443140": "2026-06-29"},
+   "version": 2
+  },
+  "sheets": {"Z0.2": "Place on the lot and roof plan", "A1.1": "Garage floor and window sizes", "A1.3": "Third floor outline and windows", "A2.1": "All four elevations"}
+ },
+ "notes": ["Lengths were read from the drawings at 1/4 and 3/16 inch to the foot.", "The elevations do not name colors, so the brick, siding and panel colors are our choice.", "The four arched windows on the second floor are drawn with square tops.", "Planters, condensers and downspouts are left out."],
+ "units": "feet",
+ "datum": "Ground floor at 0",
+ "grade": -0.2,
+ "base": -0.2,
+ "placement": {"east": -4891.41, "north": 6498.87, "turn": 129.591, "method": "Four lot corners on the site plan were fitted to the FY2027 parcel by rotation and shift, without scaling. They differ by up to 0.7 ft."},
+ "levels": {"1": 0, "2": 9, "3": 18.67, "4": 28.33},
+ "roof": 38.1,
+ "finishes": {
+  "brick": {"color": "#93594a", "pattern": "brick"},
+  "lap": {"color": "#aab4b6", "pattern": "clapboard"},
+  "panel": {"color": "#e3e1d9", "pattern": "panel"},
+  "trim": {"color": "#f0eee8"}
+ },
+ "volumes": [
+  {
+   "name": "Garage floor",
+   "bottom": -0.2,
+   "top": 7.8,
+   "roof": false,
+   "outline": [
+    [0.0, 7.6, "brick"],
+    [7.8, 7.6, "brick"],
+    [7.8, 10.3, "brick"],
+    [32.4, 10.3, "brick"],
+    [32.4, 7.6, "brick"],
+    [47.9, 7.6, "brick"],
+    [47.9, 10.3, "brick"],
+    [72.4, 10.3, "brick"],
+    [72.4, 8.5, "brick"],
+    [73.7, 8.5, "brick"],
+    [73.7, 4.9, "brick"],
+    [80.25, 4.9, "brick"],
+    [80.25, 30.7, "brick"],
+    [72.4, 30.7, "brick"],
+    [72.4, 32.2, "brick"],
+    [47.9, 32.2, "brick"],
+    [47.9, 30.7, "brick"],
+    [32.4, 30.7, "brick"],
+    [32.4, 32.2, "brick"],
+    [7.8, 32.2, "brick"],
+    [7.8, 30.7, "brick"],
+    [0.0, 30.7, "brick"]
+   ]
+  },
+  {
+   "name": "Second and third floors",
+   "bottom": 7.8,
+   "top": 30,
+   "soffit": true,
+   "trims": [
+    [7.8, 8.6, 0.2, "trim"],
+    [29, 30, 0.6, "trim"]
+   ],
+   "outline": [
+    [0.0, 0.0, "lap"],
+    [80.25, 0.0, "lap"],
+    [80.25, 11.1, "panel"],
+    [80.25, 22.1, "lap"],
+    [80.25, 34.0, "lap"],
+    [0.0, 34.0, "lap"],
+    [0.0, 22.1, "panel"],
+    [0.0, 11.1, "lap"]
+   ]
+  },
+  {
+   "name": "Fourth floor",
+   "bottom": 30,
+   "top": 38.1,
+   "trims": [
+    [38, 38.7, 0.5, "trim"]
+   ],
+   "outline": [
+    [0.0, 0.0, "panel"],
+    [80.25, 0.0, "panel"],
+    [80.25, 30.8, "panel"],
+    [72.6, 30.8, "panel"],
+    [72.6, 33.2, "panel"],
+    [47.9, 33.2, "panel"],
+    [47.9, 30.8, "panel"],
+    [32.5, 30.8, "panel"],
+    [32.5, 33.2, "panel"],
+    [7.8, 33.2, "panel"],
+    [7.8, 30.8, "panel"],
+    [0.0, 30.8, "panel"]
+   ]
+  },
+  {
+   "name": "Tall bay 1",
+   "bottom": 7.8,
+   "top": 27.7,
+   "soffit": true,
+   "trims": [
+    [26.8, 27.7, 0.2, "trim"]
+   ],
+   "outline": [
+    [21.65, 34.0, null],
+    [30.95, 34.0, "panel"],
+    [30.95, 34.65, "panel"],
+    [21.65, 34.65, "panel"]
+   ]
+  },
+  {
+   "name": "Tall bay 2",
+   "bottom": 7.8,
+   "top": 27.7,
+   "soffit": true,
+   "trims": [
+    [26.8, 27.7, 0.2, "trim"]
+   ],
+   "outline": [
+    [49.55, 34.0, null],
+    [58.85, 34.0, "panel"],
+    [58.85, 34.65, "panel"],
+    [49.55, 34.65, "panel"]
+   ]
+  },
+  {"name": "Low bay 1", "bottom": 7.8, "top": 18.3, "soffit": true, "trims": [ [17.4, 18.3, 0.2, "trim"] ], "outline": [ [9.3, 34.0, null], [18.7, 34.0, "panel"], [18.7, 34.65, "panel"], [9.3, 34.65, "panel"] ]},
+  {"name": "Low bay 2", "bottom": 7.8, "top": 18.3, "soffit": true, "trims": [ [17.4, 18.3, 0.2, "trim"] ], "outline": [ [61.6, 34.0, null], [71.0, 34.0, "panel"], [71.0, 34.65, "panel"], [61.6, 34.65, "panel"] ]},
+  {"name": "Rear roof stair", "bottom": 38.1, "top": 46.4, "outline": [ [0.1, 12.4, "panel"], [5.0, 12.4, "panel"], [5.0, 16.3, "panel"], [0.1, 16.3, "panel"] ]},
+  {"name": "Middle roof stair", "bottom": 38.1, "top": 46.4, "outline": [ [35.5, 12.4, "panel"], [45.1, 12.4, "panel"], [45.1, 16.3, "panel"], [35.5, 16.3, "panel"] ]},
+  {"name": "Front roof stair", "bottom": 38.1, "top": 46.4, "outline": [ [75.25, 12.4, "panel"], [80.15, 12.4, "panel"], [80.15, 16.3, "panel"], [75.25, 16.3, "panel"] ]}
+ ],
+ "windowTypes": {
+  "A2": {"width": 5.9, "bottom": 2.5, "top": 7.42, "rail": 5, "mullion": true},
+  "A": {"width": 2.9, "bottom": 2.5, "top": 7.42, "rail": 5},
+  "B": {"width": 2.5, "bottom": 2.1, "top": 7, "rail": 4.6},
+  "C": {"width": 2, "bottom": 3.6, "top": 7, "rail": 5.3},
+  "C2": {"width": 4, "bottom": 3.6, "top": 7, "rail": 5.3, "mullion": true},
+  "D2": {"width": 5.1, "bottom": 3, "top": 7.42, "rail": 5.2, "mullion": true},
+  "E": {"width": 7.5, "bottom": 1.2, "top": 8, "rail": 4.6, "bars": [1.9, 3.75, 5.6]}
+ },
+ "windows": [
+  {"side": "+y", "type": "E", "at": 14.1, "levels": [2]},
+  {"side": "+y", "type": "E", "at": 26.3, "levels": [2]},
+  {"side": "+y", "type": "E", "at": 54.2, "levels": [2]},
+  {"side": "+y", "type": "E", "at": 66.5, "levels": [2]},
+  {"side": "+y", "type": "A2", "at": 14.1, "levels": [3]},
+  {"side": "+y", "type": "A2", "at": 26.3, "levels": [3]},
+  {"side": "+y", "type": "A2", "at": 54.2, "levels": [3]},
+  {"side": "+y", "type": "A2", "at": 66.5, "levels": [3]},
+  {"side": "+y", "type": "C", "at": 4.4, "levels": [2, 3]},
+  {"side": "+y", "type": "C", "at": 36, "levels": [2, 3]},
+  {"side": "+y", "type": "C", "at": 44.5, "levels": [2, 3]},
+  {"side": "+y", "type": "C", "at": 76.2, "levels": [2, 3]},
+  {"side": "+y", "type": "A2", "at": 14.1, "levels": [4]},
+  {"side": "+y", "type": "A2", "at": 66.5, "levels": [4]},
+  {"side": "+y", "type": "D2", "at": 36, "levels": [4]},
+  {"side": "+y", "type": "D2", "at": 44.5, "levels": [4]},
+  {"side": "+y", "type": "C2", "at": 4.4, "levels": [4]},
+  {"side": "+y", "type": "C2", "at": 76.2, "levels": [4]},
+  {"side": "+x", "type": "B", "at": 16.6, "levels": [2, 3, 4]},
+  {"side": "+x", "type": "C", "at": 7.4, "levels": [3, 4]},
+  {"side": "+x", "type": "C", "at": 28.5, "levels": [2, 3, 4]},
+  {"side": "+x", "type": "A2", "at": 4.1, "levels": [2]},
+  {"side": "-x", "type": "B", "at": 16.6, "levels": [2, 3, 4]},
+  {"side": "-x", "type": "C", "at": 7.4, "levels": [3, 4]},
+  {"side": "-x", "type": "C", "at": 28.5, "levels": [2, 3, 4]},
+  {"side": "-x", "type": "A2", "at": 4.1, "levels": [2]},
+  {"side": "-y", "type": "D2", "at": 7, "levels": [4]},
+  {"side": "-y", "type": "D2", "at": 33, "levels": [4]},
+  {"side": "-y", "type": "D2", "at": 47.1, "levels": [4]},
+  {"side": "-y", "type": "D2", "at": 73.2, "levels": [4]},
+  {"side": "-y", "type": "C", "at": 5.5, "levels": [3]},
+  {"side": "-y", "type": "C", "at": 34.3, "levels": [3]},
+  {"side": "-y", "type": "C", "at": 45.7, "levels": [3]},
+  {"side": "-y", "type": "C", "at": 74.5, "levels": [3]},
+  {"side": "-y", "type": "A2", "at": 13.8, "levels": [3]},
+  {"side": "-y", "type": "A2", "at": 26.2, "levels": [3]},
+  {"side": "-y", "type": "A2", "at": 53.8, "levels": [3]},
+  {"side": "-y", "type": "A2", "at": 66.2, "levels": [3]},
+  {"side": "-y", "type": "A2", "at": 3.8, "levels": [2]},
+  {"side": "-y", "type": "A2", "at": 34.7, "levels": [2]},
+  {"side": "-y", "type": "A2", "at": 45.4, "levels": [2]},
+  {"side": "-y", "type": "A2", "at": 76.2, "levels": [2]},
+  {"side": "-y", "type": "A", "at": 15.4, "levels": [2]},
+  {"side": "-y", "type": "A", "at": 24.6, "levels": [2]},
+  {"side": "-y", "type": "A", "at": 55.6, "levels": [2]},
+  {"side": "-y", "type": "A", "at": 64.7, "levels": [2]}
+ ],
+ "doors": [
+  {"side": "+y", "at": 5.8, "width": 3, "bottom": 0.1, "top": 7},
+  {"side": "+y", "at": 34.3, "width": 3, "bottom": 0.1, "top": 7},
+  {"side": "+y", "at": 45.8, "width": 3, "bottom": 0.1, "top": 7},
+  {"side": "+y", "at": 74.4, "width": 3, "bottom": 0.1, "top": 7},
+  {"side": "+y", "at": 14.2, "width": 4.4, "bottom": 5.9, "top": 7.3, "glazed": true, "bars": [1.5, 2.9]},
+  {"side": "+y", "at": 26.3, "width": 4.4, "bottom": 5.9, "top": 7.3, "glazed": true, "bars": [1.5, 2.9]},
+  {"side": "+y", "at": 54.1, "width": 4.4, "bottom": 5.9, "top": 7.3, "glazed": true, "bars": [1.5, 2.9]},
+  {"side": "+y", "at": 66.4, "width": 4.4, "bottom": 5.9, "top": 7.3, "glazed": true, "bars": [1.5, 2.9]},
+  {"side": "+y", "at": 26.3, "width": 5.5, "bottom": 30.1, "top": 35.6, "glazed": true, "bars": [2.75]},
+  {"side": "+y", "at": 54.2, "width": 5.5, "bottom": 30.1, "top": 35.6, "glazed": true, "bars": [2.75]},
+  {"side": "-y", "at": 14.4, "width": 10, "bottom": 0.1, "top": 7.1},
+  {"side": "-y", "at": 26.1, "width": 10, "bottom": 0.1, "top": 7.1},
+  {"side": "-y", "at": 54.4, "width": 10, "bottom": 0.1, "top": 7.1},
+  {"side": "-y", "at": 66.2, "width": 10, "bottom": 0.1, "top": 7.1},
+  {"side": "-y", "at": 77, "width": 3, "bottom": 0.1, "top": 7}
+ ],
+ "railings": [
+  {"line": [ [22.0, 34], [22.0, 34.6], [30.6, 34.6], [30.6, 34] ], "bottom": 28, "top": 31.4, "finish": "railing"},
+  {"line": [ [49.900000000000006, 34], [49.900000000000006, 34.6], [58.5, 34.6], [58.5, 34] ], "bottom": 28, "top": 31.4, "finish": "railing"},
+  {"line": [ [5, 26.2], [35.5, 26.2] ], "bottom": 38.7, "top": 42, "finish": "railing"},
+  {"line": [ [45.1, 26.2], [75.25, 26.2] ], "bottom": 38.7, "top": 42, "finish": "railing"},
+  {"line": [ [0.1, 12.4], [0.1, 5.9], [80.15, 5.9], [80.15, 12.4] ], "bottom": 38.7, "top": 42, "finish": "panel"}
+ ],
+ "slopes": [
+  {"finish": "roof", "corners": [ [0.1, 16.3, 46.4], [5, 16.3, 46.4], [5, 26.2, 38.6], [0.1, 26.2, 38.6] ]},
+  {"finish": "panel", "corners": [ [0.1, 16.3, 38.1], [0.1, 16.3, 46.4], [0.1, 26.2, 38.6], [0.1, 26.2, 38.1] ]},
+  {"finish": "panel", "corners": [ [5, 16.3, 38.1], [5, 26.2, 38.1], [5, 26.2, 38.6], [5, 16.3, 46.4] ]},
+  {"finish": "panel", "corners": [ [5, 26.2, 38.1], [0.1, 26.2, 38.1], [0.1, 26.2, 38.6], [5, 26.2, 38.6] ]},
+  {"finish": "roof", "corners": [ [35.5, 16.3, 46.4], [45.1, 16.3, 46.4], [45.1, 26.2, 38.6], [35.5, 26.2, 38.6] ]},
+  {"finish": "panel", "corners": [ [35.5, 16.3, 38.1], [35.5, 16.3, 46.4], [35.5, 26.2, 38.6], [35.5, 26.2, 38.1] ]},
+  {"finish": "panel", "corners": [ [45.1, 16.3, 38.1], [45.1, 26.2, 38.1], [45.1, 26.2, 38.6], [45.1, 16.3, 46.4] ]},
+  {"finish": "panel", "corners": [ [45.1, 26.2, 38.1], [35.5, 26.2, 38.1], [35.5, 26.2, 38.6], [45.1, 26.2, 38.6] ]},
+  {"finish": "roof", "corners": [ [75.25, 16.3, 46.4], [80.15, 16.3, 46.4], [80.15, 26.2, 38.6], [75.25, 26.2, 38.6] ]},
+  {"finish": "panel", "corners": [ [75.25, 16.3, 38.1], [75.25, 16.3, 46.4], [75.25, 26.2, 38.6], [75.25, 26.2, 38.1] ]},
+  {"finish": "panel", "corners": [ [80.15, 16.3, 38.1], [80.15, 26.2, 38.1], [80.15, 26.2, 38.6], [80.15, 16.3, 46.4] ]},
+  {"finish": "panel", "corners": [ [80.15, 26.2, 38.1], [75.25, 26.2, 38.1], [75.25, 26.2, 38.6], [80.15, 26.2, 38.6] ]}
+ ]
+}

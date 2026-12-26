@@ -43,12 +43,47 @@ dialog{background:#fcf4e5}
 button.addressLink, button.addressLink:hover { all: unset; cursor: pointer; font-size: 12px; opacity: .75; text-decoration: underline dotted; text-underline-offset: 3px; }
 button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 #addressTip { position: fixed; inset: auto; margin: 0; padding: 8px 11px; border: 0; border-radius: 8px; background: #263752; color: white; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; box-shadow: 0 4px 16px #0004; }
+.next.places { display: grid; grid-template-columns: 1fr 1fr; }
+#sites { background: #f6d691; border-color: #c99a3b; font-weight: 600; }
+#sites:hover { background: #f2ca76; }
+#sites[aria-pressed=true] { background: #263752; border-color: #263752; color: white; }
+#permitSection { padding-top: 0; border: 0; }
+#permitSection h2 { margin: 0 0 5px; }
+.permitPicture { display: block; width: 100%; height: auto; border-radius: 11px; margin: 10px 0 13px; background: #f6d691; }
+.permitNews { margin: 0; }
+.permitNews strong, .permitNews span { display: block; }
+.permitNews span { font-size: 13px; margin-top: 2px; }
+a.permitAction { display: block; margin-top: 13px; padding: 12px; border-radius: 9px; background: #263752; color: white; font-weight: 600; text-align: center; text-decoration: none; }
+a.permitAction:hover { background: #1a2840; }
+.permitPlans { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.permitPlans span { padding: 3px 10px; border: 1px solid #0000002e; border-radius: 99px; background: #fff9; font-size: 12px; line-height: 1.4; }
+.permitChange { margin: 7px 0 0; font-size: 13px; line-height: 1.4; }
+.permitDisclaimer { margin: 10px 0 0; padding: 8px 11px; border-radius: 9px; background: #fbe6c2; font-size: 13px; line-height: 1.4; }
+.permitSteps { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 9px; }
+.permitSteps button { flex: 1; }
+.permitSteps small { white-space: nowrap; }
+#permitDetails article { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+#permitDetails article h3 { margin: 0; font-size: 14px; }
+#permitDetails article .row { margin-top: 5px; }
+#permitDetails > small { display: block; margin-top: 9px; }
+button.back, button.back:hover { all: unset; cursor: pointer; color: #176e7b; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+button.back:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#siteHead h2 { margin: 0; }
+#siteHead label { display: flex; gap: 8px; align-items: center; font-size: 13px; margin-top: 9px; cursor: pointer; }
+#siteHead input { width: auto; height: auto; }
+.siteList h3 { font: 600 13px Instrument, Arial, sans-serif; margin: 16px 0 4px; }
+.siteList button { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px 2px; text-align: left; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.siteList button:hover { background: #f6ead2; }
+.siteList img { flex: none; width: 92px; height: 56px; object-fit: cover; border-radius: 7px; background: #f6d691; }
+.siteList strong, .siteList small { display: block; }
+.siteList strong { font-size: 14.5px; }
+.siteList small { font-size: 12.5px; margin-top: 2px; }
 oc-music:not(:defined){display:none}
 </style></head>
 <body><aside>
 <header><a href="index.html"><img width="37" height="37" src="home/block.svg" alt="">Open Cambridge</a></header>
 <div id="place"><input type="search" autocomplete="off" id="q" aria-label="Find a Cambridge parcel" placeholder="Search address or map–lot"><div id="list"></div></div>
-<div class="next"><button id="all">Whole city</button><button id="home">Berkshire St</button><button id="sample">Next lot →</button></div>
+<div class="next places"><button id="all">Whole city</button><button id="home">Berkshire St</button><button id="sites" aria-pressed="false">New construction</button><button id="sample">Next lot →</button></div>
 <div class="next visit"><a id="street-start" href="walk.html">Street view →</a><a id="roof-start" href="walk.html#F_766939_2960510~roof">Rooftops →</a><oc-music mix="city"></oc-music></div>
 <div id="details"></div>
 <section id="review"><span class="caps" id="reviewID">Contribute a correction</span>
@@ -69,7 +104,7 @@ oc-music:not(:defined){display:none}
 <div class="row"><button id="copyTask">Copy instructions</button><button id="closeTask">Close</button></div>
 </dialog>
 <main id="view"><canvas id="map" aria-label="Cambridge buildings and mapped parcel boundaries" tabindex="0"></canvas><canvas id="labels"></canvas>
-<div class="float" id="layers"><select id="mode" aria-label="Map colors"><option value="city">Buildings</option><option value="area">Land area</option><option value="zones">Base zones</option><option value="flags">Review</option></select><button class="on" id="tilt">3D</button><button id="flat">2D</button></div>
+<div class="float" id="layers"><select id="mode" aria-label="Map colors"><option value="city">Buildings</option><option value="area">Land area</option><option value="zones">Base zones</option><option value="flags">Review</option><option value="sites">New construction</option></select><button class="on" id="tilt">3D</button><button id="flat">2D</button></div>
 <div class="float" id="levels"><button id="links" class="on">Streets</button><button id="fit">Recenter</button></div>
 <div class="float" id="nav"><button id="north" aria-label="North up"><span style="display:block;font-size:13px">▲<br>N</span></button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="ccw" aria-label="Turn left">↶</button><button id="cw" aria-label="Turn right">↷</button><button id="angle" aria-label="Change pitch">45°</button></div>
 <div class="float" id="legend"></div>
@@ -85,4 +120,4 @@ if (location.protocol.startsWith("http")) {
 <!-- earcut triangulation library, then MiniSearch
 @@LICENSE@@
 -->
-<script type="application/octet-stream" id="data">@@B64@@</script><script type="application/octet-stream" id="addresses">@@ADDRESSES@@</script><script>@@JS@@</script></body></html>
+<script type="application/octet-stream" id="data">@@B64@@</script><script type="application/octet-stream" id="addresses">@@ADDRESSES@@</script><script type="application/octet-stream" id="permits">@@PERMITS@@</script><script>@@JS@@</script></body></html>

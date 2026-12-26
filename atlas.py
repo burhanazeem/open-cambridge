@@ -79,6 +79,7 @@ def main():
     lic=(V/'node_modules/earcut-atlas/LICENSE').read_text()+'\n'+(V/'MINISEARCH-LICENSE').read_text()
     # Linked by addresses.py. Embedded so that search works offline.
     found=base64.b64encode((ROOT/'walk/addresses.json.gz').read_bytes()).decode()
-    html=(V/'page.html').read_text().replace('@@JS@@',script).replace('@@LICENSE@@',lic).replace('@@ADDRESSES@@',found).replace('@@B64@@',tmp.read_text())
+    permits=base64.b64encode((ROOT/'walk/permits.json.gz').read_bytes()).decode()
+    html=(V/'page.html').read_text().replace('@@JS@@',script).replace('@@LICENSE@@',lic).replace('@@ADDRESSES@@',found).replace('@@PERMITS@@',permits).replace('@@B64@@',tmp.read_text())
     (ROOT/'Cambridge.html').write_text(html)
 if __name__=='__main__':main()

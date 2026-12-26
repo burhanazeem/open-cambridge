@@ -78,6 +78,7 @@ def main():
         .replace(b'@@STATA@@',stata_version.encode())
         .replace(b'@@MEMORIAL@@',hashlib.sha256((output/'memorial-buildings.json').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BUILDINGS@@',buildings_version.encode())
+        .replace(b'@@PERMITS@@',hashlib.sha256((output/'permits.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@TREE_INVENTORY@@',hashlib.sha256((output/'tree-inventory.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@SIDEWALKS@@',hashlib.sha256((output/'sidewalks.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@PAINT@@',hashlib.sha256((output/'neighborhood-paint.json.gz').read_bytes()).hexdigest()[:12].encode())

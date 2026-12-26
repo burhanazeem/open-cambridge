@@ -59,6 +59,8 @@ Read [how we matched the city's 3D models](walk/MESHES.md) and [where street fea
 
 Open [the live map](https://burhanazeem.github.io/open-cambridge/Cambridge.html) or download [the offline HTML](https://raw.githubusercontent.com/burhanazeem/open-cambridge/main/Cambridge.html) and open it in a current browser with WebGL 2. The city fits in this one offline file. Zoom, switch between 2D and 3D, or search for a street, map–lot or location ID. Choose **Review** and **2D** to see where a contributor could help. The area layer uses the city land-use table. The map also shows the measured area of each assessing polygon.
 
+**See new construction.** Choose **New construction** to find every lot with an active permit, then open a planned building in 3D. [How the permits and models work](PERMITS.md).
+
 **Try 112 Berkshire St.** The city land-use record lists 7,472 square feet. The parcel shape measures 7,316.924 square feet in the local projection. Those values are useful for different purposes. The [worked review](examples/112-berkshire-area.json) leaves the zoning lot area unresolved. A plan or deed would be more useful here than another reading of the same map.
 
 ## What you can do today
