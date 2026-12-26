@@ -216,6 +216,11 @@ export function parkwayTraffic(scene, mobile, sun = new T.Vector3(0, 1, 0)) {
         dy = p.y - b,
         distance = Math.hypot(dx, dy);
       if (distance > range) continue;
+      if (areas.terrain?.enabled) {
+        p.h += areas.terrain.elevationAt(p.x, p.y);
+        const [east, north] = areas.terrain.slopeAt(p.x, p.y);
+        p.grade += Math.atan(east * Math.sin(p.yaw) + north * Math.cos(p.yaw));
+      }
       sphere.center.set(p.x, p.h + 3, -p.y);
       sphere.radius = p.bus ? 22 : 9;
       if (!frustum.intersectsSphere(sphere)) continue;

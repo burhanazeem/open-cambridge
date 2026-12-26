@@ -4,6 +4,7 @@ import test from "node:test";
 import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { nearWire, overheadGeometry, wirePath } from "./overhead.js";
+import { createTerrain } from "./terrain.js";
 import { cellAt, planVisible, pipeGeometry, planNetworks, syncStreetSymbols, vicinity } from "./city-layers.js";
 import { cityFixtures } from "./city-fixtures.js";
 import { createNavigator } from "./navigation.mjs";
@@ -564,4 +565,38 @@ test("suspended cables attach at both ends, sag above grade and remain selectabl
   const pilot=overheadGeometry([pole],{avenueFixtures:[["pole",x,y,0,pole[2]]]});
   assert.equal(pilot.children.length,0);
   dispose(pilot);
+});
+
+test("overhead supports follow the terrain but cables span the grade between mounts",()=>{
+  const terrain=createTerrain(data("data/terrain.json"));
+  const row=aerial.rows.find(r=>r[0]==="wire" && Math.abs(
+    terrain.elevationAt(...r[9].mounts[0])-terrain.elevationAt(...r[9].mounts[1]))>2);
+  const {mounts,mountIds}=row[9];
+  const rows=aerial.rows.filter(r=>mountIds.includes(r[2])).concat([row]);
+  const flat=wirePath(mounts);
+  for(const enabled of [true,false]){
+    terrain.enabled=enabled;
+    const heights=mounts.map(([x,y])=>terrain.elevationAt(x,y));
+    const group=overheadGeometry(rows,null,terrain);
+    const poles=group.children.find(m=>!m.userData.cables);
+    const cables=group.children.find(m=>m.userData.cables);
+    assert.equal(poles.count,2);
+    for(const [i,{row:pole}] of poles.userData.items.entries()){
+      const h=heights[mountIds.indexOf(pole[2])];
+      assert.ok(Math.abs(poles.instanceMatrix.array[16*i+13]-h)<.001);
+    }
+    // Inspect both ends of every rendered cylinder, excluding the two collars.
+    for(let i=0;i<flat.length-1;i++){
+      const m=new T.Matrix4();
+      cables.getMatrixAt(i,m);
+      for(const k of [0,1]){
+        const t=(i+k)/(flat.length-1);
+        const point=new T.Vector3(0,k-.5,0).applyMatrix4(m);
+        const expected=flat[i+k].clone();
+        expected.y+=heights[0]+(heights[1]-heights[0])*t;
+        assert.ok(point.distanceTo(expected)<.001);
+      }
+    }
+    dispose(group);
+  }
 });
