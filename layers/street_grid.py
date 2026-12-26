@@ -134,7 +134,7 @@ class Grid:
         self.street=defaultdict(dict)
         self.refs=defaultdict(Counter)
         self.counts=defaultdict(Counter)
-        self.anchor={}
+        self.anchor=defaultdict(dict)
         self.totals=Counter()
         self.sources={"boundary":{"label":"City boundary","date":"2020-06-10","count":1,
             "url":"https://www.cambridgema.gov/gis/gisdatadictionary/boundary/boundary_cityboundary",
@@ -204,11 +204,11 @@ class Grid:
                 if length<.1:
                     continue
                 self.street[k][label]=self.street[k].get(label,0)+length
-                if k not in self.anchor or self.anchor[k][0]<length:
+                if label not in self.anchor[k] or self.anchor[k][label][0]<length:
                     lines=[q for q in geo.get_parts(piece) if q.geom_type=="LineString"]
                     if lines:
                         s=max(lines,key=lambda l:l.length).interpolate(.5,normalized=True)
-                        self.anchor[k]=(length,[round(s.x-E,1),round(s.y-N,1)])
+                        self.anchor[k][label]=(length,[round(s.x-E,1),round(s.y-N,1)])
 
     def gis(self):
         for meta in sorted(read(GUIDE)["layers"],key=lambda r:r["layer"]):
@@ -390,9 +390,11 @@ class Grid:
             report.writerow(["cell","east","south","area_m2","walk","streets",*kinds,*["ref_"+k for k in refs],"traffic_plans","estimated_ends","off_street_3d"])
             audit.writerow(["cell",*sorted(self.sources)])
             for k,c in self.cells.items():
-                c["anchor"]=self.anchor.get(k,(None,None))[1]
                 c["streets"]=sorted(self.street[k],key=lambda s:(-self.street[k][s],s))
                 rows=[streetrows["rows"][i] for i in streetrows["cells"][k]]
+                # The longest individual segment may be on a different street
+                # from the one with the most total length in the cell.
+                c["anchor"]=self.anchor[k][c["streets"][0]][1] if c["streets"] else None
                 c["field"]=None if c["anchor"] else self.field_point(k,rows)
                 c["traffic"]=sorted({v for r in rows if r[0]=="street" for v in r[9] or []})
                 c["estimates"]=sum(d is not None for r in rows for d in r[6:8])

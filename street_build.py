@@ -60,6 +60,7 @@ def main():
     bundle.write_bytes(('/*! '+license_text+' */\n').encode()+bundle.read_bytes())
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
         .replace(b'@@WORKER@@',worker_version.encode())
+        .replace(b'@@MEMORIAL@@',hashlib.sha256((output/'memorial-buildings.json').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode()))
     v=hashlib.sha256((output/'app.js').read_bytes()).hexdigest()[:10]
     page = (viewer/'walk.html').read_text().replace('@@APP@@', 'walk/app.js?v=' + v)

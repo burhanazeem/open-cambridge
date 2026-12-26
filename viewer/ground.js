@@ -286,7 +286,7 @@ function streetLight(batch, x, y, segments, close, avenue) {
   return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
-export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false) {
+export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -298,16 +298,16 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
 
   // A slightly lower continuous plane closes small gaps between different
   // survey dates. The raised land mask is cut around roads, ponds and rivers.
-  const a = 925;
+  const a = 925, floor = river ? -4.65 : -0.27;
   grass.quad(
-    [x - a, y - a, -0.27],
-    [x + a, y - a, -0.27],
-    [x + a, y + a, -0.27],
-    [x - a, y + a, -0.27],
+    [x - a, y - a, floor],
+    [x + a, y - a, floor],
+    [x + a, y + a, floor],
+    [x - a, y + a, floor],
     white,
   );
   surface(streets.lawns, grass, 0.31);
-  surface(water, solid, -0.13, new T.Color(0x517f93));
+  surface(water, solid, river ? -4.5 : -0.13, new T.Color(0x517f93));
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);

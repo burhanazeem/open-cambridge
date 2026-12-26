@@ -74,6 +74,9 @@ test("every street anchor round-trips through Walk navigation in the same grid c
     const [x, y] = anchor, nearest = nav.nearest(x, y);
     const sample = nav.sample(nearest);
     const gap = Math.hypot(x - sample.x, y - sample.y);
+    const entry = nav.sample(nav.nearest(...anchor.map(Math.round)));
+    assert.equal(entry.name,index.cells[key].streets[0],"Walk street differs from atlas heading at "+key);
+    assert.equal(cellAt(entry.x,entry.y,index.width).join(),key);
     assert.equal(cellAt(x, y, index.width).join(), key);
     assert.equal(cellAt(sample.x, sample.y, index.width).join(), key, "Walk changed cell at " + key);
     // Both the anchor and the route vertices are quantized to tenths of a foot.
@@ -247,5 +250,17 @@ test("loaded Mass Ave fixtures replace only the same grid symbols, keeping inlet
   assert.ok(shafts.every(m=>m.parent===block));
   syncStreetSymbols(block,undefined);
   assert.equal(size(),before);
+  dispose(block);
+});
+
+test("Memorial Drive park symbols replace overlapping city benches and lamps only while active", () => {
+  const rows = core.rows.filter(r => ["extraLight","bench"].includes(r[0]));
+  const block = pipeGeometry(rows,lights);
+  const size = kind => block.userData.symbols.flatMap(m=>m.userData.items).filter(p=>p.kind===kind).length;
+  const before = [size("bench"),size("extraLight")];
+  syncStreetSymbols(block,undefined,true);
+  assert.deepEqual([before[0]-size("bench"),before[1]-size("extraLight")],[40,261]);
+  syncStreetSymbols(block,undefined,false);
+  assert.deepEqual([size("bench"),size("extraLight")],before);
   dispose(block);
 });

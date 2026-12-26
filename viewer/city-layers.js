@@ -2,6 +2,7 @@ import * as T from "three";
 import { dispose } from "./dispose.js";
 import { transparentStreet } from "./river-cutaway.js";
 import { cityFixtures } from "./city-fixtures.js";
+import waterfront from "../walk/memorial-park.json" with { type: "json" };
 import existing from "../walk/furniture.json" with { type: "json" };
 
 export const modes = ["fixtures","utilities","beneath"];
@@ -68,22 +69,32 @@ function symbol(row,roads) {
 // Use the same objects the active Mass Ave block actually drew. Match grates
 // by coordinates because DPW catch-basin IDs differ from the furniture IDs.
 // Keep the underground shafts even when the avenue supplies the surface grate.
-export function syncStreetSymbols(root,street){
-  if(root.userData.symbols && root.userData.street===street)return;
+const parkLamps=new Set(waterfront.lamps.map(([x,y])=>x+","+y));
+function parkSymbol({kind,x,y}){
+  if(kind==="extraLight")return parkLamps.has(Math.round(x*10)+","+Math.round(y*10));
+  // The two outlines use different rounding when calculating the seat center.
+  return kind==="bench" && waterfront.benches.some(([u,v])=>Math.hypot(u-x*10,v-y*10)<1.2);
+}
+export function syncStreetSymbols(root,street,park=false){
+  if(root.userData.symbols && root.userData.street===street && root.userData.park===park)return;
   const covered=new Set();
   for(const [kind,x,y,,id] of street?.avenueFixtures||[])
     covered.add(kind==="grate" ? "inlet:"+x+","+y : kind+":"+id);
   for(const [id] of street?.avenueRoofs||[])covered.add("shelter:"+id);
-  const show=root.userData.props.filter(({kind,row})=>
-    !covered.has(kind+":"+(kind==="inlet"?row[8][0].join(","):row[2])));
+  const show=root.userData.props.filter(item=>{
+    if(park && parkSymbol(item))return false;
+    const {kind,row}=item;
+    return !covered.has(kind+":"+(kind==="inlet"?row[8][0].join(","):row[2]));
+  });
   for(const mesh of root.userData.symbols||[])dispose(mesh);
   root.userData.symbols=cityFixtures(show);
   root.userData.street=street;
+  root.userData.park=park;
   for(const mesh of root.userData.symbols){
     mesh.userData.category="street";root.add(mesh);
   }
 }
-export function pipeGeometry(rows,baseLights=new Set(),street){
+export function pipeGeometry(rows,baseLights=new Set(),street,park=false){
   const seen=new Set();
   const root=new T.Group(), bins=new Map(), up=new T.Vector3(0,1,0);
   const roads=rows.filter(r=>r[0]==="street").flatMap(r=>r[8]), props=[];
@@ -151,7 +162,7 @@ export function pipeGeometry(rows,baseLights=new Set(),street){
     root.add(mesh);
   }
   root.userData.props=props;
-  syncStreetSymbols(root,street);
+  syncStreetSymbols(root,street,park);
   return root;
 }
 
@@ -225,21 +236,21 @@ export function networkViewer(scene,redraw,switchMode,lights){
     if(mode!=="fixtures")scene.add(backdrop);else backdrop.removeFromParent();
     visible();
   }
-  function render(renderer,cam,s,state,ground,skybox,street){
+  function render(renderer,cam,s,state,ground,skybox,street,park=false){
     transparentStreet(ground,mode==="fixtures"?null:+$("cityOpacity").value/100);
     if(pack){
       const [i,j]=cellAt(s.x,s.y,index.width), key=i+","+j;
       if(key!==stamp){
         dispose(block);clear();
         baseLights??=new Set(lights().map(([x,y])=>x+","+y));
-        block=pipeGeometry(vicinity(pack,i,j),baseLights,street);
+        block=pipeGeometry(vicinity(pack,i,j),baseLights,street,park);
         scene.add(block);
         stamp=key;visible();
         $("networkStatus").textContent=index.cells[key]?"Grid "+key+" · sources ↗":"Beyond city grid";
         $("networkStatus").href="grid/#"+key;
         backdrop.position.set(i*index.width,-55,j*index.width);
-      }else if(block.userData.street!==street){
-        syncStreetSymbols(block,street);
+      }else if(block.userData.street!==street || block.userData.park!==park){
+        syncStreetSymbols(block,street,park);
         visible();
       }
     }
