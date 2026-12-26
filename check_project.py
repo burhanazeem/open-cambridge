@@ -25,6 +25,7 @@ def main():
     run(python, "layers/check.py")
     run(python, "baseline.py", "--check")
     run(python, "envelopes.py", "--check")
+    run(python, "site_checks.py", "--check")
     run(python, "capacity/build_capacity.py", "--check")
     run(python, "verify/build.py", "--check")
     run(python, "check_tasks.py")

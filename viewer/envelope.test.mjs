@@ -69,3 +69,21 @@ test("all volumes use the card's base threshold, with no claim of approval", () 
     }
   }
 });
+
+import { scenarios, projectChecks } from "./envelope.mjs";
+test("base only hides conditional floors and AHO stays a height comparison", () => {
+  const loc = "F_756426_2969462";
+  const scene = envelopeMesh(data.lots[loc][0], false, true);
+  assert.equal(scene.children.filter(o => o.isMesh).length, 1);
+  assert.deepEqual(scenarios(data, loc, 5893), {base:85, top:145, aho:[13,150], required:null, tall:[884,590]});
+  assert.deepEqual(scenarios(data, berkshire, 7472).aho, [9,100]);
+  assert.equal(scenarios(data, "F_759260_2966390", 108636).aho, null);
+  assert.equal(scenarios(data, "missing", 0), null);
+});
+
+test("story, height, unit count and residential area work independently", () => {
+  const check = props => projectChecks(data.rules["MAS-12"], { stories:7, height:85, units:9, residential:9999, ...props });
+  assert.deepEqual(check({}), []);
+  for (const props of [{ stories:8 }, {height:85.1}, {units:10}, {residential:10000}]) assert.equal(check(props).length, 1);
+  assert.equal(check({stories:8, units:10, residential:10001}).length, 3);
+});
