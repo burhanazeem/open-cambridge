@@ -1,0 +1,26 @@
+{
+ "downloaded": "2026-12-25",
+ "gis_commit": "ffae9d5cc55c6fa295abd7a7a83ee7f1b8853c91",
+ "gtfs": "Winter 2027, 2026-12-24T17:22:21+00:00, version D",
+ "tickets": {
+  "used": 232196,
+  "placed_on_a_side": 162266
+ },
+ "sha256": {
+  "https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/ffae9d5cc55c6fa295abd7a7a83ee7f1b8853c91/Infra/Hydrants/INFRA_Hydrants.geojson": "5833f65d8657133716c08d33ee0a93d2e27b20c7fe939be803e6b269f9ae0597",
+  "https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/ffae9d5cc55c6fa295abd7a7a83ee7f1b8853c91/Traffic/Metered_Parking_Spaces/TRAFFIC_MeteredParkingSpaces.geojson": "b1ae945e5fa88dd1afd826f521fe29220e606a2a3001d4264bf5543fd68e103a",
+  "https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/ffae9d5cc55c6fa295abd7a7a83ee7f1b8853c91/Traffic/Public_Handicap_Parking_Spaces/TRAFFIC_PublicHandicapParkingSpaces.geojson": "a96f426af2b2e4279699e8bc86cd4e52cd714c7ab53dd7242bdec2145fed399e",
+  "https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/ffae9d5cc55c6fa295abd7a7a83ee7f1b8853c91/Recreation/Bike_Facilities/RECREATION_BikeFacilities.geojson": "3de7faf3ca29874f49fdd4efa5330cfbc9c88cb9f2c9bbde6615b7ea40d87453",
+  "https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/ffae9d5cc55c6fa295abd7a7a83ee7f1b8853c91/Boundary/City_Boundary/BOUNDARY_CityBoundary.geojson": "b0150a42bf9f3c21a179aaf2d4bff7ec6fedd1e368fe45f992a3cd06e8807cbb",
+  "https://cdn.mbta.com/MBTA_GTFS.zip": "9f5e3a6b599dfb446a2491711e000ac7cba736e47a892de255cdd7afcc126e01",
+  "https://data.cambridgema.gov/resource/vnxa-cuyr.csv?%24select=location%2Cviolation_description%2Ccount%28%2A%29+as+n&%24where=ticket_issue_date%3E%3D%272023-01-01%27+and+ticket_issue_date%3C%272026-01-01%27&%24group=location%2Cviolation_description&%24limit=500000": "2020bbd0c7afce80ee1d4df5e1a7d36cf2cc4746de7ffaf7be68ff11867fb3e4",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/6aschedulejuly2014.pdf": "3731e56a578e922cae8284fbbad4ca844b1624cdcb77e117db4a8ced938c2d10",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/7bschedulejuly2014.pdf": "62adeb490d12fa82e5d2992a4a7c3a31c97a59ed087cfbc5a9886c0e41ca47f9",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/9schedulejuly2014.pdf": "7d47c576ccd2d3620e8005dc107854f825edeeaa2faea8c65a37ae4ad3265edb",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/10schedulejuly2014.pdf": "fce25ef798ff778477e322ca27cf0d7b2cb11eca3c7a9c18e222010d87d02ce4",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/fschedulejuly2014.pdf": "be3ee9edf1bc725a58168fcf6d69c6ff8aeab59dd990e7228f02263800c2fdde",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/gschedulejuly2014.pdf": "3594cfe01eb8c0e3cd3e87f8ea3fd581f8c09d7548001aaedfca47f8041d7596",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/hschedulejuly2014.pdf": "5351f5d9e1b2cec9a7ac7b07a07ac6377cb92aa048a00faca2002f2e86191800",
+  "https://www.cambridgema.gov/-/media/Files/Traffic/trafficregulations/schedules/nschedulejuly2014.pdf": "50d9938597824cc4c48080f1a9190fb1254953534d9efec5a538361238f329d3"
+ }
+}

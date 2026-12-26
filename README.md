@@ -12,6 +12,8 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
 
+[**Count the curb parking**](parking/) on any block. The citywide estimate is about 25,000 spaces. [Method, checks and limits](parking/README.md).
+
 ## Help get a block right
 
 - **Spotted a mistake?** [Point it out](https://github.com/burhanazeem/open-cambridge/issues/new?template=evidence.md). A place, a date and a source or [photo you took](evidence/README.md) can be enough. No coding required.

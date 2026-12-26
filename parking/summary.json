@@ -1,0 +1,807 @@
+{
+ "snapshot": "2026-12-25",
+ "block_faces": 3874,
+ "faces_with_parking": 2187,
+ "low": 22125,
+ "central": 25011,
+ "high": 29223,
+ "metered_or_marked": 2732,
+ "if_unlisted_allowed": 8529,
+ "curb_miles": 265.1,
+ "open_miles": 86.1,
+ "loading_or_sight_line_ft": 24745,
+ "schedule_rows": {
+  "10": 511,
+  "6A": 563,
+  "7B": 848,
+  "9": 326,
+  "F": 267,
+  "G": 338,
+  "H": 577,
+  "N": 296
+ },
+ "schedule_rows_not_placed": {
+  "10": 50,
+  "6A": 64,
+  "7B": 62,
+  "9": 58,
+  "F": 39,
+  "G": 58,
+  "H": 61,
+  "N": 50
+ },
+ "studies": [
+  {
+   "id": "pearl",
+   "area": "Pearl Street, Cambridgeport",
+   "date": "May 2014",
+   "published": 1348,
+   "compared": 1315,
+   "low": 1128,
+   "central": 1265,
+   "high": 1410,
+   "miss_percent": -3.8,
+   "first_pass_miss_percent": -3.3,
+   "role": "Used to set the space length",
+   "note": "Loading zones and taxi stands left out"
+  },
+  {
+   "id": "central",
+   "area": "Central Square",
+   "date": "June 2023",
+   "published": 2288,
+   "compared": 2288,
+   "low": 2033,
+   "central": 2314,
+   "high": 2616,
+   "miss_percent": 1.1,
+   "first_pass_miss_percent": 6.8,
+   "role": "Used to check the side rules",
+   "note": "The City total has no loading zones"
+  },
+  {
+   "id": "garden",
+   "area": "Garden Street",
+   "date": "March 2023",
+   "published": 717,
+   "compared": 717,
+   "low": 659,
+   "central": 735,
+   "high": 880,
+   "miss_percent": 2.5,
+   "first_pass_miss_percent": 10.7,
+   "role": "Used to find and fix errors",
+   "note": "Permit and metered spaces only"
+  },
+  {
+   "id": "east-cambridge-st",
+   "area": "Cambridge Street, Oakland to Willow",
+   "date": "October 2024",
+   "published": 182,
+   "compared": 162,
+   "low": 159,
+   "central": 180,
+   "high": 196,
+   "miss_percent": 11.1,
+   "first_pass_miss_percent": 16.0,
+   "role": "Used to find and fix errors",
+   "note": "Municipal Lot 11 (31 spaces) and loading zones left out"
+  },
+  {
+   "id": "brattle",
+   "area": "Brattle Street, Harvard Square",
+   "date": "March 2018",
+   "published": 156,
+   "compared": 126,
+   "low": 147,
+   "central": 156,
+   "high": 189,
+   "miss_percent": 23.8,
+   "first_pass_miss_percent": 67.5,
+   "role": "Used to find and fix errors",
+   "note": "Loading is given only as 19% of spaces"
+  },
+  {
+   "id": "west-cambridge-st",
+   "area": "Cambridge Street, Quincy to Fayette",
+   "date": "March 2017",
+   "published": 971,
+   "compared": 952,
+   "low": 801,
+   "central": 905,
+   "high": 1022,
+   "miss_percent": -4.9,
+   "first_pass_miss_percent": -1.8,
+   "role": "Held out",
+   "note": "971 is the supply after a redesign: 1,065 surveyed, less 94 planned removals. Loading is given only as 2% of spaces"
+  },
+  {
+   "id": "first-original",
+   "area": "First Street garage area",
+   "date": "February 2019",
+   "published": 650,
+   "compared": 632,
+   "low": 495,
+   "central": 531,
+   "high": 599,
+   "miss_percent": -16.0,
+   "first_pass_miss_percent": -1.9,
+   "role": "Held out",
+   "note": "Loading zones left out"
+  },
+  {
+   "id": "first-west",
+   "area": "East Cambridge west of Third",
+   "date": "April 2019",
+   "published": 351,
+   "compared": 351,
+   "low": 301,
+   "central": 338,
+   "high": 372,
+   "miss_percent": -3.7,
+   "first_pass_miss_percent": -3.7,
+   "role": "Held out",
+   "note": ""
+  }
+ ],
+ "all_studies_miss_percent": -1.8,
+ "held_out_miss_percent": -8.3,
+ "blocks": [
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Massachusetts Ave",
+   "end": "Green St",
+   "city": 0,
+   "estimate": 0
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Green St",
+   "end": "Franklin St",
+   "city": 10,
+   "estimate": 9
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Franklin St",
+   "end": "Auburn St",
+   "city": 18,
+   "estimate": 14
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Auburn St",
+   "end": "William St",
+   "city": 15,
+   "estimate": 17
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "William St",
+   "end": "Cottage St",
+   "city": 13,
+   "estimate": 9
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Cottage St",
+   "end": "Perry St",
+   "city": 17,
+   "estimate": 18
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Perry St",
+   "end": "Lawrence St",
+   "city": 14,
+   "estimate": 16
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Lawrence St",
+   "end": "Corporal McTernan St",
+   "city": 12,
+   "estimate": 12
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Corporal McTernan St",
+   "end": "Erie St",
+   "city": 12,
+   "estimate": 11
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Erie St",
+   "end": "Hamilton St",
+   "city": 15,
+   "estimate": 14
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Hamilton St",
+   "end": "Allston St",
+   "city": 17,
+   "estimate": 15
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Allston St",
+   "end": "Putnam Ave",
+   "city": 19,
+   "estimate": 22
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Putnam Ave",
+   "end": "Chestnut St",
+   "city": 23,
+   "estimate": 19
+  },
+  {
+   "study": "pearl",
+   "street": "Pearl St",
+   "start": "Chestnut St",
+   "end": "Granite St",
+   "city": 55,
+   "estimate": 48
+  },
+  {
+   "study": "pearl",
+   "street": "Massachusetts Ave",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 18,
+   "estimate": 14
+  },
+  {
+   "study": "pearl",
+   "street": "Green St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 18,
+   "estimate": 31
+  },
+  {
+   "study": "pearl",
+   "street": "Franklin St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 28,
+   "estimate": 32
+  },
+  {
+   "study": "pearl",
+   "street": "Auburn St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 31,
+   "estimate": 27
+  },
+  {
+   "study": "pearl",
+   "street": "Salem St",
+   "start": "",
+   "end": "",
+   "city": 10,
+   "estimate": 8
+  },
+  {
+   "study": "pearl",
+   "street": "Watson St",
+   "start": "",
+   "end": "",
+   "city": 40,
+   "estimate": 38
+  },
+  {
+   "study": "pearl",
+   "street": "Lopez St",
+   "start": "",
+   "end": "",
+   "city": 42,
+   "estimate": 40
+  },
+  {
+   "study": "pearl",
+   "street": "Decatur St",
+   "start": "",
+   "end": "",
+   "city": 35,
+   "estimate": 29
+  },
+  {
+   "study": "pearl",
+   "street": "Valentine St",
+   "start": "",
+   "end": "",
+   "city": 32,
+   "estimate": 32
+  },
+  {
+   "study": "pearl",
+   "street": "Speridakis Ter",
+   "start": "",
+   "end": "",
+   "city": 12,
+   "estimate": 10
+  },
+  {
+   "study": "pearl",
+   "street": "Erie St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 25,
+   "estimate": 27
+  },
+  {
+   "study": "pearl",
+   "street": "Hamilton St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 42,
+   "estimate": 39
+  },
+  {
+   "study": "pearl",
+   "street": "Allston St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 37,
+   "estimate": 39
+  },
+  {
+   "study": "pearl",
+   "street": "Putnam Ave",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 16,
+   "estimate": 10
+  },
+  {
+   "study": "pearl",
+   "street": "Acorn St",
+   "start": "",
+   "end": "",
+   "city": 24,
+   "estimate": 21
+  },
+  {
+   "study": "pearl",
+   "street": "Chestnut St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 33,
+   "estimate": 33
+  },
+  {
+   "study": "pearl",
+   "street": "Hastings Sq",
+   "start": "",
+   "end": "",
+   "city": 27,
+   "estimate": 26
+  },
+  {
+   "study": "pearl",
+   "street": "Henry St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 34,
+   "estimate": 32
+  },
+  {
+   "study": "pearl",
+   "street": "Rockingham St",
+   "start": "",
+   "end": "",
+   "city": 26,
+   "estimate": 23
+  },
+  {
+   "study": "pearl",
+   "street": "Granite St",
+   "start": "Pearl St",
+   "end": "Brookline St",
+   "city": 30,
+   "estimate": 32
+  },
+  {
+   "study": "pearl",
+   "street": "Massachusetts Ave",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 0,
+   "estimate": 0
+  },
+  {
+   "study": "pearl",
+   "street": "Green St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 0,
+   "estimate": 0
+  },
+  {
+   "study": "pearl",
+   "street": "Franklin St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 23,
+   "estimate": 20
+  },
+  {
+   "study": "pearl",
+   "street": "Auburn St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 40,
+   "estimate": 35
+  },
+  {
+   "study": "pearl",
+   "street": "William St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 30,
+   "estimate": 27
+  },
+  {
+   "study": "pearl",
+   "street": "Cottage St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 31,
+   "estimate": 30
+  },
+  {
+   "study": "pearl",
+   "street": "Perry St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 33,
+   "estimate": 32
+  },
+  {
+   "study": "pearl",
+   "street": "Lawrence St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 37,
+   "estimate": 42
+  },
+  {
+   "study": "pearl",
+   "street": "Corporal McTernan St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 34,
+   "estimate": 40
+  },
+  {
+   "study": "pearl",
+   "street": "Erie St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 34,
+   "estimate": 35
+  },
+  {
+   "study": "pearl",
+   "street": "Hamilton St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 40,
+   "estimate": 37
+  },
+  {
+   "study": "pearl",
+   "street": "Allston St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 31,
+   "estimate": 29
+  },
+  {
+   "study": "pearl",
+   "street": "Putnam Ave",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 16,
+   "estimate": 9
+  },
+  {
+   "study": "pearl",
+   "street": "Newton St",
+   "start": "",
+   "end": "",
+   "city": 24,
+   "estimate": 20
+  },
+  {
+   "study": "pearl",
+   "street": "Chestnut St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 37,
+   "estimate": 37
+  },
+  {
+   "study": "pearl",
+   "street": "Tufts St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 36,
+   "estimate": 36
+  },
+  {
+   "study": "pearl",
+   "street": "Glenwood Ave",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 37,
+   "estimate": 31
+  },
+  {
+   "study": "pearl",
+   "street": "Granite St",
+   "start": "Magazine St",
+   "end": "Pearl St",
+   "city": 32,
+   "estimate": 37
+  },
+  {
+   "study": "garden",
+   "street": "Garden St",
+   "start": "Orrin St",
+   "end": "Huron Ave",
+   "city": 15,
+   "estimate": 14
+  },
+  {
+   "study": "garden",
+   "street": "Garden St",
+   "start": "Linnaean St",
+   "end": "Shepard St",
+   "city": 24,
+   "estimate": 24
+  },
+  {
+   "study": "garden",
+   "street": "Garden St",
+   "start": "Shepard St",
+   "end": "Concord Ave",
+   "city": 22,
+   "estimate": 27
+  },
+  {
+   "study": "garden",
+   "street": "Garden St",
+   "start": "Concord Ave",
+   "end": "Mason St",
+   "city": 14,
+   "estimate": 27
+  },
+  {
+   "study": "garden",
+   "street": "Garden St",
+   "start": "Mason St",
+   "end": "Appian Way",
+   "city": 25,
+   "estimate": 25
+  },
+  {
+   "study": "garden",
+   "street": "Sherman St",
+   "start": "Fenno St",
+   "end": "Huron Ave",
+   "city": 11,
+   "estimate": 6
+  },
+  {
+   "study": "garden",
+   "street": "Winslow St",
+   "start": "",
+   "end": "",
+   "city": 25,
+   "estimate": 23
+  },
+  {
+   "study": "garden",
+   "street": "Huron Ave",
+   "start": "Garden St",
+   "end": "Raymond St",
+   "city": 29,
+   "estimate": 31
+  },
+  {
+   "study": "garden",
+   "street": "Gray Gardens East",
+   "start": "",
+   "end": "",
+   "city": 24,
+   "estimate": 0
+  },
+  {
+   "study": "garden",
+   "street": "Robinson St",
+   "start": "",
+   "end": "",
+   "city": 39,
+   "estimate": 45
+  },
+  {
+   "study": "garden",
+   "street": "Fernald Dr",
+   "start": "",
+   "end": "",
+   "city": 31,
+   "estimate": 29
+  },
+  {
+   "study": "garden",
+   "street": "Linnaean St",
+   "start": "Garden St",
+   "end": "Raymond St",
+   "city": 24,
+   "estimate": 20
+  },
+  {
+   "study": "garden",
+   "street": "Shepard St",
+   "start": "Garden St",
+   "end": "Walker St",
+   "city": 22,
+   "estimate": 22
+  },
+  {
+   "study": "garden",
+   "street": "Walker St",
+   "start": "Garden St",
+   "end": "Shepard St",
+   "city": 55,
+   "estimate": 56
+  },
+  {
+   "study": "garden",
+   "street": "Chauncy St",
+   "start": "Garden St",
+   "end": "Langdon St",
+   "city": 48,
+   "estimate": 44
+  },
+  {
+   "study": "garden",
+   "street": "Follen St",
+   "start": "",
+   "end": "",
+   "city": 59,
+   "estimate": 80
+  },
+  {
+   "study": "garden",
+   "street": "Waterhouse St",
+   "start": "",
+   "end": "",
+   "city": 37,
+   "estimate": 32
+  },
+  {
+   "study": "garden",
+   "street": "Tierney St",
+   "start": "",
+   "end": "",
+   "city": 9,
+   "estimate": 3
+  },
+  {
+   "study": "garden",
+   "street": "Huron Ave",
+   "start": "Concord Ave",
+   "end": "Garden St",
+   "city": 19,
+   "estimate": 23
+  },
+  {
+   "study": "garden",
+   "street": "Holly Ave",
+   "start": "",
+   "end": "",
+   "city": 12,
+   "estimate": 11
+  },
+  {
+   "study": "garden",
+   "street": "Gray Gardens West",
+   "start": "",
+   "end": "",
+   "city": 22,
+   "estimate": 18
+  },
+  {
+   "study": "garden",
+   "street": "Madison St",
+   "start": "Concord Ave",
+   "end": "Garden St",
+   "city": 23,
+   "estimate": 25
+  },
+  {
+   "study": "garden",
+   "street": "Concord Ave",
+   "start": "Huron Ave",
+   "end": "Buckingham St",
+   "city": 9,
+   "estimate": 10
+  },
+  {
+   "study": "garden",
+   "street": "Concord Ave",
+   "start": "Buckingham St",
+   "end": "Parker St",
+   "city": 18,
+   "estimate": 18
+  },
+  {
+   "study": "garden",
+   "street": "Concord Ave",
+   "start": "Parker St",
+   "end": "Craigie St",
+   "city": 14,
+   "estimate": 21
+  },
+  {
+   "study": "garden",
+   "street": "Concord Ave",
+   "start": "Craigie St",
+   "end": "Garden St",
+   "city": 20,
+   "estimate": 22
+  },
+  {
+   "study": "garden",
+   "street": "Bond St",
+   "start": "",
+   "end": "",
+   "city": 34,
+   "estimate": 39
+  },
+  {
+   "study": "garden",
+   "street": "Berkeley St",
+   "start": "Phillips Pl",
+   "end": "Garden St",
+   "city": 2,
+   "estimate": 6
+  },
+  {
+   "study": "garden",
+   "street": "Concord Ave",
+   "start": "id:Concord_Ave_1",
+   "end": "",
+   "city": 31,
+   "estimate": 34
+  }
+ ],
+ "random_points": {
+  "points": 100,
+  "hand_labeled": 0.69,
+  "estimate": 0.57,
+  "standard_error_of_gap": 0.052,
+  "estimate_without_corner_hydrant_bus_crosswalk_clearance": 0.65,
+  "citywide_estimate": 0.56
+ }
+}
