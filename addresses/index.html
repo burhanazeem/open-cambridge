@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf4e5">
+<title>Address Check · Open Cambridge</title>
+<meta name="description" content="Search Cambridge lots where the City Master Addresses List and the FY2027 parcel label use different house numbers. Both numbers can be valid public records.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header>
+  <a class="brand" href="../"><img src="../home/block.svg" width="40" height="40" alt="">Open Cambridge</a>
+  <nav aria-label="Related pages">
+    <a href="../verify/">Building review</a>
+    <a href="../Cambridge.html">Map</a>
+    <a href="README.md">Method</a>
+  </nav>
+</header>
+<main>
+  <p class="kicker">Public records</p>
+  <h1>Address Check</h1>
+  <p class="lede">Search either house number, a street, or a map-lot. Each row shows the City Master Addresses number beside the FY2027 parcel-label number, with a link to the same lot.</p>
+  <p>Both numbers can be valid public records. One list may name a door and the other a whole lot. This page only shows where the two City datasets differ. It does not correct, replace, or overwrite either label.</p>
+  <p id="totals" class="totals">Loading the comparison…</p>
+
+  <form id="controls" class="controls" role="search" autocomplete="off">
+    <label>Search
+      <input id="q" type="search" name="q" placeholder="House number, street, or map-lot" aria-describedby="count">
+    </label>
+    <label>Street
+      <select id="street" name="street" aria-label="Filter by street">
+        <option value="">All streets</option>
+      </select>
+    </label>
+    <label>Sort
+      <select id="sort" name="sort">
+        <option value="street">Street</option>
+        <option value="difference">Largest difference</option>
+        <option value="difference-asc">Smallest difference</option>
+      </select>
+    </label>
+    <button type="button" id="reset">Clear</button>
+  </form>
+
+  <p id="count" role="status">Loading address comparisons…</p>
+  <div id="problem" class="problem" role="alert" hidden>
+    <p>Couldn’t load the address comparison. Serve this folder over HTTP and reload, or open <a href="discrepancies.json">discrepancies.json</a> and the <a href="README.md">method notes</a>.</p>
+  </div>
+
+  <div id="results" class="scroll" role="region" aria-label="Lots where the two address lists differ" tabindex="0">
+    <table id="table">
+      <caption>Master Addresses and FY2027 parcel labels, side by side</caption>
+      <thead>
+        <tr>
+          <th scope="col">Master Addresses</th>
+          <th scope="col">FY2027 parcel label</th>
+          <th scope="col">Street</th>
+          <th scope="col">Map-lot</th>
+          <th scope="col">Difference</th>
+          <th scope="col">Open</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <section class="notes" aria-labelledby="about">
+    <h2 id="about">How to read a row</h2>
+    <p>The Master Addresses number comes from the City’s door list. The parcel-label number comes from the FY2027 assessing inventory used by this snapshot. A larger difference is not a larger error. City Hall, map-lot 118-33, is listed as 795 Massachusetts Ave in Master Addresses and 815 Massachusetts Ave on the parcel label.</p>
+    <p>Lots with ranges, fractional numbers, or more than one distinct master address are left out. Street names must match exactly. See the <a href="README.md">method and counts</a> and the original checklist in <a href="https://github.com/burhanazeem/open-cambridge/issues/41">issue 41</a>.</p>
+  </section>
+</main>
+<noscript>
+  <p>This explorer uses JavaScript. The same comparison is in <a href="discrepancies.json">discrepancies.json</a>.</p>
+</noscript>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
