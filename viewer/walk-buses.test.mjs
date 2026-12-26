@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Group, Raycaster, Vector3 } from "three";
 import { local } from "./rail.js";
-import { BUS, badgeText, glide, headingFor, onStreet, walkBuses } from "./walk-buses.js";
+import { BUS, badgeText, glide, headingFor, onStreet, stopStatus, walkBuses } from "./walk-buses.js";
 import { carGeometry } from "./walk-trains.js";
 
 test("bearings become headings clockwise from north", () => {
@@ -179,4 +179,29 @@ test("a direction-only report changes the front and curbside displays of a parke
   buses.visible = false;
   assert.equal(buses.count, 0);
   assert.deepEqual(signs(), []);
+});
+
+test("finding a bus uses fresh, on-street reports outside the current draw range", async (t) => {
+  const { x, y, buses, attributes, poll } = await liveBus(t);
+  assert.equal(buses.update(x + 3000, y), 0);
+  const hit = buses.nearestReport(x + 3000, y,"1");
+  assert.equal(hit.vehicle.route, "1");
+  assert.ok(Math.abs(hit.at[0]-x-6) < .01);
+  assert.equal(buses.nearestReport(x,y,"77"),null);
+  attributes.updated_at = new Date(Date.now()-121000).toISOString();
+  await poll();
+  assert.equal(buses.nearestReport(x,y),null);
+  attributes.updated_at = new Date().toISOString();
+  attributes.longitude += .0005;
+  await poll();
+  assert.equal(buses.nearestReport(x,y),null);
+  buses.visible = false;
+  assert.equal(buses.nearestReport(x,y),null);
+});
+
+test("a bus status uses only the next stop actually identified in the report", () => {
+  assert.equal(stopStatus("IN_TRANSIT_TO", "Massachusetts Ave @ Sidney St"), "En route to Massachusetts Ave @ Sidney St");
+  assert.equal(stopStatus("STOPPED_AT","Central Square"), "Stopped at Central Square");
+  assert.equal(stopStatus("IN_TRANSIT_TO"), "In transit");
+  assert.equal(stopStatus(undefined, "Central Square"), "");
 });

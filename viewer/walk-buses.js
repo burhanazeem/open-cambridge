@@ -26,6 +26,14 @@ const RANGE = 2600, MAX = 160, STREET_FT = 60, LANE_FT = 6, NEAR_FT = 400, GLIDE
 // The text on a bus's badge: the route's public name (for example "1" or "SL5"), else its id.
 export const badgeText = (route, vehicle) => String(route?.name || vehicle.route || "");
 
+// Only show a stop name when the MBTA supplies an ID in our local stop list.
+export function stopStatus(status, stop) {
+  if (status === "IN_TRANSIT_TO") return stop ? "En route to " + stop : "In transit";
+  if (status === "INCOMING_AT") return stop ? "Approaching " + stop : "Approaching a stop";
+  if (status === "STOPPED_AT") return stop ? "Stopped at " + stop : "At a stop";
+  return "";
+}
+
 // Move a point onto the nearest street centerline (navigation.mjs nearest and sample), turn it
 // along the street in the direction closest to its heading, and offset it LANE_FT to the right.
 // Returns null when no street is within STREET_FT.
@@ -77,6 +85,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
   if (!response.ok) throw Error("Missing bus data");
   const data = await response.json();
   const routes = new Map(data.routes.map(r => [r.id, r]));
+  const stops = new Map((data.stops || []).map(s => [s.id, s.name]));
   const lines = data.routes.flatMap(r => r.patterns.map(p => p.line));
 
   const group = new T.Group();
@@ -265,6 +274,26 @@ export async function walkBuses(scene, nav, terrain, environment) {
     return n;
   }
 
+  // Look on demand beyond the current draw radius. Keep the same eligibility
+  // and street snapping as the live layer. A missing report never creates a bus.
+  function nearestReport(x, y, routeId = null) {
+    if (!group.visible || error) return null;
+    const now = Date.now(), candidates = [];
+    for (const bus of buses.values()) {
+      const { vehicle } = bus.info;
+      if ((routeId && vehicle.route !== routeId) || staleReport(vehicle, now)) continue;
+      candidates.push([Math.hypot(vehicle.at[0] - x, vehicle.at[1] - y), bus]);
+    }
+    for (const [, bus] of candidates.sort((a,b) => a[0] - b[0])) {
+      const { vehicle } = bus.info, heading = headingFor(vehicle.bearing);
+      const target = bus.target === undefined
+        ? nav ? onStreet(nav, vehicle.at, heading) : { at: vehicle.at, heading }
+        : bus.target;
+      if (target) return { ...bus.info, ...(bus.shown || target) };
+    }
+    return null;
+  }
+
   // The bus under a ray, for hover and click: { bus: true, vehicle, route }.
   function pick(raycaster) {
     let best = null, distance = Infinity;
@@ -281,7 +310,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
   }
 
   return {
-    group, update, pick, data, routes,
+    group, update, pick, data, routes, stops, nearestReport,
     get changed() { return changed; },
     get retrieved() { return retrieved; },
     get error() { return error; },
@@ -292,6 +321,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
       else {
         feed.stop();
         buses.clear();
+        retrieved = 0;
         contact.count = 0;
         error = null;
         for (const mesh of [near, far]) mesh.count = mesh.userData.buses.length = 0;

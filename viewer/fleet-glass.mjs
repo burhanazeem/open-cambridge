@@ -6,46 +6,53 @@ import { mirror } from "./avenue-glass.mjs";
 
 // One value per visible instance, no material or texture per vehicle. Do
 // not print a lead number on a coach or interpret an opaque vehicle ID.
-export function fleetNumber(mesh,slot,label){
-  const geometry=mesh.geometry;
-  if(!geometry.attributes.numbering){
-    const values=new Float32Array(mesh.instanceMatrix.count);
-    geometry.setAttribute("numbering",new T.InstancedBufferAttribute(values,1).setUsage(T.DynamicDrawUsage));
+export function fleetNumber(mesh, slot, label) {
+  const geometry = mesh.geometry;
+  if (!geometry.attributes.numbering) {
+    const values = new Float32Array(mesh.instanceMatrix.count);
+    geometry.setAttribute("numbering", new T.InstancedBufferAttribute(values, 1).setUsage(T.DynamicDrawUsage));
   }
-  const attr=geometry.attributes.numbering;
-  const value=/^[1-9]\d{2,3}$/.test(label)?Number(label):0;
-  if(attr.getX(slot)===value)return false;
-  attr.setX(slot,value);
-  attr.needsUpdate=true;
+  const attr = geometry.attributes.numbering;
+  const value = /^[1-9]\d{2,3}$/.test(label) ? Number(label) : 0;
+  if (attr.getX(slot) === value) return false;
+  attr.setX(slot, value);
+  attr.needsUpdate = true;
   return true;
 }
-export function fleetPaint(environment,style="train") {
-  const material = new T.MeshLambertMaterial({vertexColors:true});
+export function fleetPaint(environment, style = "train") {
+  const material = new T.MeshLambertMaterial({ vertexColors: true });
   if (!environment?.sky || !environment?.field) return material;
   material.defines = { ...material.defines, BUS_BODY: style === "bus" ? 1 : 0 };
-  const {sky,field}=environment;
-  const uniforms={roof:{value:null},fieldCenter:{value:new T.Vector2()},fieldSpan:{value:1}};
-  material.onBeforeRender=()=>{
-    const f=field();
-    uniforms.roof.value=f?.texture??null;
-    if(f)uniforms.fieldCenter.value.copy(f.center);
-    uniforms.fieldSpan.value=f?.span??1;
+  const { sky, field } = environment;
+  const uniforms = { roof: { value: null }, fieldCenter: { value: new T.Vector2() }, fieldSpan: { value: 1 } };
+  material.onBeforeRender = () => {
+    const f = field();
+    uniforms.roof.value = f?.texture ?? null;
+    if (f) uniforms.fieldCenter.value.copy(f.center);
+    uniforms.fieldSpan.value = f?.span ?? 1;
   };
-  material.onBeforeCompile=shader=>{
-    for(const key of ["high","low","towardSun","cloudBias","nightFactor","dusk"])shader.uniforms[key]=sky[key];
-    Object.assign(shader.uniforms,uniforms);
-    shader.vertexShader=`
+  material.onBeforeCompile = (shader) => {
+    for (const key of ["high", "low", "towardSun", "cloudBias", "nightFactor", "dusk"])
+      shader.uniforms[key] = sky[key];
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader =
+      `
       attribute float finish, numbering;
       varying vec3 vehiclePoint,vehicleLocal;
       varying float surface, unitNumber;
-    `+shader.vertexShader.replace("#include <project_vertex>",`
+    ` +
+      shader.vertexShader.replace(
+        "#include <project_vertex>",
+        `
       #include <project_vertex>
       vehiclePoint=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;
       vehiclePoint.y=position.y;
       vehicleLocal=position;
       surface=finish; unitNumber=numbering;
-    `);
-    shader.fragmentShader=`
+    `,
+      );
+    shader.fragmentShader =
+      `
       varying vec3 vehiclePoint,vehicleLocal;
       varying float surface, unitNumber;
       uniform vec3 towardSun, high, low;
@@ -69,7 +76,10 @@ export function fleetPaint(environment,style="train") {
         return float((numeral[value%10]>>(cell.y*3+2-cell.x))&1);
       }
 
-    `+shader.fragmentShader.replace("#include <opaque_fragment>",`
+    ` +
+      shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `
       float pixel=length(fwidth(vehiclePoint))*.21;
       if(surface<.5 && unitNumber>0. && pixel<.052 && abs(vehicleLocal.x)>4.03) {
         #if BUS_BODY == 1
@@ -124,7 +134,8 @@ export function fleetPaint(environment,style="train") {
         outgoingLight=mix(cabin,reflected*vec3(.61,.79,.89),.43+edge*.45);
       }
       #include <opaque_fragment>
-    `);
+    `,
+      );
   };
   return material;
 }

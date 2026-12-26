@@ -43,6 +43,7 @@ export function parseVehicles(json, retrieved) {
     return {
       id: v.id, route: v.relationships?.route?.data?.id, label: a.label, direction: a.direction_id,
       lon: a.longitude, lat: a.latitude, bearing: a.bearing, status: a.current_status,
+      stop: v.relationships?.stop?.data?.id,
       carriages: Array.isArray(a.carriages) ? a.carriages.map(c => c?.label ?? null) : [],
       measured: a.updated_at ? Date.parse(a.updated_at) : null, retrieved,
     };

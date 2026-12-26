@@ -453,8 +453,36 @@ function association(f, p) {
     step = w / 14;
   for (let i = 0; i < 14; i++) {
     const x = step * (i + 0.5);
-    light(p, x, 1.74, 6.73, 11.34, 0.39, iron);
+    // The broad pale shop windows belong either side of the entrance.
+    // The two projecting white Ys frame three narrower brick bays above it.
+    if (i < 6 || i > 7) {
+      light(p, x, 1.74, 6.73, 11.34, 0.39, limestone);
+      for (const s of [-1,1]) box(x + s * 1.17, 1.67, .64, .16, 11.47, .23, limestone);
+      box(x, 10, .65, 6.83, .25, .24, limestone);
+      box(x, .42, .48, 7.01, 1.07, .77, sand);
+    }
     light(p, x, 18, 4.84, 9.68, 0.28, oak, 1);
+    if (f.fine) {
+      for (const y of [17.4,31.34]) {
+        box(x, y, .47, 5.52, .23, 1.28, 0x754433);
+        box(x, y + .4, .53, .19, y < 20 ? 9.8 : 7.36, .19, oak);
+      }
+      if (i >= 1 && i <= 12) {
+        for (const s of [-1,1]) {
+          box(x + s * 2.76, 17.51, .37, .37, 21.64, .56, 0x83432e);
+          box(x + s * 2.99, 17.51, .37, .15, 21.64, .3, 0x773a2a);
+        }
+      }
+      // Small projecting units in a subset of the upper lights.
+      if (i % 3 !== 0) {
+        const u = x + (i % 2 ? 1.82 : -1.82);
+        box(u, 48.3, .74, 1.96, 1.12, 1.09, 0xbdb6a5);
+        for (let j=0; j<4; j++) box(u, 48.51 + j*.18, 1.31, 1.58, .098, .072, 0x5a5449);
+      }
+      box(x, 60.76, .71, step-.21, .62, 1.14, limestone);
+      box(x+step*.45, 59.82, .78, .82, 1.58, 1.13, sand);
+      box(x+step*.45, 61.5, .42, .96, 13.54, .78, 0x94452f);
+    }
     light(p, x, 31.88, 4.66, 7.23, 0.28, oak, 1);
     vault(box, x, 39.1, 0.47, 5, 3.76, 0x803e2a);
     for (const d of [-1, 1]) {
@@ -466,9 +494,30 @@ function association(f, p) {
     vault(box, x, 68.83, 0.41, 4.81, 2.59, sand, 0.68, limestone);
   }
   for (const y of [15.44, 46, 60.88, h - 1.66]) box(w / 2, y, 0.42, w, 0.59, 1.43, sand);
-  box(w / 2, 0, 1.12, 18, 13.86, 2.51, limestone);
-  for (const d of [-1, 0, 1]) glass(w / 2 + d * 5.27, 0.21, 2.51, 4.38, 11.46, 4);
-  sign(w / 2, 14.29, 1.34, 4, 4, "Y", 0x974b3a, 0xfff7e5);
+  const center = w / 2;
+  box(center, 0, 1.12, 18, 13.86, 2.51, limestone);
+  box(center, 13.49, 1.39, 18.62, .51, 2.97, sand);
+  box(center, 14, 1.53, 18.97, .24, 3.06, limestone);
+  for (const s of [-1,1]) {
+    const x = center + s*10.27;
+    box(x, .34, .58, 2.11, 46.24, 1.07, 0x884331);
+    box(x, 6.43, 1.23, 1.31, 1.73, .26, 0xc6a05d);
+    for(const dy of [16.59, 18.87]) box(x, dy, 2.19, .12, .119, 2.38, iron);
+    sign(x, 16.21, 3.39, 3.51, 3.63, "Y", null, 0xfff7e5);
+    for (const side of [-1,1]) sign(x+side*.07, 16.21, 2.09, 2.77, 3.63, "Y", null, 0xfff7e5, side*half);
+  }
+  for (const d of [-1, 0, 1]) {
+    const x = center + d * 5.27;
+    glass(x, 1.54, 2.51, 4.38, 9.9, 3);
+    box(x, 9.01, 2.6, 4.47, .21, .32, oak);
+    box(x, 1.61, 2.6, .16, 7.38, .28, oak);
+    for (const s of [-1,1]) box(x+s*.4, 4.63, 2.86, .115, 1.81, .19, 0xc0a276);
+  }
+  stairs(p, center, 17.68, 1.49, 3, 2.73, 2.76);
+  for (const dx of [-2.64,2.64]) {
+    for (const [y,z] of [[1.44,2.95],[.48,5.1]]) box(center+dx, y, z, .087, 3.28, .102, iron);
+    box(center+dx, 4.15, 4.01, 2.61, .127, .127, iron, .41, half);
+  }
 }
 
 function stratton(f, p) {
@@ -582,6 +631,23 @@ function bookshop(f, p, shops, storefront) {
         box(x,11.91,1.46,step,.12,.26,iron);
       }
       box(w/2,14.25,1.31,w-4.5,.23,.82,0xb79152);
+      // Decals, hanging oval and jointed piers in the 2021 corner photograph.
+      for (const s of [-1,1]) {
+        const at=w/2+s*1.51*step;
+        sign(at,6.61,1.72,step*1.25,2.08,s>0?"New in Hardcover":"New in Paperback",0x9a3934,0xffebc9,0,true);
+        const pier=w/2+s*(w/2-1.54);
+        box(pier, .24, .97, 2.97, 16.92, .84, 0xe0d3c0);
+        for(let j=1;j<14;j++) box(pier,j*1.2,1.39,3,.067,.109,0x91846f);
+        for(const y of [.41, 13.67, 16.52])box(pier,y,1,3.26,.28,1.24,sand);
+        box(w/2+s*(step*.5+.65),3.83,1.68,1.15,3.37,.076,0x456071);
+        for(let j=0;j<8;j++)box(w/2+s*(step*.5+.65),4.11+j*.34,1.75,.83,.064,.071,limestone);
+      }
+      const hanger=w-1.57;
+      box(hanger,15.66,4.71,.119,.148,6.74,iron);
+      for(const z of [3.81,6.52])box(hanger,14.23,z,.079,1.47,.073,iron);
+      for(const s of [-1,1])
+        sign(hanger+s*.086,10.6,5.21,6.55,4.13,"Harvard\nBook Store",0x202a36,0xebce90,s*half,true);
+      for(const y of [16.97,17.32])box(w/2,y,1.13,w,.26,1.89,limestone);
     }
     box(w / 2, 10.49, 1.42, w - 6, 0.36, 0.43, iron);
     sign(w / 2, 14.51, 1.39, w - 5, 2.61, "Harvard Book Store", 0x23272d, 0xe7c07d);
@@ -680,6 +746,16 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
     for (let x = pitch / 2; x < w; x += pitch) {
       box(x, 14.1, 0.25, pitch - 1.31, h - 16.45, 0.35, 0x989584);
       if (f.fine) {
+        // Paired corbels bracket the upper relief. Narrow slots form
+        // the vent band above the glass.
+        for (const s of [-1,1]) {
+          const at=x+s*(pitch*.5-.86);
+          box(at,h-3.31,.63,.63,2.52,1.12,0x948672);
+          box(at,h-1.94,.82,.74,1.13,1.68,0xb3a997);
+          box(at,h-2.11,.86,.82,.24,1.74,0x776c5b);
+        }
+        box(x,13.79,.64,pitch-.27,.66,.51,iron);
+        for(let k=-6;k<=6;k++)box(x+k*pitch/14,13.82,.91,.097,.61,.137,0xb0a187);
         for (const offset of [-.64,.64]) {
           box(x,17.56+offset,.44,pitch-1.38,.071,.076,0x605c54);
           box(x+offset,14.16,.44,.078,h-16.64,.076,0x605c54);

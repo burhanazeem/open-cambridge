@@ -77,7 +77,7 @@ import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { walkTrains } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
-import { walkBuses } from "./walk-buses.js";
+import { walkBuses, stopStatus } from "./walk-buses.js";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
 import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
@@ -216,7 +216,13 @@ function showTrainCard(info, x, y) {
   const layer = info?.bus ? buses : trains;
   transitTip = info && { layer, retrieved: layer.retrieved, vehicle: info.vehicle };
   if (!info) return void (tip.hidden = true);
-  if (info.bus) return showCard(busCard(info.route, info.vehicle), x, y);
+  if (info.bus) {
+    const {vehicle} = info;
+    const card = busCard(info.route, {...vehicle, status: null});
+    const status = stopStatus(vehicle.status, buses.stops.get(vehicle.stop));
+    if (status) card.lines.splice(1, 0, status);
+    return showCard(card, x, y);
+  }
   const route = trains.data.routes.find((r) => r.id === info.route);
   const card = trainCard({ fleet: trains.fleet, vehicle: info.vehicle, routeName: route?.name || info.route, car: info,
     where: info.depth != null ? "Underground, about " + Math.round(info.depth) + " ft down"
@@ -326,8 +332,53 @@ async function showShops(on) {
 }
 let trainRequest = 0, trainFailure = false;
 let busRequest = 0, busFailure = false;
+function busStatus() {
+  const ready = buses?.visible && buses.retrieved && !buses.error;
+  const text = buses?.error ? "MBTA unavailable · Retrying" : !ready ? "Checking the MBTA…" :
+    buses.count + (buses.count === 1 ? " bus" : " buses") + " within half a mile";
+  if ($("busStatus").textContent !== text) $("busStatus").textContent = text;
+  for (const id of ["routeOne", "nearestBus"]) if ($(id).disabled === !!ready) $(id).disabled = !ready;
+}
+
+async function visitBus(routeId) {
+  const here = at(), report = buses?.nearestReport(here.x, here.y, routeId);
+  if (!report) {
+    const text = routeId ? "No recent Route 1 report nearby." : "No recent bus reports nearby.";
+    $("busStatus").textContent = text;
+    $("placeSettings").open = false;
+    notice(text, 3200);
+    return;
+  }
+  $("placeSettings").open = false;
+  if (utilities.mode) setUnderground("");
+  changeView(false);
+  const { at: [x,y], heading, vehicle, route } = report;
+  const dx = Math.sin(heading), dy = Math.cos(heading);
+  // Try the curb side a short distance ahead of the bus. At a corner
+  // retreat to the road if a building would block the line of sight.
+  let eye;
+  const offsets = innerWidth < 650
+    ? [[49,14], [49,10], [48,-14], [42,6], [38,0]]
+    : [[37,19], [39,13], [37,-14], [34,6], [30,0]];
+  for (const [advance, side] of offsets) {
+    const e = x + advance*dx + side*dy, n = y + advance*dy - side*dx;
+    if ([.35,.65,.85,1].some(t => walls.inside(x+(e-x)*t,y+(n-y)*t))) continue;
+    eye = [e,n];
+    break;
+  }
+  if (!eye) { notice("No clear street view near this report.", 2700); return; }
+  const [e,n] = eye;
+  const target = { focus: [x,y], yaw: ang(x+6*dx-e,y+6*dy-n), tilt: .026 };
+  await goPoint(e,n,"",null,false,target);
+  if (focusB !== target.focus || !buses.visible) return;
+  history.replaceState(null, "", viewLink("point=" + Math.round(e) + "," + Math.round(n), state));
+  notice("Route " + (route?.name || vehicle.route) + " · MBTA report · Select bus for details", 3300);
+}
+
 async function showBuses(on) {
   const request = ++busRequest;
+  $("busJump").hidden = !on;
+  if (on) busStatus();
   dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
   if (on) url.searchParams.set("buses", "1");
@@ -1795,6 +1846,7 @@ function frame() {
     const s = at(), n = buses.update(s.x, s.y);
     if (buses.error && !busFailure) notice("Live buses unavailable. Retrying automatically.");
     busFailure = !!buses.error;
+    if ($("placeSettings").open) busStatus();
     expireTransitTip(buses, n);
     if (buses.changed) dirty = true;
   }
@@ -2936,6 +2988,8 @@ function controls(locate) {
     xrayGround(e.target.checked && $("trains").checked);
     dirty = true;
   };
+  $("routeOne").onclick = () => visitBus("1").catch(error);
+  $("nearestBus").onclick = () => visitBus(null).catch(error);
   $("buses").onchange = (e) =>
     showBuses(e.target.checked).catch((err) => {
       console.error(err);
@@ -3180,7 +3234,7 @@ async function start() {
   let cityData;
   [cityData, sidewalkData, inventory, paintData] = await Promise.all([
     readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
-    supplement("walk/tree-inventory.json.gz?v=20261130"),
+    supplement("walk/tree-inventory.json.gz?v=@@TREE_INVENTORY@@"),
     supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
   ]);
   ({ P, B, water, streets } = cityData);
