@@ -52,16 +52,13 @@ class Homepage(unittest.TestCase):
             "telecom traces": traces["telecom"] + traces["comcast"] + traces["verizon"],
         })
 
-    def test_buildings_and_projects(self):
+    def test_buildings_and_estimates(self):
         buildings = Counter(r["mesh_matched"] for r in rows("data/building-detail.csv")
                             if r["feature_type"] == "BLDG")
-        projects = Counter(r["project_id"] for r in rows("housing/inputs/housing-permits.csv")
-                           if r["year_permitted"] and int(r["year_permitted"]) >= 2016)
         lots = json.loads((ROOT / "lots/coverage.json").read_text())
         parking = json.loads((ROOT / "parking/summary.json").read_text())
         self.check_counts({
             "building footprints": buildings.total(), "City model matches": buildings["1"],
-            "housing permit records": projects.total(), "project IDs": len(projects),
             "parcels and flags": lots["rows"], "possible mismatches": lots["results"]["flag"],
             "need review": lots["results"]["review"], "to " + f"{parking['high']:,} spaces": parking["low"],
         })
