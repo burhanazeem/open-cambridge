@@ -1,27 +1,27 @@
-import { norfolk } from "./neighborhood-norfolk.mjs";
-import { turrets } from "./neighborhood-turrets.mjs";
-import { halls } from "./neighborhood-halls.mjs";
-import { sanctuary } from "./neighborhood-sanctuary.mjs";
-import { houses } from "./neighborhood-houses.mjs";
-import { roman } from "./neighborhood-roman.mjs";
-import { grocery } from "./neighborhood-grocery.mjs";
-import { cafes } from "./neighborhood-cafes.mjs";
-import { arcade } from "./neighborhood-arcade.mjs";
-import { mansards } from "./neighborhood-mansards.mjs";
-import { service } from "./neighborhood-service.mjs";
-import { broadway } from "./neighborhood-broadway.mjs";
-import { longfellow } from "./neighborhood-longfellow.mjs";
-import { spaulding } from "./neighborhood-spaulding.mjs";
-import { cha } from "./neighborhood-cha.mjs";
-import { hovey } from "./neighborhood-hovey.mjs";
-import { crossing } from "./neighborhood-crossing.mjs";
-import { workshop } from "./neighborhood-workshop.mjs";
-import { prospect } from "./neighborhood-prospect.mjs";
+import {norfolk} from "./neighborhood-norfolk.mjs";
+import {turrets} from "./neighborhood-turrets.mjs";
+import {halls} from "./neighborhood-halls.mjs";
+import {sanctuary} from "./neighborhood-sanctuary.mjs";
+import {houses} from "./neighborhood-houses.mjs";
+import {roman} from "./neighborhood-roman.mjs";
+import {grocery} from "./neighborhood-grocery.mjs";
+import {cafes} from "./neighborhood-cafes.mjs";
+import {arcade} from "./neighborhood-arcade.mjs";
+import {mansards} from "./neighborhood-mansards.mjs";
+import {service} from "./neighborhood-service.mjs";
+import {broadway} from "./neighborhood-broadway.mjs";
+import {longfellow} from "./neighborhood-longfellow.mjs";
+import {spaulding} from "./neighborhood-spaulding.mjs";
+import {cha} from "./neighborhood-cha.mjs";
+import {hovey} from "./neighborhood-hovey.mjs";
+import {crossing} from "./neighborhood-crossing.mjs";
+import {workshop} from "./neighborhood-workshop.mjs";
+import {prospect} from "./neighborhood-prospect.mjs";
 // Mid-Cambridge and the approaches to the squares. See walk/NEIGHBORHOOD-MID.md.
-import { firstUnited } from "./neighborhood-chapel.mjs";
+import {firstUnited} from "./neighborhood-chapel.mjs";
 
-import { formerChapel } from "./neighborhood-inman-roof.mjs";
-import { inmanStreet } from "./neighborhood-inman.mjs";
+import {formerChapel} from "./neighborhood-inman-roof.mjs";
+import {inmanStreet} from "./neighborhood-inman.mjs";
 
 function site(id,name,kind,tone,floors,use,bearing,extra={}) {
   return {id,name,kind,tone,floors,use,bearing,...extra};

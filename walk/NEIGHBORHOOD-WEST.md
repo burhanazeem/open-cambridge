@@ -17,6 +17,22 @@ The numbers below identify building rows in the December 23, 2026 snapshot. [Wal
 
 **13060**. The [Mass Ave elevation](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_R.C._Church_North_Cambridge_Massachusetts.jpg), [oblique view](https://commons.wikimedia.org/wiki/File:Cambridge_MA_St_Johns_Roman_Catholic_Church.jpg) and [tower detail](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_Church_tower,_Cambridge,_Massachusetts.jpg) in Wikimedia Commons show the five arches with three tall green entrances, pale patterned frieze, colored roundel and doubled belfry openings. The drawings simplify the ornament. Individual treads clear the inclined City mesh. **12987** uses the parish house front, paired arches and lawn board in its own City photograph. Lettering is abbreviated.
 
+## Between Russell and Rindge
+
+- **12730, 12802 and 12826**. The photographs show three distinct treatments at 2200, 2218 and 2222 Mass Ave. I followed the iron balustrade and three dormer windows at 2200. The [Cambridge Office for Tourism listing](https://cambridgeusa.org/listings/a-cambridge-house-inn/) gives the inn's address. Its shaded porch has an open railing between the columns. The path meets the gap between the two hedges. The sign, door finish and private shrubs are illustrative. The next house has two small gables above the street windows and an enclosed porch.
+- **12830 and 12860**. The red arch at 2203 sits under the upper bay. It uses the existing narrow wall and both chamfers. On 2211, the enclosed porch projects beyond the left bay and the front path connects to the sidewalk.
+- **12942**. The red guesthouse canopy turns from the steps toward the side of the property. I estimated the path and the position of a pedestrian opening at 2240. The opening affects only the illustrated copy of the middle of the second span of fence 7835, where the line runs across the entire front to the neighboring shop. The fascia uses a short generic label.
+- **13150**. The corner photo shows a red awning and enclosed outdoor seating under a stepped roof. I left off the restaurant name given the [October 2026 closure announcement reported by NBC Boston](https://www.nbcboston.com/entertainment/food-drink-nightlife/decades-old-middle-eastern-restaurant-in-cambridge-shutting-down-heres-why/4040211/). The storefront represents the earlier street view.
+
+## The edges of Huron Village
+
+The earlier studies of Formaggio Kitchen, the bookstore and the intervening shops stay in place. I matched the houses on each approach to the City's exterior photos and fitted trim to their surveyed bays, porches and gable vertices.
+
+- **9812, 9821 and 9837**. The clipped roof at 390, dark shingle wall with two open porches at 386 and cream gable with the offset entrance at 382 face the very shallow sidewalk setback. Stair lengths stop at the walk.
+- **9942 and 9974**. The three levels of the angled green bay and the enclosed upper porch under a gambrel roof differ from the mostly open porches across the street. Paths use gaps in the existing front fences.
+- **10004 and 10009**. The blue gable and pale green gambrel on the north side of Huron use different slopes and bay depths. **9921 and 9925** have similar roof profiles, but the photos show a red double porch at one and gray siding, dark shutters and an exposed balcony at the other. The 324 Huron view is marked February 2020. The stairs and hedges are estimated within the narrow front yards.
+- **9919, 9922 and 9918**. The front gables on the first pair sit off center. The porticos and three-window groups extend from the rectangular wall. At 306 the image marked July 2020 shows a deep balcony over the front entry. The drive remains open. **10081** uses the two arched doors, stone window caps and basement grille rhythm along 271 Huron.
+
 ## City exterior photograph index
 
 Cambridge Assessing Department, exterior image at the top of each linked record. Each map and lot comes from the largest footprint overlap. The notes above take precedence on shared lots.
@@ -47,3 +63,23 @@ Cambridge Assessing Department, exterior image at the top of each linked record.
 | 11997 | 110-6 | 178-34 | [PID 14478](https://www.cambridgema.gov/propertydatabase/14478) |
 | 13060 | 56-3 | 196-163 | [PID 16549](https://www.cambridgema.gov/propertydatabase/16549) |
 | 12987 | 56-1 | 196-164 | [PID 16548](https://www.cambridgema.gov/propertydatabase/16548) |
+| 12802 | 62-2 | 198-28 | [PID 16590](https://www.cambridgema.gov/propertydatabase/16590) |
+| 12826 | 62-1 | 198-27 | [PID 16589](https://www.cambridgema.gov/propertydatabase/16589) |
+| 12730 | 62-8 | 198-98 | [PID 16655](https://www.cambridgema.gov/propertydatabase/16655) |
+| 13150 | 45-21 | 182-8 | [PID 14800](https://www.cambridgema.gov/propertydatabase/14800) |
+| 12942 | 56-6 | 196-109 | [PID 16492](https://www.cambridgema.gov/propertydatabase/16492) |
+| 12860 | 57-13 | 182-65 | [PID 14847](https://www.cambridgema.gov/propertydatabase/14847) |
+| 10004 | 197-30 | 233-165 | [PID 19786](https://www.cambridgema.gov/propertydatabase/19786) |
+| 10009 | 197-31 | 233-164 | [PID 19785](https://www.cambridgema.gov/propertydatabase/19785) |
+| 9921 | 234-8 | 237-32 | [PID 20156](https://www.cambridgema.gov/propertydatabase/20156) |
+| 9925 | 234-5 | 237-33 | [PID 20157](https://www.cambridgema.gov/propertydatabase/20157) |
+| 9919 | 234-7 | 237-71 | [PID 20178](https://www.cambridgema.gov/propertydatabase/20178) |
+| 9922 | 234-4 | 237-72 | [PID 20179](https://www.cambridgema.gov/propertydatabase/20179) |
+| 9918 | 234-6 | 237-56 | [PID 20167](https://www.cambridgema.gov/propertydatabase/20167) |
+| 10081 | 215-9 | 232-10 | [PID 19598](https://www.cambridgema.gov/propertydatabase/19598) |
+| 9974 | 225-13 | 234-67 | [PID 19889](https://www.cambridgema.gov/propertydatabase/19889) |
+| 9837 | 238-4 | 236-148 | [PID 20151](https://www.cambridgema.gov/propertydatabase/20151) |
+| 9821 | 238-5 | 236-42 | [PID 20094](https://www.cambridgema.gov/propertydatabase/20094) |
+| 9812 | 238-6 | 236-41 | [PID 20093](https://www.cambridgema.gov/propertydatabase/20093) |
+| 9942 | 225-17 | 234-168 | [PID 19967](https://www.cambridgema.gov/propertydatabase/19967) |
+| 12830 | 57-16 | 182-74 | [PID 14857](https://www.cambridgema.gov/propertydatabase/14857) |

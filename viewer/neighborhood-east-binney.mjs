@@ -674,6 +674,8 @@ function stair(f, p, x, floor) {
       const z = 0.296 + 0.044 * Math.sin(a),
         Z = 0.296 + 0.044 * Math.sin(b);
       const front = Math.sin(0.5 * (a + b)) > 0;
+      // At each reversal the strip has width only in depth.
+      const axis = Math.abs(V - U) < Math.abs(Z - z) ? "side" : "wall";
       p.form(
         [
           [U, u, z],
@@ -683,6 +685,7 @@ function stair(f, p, x, floor) {
         ],
         0,
         front ? 0x963b2d : 0x692f29,
+        axis,
       );
       if (f.fine) {
         p.form(
@@ -694,6 +697,7 @@ function stair(f, p, x, floor) {
           ],
           0,
           front ? rim : 0x924740,
+          axis,
         );
       }
     }
@@ -756,6 +760,11 @@ function garden(f, p) {
     { box } = p;
   if (base > 0) {
     if (h > 6) mechanical(f, p, 0x727f7e, 0x515b5c);
+    return true;
+  }
+  // Narrow side returns of the atrium are mullions, not entry bays.
+  if (h > 86 && w < 8) {
+    metalBand(p, w, 0.03, h - 0.08, 0.42, iron);
     return true;
   }
   if (h > 86) {

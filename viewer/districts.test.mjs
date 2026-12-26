@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import earcut from "earcut";
 import { readCity } from "./context.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { ensureTiles, hasModel, shellInputs, raiseLink } from "./houses.js";
@@ -13,7 +14,7 @@ import { selectPilot } from "./pilot.js";
 import { westHeight } from "./circuit-west.mjs";
 import { createWalls } from "./roam.mjs";
 import { districtStop, districtStops, districtFocus } from "./district-stops.mjs";
-import { stationWork, districtSites, districts, districtStudy, districtHeight } from "./districts.mjs";
+import { stationWork, districtSites, districts, neighborhoods, districtStudy, districtHeight } from "./districts.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { finishes } from "./district-wall.mjs";
 import { frontage } from "./district-frontage.mjs";
@@ -292,4 +293,53 @@ test("the Science Park front draws one entrance and one dome under both terrain 
     assert.equal(domes, 1);
     assert.ok(Math.abs(door - grade - 0.41) < 0.001);
   }
+});
+
+// A positive width and height alone do not guarantee visible artwork.
+// Check the same projection used by district-ornament and catch panes
+// drawn inside the backing panel on their own wall.
+test("neighborhood fabric, trim and glazing survive projection onto the wall", () => {
+  const failed = [];
+  for (const { studies, draw } of neighborhoods) {
+    for (const [id, study] of Object.entries(studies)) {
+      const row = +id, b = byRow.get(row);
+      const shape = shapes.get(row) ?? fallback(b, study.height);
+      const size = dimensions(shape, study.supported), roof = [];
+      if (study.soffit) raiseLink(shape, study);
+      const { faces } = wallPlanes(shape, size, b[7]?.[2], b[8]?.[2], null, (triangle) => roof.push(triangle));
+      for (const { f: wall } of districtFrames(b, faces, study, streets)) {
+        for (const [fine, mobile, dist] of [[true, false, 36], [false, true, 173]]) {
+          const f = { ...wall, fine, mobile, dist };
+          if (f.front) Object.assign(f, { roof, walls: faces });
+          const boxes = [], windows = [];
+          const pen = {
+            box(x, y, z, w, h, depth, tint, tilt, turn) {
+              if (!tilt && !turn) boxes.push([x, y, z, w, h, depth]);
+            },
+            glass(x, y, z, w, h, kind, seed, turn) {
+              if (!turn) windows.push([x, y, z, w, h]);
+            },
+            form(path, z, tint, projection = "wall") {
+              const outline = path.flatMap(([x, y, d = 0]) => [
+                projection === "side" ? d : x, projection === "plan" ? d : y,
+              ]);
+              if (!earcut(outline).length) failed.push([row, "empty", projection, path[0], dist]);
+            },
+            column() {}, apron() {}, sign() {},
+          };
+          if (!draw(f, pen, study)) frontage(f, pen, study);
+          // Restrict this test to axis-aligned panes and solid trim in
+          // the same local frame. Allow slim gaps around the edges.
+          for (const [x, y, z, w, h] of windows) {
+            const blocked = boxes.some(([a, b, c, width, height, depth]) =>
+              c + depth / 2 >= z - 0.0005 && c - depth / 2 <= z + 0.12 &&
+              Math.abs(x - a) + w * 0.49 < width / 2 &&
+              b < y + h * 0.01 && b + height > y + h * 0.99);
+            if (blocked) failed.push([row, "buried glass", x, y, z, dist]);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(failed.slice(0, 12), []);
 });

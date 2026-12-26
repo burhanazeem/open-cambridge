@@ -24,7 +24,15 @@ import { shed, drawShed } from "./neighborhood-east-shed.mjs";
 import { education, drawEducation } from "./neighborhood-east-education.mjs";
 import { crossing, drawCrossing } from "./neighborhood-east-crossing.mjs";
 import { northpoint, drawNorthpoint } from "./neighborhood-east-northpoint.mjs";
+import { highway, drawHighway } from "./neighborhood-east-highway.mjs";
+import { sciarappa, drawSciarappa } from "./neighborhood-east-sciarappa.mjs";
+import { civic, drawCivic } from "./neighborhood-east-civic.mjs";
+import { sixth, drawSixth } from "./neighborhood-east-sixth.mjs";
 export const studies = {
+  ...sixth,
+  ...civic,
+  ...sciarappa,
+  ...highway,
   ...northpoint,
   ...crossing,
   ...education,
@@ -47,6 +55,10 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (sixth[f.row]) return drawSixth(f, pen, study);
+  if (civic[f.row]) return drawCivic(f, pen, study);
+  if (sciarappa[f.row]) return drawSciarappa(f, pen, study);
+  if (highway[f.row]) return drawHighway(f, pen, study);
   if (northpoint[f.row]) return drawNorthpoint(f, pen, study);
   if (crossing[f.row]) return drawCrossing(f, pen, study);
   if (education[f.row]) return drawEducation(f, pen, study);

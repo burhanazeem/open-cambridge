@@ -211,8 +211,13 @@ export function curtain(f, p, left, width, y, h, floors, pitch, opts = {}) {
   const distant = !f.fine && (f.dist > 243 || f.mobile);
   for (let j = 0; j < floors; j++) {
     const v = y + j * dy;
-    for (let i = 0; i < n; i++)
-      p.glass(left + step * (i + 0.5), v + sill, depth, step - thickness, wh, kind, seed);
+    for (let i = 0; i < n; i++) {
+      const x = left + step * (i + 0.5);
+      // Skip panes behind the continuous brick pilaster or service
+      // panel. A pane spanning the edge must stay in place.
+      if (opts.pier && Math.abs(x - opts.pier[0]) + (step - thickness) * 0.5 < opts.pier[1] * 0.5) continue;
+      p.glass(x, v + sill, depth, step - thickness, wh, kind, seed);
+    }
     if (spandrel != null && (!distant || j === 0))
       p.box(left + width / 2, v, depth - 0.062, width, sill, 0.18, spandrel);
     if (!distant) p.box(left + width / 2, v + sill - 0.09, depth + 0.034, width, 0.168, 0.28, frame);

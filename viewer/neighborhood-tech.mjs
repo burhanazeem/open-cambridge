@@ -24,7 +24,15 @@ import { granite, onGranite } from "./neighborhood-tech-granite.mjs";
 import { commons, onCommons } from "./neighborhood-tech-commons.mjs";
 import { civic, onCivic } from "./neighborhood-tech-civic.mjs";
 import { river, onRiver } from "./neighborhood-tech-river.mjs";
+import { acorn, onAcorn } from "./neighborhood-tech-acorn.mjs";
+import { dana, onDana } from "./neighborhood-tech-dana.mjs";
+import { housing, onHousing } from "./neighborhood-tech-housing.mjs";
+import { magazine, onMagazine } from "./neighborhood-tech-magazine.mjs";
 export const studies = {
+  ...magazine,
+  ...housing,
+  ...dana,
+  ...acorn,
   ...river,
   ...civic,
   ...commons,
@@ -68,6 +76,10 @@ export function draw(f, p, study) {
   if (commons[f.row]) return onCommons(f, p, study);
   if (civic[f.row]) return onCivic(f, p, study);
   if (river[f.row]) return onRiver(f, p, study);
+  if (acorn[f.row]) return onAcorn(f, p, study);
+  if (dana[f.row]) return onDana(f, p, study);
+  if (housing[f.row]) return onHousing(f, p, study);
+  if (magazine[f.row]) return onMagazine(f, p, study);
   if (f.row === 17905) return ragon(f, p);
   if (f.row === 17913) return graduateWest(f, p, study);
   if (vassar[f.row]) return onVassar(f, p);

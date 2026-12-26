@@ -268,6 +268,7 @@ function canopy(f, p, x) {
       ],
       0,
       green,
+      "plan",
     );
   }
   p.form(end, 7.45, green);

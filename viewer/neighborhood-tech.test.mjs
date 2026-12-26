@@ -156,6 +156,14 @@ test("New windows fit their hosts, including narrow returns, and simplify with d
             const rear = -61.4 + ((x - 31) * 1.4) / 50.3;
             assert.ok(rear - z > 0.16 && rear - z < 0.27 && Math.abs(a[7] - (Math.PI + 0.028)) < 0.001);
           } else assert.ok(x - w / 2 >= -0.14 && x + w / 2 <= f.w + 0.14, "span " + [f.w, x, w]);
+          if (row === 3687 && z < 0) {
+            // Two short frames share the visible dormers on the mansard.
+            assert.ok(Math.abs(f.bearing - 127.6) < 0.2 && Math.abs(z + 0.51) < 0.01);
+            const a = x + (f.base > 15 ? 13.1 : 29.8);
+            assert.ok([21.9, 27.7, 41.3, 49.1].some((c) => Math.abs(a - c) < 0.07));
+            assert.ok(y + f.base > 26.1 && y + h + f.base < 31.89);
+            continue;
+          }
           if (row === 4213 && z < 0) {
             // The two dormers occupy the roof above this eave. Their
             // faces sit nearly two feet behind the main facade.
@@ -375,4 +383,73 @@ test("Three peaked arches at 56 Magazine, four round heads at Magazine and Putna
       n,
     );
   }
+});
+
+test("The curved W92 roof has continuous panels, each with measurable area in plan", () => {
+  for (const [distance, count] of [
+    [35, 18],
+    [235, 9],
+  ]) {
+    const faces = trace(3480, distance).filter(
+      (c) => c.op === "form" && c.frame.front && c.args[3] === "plan",
+    );
+    assert.equal(faces.length, count);
+    const sum = faces.reduce((sum, { args: [points] }) => {
+      const area = planArea(points.map(([x, , d]) => [x, d]));
+      assert.ok(area > 0);
+      return sum + area;
+    }, 0);
+    assert.ok(Math.abs(sum - 16.4 * (7.45 - 0.06)) < 0.001);
+  }
+});
+
+test("Gables and sloping roofs attach to the City eaves", () => {
+  const forms = (row, fn) => trace(row).filter((c) => c.op === "form" && fn(c.args[0], c));
+  const pitched = forms(4448, (_, c) => c.args[3] === "plan" && c.args[2] === studies[4448].roof);
+  assert.equal(pitched.length, 2);
+  const [a, b] = pitched.map((c) => c.args[0]);
+  assert.deepEqual(a.slice(2), b.slice(2));
+  assert.ok(a.every(([, y]) => y > 18.7 && y <= studies[4448].peak));
+  const dormers = trace(3687).filter((c) => c.op === "glass" && c.args[2] < 0);
+  assert.equal(dormers.length, 4);
+  const pediment = forms(
+    4133,
+    (points) => points.length === 3 && points[1][0] === 30.03 && points[1][1] > 68,
+  );
+  assert.equal(pediment.length, 1);
+  assert.ok(pediment[0].frame.front && pediment[0].frame.w > 60 && pediment[0].frame.w < 61);
+  const shafts = trace(4133).filter((c) => c.frame.front && c.op === "column" && c.args[4] > 36);
+  assert.equal(shafts.length, 4);
+  for (const {
+    args: [, , z, width],
+  } of shafts)
+    assert.ok(z - width / 2 > 0 && z + width / 2 < 5);
+});
+
+test("Erie entrance meets the existing gap between fences. The three courts use nine distinct door numbers.", () => {
+  const path = trace(3951).find((c) => c.frame.front && c.op === "apron").args[0];
+  const end = path.filter(([, z]) => z > 20);
+  assert.equal(end.length, 2);
+  assert.ok(end.every(([x]) => x > 6.7 && x < 22.4));
+  const doors = [4254, 4236, 4197].flatMap((row) =>
+    trace(row)
+      .filter((c) => c.op === "sign")
+      .map((c) => Number(c.args[5])),
+  );
+  assert.deepEqual(doors.sort(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+});
+
+test("Each canted bay at the corner market has a closed roof above the walking surface", () => {
+  const calls = trace(4070).filter((c) => c.frame.front);
+  const caps = calls.filter((c) => c.op === "form" && c.args[3] === "plan" && c.args[0][0][1] > 30);
+  assert.equal(caps.length, 3);
+  for (const cap of caps) {
+    const area = planArea(cap.args[0].map(([x, , z]) => [x, z]));
+    assert.ok(area > 26 && area < 28);
+  }
+  const panes = calls.filter((c) => c.op === "glass" && Math.abs(c.args[7]) > 0.1);
+  assert.equal(panes.length, 12);
+  assert.ok(panes.every((c) => c.args[1] > 13 && c.args[2] < 3));
+  for (const { op, args } of calls)
+    if (op === "box" && args[2] + args[5] / 2 > 2.92) assert.ok(args[1] > 8.24);
 });

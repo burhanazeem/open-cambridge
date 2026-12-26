@@ -242,6 +242,7 @@ function oldAndNew(f, p) {
       sill: 1.86,
       frame: 0x6e7b84,
       spandrel: 0x506471,
+      pier: w > 74 ? [w * (front ? 0.833 : 0.32), 9.32] : null,
       extra: true,
     });
     for (let i = 0; i < bands; i++) {

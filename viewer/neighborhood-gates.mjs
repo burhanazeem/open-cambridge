@@ -1,12 +1,28 @@
 import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
 
-export const gates=[
+export const gates = [
   ...harvard,
+  // Roofed approach at 2240 Mass Ave. See NEIGHBORHOOD-WEST.md.
+  {
+    row: 12942,
+    id: 7835,
+    path: [-39654, 58001, -39648, 58006, -39356, 57658],
+    segment: 1,
+    from: 0.784,
+    to: 0.94,
+  },
   // Amigos entrance from Upton. See NEIGHBORHOOD-TECH.md.
-  {row:4531,id:3427,path:[10606,-55583,10204,-55261,9481,-54695,9308,-54554],segment:1,from:.518,to:.615},
+  {
+    row: 4531,
+    id: 3427,
+    path: [10606, -55583, 10204, -55261, 9481, -54695, 9308, -54554],
+    segment: 1,
+    from: 0.518,
+    to: 0.615,
+  },
   // Short front-yard breaks on Prospect where the survey joins
   // the gate to the rest of the railing. See NEIGHBORHOOD-MID.md.
-  {row:14632,id:2256,path:[26572,-38220,26780,-37833],segment:0,from:.427,to:.587},
+  { row: 14632, id: 2256, path: [26572, -38220, 26780, -37833], segment: 0, from: 0.427, to: 0.587 },
 ];
 
 // Match each cut against an entire survey run. Adjacent lengths retain
@@ -23,9 +39,9 @@ export function gateOpenings(sites, gates) {
   if (!cuts.size) return;
   return (id, kind, path) => {
     if (kind !== "FENCE" || !cuts.has(id)) return;
-    const matched = cuts.get(id).filter((gate) =>
-      gate.path.length === path.length && gate.path.every((a, i) => a === path[i]),
-    );
+    const matched = cuts
+      .get(id)
+      .filter((gate) => gate.path.length === path.length && gate.path.every((a, i) => a === path[i]));
     if (!matched.length) return;
     const parts = [];
     let run = path.slice(0, 2);

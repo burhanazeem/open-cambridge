@@ -147,8 +147,10 @@ function market(f, p) {
     if (h > 13 && w > 56) {
       f.kind = "wood";
       f.tone = 0x888997;
+      p.box(w / 2, 0, 0.067, w, h, 0.18, 0x888997);
+      p.box(w / 2, h - 0.41, 0.42, w, 0.51, 1.24, cream);
       for (let x = 6; x < w - 5; x += 9.98) p.box(x, 0, 0.17, 0.57, h, 0.45, cream);
-      for (const x of [14.2, 24.2, 44.2, 54.2]) sash(f, p, x, 2.35, 4.75, 8.61, 2, 2, cream, 0);
+      for (const x of [14.2, 24.2, 44.2, 54.2]) sash(f, p, x, 2.35, 4.75, 8.61, 2, 2, cream, 0, 0.265);
     }
     return true;
   }

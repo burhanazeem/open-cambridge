@@ -35,6 +35,10 @@ Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 
 | 308 Brookline at Chestnut | 3555 | 743-1 | 65-52 | 2010-04-14 |
 | Morse School | 3565 | 740-1 | 99-81 | 2010-04-14 |
 | 240 Sidney Street | 3633 | 734-1 | 66-152 | 2018-04-12 |
+| 274–280 Brookline | 3636 | 735-12 | 96-103 (99.998261%), 96-4 (0.001739%) | 2010-04-14 |
+| 266–272 Brookline shops | 3667 | 729-10 | 96-152 (99.345997%), 96-120 (0.654003%) | 2010-04-14 |
+| 533A Putnam | 3678 | 731-8 | 97-18 (97.232305%), 97-82 (2.673752%), 97-16 (0.020197%), 97-85 (0.000684%) | 2010-04-14 |
+| 271 Brookline and 267–269 | 3687 | 719-30 | 97-34 (95.732526%) | 2010-04-14 |
 | 154–158 Magazine | 3702 | 730-10 | 99-77 (98.994904%) | 2010-04-14 |
 | 40 Erie and 130 Waverly | 3721 | 725-4 | 66-153 | 2018-04-12 |
 | 270 Albany Street | 3736 | 699-21 | 54-19 (99.502924%), 54-16 (0.497076%) | 2010-04-14 |
@@ -57,22 +61,34 @@ Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 
 | 201 Brookline lofts | 3903 | 710-2 | 97-73 (99.999784%), 97-130 (0.000216%) | 2018-04-12 |
 | 99 Erie Street | 3914 | 707-3 | 95-75 (99.778909%) | 2010-04-14 |
 | 180 Albany Street NW20 | 3931 | 699-16 | 55-9 | 2018-04-12 |
+| Lyndon B. Johnson Apartments | 3951 | 710-9 | 97-130 | 2010-04-14 |
 | 128 Sidney Street | 3960 | 705-3 | 67-47 | 2010-04-14 |
+| 118 Magazine | 3969 | 711-20 | 102-25 | 2010-04-14 |
 | 168 and 170 Brookline | 3978 | 707-13 | 95-7 (97.872636%), 95-71 (1.752131%), 95-6 (0.309252%), 95-13 (0.065981%) | 2010-04-14 |
 | 175 Brookline Street | 3981 | 700-48 | 94-7 | 2010-04-14 |
 | 149 Sidney Street | 3997 | 707-16 | 95-72 (99.791218%), 95-71 (0.208782%) | 2018-04-12 |
+| 114 Magazine | 4000 | 704-16 | 102-47 (89.37501%), 102-46 (8.318254%), 102-72 (2.306736%) | 2018-04-12 |
+| 151–163 Erie | 4011 | 700-35 | 94-202 (11.401038%), 94-203 (9.878022%), 94-206 (9.247188%), 94-212 (9.245683%), 94-209 (9.231233%), 94-200 (9.106454%), 94-208 (9.074555%), 94-205 (8.853039%), 94-204 (8.802654%), 94-207 (8.535985%), 94-198 (6.624149%) | 2010-04-14 |
 | 395 Putnam Avenue | 4013 | 709-3 | 101-186 (96.157571%), 101-136 (0.944907%) | 2010-04-14 |
 | 15 Tudor Street | 4034 | 694-7 | 95-76 (99.528754%) | 2010-04-14 |
 | 17 Tudor Street | 4064 | 694-6 | 95-78 (99.897077%) | 2010-04-14 |
+| 101–105 Magazine | 4070 | 693-26 | 101-120 (96.267494%) | 2018-04-12 |
 | 130 Brookline Street | 4112 | 694-4 | 95-73 (99.680666%), 95-78 (0.140783%) | 2018-04-12 |
 | 167 Albany Street NW16 | 4118 | 702-3 | 68-56 | Footprint only |
+| Dana Park Place, former church | 4133 | 692-10 | 103-113 (99.969949%) | 2010-04-14 |
 | 100 Pacific | 4136 | 694-3 | 95-58 | 2014-04-12 |
 | 80 Landsdowne Street garage | 4142 | 695-3 | 68-75 (99.296294%), 68-74 (0.37063%), 68-70 (0.333076%) | Footprint only |
 | EMF Building | 4169 | 694-2 | 95-79 (99.635693%), 95-57 (0.364307%) | 2018-04-12 |
 | 155 Massachusetts Avenue N10 | 4170 | 666-11 | 53-59 | 2010-04-14 |
+| Dana Park Place, former school | 4174 | 692-5 | 103-113 (97.80815%), 103-18 (0.000026%) | 2010-04-14 |
 | 68 Albany Street N9 | 4185 | 666-9 | 53-71 (74.202586%), 53-59 (25.797414%) | 2010-04-14 |
+| Woodrow Wilson Court 9 | 4197 | 682-28 | 104-130 | 2018-04-12 |
 | River Street market | 4213 | 681-5 | 128-72 (99.975278%), 128-30 (0.024722%) | 2010-04-14 |
+| 24 and 26 Corporal McTernan | 4219 | 692-1 | 103-3 | 2010-04-14 |
 | 30 Pilgrim Street garage | 4221 | 665-14 | 92-125 | Footprint only |
+| Woodrow Wilson Court 5–8 | 4236 | 682-27 | 104-130 | 2010-04-14 |
+| Woodrow Wilson Court 1–4 | 4254 | 682-23 | 104-130 | 2010-04-14 |
+| 73–75 Magazine | 4314 | 670-29 | 104-32 (98.174278%) | 2010-04-14 |
 | 13 Landsdowne at Green | 4325 | 662-15 | 69-113 (98.156093%), 69-110 (0.821462%), --- (0.721573%) | Footprint only |
 | 330 River pharmacy | 4326 | 681-1 | 128-63 | 2010-04-14 |
 | 75 Sidney Street | 4327 | 665-19 | 92-127 | 2020-09-30 |
@@ -80,6 +96,8 @@ Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 
 | 77 Pleasant | 4442 | 659-15 | 127-139 (97.504777%), 127-101 (2.495223%) | 2010-04-14 |
 | River and Putnam shops | 4444 | 630-16 | 126-27 | 2010-04-14 |
 | Putnam fish market | 4448 | 636-12 | 129-32 | Footprint only |
+| 55 Magazine | 4494 | 642-10 | 104-133 | 2010-04-14 |
+| 231 and 233 River | 4523 | 630-55 | 126-159 (97.608776%), 126-172 (1.168895%) | 2010-04-14 |
 | Amigos School | 4531 | 642-26 | 104-109 | 2010-04-14 |
 | River Street firehouse | 4543 | 641-9 | 125-102 | 2018-04-12 |
 | 55 Franklin Street garage | 14033 | 662-11 | 69-62 | Footprint only |
@@ -98,7 +116,9 @@ Use the [study registry](../viewer/neighborhood-tech.mjs) with the **2026-12-23 
 | 202 Sidney workshop | 15796 | 725-1 | 66-96 (97.598548%), 66-153 (2.401452%) | 2018-04-12 |
 | 200 Sidney Street | 15801 | 725-3 | 66-153 | 2018-04-12 |
 | Theater Arts W97 | 16560 | 746-2 | 63-128 (97.829275%), 63-131 (1.395993%) | 2018-04-12 |
+| Cambridge Pizzeria | 16567 | 719-1 | 97-111 (80.89306%), 97-112 (19.10694%) | Footprint only |
 | 12 Emily Street | 16569 | 707-9 | 95-71 | 2018-04-12 |
+| 116 Magazine | 16570 | 704-18 | 102-46 (95.948445%) | Footprint only |
 | 171 Brookline Street | 16571 | 700-45 | 94-6 (94.40636%), 94-150 (5.587047%), 94-151 (0.006593%) | Footprint only |
 | Metropolitan Ice Company building | 16578 | 694-1 | 95-79 (99.628158%), 95-57 (0.371842%) | Footprint only |
 | 91 Sidney Street | 16581 | 665-17 | 92-126 (99.140165%), 92-125 (0.859835%) | 2018-04-12 |
@@ -163,6 +183,8 @@ I measured feet above the median class 2 ground point in a 35-foot ring outside 
 | 16571 | 38.4 | 9.3 | 312 | 10.6 / 12.8 / 15.1 | 13.1, ridge 15.3, front 16.1 |
 | 3543 | 50.3 | 16.5 | 4172 | 32.6 / 33.1 / 42.7 | 33.1 and 42.8 over the front wing |
 | 4448 | 33.2 | 9.0 | 429 | 19.8 / 22.2 / 24.7 | 18.8 at the eaves, 25.4 at the ridge |
+| 16567 | 30.6 | 16.2 | 418 | 11.8 / 12.1 / 15.4 | 12.22 below the railing |
+| 16570 | 33.9 | 10.9 | 1220 | 13.9 / 14.4 / 14.8 | 14.8 |
 <!-- heights -->
 
 ## Elevated connections
@@ -308,3 +330,33 @@ The fence line at Amigos, 3427, crosses the whole south entrance shown in [asses
 - **Row 300, row 17175.** The [project page](https://www.row300.com/) and [127-126](https://www.cambridgema.gov/propertydatabase/10001) show brick end blocks with paired lights and a lower gray central section. The illustration places the vertical lights in pairs on the 72-foot central wall and carries the horizontal masonry bands around the surveyed ends. The address points for 302–310 Putnam fall behind the wall, so the exact entrances are uncertain.
 - **77 Pleasant, row 4442.** The [view of 127-139](https://www.cambridgema.gov/propertydatabase/10016) shows a light tiled entrance surround, upper windows and patterned brickwork below two courses of stone. The projection suggests the recess behind the piers. There is no tenant attribution.
 - **Fish market, row 4448.** [The License Commission meeting of 2016-07-11, pp. 6–9](https://www.cambridgema.gov/-/media/files/licensecommission/meetingminutes/minutes2016/lc071116.pdf#page=6) places the market at 273 Putnam. [Alive and Kicking](https://aliveandkickinglobster.com/menu) uses 269. [The photograph on 129-32](https://www.cambridgema.gov/propertydatabase/10103) shows the sign, three lights over a striped canopy and a tall vent in the narrow space between [129-31](https://www.cambridgema.gov/propertydatabase/10102) and [129-33](https://www.cambridgema.gov/propertydatabase/10104). [Roadfood](https://roadfood.com/restaurants/alive-and-kicking-lobsters) also describes the setback. The eave and ridge come from the measured 2021 slope. The sign and paving are approximate. The small solid in the yard remains in place and screens the lower windows.
+
+## Brookline and Putnam
+
+- **533A Putnam, row 3678.** The second [97-18 photograph](https://www.cambridgema.gov/propertydatabase/5384) shows a dark storefront and a pale concrete wall with high openings. The [2013 project application, p. 2](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp282/sp282_application.pdf#page=2) describes earlier changes to the six garage bays along the side. Closed shutters illustrate those openings. Current use and condition of the rear are uncertain.
+- **263 Brookline, row 16567.** [The 2013-05-09 photograph on 97-111](https://www.cambridgema.gov/propertydatabase/5462) shows an overhead railing, a rounded red canopy, beige side wall and split storefront. [Cambridge Pizzeria](https://cambridgepizzeriamenu.com/our-story) supplies the name. The airborne points support a roof about 12 feet high with local higher returns, consistent with the taller railing and equipment. Its position and extent are estimates.
+- **271 Brookline, row 3687.** Compare the [2013 photograph of 97-34](https://www.cambridgema.gov/propertydatabase/5393) and the [License Commission agenda from 2024](https://www.cambridgema.gov/Departments/licensecommission/hearingminutes/generalhearings/2024/-/media/03AE6EEC87924046AEB0D06034097DC0.ashx#page=1). The corner shop has a long light strip, dark ribbed sign rail and its door at the corner. A return of almost eight feet separates it from the shingled bays at 267–269. Four dormers align to the high fragments of the mansard. Existing fencing and trees screen the front.
+- **266–272 Brookline, row 3667.** The [photograph of 96-152](https://www.cambridgema.gov/propertydatabase/199275) shows the black canopy, divided street windows and a single angled door under it. The entrance point at 272 Brookline and [the restaurant guide](https://guide.michelin.com/us/en/massachusetts/cambridge_2914793/restaurant/jahunger) support the updated name shown in plain text. The previous tenant's mark is omitted. The survey retains two other shops.
+- **274 and 280 Brookline, row 3636.** [The photograph of 96-103](https://www.cambridgema.gov/propertydatabase/5302) shows carved lintels, small keystones, paired sash, a dimensioned cornice and pediments in the narrowest bays. The two entrance faces measure roughly seven and nine feet. The high centered run carries an extra window per storey. The model keeps the City's corner returns. The rooftop equipment and small ornamental features behind the trees are simplified.
+
+## At Dana Park
+
+- **10 Corporal McTernan, row 4133.** [Urban Spaces Phase 2](https://urbanspacesllc.com/portfolio/dana-park-place-10-mc-ternan-street/) identifies the former church. The [second view on 103-113, 2026-03-27](https://www.cambridgema.gov/propertydatabase/6209) shows the four tall stone columns, stairs, capitals and pediment facing the intersecting street. The drawing registers the cornice and sloping trim on the 61-foot gable wall. The apex is 30 feet along its length and about 69 feet above its base. The projection is limited by the shallow City setback, leaving the steps within the five feet before the sidewalk. The recessed portico and flutes use dark tones and shallow relief. The arched side lights sit below upper windows following the setback walls. The modern side entrance is near point 31630. Existing trees and a pole screen the view.
+- **20 Corporal McTernan, row 4174.** The adjacent building in [Urban Spaces Phase 1](https://urbanspacesllc.com/portfolio/dana-park-place-20-mc-ternan-street/) was a school. The [first image on 103-113](https://www.cambridgema.gov/propertydatabase/6209) shows a high stone base, three tiers of tall windows, a round stone portal and shallow piers with horizontal bands. The 133-foot street front fits sixteen openings across it. The exact number of lights at the rear is uncertain. Point 31631 locates the entrance across from Dana Park.
+- **24–26 Corporal McTernan, row 4219.** [The photograph on 103-3](https://www.cambridgema.gov/propertydatabase/6139) shows tapered end bays, short red canopies and two entrances with curved trim. The low angled returns around points 5677 and 15840 locate the doors. The illustration keeps the City's projection and fits a few shallow steps in each return. The pair of adjacent small openings by the doors has been simplified.
+
+## Erie and Woodrow Wilson Court
+
+- **150 Erie, row 3951.** [The Cambridge Housing Authority's description and view of Lyndon B. Johnson Apartments](https://cambridge-housing.org/locations/l-b-johnson-apartments/) identify five- and twelve-storey sections, recessed balconies and tall corrugated corner panels. [The low block on 97-130](https://www.cambridgema.gov/propertydatabase/5486) has pale cladding, blue-gray windows and dark intervals along the balcony edges. The illustration uses the approximately 49- and 107-foot long walls. Roof equipment reaches 124 feet. The entrance is estimated around point 545, and its small walk passes between the two ends of the fence line.
+- **151–163 Erie, row 4011.** [The view on 94-202](https://www.cambridgema.gov/propertydatabase/5146) shows two- and three-storey sections with horizontal siding, white-edged openings and low canopies. The separate short walls in the model locate changes in hue and eaves height. Doorways are inferred near the labeled runs. The yard structures are unchanged.
+- **Woodrow Wilson Court, rows 4254, 4236 and 4197.** [CHA](https://cambridge-housing.org/locations/woodrow-wilson-court/) confirms three four-storey buildings. All three [views on 104-130](https://www.cambridgema.gov/propertydatabase/6344) inform the window spacing, stone entrance trim, projecting doorway lintels and a low side wing with small clerestory lights. The nine doors illustrated here use points 23709–23717. The two main blocks face one another along the court. Number 9 sits by the smaller wing. The exact door offsets and the unmarked openings on the outside are estimates. Only the short reddish landings in front of the doors suggest the more extensive paving visible in the third photograph. The estimate stops before the mapped fences, including the line about five feet out at number 4. The larger lawn remains.
+
+## Magazine Street and a River Street shop
+
+- **101–105 Magazine, row 4070.** [The 2023-07-06 street view on 101-120](https://www.cambridgema.gov/propertydatabase/5879) shows three canted bays, striped canopies and white brackets below the cornice. Their projections are estimated over the street walk because the City solid has a flat front. The drawing keeps the brick return under the side windows. [Cambridge Day, 2024-01-03](https://www.cambridgeday.com/2024/01/03/black-sheep-market-bagels/) places Black Sheep Market at the 101 end. The sign uses simple text.
+- **114 Magazine, row 4000.** The [Greedy Cow storefront photograph published by Cambridge Day, 2026-08-10](https://www.cambridgeday.com/2026/08/10/cambridgeports-reopens-greedy-cow-donut/) supersedes the shop name and colors in [the 2013-05-09 view of 102-47](https://www.cambridgema.gov/propertydatabase/6020). The drawing fits cream posts, warm brick and the black awning to the 22-foot wall. Two lights share the projecting upper box on the surveyed setback.
+- **116 Magazine, row 16570.** [The image on 102-46](https://www.cambridgema.gov/propertydatabase/6019) shows the one-storey brick corner with dark steel windows and a black awning. The nearest property height also covers the taller adjacent house. The airborne grid confirms about 15 feet on the shop and 14 along the rear.
+- **118 Magazine, row 3969.** [The view on 102-25](https://www.cambridgema.gov/propertydatabase/6005) shows a long dark storefront on the clipped corner, a warm stone band and central medallion at the door. The fascia and circular shape rise slightly above the 13.5-foot roof. The identity of the business is omitted.
+- **73–75 Magazine, row 4314.** [The courtyard photo on 104-32](https://www.cambridgema.gov/propertydatabase/6263) shows columns rising from brick piers, rusticated lintels, dentils and a raised basement. Address points for 73 and 75 face one another across the court. A short common walk is estimated across its open center. The 73A opening on the interior run remains uncertain.
+- **55 Magazine, row 4494.** The second [104-133 image](https://www.cambridgema.gov/propertydatabase/6347) shows six storeys, two in pale masonry with oval lights, four in red brick with narrow balconies and pale keystones. The columns either side of the arched entrance, dark handrails and crown are drawings. The round-fronted window bays follow the City's faceted surface. The building behind is on the same solid. Trees obscure the view across the street.
+- **The Coast Cafe, row 4523.** [The restaurant's exterior photographs](https://coastsoulcafe.com/) and [the two City photographs of 126-159](https://www.cambridgema.gov/propertydatabase/9878) distinguish 233 River from 231 on this parcel. The shorter 15-foot frontage has a high dark fascia, two display windows and a small central door. Number 231 is the adjoining house, seen in the 2022-02-17 photo. The shallow porch and projecting window row fit the taller end of its low front in the municipal model. A few colored bands on the side wall allude to the artwork. The original mural and portraits are omitted.

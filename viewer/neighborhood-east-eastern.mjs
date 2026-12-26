@@ -92,9 +92,9 @@ function broadway(f, p) {
       for (const [l, r] of front
         ? [
             [0, a],
-            [b, w],
+            [b, w - end],
           ]
-        : [[0, w]]) {
+        : [[0, w - end]]) {
         const n = Math.max(1, Math.round((r - l) / 15.7));
         const width = (r - l) / n;
         for (let i = 0; i < n; i++) {
@@ -123,7 +123,7 @@ function broadway(f, p) {
     const deck = edge - 94.62;
     p.box(span / 2 + 0.3, 94.62 - base, 0.16, span, deck, 0.47, 0x999a9c);
     if (span > 12 && deck > 8)
-      ribbon(f, p, span / 2 + 0.31, 97.51 - base, span - 5, 5.97, Math.round(span / 5.26), 4);
+      ribbon(f, p, span / 2 + 0.31, 97.51 - base, span - 5, 5.97, Math.round(span / 5.26), 4, iron, 0.473);
   }
   if (span < 3.33 || cutoff < 10) return true;
   const count = Math.max(1, Math.round(span / 6.38)),
@@ -169,7 +169,7 @@ function biogen(f, p) {
     if (front) {
       window(margin, x - gap, 5.45, 7.62);
       window(x + gap, w - margin, 5.45, 7.62);
-      p.box(x, 0.03, 0.21, gap * 2, 18.96, 0.52, 0x422e26);
+      p.box(x, 0.03, 0.142, gap * 2, 18.96, 0.34, 0x422e26);
       lobby(f, p, x, gap * 2 - 0.71, 17.9, "250", 0x433932, 0x614334, 6.38);
       for (const s of [-1, 1]) {
         p.box(x + s * gap, 0.11, 0.49, 1.31, 18.78, 1.06, 0x783931);

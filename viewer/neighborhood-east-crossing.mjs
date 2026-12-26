@@ -141,6 +141,7 @@ function water(f, p, office) {
     curtain(f, p, 0.16, w - 0.32, level, rise, floors, fine && !mobile ? 5.36 : 10.63, {
       sill: office ? 1.7 : 2.45,
       spandrel: office ? iron : 0x8399a3,
+      pier: !office && facing(f, 206) && h > 185 && w > 158 ? [0.708 * w, 14.7] : null,
       kind: 5,
       frame: zinc,
       extra: fine,

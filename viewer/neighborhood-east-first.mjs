@@ -156,7 +156,7 @@ function axiom(f, p) {
       const accent = r && (j === 1 || j === 2);
       const width = step * (j === 4 ? 0.45 : accent ? 0.72 : 0.64);
       const u = y + dy * j + (j === 4 ? 1.37 : 1);
-      ribbon(f, p, x, u, width, dy - 2.38, 2, 2, coal, accent ? 0.5 : 0.23);
+      ribbon(f, p, x, u, width, dy - 2.38, 2, 2, coal, accent ? 0.5 : j === 4 ? 0.34 : 0.23);
       if (fine) {
         p.box(x, u + 1.31, accent ? 0.56 : 0.294, width, 0.19, 0.24, coal);
         p.box(x, u - 0.23, 0.376, width + 0.36, 0.23, 0.56, j === 4 ? white : granite);

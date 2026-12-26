@@ -255,9 +255,24 @@ function sonesta(f, p) {
         spandrel: 0x735442,
       });
     else if (street) {
-      for (let j = 0; j < 2; j++)
-        ribbon(f, p, w / 2, h * (0.11 + j * 0.45), w - 1.41, h * 0.219, Math.round(w / 7.88), 4, iron);
-      if (w > 75 && w < 80) {
+      const garage = w > 75 && w < 80;
+      const span = (l, r, j) =>
+        ribbon(
+          f,
+          p,
+          (l + r) / 2,
+          h * (0.11 + j * 0.45),
+          r - l,
+          h * 0.219,
+          Math.round((r - l) / 7.88),
+          4,
+          iron,
+        );
+      span(0.705, w - 0.705, 1);
+      if (!garage) span(0.705, w - 0.705, 0);
+      else {
+        span(0.705, w * 0.32 - 15.01, 0);
+        span(w * 0.32 + 15.01, w - 0.705, 0);
         p.box(w * 0.32, 0.05, 0.48, 28.43, 10.8, 0.51, 0x24201c);
         p.box(w * 0.32, 10.41, 0.55, 28.93, 1, 0.85, 0x894230);
         p.sign(w * 0.32, 10.5, 1.01, 10.2, 0.79, "PARKING", null, white);

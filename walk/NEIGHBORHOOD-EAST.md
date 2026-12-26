@@ -348,3 +348,84 @@ The sign in the [1A-184 exterior view](https://www.cambridgema.gov/propertydatab
 ### 5964 / 460-1 · Regatta Riverview
 
 [Building background](https://warrenre.com/developments/regatta-riverview), [8–12 Museum Way listing](https://www.cambridgerealestate.com/regatta-riverview) and [parcel 1A-109](https://www.cambridgema.gov/propertydatabase/822) match the pair of towers tied by a lower lobby. Its drop-off is part of the solid survey shell. The illustration places a framed address entrance and two shaded returns on that shape, with smaller openings and limestone-colored horizontal lines repeated up both towers. Windows are indicative and the drawing does not open the drive through the footprint.
+
+## Along Monsignor O'Brien Highway
+
+### 6853 / 358-14 · Hampton Inn and 16741 / 358-1 · Fairfield Inn
+
+[Hilton](https://www.hilton.com/en/hotels/boscbhx-hampton-boston-cambridge/), [Marriott](https://www.marriott.com/en-us/hotels/bosbg-fairfield-inn-and-suites-boston-cambridge/overview/) and the [tourism office, 2026, p. 34](https://cambridgeusa.org/wp-content/uploads/2026/05/New-Branding-COT-Tradeshow-Presentation-2026-1.pdf#page=34) help place 191 and 215 on the parcels numbered 187–197 and 219–221. Compare the [seven-story Hampton façade, parcel 7-31](https://www.cambridgema.gov/propertydatabase/6) and [five-story Fairfield façade, 7-115](https://www.cambridgema.gov/propertydatabase/3). Hampton's three gables have inset half-round fanlights with spokes, a molded edge, shallow balustrades between tall rails and pale horizontal bands across the brick piers. Each ridge sits about nine feet above the base of the fanlight in the mesh. The flat garage passage is darkened. Fairfield has a pale basement, granite water table, pairs of tall windows in deep light surrounds and two narrow darker bays. The address cues and lobby approximations are at the east end of each building clear of the retaining wall. No claim of surveyed door or curb placement.
+
+### 7321 / 358-7 · 225 Monsignor O'Brien Highway
+
+[Superior Nut](https://www.bbb.org/us/ma/cambridge/profile/foods/superior-nut-company-inc-0021-19737) and [7-29](https://www.cambridgema.gov/propertydatabase/5). Silver corrugations, continuous apricot belt and a narrow line of lights behind three loading bays. A projecting dark prism and black horizontal steps mark the opening, with a center strip drawn as tinted glass. The cladding, fin folds and roll-up doors approximate the photograph. The body's 1920 assessment date need not describe the visible treatment.
+
+### 15751 / 369-1 · 262 Monsignor O'Brien Highway
+
+The [2013 design packet, p. 28](https://www.cambridgema.gov/~/media/files/cdd/zoningdevel/largeprojectreview/2013/262monsignorobrien/lpr_262msgrobrien_certificate.pdf#page=28) and [February 3, 2021 assessor's photograph](https://www.cambridgema.gov/propertydatabase/982) show projecting and returning elevations. A glass corner tower carries ochre stair lines. Gray bays alternate with muted blue metal and small balconies within the staggered 2018 model. The low north frontage has glazing and a number behind the mapped railing. Small corner folds and partial terrace floors are simplified.
+
+## Sciarappa, Cambridge and Gore streets
+
+All six separate building records on this part of the block arrived without a matched model and with the identical 95.1-foot height. That would make a one-story storefront nearly as tall as a bell tower. A footprint overlap check found no duplicate tall shell. In illustration mode, each replacement requires the same building ID, the same source height and no matched mesh. Parcel values, geometry mode and survey data are unchanged.
+
+I used [USGS Central and Eastern Massachusetts, 2021](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json), through hierarchy depth ten, as at Hult House. Heights in feet are relative to the median class 2 return within 35 feet outside each footprint. Roof returns are class 6 points at least 2.5 feet inside it. Different grade around each building, sample density and small obstructions affect the results. These are local estimates for the scene.
+
+| Row | Ground count | Median ground | Roof count | Roof median | Roof p90 | Roof p99 | Illustrated roof or eaves · highest feature |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 6529 | 2,456 | 27.2 | 1,462 | 43.0 | 53.4 | 91.5 | 21.6 stable, 40.5 church eave, 55.7 ridge · 100.5 |
+| 16686 | 738 | 31.6 | 182 | 45.5 | 45.8 | 48.1 | 45.6 |
+| 16685 | 866 | 31.8 | 211 | 46.6 | 47.6 | 50.2 | 46.6 · 48.4 |
+| 16684 | 1,008 | 32.5 | 490 | 13.6 | 14.3 | 18.6 | 13.6 |
+| 16961 | 437 | 23.9 | 81 | 22.5 | 25.1 | 26.1 | 19.7 · 25.7 |
+| 16962 | 1,428 | 21.4 | 208 | 31.3 | 34.2 | 38.8 | 31.0 · 35.2 |
+
+### 6529 / 422-2 · St. Francis of Assisi
+
+The [January 2012 Historical Commission minutes](https://www.cambridgema.gov/~/media/files/historicalcommission/pdf/meetingminutes/chc/2012/minutes_chc_20120105.pdf#page=1) describe the 1838 Second Baptist church, the 1871 police and fire station on Sciarappa and its stable on Gore. The [parish](https://stfranciscambridge.org/who-we-are) uses 325 Cambridge Street. The [parcel 21-1 photograph, October 6, 2021](https://www.cambridgema.gov/propertydatabase/863) shows the red pediment, tall divided lights, white belt, small lower arches and the gabled portal with raised brick piers. The colored glass pattern and silhouette in the niche are original simplifications.
+
+A single extrusion forms the low datum. The return clusters support a gable over the first 72 feet of depth and broad flat roofs behind. On the east corner the belfry cap rises from a cluster at 89–96 feet. Four high returns near 100.5–100.7 feet support the estimated cross height. The louver count, rear windows and 41-foot meeting line between wings are approximate.
+
+### 16686 / 422-6 · 307–313, 16685 / 422-14 · 303–305 and 16684 / 422-16 · 293 Cambridge
+
+Compare [21-19, June 2022](https://www.cambridgema.gov/propertydatabase/872), [21-18, March 2021](https://www.cambridgema.gov/propertydatabase/871) and [the postal location](https://www.postallocations.com/ma/cambridge/east-cambridge). The six gold lintels per upper row and glazed frontage run into a smaller three-story building with shallow arches, paired central windows, diamond panels, corbel table and a pale postal frontage. The sign is an illustration of the photographed use.
+
+For 293 the [older parcel photograph](https://www.cambridgema.gov/propertydatabase/870) and neighboring views inform the blue masonry, window slots, yellow trim and low roof. The [2019 closure](https://boston.eater.com/2019/10/3/20893701/courtside-bar-east-cambridge-karaoke-closed) and [later leasing offer](https://easternretail.com/wp-content/uploads/2019/06/Cambridge_MA_293_Cambridge_St.pdf#page=1) leave its latest finish uncertain. The drawing keeps the dated one-story form without the former business name. It does not assert that the advertised construction is complete.
+
+### 16961 / 422-9 · 38 Sciarappa and 16962 / 422-5 · 36 Sciarappa and 78 Gore
+
+[21-3](https://www.cambridgema.gov/propertydatabase/865) shows a narrow two-level shingled front with oxblood trim. The ridge steps down toward the rear. [21-4](https://www.cambridgema.gov/propertydatabase/866) has a masonry lower floor and upper siding with small rails facing Gore. The irregular upper surface there is reduced to a flat principal roof and a small chimney mass, omitting isolated higher points.
+
+## Third Street public buildings
+
+### 6440 / 422-4 · Engine 3
+
+[Cambridge Fire Department](https://www.cambridgema.gov/cfd/aboutus/firehousesandapparatus/eastcambridge/engine3) places the 1896 move at Third and Gore, historically called 35 Third Street. The [Historical Commission](https://cambridgehistoricalcommission.blog/tag/cambma/?amp=) distinguishes Muldoon's earlier building near Otis. [21-116, September 19, 2023](https://www.cambridgema.gov/propertydatabase/929) and the civic point at 29 Third guide the present two truck doors, infilled third arch, pale corner stones, pediment and tower. The light shaft beyond the arches and grille division are estimates. The 85-foot tower of the previous station is absent.
+
+### 5423 / 497-12 · Third District Court
+
+The [Historical Commission study, October 2022, p. 16](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/ecstudyfiles/ecncdcpreliminaryreport10192022final.pdf#page=16) identifies Charles Greco's 1931 design. [The state](https://www.mass.gov/locations/cambridge-juvenile-court) uses 121 Third Street on the parcel listed under 109. [24-123, October 16, 2024](https://www.cambridgema.gov/propertydatabase/1247) shows a tall stone base, strict multi-pane grid, raised portico and roof lantern. Temporary scaffolding is omitted. Stair runs fit between the surveyed retaining walls. The recess and columns are shallow relief on the closed portico in the 2010 mesh. The eight lantern faces and curved copper roof follow that mesh.
+
+### 6117 / 447-5 · 292 Cambridge Street
+
+[East Cambridge Savings Bank](https://www.ecsb.com/location/main-office/) and [24-133](https://www.cambridgema.gov/propertydatabase/1256). Three rounded arches in a gray ashlar frontage with flanking piers, grilles, carved stone capitals and a patterned frieze. The rosettes and etched name are original designs. The paving, curved drive and lower rear form use the existing Walk surfaces.
+
+### 6154 / 442-9 · 344 Cambridge Street and 85 Otis
+
+[PB-106](https://www.cambridgema.gov/specialpermits/pb106) and [the Otis Hospital and Court House Apartments submission](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/sp106/pb106app.pdf#page=3) link the two frontages. [23-90](https://www.cambridgema.gov/propertydatabase/1084) informs the short, three-tier Cambridge Street projection, inset light panels, paired central window openings and shallow entrance arch. The door and lower windows follow local grade inside the fence opening. The taller Otis end is an estimate on the same mesh.
+
+## Sacred Heart and the Otis Street schools
+
+### 16643 / 452-2 · Sacred Heart Church, 39 Sixth Street
+
+The [National Register nomination, 1982, section 7](https://npgallery.nps.gov/GetAsset/NRHP/82001974_text#page=2) dates Patrick W. Ford's church to 1874–83. Its description of Somerville bluestone and pale Milford granite informs the drawing in place of the assessor's stucco tag. Compare [the east façade on December 4, 2018](https://www.cambridgema.gov/propertydatabase/1798). The two main doors sit on a flight rising about five feet. Narrow pointed arches, roundels, colonettes and crosses distinguish these openings from the stair and entrances at either side. The three lancets and inset circle sit within the measured front gable. The 2018 model carries a square bell tower. Its original octagonal spire is absent. Bluestone courses, tracery and glazing patterns are stylized. Inside the solid model the nave, sculptures and furnishings are omitted.
+
+### 18234 / 452-1 · Sacred Heart rectory, school and convent
+
+[Section 7 continued](https://npgallery.nps.gov/GetAsset/NRHP/82001974_text#page=2) identifies an 1885 rectory, a tan brick link above stone and a four-story 1902 school and convent. The drawing uses brick trim, arched heads, brownstone belts, projecting paired lights and a narrow green cornice. [The assessor view](https://www.cambridgema.gov/propertydatabase/207729) shows work in progress. [The City](https://www.cambridgema.gov/cdd/projects/housing/496thstreet), [Preservation of Affordable Housing](https://www.poah.org/news/poah-launches-adaptive-reuse-church-rectory-and-school) and [The Rose](https://theroseonsixthstreet.org/faqs/) describe adaptive reuse for 46 homes. The 2018 shell carries the historical street elevations with simplified doors. No completion date or access is implied. Work fencing and new courtyard elements are outside the illustration.
+
+### 5861 / 465-8 · Putnam School Apartments
+
+[Cambridge Housing Authority, FY 2023 annual plan](https://cambridge-housing.org/download/21/annual-plans/11207/mtw-annual-plan-fy23.pdf#page=30), [the zoning packet](https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/86otisstbza118194documents.pdf#page=5) and [25-36](https://www.cambridgema.gov/propertydatabase/1289) place the 1890 school at 86 Otis. Dark sash, red arched tympanums, white dormers and gables follow the photographed openings and measured projecting wall planes. The door is an estimate near the address point. Scaffolding and interior work are omitted.
+
+### 6049 / 449-10 · Truman Apartments
+
+[The housing authority's renovation summary](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/trumanapts_summary.pdf#page=1) identifies the 1969 building on 17–33 Eighth. The design follows [the proposed east elevation, p. 19](https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/bzacases/bza_0173252020_25eighthst.pdf#page=19) and the [later exterior photograph](https://www.cambridgema.gov/propertydatabase/1813). A red rain screen wraps the small bay offsets. The first and last belts are adjusted to the 2010 shell with black framed corner bands and a light stone plinth. The illustrated doorway is in the recessed link at 25 Eighth. The historic mesh cannot reproduce the exact altered entrance or rooftop plant.
