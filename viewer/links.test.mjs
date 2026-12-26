@@ -81,4 +81,7 @@ test("Walk preloads exactly the city files the bundle fetches, with the same cac
   assert.deepEqual(preloads.sort(), requested.sort());
   const bundle = bytes("walk/app.js");
   for (const url of preloads) assert.ok(bundle.includes(url), url);
+  const worker = "walk/tree-worker.js";
+  const key = createHash("sha256").update(bytes(worker)).digest("hex").slice(0, 12);
+  assert.ok(bundle.includes(worker + "?v=" + key), "Walk loads the matching geometry worker");
 });

@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
-import { greenery } from "./green.js";
-import { dispose } from "./dispose.js";
+import { generateTrees, greenery, treeTransfers } from "./green.js";
+import { dispose, disposeMaterials } from "./dispose.js";
 
-test("tree sheets survive block disposal while geometry and lighting are local", (t) => {
+function mockCanvas(t) {
   const noop = () => {};
   const ctx = {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
@@ -14,7 +14,11 @@ test("tree sheets survive block disposal while geometry and lighting are local",
   const createElement = t.mock.fn(() => ({ getContext: () => ctx }));
   globalThis.document = { createElement };
   t.after(() => { delete globalThis.document; });
+  return createElement;
+}
 
+test("tree sheets survive block disposal while geometry and lighting are local", (t) => {
+  const createElement = mockCanvas(t);
   function block(castShadows) {
     const group = new T.Group();
     const trees = greenery(T, group, 0, { castShadows });
@@ -45,6 +49,70 @@ test("tree sheets survive block disposal while geometry and lighting are local",
   dispose(third);
 });
 
+test("tree geometry transfers without a canvas and mounts with the same data as inline trees", (t) => {
+  const points = [[10, 20], [1.3, -2.6, 6], [-8, -10, 36, true]];
+  const dense = Array.from({ length: 85 }, (_, i) => [i * 4.3, -20, 28]);
+  const cases = [[points, false], [dense, true], [[], true]].map(([trees, castShadows]) => {
+    const buffers = generateTrees({ Vector3: T.Vector3 }, trees, 3, castShadows);
+    const transfer = treeTransfers(buffers);
+    const received = structuredClone(buffers, { transfer });
+    assert.ok(transfer.every((buffer) => buffer.byteLength === 0));
+    return { trees, castShadows, received };
+  });
+  assert.ok(cases[0].received.wood.ix instanceof Uint16Array);
+  assert.ok(cases[1].received.wood.ix instanceof Uint32Array);
+  assert.equal(cases[1].received.shadows, null);
+  assert.deepEqual(treeTransfers(cases[2].received), []);
+
+  mockCanvas(t);
+  for (const { trees, castShadows, received } of cases) {
+    const inline = new T.Group(), worker = new T.Group();
+    const flora = greenery(T, inline, 3, { castShadows });
+    for (const point of trees) flora.tree(...point);
+    flora.finish();
+    greenery(T, worker, 3, { castShadows }).finish(received);
+    const transferred = new Set(treeTransfers(received));
+    assert.equal(worker.children.length, inline.children.length);
+    for (const [i, mesh] of worker.children.entries()) {
+      const expected = inline.children[i];
+      assert.equal(mesh.name, expected.name);
+      assert.equal(mesh.castShadow, castShadows);
+      assert.equal(mesh.material.map, expected.material.map);
+      assert.deepEqual(Object.keys(mesh.geometry.attributes), Object.keys(expected.geometry.attributes));
+      const attributes = (g) => [...Object.values(g.attributes), g.index];
+      const reference = attributes(expected.geometry);
+      for (const [j, attr] of attributes(mesh.geometry).entries()) {
+        assert.equal(attr.constructor, reference[j].constructor);
+        assert.equal(attr.itemSize, reference[j].itemSize);
+        assert.deepEqual(attr.array, reference[j].array);
+        assert.ok(transferred.delete(attr.array.buffer), "each attribute wraps a transferred buffer");
+      }
+    }
+    assert.equal(transferred.size, 0);
+    dispose(inline);
+    dispose(worker);
+  }
+});
+
+test("inline tree and shrub batches can finish more than once without stale crown data", (t) => {
+  mockCanvas(t);
+  const group = new T.Group();
+  const flora = greenery(T, group, 2);
+  flora.tree(20, 10);
+  flora.shrub(0, 1);
+  flora.finish();
+  flora.shrub(1, 2);
+  flora.finish();
+  flora.finish();
+  assert.equal(group.children.length, 5);
+  const { position, crownOffset, leafTone } = group.children[3].geometry.attributes;
+  assert.equal(crownOffset.count, position.count);
+  assert.equal(leafTone.count, position.count);
+  assert.ok(crownOffset.array.every((value) => value === 0));
+  assert.ok(leafTone.array.every((value) => value === 1));
+  dispose(group);
+});
+
 test("block cleanup releases private maps once and leaves shared materials alone", () => {
   const scene = new T.Scene(), group = new T.Group();
   scene.add(group);
@@ -58,4 +126,22 @@ test("block cleanup releases private maps once and leaves shared materials alone
   dispose(group);
   assert.equal(group.parent, null);
   assert.deepEqual(disposed, [owned.map, owned]);
+});
+
+test("a block swap frees old geometry immediately and releases its materials once after drawing", () => {
+  const pending = new Set(), scene = new T.Scene(), group = new T.Group();
+  const material = new T.MeshBasicMaterial({ map: new T.Texture() });
+  const geometry = new T.BoxGeometry(), released = [];
+  for (const item of [material, material.map, geometry])
+    item.addEventListener("dispose", () => released.push(item));
+  group.add(new T.Mesh(geometry, material), new T.Mesh(new T.BoxGeometry(), material));
+  scene.add(group);
+  dispose(group, pending);
+  assert.equal(group.parent, null);
+  assert.deepEqual(released, [geometry]);
+  assert.equal(pending.size, 1);
+  disposeMaterials(pending);
+  disposeMaterials(pending);
+  assert.equal(pending.size, 0);
+  assert.deepEqual(released, [geometry, material.map, material]);
 });

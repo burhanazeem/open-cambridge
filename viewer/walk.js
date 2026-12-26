@@ -44,8 +44,9 @@ import {
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel } from "./houses.js";
-import { dispose } from "./dispose.js";
-import { greenery } from "./green.js";
+import { dispose, disposeMaterials } from "./dispose.js";
+import { generateTrees, greenery } from "./green.js";
+import { treeJobs } from "./tree-jobs.mjs";
 import { addPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { walkTrains } from "./walk-trains.js";
@@ -383,12 +384,51 @@ let shadowCenter = [Infinity, Infinity];
 function blockCenter(s) {
   return state.roof && focusB ? focusB : [s.x, s.y];
 }
+const requestTrees = treeJobs(() => new Worker("walk/tree-worker.js?v=@@WORKER@@"));
+const previousMaterials = new Set();
+function blockTrees(x, y, along) {
+  const ordered = [];
+  const tree = (...point) => ordered.push(point);
+  const maxTrees = innerWidth < 650 ? 50 : 85;
+  const points = streets.trees.filter(
+    (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
+  );
+  const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
+  points.sort((a, b) => distance(a) - distance(b));
+  const detailed = points.slice(0, maxTrees);
+  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+  // Keep the next blocks shaded. The far crowns share the same three
+  // batches, colors and tree inventory as the full branch geometry.
+  if (along) {
+    campusCanopy({ tree }, x, y, innerWidth < 700);
+    const nearTrees = new Set(detailed);
+    const compact = innerWidth < 700;
+    const farTrees = streets.trees.filter(p => !nearTrees.has(p) &&
+      distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
+    farTrees.sort((a, b) => distance(a) - distance(b));
+    for (const p of farTrees.slice(0, compact ? 70 : 175))
+      tree(p[0]/10, -p[1]/10, p[2] || 11, true);
+  }
+  return ordered;
+}
 async function loadBlock(force = false) {
   const s = at(),
     [x, y] = blockCenter(s);
   if (!force && (building || Math.hypot(x - anchor[0], y - anchor[1]) < 155)) return;
   const seq = ++stamp;
   building = true;
+  try {
+    await buildBlock(seq, x, y, force);
+  } finally {
+    if (seq === stamp) building = false;
+  }
+  // Movement or a view change may have shifted the center while waiting.
+  if (seq === stamp && !localView) {
+    const [cx, cy] = blockCenter(at());
+    if (Math.hypot(cx - x, cy - y) > 155) return loadBlock();
+  }
+}
+async function buildBlock(seq, x, y, force) {
   const missing = await ensureTiles(x, y);
   if (seq !== stamp) return;
   const g = new T.Group(),
@@ -397,11 +437,17 @@ async function loadBlock(force = false) {
   const group = B.filter((b) => near(b.box, x, y, 760));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
-  groundMats = detail ? surfaces.mats : mats;
+  const nextMats = detail ? surfaces.mats : mats;
   const along = !state.plain && state.avenue && onAvenue(streets, x, y);
+  const points = state.plain ? [] : blockTrees(x, y, along);
+  // Only movement can keep drawing the previous block. Opening the page,
+  // jumping to a distant camera or changing modes must never wait on a worker.
+  const pending = !force && requestTrees(seq, points);
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = drawGround(g, streets, water, x, y, groundMats, riverWork, along);
-  if (detail) surfaces.bake(g, group, x, y);
+  const fittings = drawGround(g, streets, water, x, y, nextMats, riverWork, along);
+  // Capture only the pavement meshes. The shared AO canvas still belongs
+  // to the visible block until this one is ready to take its place.
+  const pavement = detail && { children: g.children.slice(), userData: g.userData };
   if (fittings) g.add(fittings);
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
@@ -423,36 +469,28 @@ async function loadBlock(force = false) {
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass, omit);
   const street = along
     ? avenueLayer({
-        all: B, near: group, streets, x, y, ground: g, group: h, mats: groundMats,
+        all: B, near: group, streets, x, y, ground: g, group: h, mats: nextMats,
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail,
       })
     : null;
-  houses(h, addLandmarks(h, group, state.plain), pilot, groundMats, state.plain, streets, x, y, study, street);
+  // While moving, let the camera draw the current block before building
+  // the houses. A search or explicit jump has no intervening view to show.
+  if (!force && points.length && !document.hidden)
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  const buffers = pending ? await pending : null;
+  if (seq !== stamp) {
+    street?.field.texture.dispose();
+    dispose(g);
+    dispose(h);
+    return;
+  }
+  if (detail) surfaces.bake(pavement, group, x, y);
+  houses(h, addLandmarks(h, group, state.plain), pilot, nextMats, state.plain, streets, x, y, study, street);
   street?.finish();
-  if (street) groundMats = street.mats;
+  groundMats = street?.mats ?? nextMats;
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
-    const maxTrees = innerWidth < 650 ? 50 : 85;
-    const points = streets.trees.filter(
-      (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
-    );
-    const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
-    points.sort((a, b) => distance(a) - distance(b));
-    const detailed = points.slice(0, maxTrees);
-    for (const p of detailed) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
-    // Keep the next blocks shaded. The far crowns share the same three
-    // batches, colors and tree inventory as the full branch geometry.
-    if (street) {
-      campusCanopy(flora,x,y,innerWidth < 700);
-      const nearTrees = new Set(detailed);
-      const compact = innerWidth < 700;
-      const farTrees = streets.trees.filter(p => !nearTrees.has(p) &&
-        distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
-      farTrees.sort((a, b) => distance(a) - distance(b));
-      for (const p of farTrees.slice(0, compact ? 70 : 175))
-        flora.tree(p[0]/10, -p[1]/10, p[2] || 11, true);
-    }
-    flora.finish();
+    flora.finish(buffers ?? generateTrees(T, points, 0, true));
     lighting.tintTrees(t);
     if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
@@ -462,9 +500,13 @@ async function loadBlock(force = false) {
   avenue = street;
   transparentStreet(ground,null);
   xrayGround(false,ground);
-  dispose(ground);
-  dispose(solids);
-  dispose(trees);
+  // Three releases a shader program when its last material is disposed.
+  // Drop old geometry now, but let the next draw reuse matching programs.
+  // A second swap before that draw still retains at most one block.
+  disposeMaterials(previousMaterials);
+  dispose(ground, previousMaterials);
+  dispose(solids, previousMaterials);
+  dispose(trees, previousMaterials);
   ground = g;
   solids = h;
   trees = t;
@@ -473,7 +515,6 @@ async function loadBlock(force = false) {
   city.add(g, h, t);
   if (trains?.visible && trains.xray) xrayGround(true, g);
   anchor = [x, y];
-  building = false;
   shadowAt(x, y);
   shadowCenter = [x, y];
   mapRoads = streets.paths.filter((r) => near(r.box, x, y, 555));
@@ -859,6 +900,7 @@ function refreshHUD(s) {
 }
 function draw() {
   if(localView){
+    disposeMaterials(previousMaterials);
     localView.render(state);
     refreshHUD(localView.sample());
     dirty=false;
@@ -925,6 +967,7 @@ function draw() {
   }
   if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else renderer.render(city, cam);
+  disposeMaterials(previousMaterials);
   refreshHUD(s);
   dirty = false;
 }
