@@ -39,7 +39,7 @@ function nearby(items, kind, x, y, radius, draw) {
     const j = i * 4,
       dx = Math.max(0, b[j] - a, a - b[j + 1]),
       dy = Math.max(0, b[j + 2] - c, c - b[j + 3]);
-    if (dx * dx + dy * dy <= d2) draw(items[i]);
+    if (dx * dx + dy * dy <= d2) draw(items[i], i);
   }
 }
 
@@ -53,7 +53,8 @@ export class Batch {
   }
   point(x, y, h, color) {
     this.pos.push(x, h, -y);
-    if (this.ink) this.uv.push(0, 0);
+    if (this.types) this.types.push(this.kind || 0);
+    if (this.ink) this.uv.push(0, this.paint ? 2 : 0);
     else if (this.axis) {
       const [u, v] = this.axis;
       this.uv.push((x*u + y*v) / this.f.w, (y*u - x*v) / this.f.h);
@@ -69,12 +70,13 @@ export class Batch {
     if (s !== undefined) {
       for (let i = 0; i < 4; i++) {
         this.uv[(j+i)*2] = i === 0 || i === 3 ? s : t;
-        this.uv[(j+i)*2+1] = 1;
+        // Preserve the local vertical coordinate through the terrain drape.
+        this.uv[(j+i)*2+1] = this.relief ? -1 + this.pos[(j+i)*3+1] : 1;
       }
     }
     this.ix.push(j, j + 1, j + 2, j, j + 2, j + 3);
   }
-  plane(poly, height, color = white) {
+  plane(poly, height, color = white, axis) {
     let idx = triangles.get(poly);
     if (!idx) {
       const flat = [],
@@ -86,7 +88,7 @@ export class Batch {
       idx = earcut(flat, holes, 2);
       triangles.set(poly, idx);
     }
-    if (this.alignSlabs) this.axis = slabAxis(poly[0]);
+    if (this.alignSlabs) this.axis = axis ?? slabAxis(poly[0]);
     const base = this.pos.length / 3;
     for (const ring of poly) {
       for (let i = 0; i < ring.length; i += 2)
@@ -100,6 +102,7 @@ export class Batch {
     geo.setAttribute("position", new T.Float32BufferAttribute(this.pos, 3));
     geo.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
     geo.setAttribute("color", new T.Float32BufferAttribute(this.rgb, 3));
+    if (this.types) geo.setAttribute("pavingType", new T.Float32BufferAttribute(this.types, 1));
     geo.setIndex(this.ix);
     geo.computeVertexNormals();
     const mesh = new T.Mesh(geo, this.f.mat);
@@ -313,26 +316,34 @@ function streetLight(batch, x, y, segments, close, avenue) {
   return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
-export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false) {
+export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
     solid = new Batch(mats.streetSolid ?? (avenue || circuit ? mats.solid : mats.curb ?? mats.solid)),
     hardware = new Batch(mats.solid);
-  const paved = (avenue || river || circuit) && !!mats.pave.mat.isMeshStandardMaterial;
+  const paved = (finish || avenue || river || circuit) && !!mats.pave.mat.isMeshStandardMaterial;
   if (paved) {
     group.userData.paved = true;
     walk.alignSlabs = true;
     solid.ink = true;
+    if (finish) {
+      solid.relief = true;
+      walk.types = [];
+    }
     const iron = new T.Color(0x514841);
-    roadCovers((a, b) => {
+    const lid = (a, b) => {
       coverFan(a, b, (east, north, u, v) => {
         const j = solid.point(east, north, .011, iron);
         solid.uv[j*2] = u;
         solid.uv[j*2+1] = v+4;
         return j;
       }, solid.ix);
-    }, x, y);
+    };
+    roadCovers(lid, x, y);
+    if (finish) for (const [a, b] of finish.lids) {
+      if ((a / 10 - x) ** 2 + (b / 10 - y) ** 2 <= 350 ** 2) lid(a / 10, b / 10);
+    }
   }
   const radius = 690;
   const surface = (items, batch, height, color = white) =>
@@ -367,8 +378,13 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
   // lawn from shining through. Do not move the original surface vertices.
   if (paved) {
     const bed = new T.Color(0x796f61);
-    nearby(streets.walks, "poly", x, y, radius, (poly) => {
-      walk.plane(poly, .39);
+    nearby(streets.walks, "poly", x, y, radius, (poly, i) => {
+      const label = finish?.labels[i];
+      walk.kind = label?.[1];
+      // The drawing lays stretcher faces across the walk. UVs are
+      // world-anchored and share a phase on either side of a tile cut.
+      const angle = label?.[2] == null ? null : label[2] / 1e5;
+      walk.plane(poly, .39, white, angle == null ? null : [-Math.sin(angle), Math.cos(angle)]);
       const ring = poly[0];
       for (let i = 0; i < ring.length; i += 2) {
         const j = (i+2) % ring.length;
@@ -379,15 +395,25 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
         solid.quad([a-u,b-v,.354],[c-u,d-v,.354],[c+u,d+v,.354],[a+u,b+v,.354],bed);
       }
     });
+    if (finish) {
+      walk.kind = 4;
+      nearby(finish.wells, "poly", x, y, 390, (poly) => walk.plane(poly, .325));
+    }
+    walk.kind = 0;
   } else surface(streets.walks, walk, 0.39);
   const deck = (circuit || river) && paved && reidDeck(streets, x, y);
   if (deck) reidFinish(deck, walk, solid);
   surface(streets.islands, walk, 0.4);
-  const stripe = new T.Color(0xeee9d9);
+  const stripe = new T.Color(0xeee9d9), yellow = new T.Color(0xffc43d);
+  solid.paint = !!finish;
   if (deck) nearby(streets.markings, "poly", x, y, radius, (poly) => {
     for (const p of reidMarkings(poly)) solid.plane(p, .025, stripe);
   });
-  else surface(streets.markings, solid, .025, stripe);
+  else nearby(streets.markings, "poly", x, y, radius, (poly) => {
+    solid.plane(poly, .025, finish?.paired?.has(poly) ? yellow : stripe);
+  });
+  finish?.paint?.(solid);
+  solid.paint = false;
   const localCurbs = (group.userData.localCurbs = []);
   nearby(streets.curbs, "line", x, y, radius, (line) => {
     for (const l of deck ? reidCurbs(line) : [line]) {

@@ -27,6 +27,10 @@ import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
+import { blockFinish, crossingView, neighborhoodMaterials } from "./walk-paving.mjs";
+import { rampGrades } from "./ramp-grades.mjs";
+import { drawTactile } from "./tactile.mjs";
+import { drawApproachSigns } from "./approach-signs.mjs";
 import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather } from "./live-weather.js";
@@ -110,6 +114,8 @@ let renderer,
   skybox,
   mats,
   surfaces,
+  sidewalkData,
+  paintData,
   groundMats,
   nav,
   streets,
@@ -544,7 +550,14 @@ async function buildBlock(seq, x, y, force) {
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
   const along = !state.plain && state.avenue && onAvenue(streets, x, y);
-  const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront : surfaces.mats;
+  // Leave the plan studies and utility symbols with their own ground.
+  const plaza = visiblePlaza(square, state.plain, x, y);
+  g.userData.cutaway = !!(network?.mode || utilities?.mode);
+  const finish = detail && !g.userData.cutaway && !riverDesign && !plaza
+    ? blockFinish(streets, sidewalkData, paintData, x, y, along) : null;
+  const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront
+    : finish && !along ? (surfaces.neighborhood ??= neighborhoodMaterials(surfaces.mats)) : surfaces.mats;
+  const fixtures = finish ? Object.assign(Object.create(nextMats), nextMats, { fittedStreet: true }) : nextMats;
   if (bank) riverStreets ??= localStreets(streets);
   const local = bank ? riverStreets : streets;
   const harvard = !state.plain && nearHarvard(x, y);
@@ -571,8 +584,12 @@ async function buildBlock(seq, x, y, force) {
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined);
-  const plaza = visiblePlaza(square, state.plain, x, y);
+  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined, finish);
+  if (finish) {
+    drawTactile(g, x, y);
+    rampGrades(g, x, y);
+    drawApproachSigns(g, x, y);
+  }
   // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
   const finished = !!plaza?.service_lanes;
   if (harvard) {
@@ -587,7 +604,7 @@ async function buildBlock(seq, x, y, force) {
   const surfaceCount = g.children.length;
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, nextMats, (...run) =>
+  if (!state.plain) streetscape(g, streets, x, y, fixtures, (...run) =>
     (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run));
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
@@ -621,7 +638,7 @@ async function buildBlock(seq, x, y, force) {
   if (loaded) for (const row of nextBankRows) loaded.add(byRow.get(row));
   const street = along
     ? avenueLayer({
-        all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
+        all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: fixtures,
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail, square: harvard,
         displayHeight: state.districts ? districtHeight : undefined,
       })
@@ -1176,7 +1193,12 @@ function syncTerrain(rebuild = false) {
   $("terrain").disabled = !terrain.data || cutaway;
   $("terrain").checked = enabled;
   $("terrain").title = !terrain.data ? "Elevation unavailable" : cutaway ? "Utility sections use level ground" : "";
-  if (terrain.enabled === enabled) return;
+  if (terrain.enabled === enabled) {
+    // Even with terrain disabled, switching into the utility view must
+    // retire the decorative street layer before showing surveyed fixtures.
+    if (rebuild && ground && (building || ground.userData.cutaway !== cutaway)) loadBlock(true).catch(error);
+    return;
+  }
   terrain.enabled = enabled;
   terrainSites.clear();
   marked = -1;
@@ -1938,7 +1960,7 @@ async function goPoint(x, y, address = "", building, riverbend = false, stop) {
   selected = -1;
   chosen = null;
   leaveLot();
-  const target = (focusB = stop ? districtFocus(stop, byRow.get(stop.row)) : [x, y]);
+  const target = (focusB = stop ? stop.focus ?? districtFocus(stop, byRow.get(stop.row)) : [x, y]);
   if (stop) {
     state.yaw = stop.yaw;
     state.tilt = stop.tilt;
@@ -3063,7 +3085,18 @@ async function start() {
       setUnderground(mode);
     }
   });
-  ({ P, B, water, streets } = await readCity());
+  // Both display caches are optional. A stale offline copy or missing
+  // supplement must not prevent the surveyed geometry from opening.
+  const supplement = (url) => dataFile(url).catch(e => {
+    console.warn("Street detail unavailable", e);
+    return null;
+  });
+  let cityData;
+  [cityData, sidewalkData, paintData] = await Promise.all([
+    readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
+    supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
+  ]);
+  ({ P, B, water, streets } = cityData);
   const measured = await elevation;
   if (measured) {
     try {
@@ -3097,6 +3130,8 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
+    const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
+    if (crossing) return goPoint(crossing.x, crossing.y, "", null, false, crossing);
     const view = loc.startsWith("district=") && districtStop(loc.slice(9));
     if (view && byRow.has(view.row)) return goPoint(view.x, view.y, "", null, false, view);
     if (loc === "riverbend") return goPoint(-3716.99, -1971.95, "Riverbend Park", null, true);
