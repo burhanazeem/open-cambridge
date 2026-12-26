@@ -1,0 +1,269 @@
+permit_id,source_row,address,map_lot,status,applied,issued,period,proposed_units,floor_area_sqft,area_status,stories,other_permit_ids_on_lot
+18345,2,213 Third St,27-52,Complete,2018-08-02,2021-09-23,before,1,,missing,,
+19126,27,29 Charles St,10-33,Active,2018-08-17,2019-12-23,before,18,22287,above_range,4,
+19314,3,137 Mt Auburn St,167-23,Active,2018-08-21,2018-09-28,before,2,,missing,,
+21099,29,114 Clay St,190-63,Complete,2018-09-21,2022-03-28,before,2,,missing,,
+26122,9,22 Berkshire St,40-143,Active,2018-11-15,2018-12-20,before,6,7235,charted,3,
+27282,33,232 Chestnut St,100-52,Active,2018-11-20,2019-03-11,before,2,,missing,,
+22027,30,50 Rogers St,16-29,Complete,2018-11-30,2019-04-24,before,136,193000,above_range,6,
+29107,10,3 Hancock St,120-11,Complete,2018-12-12,2019-01-10,before,2,,missing,,
+29626,13,55 Wheeler St,267F-286,Complete,2018-12-19,2019-06-20,before,525,563609,above_range,7,61424 61926
+29758,15,111 First St,10-67,Active,2018-12-24,2019-05-06,before,118,185710,above_range,6,
+29917,32,45 Granite St,99-18,Active,2018-12-30,2019-04-19,before,2,,missing,,
+30659,35,78 Holworthy St,254-31,Complete,2019-01-16,2019-05-29,before,1,,missing,,
+31056,37,23 May St,256-34,Complete,2019-01-25,2019-08-16,before,1,,missing,,
+31495,16,"160 Norfolk St, Unit 3",88-50,Active,2019-02-05,2019-04-26,before,1,,missing,,31496 31497 31499
+31496,11,"160 Norfolk St, Unit 4",88-50,Complete,2019-02-05,2019-04-26,before,1,,missing,,31495 31497 31499
+31497,12,"160 Norfolk St, Unit 5",88-50,Active,2019-02-05,2019-04-26,before,1,,missing,,31495 31496 31499
+31499,39,"160 Norfolk St, Unit 6",88-50,Complete,2019-02-05,2019-04-26,before,1,,missing,,31495 31496 31497
+31512,34,28 Berkshire St,40-141,Complete,2019-02-05,2019-04-11,before,3,4667,charted,3,
+31917,17,"31 Winslow St, Unit 1",206-48,Complete,2019-02-13,2019-07-31,before,2,,missing,,31918
+31918,18,"31 Winslow St, Unit 3",206-48,Complete,2019-02-13,2019-07-31,before,1,,missing,,31917
+31988,41,30 Berkshire St,40-140,Active,2019-02-14,2022-03-24,before,3,3100,below_range,3,
+32295,19,54 Market St,76-116,Complete,2019-02-22,2019-04-02,before,14,8200,charted,4,32298
+32298,20,265 Broadway,76-116,Active,2019-02-22,2019-04-02,before,6,5500,charted,3,32295
+32364,42,14 Jackson St,193-15,Active,2019-02-25,2019-04-25,before,2,,missing,,32623
+32623,43,14 Jackson St,193-15,Active,2019-03-01,2019-04-22,before,1,,missing,,32364
+32901,22,94 Howard St,123-57,Active,2019-03-08,2019-05-15,before,1,,missing,,32902
+32902,38,92 Howard St,123-57,Active,2019-03-08,2019-05-15,before,1,,missing,,32901
+33028,47,13 Vincent St,201.5-36,Complete,2019-03-11,2020-07-15,before,2,,missing,,33043
+33043,23,15 Vincent St,201.5-36,Complete,2019-03-12,2019-05-06,before,2,,missing,,33028
+33918,48,1789 Massachusetts Ave,,Complete,2019-03-26,2019-06-04,before,28,35786,above_range,5,
+34030,74,1791 Massachusetts Ave,,Complete,2019-03-27,2019-06-04,before,4,2128,below_range,3,
+34111,25,16 Kennedy Rd,238-83,Active,2019-03-28,2019-05-22,before,1,,missing,,
+45061,76,95 Elmwood St,183-130,Complete,2019-04-18,2020-07-02,before,34,36274,above_range,4,
+45428,51,88 Highland Ave,,Active,2019-04-24,2019-07-31,before,1,,missing,,
+45431,78,1498 Cambridge St,112-89,Active,2019-04-24,2019-07-31,before,1,,missing,,
+45986,52,227 Prospect St,110-67,Active,2019-05-02,2019-10-25,before,2,,missing,,45992 45996
+45992,53,227 Prospect St,110-67,Complete,2019-05-02,2019-10-25,before,6,,missing,,45986 45996
+45996,79,227 Prospect St,110-67,Complete,2019-05-02,2019-10-25,before,2,,missing,,45986 45992
+46828,77,90 Jackson St,190-46,Active,2019-05-14,2019-07-17,before,2,,missing,,
+47047,54,35 Berkshire St,40-96,Complete,2019-05-16,2019-09-11,before,4,4719.8,charted,3,
+47699,82,17 Donnell St,229-137,Active,2019-05-24,2019-09-18,before,1,,missing,,
+47700,83,19 Donnell St,229-136,Active,2019-05-24,2019-09-18,before,1,,missing,,
+49025,84,2 Chetwynd Rd,205-86,Active,2019-06-12,2020-04-15,before,2,,missing,,49343
+49343,86,2 Chetwynd Rd,205-86,Active,2019-06-17,2020-04-15,before,2,,missing,,49025
+51497,55,238 Pearl St,97-27,Complete,2019-07-15,2019-09-19,before,1,,missing,,
+52204,56,199 Pemberton St,195-86,Complete,2019-07-24,2019-11-20,before,2,,missing,,
+53100,88,17 Ellsworth Ave,139-62,Complete,2019-08-05,2019-11-04,before,2,,missing,,
+55194,91,11 Buckingham St,223-65,Complete,2019-08-30,2020-03-16,before,1,,missing,,
+55622,59,605 Concord Ave,267F-299,Complete,2019-09-06,2021-12-09,before,49,57665,above_range,6,
+56241,60,10 Norumbega St,255-61,Active,2019-09-16,2020-02-06,before,2,,missing,,
+59204,61,112 Holworthy St,254-24,Complete,2019-10-28,2020-09-21,before,1,,missing,,
+59924,62,27 Tremont St,87-17,Active,2019-11-06,2020-08-18,before,2,,missing,,
+61424,63,55 Wheeler St,267F-286,Complete,2019-11-26,2021-03-16,before,525,133450,above_range,7,29626 61926
+61585,64,156 Thorndike St,33-32,Active,2019-12-03,2019-12-03,before,3,,missing,,115234
+61926,94,53 Wheeler St,267F-286,Complete,2019-12-06,2021-03-16,before,120,177891,above_range,7,29626 61424
+62906,95,45 Webster Ave,40-253,Active,2019-12-22,2020-07-22,before,1,,missing,,62907
+62907,65,45 Webster Ave,40-253,Active,2019-12-22,2020-07-23,before,2,,missing,,62906
+63868,96,60 Stearns St,205-23,Complete,2020-01-09,2020-03-02,before,1,,missing,,
+70879,66,699 Green St,132-103,Complete,2020-04-08,2021-01-12,before,2,,missing,,
+71137,125,159 Allston St,97-124,Complete,2020-04-13,2021-04-15,before,3,9785,charted,3,
+72187,123,41 Tremont St,87-53,Active,2020-04-23,2020-11-10,before,1,,missing,,72259
+72259,67,41 Tremont St,87-53,Complete,2020-04-23,2022-04-04,before,1,,missing,,72187
+73804,97,9 Pine St,75-15,Complete,2020-05-15,2020-07-29,before,2,,missing,,
+73953,126,"8 Van Norden St, Unit 2",195-77,Complete,2020-05-19,2020-07-02,before,2,,missing,,
+75287,68,25 Normandy Terrace Ext,267A-257,Complete,2020-06-04,2021-04-27,before,2,,missing,,
+77856,124,198 Pearl,,Complete,2020-06-22,2020-10-20,before,1,,missing,,
+77860,130,174 Erie St,97-67,Active,2020-06-22,2020-10-20,before,1,,missing,,
+90704,129,25 Berkshire St,40-97,Complete,2020-09-04,2021-05-04,before,3,4383,charted,3,
+90849,99,15 Gurney St,236-109,Active,2020-09-04,2021-01-11,before,1,,missing,,
+96872,101,244 Pearl St,97-26,Complete,2020-10-20,2023-07-27,before,1,,missing,,230991
+96886,134,303 Binney St,31-20,Complete,2020-10-20,2020-11-13,before,1,1,below_range,1,
+97896,102,19 Florence St,100-36,Complete,2020-10-28,2021-01-26,before,1,,missing,,
+102464,138,17 Clay St,193-102,Complete,2020-12-14,2021-01-05,before,1,,missing,,
+102796,137,121 Walden St,202-95,Active,2020-12-16,2021-03-09,before,1,,missing,,118178
+106555,105,441 Morgan Ave,,Complete,2021-01-26,2021-05-18,before,12,491194,above_range,12,
+109498,107,56 Walden St,201-1,Complete,2021-02-25,2021-05-19,before,1,,missing,,
+109724,108,201-1/2 Lakeview Ave,234-185,Complete,2021-02-26,2021-08-12,before,2,,missing,,
+112914,145,255 Grove St,266-2,Active,2021-03-24,2021-05-12,before,1,,missing,,
+113554,111,101 Montgomery St,190-200,Complete,2021-03-29,2021-05-10,before,1,,missing,,
+113584,112,8 Ellery St,116-14,Active,2021-03-29,2021-07-01,before,1,,missing,,
+115234,113,156 Thorndike St,33-32,Complete,2021-04-08,2021-07-19,before,3,,missing,,61585
+115390,146,747 Cambridge St,36-116,Complete,2021-04-09,2021-10-18,before,6,11451,charted,3,
+117060,114,48 Jay St,123-22,Complete,2021-04-21,2021-07-14,before,2,,missing,,
+117977,172,9 Jackson St,193-54,Complete,2021-04-27,2021-07-23,before,2,,missing,,
+117980,171,7 Jackson St,,Active,2021-04-27,2021-07-27,before,2,,missing,,
+118178,173,117 Walden St,202-95,Complete,2021-04-28,2021-06-21,before,1,,missing,,102796
+118935,142,152 Columbia St,75-32,Complete,2021-05-03,2022-03-08,before,2,10529,charted,3,
+120020,115,207 Lakeview Ave,234-25,Complete,2021-05-10,2021-06-22,before,1,,missing,,
+122779,175,116 Holworthy St,254-23,Complete,2021-05-24,2021-10-01,before,2,,missing,,
+132151,119,44 Fulkerson St,34-87,Complete,2021-07-12,2021-07-22,before,1,,missing,,
+134968,178,600 Main St,71-46,Complete,2021-07-26,2021-08-31,before,1,0,zero,5,
+140513,180,12 Fayette St,114-4,Complete,2021-08-23,2022-03-01,before,1,,missing,,
+141137,179,1 Cedar St,191-4E,Complete,2021-08-25,2022-01-05,before,8,12095,charted,3,
+142565,121,95 Pearl St,106-97,Complete,2021-09-02,2021-12-14,before,2,,missing,,
+142711,122,23 Jackson St,193-57,Complete,2021-09-02,2022-05-27,before,2,,missing,,152069
+143133,120,4 William St,106-8,Complete,2021-09-07,2021-12-14,before,1,,missing,,
+143689,183,87 Pearl St,106-9,Complete,2021-09-09,2023-06-13,before,1,,missing,,
+145074,185,301 Vassar St,62-30,Active,2021-09-17,2022-04-19,before,351,328050,above_range,10,151307
+148371,136,"145 WILLOW ST, Unit 1",36-14-1,Complete,2021-10-06,2022-02-22,before,3,4248,charted,3,
+150071,187,23 Kelley St,,Complete,2021-10-19,2022-01-18,before,1,,missing,,
+150090,151,58 Magoun St,189-20,Complete,2021-10-19,2022-09-12,before,1,,missing,,
+151307,153,301 Vassar St,62-30,Complete,2021-10-26,2022-02-22,before,351,170000,above_range,10,145074
+152069,148,25 Jackson St,193-57,Complete,2021-11-01,2022-02-14,before,2,,missing,,142711
+152842,189,1055 Cambridge St,81-107,Complete,2021-11-08,2022-07-11,before,18,29215,above_range,4,155467
+155467,156,1055 Cambridge St,81-107,Active,2021-12-01,2022-01-13,before,18,,missing,,152842
+156643,143,55 Raymond St,209-46,Complete,2021-12-11,2022-03-10,before,2,,missing,,
+157686,152,162 Holworthy St,258-56,Active,2021-12-21,2021-12-21,before,1,,missing,,
+158329,155,432 Rindge Ave,268B-45,Active,2021-12-29,2022-06-17,before,24,67700,above_range,6,
+160650,157,9 Oakland St,,Active,2022-01-24,2022-03-22,before,1,,missing,,
+161477,190,110 Hampshire St,77-84,Complete,2022-02-01,2022-04-04,before,1,,missing,,
+162015,159,95 Griswold St,267B-203,Complete,2022-02-07,2022-02-24,before,1,,missing,,
+165210,191,21 Sunset Rd,267B-202,Complete,2022-03-08,2022-04-13,before,2,,missing,,
+170545,162,47 Bay State Rd,273-48,Complete,2022-04-13,2022-09-14,before,3,,missing,,172915
+171360,163,35 Webster Ave,40-14,Complete,2022-04-19,2022-06-24,before,1,,missing,,
+172643,165,35 Tremont St,87-154,Complete,2022-04-28,2022-09-26,before,1,,missing,,
+172806,195,2344 Massachusetts Ave,192-166,Complete,2022-04-29,2022-06-17,before,1,2358,below_range,1,
+172820,194,213 Harvard St,88-63,Complete,2022-04-29,2022-05-26,before,8,12378,charted,3,
+172915,196,49 Bay State Rd,273-48,Complete,2022-04-29,2022-09-15,before,3,,missing,,170545
+183451,198,49 Sargent St,194-38,Complete,2022-07-05,2022-08-18,before,1,,missing,,
+187191,168,52 Park Ave,253-135,Complete,2022-07-27,2022-09-19,before,1,,missing,,
+190095,169,286 Broadway,88-29,Complete,2022-08-16,2022-12-07,before,2,,missing,,
+192953,209,2615 Massachusetts Ave,186-96,Complete,2022-08-30,2022-11-18,before,1,2112,below_range,1,
+194094,201,205 Pearl Street,,Complete,2022-09-08,2022-12-08,before,1,,missing,,
+195497,211,"1 Jackson Pl, Unit Building 5",,Active,2022-09-20,2023-12-20,before,39,51900,above_range,4,
+195498,222,"1 Jackson Pl, Unit Building 6",,Active,2022-09-20,2023-12-20,before,48,60000,above_range,4,
+195499,215,"1 Jackson Pl, Unit building 4",,Active,2022-09-20,2023-12-20,before,58,69600,above_range,4,
+195500,216,"1 Jackson Pl, Unit building 3",,Active,2022-09-20,2023-12-20,before,50,66800,above_range,4,
+195502,218,"1 Jackson Pl, Unit building 2",,Active,2022-09-20,2023-12-20,before,49,66800,above_range,4,
+195503,219,"1 Jackson Pl, Unit Building 1",,Active,2022-09-20,2023-12-20,before,34,53000,above_range,4,
+195992,220,245 Monsignor Obrien Hwy,7-35,Active,2022-09-22,2023-01-11,before,1,160,below_range,1,
+196401,224,290 Binney St,30-44,Active,2022-09-26,2023-02-02,before,448,487600,above_range,39,
+200714,221,121 Hancock St,116-31,Complete,2022-10-31,2022-12-22,before,1,,missing,,
+204071,242,70 Sparks St,226-65,Active,2022-12-01,2023-02-28,before,1,,missing,,283517
+204527,244,"85 Griswold St, Unit 2",267B-204,Complete,2022-12-06,2023-03-10,before,2,,missing,,204528
+204528,243,"85 Griswold St, Unit 1",267B-204,Complete,2022-12-06,2023-03-10,before,2,,missing,,204527
+208704,228,356 Western Ave,129-20,Complete,2023-01-24,2023-06-13,before,2,,missing,,
+209977,229,490 Putnam Ave,102-121,Complete,2023-02-06,2023-03-15,before,1,,missing,,
+210216,230,2 Soden St,124-24,Complete,2023-02-08,2023-05-01,before,1,,missing,,210217
+210217,231,4 Soden St,124-24,Complete,2023-02-08,2023-05-01,before,1,,missing,,210216
+215216,246,"5 Kinnaird St, Unit 2",125-30,Complete,2023-03-20,2023-12-07,before,1,,missing,,
+222469,235,121 Broadway,30-46,Active,2023-05-10,2024-03-21,before,439,489643,above_range,39,
+224770,236,23 Reed St,192-23,Complete,2023-05-23,2023-11-09,before,2,,missing,,
+227134,249,18 Pleasant St,105-56,Active,2023-06-06,2024-01-16,before,6,8798,charted,4,
+229454,214,19 Cottage Park Ave,189-39,Complete,2023-06-21,2023-10-13,before,1,,missing,,
+230922,237,52 New St,273-47,Active,2023-06-29,2024-01-03,before,106,129230,above_range,6,
+230923,251,22 White St,152-9,Complete,2023-06-29,2023-10-27,before,4,6114,charted,5,
+230989,250,10 Hazel St,262-31,Active,2023-06-30,2024-07-24,before,1,,missing,,
+230991,248,244 Pearl St,97-26,Complete,2023-06-30,2023-08-15,before,1,,missing,,96872
+238120,252,64 Highland St,238-72,Complete,2023-08-15,2023-11-01,before,1,,missing,,
+246156,253,11 Mellen St,156-53,Complete,2023-10-12,2023-11-14,before,2,,missing,,255934
+247448,254,133 Fayerweather St,263-130,Complete,2023-10-24,2024-05-15,before,2,,missing,,
+248615,264,56 Creighton St,200-66,Complete,2023-11-06,2024-01-09,before,3,8885,charted,3,
+249565,256,"9 Watson St, Unit 2",93-27,Complete,2023-11-15,2023-12-07,before,3,3588,below_range,3,
+249600,255,8 Winter Street,,Active,2023-11-15,2024-10-18,before,19,16921,above_range,5,
+255282,257,19 Hubbard Ave,202-32,Complete,2024-01-20,2024-03-01,before,1,,missing,,
+255811,267,95 Irving St,146-81,Complete,2024-01-25,2024-03-18,before,1,,missing,,
+255934,258,11 Mellen St,156-53,Complete,2024-01-26,2024-04-29,before,2,,missing,,246156
+258030,268,32 Wendell St,156-36,Active,2024-02-12,2024-06-05,before,1,,missing,,1188566
+258823,259,142 Amory St,110-51,Complete,2024-02-20,2024-05-22,before,2,,missing,,
+259230,260,55 Museum St,149-38,Complete,2024-02-22,2024-04-12,before,1,,missing,,259235
+259235,261,57 Museum St,149-38,Complete,2024-02-22,2024-04-12,before,1,,missing,,259230
+263673,271,21 Cottage Park Ave,189-40,Complete,2024-03-29,2024-07-12,before,1,,missing,,
+268432,263,88 Holworthy St,254-29,Active,2024-04-30,2024-10-02,before,2,,missing,,
+270022,310,55 Washburn Ave,184-44,Complete,2024-05-09,2025-01-02,before,1,,missing,,
+272002,311,315 Rindge Ave,269-27,Active,2024-05-21,2024-09-19,before,2,,missing,,
+275187,312,35 Market St,77-33,Complete,2024-06-07,2024-11-19,before,1,,missing,,
+275205,269,1103 Cambridge St,82-79,Active,2024-06-07,2025-02-24,before,2,1.55,below_range,3,
+275268,313,"14 CONCORD AVE, Unit 406",216-4-406,Complete,2024-06-08,2024-07-02,before,1,,missing,,
+279259,315,51 Kelley St,229-44,Active,2024-07-07,2024-09-05,before,1,,missing,,
+282788,273,3 Gerrys Landing Rd,242B-49,Active,2024-07-30,2024-08-27,before,1,,missing,,
+283517,274,70 Sparks St,226-65,Active,2024-08-05,2024-11-21,before,1,,missing,,204071
+287609,275,390 Washington St,91-117,Active,2024-08-29,2024-10-28,before,1,,missing,,287610 287615
+287610,276,390 Washington St,91-117,Active,2024-08-29,2024-10-28,before,2,,missing,,287609 287615
+287615,317,390 Washington St,91-117,Active,2024-08-29,2024-10-28,before,2,,missing,,287609 287610
+288094,277,70 Thorndike St,24-44,Complete,2024-09-03,2024-10-15,before,1,,missing,,
+288617,272,125 Jackson St,190-78,Complete,2024-09-07,2025-01-06,before,1,,missing,,
+290017,279,4 Holworthy Ter,254-67,Complete,2024-09-19,2025-01-24,before,2,,missing,,
+290418,280,47 Eighth St,33-96,Active,2024-09-23,2025-01-02,before,2,,missing,,
+769361,319,"12 Florence St, Unit 1",100-88,Complete,2024-09-26,2024-10-28,before,3,3000,below_range,2,
+1139878,281,4 Mellen St,157-1,Active,2024-10-16,2025-05-13,before,29,34707,above_range,6,
+1140369,278,"106 Inman St, Unit 3",110-8,Complete,2024-10-21,2024-12-11,before,1,,missing,,
+1145170,284,8 Thingvalla Ave,255-13,Complete,2024-12-05,2025-03-26,before,1,,missing,,1145171
+1145171,282,8 Thingvalla Ave,255-13,Complete,2024-12-05,2025-03-26,before,1,,missing,,1145170
+1145216,283,6 Holworthy Ter,254-68,Active,2024-12-06,2025-01-13,before,1,,missing,,
+1151009,286,17 Fifth St,22-33,Active,2025-02-05,2025-07-16,before,1,,missing,,
+1153789,288,10 Hilliard Pl,167-107,Active,2025-02-28,2026-01-20,after,1,,missing,,
+1154751,289,75 First St,18-64,Active,2025-03-05,2026-11-09,after,90,86000,above_range,6,1198060
+1156443,290,309 Broadway,87-136,Active,2025-03-19,2026-03-17,after,8,9150,charted,3,
+1159835,291,13 Hubbard Ave,202-30,Complete,2025-04-14,2025-05-09,after,1,,missing,,
+1161364,318,24 Newell St,205-88,Active,2025-04-22,2025-07-24,after,1,,missing,,
+1169041,292,"46-48 FAYETTE ST, Unit 48/1",114A-13-48/1,Active,2025-06-08,2026-01-28,after,1,,missing,,
+1169521,293,50 Washburn Ave,184-89,Active,2025-06-11,2025-08-21,after,2,,missing,,
+1169835,325,4 Griswold St,267B-164,Active,2025-06-12,2025-12-15,after,1,,missing,,1169838 1169849 1169861
+1169838,324,4 Griswold St,267B-164,Active,2025-06-12,2025-12-15,after,1,,missing,,1169835 1169849 1169861
+1169849,328,"4 Griswold St, Unit 1",267B-164,Active,2025-06-12,2025-12-15,after,1,,missing,,1169835 1169838 1169861
+1169861,294,4 Griswold St,267B-164,Active,2025-06-12,2025-12-15,after,1,,missing,,1169835 1169838 1169849
+1173758,295,102 Sciarappa St,24-3,Active,2025-07-11,2026-06-05,after,4,5040,charted,4,
+1173818,296,26 Jay St,123-15,Active,2025-07-12,2025-10-02,after,3,9700,charted,3,
+1174042,330,54 Hayes St,122-100,Active,2025-07-14,2025-10-29,after,9,9881,charted,3,
+1177893,331,85 Tremont St,84-25,Active,2025-08-07,2025-09-03,after,2,,missing,,
+1182616,297,11 Ivy St,262-24,Active,2025-09-07,2026-01-23,after,8,9900,charted,4,
+1184955,298,12 Hubbard Park Rd,222-15,Active,2025-09-24,2026-02-03,after,1,,missing,,
+1185584,333,235 Third St,27-102,Active,2025-09-30,2026-12-07,after,55,33713,above_range,6,
+1186734,335,35 Cherry St,75-118,Active,2025-10-10,2026-02-17,after,10,14508,charted,3,1187446 1187491
+1187106,334,18 Thingvalla Ave,255-12,Active,2025-10-15,2026-04-27,after,7,11327,charted,3,
+1187446,336,35 Cherry St,75-118,Active,2025-10-17,2026-02-17,after,10,4358,charted,3,1186734 1187491
+1187491,337,35 Cherry St,75-118,Active,2025-10-17,2026-02-17,after,10,4602,charted,3,1186734 1187446
+1188566,301,34 Wendell St,156-36,Active,2025-10-28,2026-06-15,after,43,28655,above_range,6,258030
+1188795,341,33 Thingvalla Ave,255-96,Active,2025-10-30,2026-07-13,after,8,11281,charted,4,
+1188836,302,21 Acorn St,97-10,Active,2025-10-30,2025-12-11,after,1,,missing,,
+1188939,342,5 Craigie Cir,224-42,Active,2025-10-31,2026-06-24,after,12,11987,charted,3,
+1189243,299,158 Putnam Ave,122-6,Active,2025-11-04,2026-02-25,after,3,9900,charted,3,
+1189479,343,91 Cushing St,254-65,Active,2025-11-05,2026-06-30,after,3,6561,charted,3,
+1189541,344,96 Jackson St,190-45,Active,2025-11-05,2026-05-13,after,9,9995,charted,3,
+1189953,303,181 Grove St,266-12,Active,2025-11-10,2026-07-16,after,4,,missing,,1189961 1189962 1189964
+1189961,340,181 Grove St,266-12,Active,2025-11-10,2026-07-16,after,4,,missing,,1189953 1189962 1189964
+1189962,339,181 Grove St,266-12,Active,2025-11-10,2026-07-16,after,4,,missing,,1189953 1189961 1189964
+1189964,338,181 Grove St,266-12,Active,2025-11-10,2026-07-16,after,4,,missing,,1189953 1189961 1189962
+1190046,345,68 Francis Ave,147-33,Active,2025-11-11,2026-01-27,after,1,,missing,,
+1192195,346,194 Lakeview Ave,234-135,Active,2025-12-03,2026-08-31,after,3,,missing,,1192253
+1192253,307,194 Lakeview Ave,234-135,Active,2025-12-04,2026-08-31,after,1,,missing,,1192195
+1192624,304,66 Kinnaird St,124-43,Active,2025-12-08,2026-06-18,after,5,8613,charted,4,
+1192874,332,16 Worcester St,89-34,Active,2025-12-10,2026-09-25,after,9,5000,charted,3,
+1194289,306,48 Park Ave,253-136,Active,2025-12-30,2026-03-06,after,2,,missing,,
+1194918,348,214 Allston St,102-32,Active,2026-01-08,2026-06-18,after,2,,missing,,
+1194920,349,23 Montague St,126-130,Active,2026-01-08,2026-06-18,after,2,,missing,,
+1195006,350,47 Jay St,123-30,Active,2026-01-08,2026-07-07,after,2,8425,charted,4,1218590
+1195244,347,55 Murray Hill Rd,185-43,Active,2026-01-12,2026-08-13,after,9,8310,charted,3,
+1195363,308,45 Cherry St,75-67,Active,2026-01-13,2026-03-16,after,3,1599,below_range,3,
+1196045,351,29 Follen St,172-16,Active,2026-01-20,2026-06-30,after,3,11582,charted,4,
+1197987,352,98 Clay St,190-203,Active,2026-02-06,2026-12-07,after,9,9898,charted,4,
+1198060,309,75 First St,18-64,Active,2026-02-06,2026-05-22,after,90,85793,above_range,6,1154751
+1198100,362,"87-101 BLANCHARD RD, Unit CCC",267.3-28-CCC,Active,2026-02-06,2026-05-21,after,110,96302,above_range,6,
+1198295,361,550 Franklin St,121-58,Active,2026-02-09,2026-03-16,after,1,,missing,,
+1199682,364,9 Copley St,262-98,Active,2026-02-23,2026-07-08,after,6,8479,charted,3,
+1200369,357,288 Columbia St,79-99,Active,2026-03-01,2026-07-20,after,3,5436,charted,4,
+1201715,358,79 Rice St,192-131,Active,2026-03-10,2026-09-25,after,7,6210,charted,3,
+1202375,365,37 Plymouth St,40-182,Active,2026-03-16,2026-08-11,after,4,7952,charted,4,
+1202417,360,15 Forest St,153-38,Active,2026-03-16,2026-06-03,after,10,11157,charted,4,
+1202812,366,307 Columbia St,79-15,Active,2026-03-18,2026-06-17,after,9,9995,charted,3,
+1203565,379,73 Kirkland St,146A-94,Active,2026-03-24,2026-06-17,after,4,9775,charted,3.5,
+1203958,367,202 Garden St,262-23,Active,2026-03-27,2026-10-05,after,3,7555,charted,4,
+1204446,382,55 Crescent St,150-103,Active,2026-04-01,2026-05-14,after,1,,missing,,
+1204814,368,15 Fairmont St,104-14,Active,2026-04-02,2026-06-08,after,9,11291.92,charted,4,
+1205562,369,30 Dudley St,192-34,Active,2026-04-08,2026-12-09,after,4,9856,charted,4,
+1205969,327,44 Russell St,180-14,Active,2026-04-10,2026-10-19,after,1,,missing,,1206072 1206088 1206113 1206119
+1206072,359,44 Russell St,180-14,Active,2026-04-13,2026-10-19,after,1,,missing,,1205969 1206088 1206113 1206119
+1206088,363,44 Russell St,180-14,Active,2026-04-13,2026-10-19,after,1,,missing,,1205969 1206072 1206113 1206119
+1206113,353,44 Russell St,180-14,Active,2026-04-13,2026-10-19,after,1,,missing,,1205969 1206072 1206088 1206119
+1206119,383,44 Russell St,180-14,Active,2026-04-13,2026-10-19,after,1,,missing,,1205969 1206072 1206088 1206113
+1206292,380,78 Bolton St,203A-33,Active,2026-04-13,2026-12-07,after,8,5232,charted,4,
+1206917,354,"109 Lakeview Ave, Unit 2",236-127,Active,2026-04-16,2026-06-03,after,1,,missing,,
+1207052,370,85 Normandy Ave,267A-237,Active,2026-04-16,2026-08-21,after,5,13088,charted,3,
+1207339,384,210 Hamilton St,102-58,Active,2026-04-18,2026-08-14,after,3,,missing,,
+1207343,385,174 Hamilton St,102-64,Active,2026-04-18,2026-08-27,after,3,,missing,,
+1208061,381,44 Callender St,122-19,Active,2026-04-24,2026-06-12,after,5,5565,charted,4,
+1211655,372,58 Cedar St,192-165,Active,2026-05-14,2026-10-28,after,4,10180,charted,3,
+1211957,373,168 Allston St,97-28,Active,2026-05-18,2026-09-01,after,1,,missing,,1211959
+1211959,374,170 Allston St,97-28,Active,2026-05-18,2026-09-01,after,1,,missing,,1211957
+1213857,305,51 Porter St,36-241,Active,2026-06-01,2026-09-14,after,9,9998,charted,3,
+1218590,388,47 Jay St,123-30,Active,2026-06-29,2026-07-30,after,1,,missing,,1195006
+1223920,389,135 Oxford St,153-86,Active,2026-08-01,2026-09-15,after,6,13519,charted,3,
+1224769,377,452 Franklin St,124-3,Active,2026-08-06,2026-11-13,after,5,7455,charted,4,
+1225032,371,66 Holworthy St,254-89,Active,2026-08-07,2026-11-23,after,3,8034,charted,4,
+1227385,378,65 Fresh Pond Pkwy,249-48,Active,2026-08-21,2026-10-19,after,1,,missing,,
+1227907,391,110 Harvey St,190-82,Active,2026-08-25,2026-10-28,after,1,,missing,,1227912
+1227912,390,108 Harvey St,190-82,Active,2026-08-25,2026-10-29,after,1,,missing,,1227907
+1232792,392,162 Otis St,34-79,Active,2026-10-01,2026-10-19,after,3,3900,below_range,3,

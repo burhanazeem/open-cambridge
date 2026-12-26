@@ -1,0 +1,82 @@
+study,street,from,to,spaces,loading_or_taxi
+pearl,Pearl St,Massachusetts Ave,Green St,0,3
+pearl,Pearl St,Green St,Franklin St,10,0
+pearl,Pearl St,Franklin St,Auburn St,18,0
+pearl,Pearl St,Auburn St,William St,15,0
+pearl,Pearl St,William St,Cottage St,13,2
+pearl,Pearl St,Cottage St,Perry St,17,0
+pearl,Pearl St,Perry St,Lawrence St,14,0
+pearl,Pearl St,Lawrence St,Corporal McTernan St,12,0
+pearl,Pearl St,Corporal McTernan St,Erie St,12,0
+pearl,Pearl St,Erie St,Hamilton St,15,0
+pearl,Pearl St,Hamilton St,Allston St,17,0
+pearl,Pearl St,Allston St,Putnam Ave,19,0
+pearl,Pearl St,Putnam Ave,Chestnut St,23,0
+pearl,Pearl St,Chestnut St,Granite St,55,0
+pearl,Massachusetts Ave,Pearl St,Brookline St,18,7
+pearl,Green St,Pearl St,Brookline St,18,0
+pearl,Franklin St,Pearl St,Brookline St,28,0
+pearl,Auburn St,Pearl St,Brookline St,31,0
+pearl,Salem St,,,10,0
+pearl,Watson St,,,40,0
+pearl,Lopez St,,,42,0
+pearl,Decatur St,,,35,0
+pearl,Valentine St,,,32,0
+pearl,Speridakis Ter,,,12,0
+pearl,Erie St,Pearl St,Brookline St,25,3
+pearl,Hamilton St,Pearl St,Brookline St,42,0
+pearl,Allston St,Pearl St,Brookline St,37,0
+pearl,Putnam Ave,Pearl St,Brookline St,16,0
+pearl,Acorn St,,,24,0
+pearl,Chestnut St,Pearl St,Brookline St,33,0
+pearl,Hastings Sq,,,27,0
+pearl,Henry St,Pearl St,Brookline St,34,0
+pearl,Rockingham St,,,26,0
+pearl,Granite St,Pearl St,Brookline St,30,0
+pearl,Massachusetts Ave,Magazine St,Pearl St,0,9
+pearl,Green St,Magazine St,Pearl St,0,9
+pearl,Franklin St,Magazine St,Pearl St,23,0
+pearl,Auburn St,Magazine St,Pearl St,40,0
+pearl,William St,Magazine St,Pearl St,30,0
+pearl,Cottage St,Magazine St,Pearl St,31,0
+pearl,Perry St,Magazine St,Pearl St,33,0
+pearl,Lawrence St,Magazine St,Pearl St,37,0
+pearl,Corporal McTernan St,Magazine St,Pearl St,34,0
+pearl,Erie St,Magazine St,Pearl St,34,0
+pearl,Hamilton St,Magazine St,Pearl St,40,0
+pearl,Allston St,Magazine St,Pearl St,31,0
+pearl,Putnam Ave,Magazine St,Pearl St,16,0
+pearl,Newton St,,,24,0
+pearl,Chestnut St,Magazine St,Pearl St,37,0
+pearl,Tufts St,Magazine St,Pearl St,36,0
+pearl,Glenwood Ave,Magazine St,Pearl St,37,0
+pearl,Granite St,Magazine St,Pearl St,32,0
+garden,Garden St,Orrin St,Huron Ave,15,
+garden,Garden St,Linnaean St,Shepard St,24,
+garden,Garden St,Shepard St,Concord Ave,22,
+garden,Garden St,Concord Ave,Mason St,14,
+garden,Garden St,Mason St,Appian Way,25,
+garden,Sherman St,Fenno St,Huron Ave,11,
+garden,Winslow St,,,25,
+garden,Huron Ave,Garden St,Raymond St,29,
+garden,Gray Gardens East,,,24,
+garden,Robinson St,,,39,
+garden,Fernald Dr,,,31,
+garden,Linnaean St,Garden St,Raymond St,24,
+garden,Shepard St,Garden St,Walker St,22,
+garden,Walker St,Garden St,Shepard St,55,
+garden,Chauncy St,Garden St,Langdon St,48,
+garden,Follen St,,,59,
+garden,Waterhouse St,,,37,
+garden,Tierney St,,,9,
+garden,Huron Ave,Concord Ave,Garden St,19,
+garden,Holly Ave,,,12,
+garden,Gray Gardens West,,,22,
+garden,Madison St,Concord Ave,Garden St,23,
+garden,Concord Ave,Huron Ave,Buckingham St,9,
+garden,Concord Ave,Buckingham St,Parker St,18,
+garden,Concord Ave,Parker St,Craigie St,14,
+garden,Concord Ave,Craigie St,Garden St,20,
+garden,Bond St,,,34,
+garden,Berkeley St,Phillips Pl,Garden St,2,
+garden,Concord Ave,id:Concord_Ave_1,,31,
