@@ -112,6 +112,17 @@ class UndergroundTests(unittest.TestCase):
             steps, _ = underground.platform_steps(z)
         self.assertEqual(steps["p2"], 48)
 
+    def test_unmatched_vertex_has_no_grade_or_vertical_estimate(self):
+        schedule = json.loads(self.schedule.read_text())
+        schedule["shapes"][0]["line"][4][1] = underground.MATCH_FT + 10
+        self.schedule.write_text(json.dumps(schedule))
+        shape = underground.build(self.feed, self.massgis, self.schedule)["shapes"][0]
+        self.assertEqual(shape["grade"][3:6], [7, None, 7])
+        self.assertIsNone(shape["depth_ft"][4])
+        self.assertIsNone(shape["height_ft"][4])
+        self.assertGreater(shape["depth_ft"][3], 0)
+        self.assertEqual(shape["height_ft"][3], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
