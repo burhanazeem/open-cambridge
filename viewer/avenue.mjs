@@ -249,7 +249,7 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
         if (!f) continue;
         // Keep side returns close to the street. The drawing decides which signs wrap.
         const dorm = b[4] === 3800;
-        if (!f.front && (!named || f.dist > (dorm ? 125 : 102) || f.w < (dorm ? 4 : 16))) continue;
+        if (!f.front && (!named || f.dist > (dorm || b[4] === 5235 ? 125 : 102) || f.w < (dorm ? 4 : 16))) continue;
         f.fine = distance < (mobile ? 145 : 247);
         candidates.push({ f, reg, score: f.w - Math.abs(f.dist - 50) * 1.6 });
       }
@@ -259,7 +259,7 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
       const color = new T.Color(study[2]);
       for (const candidate of candidates) {
         const { f, reg } = candidate;
-        if (f.front && candidate !== best && f.dist > best.f.dist + (named && b[4] === 17064 ? 25 : 14))
+        if (f.front && candidate !== best && b[4] !== 5235 && f.dist > best.f.dist + (named && b[4] === 17064 ? 25 : 14))
           continue;
         const useShops = candidate === best && (!!named || b.use !== "Office");
         const art = study.slice();

@@ -43,13 +43,15 @@ export function parseVehicles(json, retrieved) {
     return {
       id: v.id, route: v.relationships?.route?.data?.id, label: a.label, direction: a.direction_id,
       lon: a.longitude, lat: a.latitude, bearing: a.bearing, status: a.current_status,
+      stop: v.relationships?.stop?.data?.id,
+      carriages: Array.isArray(a.carriages) ? a.carriages.map(c => c?.label ?? null) : [],
       measured: a.updated_at ? Date.parse(a.updated_at) : null, retrieved,
     };
   }).filter(v => Number.isFinite(v.lon) && Number.isFinite(v.lat));
 }
 
 export const LIVE_URL = "https://api-v3.mbta.com/vehicles?filter[route]=Red,Green-D,Green-E,CR-Fitchburg,CR-Lowell" +
-  "&fields[vehicle]=label,latitude,longitude,bearing,current_status,direction_id,updated_at";
+  "&fields[vehicle]=label,latitude,longitude,bearing,current_status,direction_id,updated_at,carriages";
 export const LIVE_STALE_MS = 120000;
 export const LIVE_NEAR_FT = 600;
 export const LIVE_EVERY_MS = 15000;
@@ -179,7 +181,8 @@ export function liveCount(vehicles, singular, plural) {
 }
 // The card shown on hover or click: what the train is, where its position comes from, and sources.
 export function trainCard({ fleet, vehicle, routeName, where = "", car = null }) {
-  const v = vehicle, lines = [], sources = ["https://www.mbta.com/developers/v3-api"];
+  const v = car ? { ...vehicle, label: car.label || (car.car === 0 ? vehicle.label : null) } : vehicle;
+  const lines = [], sources = ["https://www.mbta.com/developers/v3-api"];
   lines.push([v.label && "Car " + v.label, v.status && v.status.toLowerCase().replaceAll("_", " "), reportTime(v)]
     .filter(Boolean).join(" · "));
   const match = classForLabel(fleet, v.route, v.label);
