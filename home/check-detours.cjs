@@ -36,7 +36,7 @@ async function run(browser, phone) {
 
   await visit("#detours");
   const paths = await $(".outings article .links a:first-child").evaluateAll(nodes => nodes.map(node => node.getAttribute("href")));
-  assert.deepEqual(paths, ["circuit.html", "trees/", "postcards/"]);
+  assert.deepEqual(paths, ["circuit.html", "postcards/"]);
   for (const img of await $(".outings .cover img").all()) {
     await img.scrollIntoViewIfNeeded();
     await img.evaluate(el => el.decode());
@@ -88,8 +88,12 @@ async function run(browser, phone) {
   await $("#save:enabled").waitFor();
   console.log(engine, size, "postcards passed");
 
-  await visit("#detours");
-  await click('.outings a[href="trees/"]');
+  await visit("#records");
+  assert.deepEqual(await $("#records article").evaluateAll(cards => cards.map(card => card.id)),
+    ["street-atlas", "trees", "traffic", "trains"]);
+  assert.equal(await $("#development, main a[href^='housing/']").count(), 0);
+  assert.equal(await $(".catalog article:not(:has(.byline a))").count(), 0);
+  await click('#trees a[href="trees/"]');
   await $("#query:enabled").waitFor();
   await page.waitForFunction(() => document.getElementById("total").textContent.includes("31,355"));
   await shot("trees");
