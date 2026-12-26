@@ -1,3 +1,7 @@
+import { lightName } from "./lighting.js";
+import { trialTextures } from "./oc-materials.js";
+import { readPace } from "./walking.mjs";
+
 // Links to a lot in the street viewer, such as #F_759365_2962999~row-17010.
 // Building rows are [id, height, kind, , row, [[lot, ...], ...]].
 export const onLot = (building, lot) => building?.[2] === "BLDG" && building[5][0]?.[0] === lot;
@@ -20,11 +24,23 @@ export function linkedBuilding(modes, byRow, lot) {
   return { token, building: lot >= 0 && onLot(building, lot) ? building : undefined };
 }
 
-// Back/Forward can change both the street and ?bike=1. A query change can
+// Use the same defaults on first load and when returning to an earlier street.
+export function walkSettings(params) {
+  return {
+    pace: readPace(params.get("pace")),
+    grade: (params.get("grade") ?? "film") === "film",
+    textures: trialTextures(params),
+    textured: params.get("surfaces") !== "basic",
+    light: lightName(params.get("light")),
+    bike: params.get("bike") === "1",
+  };
+}
+
+// Back/Forward can change both the street and its settings. A query change can
 // deliver only popstate, while a fragment change can deliver both events.
 export function watchWalkLinks(win, navigate) {
   let popped;
-  const visit = () => navigate(new URLSearchParams(win.location.search).get("bike") === "1");
+  const visit = () => navigate(new URLSearchParams(win.location.search));
   win.addEventListener("popstate", () => {
     popped = win.location.href;
     visit();

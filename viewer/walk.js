@@ -5,7 +5,7 @@ import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, 
   isFoundry, oldVestibule } from "./foundry.mjs";
 import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
-import { setWallFinish, trialTextures } from "./oc-materials.js";
+import { setWallFinish } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
 import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
@@ -14,11 +14,11 @@ import { createSkyMenu } from "./sky-menu.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { linkedBuilding, lotLink, searchedBuilding, watchWalkLinks } from "./links.mjs";
+import { linkedBuilding, lotLink, searchedBuilding, walkSettings, watchWalkLinks } from "./links.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
-import { faster, followTurn, readPace, turnLabel, walkRate } from "./walking.mjs";
+import { faster, followTurn, turnLabel, walkRate } from "./walking.mjs";
 import { alongPath, bearing, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
 import {
   BIKE_EYE_HEIGHT,
@@ -101,13 +101,8 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
-  pace: readPace(new URLSearchParams(location.search).get("pace")),
-  grade: (new URLSearchParams(location.search).get("grade") ?? "film") === "film",
-  textures: trialTextures(location.search),
-  textured: new URLSearchParams(location.search).get("surfaces") !== "basic",
-  light: lightName(new URLSearchParams(location.search).get("light")),
+  ...walkSettings(new URLSearchParams(location.search)),
   auto: false,
-  bike: new URLSearchParams(location.search).get("bike") === "1",
   showBars: true,
 };
 let bike = createBikeState(),
@@ -158,11 +153,9 @@ const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y);
 // Only expire the visible card when its own feed changes or the report ages out.
 let transitTip;
 function expireTransitTip(layer, count) {
-  if (transitTip?.layer !== layer) return;
-  if (!count || layer.error || layer.retrieved !== transitTip.retrieved || staleReport(transitTip.vehicle)) {
-    $("trainTip").hidden = true;
-    transitTip = null;
-  }
+  if (!transitTip || transitTip.layer !== layer) return;
+  if (!count || layer.error || layer.retrieved !== transitTip.retrieved || staleReport(transitTip.vehicle))
+    showTrainCard(null);
 }
 function showTrainCard(info, x, y) {
   const tip = $("trainTip");
@@ -228,7 +221,7 @@ function shopAt(x, y) {
 function showShopCard(items) {
   closeDetails();
   setWalk(false);
-  $("trainTip").hidden = true;
+  showTrainCard(null);
   showPlaces($("parcel"), items, shops.data, { date: shopDate(), preview: !!shopPreview,
     links: (item) => placeLinks(item, false, shopAtTime) });
   $("detail").hidden = false;
@@ -287,7 +280,7 @@ async function showBuses(on) {
   if (buses) buses.visible = on;
   if (!on) {
     busFailure = false;
-    $("trainTip").hidden = true;
+    expireTransitTip(buses, 0);
   }
   dirty = true;
 }
@@ -316,7 +309,7 @@ async function showTrains(on) {
   if (trains) trains.visible = on;
   if (!on) {
     trainFailure = false;
-    $("trainTip").hidden = true;
+    expireTransitTip(trains, 0);
     xrayGround(false);
   }
   dirty = true;
@@ -595,6 +588,7 @@ function parcelOverlay() {
 }
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
+let pendingVisit; // Only the latest Back/Forward destination matters during a place load.
 const placeHash=p=>"#place="+placeKey(p);
 function syncPlaces(s){
   const p=localView?.place;
@@ -656,6 +650,7 @@ function localStep(feet){
 async function goPlace(place,onStreet=false,initial=false){
   if(placeBusy)return;
   setWalk(false);clearBike();clearTurn();
+  showTrainCard(null);
   const same=localView?.place.id===place.id;
   const resume=!onStreet&&nearby?.id===place.id&&!state.roof?pos:null;
   const match=same&&place.id==="central"
@@ -681,6 +676,7 @@ async function goPlace(place,onStreet=false,initial=false){
   if(!initial&&location.hash!==hash) history.pushState(null,"",hash);
   try{
     await loadBlock(true);
+    if (pendingVisit) return;
     if(place.model&&!onStreet){
       try{
         localView=await placeView(renderer,place,()=>{dirty=true});
@@ -714,6 +710,9 @@ async function goPlace(place,onStreet=false,initial=false){
     placeBusy=false;
     $("cover").hidden=true;
     clock.getDelta();
+    const visit = pendingVisit;
+    pendingVisit = null;
+    visit?.();
   }
 }
 
@@ -1064,6 +1063,7 @@ function updateLink() {
 }
 function changeView(roof) {
   if (state.roof === roof) return;
+  showTrainCard(null);
   state.roof = roof;
   if (roof && document.pointerLockElement) document.exitPointerLock();
   if (roof && $("parcel").querySelector(".storeClock")) closeDetails();
@@ -1189,6 +1189,7 @@ async function goPoint(x, y, address = "", building) {
   setWalk(false);
   clearBike();
   clearTurn();
+  showTrainCard(null);
   $("detail").hidden = true;
   $("search").value = "";
   $("results").replaceChildren();
@@ -1216,6 +1217,7 @@ async function jump(i, initial = false, targetRow, address) {
   setWalk(false);
   clearBike();
   clearTurn();
+  showTrainCard(null);
   $("detail").hidden = true;
   $("search").value = "";
   $("results").replaceChildren();
@@ -1468,7 +1470,7 @@ function pick(x, y) {
   }
   closeDetails();
 }
-function controls() {
+function controls(locate) {
   // Discrete actions should refresh on their first draw, even during motion.
   const immediate = () => { lastUI = 0; };
   addEventListener("click", immediate, true);
@@ -1687,6 +1689,9 @@ function controls() {
     if ($("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
     pointer = [e.clientX, e.clientY, state.yaw, state.roof ? state.angle : state.tilt];
   };
+  canvas.onpointerleave = (e) => {
+    if (e.pointerType === "mouse") showTrainCard(null);
+  };
   let hoverWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
@@ -1715,7 +1720,7 @@ function controls() {
       if (car) showTrainCard(car, e.clientX, e.clientY);
       else if (sign) showShopCard(sign);
       else {
-        $("trainTip").hidden = true;
+        showTrainCard(null);
         pick(e.clientX, e.clientY);
       }
     }
@@ -1749,8 +1754,8 @@ function controls() {
       }
     }
     if (
-      $("views").contains(e.target) ||
-      $("placeSettings").contains(e.target) ||
+      ($("views").open && $("views").contains(e.target)) ||
+      ($("placeSettings").open && $("placeSettings").contains(e.target)) ||
       skyMenu.isOpen ||
       ($("lightPicker").contains(e.target) && e.defaultPrevented) ||
       e.target === q ||
@@ -1915,7 +1920,6 @@ function controls() {
   }
   showPace();
   $("faster").onclick = () => setPace(faster(state.pace));
-  $("trains").checked = new URLSearchParams(location.search).get("trains") === "1";
   $("trains").onchange = (e) =>
     showTrains(e.target.checked).catch((err) => {
       console.error(err);
@@ -1923,7 +1927,6 @@ function controls() {
       showTrains(false);
       notice("Live trains could not load.");
     });
-  $("xray").checked = new URLSearchParams(location.search).get("xray") === "1";
   $("xray").onchange = async (e) => {
     const url = new URL(location.href);
     if (e.target.checked) url.searchParams.set("xray", "1");
@@ -1940,8 +1943,6 @@ function controls() {
     xrayGround(e.target.checked && $("trains").checked);
     dirty = true;
   };
-  if ($("trains").checked) $("trains").onchange({ target: $("trains") });
-  $("buses").checked = new URLSearchParams(location.search).get("buses") === "1";
   $("buses").onchange = (e) =>
     showBuses(e.target.checked).catch((err) => {
       console.error(err);
@@ -1949,8 +1950,6 @@ function controls() {
       showBuses(false);
       notice("Live buses could not load.");
     });
-  if ($("buses").checked) $("buses").onchange({ target: $("buses") });
-  $("shops").checked = new URLSearchParams(location.search).get("shops") === "1";
   $("shops").onchange = (e) =>
     showShops(e.target.checked).catch((err) => {
       console.error(err);
@@ -1958,7 +1957,23 @@ function controls() {
       showShops(false);
       notice("Local places could not load.");
     });
-  if ($("shops").checked) $("shops").onchange({ target: $("shops") });
+  function restoreLayers(params) {
+    // X-ray is also a saved preference when trains are off. Restoring it
+    // must not trigger the click handler that turns trains on.
+    const xray = params.get("xray") === "1";
+    $("xray").checked = xray;
+    for (const name of ["trains", "buses", "shops"]) {
+      const control = $(name), on = params.get(name) === "1";
+      if (control.checked === on) continue;
+      control.checked = on;
+      control.onchange({ target: control });
+    }
+    if (trains?.visible && trains.xray !== xray) {
+      trains.xray = xray;
+      xrayGround(xray);
+    }
+  }
+  restoreLayers(new URLSearchParams(location.search));
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
@@ -1971,8 +1986,7 @@ function controls() {
   skyMenu = createSkyMenu($("lightPicker"), {
     onOpen() {
       setWalk(false);
-      held.clear();
-      pauseRide();
+      clearBike();
       closeTurnMenu();
       list.replaceChildren();
       $("views").open = $("placeSettings").open = false;
@@ -1989,6 +2003,18 @@ function controls() {
     },
   });
   skyMenu.show(state.light);
+  watchWalkLinks(window, function visit(params) {
+    // A detailed scene owns the renderer until it has finished loading.
+    if (placeBusy) {
+      pendingVisit = () => visit(params);
+      return;
+    }
+    skyMenu.close();
+    Object.assign(state, walkSettings(params));
+    showPace();
+    restoreLayers(params);
+    locate().catch(error);
+  });
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
@@ -2116,12 +2142,8 @@ async function start() {
     else if (token) notice("This footprint could not be matched to the selected lot.");
   }
   await locate();
-  controls();
+  controls(locate);
   updateBikeUI();
-  watchWalkLinks(window, (bike) => {
-    state.bike = bike;
-    locate().catch(error);
-  });
   if(!localView)renderer.compile(city, cam);
   clock.start();
   frame();

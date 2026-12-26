@@ -146,6 +146,13 @@ let railLayer, railLoading;
 let busLayer, busLoading, busWanted = "";   // the route from the link, until the route list loads
 // Keep the selected vehicle by MBTA ID. Stops and historical stations are static.
 function setTransitPick(pick, found) {
+  // Updating a vehicle's text must not remove a source link under keyboard focus.
+  if (found?.vehicleId && found.vehicleId === pick.dataset.vehicle &&
+      found.sources.length === pick.children.length &&
+      found.sources.every((source, i) => pick.children[i].href === new URL(source.url || source).href)) {
+    pick.firstChild.textContent = found.text + " ";
+    return;
+  }
   delete pick.dataset.vehicle;
   if (!found) return void (pick.textContent = "");
   if (found.vehicleId) pick.dataset.vehicle = found.vehicleId;
@@ -421,8 +428,9 @@ function setRailMode(mode, apply = true) {
     railLayer.setMode(mode);
     railText();
     paint();
-    share();
   }
+  // A mode can be chosen before the route data has finished loading.
+  if (apply) share();
 }
 function inspectTransit(key, moveCamera = true) {
   const f = transitLayer.byKey(key);

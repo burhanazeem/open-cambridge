@@ -1,7 +1,7 @@
 // MBTA bus routes on the parcel map: each route's paths and stops from data/bus-routes.json,
 // and live buses where the MBTA reports them. No timetable. Live positions are requested from the
 // browser only while the layer is on, every 15 seconds, without a key (see viewer/rail.js).
-import { fetchLive, vehiclesUrl, distanceToLines, liveSession, staleReport, reportTime, liveCount } from "./rail.js";
+import { fetchLive, vehiclesUrl, distanceToLines, mapFeed, staleReport, reportTime, liveCount } from "./rail.js";
 
 const LIVE_NEAR_FT = 400;
 const BUS_FT = [40, 8.5];   // length and width, as in the street view (walk-buses.js BUS)
@@ -79,11 +79,10 @@ export async function busLayer() {
   const state = { route: "", live: [], liveAt: 0, error: null };
   let targets = [];
   const url = vehiclesUrl([...routes.keys()]);
-  const feed = liveSession((vehicles, error) => {
+  const feed = mapFeed(state, (vehicles, error) => {
     state.live = vehicles.filter(v => distanceToLines(v.at, lines) <= LIVE_NEAR_FT);
     state.liveAt = Date.now();
     state.error = error;
-    state.onchange?.();
   }, signal => fetchLive(signal, url));
 
   function details() {

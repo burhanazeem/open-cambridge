@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Group, Raycaster, Vector3 } from "three";
-import { local, railLayer, LIVE_EVERY_MS } from "./rail.js";
+import { local, railLayer, mapFeed, liveCount, LIVE_EVERY_MS, LIVE_STALE_MS } from "./rail.js";
 import { busLayer } from "./bus.js";
 import { walkTrains, CONSISTS } from "./walk-trains.js";
 
@@ -60,4 +60,24 @@ test("Walk can select a train after the occupied track moves outside the origina
     const ray = new Raycaster(top, new Vector3(0, -1, 0));
     assert.equal(trains.pick(ray)?.vehicle.id, id);
   }
+});
+
+test("the 2D map ages reports between polls and cancels the timer on stop", async t => {
+  const now = 1000000;
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"], now });
+  const labels = [], state = { live: [], onchange: () => labels.push(liveCount(state.live, "bus", "buses")) };
+  let requests = 0;
+  const feed = mapFeed(state, vehicles => { state.live = vehicles; }, async () => {
+    requests++;
+    return [2000, 4000].map(ms => ({ measured: now - LIVE_STALE_MS + ms }));
+  });
+  await feed.start();
+  t.mock.timers.tick(2000);
+  assert.deepEqual(labels, ["2 buses live"]);
+  t.mock.timers.tick(1);
+  assert.equal(labels.at(-1), "1 bus live · 1 stale");
+  feed.stop();
+  t.mock.timers.tick(LIVE_EVERY_MS * 2);
+  assert.equal(labels.length, 2);
+  assert.equal(requests, 1);
 });

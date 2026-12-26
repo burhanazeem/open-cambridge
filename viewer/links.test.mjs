@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createSearch } from "./addresses.mjs";
-import { linkedBuilding, lotLink, searchedBuilding, watchWalkLinks } from "./links.mjs";
+import { linkedBuilding, lotLink, searchedBuilding, walkSettings, watchWalkLinks } from "./links.mjs";
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
 const { P, B } = read("sites.dat");
@@ -36,7 +36,7 @@ test("an open card comes before the searched building, and only on the same lot"
 
 test("Walk restores cycling mode and loads the destination once per history entry", () => {
   const win = new EventTarget(), visits = [];
-  watchWalkLinks(win, (bike) => visits.push([win.location.hash, bike]));
+  watchWalkLinks(win, (params) => visits.push([win.location.hash, walkSettings(params).bike]));
   win.location = new URL("https://example.org/walk.html?light=day#F_766939_2960510");
   win.dispatchEvent(new Event("popstate"));
   win.location = new URL("https://example.org/walk.html?bike=1#street=central");
@@ -46,4 +46,14 @@ test("Walk restores cycling mode and loads the destination once per history entr
   win.location.hash = "#place=central";
   hash();
   assert.deepEqual(visits, [["#F_766939_2960510", false], ["#street=central", true], ["#place=central", true]]);
+});
+
+test("returning to a plain Walk link resets the lighting, finishes, speed and cycling", () => {
+  const settings = (search) => walkSettings(new URLSearchParams(search));
+  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&surfaces=basic&grade=off&textures=0"), {
+    bike: true, light: "golden", pace: "stroll", textured: false, grade: false, textures: false,
+  });
+  assert.deepEqual(settings(""), {
+    bike: false, light: "springAfterRain", pace: 1, textured: true, grade: true, textures: true,
+  });
 });

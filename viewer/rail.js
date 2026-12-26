@@ -96,6 +96,26 @@ export function staleReport(vehicle, now = Date.now()) {
   return !vehicle.measured || now - vehicle.measured > LIVE_STALE_MS;
 }
 
+// On the 2D map a report can become stale between polls. Refresh labels and
+// markers at that boundary without fetching again or changing the last check time.
+export function mapFeed(state, receive, request) {
+  let expiry;
+  function refresh() {
+    clearTimeout(expiry);
+    const now = Date.now();
+    let next = Infinity;
+    for (const v of state.live)
+      if (!staleReport(v, now)) next = Math.min(next, v.measured + LIVE_STALE_MS + 1);
+    if (next - now <= LIVE_STALE_MS + 1) expiry = setTimeout(refresh, next - now);
+    state.onchange?.();
+  }
+  const feed = liveSession((vehicles, error) => {
+    receive(vehicles, error);
+    refresh();
+  }, request);
+  return { start: feed.start, stop() { clearTimeout(expiry); feed.stop(); } };
+}
+
 // Distance in feet from a point to the nearest of several lines.
 export function distanceToLines(p, lines) {
   let best = Infinity;
@@ -203,11 +223,10 @@ export async function railLayer() {
     return "";
   }
 
-  const feed = liveSession((vehicles, error) => {
+  const feed = mapFeed(state, (vehicles, error) => {
     state.live = vehicles.filter(v => distanceToLines(v.at, shapes.map(s => s.line)) <= LIVE_NEAR_FT);
     state.liveAt = Date.now();
     state.liveError = error;
-    state.onchange?.();
   });
 
   function setMode(mode) {
