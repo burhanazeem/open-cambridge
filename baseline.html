@@ -144,6 +144,9 @@
       #suggest small {
         float: right;
       }
+      button.addressLink, button.addressLink:hover { all: unset; cursor: pointer; font-size: 12px; opacity: .75; text-decoration: underline dotted; text-underline-offset: 3px; }
+      button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+      #addressTip { position: fixed; inset: auto; margin: 0; padding: 8px 11px; border: 0; border-radius: 8px; background: #263752; color: white; font-size: 12px; line-height: 1.5; max-height: 220px; overflow: auto; box-shadow: 0 4px 16px #0004; }
       main {
         display: grid;
         grid-template-columns: 310px 1fr;
@@ -630,6 +633,64 @@ button,input,select,textarea,.caps,.kicker{font-family:Instrument,Arial,sans-ser
 .kicker,.caps{font-size:12px;text-transform:none;letter-spacing:.02em}
 button.primary,#job{background:#176e7b;color:white}
 dialog{background:#fcf4e5}
+#shopKey{width:100%;margin:6px 0 8px;background:#f7ecd3;border-radius:10px;padding:12px}
+#shopKey p,#shopKey a{font-size:12px}
+.shopPills{display:flex;flex-wrap:wrap;gap:6px}
+.shopPills button{padding:5px 11px;border:0;border-radius:99px;background:#fffaf0;font-size:12.5px}
+.shopPills button:hover{background:#ecdab3}
+#shopKey .shopPills button[aria-pressed="true"]{background:#263752;color:#fcf4e5}
+#shopKey .shopPills #shopsOpen{display:flex;align-items:center;gap:6px}
+#shopsOpen:before{content:"";width:8px;height:8px;border-radius:50%;background:#176e7b}
+#shopKey #shopsOpen[aria-pressed="true"]{background:#176e7b;color:#fff}
+#shopsOpen[aria-pressed="true"]:before{background:#fcf4e5}
+#shopKey #shopDetail{margin:11px 0 0;color:#263752;font-size:13px;font-weight:600}
+#shopNote{margin-top:3px}
+#shopLegend{display:grid;gap:5px;margin:11px 0;padding:0;list-style:none;font-size:13px}
+#shopLegend li{display:flex;align-items:center;gap:9px}
+#shopLegend li span{margin-left:auto;color:#526763;font-variant-numeric:tabular-nums}
+#shopLegend li.off{opacity:.38}
+#shopKey .shopState{display:flex;gap:14px;margin-bottom:9px}
+.shopState i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:#176e7b}
+.shopState i.closed{background:none;border:2px solid #526763}
+#shopCard{top:66px;right:16px;width:min(310px,calc(100% - 32px));max-height:calc(100% - 262px);overflow:auto;padding:18px 19px 8px;border-radius:14px;background:#fcf4e5;z-index:6}
+#shopCard h2{font-size:31px;line-height:1.05;margin:0 0 9px;overflow-wrap:anywhere}
+#shopCard #shopClose{position:absolute;top:11px;right:11px;padding:1px 9px;border:0;background:none;font-size:20px}
+.storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
+.storeIcon{flex:none;display:block}
+#shopCard .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.storeStatus:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#c9b48c}
+.storeStatus.open{color:#176e7b}
+.storeStatus.open:before{background:#176e7b}
+.storeStatus.closed:before{background:#8a8f9e}
+#shopCard .storeToday{margin:7px 0 0;font-size:14px;color:#263752}
+.storeToday b{font-weight:600}
+#shopCard .storeAddress{margin:3px 0 0;font-size:14px;color:#263752}
+#shopCard .storeQuiet{margin:5px 0 0;font-size:12.5px;line-height:1.45;color:#526763}
+.storePills,.storeOthers{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.storePills:empty,.storeOthers:empty{display:none}
+#shopCard .storePills a{padding:7px 14px;border:0;border-radius:99px;background:#f3e6c9;color:#263752;font-size:13px;font-weight:600;line-height:1.3;text-decoration:none}
+#shopCard .storePills a:hover{background:#ecdab3}
+.storeOthers .storeQuiet{width:100%}
+#shopCard .storeOthers button{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;padding:4px 6px;margin:0 -6px;border:0;border-radius:8px;background:none;font-size:13.5px;font-weight:600;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#shopCard .storeOthers button:hover{background:#f3e6c9}
+#shopCard .storeOthers{gap:3px}
+.storeMore{margin-top:14px;border-top:1px solid #26375222}
+.storeMore+.storeMore{margin-top:0}
+#shopCard .storeMore summary{display:flex;align-items:center;justify-content:space-between;height:auto;padding:12px 3px 8px 0;border-radius:4px;background:none;box-shadow:none;color:#263752;font-size:13px;font-weight:600;cursor:pointer;list-style:none}
+.storeMore summary::-webkit-details-marker{display:none}
+#shopCard .storeMore summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#shopCard .storeMore[open] summary:after{transform:translateY(2px) rotate(225deg)}
+#shopCard .storeMore .storeOthers{margin:0 0 8px}
+#shopCard .storeMore h3{margin:16px 0 5px;font:600 13px/1.3 Instrument,Arial,sans-serif;color:#263752}
+#shopCard .storeMore ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#shopCard .storeMore dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px}
+#shopCard .storeMore dt{color:#526763}
+#shopCard .storeMore dd{margin:0;text-align:right;font-weight:500;overflow-wrap:anywhere}
+#shopCard .storeWeek .today{font-weight:700;color:#263752}
+.storeLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 0}
+#shopCard .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
+#shopCard .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
+@media(max-width:730px){#shopCard{top:auto;left:8px;right:8px;bottom:28px;width:auto;max-height:68%;min-height:0}}
 </style>
   </head>
   <body>
@@ -754,6 +815,23 @@ dialog{background:#fcf4e5}
             <a href="data/bus-routes.json" target="_blank" rel="noopener">Routes, variants and stops ↗</a> ·
             <a href="layers/README.md#buses-on-the-map" target="_blank" rel="noopener">How this works ↗</a>
           </div>
+          <label><input type="checkbox" id="shops" />Local places</label>
+          <p id="shopError" role="alert" hidden>Local places unavailable. Select it again to retry.</p>
+          <div id="shopKey" hidden>
+            <div class="shopPills" role="group" aria-label="Filter local places">
+              <button type="button" data-shops="all" aria-pressed="true">All</button>
+              <button type="button" data-shops="food" aria-pressed="false">Food &amp; drink</button>
+              <button type="button" data-shops="shops" aria-pressed="false">Shops</button>
+              <button type="button" id="shopsOpen" aria-pressed="false">Open now</button>
+            </div>
+            <p id="shopDetail" aria-live="polite">Loading…</p>
+            <p id="shopNote" hidden></p>
+            <ul id="shopLegend"></ul>
+            <p class="shopState"><span><i></i>Open now</span><span><i class="closed"></i>Closed</span></p>
+            <p>City food permits, and © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> for shops and hours.
+              <a href="data/storefronts.json" target="_blank" rel="noopener">Data ↗</a> ·
+              <a href="layers/README.md#local-places" target="_blank" rel="noopener">How this works ↗</a></p>
+          </div>
           <div id="colorKey" hidden></div>
           <div id="guide" hidden></div>
           <button id="review" hidden style="margin: 8px 0 0; width: 100%; font-size: 12px">
@@ -773,6 +851,7 @@ dialog{background:#fcf4e5}
             <button id="clear" style="padding: 2px 7px" aria-label="Clear selection" hidden>×</button>
           </div>
           <div id="parcel">12,920 parcel polygons</div>
+          <div id="lotAddresses"></div>
           <div id="record"></div>
           <p id="explain">
             Mapped boundaries come from the city’s September 2026 release. Building shapes and imagery
@@ -791,6 +870,10 @@ dialog{background:#fcf4e5}
         <div class="tag card" id="right"></div>
         <div class="tag card" id="transitTag" hidden>2018 · Transit</div>
         <div id="railTip" role="tooltip" hidden></div>
+        <section id="shopCard" class="card" aria-label="Local place" hidden>
+          <button type="button" id="shopClose" aria-label="Close record">×</button>
+          <div id="shopCardBody"></div>
+        </section>
         <button
           id="splitter"
           role="slider"
@@ -845,6 +928,17 @@ dialog{background:#fcf4e5}
       </p>
       <form method="dialog"><button class="primary">Close</button></form>
     </dialog>
-    <script src="viewer/baseline.js?v=20261225n" defer></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "minisearch": "./viewer/minisearch.js",
+          "./viewer/addresses.mjs": "./viewer/addresses.mjs?v=20261225-search",
+          "./viewer/bus.js": "./viewer/bus.js?v=20261225-live",
+          "./viewer/rail.js": "./viewer/rail.js?v=20261225-live",
+          "./viewer/storefronts.js": "./viewer/storefronts.js?v=20261225-live"
+        }
+      }
+    </script>
+    <script src="viewer/baseline.js?v=20261225-lots" defer></script>
   </body>
 </html>

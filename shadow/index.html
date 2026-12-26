@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadow study · Open Cambridge</title>
+<meta name="description" content="Compare existing and proposed shadows in Cambridge and measure the change in sunlight on a park, parcel or custom area.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="screen">
+<header>
+<a class="brand" href="../"><img src="../home/block.svg" width="43" height="43" alt="">Open Cambridge</a>
+<h1>Shadow study</h1>
+<div class="search"><input id="search" type="search" aria-label="Find an address, parcel or open space" placeholder="Address or park…" autocomplete="off"><div id="suggest"></div></div>
+<button id="example">Example</button>
+<a href="#method">Method</a>
+<button id="print" class="primary" disabled>Print study <span>↗</span></button>
+</header>
+<div id="busy" role="status">Opening the Cambridge building map…</div>
+<main hidden>
+<div id="studio">
+<section id="mapPane" aria-label="Shadow map and time controls">
+<div class="map">
+<canvas id="plan" tabindex="0" aria-label="Map of building shadows. Select a building or open space with a tap. Pan with arrow keys, zoom with plus and minus."></canvas>
+<div id="modes" class="modes"><button data-view="old">Existing</button><button data-view="add">Proposed</button><button data-view="diff" aria-pressed="true">Change</button><button data-view="alt">Lower</button><button data-view="hours">Daily loss</button></div>
+<div id="zoom"><button aria-label="Zoom in" id="plus">+</button><button aria-label="Zoom out" id="minus">−</button><button id="fit" title="Fit the project and study area">Fit</button></div>
+<div id="drawBar" hidden><span id="instruction"></span><button id="undo">Undo</button><button id="cancel">Cancel</button><button id="finish" class="primary">Finish</button></div>
+</div>
+<div id="legend" class="legend"></div>
+<div class="timebar">
+<div id="seasons" class="modes"><button>Mar 20</button><button>Jun 21</button><button>Sep 22</button><button>Dec 21</button></div>
+<div class="clock"><b id="clock"></b><small id="sun"></small></div>
+<div class="range"><input type="range" aria-label="Cambridge local time" min="300" max="1220" step="5" id="minute"><div id="ticks"></div></div>
+</div>
+</section>
+<aside>
+<div class="row"><span class="tag">Hypothetical study</span><small>Cambridge, MA · 2026</small></div>
+<h2 id="project"></h2>
+<div id="sub"></div>
+<div class="eyebrow">Test height above ground</div>
+<div id="edits"></div>
+<div class="row buttons"><button id="new">New site</button><button id="draw">Add shape</button><button id="multi">Add building</button><button id="remove">Undo</button></div>
+<div class="row cap"><label for="cap">Lower option · height cap</label><span><input id="cap" type="number" min="1" max="1000" step="any"> ft</span></div>
+<hr>
+<div class="row"><label for="target" class="eyebrow">Measure sunlight on</label><button id="custom">Draw area</button></div>
+<select id="target"></select>
+<div class="row" id="targetMeta"><span id="grid"></span><label>Height <input id="z" aria-label="Receptor elevation above common ground" type="number" min="0" max="1000" step="any"> ft</label></div>
+<div id="report" aria-live="polite"></div>
+<div id="note"></div>
+</aside>
+</div>
+<div class="under"><span>Tap a building to test its height. Tap an open space or lot to measure sunlight there.</span><span id="sourceStatus"></span></div>
+<div id="summary">
+<div class="row"><h2>Sunlight through the year</h2><div class="buttons"><button id="csv" disabled>Grid points ↓</button> <button id="timeline" disabled>Time steps ↓</button></div></div>
+<p id="description"></p>
+<p><a href="market-street-park.pdf">View the hypothetical Market Street Park study (PDF, 10 pages)</a></p>
+<div id="table" class="scroll"></div>
+<div id="neighborBlock">
+<div class="row"><h2>Parcel comparison</h2><button id="lotsCSV" disabled>All lots with changes ↓</button></div>
+<p>Largest changes on exposed ground at the four mapped times. Select a lot for its full-day results.</p>
+<div id="nearby" class="scroll"></div>
+</div>
+<div id="files"><h2>Keep this study</h2>
+<p>Everything runs locally. Save the scenario to reopen it or share the exact inputs. The two sunlight CSVs include each sample point and time step.</p>
+<div class="row buttons"><button id="save">Save scenario ↓</button><button id="load">Open scenario…</button><input type="file" accept=".json,application/json" id="upload" hidden><button id="titleEdit">Name this study</button><button id="print2" disabled>Print or save PDF</button></div>
+</div>
+<div id="method">
+<h2>How to read the study</h2>
+<div class="cols">
+<div><h3>What changes?</h3>
+<p>Every building is a solid with a flat top at its mapped maximum height. Choose a building to replace that height, or draw new footprints. Enter zero to remove the selected building. New site starts a fresh proposal on the existing map. Add shape draws a volume, and Add building selects an existing one. Overlapping solids use the tallest height, so you can add an upper floor or mechanical screen. The lower option caps only the edited buildings.</p>
+<p>Map colors compare shade on ground that is open in both plans. The hourly totals use the outlined area at the height you set. To assess a rooftop, draw the receiver and enter its elevation above the common ground plane. Confirm heights and solar equipment locations with the project team and Inspectional Services.</p></div>
+<div><h3>What the numbers mean</h3>
+<p>Each ray tests the geometric center of the sun against the mapped walls at two-minute intervals. Hours are averages across equally spaced points. The five-hour measure counts uninterrupted stretches of sun. It illustrates a design question from Figure 28, without setting a pass mark.</p>
+<p>Maps show selected times, with scale and grid north. Sunrise and sunset use the geometric horizon. Very low angles are sensitive to unmapped buildings beyond Cambridge. Mapped open spaces and parcel addresses do not establish ownership or access.</p></div>
+<div><h3>Before a filing</h3>
+<p>This is a planning model. Replace hypothetical dimensions with checked drawings. Review grades, roof profiles, missing heights, trees, construction since the survey, adjacent projects, sensitive sites and registered solar systems. Agree on the required study area, times and mitigation with City staff.</p>
+<p><a href="https://www.cambridgema.gov/-/media/files/cdd/planning/studies/citywideurbandesign/cudg_final_20250908.pdf#page=28">Design guidelines §B.2.9</a> · <a href="https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/forms/2025/pbac_checklist_2025.pdf#page=2">Advisory checklist</a> · <a href="https://www.cambridgema.gov/-/media/files/cdd/zoningdevel/specialpermitsadvisory/forms/2025/pbapp_checklist_2025.pdf#page=2">Permit checklist</a></p></div>
+</div>
+<div id="audit"></div>
+<p>City of Cambridge GIS · <a href="https://www.cambridgema.gov/gis/gisdatadictionary/basemap/basemap_buildings">Building footprints</a> · <a href="https://www.cambridgema.gov/gis/gisdatadictionary/recreation/recreation_openspace">Open space</a> · <a href="https://www.cambridgema.gov/gis/gisdatadictionary/assessing/fy2027/assessing_parcelsfy2027">FY2027 parcels</a> · <a href="https://opendatacommons.org/licenses/pddl/1.0/">PDDL 1.0</a></p>
+</div>
+</div>
+</main>
+</div>
+<section id="sheets"></section>
+<script src="city.js"></script>
+<script src="engine.js"></script>
+<script src="neighbors.js"></script>
+<script src="map.js"></script>
+<script src="sheets.js"></script>
+<script src="app.js"></script>
+</body></html>

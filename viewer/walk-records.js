@@ -11,7 +11,7 @@ function valid(record, dateField) {
   if (!Number.isSafeInteger(record?.row) || record.row < 1) return false;
   const fields = ["building", "parcel", "address", "kind", "description", "qualification",
     "publisher", "source", "checked", dateField];
-  if (!fields.every((k) => text(record[k]))) return false;
+  if (Object.keys(record).length !== fields.length + 1 || !fields.every((k) => text(record[k]))) return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(record.checked)) return false;
   if (dateField === "roll" && (record.kind !== "Assessment" || !/^FY\d{4}$/.test(record.roll))) return false;
   if (dateField === "event_date" && record.kind === "Assessment") return false;
@@ -25,6 +25,7 @@ async function read(path, dateField) {
   if (!response.ok) throw Error(path);
   const data = await response.json();
   if (!Array.isArray(data) || !data.every((r) => valid(r, dateField))) throw Error(path);
+  if (new Set(data.map((r) => r.row)).size !== data.length) throw Error(path);
   return data;
 }
 

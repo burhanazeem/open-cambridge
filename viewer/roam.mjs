@@ -11,6 +11,14 @@ export function look({ yaw, tilt }, dx, dy) {
   return { yaw: yaw + dx * TURN, tilt: Math.min(1.32, Math.max(-1.05, tilt - dy * TURN)) };
 }
 
+// Movement is continuous in the frame loop. Key repeats after a pause or
+// mode change must not restart it until the user releases and presses again.
+export function pressMovement(held, key, repeat) {
+  if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "a", "s", "w", "d"].includes(key)) return false;
+  if (!repeat) held.add(key);
+  return true;
+}
+
 // Unit direction for the pressed keys, or null when they cancel out.
 export function bearing(held, yaw) {
   const on = (...keys) => (keys.some((k) => held.has(k)) ? 1 : 0);

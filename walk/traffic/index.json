@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "binney-fulkerson",
+    "name": "Binney Street and Fulkerson Street",
+    "id": "da21a58b-815f-4ca5-a426-bccd3a6c1521",
+    "latitude": 42.3664,
+    "longitude": -71.0882,
+    "motor": 11311,
+    "bicycle": 108,
+    "bins": 96
+  },
+  {
+    "slug": "broadway-third",
+    "name": "Broadway and Third Street",
+    "id": "1a356923-a9aa-45f4-8965-ffa84889b60f",
+    "latitude": 42.3627,
+    "longitude": -71.0844,
+    "motor": 13420,
+    "bicycle": 465,
+    "bins": 96
+  },
+  {
+    "slug": "cambridge-first",
+    "name": "Cambridge St at First Street and N. First Street",
+    "id": "452e4f7f-bb89-4e99-9924-13df40ef2735",
+    "latitude": 42.3706,
+    "longitude": -71.0769,
+    "motor": 15975,
+    "bicycle": 414,
+    "bins": 96
+  },
+  {
+    "slug": "cambridge-springfield",
+    "name": "Cambridge Street and Springfield Street",
+    "id": "050b2691-0174-4e3b-aebd-655b354a3e50",
+    "latitude": 42.3737,
+    "longitude": -71.1006,
+    "motor": 17844,
+    "bicycle": 482,
+    "bins": 96
+  },
+  {
+    "slug": "concord-blanchard",
+    "name": "Concord Avenue and Blanchard Road",
+    "id": "cbedcd78-58ce-4597-bb47-cb87a7e89e6d",
+    "latitude": 42.3909,
+    "longitude": -71.1571,
+    "motor": 18399,
+    "bicycle": 47,
+    "bins": 96
+  },
+  {
+    "slug": "fawcett-concord",
+    "name": "Fawcett Street and Concord Avenue",
+    "id": "9dc38e55-a7e0-4012-a02f-c81adf5c6d73",
+    "latitude": 42.3892,
+    "longitude": -71.146,
+    "motor": 16855,
+    "bicycle": 114,
+    "bins": 96
+  },
+  {
+    "slug": "first-binney",
+    "name": "First Street and Binney Street",
+    "id": "35eec9e0-a2f9-4cb7-8389-34a2dbe3406b",
+    "latitude": 42.3652,
+    "longitude": -71.0782,
+    "motor": 11779,
+    "bicycle": 5,
+    "bins": 96
+  },
+  {
+    "slug": "first-thorndike",
+    "name": "First Street and Thorndike Street",
+    "id": "25eea7d2-b943-4b35-94ec-acadbdbb79a7",
+    "latitude": 42.3693,
+    "longitude": -71.0772,
+    "motor": 7232,
+    "bicycle": 149,
+    "bins": 95
+  },
+  {
+    "slug": "galileo-broadway",
+    "name": "Galileo Galilei Way and Broadway",
+    "id": "67956202-aa6c-4946-adcc-5e1dd987b7ce",
+    "latitude": 42.3648,
+    "longitude": -71.0895,
+    "motor": 11511,
+    "bicycle": 396,
+    "bins": 96
+  },
+  {
+    "slug": "garden-huron",
+    "name": "Garden Street and Huron Avenue",
+    "id": "23fd9092-abd5-4717-bff8-ebba58b59743",
+    "latitude": 42.3838,
+    "longitude": -71.1293,
+    "motor": 9596,
+    "bicycle": 352,
+    "bins": 94
+  },
+  {
+    "slug": "garden-mass",
+    "name": "Garden Street and Massachusetts Avenue",
+    "id": "3fa84f37-c4cf-46be-acfe-1cf3333e7e36",
+    "latitude": 42.3751,
+    "longitude": -71.1192,
+    "motor": 22199,
+    "bicycle": 1,
+    "bins": 96
+  },
+  {
+    "slug": "hampshire-portland",
+    "name": "Hampshire Street and Portland Street",
+    "id": "8d97181f-9ef6-4da1-8e0a-429a67e1c41c",
+    "latitude": 42.3663,
+    "longitude": -71.0918,
+    "motor": 14382,
+    "bicycle": 778,
+    "bins": 96
+  },
+  {
+    "slug": "homer-mount-auburn",
+    "name": "Homer Avenue and Mount Auburn Street",
+    "id": "d95dc008-fcee-490f-8e57-e0b2ef81399c",
+    "latitude": 42.3756,
+    "longitude": -71.1476,
+    "motor": 20349,
+    "bicycle": 168,
+    "bins": 96
+  },
+  {
+    "slug": "mass-alewife",
+    "name": "Massachusetts Avenue and Alewife Brook Parkway",
+    "id": "f023798a-e7a5-4546-953d-26af5fbc37dc",
+    "latitude": 42.4009,
+    "longitude": -71.136,
+    "motor": 42604,
+    "bicycle": 227,
+    "bins": 96
+  },
+  {
+    "slug": "mass-somerville",
+    "name": "Massachusetts Avenue and Somerville Avenue",
+    "id": "bd8b92d2-4180-4d1f-b4ee-638cd9f3cf20",
+    "latitude": 42.3887,
+    "longitude": -71.1196,
+    "motor": 22398,
+    "bicycle": 480,
+    "bins": 96
+  },
+  {
+    "slug": "mass-vassar",
+    "name": "Massachusetts Avenue and Vassar Street",
+    "id": "ce23cf80-0d9e-4688-93bf-23fb73c21353",
+    "latitude": 42.3601,
+    "longitude": -71.0949,
+    "motor": 17832,
+    "bicycle": 164,
+    "bins": 96
+  },
+  {
+    "slug": "mount-auburn-sparks",
+    "name": "Mount Auburn Street and Sparks Street",
+    "id": "b653ce94-ae4d-4854-bf66-1cbc3d199a4c",
+    "latitude": 42.3746,
+    "longitude": -71.1306,
+    "motor": 8402,
+    "bicycle": 110,
+    "bins": 96
+  },
+  {
+    "slug": "central",
+    "name": "Prospect Street and Massachusetts Avenue",
+    "id": "111dc63a-b36e-46c3-85fd-763143a353fa",
+    "latitude": 42.3656,
+    "longitude": -71.104,
+    "motor": 20156,
+    "bicycle": 897,
+    "bins": 96
+  },
+  {
+    "slug": "third-cambridge",
+    "name": "Third Street and Cambridge Street",
+    "id": "57c71cf1-b2ac-45b1-b2d5-746fd3616f09",
+    "latitude": 42.371,
+    "longitude": -71.0799,
+    "motor": 19146,
+    "bicycle": 184,
+    "bins": 96
+  }
+]

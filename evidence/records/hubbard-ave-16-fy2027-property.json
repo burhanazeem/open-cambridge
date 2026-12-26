@@ -1,0 +1,11 @@
+{
+  "place": "Hubbard Ave map-lot 202-56, Cambridge, MA (cambridge-2026-12-23, row 11919, building 114-15, parcel F_757066_2966745)",
+  "period": "FY2027",
+  "claim": "The FY2027 Cambridge Property Database lists map-lot 202-56 as 16 Hubbard Ave. The condo-building row is PID 17164.",
+  "source": "https://data.cambridgema.gov/resource/eey2-rv59.json?gisid=202-56&yearofassessment=2027&$select=pid,gisid,address,unit,propertyclass,landarea,yearofassessment",
+  "credit": "Cambridge Assessing Department, Cambridge Property Database FY2016-FY2027",
+  "source_date": "FY2027",
+  "locator": "Dataset eey2-rv59, gisid 202-56, yearofassessment 2027. PID 17164 is propertyclass CONDO-BLDG, address 16 Hubbard Ave, landarea 13625. The unit rows on the same gisid also list 16 Hubbard Ave.",
+  "checked": "2026-12-25",
+  "limits": "The Property Database page for PID 17164 is headed 16 Hubbard Ave, Map/Lot 202-56, Year of Assessment 2027. The Master Addresses List uses 20 Hubbard Ave for building 114-15. These assessing rows do not establish the number posted on the building."
+}

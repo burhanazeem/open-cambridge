@@ -6,8 +6,8 @@ The index lists every city footprint classified as BLDG in the bundled snapshot.
 
 ## Make a contribution
 
-1. Search by street, parcel, building identifier or `#` followed by a row number. Choose **Map** and compare the highlighted feature with [every lot it intersects](../data/building-parcel-overlaps.csv). A street address can cover several structures. A row is specific to this release.
-2. [Search existing issues](https://github.com/burhanazeem/open-cambridge/issues) by address or row. Share what you plan to check if others might want to join. Check a dated source yourself or use **Get prompt** for a draft with an assistant. Open the source to verify the result. Use **Suggest a correction** to share a finding without writing code.
+1. Search by street, parcel, building identifier or `#` followed by a row number. A house number matches as a whole, so 245 does not find 1245. A lot can also be found by any of its [City addresses](../data/addresses.csv), including a door that differs from the assessing label. Choose **Map** and compare the highlighted feature with [every lot it intersects](../data/building-parcel-overlaps.csv). A street address can cover several structures. A row is specific to this release.
+2. Use **Find related issues** on the building card, or [search existing issues](https://github.com/burhanazeem/open-cambridge/issues) by address or row. It searches open and closed issues for either `row 14508` or `Footprint 14508`, using the selected row number. This includes reports written without the correction form. Row numbers can change across editions, so compare the snapshot, building ID and lot shown on the card with the report. Share what you plan to check if others might want to join. Check a dated source yourself or use **Research help** for a draft with an assistant. Open the source to verify the result. Use **Suggest a correction** to share a finding without writing code. Opening a card does not search GitHub, reserve the building or post anything.
 3. For a confirmed dated event, use [site-history.json](../data/site-history.json) as the entry template. Use one entry per row. When a row already has an entry, propose a correction with the previous source and explain the difference. Keep completion, renovation, tenancy and permit dates separate. Give a precise link, a short original description, the section or page and a limitation. Omit residents and owner details.
 4. To propose a public change, edit a fork, run `python3 verify/build.py` then `python3 verify/build.py --check` from its root. Check the building on the [map](../baseline.html) and the index using a local HTTP server. Open a pull request with your evidence. The maintainer verifies the source, reviews the join, updates release checksums and publishes. If the identity is unclear, leave the factual layers untouched and describe what would resolve it.
 
@@ -17,7 +17,7 @@ Use the primary lot and source row together, as in [35 Harvey Street](../walk.ht
 
 ## Build an application
 
-[buildings.json](buildings.json) contains `columns`, `rows` and SHA-256 checksums of the input files. Use the column names, then join by row **within the same snapshot** and confirm the building ID and parcel. The same ID can represent multiple shapes. Missing values stay empty. The following standard-library example lists Cambridgepark Drive records.
+[buildings.json](buildings.json) contains `snapshot`, `columns`, `rows` and SHA-256 checksums of the input files. Use the column names, then join by row **within the same snapshot** and confirm the building ID and parcel. The same ID can represent multiple shapes. Missing values stay empty. The following standard-library example lists Cambridgepark Drive records.
 
 ```python
 import json
@@ -29,9 +29,12 @@ for values in index['rows']:
         print(b['row'], b['address'], b['model_date'], b['flags'])
 ```
 
-- `sources` lists the title or event category, URL and date checked for an individual observation in [exterior notes](../walk/tiles/observations.json), [site history](../data/site-history.json) or [individually checked assessor cards](../data/assessment-notes.json). Source-note counts include each footprint once. Bulk GIS attributes alone do not contribute to this count.
+- `sources` lists the title or event category, URL and date checked for an individual observation in [exterior notes](../data/exterior-observations.json), [site history](../data/site-history.json) or [individually checked assessor cards](../data/assessment-notes.json). Source-note counts include each footprint once. Bulk GIS attributes alone do not contribute to this count.
 - `flags` includes the [model date checks](../BASELINE.md). The 2010 label describes imagery, not the age of the building. The [method](../walk/MESHES.md) distinguishes ID plus shape matches from spatial matches. Wall families are [assessment hints](../walk/FACADES.md). Unknowns are not visual guesses.
+- On a shared primary lot, `secondary` means another BLDG assigned to that lot covers more square feet of it in the [intersection table](../data/building-parcel-overlaps.csv). Ties stay unflagged. This comparison says nothing about official use, street frontage or which entrance to use.
 - `demo` links matched records in the [amendment prototype](../examples/amendment-bridge/README.md). Some links open an entire street. The example covers several feature types. Only its BLDG matches appear here. The [1916 reconstruction](../journey/README.md) is a separate historical application. Neither contributes simulated values to the present-day database.
+
+To build an index without the example application, call `verify.build.build(include_demo=False)` from Python. The demo column stays empty. Neither build reads the renderer’s coverage tables, paint choices or bundled scene. See [where each layer belongs](../layers/README.md#where-to-make-a-change).
 
 The [original parcel review pilot](../START.md) has its own claim process. Building checks do not create reservations or post to GitHub.
 

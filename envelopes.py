@@ -1,10 +1,11 @@
-"""Draw the housing envelope that Cambridge zoning allows on each parcel, for the street viewer."""
+"""Compare mapped residential zoning envelopes, before site and project review."""
 import argparse
 from collections import defaultdict
 import csv
 import gzip
 import hashlib
 import json
+from math import floor
 from pathlib import Path
 import re
 import subprocess
@@ -46,12 +47,15 @@ ORDINANCES = {
 }
 FIELDS = ["district", "stories", "height_ft", "max_stories", "max_height_ft", "condition", "front_ft", "side_ft",
           "open_space_pct", "main_streets", "main_front_ft", "main_depth_ft", "main_stories", "main_height_ft",
-          "step_backs", "inclusionary_above", "section", "sources", "effective", "not_drawn"]
+          "step_backs", "inclusionary_above", "section", "sources", "effective", "not_drawn",
+          "inclusionary_above_ft", "open_from_story", "open_at_pct", "public_from_story", "public_at_pct"]
 CONDITIONS = {
     "inclusionary": "with inclusionary housing",
     "active": "with shops or other active uses on the ground floor",
+    "active+inclusionary": "subject to separate active-use and inclusionary housing conditions",
 }
 INCLUSIONARY_LOT = 5000
+ACTIVE, INCLUSIONARY = 1, 2
 
 # Table 5-1 names on the left, map codes on the right.
 CODES = {"Res.": "", "Office": "O-", "Bus.": "B", "Ind.": "I"}
@@ -62,23 +66,30 @@ MAS = "Massachusetts Ave|Somerville Ave"
 MAS_STEPS = "main:100:13|other:100:12|residence:75:15|residence:100:25"
 CAM6 = dict(stories=6, height_ft=75, max_stories=6, max_height_ft=75, condition="active", front_ft=2, side_ft=5,
             open_space_pct=0, main_streets=CAM, main_front_ft=4, main_depth_ft=85, main_stories=3, main_height_ft=35, inclusionary_above=6,
-            section="17.704-17.705", sources="Ord. 2025-17|Ord. 2026-06")
+            inclusionary_above_ft=75, section="17.704-17.705", sources="Ord. 2025-17|Ord. 2026-06")
 MAS6 = dict(stories=6, height_ft=75, front_ft=2, side_ft=5, open_space_pct=0, main_streets=MAS, main_front_ft=0,
-            main_depth_ft=85, inclusionary_above=7, section="17.804-17.805", sources="Ord. 2025-16|Ord. 2026-05")
-MAS12 = dict(MAS6, max_stories=12, max_height_ft=145, condition="active", main_front_ft=3, step_backs=MAS_STEPS)
+            main_depth_ft=85, inclusionary_above=7, inclusionary_above_ft=85,
+            section="17.804-17.805", sources="Ord. 2025-16|Ord. 2026-05")
+# Separate the active-use gate on a primary lot (main_stories, main_height_ft)
+# from the inclusionary gate on every lot. §§17.704.2 and 17.804.2.
+CAM_HIGH = dict(CAM6, condition="active+inclusionary", open_from_story=7, open_at_pct=15,
+                public_from_story=9, public_at_pct=10)
+MAS12 = dict(MAS6, stories=7, height_ft=85, max_stories=12, max_height_ft=145,
+             condition="active+inclusionary", main_front_ft=3, main_stories=4, main_height_ft=45,
+             step_backs=MAS_STEPS, open_from_story=9, open_at_pct=15, public_from_story=9, public_at_pct=10)
 SPECIAL = "Art. 17|Ord. 2025-1"
 
 # Districts read by hand from the sections named here. A name in first place inherits that row.
 READ = {
     "CAM-6": (None, CAM6),
-    "CAM-10": (None, dict(CAM6, max_stories=10, max_height_ft=120, front_ft=0, side_ft=0,
+    "CAM-10": (None, dict(CAM_HIGH, max_stories=10, max_height_ft=120, front_ft=0, side_ft=0,
                           step_backs=CAM_STEPS + "other:100:10")),
-    "CAM-12": (None, dict(CAM6, max_stories=12, max_height_ft=145,
+    "CAM-12": (None, dict(CAM_HIGH, max_stories=12, max_height_ft=145,
                           step_backs=CAM_STEPS + "other:75:12|other:100:32|residence:75:15")),
     "MAS-6": (None, MAS6),
-    "MAS-12": (None, dict(MAS12, stories=8, height_ft=100)),
-    "MAS-12A": (None, dict(MAS12, stories=4, height_ft=45)),
-    "MAS-18": (None, dict(MAS12, stories=4, height_ft=45)),
+    "MAS-12": (None, dict(MAS12, main_stories=8, main_height_ft=100)),
+    "MAS-12A": (None, MAS12),
+    "MAS-18": (None, MAS12),  # 18/220 requires a Porter Square PUD permit
     "NP": ("C-1", dict(front_ft=10, side_ft=5, open_space_pct=20, section="16.42-16.44",
                        sources="Art. 16|Ord. 2025-1")),
     "SD-1": ("IA-1", dict(height_ft=85, main_streets="Monsignor OBrien Hwy", main_front_ft=3, section="17.11-17.13")),
@@ -186,75 +197,171 @@ def load():
     return rules
 
 
-def limits(rule, on_main, lot_area):
-    """Return [stories, feet] allowed outright, then with the district's condition when that adds height."""
-    base = [rule["stories"], rule["height_ft"]]
+def lot_area(mapped, reported):
+    """Conservative §5.40(2) screen when two positive area sources disagree."""
+    return min(mapped, reported) if reported > 0 else mapped
+
+
+def tiers(rule, on_main, area):
+    """[stories, feet, conditions, open %, public %] at each height gate.
+
+    Conditions: 1 active use, 2 inclusionary, 3 both. A project can still trigger
+    §11.203 by its size even where an extra-height condition does not apply.
+    """
+    base = rule["stories"], rule["height_ft"]
+    top = rule["max_stories"], rule["max_height_ft"]
+    if not rule["condition"] or (rule["condition"] == "inclusionary" and area < INCLUSIONARY_LOT):
+        top = base
+    gates = []
     if on_main and rule["main_height_ft"]:
-        base = [rule["main_stories"], rule["main_height_ft"]]
-    more = [rule["max_stories"], rule["max_height_ft"]]
-    if not rule["condition"] or more[1] <= base[1] or (
-            rule["condition"] == "inclusionary" and lot_area < INCLUSIONARY_LOT):
-        more = None
-    return base, more
+        gates.append((rule["main_stories"], rule["main_height_ft"], ACTIVE))
+    if rule["inclusionary_above"]:
+        gates.append((rule["inclusionary_above"], rule["inclusionary_above_ft"], INCLUSIONARY))
+    elif rule["condition"] == "inclusionary":
+        gates.append((*base, INCLUSIONARY))
 
-
-def frontage(shp, lots, kinds, streets, names):
-    """Split each lot's outline into street lines, by street name, and other lot lines.
-
-    A stretch faces a street when no other lot touches it and a clear line reaches a
-    street centerline within 75 feet. Private ways are parcels too, and count as streets."""
-    import numpy as np
-    solid = np.array([k not in TRACK for k in kinds])
-    ways = np.array([k == "PRIV_ROW" for k in kinds])
-    tree, road = shp.STRtree(lots), shp.STRtree(streets)
+    stops = {top} | {(n, h) for n, h, _ in gates if n < top[0] and h < top[1]}
     result = []
-    for i, lot in enumerate(lots):
-        if not solid[i]:
-            result.append(None)
-            continue
-        near = [j for j in tree.query(shp.buffer(lot, 3)) if j != i]
-        # Assessors stack some parcels. One that covers this lot is not its neighbor.
-        near = [j for j in near if shp.area(shp.intersection(lots[j], lot)) < 0.5 * min(lot.area, lots[j].area)]
-        beside = shp.union_all([lots[j] for j in near if solid[j]] or [shp.Polygon()])
-        private = shp.union_all([lots[j] for j in near if ways[j]] or [shp.Polygon()])
-        edge = shp.boundary(lot)
-        open_edge = shp.segmentize(shp.difference(edge, shp.buffer(beside, 1)), 10)
-        fronts = defaultdict(list)
-        block = shp.union_all([shp.buffer(lot, -1), shp.buffer(beside, -1)])
-        for part in shp.get_parts(open_edge):
-            xy = shp.get_coordinates(part)
-            for a, b in zip(xy, xy[1:]):
-                piece, middle = shp.LineString([a, b]), shp.Point((a + b) / 2)
-                if private.distance(middle) < 2:
-                    fronts["Private way"].append(piece)
-                    continue
-                k = road.query_nearest(middle, max_distance=75)
-                if len(k) and not shp.intersects(shp.shortest_line(middle, streets[k[0]]), block):
-                    fronts[names[k[0]]].append(piece)
-        fronts = {name: shp.line_merge(shp.union_all(parts)) for name, parts in fronts.items()}
-        street = shp.union_all(list(fronts.values()) or [shp.LineString()])
-        result.append((fronts, shp.difference(edge, shp.buffer(street, 0.05))))
+    for stories, feet in sorted(stops):
+        mask = sum(flag for n, h, flag in gates if stories > n or feet > h)
+        space = rule["open_space_pct"]
+        public = 0
+        if rule["open_from_story"] and stories >= rule["open_from_story"]:
+            space = rule["open_at_pct"]
+        if rule["public_from_story"] and stories >= rule["public_from_story"]:
+            public = rule["public_at_pct"]
+        result.append([stories, feet, mask, space, public])
     return result
 
 
-def slabs(shp, piece, rule, fronts, sides, overlays, residence, fort, lot_area):
+def limits(rule, on_main, lot_area):
+    """The ordinary ceiling and the upper ceiling, if different."""
+    levels = tiers(rule, on_main, lot_area)
+    return levels[0][:2], levels[-1][:2] if len(levels) > 1 else None
+
+
+def frontage(shp, lots, kinds, streets, names):
+    """Find street-facing exterior segments, retaining the real corner endpoints.
+
+    Use Every Lot's direction and distance tests and exclude sight lines blocked
+    by another lot. Test private ways separately. Classifying each short edge
+    instead of buffering away its ends avoids shaving feet off true frontage.
+    """
+    from lots.geometry import nearest_street
+    tree, road = shp.STRtree(lots), shp.STRtree(streets)
+    named = list(zip(names, streets))
+    segments = defaultdict(list)
+    for name, geom in named:
+        segments[name].append(geom)
+    street_lines = {name: shp.MultiLineString(lines) for name, lines in segments.items()}
+    result = []
+    for i, lot in enumerate(lots):
+        if kinds[i] in TRACK:
+            result.append(None)
+            continue
+        near = [j for j in tree.query(lot, predicate="dwithin", distance=0.15) if j != i]
+        # Vertically stacked assessor polygons need separate review.
+        near = [j for j in near if shp.area(shp.intersection(lots[j], lot)) < 0.5 * min(lot.area, lots[j].area)]
+        beside = shp.union_all([lots[j] for j in near if kinds[j] not in TRACK])
+        ways = [j for j in near if kinds[j] == "PRIV_ROW"]
+        block = shp.union_all([shp.buffer(lot, -1), shp.buffer(beside, -1)])
+        fronts, sides = defaultdict(list), []
+        for part in shp.get_parts(shp.orient_polygons(lot)):
+            if part.geom_type != "Polygon":
+                continue
+            sides.extend(part.interiors)
+            xy = shp.get_coordinates(shp.segmentize(part.exterior, 10))
+            for a, b in zip(xy, xy[1:]):
+                piece = shp.LineString([a, b])
+                if piece.length < .01:
+                    continue
+                mid = piece.centroid
+                if not beside.is_empty and beside.distance(mid) <= .15:
+                    sides.append(piece)
+                    continue
+                name, _ = nearest_street(piece, named, road)
+                if name and not shp.intersects(shp.shortest_line(mid, street_lines[name]), block):
+                    fronts[name].append(piece)
+                    continue
+                way = next((j for j in ways if lots[j].distance(mid) <= .15), None)
+                if way is None:
+                    sides.append(piece)
+                else:
+                    fronts[f"Private way {way}"].append(piece)
+        merged = {}
+        for name, parts in fronts.items():
+            line = shp.line_merge(shp.union_all(parts))
+            if line.length >= 4:  # Ignore tiny chamfers, as in lots.geometry.
+                merged[name] = line
+            else:
+                sides.extend(parts)
+        result.append((merged, shp.line_merge(shp.union_all(sides))))
+    return result
+
+
+def street_length(shp, fronts):
+    """§5.21.2. Require a continuous run on one street, rounded down for the screen."""
+    return floor(max((part.length for line in fronts.values() for part in shp.get_parts(line)), default=0))
+
+
+def c2a_space(shp, lot, fronts, bordering, opposite, roads):
+    """§5.40(10). Test contact and directly facing lots across a named way.
+
+    Without a mapped centerline or with partial alignment, verify by survey.
+    """
+    result = 10
+    for pct, boundary in bordering.items():
+        if lot.boundary.intersection(boundary).length >= 1:
+            result = max(result, pct)
+    for name, line in fronts.items():
+        if name not in roads:
+            continue
+        for other, pct in opposite.get(name, ()):
+            if pct <= result or other.distance(line) > 160:
+                continue
+            small, large = sorted((line, other), key=lambda x: x.length)
+            between = shp.shortest_line(small.interpolate(.5, normalized=True), large)
+            if between.crosses(roads[name]):
+                result = pct
+    return result
+
+
+def slabs(shp, piece, rule, fronts, sides, overlays, residence, fort, lot_area, nearby=None):
     """Stack the volumes left on one district's piece of a lot after its yards and step-backs."""
-    main = [line for name, line in fronts.items() if name in rule["main_streets"]]
-    base, more = limits(rule, bool(main), lot_area)
+    main = [line for name, line in sorted(fronts.items()) if name in rule["main_streets"]]
+    corridor = rule["district"].startswith(("CAM-", "MAS-"))
+    levels = tiers(rule, bool(main), lot_area)
+    base, more = levels[0][:2], levels[-1][:2] if len(levels) > 1 else None
     for name, line in fronts.items():
         yard = rule["main_front_ft"] if name in rule["main_streets"] else rule["front_ft"]
         for overlay, streets, feet in OVERLAY_YARDS:
-            if any(overlay in o for o in overlays) and name in streets:
+            applies = name in streets or (overlay == "Parkway" and len(fronts) == 1)
+            if applies and any(overlay in o for o in overlays):
                 yard = max(yard, feet)
-        if not yard and any("Prospect Street" in o for o in overlays):
+        if (not yard and any("Prospect Street" in o for o in overlays)
+                and (name == "Prospect St" or rule["district"].startswith(("BA", "BB")))):
             yard = 3  # §20.204.31
         if yard:
             piece = shp.difference(piece, shp.buffer(line, yard))
     if rule["side_ft"] and not sides.is_empty:
-        yard = shp.buffer(sides, rule["side_ft"])
+        # §§17.705.2.4 and 17.805.2.4. The 85 ft test selects *lot-line
+        # portions* before applying a perpendicular setback from those lines.
         if main and rule["main_depth_ft"]:
-            yard = shp.difference(yard, shp.buffer(shp.union_all(main), rule["main_depth_ft"]))
-        piece = shp.difference(piece, yard)
+            for line in main:
+                shallow = shp.buffer(line, rule["main_depth_ft"], cap_style="square")
+                sides = shp.difference(sides, shallow)
+        if not sides.is_empty:
+            piece = shp.difference(piece, shp.buffer(sides, rule["side_ft"], cap_style="flat"))
+
+    # Non-abutters: retain the lower height inside the mapped 50 ft band.
+    # A site subdivided since 27 April 2026 may be restricted more broadly.
+    band = None
+    if not main and nearby is not None and rule["main_height_ft"]:
+        hit = sorted(nearby.query(piece, predicate="dwithin", distance=50))
+        if hit:
+            band = shp.buffer(shp.union_all(nearby.geometries[hit]), 50)
+            if piece.intersection(band).area < 0.01:
+                band = None
 
     def line_for(kind):
         if kind == "residence":
@@ -266,20 +373,25 @@ def slabs(shp, piece, rule, fronts, sides, overlays, residence, fort, lot_area):
         return shp.union_all(chosen) if chosen else None
 
     top = (more or base)[1]
-    cuts = sorted({base[1], top} | {above for _, above, _ in rule["step_backs"] if above < top})
+    cuts = {r[1] for r in levels} | {above for _, above, _ in rule["step_backs"] if above < top}
+    if band is not None:
+        cuts.add(rule["main_height_ft"])
     stack, floor = [], 0
-    for cut in cuts:
+    for cut in sorted(cuts):
         shape = piece
+        if band is not None and floor >= rule["main_height_ft"]:
+            shape = shp.difference(shape, band)
         for kind, above, back in rule["step_backs"]:
             line = line_for(kind)
             if above <= floor and line is not None:
                 shape = shp.difference(shape, shp.buffer(line, back))
-        # Leave out strips under 10 feet wide, too narrow for a building.
+        # Leave out entire components that cannot contain a 10 ft diameter
+        # circle. This drawing heuristic is not a statutory minimum lot width.
         parts = [p for p in shp.get_parts(shape) if p.geom_type == "Polygon" and not shp.buffer(p, -5).is_empty]
         if not parts:
             break
         outline = [[ring(r) for r in (p.exterior, *p.interiors)] for p in shp.normalize(shp.simplify(parts, 0.1))]
-        if stack and stack[-1][2] == outline and stack[-1][1] == int(floor >= base[1]):
+        if stack and stack[-1][2] == outline and not any(floor == level[1] for level in levels):
             stack[-1][0] = cut
         else:
             stack.append([cut, int(floor >= base[1]), outline])
@@ -287,11 +399,17 @@ def slabs(shp, piece, rule, fronts, sides, overlays, residence, fort, lot_area):
     for upper, lower in zip(stack[:0:-1], stack[-2::-1]):
         if upper[2] == lower[2]:
             upper[2] = 0  # Same outline as the volume below
-    return base, more, stack
+    position = ("front" if main else "near" if band is not None else "") if corridor else ""
+    primary_lines = [flat(shp.simplify(segment, .01).coords)
+                     for line in main for segment in shp.get_parts(line)] if corridor else []
+    return base, more, stack, levels, position, primary_lines
 
 
 def ring(line):
-    xy = line.coords[:-1]
+    return flat(line.coords[:-1])
+
+
+def flat(xy):
     return [n for x, y in xy for n in (round((x - ORIGIN[0]) * 10), round((y - ORIGIN[1]) * 10))]
 
 
@@ -312,6 +430,31 @@ def make():
     fronts = frontage(shp, lots, [p["POLY_TYPE"] for p in parcels], list(roads), names)
     homes = [g for z, g in zip(zones, areas) if z["ZONE_TYPE"].startswith("C-")]
     residence = shp.union_all(homes)
+    # District-edge controls apply at a boundary adjoining a Residence
+    # district. Avoid treating an unrelated nearby polygon as that boundary.
+    edge = {}
+    for code in ("CAM-12", "MAS-12", "MAS-12A", "MAS-18"):
+        district = shp.union_all([g for z, g in zip(zones, areas) if z["ZONE_TYPE"] == code])
+        edge[code] = district.boundary.intersection(residence.boundary)
+    # Use street lines of mapped lots, rather than a street centerline, for
+    # the special height rule on non-abutters near primary streets.
+    corridors = {}
+    for family, names_in_family in (("CAM", CAM), ("MAS", MAS)):
+        primary = set(names_in_family.split("|"))
+        corridors[family] = shp.STRtree([line for entry in fronts if entry
+                                         for name, line in entry[0].items() if name in primary])
+    bordering = {pct: shp.buffer(shp.union_all([g for z, g in zip(zones, areas) if z["ZONE_TYPE"] in codes]), .15)
+                 for pct, codes in ((30, {"C-1"}), (15, {"C-2", "C-2B"}))}
+    opposite, center = defaultdict(list), defaultdict(list)
+    for p, entry in zip(parcels, fronts):
+        if entry:
+            code = details[p["LOC_ID"]]["largest_base_zone"]
+            if code in {"C-1", "C-2", "C-2B"}:
+                for name, line in entry[0].items():
+                    opposite[name].append((line, rules[code]["open_space_pct"]))
+    for name, geom in zip(names, roads):
+        center[name].append(geom)
+    center = {name: shp.MultiLineString(lines) for name, lines in center.items()}
     fort = lots[[p["LOC_ID"] for p in parcels].index(FORT)]
     result = {}
     for i, hits in enumerate(build.cross(lots, areas)):
@@ -325,22 +468,26 @@ def make():
         pieces = {k: shp.union_all(v) for k, v in pieces.items()}
         streets_here, sides = fronts[i]
         overlays = [o for o in p["overlay_names"].split("|") if o]
-        area = float(p["cdd_land_area_sqft"] or 0) or lots[i].area
-        near = shp.intersection(residence, shp.buffer(lots[i], 30)) if any(
-            rules[k]["step_backs"] for k in pieces) else None
+        area = lot_area(lots[i].area, float(p["cdd_land_area_sqft"] or 0))
         parts = []
         for code, piece in sorted(pieces.items(), key=lambda kv: (-kv[1].area, kv[0])):
-            # A sliver under 1% of the lot usually means two City layers drew one line twice.
-            if piece.area < 0.01 * lots[i].area:
+            # Match the parcel and Every Lot reporting threshold. This is a
+            # geometry tolerance, not a legal extension of one zoning district.
+            if code not in p["screened_base_zones"].split("|"):
                 continue
-            if rules[code]["not_drawn"]:
+            rule = rules[code]
+            if rule["not_drawn"]:
                 parts.append([code])
             else:
-                parts.append([code, *slabs(shp, piece, rules[code], streets_here, sides, overlays, near, fort, area)])
-        length = sum(line.length for line in streets_here.values())
+                if code == "C-2A":
+                    space = c2a_space(shp, lots[i], streets_here, bordering, opposite, center)
+                    rule = dict(rule, open_space_pct=space)
+                parts.append([code, *slabs(shp, piece, rule, streets_here, sides, overlays,
+                                           edge.get(code), fort, area, corridors.get(code[:3]))])
+        length = street_length(shp, streets_here)
         extra = [o for o in overlays if types.get(o) != "Institutional" and "Basement" not in o]
         extra += [o for o in p["pud_field_values"].split("|") if o and o not in extra]
-        result[loc] = [parts, round(length), extra]
+        result[loc] = [parts, length, extra]
     return result
 
 

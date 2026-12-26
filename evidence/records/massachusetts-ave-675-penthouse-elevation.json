@@ -1,0 +1,11 @@
+{
+  "place": "675 Massachusetts Ave, Cambridge, MA (cambridge-2026-12-23, row 14508, building 584-4, primary parcel F_763234_2958728)",
+  "period": "January 2019",
+  "claim": "Architectural elevation sheet A-2 prints GROUND LEVEL ELEV. 0'-0\"± (AGL), TOP OF PENTHOUSE ELEV. 185'-0\"± (AGL), and center of existing/proposed antennas ELEV. 189'-0\"± (AGL). Both the 2018 3D model peak (188.277 ft above model ground) and the BASEMAP_Buildings footprint TOP_GL (193.6 ft) sit above the drawn 185 ft ± penthouse top.",
+  "source": "https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/675massavebza0170832019documents.pdf",
+  "credit": "City of Cambridge, Board of Zoning Appeal case BZA-017083-2019",
+  "source_date": "2019-01-24",
+  "locator": "PDF page 69, sheet A-2 ELEVATION, latest revision 01/24/19, issued for construction. Elevation callouts at ground level, top of penthouse, and center of existing/proposed antennas.",
+  "checked": "2026-12-25",
+  "limits": "Sheet A-2 marks elevations ± without a stated tolerance, does not tie grade to NAVD88, and does not print an antenna-tip height, so the 5.323 ft gap between the 2018 model peak and footprint TOP_GL remains unresolved."
+}
