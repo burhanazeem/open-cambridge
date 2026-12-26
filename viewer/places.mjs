@@ -2,7 +2,9 @@
 // Streets are real network entry points. The short paths below are illustrations
 // inside the studies, never edges in the City's road graph.
 export const feet = 3937 / 1200;
+import { riverPlace } from "./river-route.mjs";
 const common = {
+  river: riverPlace,
   central: { id: "central", label: "Central Sq", title: "Central Square", hint: "Mass Ave at Prospect",
     aliases: ["massaveatprospect", "massachusettsaveatprospect", "centralstation"],
     origin: [2187.6, -4507], yaw: 0, street: [2230.41, -4541.26, -.78, .62], radius: 260,

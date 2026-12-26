@@ -51,6 +51,17 @@ export function reflectSky(material, sky) {
         vec3 sunIn = min(reflectedLight.directDiffuse/max(diffuseColor.rgb,vec3(.03)),vec3(1.5));
         vec3 inside = ocRoom(vAt,vec3(dot(vRay,vSide),vRay.y,dot(vRay,ocN)),vRoom,vPane,vDice,sunIn,ocLite);
         outgoingLight = ocGlass(inside,ocN,ocEye,ocSun,ocHigh,ocLow);
+      } else {
+        // Keep the existing sky reflection for skylights and views without rooms.
+        vec3 ocEye = normalize(vViewPosition);
+        vec3 ocRay = (vec4(reflect(-ocEye,normal),0.0)*viewMatrix).xyz;
+        float ocF = pow(1.0-clamp(abs(dot(ocEye,normal)),0.0,1.0),5.0);
+        float ocRise = smoothstep(-0.09,0.34,ocRay.y);
+        vec3 ocSky = ocLite ? streetSkyLite(ocRay,ocSun,ocHigh,ocLow)
+                            : streetSky(ocRay,ocSun,ocHigh,ocLow);
+        float ocPane = clamp(dot(diffuseColor.rgb,vec3(.21,.72,.07))*3.0,.15,1.0);
+        outgoingLight = mix(outgoingLight,ocSky*(.54+.38*ocPane),
+                             (.035+.22*ocRise+.32*ocF)*(.6+.4*ocPane));
       }
       #include <opaque_fragment>
     `);

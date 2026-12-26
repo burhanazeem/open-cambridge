@@ -3,6 +3,8 @@
 // the source arrays so moving the camera only requires new nearby geometry.
 import * as T from "three";
 import earcut from "earcut";
+import { reidCurbs, reidDeck, reidFinish, reidMarkings } from "./paving-reid.mjs";
+import { coverFan, roadCovers, slabAxis } from "./paving-stone.mjs";
 
 const boxes = new WeakMap(),
   triangles = new WeakMap();
@@ -51,15 +53,25 @@ class Batch {
   }
   point(x, y, h, color) {
     this.pos.push(x, h, -y);
-    this.uv.push(x / this.f.w, y / this.f.h);
+    if (this.ink) this.uv.push(0, 0);
+    else if (this.axis) {
+      const [u, v] = this.axis;
+      this.uv.push((x*u + y*v) / this.f.w, (y*u - x*v) / this.f.h);
+    } else this.uv.push(x / this.f.w, y / this.f.h);
     this.rgb.push(color.r, color.g, color.b);
     return this.pos.length / 3 - 1;
   }
-  quad(a, b, c, d, color) {
+  quad(a, b, c, d, color, s, t) {
     const j = this.point(...a, color);
     this.point(...b, color);
     this.point(...c, color);
     this.point(...d, color);
+    if (s !== undefined) {
+      for (let i = 0; i < 4; i++) {
+        this.uv[(j+i)*2] = i === 0 || i === 3 ? s : t;
+        this.uv[(j+i)*2+1] = 1;
+      }
+    }
     this.ix.push(j, j + 1, j + 2, j, j + 2, j + 3);
   }
   plane(poly, height, color = white) {
@@ -74,6 +86,7 @@ class Batch {
       idx = earcut(flat, holes, 2);
       triangles.set(poly, idx);
     }
+    if (this.alignSlabs) this.axis = slabAxis(poly[0]);
     const base = this.pos.length / 3;
     for (const ring of poly) {
       for (let i = 0; i < ring.length; i += 2)
@@ -104,7 +117,7 @@ const curbTop = new T.Color(0xc3bdb2),
 function curb(batch, line) {
   let ax = line[0] / 10,
     ay = line[1] / 10;
-  let vx = 0,
+  let run = 0, vx = 0,
     vy = 0,
     previous;
   for (let i = 0; i < line.length; i += 2) {
@@ -124,15 +137,29 @@ function curb(batch, line) {
     const den = Math.max(0.72, 1 + nx * vx + ny * vy);
     const dx = ((vx + nx) * 0.26) / den,
       dy = ((vy + ny) * 0.26) / den;
-    const row = [
+    const row = batch.ink ? [
+      [ax - dx, ay - dy, -.05],
+      [ax - dx, ay - dy, .38],
+      [ax - dx*.84, ay - dy*.84, .429],
+      [ax + dx*.84, ay + dy*.84, .429],
+      [ax + dx, ay + dy, .38],
+      [ax + dx, ay + dy, -.05],
+    ] : [
       [ax - dx, ay - dy, -0.05],
       [ax - dx, ay - dy, 0.415],
       [ax + dx, ay + dy, 0.415],
       [ax + dx, ay + dy, -0.05],
     ];
-    if (previous)
+    if (previous && batch.ink) {
+      const next = run + Math.hypot(ax-line[i-2]/10, ay-line[i-1]/10);
+      for (let j = 0; j < 5; j++)
+        batch.quad(previous[j], row[j], row[j + 1], previous[j + 1],
+          j === 0 || j === 4 ? curbSide : curbTop, run, next);
+      run = next;
+    } else if (previous) {
       for (let j = 0; j < 3; j++)
         batch.quad(previous[j], row[j], row[j + 1], previous[j + 1], j === 1 ? curbTop : curbSide);
+    }
     previous = row;
     ax = line[i + 2] / 10;
     ay = line[i + 3] / 10;
@@ -165,7 +192,7 @@ const metal = new T.Color(0x505b60),
 const lamp = new T.Color(0xb7bec0),
   lens = new T.Color(0xfff2ce);
 const plinth = new T.Color(0xb5aea2);
-function streetLight(batch, x, y, segments, close) {
+function streetLight(batch, x, y, segments, close, avenue) {
   const [u, v] = towardRoad(x, y, segments);
   const N = close ? 10 : 6;
   // Lathe sections in the vertical plane facing the nearest street. Each
@@ -186,6 +213,23 @@ function streetLight(batch, x, y, segments, close) {
           batch.ix.push(a, b, b + N, a, b + N, a + N);
         }
     }
+  }
+  // The map supplies the pole centers. Around Lobby 7, the photographic
+  // reference shows dark, downward-facing bells on braced arms.
+  const along = (x - 5008) * .41 - (y + 6873) * .91;
+  const across = (x - 5008) * .91 + (y + 6873) * .41;
+  if (avenue && along > -404 && along < 524 && Math.abs(across) < 61) {
+    const iron = new T.Color(0x222b2b);
+    lathe([[0, 0, .62],[0,.86,.57],[0,1,.4],[0,4.21,.32],[0,4.32,.23],[0,24.7,.178],
+      [0,24.8,.29],[0,25.15,.15],[0,25.45,.04]],iron);
+    if (close) for(const h of [1.3,4.1,15.9,21.4,23.02,24.57])
+      lathe([[0,h,.33],[0,h+.16,.34],[0,h+.29,.245]],iron);
+    lathe([[0,22.35,.13],[3.7,22.35,.13],[4.33,22.1,.15],[4.5,21.71,.17]],iron);
+    lathe([[0,24.17,.13],[3.73,22.35,.135]],iron);
+    lathe([[4.5,19.66,1.23],[4.5,19.84,1.26],[4.5,20.02,.93],[4.5,20.85,.78],
+      [4.5,21.39,.41],[4.5,21.6,.2],[4.5,21.77,.21]],iron);
+    lathe([[4.5,19.37,.07],[4.5,19.51,.63],[4.5,19.66,1.06]],lens);
+    return new T.Vector3(x+u*4.5,19.26,-y-v*4.5);
   }
   // A gently rising cantilever with an oval LED head. Positions are measured,
   // fixture type, orientation and dimensions are representative.
@@ -269,39 +313,87 @@ function streetLight(batch, x, y, segments, close) {
   return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
-export function drawGround(group, streets, water, x, y, mats) {
+export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
-    solid = new Batch(mats.curb ?? mats.solid),
+    solid = new Batch(mats.streetSolid ?? (avenue || circuit ? mats.solid : mats.curb ?? mats.solid)),
     hardware = new Batch(mats.solid);
+  const paved = (avenue || river || circuit) && !!mats.pave.mat.isMeshStandardMaterial;
+  if (paved) {
+    group.userData.paved = true;
+    walk.alignSlabs = true;
+    solid.ink = true;
+    const iron = new T.Color(0x514841);
+    roadCovers((a, b) => {
+      coverFan(a, b, (east, north, u, v) => {
+        const j = solid.point(east, north, .011, iron);
+        solid.uv[j*2] = u;
+        solid.uv[j*2+1] = v+4;
+        return j;
+      }, solid.ix);
+    }, x, y);
+  }
   const radius = 690;
   const surface = (items, batch, height, color = white) =>
     nearby(items, "poly", x, y, radius, (poly) => batch.plane(poly, height, color));
 
   // A slightly lower continuous plane closes small gaps between different
   // survey dates. The raised land mask is cut around roads, ponds and rivers.
-  const a = 925;
+  const a = 925, floor = river ? -4.65 : -0.27;
   grass.quad(
-    [x - a, y - a, -0.27],
-    [x + a, y - a, -0.27],
-    [x + a, y + a, -0.27],
-    [x - a, y + a, -0.27],
+    [x - a, y - a, floor],
+    [x + a, y - a, floor],
+    [x + a, y + a, floor],
+    [x - a, y + a, floor],
     white,
   );
   surface(streets.lawns, grass, 0.31);
-  surface(water, solid, -0.13, new T.Color(0x517f93));
+  const blue = new T.Color(0x517f93);
+  if (river && streets.riverWater) {
+    const wet = new Batch({ mat: streets.riverWater(), w: 1, h: 1 });
+    nearby(water, "poly", x, y, radius, (poly) => {
+      if (streets.isCharles(poly)) wet.plane(poly, -4.5);
+      else solid.plane(poly, -4.5, blue);
+    });
+    wet.mount(group, "Charles River");
+  } else surface(water, solid, river ? -4.5 : -0.13, blue);
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
   surface(streets.footpaths, walk, 0.365);
-  surface(streets.walks, walk, 0.39);
+  // Separate survey polygons can leave fractions of an inch between
+  // adjoining sidewalk edges. A recessed dark bedding strip keeps the
+  // lawn from shining through. Do not move the original surface vertices.
+  if (paved) {
+    const bed = new T.Color(0x796f61);
+    nearby(streets.walks, "poly", x, y, radius, (poly) => {
+      walk.plane(poly, .39);
+      const ring = poly[0];
+      for (let i = 0; i < ring.length; i += 2) {
+        const j = (i+2) % ring.length;
+        const a = ring[i]/10, b = ring[i+1]/10, c = ring[j]/10, d = ring[j+1]/10;
+        const len = Math.hypot(c-a,d-b);
+        if (len < .3 || Math.hypot((a+c)/2-x,(b+d)/2-y) > 275 + len/2) continue;
+        const u = .069*(b-d)/len, v = .069*(c-a)/len;
+        solid.quad([a-u,b-v,.354],[c-u,d-v,.354],[c+u,d+v,.354],[a+u,b+v,.354],bed);
+      }
+    });
+  } else surface(streets.walks, walk, 0.39);
+  const deck = (circuit || river) && paved && reidDeck(streets, x, y);
+  if (deck) reidFinish(deck, walk, solid);
   surface(streets.islands, walk, 0.4);
-  surface(streets.markings, solid, 0.025, new T.Color(0xeee9d9));
+  const stripe = new T.Color(0xeee9d9);
+  if (deck) nearby(streets.markings, "poly", x, y, radius, (poly) => {
+    for (const p of reidMarkings(poly)) solid.plane(p, .025, stripe);
+  });
+  else surface(streets.markings, solid, .025, stripe);
   const localCurbs = (group.userData.localCurbs = []);
   nearby(streets.curbs, "line", x, y, radius, (line) => {
-    curb(solid, line);
-    localCurbs.push(line);
+    for (const l of deck ? reidCurbs(line) : [line]) {
+      curb(solid, l);
+      localCurbs.push(l);
+    }
   });
 
   const segments = [];
@@ -318,12 +410,14 @@ export function drawGround(group, streets, water, x, y, mats) {
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
-    if (d2 < radius * radius)
-      heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220));
+    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1))
+      heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue));
   }
+  const fittings = study?.build(group, {grass, road, walk, solid});
   grass.mount(group, "Ground and verges");
   road.mount(group, "Roads, parking and driveways");
   walk.mount(group, "Sidewalks and footpaths");
   solid.mount(group, "Curbs, paint and water");
   hardware.mount(group, "Street lights", true);
+  return fittings;
 }

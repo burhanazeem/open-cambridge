@@ -21,8 +21,9 @@ function wetMaterial(source, target, size, pavement) {
     material.roughness = pavement ? 0.77 : 0.61;
     material.normalScale.setScalar(pavement ? 0.82 : 0.63);
   }
-  material.customProgramCacheKey = () => "wet-" + pavement;
-  material.onBeforeCompile = (shader) => {
+  material.customProgramCacheKey = () => "wet-" + pavement + "-" + source.customProgramCacheKey();
+  material.onBeforeCompile = (shader, renderer) => {
+    source.onBeforeCompile(shader, renderer);
     shader.uniforms.reflection = { value: target.texture };
     shader.uniforms.resolution = { value: size };
     shader.fragmentShader =
@@ -179,9 +180,10 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
   }
   for (const mesh of buildings.children) {
     if (mesh.name !== "Glazing" && !mesh.userData.pilotGlass) continue;
-    if (!mesh.geometry.attributes.paneLevel) addPaneLevels(mesh);
     // Panes with rooms behind them already light their own lamps.
-    if (!mesh.material.userData.reflective) replace(mesh, windowMaterial);
+    if (mesh.material.userData.reflective) continue;
+    if (!mesh.geometry.attributes.paneLevel) addPaneLevels(mesh);
+    replace(mesh, windowMaterial);
   }
   const heads = ground.userData.lampHeads;
   const height = { value: 1 };

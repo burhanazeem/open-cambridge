@@ -13,7 +13,8 @@ float ocHash(float n){ return fract(sin(n*12.9898+4.1414)*43758.5453); }
 // Four fixed choices per room, worked out once per window wherever possible.
 vec4 ocDice(float seed){ return vec4(ocHash(seed),ocHash(seed+1.7),ocHash(seed+3.1),ocHash(seed+5.3)); }
 `;
-export const roomGLSL = `
+// The building worker only needs geometry. Let esbuild omit this interpolated shader.
+export const roomGLSL = /* @__PURE__ */ (() => `
 ${diceGLSL}
 uniform float ocDay, ocGlow;
 float ocHash2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -192,7 +193,7 @@ vec3 ocGlass(vec3 inside, vec3 n, vec3 eye, vec3 sun, vec3 high, vec3 low){
   vec3 sky = streetSkyLite(ray,sun,high,low)*mix(.20,.92,smoothstep(-.02,.26,ray.y));
   return mix(inside,sky,.018+.42*F);
 }
-`;
+`)();
 
 // Rooms for a batched mesh of upright quads, four corners per pane in UV order. The window is
 // centred in a room somewhat wider than the glass, with a sill at ordinary height.

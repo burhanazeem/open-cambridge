@@ -1,0 +1,14 @@
+{
+  "6490": {
+    "name": "Old Cambridge Baptist Church",
+    "material": "stone",
+    "wall": "#8d8a84"
+  },
+  "8639": {
+    "name": "Longfellow House",
+    "material": "wood",
+    "wall": "#efd88b",
+    "trim": "#faf8ef",
+    "accent": "#22483a"
+  }
+}

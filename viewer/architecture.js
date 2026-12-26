@@ -60,7 +60,7 @@ const shadeGLSL = `
     float up = max(vHeight-.12,0.), a = 1./(1.+.18*up*up), b = 1./(1.+.27*up);
     foot -= vTurn.x*(.64*a*a+.20*b*b);
     // Below an eave: a tight dark line under the cornice, then a longer soft falloff.
-    float under = vWall.x>0. ? max(vWall.x-vHeight,0.) : 99.;
+    float under = vWall.x>0. && vHeight<=vWall.x ? vWall.x-vHeight : 99.;
     a = 1./(1.+.3*under*under); b = 1./(1.+.3*under);
     foot *= 1.-vTurn.x*(.42*a*a+.16*b*b);
     // Soffits, porch ceilings and the bottoms of bays see the street and hardly any sky.
@@ -82,6 +82,10 @@ const shadeGLSL = `
 // kind: "wall" for walls and trim, "facade" for textures with painted windows, "ground" for pavement.
 export function shadeArchitecture(material, kind = "wall") {
   const facade = kind === "facade";
+  // Terrain seating supplies the vertical translation per vertex or instance.
+  // A block on level ground has no offset. Trim has no eave by default.
+  if (kind !== "ground") material.userData.architecture = true;
+  material.defaultAttributeValues = { wallBase: [0], wallInfo: [0, 0] };
   material.customProgramCacheKey = () => "oc-architecture-" + kind;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, { ocOn: art.on, ocDepth: art.depth, ocSun: art.sun, ocCool: art.cool, ocWarm: art.warm });
@@ -90,6 +94,7 @@ export function shadeArchitecture(material, kind = "wall") {
     // wallInfo holds the eave height and a seed. Meshes without it read zero, meaning no eave.
     shader.vertexShader = `
       attribute vec2 wallInfo;
+      attribute float wallBase;
       uniform vec3 ocSun;
       varying vec3 vTurn${facade ? ", vRay" : ""};
       varying float vHeight;
@@ -101,7 +106,7 @@ export function shadeArchitecture(material, kind = "wall") {
         ocAt = instanceMatrix*ocAt;
       #endif
       ocAt = modelMatrix*ocAt;
-      vHeight = ocAt.y;
+      vHeight = ocAt.y - wallBase;
       ${facade ? "vRay = ocAt.xyz-cameraPosition;" : ""}
       vWall = wallInfo;
       vec3 ocFace = inverseTransformDirection(transformedNormal,viewMatrix);

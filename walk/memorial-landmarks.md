@@ -1,0 +1,27 @@
+# Memorial Drive architectural studies and sailing scene
+
+These are editable illustrations shared with the illustrated Walk view. The city footprint, height, property and model records remain intact. No photographs, institutional assets or third-party models are embedded in these studies. The [landmark module](../viewer/memorial-landmarks.mjs) draws its own architecture and window atlas. The [river module](../viewer/memorial-river.mjs) draws boats from a sequence of cross sections.
+
+## Registration
+
+All checks used the 23 December 2026 Open Cambridge snapshot. The file `walk/sites.dat` has SHA-256 `0d7957915d2499c7aba229daca7a923dbea5120fc9381e989e73fa59d1d04fc9`. The footprint layer revision is 28 October 2026. The [city model index](tiles/models.csv), [model notes](MESHES.md) and [all parcel overlaps](../data/building-parcel-overlaps.csv) retain the underlying credits and conflicts. Site coordinates below are local US survey feet east and north of (761000, 2963000) in EPSG 2249. The renderer reverses north for Three.js Z.
+
+* MIT buildings 1, 2, 3, 4 and 10 are rows 17066, 17068, 17067, 17172 and 17173, with IDs 668-1, 668-2, 668-3, 668-4 and 668-10 on parcel F_766725_2956445. The first four lack accepted meshes. The custom volumes approximate the outer walls and courts, using setbacks and lengths rounded from the rotated footprints. Their cornices and roof heights are estimates. Several rows share a 146.8-foot peak. The Great Dome alone reaches this height in the illustrated grouping.
+* The Building 10 roof anchor at (5420, −6613) and a rotation of atan(0.456) align the court with City model CAM_PX4ND-TBOZP-3FRN5, tile G-4, CyberCity 3D, 12 April 2018. Its section rises through roughly 82, 116, 125, 133, 141 and 149 feet above the catalog ground. The outline follows these samples with added trim and a simplified oculus. The ten columns form a shallow arc. Their spacing and the door, stair, hedge and lamp positions are estimates.
+* Walker Memorial is row 3970, ID 668-50 on the same parcel. The retained 14 April 2010 City mesh CAM_1S4OI-AO3V9-B9ULR gives the roof and front face. The portico, short inscription, steps, railings and doors project in front of the mesh. These proportions and the individual bays are illustrative. The recorded peak differs from the model.
+* Dunster House is row 5275, ID 513-1. It overlaps F_759880_2959580, F_760117_2959450 and F_759968_2959708. Tile E-3, model CAM_BCTCU-JPW4F-L0UI9, CyberCity 3D with Harvard Planning modifications, 14 April 2010, places the tower center near (−1047.1, −3383.1). The model peaks near 135 feet, while the footprint has 150.6 feet. The tower now uses the complete municipal roof mesh. The earlier synthetic clock stage has been removed. Shallow trim and clock faces are drawn directly on the registered drum, as described in the [building notes](memorial-buildings.md).
+
+## Visual references
+
+Reviewed 25 December 2026. Where the source gives a publication or upload date, the photograph may have been taken earlier.
+
+* MIT List Visual Arts Center, [Maclaurin Buildings](https://listart.mit.edu/art-artists/maclaurin-buildings-1913). The ten-column description and first Jake Belcher photograph, courtesy MIT Image Library, informed the portico, drum, glazed bays, stone bands and three doors. The construction years do not date the photo.
+* MIT News, [Building 2 restoration](https://news.mit.edu/2016/original-mit-building-main-group-restored-another-100-years-0519), published 19 May 2016, gallery credited to Jose-Luis Olivares/MIT. The NEWTON façade and courtyard photos show projecting pavilions, tall divided glazing, an upper window tier and the setback glass addition. The design repeats a simplified rhythm across the court. Keith N. Morgan's [SAH Archipedia entry](https://sah-archipedia.org/buildings/MA-01-MT1) locates Newton opposite Darwin.
+* MIT Sloan, [Walker Memorial exterior](https://mitsloan.mit.edu/sites/default/files/styles/gallery_image_desktop/public/2019-12/Walker%20Memorial%20Building.jpg.webp?h=4aaf3f79&itok=htIOGREr), photograph date unknown. The front stair, rails and colonnade informed the entry study.
+* Margaret Maloney, [Dunster House](https://commons.wikimedia.org/wiki/File:Dunster_House.jpg), original upload 19 December 2006. The red dial, pale belfry and warm red cap are visible in the courtyard view. Neither this image nor the 2010 mesh establishes present-day conditions after renovation.
+
+## River and testing
+
+[MIT Sailing's fleet description](https://sailing.mit.edu/info/boats.php) gives a 12½-foot reference length for Tech dinghies. [MIT's FJ notes](https://sailing.mit.edu/future/fj.php) describe colored hulls. Positions, rigging, the other boat sizes, pennants and the mix of moored and sailing boats are illustrative. The 34 boats are static, grouped by location for culling. Hull vertices are checked against the clipped Charles River polygons at a modeled waterline of −4.5 feet. This is scenery for a game.
+
+Run `node --test viewer/memorial-landmarks.test.mjs` from the project root. The checks cover row identity, duplicate shell avoidance, finite meshes, clock registration with the height cap, the Dome sightline and water clearance. For visual review, look toward grid bearing 335.49° near course station 3845 feet at eye height 6½ feet with a 27° vertical field of view. Near station 3450 feet, look across the river to see the colored sails.

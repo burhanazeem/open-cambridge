@@ -82,7 +82,7 @@ def nearest_grade(p, arcs, line):
                 gap = math.hypot(a + k * dx - p[0], b + k * dy - p[1])
                 if gap < best:
                     best, grade = gap, g
-    return grade
+    return grade if grade in GRADES else None
 
 
 def platform_steps(archive):
@@ -184,7 +184,7 @@ def build(feed, massgis, schedule_path):
             out = []
             for k, g in enumerate(grade):
                 if g != wanted or not control:
-                    out.append(None if g == wanted else 0.0)
+                    out.append(None if g is None or g == wanted else 0.0)
                     continue
                 d = cum[k]
                 before = [c for c in control if c[0] <= d]
@@ -206,6 +206,7 @@ def build(feed, massgis, schedule_path):
                     "at each vertex of the service shape in data/service-shapes.json. At a platform they come from the "
                     "net steps to the street times the assumed riser, with the assumed platform height above the rails. "
                     "Between platforms they are interpolated, and they fall to zero where the grade changes. "
+                    "Where grade is unknown, depth_ft and height_ft are both null. "
                     "They are not a survey, a datum, a tunnel profile or a structure height."),
         "assumptions": {"riser_in": RISER_IN, "platform_above_rail_ft": PLATFORM_ABOVE_RAIL_FT, "beyond_end_ft": BEYOND_FT,
                         "match_ft": MATCH_FT, "paths": "walkways and stairs only; escalators and elevators have no step count"},

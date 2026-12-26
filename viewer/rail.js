@@ -96,6 +96,26 @@ export function staleReport(vehicle, now = Date.now()) {
   return !vehicle.measured || now - vehicle.measured > LIVE_STALE_MS;
 }
 
+// On the 2D map a report can become stale between polls. Refresh labels and
+// markers at that boundary without fetching again or changing the last check time.
+export function mapFeed(state, receive, request) {
+  let expiry;
+  function refresh() {
+    clearTimeout(expiry);
+    const now = Date.now();
+    let next = Infinity;
+    for (const v of state.live)
+      if (!staleReport(v, now)) next = Math.min(next, v.measured + LIVE_STALE_MS + 1);
+    if (next - now <= LIVE_STALE_MS + 1) expiry = setTimeout(refresh, next - now);
+    state.onchange?.();
+  }
+  const feed = liveSession((vehicles, error) => {
+    receive(vehicles, error);
+    refresh();
+  }, request);
+  return { start: feed.start, stop() { clearTimeout(expiry); feed.stop(); } };
+}
+
 // Distance in feet from a point to the nearest of several lines.
 export function distanceToLines(p, lines) {
   let best = Infinity;
@@ -147,10 +167,20 @@ export function classForLabel(fleet, routeId, label) {
 }
 
 const time = ms => (ms ? new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "");
+// A successful fetch can still contain old vehicle measurements.
+export function reportTime(v) {
+  if (!v.measured) return "Report time unknown";
+  return time(v.measured) + (staleReport(v) ? " (over 2 minutes old)" : "");
+}
+export function liveCount(vehicles, singular, plural) {
+  const now = Date.now(), old = vehicles.filter(v => staleReport(v, now)).length;
+  const fresh = vehicles.length - old;
+  return fresh + " " + (fresh === 1 ? singular : plural) + " live" + (old ? " · " + old + " stale" : "");
+}
 // The card shown on hover or click: what the train is, where its position comes from, and sources.
 export function trainCard({ fleet, vehicle, routeName, where = "", car = null }) {
   const v = vehicle, lines = [], sources = ["https://www.mbta.com/developers/v3-api"];
-  lines.push([v.label && "Car " + v.label, v.status && v.status.toLowerCase().replaceAll("_", " "), time(v.measured)]
+  lines.push([v.label && "Car " + v.label, v.status && v.status.toLowerCase().replaceAll("_", " "), reportTime(v)]
     .filter(Boolean).join(" · "));
   const match = classForLabel(fleet, v.route, v.label);
   if (match) {
@@ -193,11 +223,10 @@ export async function railLayer() {
     return "";
   }
 
-  const feed = liveSession((vehicles, error) => {
+  const feed = mapFeed(state, (vehicles, error) => {
     state.live = vehicles.filter(v => distanceToLines(v.at, shapes.map(s => s.line)) <= LIVE_NEAR_FT);
     state.liveAt = Date.now();
     state.liveError = error;
-    state.onchange?.();
   });
 
   function setMode(mode) {
@@ -214,7 +243,7 @@ export async function railLayer() {
     if (state.mode === "live") {
       if (state.liveError) return "Live trains unavailable. Retrying.";
       if (!state.liveAt) return "Loading live trains…";
-      return state.live.length + " trains near Cambridge · updated " + time(state.liveAt);
+      return liveCount(state.live, "train", "trains") + " · checked " + time(state.liveAt);
     }
     const open = history.records.filter(r => openIn(r.periods, state.year));
     const lines = open.filter(r => r.kind === "line").length, stations = open.filter(r => r.kind === "station").length;
@@ -289,12 +318,17 @@ export async function railLayer() {
       const rec = found.rec, span = rec.periods.map(([o, c]) => o + "–" + (c ?? "today")).join(", ");
       return { text: nameIn(rec.names, state.year) + " · " + span, sources: rec.sources };
     }
-    const v = found.vehicle;
-    const card = trainCard({ fleet, vehicle: v, routeName: routes.find(r => r.id === v.route)?.name || v.route, where: whereAt(v) });
-    if (depth && card.lines.some(l => l.startsWith("Underground") || l.startsWith("Elevated"))) card.sources.push(depth.sources.massgis.url);
-    return { card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
+    return vehicleHit(found.vehicle.id);
   }
 
-  return { state, setMode, details, draw, hit, service, history, fleet,
+  function vehicleHit(id) {
+    const v = state.live.find(v => v.id === id);
+    if (!v) return null;
+    const card = trainCard({ fleet, vehicle: v, routeName: routes.find(r => r.id === v.route)?.name || v.route, where: whereAt(v) });
+    if (depth && card.lines.some(l => l.startsWith("Underground") || l.startsWith("Elevated"))) card.sources.push(depth.sources.massgis.url);
+    return { vehicleId: v.id, card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
+  }
+
+  return { state, setMode, details, draw, hit, vehicleHit, service, history, fleet,
     stop() { setMode("off"); } };
 }

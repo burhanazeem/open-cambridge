@@ -58,6 +58,23 @@ test("a long building outside its cell stays queryable from an adjoining block",
   assert.throws(() => nearby(index, p, -1));
 });
 
+test("a zero-radius query finds the owner of footprints without a solid", async () => {
+  const url = new URL("../examples/berkshire/index.json", import.meta.url);
+  const index = JSON.parse(await readFile(url));
+  for (const tile of index.tiles) {
+    const data = JSON.parse(await readFile(new URL(tile.json.file, url)));
+    const [east, , south] = tile.offset_m;
+    const outlines = data.buildings.filter(building => !building.mesh);
+    assert.equal(outlines.length, 2);
+    for (const building of outlines) {
+      for (const [x, z] of building.parts.flat(2)) {
+        assert.ok(nearby(index, [east + x, 0, south + z], 0).includes(tile),
+          "Unqueryable footprint vertex on row " + building.source_row);
+      }
+    }
+  }
+});
+
 const pair = {
   schema_version: 1,
   tiles: [0, 1].map(id => ({

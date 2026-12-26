@@ -31,6 +31,10 @@ test("room and architecture shaders hook into the pinned Three.js programs", () 
   }
   assert.ok(programs[0].fragmentShader.includes("ocRoom(vAt") && programs[2].fragmentShader.includes("ocRoom("));
   assert.ok(!programs[1].fragmentShader.includes("ocRoom("), "plain walls skip the room code");
+  for (const {vertexShader, fragmentShader} of programs.slice(1, 3)) {
+    assert.match(vertexShader, /vHeight = ocAt.y - wallBase/);
+    assert.match(fragmentShader, /vHeight<=vWall.x/);
+  }
   // Each kind compiles once and never borrows another kind's program.
   const keys = ["wall", "facade", "ground"].map((k) => shadeArchitecture(new T.MeshLambertMaterial(), k).customProgramCacheKey());
   assert.equal(new Set(keys).size, 3);
@@ -123,7 +127,7 @@ test("detail starts off, follows each light, and never edits the plain materials
   assert.equal(art.depth.value, 0.5);
   assert.ok(art.high.value.equals(lighting.windowSky.high.value) && art.low.value.equals(lighting.windowSky.low.value));
   lighting.set("day", false);
-  assert.equal(dome.renderOrder, -10, "the painted daylight dome still draws first");
+  assert.equal(dome.renderOrder, 10, "painted daylight also draws at far depth");
   const plainSky = { towardSun: { value: new T.Vector3(0, 1, 0) }, high: { value: new T.Color() }, low: { value: new T.Color() } };
   setMood("no such light", plainSky, true);
   assert.equal(art.lite.value, true);

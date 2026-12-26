@@ -1,0 +1,18 @@
+{
+  "checkedLocal": "2026-12-25",
+  "timeZone": "America/New_York",
+  "cityConstructionMap": "https://www.cambridgema.gov/departments/publicworks/cityprojects/map",
+  "webMapId": "7b0777f9f4fb4e009ed827a7530c386e",
+  "projectLayer": "https://gisserver.cambridgema.gov/arcgis/rest/services/DPWAGOLLayers/MapServer/0",
+  "projectQuery": "https://gisserver.cambridgema.gov/arcgis/rest/services/DPWAGOLLayers/MapServer/0/query?where=1%3D1&outFields=OBJECTID,Street_Name,StreetFrom,StreetTo,CurrentPlan,YearCompleted,YearProposed,ConstructionContract,Webpage&outSR=4326&returnGeometry=true&f=geojson",
+  "centerlinesFile": "TRANS_Centerlines.zip",
+  "centerlinesSHA256": "44eb32d86acdd4e601ea41b5b3c3e2c645a409be4a73d34b48cbed501a334182",
+  "centerlineLinks": "extent-links.json",
+  "centerlineLinkTypes": "extent-methods.json",
+  "projectCount": 1653,
+  "pageCount": 75,
+  "numberOfDocuments": 146,
+  "verified": "HTTP 200 application/pdf",
+  "method": "methods.md",
+  "additionalAssets": "safety.json"
+}
