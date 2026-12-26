@@ -1,0 +1,25 @@
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSans-Medium.ttf);font-weight:400 500;font-display:swap}
+@font-face{font-family:Instrument;src:url(../home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(../home/fonts/Unbounded-Bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#102750;--cream:#fff9ea;--blue:#003da5;--teal:#0b5d58;--orange:#d9660a;--gray:#a9b1bd;--line:#10275026;--muted:#4c5b76}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.5 Instrument,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{padding:16px 24px;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;gap:10px;align-items:center;color:var(--blue);font:700 17px Unbounded,Arial,sans-serif;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:36px 24px 70px}
+h1{font:700 clamp(30px,5vw,50px)/1.1 Unbounded,Arial,sans-serif;color:var(--blue);margin:0 0 16px;letter-spacing:-.03em}
+h2{font:700 clamp(21px,2.7vw,27px)/1.25 Unbounded,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:20px;margin:30px 0 4px}
+p,ul{max-width:760px;margin:0 0 14px}.lede{font-size:20px}
+section{padding-top:44px}
+a{color:var(--blue)}
+.note{font-size:14.5px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+figure{margin:14px 0 10px}figcaption b,figcaption span{display:block}figcaption span{font-size:14.5px;color:var(--muted)}
+svg{width:100%;height:auto;display:block;overflow:visible}svg text{font:500 14px Instrument,Arial,sans-serif;fill:var(--ink)}
+.key{font-size:14px;margin:8px 0 0;max-width:none}.key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin:0 5px 0 0;vertical-align:-2px}.key span{display:inline-block;margin-right:12px}
+.k1{background:var(--blue)}.k2{background:var(--orange)}.k3{background:var(--gray)}.key .dot{border-radius:50%;background:var(--orange);border:1.5px solid #fff}
+a:focus-visible{outline:3px solid #ff9600;outline-offset:2px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;margin:12px 0 18px;font-size:15.5px;width:100%}th,td{text-align:center;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}thead th{border-bottom:1.5px solid var(--ink);line-height:1.3}
+li{margin-bottom:9px}
+@media(max-width:800px){.pair{grid-template-columns:1fr}main{padding:26px 18px 50px}.lede{font-size:18px}}
