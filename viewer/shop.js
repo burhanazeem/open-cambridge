@@ -267,7 +267,7 @@ export function storefront(p, box, pane) {
 
   // awning: only when it can hang entirely above 7.5 ft
   const room = fy0 - 0.12 - LOW;
-  if (room >= 0.9) {
+  if (!p.fittedAwning && room >= 0.9) {
     const kindAw =
       era === "glass"
         ? "canopy"

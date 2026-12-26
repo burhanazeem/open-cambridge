@@ -8,6 +8,8 @@ const { parseArgs } = require("node:util");
 const { values: args } = parseArgs({
   options: {
     root: { type: "string" },
+    commercial: { type: "string" },
+    housing: { type: "string" },
     out: { type: "string" },
     check: { type: "boolean" },
     batch: { type: "string" },
@@ -185,6 +187,20 @@ function closeView(api, group, b, skip, mats, streets) {
     };
   const [w, s, e, n] = b.box;
   api.houses(group, [b], skip, mats, false, streets, (w + e) / 2, (s + n) / 2);
+  if (args.commercial) b.workAudit = group.userData.commercialDetails?.get(row);
+  const housing = group.userData.housingDetails?.get(row);
+  if (args.housing && housing) {
+    const count = test => sum(group.children.filter(test), m => m.count);
+    b.housingAudit = {
+      pitch: housing.pitch, attic: housing.attic, sash: housing.sash, frame: housing.frame,
+      trim: count(m => m.name === "Residential roof trim"),
+      profiles: count(m => m.userData.windowProfile),
+      shakes: group.children.some(m => m.material.name === "Painted cedar shakes"),
+      estimate: group.userData.heightAdjustments.get(row)?.housing ?
+        group.userData.heightAdjustments.get(row).peak : null,
+      ...housing.profile,
+    };
+  }
   let panes = 0,
     trim = 0,
     entries = 0,
@@ -194,7 +210,9 @@ function closeView(api, group, b, skip, mats, streets) {
     if (mesh.isInstancedMesh) {
       if (mesh.name === "Glazing") panes += mesh.count;
       else if (mesh.name === "Architectural trim") trim += mesh.count;
-      else throw Error("New relief category " + mesh.name);
+      else if (!mesh.userData.commercialWalls && !mesh.userData.commercialRoof &&
+          !["Residential roof trim", "Residential wall trim"].includes(mesh.name))
+        throw Error("New relief category " + mesh.name);
       mesh.dispose();
     } else if (mesh.name === "Illustrated entry") entries++;
     else body++;
@@ -202,12 +220,13 @@ function closeView(api, group, b, skip, mats, streets) {
   }
   group.clear();
   const { bays = 0, panes: shopPlanes = 0, doors = 0 } = b.shop || {};
-  assert.equal(panes, b.windows * 2 + shopPlanes, "Glazing count mismatch on row " + row);
+  const curtain = group.userData.commercialDetails?.get(row)?.walls?.panes ?? 0;
+  assert.equal(panes, b.windows * 2 + shopPlanes + curtain, "Glazing count mismatch on row " + row);
   assert(
     !bays || (!entries && doors === 1 && bays <= 4 && shopPlanes >= 2 * bays && shopPlanes <= 6 * bays),
   );
   assert.equal(entries, num(b.auditEntry), "Entry emission mismatch on row " + row);
-  assert(!panes || b.detailed);
+  assert(panes === curtain || b.detailed);
   const label = bays
     ? "shop"
     : panes
@@ -386,6 +405,19 @@ async function build() {
     if (b[2] !== "BLDG" && !pilots.has(b[0])) continue;
     const close = closeView(api, group, b, pilots, mats, streets);
     records.push(describe(api, b, P, pilots, names, close));
+  }
+  if (args.commercial) {
+    const report = B.filter(b => b.business).map(b => ({
+      row:b[4], id:b[0], pilot:pilots.has(b[0]), audit:b.workAudit ?? null,
+    }));
+    fs.writeFileSync(args.commercial, JSON.stringify(report) + "\n");
+  }
+  if (args.housing) {
+    const report = B.filter(b => b.housingShare > 0).map(b => ({
+      row:b[4], id:b[0], share:b.housingShare, eligible:b.housing,
+      pilot:pilots.has(b[0]), audit:b.housingAudit ?? null,
+    }));
+    fs.writeFileSync(args.housing, JSON.stringify(report) + "\n");
   }
   records.sort(sortAddress);
   assert.equal(new Set(records.map((r) => r.building_row)).size, records.length);

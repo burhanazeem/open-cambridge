@@ -1,4 +1,7 @@
 // Shared scene preparation for a parcel walk and the intersection study.
+import { sharedSite, businessFor } from "./commercial.mjs";
+import { housingShare } from "./residential.mjs";
+
 export async function dataFile(url) {
   const res = await fetch(url);
   if (!res.ok) throw Error("Missing " + url);
@@ -43,6 +46,12 @@ export async function readCity() {
     b.residential = p?.[7] === "Residential" && p.main === b && b[5][0][1] >= 85;
     b.address = p?.[0];
     b.use = p?.[7];
+    b.sharedSite = sharedSite(b, p);
+    b.business = businessFor(b, p);
+    // Keep the strict entrance match above. Wing and mixed-use facades
+    // can receive exterior finishes without assigning a dwelling or door.
+    b.housingShare = housingShare(b, P);
+    b.housing = b.housingShare > 50 && !b.sharedSite && !b[9];
     b.entryFeatures = porches[b[4]];
   }
   for (const r of streets.paths) r.box = bounds([[r[1]]]);
