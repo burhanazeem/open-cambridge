@@ -1,0 +1,341 @@
+[
+  {
+    "kind": "telecom",
+    "label": "Cambridge Street · telephone duct · circa 1920",
+    "note": "Historic utility atlas. Yellow line individually labeled N.E.T. on the drawing. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-030.jpg",
+    "sheet": "HUA-030",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        3758.85,
+        -1635.2
+      ],
+      [
+        3909.24,
+        -1660.37
+      ],
+      [
+        4047.89,
+        -1683.89
+      ],
+      [
+        4267.42,
+        -1722.2
+      ],
+      [
+        4301.12,
+        -1728.02
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-030.jpg",
+    "sheet": "HUA-030",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        3774.23,
+        -1644.89
+      ],
+      [
+        4028.74,
+        -1688.27
+      ],
+      [
+        4263.31,
+        -1729.86
+      ],
+      [
+        4299.71,
+        -1736.15
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Cambridge Street · telephone duct · circa 1920",
+    "note": "Historic utility atlas. Yellow line individually labeled N.E.T. on the drawing. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-030.jpg",
+    "sheet": "HUA-030",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        4301.71,
+        -1727.44
+      ],
+      [
+        4510.22,
+        -1763.39
+      ],
+      [
+        4726.92,
+        -1799.58
+      ],
+      [
+        4780.84,
+        -1808.53
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-030.jpg",
+    "sheet": "HUA-030",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        4300.21,
+        -1736.27
+      ],
+      [
+        4509.67,
+        -1771.2
+      ],
+      [
+        4724.92,
+        -1804.43
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-032.jpg",
+    "sheet": "HUA-032",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        -377.46,
+        -964.86
+      ],
+      [
+        -195.99,
+        -996.09
+      ],
+      [
+        -58.41,
+        -1019.53
+      ],
+      [
+        187.38,
+        -1061.91
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-032.jpg",
+    "sheet": "HUA-032",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        198.58,
+        -1062.64
+      ],
+      [
+        246.92,
+        -1071.01
+      ],
+      [
+        528.76,
+        -1120.61
+      ],
+      [
+        787.12,
+        -1166.54
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Cambridge Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-032.jpg",
+    "sheet": "HUA-032",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        790.41,
+        -1164.64
+      ],
+      [
+        859.45,
+        -1174.5
+      ],
+      [
+        1116.02,
+        -1216.88
+      ],
+      [
+        1392.99,
+        -1265.11
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Irving Street · telephone crossing · circa 1920",
+    "note": "Historic utility atlas. Yellow line individually labeled N.E.T. on the drawing. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-032.jpg",
+    "sheet": "HUA-032",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        252.64,
+        -996.92
+      ],
+      [
+        235.42,
+        -1078.11
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Kirkland Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-124.jpg",
+    "sheet": "HUA-124",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        -391.88,
+        -445.67
+      ],
+      [
+        -172.18,
+        -382.61
+      ],
+      [
+        114.33,
+        -300.05
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Kirkland Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-125.jpg",
+    "sheet": "HUA-125",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        124.76,
+        -296.17
+      ],
+      [
+        141.92,
+        -291.09
+      ],
+      [
+        368.82,
+        -225.8
+      ],
+      [
+        666.45,
+        -140.38
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Irving Street · telephone crossing · circa 1920",
+    "note": "Historic utility atlas. Yellow line individually labeled N.E.T. on the drawing. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-125.jpg",
+    "sheet": "HUA-125",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        360.02,
+        -141.67
+      ],
+      [
+        373.33,
+        -203.34
+      ],
+      [
+        383.63,
+        -241.88
+      ],
+      [
+        383.06,
+        -249.77
+      ],
+      [
+        379.33,
+        -286.25
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Kirkland Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-125.jpg",
+    "sheet": "HUA-125",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        702.86,
+        -127.66
+      ],
+      [
+        1028.47,
+        -32.13
+      ],
+      [
+        1129.39,
+        -2.13
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Kirkland Street · gas main · circa 1920",
+    "note": "Historic utility atlas. Green line identified in the gas legend. Approximate placement from street intersections. No present alignment, status, provider or depth inferred.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/HUA-125.jpg",
+    "sheet": "HUA-125",
+    "date": "circa 1920",
+    "status": "historical",
+    "points": [
+      [
+        1133.95,
+        -0.32
+      ],
+      [
+        1248.13,
+        33.92
+      ],
+      [
+        1243.37,
+        49.78
+      ],
+      [
+        1251.5,
+        52.22
+      ]
+    ]
+  }
+]

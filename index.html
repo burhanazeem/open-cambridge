@@ -97,22 +97,23 @@
 </div>
 <div class="projects wrap">
 <section id="trains" class="contribution" aria-labelledby="rail-title">
-<video controls playsinline preload="none" width="800" height="800" poster="home/trains.jpg?v=20s" src="home/trains.mp4?v=20s" aria-label="20-second silent video of the Green and Red Lines, train models, Central’s depth, subway history, and corrections to Plympton Street traffic and the tree count"></video>
+<video controls playsinline preload="none" width="800" height="800" poster="home/trains.jpg?v=20s" src="home/trains.mp4?v=20s" aria-describedby="plympton-update" aria-label="20-second silent video of the Green and Red Lines, train models, Central’s depth, subway history, and corrections to Plympton Street traffic and the tree count"></video>
 <div>
 <p class="byline">Built by <a href="https://github.com/burhanazeem/open-cambridge/pull/46">Saketh Sundar</a> of <a href="https://railwayback.com/">Railwayback</a></p>
 <h2 id="rail-title">Where’s the T right now?</h2>
 <p>Follow a Green Line train into Lechmere or look under Mass Ave for the Red Line. Then turn the clock back to 1912, when the subway first reached Harvard Square.</p>
 <div class="links"><a class="go" href="baseline.html#x=800&amp;y=-260&amp;w=26400&amp;rail=live">See live trains →</a><a href="walk.html?trains=1&amp;xray=1#street=central">X-ray Central Square</a><a href="baseline.html#x=3300&amp;y=-3350&amp;w=16100&amp;rail=history&amp;ry=1912">Explore rail history</a></div>
 <p class="limits">Live views check the MBTA every 15 seconds. The clip replays recorded positions. Car placement and tunnel depth are estimates.</p>
-<p class="limits">Also in the video, <a href="https://github.com/burhanazeem/open-cambridge/pull/44">Hersh Gupta</a> corrected the description of Plympton Street traffic and our street tree count.</p>
+<p class="limits" id="plympton-update">The clip ends with <a href="https://github.com/burhanazeem/open-cambridge/pull/44">Hersh Gupta’s corrections</a>. The <a href="#harvard-square">revised model</a> now puts northbound Plympton Street at 265 vehicles in the morning peak hour and 270 in the evening, both below the estimated limit of 600.</p>
 </div>
 </section>
 <section id="harvard-square" class="contribution" aria-labelledby="square-title">
-<video controls playsinline preload="none" width="800" height="800" poster="home/harvard.jpg" src="home/harvard.mp4" aria-label="Silent tour of a proposed car-free center, with projected traffic on Mason Street and at the Garden Street turnaround"></video>
+<video controls playsinline preload="none" width="800" height="800" poster="home/harvard.jpg" src="home/harvard.mp4" aria-describedby="traffic-update" aria-label="Silent tour of a proposed car-free center, with projected traffic on Mason Street and at the Garden Street turnaround"></video>
 <div>
 <p class="byline">Modeled by <a href="https://github.com/burhanazeem/open-cambridge/pull/42">sacohen11</a></p>
 <h2 id="square-title">A car-free Harvard Square?</h2>
 <p>If the center closed to cars and southbound buses used the tunnel, where would traffic go?</p>
+<p class="limits" id="traffic-update">The video shows the original estimates. The comparison below uses the <a href="https://github.com/burhanazeem/open-cambridge/pull/77">December 25 revision</a> with updated counts.</p>
 <div id="flows" hidden>
 <label for="road">Choose a street</label>
 <select id="road"></select>

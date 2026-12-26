@@ -25,7 +25,7 @@ Buildings, storefronts and street geometry come first. Historic Harvard, the T, 
 
 ## Explore the data
 
-The [street atlas](grid/) divides Cambridge into 256 m cells. Search a street, inspect the records in its cell and open Walk at street level, in X-ray or below ground. Open [Broadway’s underground routes](grid/#4,4~routes) to inspect historical electric, gas and telecom drawings. The [coverage and methods](grid/README.md) describe where the City has mapped pipes, where it has only indexed plans and how depth estimates work.
+The [street atlas](grid/) divides Cambridge into 256 m cells. Search a street, inspect the records in its cell and open Walk at street level, in X-ray or below ground. Open [Broadway’s underground routes](grid/#4,4~routes) to inspect historical electric, gas and telecom drawings. Try [overhead wires on Grozier Road](grid/#-10,-1~wires) or [Verizon conduit on Vassar Street](grid/#4,8~routes~ducts). The [coverage and methods](grid/README.md) describe where the City has mapped pipes, where it has only indexed plans and how depth estimates work.
 
 This independent volunteer project uses a December 23, 2026 snapshot with 12,920 parcel polygons and 18,234 footprint features. Individual layers have different [source dates](BASELINE.md). An older model can show a building that has since changed.
 

@@ -1,10 +1,11 @@
 # Cambridge street atlas
 
-Select a square on the [map](index.html) or search a street. Outside Routes, Previous and Next traverse all 347 cells, west to east within each row, starting in the north. Choose a street in the cell before opening Walk to change the entry point. The City button fits the whole map.
+Select a square on the [map](index.html) or search a street. Outside Routes and Wires, Previous and Next traverse all 347 cells, west to east within each row, starting in the north. Choose a street in the cell before opening Walk to change the entry point. The City button fits the whole map.
 
 - **Utilities** shows water, storm, sanitary and combined systems. Click a line or point to open its source. Retired features start hidden.
 - **Streets** shows GIS outlines, pavement markings, accessibility, lighting, signs, trees and other fixtures. Zoom in to resolve the detail. A tree with an overhead wire attribute is evidence at a point only.
-- **Routes** opens [traces from public plans](index.html#4,4~routes). The arrows jump between 153 mapped cells. Choose **3D routes** or **Below routes** and tap a line for the source drawing. **All** adds water, sewers and drainage. Dashed runs are proposed. Turn off **Include inferred burial** to hide records where a distinct overhead layer suggests burial. See the [drawing methods](../layers/plan_routes/), [cell ledger](route-coverage.csv) and [CAD screening ledger](route-cad.csv).
+- **Routes** opens [traces from public plans](index.html#4,4~routes). The arrows jump between 211 mapped cells. Choose **3D routes** or **Below routes** and tap a line for the source drawing. **All** adds water, sewers and drainage. Dashed runs are proposed. Turn off **Include inferred burial** to hide records where burial was inferred. Choose [Conduits](index.html#4,8~routes~ducts) for identified duct runs. **Archive** isolates circa 1920 maps and 2013 bridge crossings with unknown elevations. See the [drawing methods](../layers/plan_routes/), [cell ledger](route-coverage.csv) and [CAD screening ledger](route-cad.csv).
+- **Wires** opens [overhead surveys](index.html#-10,-1~wires). Choose **Walk 3D · Overhead wires**. The arrows visit 82 cells with documented spans. A further 148 cells have pole records only. Select a pole or wire in Street layers for the survey link. The Display menu controls the citywide layer during a normal illustrated walk.
 - **Drawings** filters the City's [GeoIndex](https://gisserver.cambridgema.gov/arcgis/rest/services/AxisGIS/DPW/MapServer/31) by electric, communications, historic gas and water or sewer references. Codes and filenames belong to street segments. Check the source record if a municipal document link is unavailable.
 - **Projects** links [DPW project segments](https://gisserver.cambridgema.gov/arcgis/rest/services/DPWAGOLLayers/MapServer/0) and nearby traffic plans. The library has 75 pages and 146 distinct PDF URLs. [Sheet limits and matching methods](../layers/grid-references/methods.md) distinguish intersection, partial-block and corridor references. Availability checks do not establish construction.
 - **Walk 3D, X-ray and Below** enter the street scene. Drag to look, use WASD to move and click a feature to inspect it. Set street opacity and camera depth independently. Open Display → Street layers from a normal city street. The [River and Pleasant design](../examples/river-pleasant/) remains a separate local study.
@@ -32,7 +33,14 @@ The [cell ledger](coverage.csv) contains display categories, drawing reference c
 
 The three original compressed data files contain 333,051 source records, each stored once. A cell references each intersecting record once. Adding cell totals will double-count lines and outlines crossing the grid. A point on an internal grid edge is assigned to one cell. The terrain layers and alternative catch basin inventory are audited only. The DPW inventory supplies catch basins for display. Walk retains its own base geometry, tree and lamp rendering. The map carries additional detail including meter spaces, alternative statuses and stormwater practices.
 
-The separate `routes.json.gz` file adds 2,332 traces from 50 CAD drawings and five PDF pages, including three proposals. It uses horizontal plan geometry and illustrative depth. Telecom includes cable and telephone lines without confirmed providers. Other streets may have only index references.
+The separate `routes.json.gz` file contains 3,820 plan traces from 77 distinct CAD members and 12 PDF pages. Five proposals are dashed. Telecom includes other named and unassigned carriers. Another 16 traces are in Archive only. The `overhead.json.gz` pack contains 1,689 GIS poles and 353 additional CAD pole symbols with 420 documented spans. One illustrative cable per span represents the survey line. Heights, sag, pole hardware and cable counts are unverified.
+
+### Review a cell
+
+- [The 194 original gaps](gap-review.csv) shows street names, candidate files, checks, newly added traces, archive records and overhead coverage. A zero is a limit of the evidence.
+- [Record sources](trace-sources.csv) lists all plan and archive traces, wires and additional survey poles by ID. [Wire coverage](wire-coverage.csv) includes the [City pole inventory](https://www.cambridgema.gov/gis/gisdatadictionary/infra/infra_utilitypoles).
+- [Drawing links](drawing-review.csv) distinguishes catalogue entries, ZIP listings, PDF text checks and individual sheet reviews. [Commission leads](hearing-leads.csv) are street references from petitions. None were used as route geometry.
+- [Rebuild the additional layers](../layers/plan_routes/README.md) or inspect the [source matching and assumptions](../layers/plan_routes/wires.md).
 
 ## Accuracy and limits
 

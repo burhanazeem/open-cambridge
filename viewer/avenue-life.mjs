@@ -200,10 +200,5 @@ export function avenueLife(group, streets, x, y, mats, mobile = false) {
     }
   }
   snapshot(group, figures, mobile);
-  if (y > 4350)
-    poleSpans(
-      group,
-      nearby.filter(([k, a]) => k === "pole" && a < -29000),
-    );
   station(group, x, y, mobile);
 }
