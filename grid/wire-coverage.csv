@@ -1,0 +1,348 @@
+cell,entryStreet,pole,surveyPole,wire,sources
+"-7,-11",Matignon Rd,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-13,-10",,0,0,0,
+"-12,-10",,0,0,0,
+"-9,-10",,0,0,0,
+"-8,-10",Columbus Ave,4,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CAM400asbuilt2010.zip
+"-7,-10",Murray Hill Rd,9,7,6,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH7_MurrayHill.zip
+"-6,-10",Churchill Ave,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-14,-9",,0,0,0,
+"-13,-9",,0,0,0,
+"-12,-9",Off street,9,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-11,-9",,0,0,0,
+"-10,-9",,0,0,0,
+"-9,-9",Kassul Pk,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-8,-9",Whittemore Ave,5,0,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CAM400asbuilt2010.zip
+"-7,-9",Westley Ave,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-9",Gold Star Rd,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,-9",Cameron Ave,11,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-15,-8",,0,0,0,
+"-14,-8",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-13,-8",,0,0,0,
+"-12,-8",,0,0,0,
+"-11,-8",,0,0,0,
+"-10,-8",,0,0,0,
+"-9,-8",,0,0,0,
+"-8,-8",Theriault Ct,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,-8",Westley Ave,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-8",Dudley St,26,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,-8",Locke St,39,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,-8",,0,0,0,
+"-15,-7",Blanchard Rd,3,5,9,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH6-SurveyBase.zip
+"-14,-7",South Normandy Ave,2,17,21,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH6-SurveyBase.zip
+"-13,-7",Loomis St,8,1,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH6-SurveyBase.zip
+"-12,-7",Mooney St,11,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-11,-7",,0,0,0,
+"-10,-7",Steel Pl,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-9,-7",Rindge Ave,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-8,-7",Rindge Ave,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,-7",Sherman St,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-7",Drummond Pl,11,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,-7",Kimball Ln,17,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,-7",Chester St,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,-7",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-15,-6",Blanchard Rd,0,1,2,https://www.cambridgema.gov/TheWorks/documents/CMH6-SurveyBase.zip
+"-14,-6",Griswold St,3,12,16,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH6-SurveyBase.zip
+"-13,-6",Spinelli Pl,11,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-12,-6",Smith Pl,13,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-11,-6",Fawcett St,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-10,-6",Steel Pl,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-9,-6",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-8,-6",,0,0,0,
+"-7,-6",Pemberton St,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-6",Wilson Ave,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,-6",Fairfield St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,-6",Milton St,14,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,-6",Hadley St,9,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-2,-6",,0,0,0,
+"-15,-5",,0,0,0,
+"-14,-5",,0,0,0,
+"-13,-5",,0,0,0,
+"-12,-5",Smith Pl,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-11,-5",,0,0,0,
+"-10,-5",Wheeler St,9,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-9,-5",New St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-8,-5",,0,0,0,
+"-7,-5",Sherman St,9,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Danehy_Survey20220825.zip
+"-6,-5",Blair Pl,11,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,-5",Cogswell Ave,13,1,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"-4,-5",Mead St,6,7,7,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"-3,-5",Massachusetts Ave,18,0,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PrentissStMass4B.zip
+"-2,-5",Off street,2,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PrentissStMass4B.zip
+"-16,-4",,0,0,0,
+"-15,-4",Off street,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-14,-4",,0,0,0,
+"-13,-4",,0,0,0,
+"-12,-4",,0,0,0,
+"-11,-4",,0,0,0,
+"-10,-4",Off street,2,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Danehy_Survey20220825.zip
+"-9,-4",Bay State Rd,13,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-8,-4",Garden St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,-4",Sherman St,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-4",Sherman St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,-4",Raymond St,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,-4",Vincent St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,-4",Mt Vernon St,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-2,-4",Roseland St,9,4,5,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Contract10Roseland_Prentiss2007.zip
+"-1,-4",,0,0,0,
+"-16,-3",,0,0,0,
+"-15,-3",,0,0,0,
+"-14,-3",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-13,-3",,0,0,0,
+"-12,-3",,0,0,0,
+"-11,-3",,0,0,0,
+"-10,-3",,0,0,0,
+"-9,-3",Vassal Ln,2,4,5,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,-3",Chilton St,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,-3",Fayerweather St,10,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-3",Sherman St,3,14,14,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"-5,-3",Newell Ter,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,-3",Hillside Pl,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,-3",Lancaster St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-2,-3",Forest St,13,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-1,-3",Prentiss St,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-15,-2",,0,0,0,
+"-14,-2",Off street,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-13,-2",Off street,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-12,-2",,0,0,0,
+"-11,-2",,0,0,0,
+"-10,-2",Poplar Rd,6,8,10,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-9,-2",Worthington St,8,17,24,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,-2",Granville Rd,11,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,-2",Donnell St,17,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-2",Garden St,21,1,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"-5,-2",Garden St,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,-2",Raymond St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,-2",Hudson St,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-2,-2",Thomas Pk,30,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-1,-2",Wendell St,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,-2",Wendell St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"1,-2",,0,0,0,
+"-14,-1",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-13,-1",Off street,4,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-12,-1",,0,0,0,
+"-11,-1",Huron Ave,4,1,4,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-10,-1",Grozier Rd,21,13,30,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip | https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-9,-1",Lakeview Ave,15,13,20,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,-1",Reservoir St,11,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,-1",Dunstable Rd,12,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,-1",Buckingham St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,-1",Parker St,18,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,-1",Walker St,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,-1",Langdon St,18,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-2,-1",Mellen St,21,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-1,-1",Hammond St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,-1",Hammond St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"1,-1",Scott St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-14,0",Corcoran Ln,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-13,0",Cushing St,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-12,0",Fountain Ter,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-11,0",Huron Ave,17,2,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Huron.zip
+"-10,0",Larch Rd,2,11,10,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-9,0",Lexington Ave,0,17,19,https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,0",Reservoir St,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,0",Appleton St,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,0",Riedesel Ave,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,0",Craigie St,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,0",Hastings Ave,24,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,0",Waterhouse St,39,0,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PrentissStMass4B.zip
+"-2,0",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-1,0",,0,0,0,
+"0,0",Kirkland Pl,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"1,0",Magnolia Ave,6,2,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/MyrtleMagnoliaSurveyBase2005.zip
+"2,0",Myrtle Ave,1,1,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/MyrtleMagnoliaSurveyBase2005.zip
+"-14,1",Belmont St,3,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/BelmontStSurveyBase2017.zip
+"-13,1",Belmont St,12,0,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/BelmontStSurveyBase2017.zip
+"-12,1",Homer Ave,15,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-11,1",Aberdeen Ave,35,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-10,1",Mt Auburn St,17,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-9,1",Lexington Ave,15,3,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/HuronA-SurveyBase2014.zip
+"-8,1",Fresh Pond Pkwy,23,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,1",Lowell St,14,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-6,1",Camden Pl,18,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,1",Willard Street Ct,10,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,1",Phillips Pl,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,1",Off street,17,0,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip
+"-2,1",Cambridge St,20,0,6,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/MassAve4_ExCond_C_D_202208.zip
+"-1,1",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,1",Ashton Pl,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"1,1",Hovey Ave,10,2,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/MyrtleMagnoliaSurveyBase2005.zip
+"2,1",Magnolia Ave,2,0,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/MyrtleMagnoliaSurveyBase2005.zip
+"3,1",,0,0,0,
+"-12,2",Off street,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-10,2",,0,0,0,
+"-9,2",Coolidge Hill Rd,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-8,2",Coolidge Hill Rd,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,2",,0,0,0,
+"-6,2",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-5,2",Hawthorn St,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-4,2",Revere St,21,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-3,2",Winthrop St,24,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-2,2",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-1,2",Plympton St,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,2",,0,0,0,
+"1,2",Ellsworth Ave,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"2,2",Dana St,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"3,2",Maple Ave,9,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"4,2",Amory St,6,1,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"5,2",Elm St,12,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Elm.zip
+"6,2",Elm St,8,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Con24_202209_Elm.zip
+"7,2",Marion St,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"8,2",Macarelli Way,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"9,2",Gore St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"10,2",Stevens Ct,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"11,2",Water St,5,0,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"12,2",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"13,2",,0,0,0,
+"14,2",,0,0,0,
+"-9,3",,0,0,0,
+"-8,3",,0,0,0,
+"-7,3",,0,0,0,
+"-6,3",,0,0,0,
+"-5,3",,0,0,0,
+"-4,3",,0,0,0,
+"-3,3",,0,0,0,
+"-2,3",Dunster St,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-1,3",Banks St,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,3",Ellery St,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"1,3",Goodman Rd,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"2,3",Maple Ave,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"3,3",King Pl,6,5,7,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"4,3",St Mary Rd,12,4,7,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont23BStMary.zip
+"5,3",Tremont St,13,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"6,3",Willow St,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"7,3",Berkshire St,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"8,3",Otis St,7,12,16,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"9,3",Thorndike St,13,8,11,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"10,3",Thorndike St,8,2,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"11,3",Gore St,48,0,7,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/GoreStSurveyBase2018.zip | https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"12,3",Cambridge St,32,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/NorthPoint_SurveyBase2019.zip
+"13,3",,0,0,0,
+"14,3",,0,0,0,
+"15,3",,0,0,0,
+"-10,4",,0,0,0,
+"-9,4",Coolidge Ave,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-8,4",,0,0,0,
+"-7,4",,0,0,0,
+"-6,4",,0,0,0,
+"-4,4",,0,0,0,
+"-3,4",,0,0,0,
+"-2,4",,0,0,0,
+"-1,4",Grant St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,4",Bay St,6,7,7,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH7_BaySt.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"1,4",Green St,9,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"2,4",Clinton St,9,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"3,4",Amory St,9,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"4,4",Essex St,8,0,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip
+"5,4",Columbia St,8,2,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/BroadwayProspectToPortlandSurveyBase2012.zip
+"6,4",Webster Ave,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"7,4",York Pl,8,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"8,4",Charles St,2,6,7,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"9,4",Sixth St,7,1,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont23BSixth.zip
+"10,4",Thorndike St,8,5,6,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"11,4",Spring St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"12,4",Off street,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"13,4",Off street,14,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"14,4",,0,0,0,
+"15,4",,0,0,0,
+"-10,5",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-9,5",,0,0,0,
+"-8,5",Greenough Blvd,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"-7,5",,0,0,0,
+"-2,5",,0,0,0,
+"-1,5",Walker Ct,4,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,5",Hayes St,3,12,16,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"1,5",Kinnaird St,3,9,12,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"2,5",Green St,5,2,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"3,5",Essex St,2,6,5,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip
+"4,5",Washington St,4,8,9,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip
+"5,5",Pine St,3,9,9,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip
+"6,5",Clark St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"7,5",,0,0,0,
+"8,5",,0,0,0,
+"9,5",,0,0,0,
+"10,5",Bent St,11,3,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/BinneyStreetSurveyBase2010.zip
+"11,5",Bent St,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"12,5",,0,0,0,
+"13,5",,0,0,0,
+"-10,6",,0,0,0,
+"-9,6",,0,0,0,
+"-8,6",,0,0,0,
+"-2,6",,0,0,0,
+"-1,6",Ballord Pl,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,6",Montague St,7,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"1,6",Kinnaird St,2,4,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"2,6",Auburn St,5,1,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"3,6",Pearl St,4,4,4,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"4,6",Pine St,5,3,5,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip
+"5,6",Washington St,4,14,18,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/ThePort_HvdStAsbuilt1.zip
+"6,6",Washington St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"7,6",,0,0,0,
+"8,6",,0,0,0,
+"9,6",Third St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"10,6",,0,0,0,
+"11,6",,0,0,0,
+"12,6",,0,0,0,
+"13,6",,0,0,0,
+"-2,7",,0,0,0,
+"-1,7",Blackstone St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,7",Fairmont St,4,3,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"1,7",Off street,4,1,1,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/Ch90Cont17-AmorySt.zip
+"2,7",Pearl St,3,10,10,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"3,7",Pacific St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"4,7",State St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"5,7",Osborn St,0,2,2,https://www.cambridgema.gov/TheWorks/documents/9675.zip
+"6,7",Portland St,0,8,8,https://www.cambridgema.gov/TheWorks/documents/9675.zip
+"7,7",,0,0,0,
+"8,7",Carleton St,6,0,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip
+"9,7",Wadsworth St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"10,7",,0,0,0,
+"11,7",,0,0,0,
+"12,7",,0,0,0,
+"-1,8",Pleasant St,3,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,8",Pleasant St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"1,8",Pearl St,7,8,10,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"2,8",Hamilton St,10,7,9,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH7_Hamilton.zip | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"3,8",Sidney St,5,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"4,8",Albany St,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"5,8",Albany St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"6,8",,0,0,0,
+"7,8",,0,0,0,
+"8,8",Amherst St,1,0,2,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/KendallSoMa_SurveyBase2016.zip
+"9,8",,0,0,0,
+"10,8",,0,0,0,
+"11,8",,0,0,0,
+"12,8",,0,0,0,
+"-2,9",,0,0,0,
+"-1,9",Riverside Rd,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,9",Pearl St,2,5,6,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"1,9",Pearl St,5,3,3,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/PearlStreetSurveyBase2015.zip
+"2,9",Hamilton St,7,2,4,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/CMH7_Hamilton.zip
+"3,9",Erie St,6,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"4,9",,0,0,0,
+"5,9",,0,0,0,
+"6,9",,0,0,0,
+"7,9",,0,0,0,
+"8,9",,0,0,0,
+"9,9",,0,0,0,
+"10,9",,0,0,0,
+"11,9",,0,0,0,
+"-2,10",,0,0,0,
+"-1,10",Off street,1,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"0,10",,0,0,0,
+"1,10",Henry St,2,0,0,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles
+"2,10",Vassar St,9,4,4,https://www.cambridgema.gov/GIS/gisdatadictionary/Infra/INFRA_UtilityPoles | https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006.zip
+"3,10",Vassar St,0,6,5,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006.zip
+"4,10",,0,0,0,
+"5,10",,0,0,0,
+"6,10",,0,0,0,
+"7,10",,0,0,0,
+"8,10",,0,0,0,
+"9,10",,0,0,0,
+"-1,11",,0,0,0,
+"0,11",,0,0,0,
+"1,11",,0,0,0,
+"2,11",Amesbury St,0,2,1,https://www.cambridgema.gov/TheWorks/documents/AAP_SurveyBase2006.zip
+"3,11",,0,0,0,
+"4,11",,0,0,0,
+"5,11",,0,0,0,

@@ -30,8 +30,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 355px;height:calc(100dvh -
 canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
 #views,.zoom,#legend,#guide,#scale{position:absolute}
 #views,.zoom,#legend{background:#0a202df0;border:1px solid #84b6c54d;padding:4px;border-radius:11px;box-shadow:0 2px 12px #00131e40}
-#views{left:18px;top:18px;gap:1px}
-#views button{font-size:13px}
+#views{left:18px;top:18px;gap:1px;max-width:calc(100% - 98px)}
+#views button{font-size:13px;padding-inline:10px}
 .map button:hover{background:#345767}
 #views button[aria-pressed=true]{color:#152c32;background:#f6f4e8}
 .zoom{display:grid;right:18px;top:18px}
@@ -59,11 +59,19 @@ aside{display:flex;flex-direction:column;min-height:0}
 #walk.routeWalk a{grid-column:span 2;font-size:12px;padding:6px 2px}
 #walk.routeWalk a:nth-child(-n+2){grid-column:span 3;padding:9px 2px;font-size:13px;color:white;background:var(--teal)}
 #walk.routeWalk a:nth-child(2){background:var(--ink)}
+#walk.wireWalk a{background:var(--teal);color:white}
+.routePicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;gap:3px;margin:11px 0 7px;background:#e3ece5;border-radius:9px}
+.routePicker button{font-size:13px;color:var(--teal);padding:7px 2px}
+.routePicker button[aria-pressed=true]{background:var(--ink);color:white}
+.archiveNote{font-size:12px;color:#734709}
 .routeGap{margin:8px 0 0;background:#f5ecd5;border-left:3px solid #dcac53;padding:8px 10px;font-size:13px}
+.routeGap button{display:block;padding:5px 0 0;text-align:left;color:var(--teal)}
+.downloads{display:flex;flex-wrap:wrap;gap:6px 13px;margin:10px 0;font-size:12px}
 .routeSource{padding:10px 0;border-top:1px solid var(--rule)}
 .routeSource a,.routeSource small,.routeSource p{display:block;margin:3px 0}
 .routeSource a{font-weight:600}
 #layers i{box-shadow:inset 0 0 0 1px #09263128}
+#layers .spanMark,#legend .spanMark{width:14px;height:4px;border-radius:2px}
 .item{justify-content:space-between;padding:7px 0;width:100%;font-weight:500;text-align:left;border-radius:0;border-bottom:1px solid #e1e4db}
 .item b{margin-left:auto;font-variant-numeric:tabular-nums}
 .item[aria-pressed=false]{color:#72827e}
@@ -90,27 +98,36 @@ dialog::backdrop{background:#071f2ccb}
 #credits{padding:10px 24px 24px}
 .links{flex-wrap:wrap;margin-top:12px}
 .links a{padding:8px}
-@media(max-width:970px){main{grid-template-columns:minmax(0,1fr) 314px}#views button{padding:8px}#legend{gap:7px}header{gap:14px}#sheet{padding:15px}}
+@media(max-width:970px){main{grid-template-columns:minmax(0,1fr) 314px}#views button{padding:8px 5px;font-size:12px}#legend{gap:7px}header{gap:14px}#sheet{padding:15px}}
 @media(max-width:760px){
 header{height:90px;flex-wrap:wrap;padding:7px 13px;gap:5px 12px}
 .brand,h1{font-size:21px}.brand svg{width:26px;height:26px}h1{padding-left:12px}#catalog{margin-left:auto;font-size:12px;padding:5px 8px}
 #search{order:4;width:100%}#term{padding:6px 9px;font-size:16px}
 main{grid-template-columns:1fr;grid-template-rows:46% 54%;height:calc(100dvh - 90px)}
-#views{left:7px;top:7px;right:54px;max-width:380px;padding:3px}
+#views{left:7px;top:7px;right:54px;max-width:425px;padding:3px}
 #views button{font-size:12px;flex:1 1 auto;padding:8px 2px}
 .zoom{right:7px;top:7px}.zoom button{width:31px}
 #guide{top:50px;left:9px;font-size:10px;max-width:calc(100% - 56px)}
 #scale{display:none}
 .pager{padding:6px 14px}#sheet{padding:11px 15px 30px}#place h2{font-size:27px}#walk{margin-top:7px}
+.routePicker{margin-top:7px}
 #legend{max-width:calc(100% - 14px);left:7px;bottom:5px;padding:5px 9px;font-size:10px;gap:4px 9px;pointer-events:none}
 #legend span{gap:4px}
 #legend i{width:8px;height:8px}
 }
 @media(max-width:385px){
-#views button{font-size:11px;padding-inline:1px}
+header{gap:5px 8px;padding-inline:9px}
+.brand,h1{font-size:19px}
+.brand{gap:6px}
+h1{padding-left:8px}
+#catalog span{display:none}
+#views button{font-size:11px;padding-inline:1px;letter-spacing:-.02em}
+#locate{font-size:12px;padding-inline:1px}
 #legend{gap:4px 6px;padding:5px 6px}
 }
 @media(max-width:344px){
-#views button{font-size:10px}
+.brand,h1{font-size:17px}
+#views button{font-size:10px;padding-inline:0}
+#views{padding:2px}
 #legend{font-size:9px}
 }

@@ -69,6 +69,11 @@
       "kind": "scenario", "status": "published", "depends": ["streets", "counts"],
       "files": ["viewer/scenario.mjs", "walk/STREETS-PILOT.md", "streets.html"]
     },
+    "car-free-harvard-square": {
+      "kind": "scenario", "status": "probe", "optional": true, "depends": ["streets"],
+      "files": ["data/car-free-harvard-square.json", "viewer/car-free.js", "viewer/walk-car-free.js", "examples/car-free-harvard-square/README.md"],
+      "scope": "Two hypothetical closures at Harvard Square, the Brattle Street block alone and the whole Square, with modeled weekday morning peak traffic. Estimates, not counts. Paving and furniture in the street view are illustrations. Off by default and separate from the mapped streets."
+    },
     "zoning-envelopes": {
       "kind": "scenario", "status": "published", "depends": ["lots", "streets"],
       "files": ["data/zoning-rules.csv", "walk/envelopes.json.gz", "envelopes.py", "viewer/envelope.mjs", "ZONING.md"],

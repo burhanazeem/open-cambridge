@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as T from "three";
-import { BURY, LIFT, MARGIN, buildingSite, createTerrain, drapeDetails, drapeGeometry, drapeGround, drapeProps, drapeTrees,
+import { BURY, LIFT, MARGIN, buildingSite, createTerrain, drapeDetails, drapeSquareDetails, drapeGeometry, drapeGround, drapeProps, drapeTrees,
   sampleGrid, seatBuildings } from "./terrain.js";
 import { clipBelowStreet, precipitation, reflectCamera } from "./rain.js";
 import { onRoad, walkTrains } from "./walk-trains.js";
@@ -456,4 +456,28 @@ test("Scenery with no building row uses local ground and retains its instance sc
   seatBuildings(props, terrain, { find: () => undefined, mats: { brick: finish, solid: finish } });
   close(trim.instanceMatrix.array[13], terrain.elevationAt(120, 125) + 3, 1e-4);
   assert.equal(trim.instanceMatrix.array[5], 6);
+});
+
+test("the Square lifts its actors and furniture once and leaves the kiosk with its building", () => {
+  const group = new T.Group(), terrain = slope(), old = new T.Mesh(), actor = new T.Group();
+  const kiosk = new T.Group(), chairs = new T.InstancedMesh(new T.BoxGeometry(), new T.MeshBasicMaterial(), 2);
+  old.position.set(1, 2, 3);
+  actor.position.set(20, 0.4, -10);
+  actor.add(new T.Mesh(new T.BoxGeometry()));
+  const roof = new T.Mesh(new T.BoxGeometry());
+  roof.userData.landmarkRow = 7;
+  kiosk.add(roof);
+  const parts = new T.Mesh(new T.BoxGeometry());
+  parts.userData.rows = new Uint32Array(12).fill(7);
+  chairs.setMatrixAt(0, new T.Matrix4().makeTranslation(20, 1, -10));
+  chairs.setMatrixAt(1, new T.Matrix4().makeTranslation(50, 1, -10));
+  group.add(old, actor, kiosk, parts, chairs);
+  drapeSquareDetails(group, 1, terrain);
+  close(old.position.y, 2, 0);
+  close(actor.position.y, 0.4 + terrain.elevationAt(20, 10), 0.001);
+  close(kiosk.position.y, 0, 0);
+  close(roof.geometry.attributes.position.getY(0), 0.5, 0);
+  close(parts.geometry.attributes.position.getY(0), 0.5, 0);
+  for (const [i, x] of [20, 50].entries())
+    close(chairs.instanceMatrix.array[16*i+13], 1 + terrain.elevationAt(x, 10), 0.001);
 });

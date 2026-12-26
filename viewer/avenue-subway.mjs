@@ -452,7 +452,8 @@ function wind(build) {
   }
 }
 
-export function station(group, x, y, mobile = false) {
+// Pass square when viewer/harvard-square.js draws the kiosk and the plaza around it.
+export function station(group, x, y, mobile = false, square = false) {
   const near = (a, b, d = 390) => Math.hypot(x - a, y - b) < d;
   const solid = [],
     screens = [],
@@ -462,8 +463,10 @@ export function station(group, x, y, mobile = false) {
   if (near(-1870, -1500, 840)) {
     harvard(build, near, mobile);
     if (near(-1872, -1612, 490)) {
-      pavement(group, harvardPlaza, true);
-      kiosk(build);
+      if (!square) {
+        pavement(group, harvardPlaza, true);
+        kiosk(build);
+      }
       elevator(build);
     }
   }

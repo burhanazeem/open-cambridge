@@ -1,0 +1,60 @@
+[
+  {
+    "kind": "verizon",
+    "label": "Vassar Street · Verizon duct bank, stub west of station 101+10",
+    "note": "c-comm-west, C8581. Midline of paired edges C8581 and C8582. Verizon text → leader C8AC8 → C8A7F, C8AC6 → C8AC7. See Vassar West record sheet U2.01.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/WaverlyEndicottVassar.zip",
+    "date": "2011-05-16",
+    "sheet": "VassarStreetWestAsbuilt2009.dwg",
+    "status": "historical",
+    "stem": "095-1",
+    "handle": "C8581",
+    "points": [
+      [
+        1903.28,
+        -8301.97
+      ],
+      [
+        2006.72,
+        -8232.57
+      ],
+      [
+        2044.67,
+        -8200.42
+      ],
+      [
+        2065.63,
+        -8186.79
+      ],
+      [
+        2085.96,
+        -8172.45
+      ],
+      [
+        2111.19,
+        -8152.99
+      ]
+    ]
+  },
+  {
+    "kind": "verizon",
+    "label": "Vassar Street · Verizon duct bank, station 116+99 approach to Endicott",
+    "note": "c-comm-west, C8559. Midline of paired edges C8559 and C855C. Verizon text → leader C8B72 → C8B73. See Vassar West record sheet U2.05.",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/WaverlyEndicottVassar.zip",
+    "date": "2011-05-16",
+    "sheet": "VassarStreetWestAsbuilt2009.dwg",
+    "status": "historical",
+    "stem": "095-1",
+    "handle": "C8559",
+    "points": [
+      [
+        3455.35,
+        -7288.22
+      ],
+      [
+        3510.66,
+        -7251.11
+      ]
+    ]
+  }
+]

@@ -134,8 +134,51 @@ function base(view) {
         z > 0.11 ? "#a8bbad" : null,
         0.75,
       );
+  const square = z > 0.34 ? squareDrawing() : null;
+  if (square) squareGround();
   for (const b of B)
-    if (visible(b.box, view)) paths(b[3], "#c4c2b6", z > 0.28 ? "#918977" : null, 0.72);
+    if (visible(b.box, view)) {
+      const known = square?.atlasColor(b);
+      paths(b[3], known ? "#" + known : "#c4c2b6", z > 0.28 ? "#918977" : null, 0.72);
+    }
+  if (square) squareNames(square.names);
+}
+// Brick paving and place names at Harvard Square on the vector map (walk/HARVARD-SQUARE.md).
+let brick, drawing, drawingLoading;
+function squareDrawing() {
+  if (Math.hypot(x + 1960, y + 1600) > 2600) return null;
+  drawingLoading ??= Promise.all([
+    import("./harvard-square-data.mjs"),
+    fetch("walk/harvard-square.json").then((r) => (r.ok ? r.json() : null)),
+  ]).then(([module, paving]) => {
+    [drawing, brick] = [module, paving];
+    paint();
+  }).catch(() => {});
+  return drawing;
+}
+function squareGround() {
+  for (const poly of brick?.brick || []) paths([poly], "#dfa793");
+}
+function squareNames(names) {
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  for (const [name, east, north, angle] of names) {
+    const road = angle !== undefined;
+    if (!road && z < 0.6) continue;
+    ctx.save();
+    ctx.translate(W / 2 + (east - x) * z, H / 2 - (north - y) * z);
+    if (road) ctx.rotate((angle * Math.PI) / 180);
+    ctx.font = (road ? "600 12px" : "700 11px") + " system-ui";
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = "#fffdf4ee";
+    ctx.fillStyle = road ? "#345658" : "#6d2a19";
+    ctx.strokeText(name, 0, 0);
+    ctx.fillText(name, 0, 0);
+    ctx.restore();
+  }
+  ctx.restore();
 }
 function placeRaster(asset) {
   const [l, s, r, n] = asset.view;
@@ -309,6 +352,50 @@ async function enableBus(route) {
   busText();
   paint();
 }
+// A what-if for Harvard Square (viewer/car-free.js), kept apart from the mapped streets.
+let squareLayer, squareLoading, squareRequest = 0;
+const squareView = () => document.querySelector("#squareKey [aria-pressed=true]")?.dataset.square || "car-free";
+function setSquare(view) {
+  document.querySelectorAll("#squareKey [data-square]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.square === view)));
+  $("squareFlows").hidden = view === "today";
+  $("squareLanes").hidden = $("squareBuses").hidden = view !== "car-free";
+  $("squareBlock").hidden = view !== "brattle";
+  $("squareWalk").href = "walk.html?square=" + view + (view === "brattle" ? "#street=brattle" : "#street=harvard");
+  $("squareWalk").textContent = { today: "Walk the Square today", brattle: "Walk the Brattle block version", "car-free": "Walk the car-free Square" }[view] + " →";
+  $("squareNow").hidden = view !== "today";
+  $("squarePick").textContent = "";
+  $("railTip").hidden = true;
+  if (squareLayer) squareLayer.state.view = view;
+  paint();
+}
+async function enableSquare(moveCamera = true) {
+  const request = ++squareRequest;
+  $("squareKey").hidden = !$("square").checked;
+  $("squareError").hidden = true;
+  if (!$("square").checked) {
+    $("railTip").hidden = true;
+    return paint();
+  }
+  try {
+    squareLoading ??= import("./car-free.js").then(m => m.carFreeLayer());
+    const loaded = await squareLoading;
+    if (request !== squareRequest || !$("square").checked) return;
+    squareLayer = loaded;
+  } catch {
+    if (request !== squareRequest) return;
+    squareLoading = undefined;
+    $("square").checked = false;
+    $("squareKey").hidden = true;
+    $("squareError").hidden = false;
+    return;
+  }
+  setSquare(squareView());
+  if (moveCamera) {
+    select(-1, null);
+    $("where").value = "custom";
+    move(-1900, -1530, Math.max(2500, (2350 * W) / H));
+  }
+}
 const railMeaning = {
   live: "Live MBTA trains, updated every 15 seconds.",
   history: "Lines and stations open in the chosen year.",
@@ -403,7 +490,8 @@ function railHover(e) {
   if (compare && e.offsetX < W * split) return void (tip.hidden = true);
   const train = e.pointerType === "mouse" && $("rail").checked && railLayer?.hit(e.offsetX, e.offsetY);
   const found = e.pointerType === "mouse" && (train ||
-    ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)) || shopHover(e.offsetX, e.offsetY));
+    ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)) ||
+    ($("square").checked && squareLayer?.hit(e.offsetX, e.offsetY)) || shopHover(e.offsetX, e.offsetY));
   if (!found) return void (tip.hidden = true);
   tip.dataset.live = found.vehicleId ? (train ? "railPick" : "busPick") : "";
   const card = found.card || { title: found.text.split(". ")[0], lines: [found.text.split(". ").slice(1).join(". ")] };
@@ -490,6 +578,7 @@ function draw() {
   if (foot) paths(foot[3], "#fff6", "#fffbef", 2.15);
   if ($("evidence").checked) drawEvidence(view);
   if ($("transit").checked) transitLayer?.draw(ctx, W, H, x, y, z, transitKey);
+  if ($("square").checked) squareLayer?.draw(ctx, W, H, x, y, z);
   if ($("shops").checked) shopLayer?.draw(ctx, W, H, x, y, z);
   if ($("bus").checked) busLayer?.draw(ctx, W, H, x, y, z);
   if ($("rail").checked) railLayer?.draw(ctx, W, H, x, y, z);
@@ -533,6 +622,7 @@ function share() {
   if ($("evidence").checked) qs.set("evidence", "1");
   if ($("transit").checked) qs.set("transit", transitKey || "1");
   if ($("bus").checked) qs.set("bus", $("busRoute").value || busWanted || "all");
+  if ($("square").checked) qs.set("square", squareView());
   if ($("rail").checked) {
     qs.set("rail", railMode());
     if (railMode() === "history") qs.set("ry", railYear());
@@ -974,6 +1064,17 @@ function pick(a, b) {
     if (items) return openShopCard(items);
     closeShopCard();
   }
+  const street = $("square").checked && squareLayer?.hit(a, b);
+  if (street) {
+    $("squarePick").textContent = street.text + " ";
+    for (const [url, name] of street.sources) {
+      const link = document.createElement("a");
+      Object.assign(link, { href: url, target: "_blank", rel: "noopener", textContent: name + " ↗" });
+      $("squarePick").append(link, " ");
+    }
+    if (innerWidth <= 730) $("squareKey").scrollIntoView({ block: "nearest" });
+    return;
+  }
   if ($("transit").checked && transitLayer) {
     const key = transitLayer.hit(a, b);
     if (key) {
@@ -1076,6 +1177,8 @@ function bind() {
   };
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
+  $("square").onchange = () => { enableSquare(); share(); };
+  document.querySelectorAll("#squareKey [data-square]").forEach(b => (b.onclick = () => { setSquare(b.dataset.square); share(); }));
   $("busRoute").onchange = () => {
     setTransitPick($("busPick"), null);
     $("railTip").hidden = true;
@@ -1302,6 +1405,11 @@ async function init() {
     const wanted = params.get("shops").split(".");
     setShopFilter(["food", "shops"].find(g => wanted.includes(g)) || "all", wanted.includes("open"));
     enableShops();
+  }
+  if (params.has("square")) {
+    $("square").checked = true;
+    setSquare(["today", "brattle"].includes(params.get("square")) ? params.get("square") : "car-free");
+    enableSquare(!params.has("x"));
   }
   if (params.has("rail")) {
     $("rail").checked = true;

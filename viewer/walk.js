@@ -13,6 +13,8 @@ import { utilityViewer, transparentStreet } from "./river-cutaway.js";
 import { riverPatch, walkingHeight } from "./river-street.js";
 import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from "./river-route.mjs";
 import { placeView } from "./place-view.js";
+import { addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
+import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
 import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
   isFoundry, oldVestibule } from "./foundry.mjs";
@@ -48,7 +50,7 @@ import {
   treadPath,
 } from "./bike.mjs";
 import { drawGround } from "./ground.js";
-import { buildingSite, createTerrain, drapeGeometry, drapeGround, drapeDetails, drapeProps, drapeTrees, seatBuildings } from "./terrain.js";
+import { buildingSite, createTerrain, drapeGeometry, drapeGround, drapeDetails, drapeSquareDetails, drapeProps, drapeTrees, seatBuildings } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel, shellInputs } from "./houses.js";
 import { dispose, disposeMaterials } from "./dispose.js";
@@ -62,6 +64,8 @@ import { walkTrains } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
 import { busCard } from "./bus.js";
+import { carFreeData, version, viewName } from "./car-free.js";
+import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
 import { walkStorefronts } from "./walk-storefronts.js";
 import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
 const $ = (id) => document.getElementById(id),
@@ -177,6 +181,9 @@ function busAt(x, y) {
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   return buses.pick(ray);
 }
+// The Harvard Square what-ifs (viewer/walk-car-free.js). Null shows the streets as mapped.
+let square = null,
+  squareRequest = 0;
 // A train car or a bus under the pointer, trains first.
 const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y);
 // Only expire the visible card when its own feed changes or the report ages out.
@@ -324,6 +331,27 @@ async function showBuses(on) {
     expireTransitTip(buses, 0);
   }
   dirty = true;
+}
+// Where to stand to look down the Brattle Street block from the Mass Ave end.
+const brattleEnd = () => ({ id: "brattle", title: "Brattle Street", position: nav.nearest(-2056, -1670, { dx: -1, dy: -0.24 }), look: [-2012, -1662, -1.81, 0.02] });
+async function showSquare(view, move = false) {
+  if (move && state.plain) return;
+  const request = ++squareRequest, on = view !== "today";
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("square", view);
+  else url.searchParams.delete("square");
+  history.replaceState(null, "", url);
+  for (const b of $("squareBar").querySelectorAll("button"))
+    b.setAttribute("aria-pressed", String(b.dataset.square === view));
+  $("squareNote").hidden = !on;
+  $("squareTrucks").hidden = view !== "brattle";
+  $("squareNote").querySelector("a").href = "baseline.html#place=harvard&square=" + view;
+  const next = on ? version(await carFreeData(), view) : null;
+  if (request !== squareRequest) return;
+  square = next;
+  // From the plaza the block is around the corner, so picking it walks you there.
+  if (view === "brattle" && move && !state.plain && !state.roof && Math.hypot(at().x + 2160, at().y + 1695) > 140) return goPlace(brattleEnd(), true);
+  await loadBlock(true);
 }
 async function showTrains(on) {
   const request = ++trainRequest;
@@ -488,6 +516,7 @@ async function buildBlock(seq, x, y, force) {
   const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront : surfaces.mats;
   if (bank) riverStreets ??= localStreets(streets);
   const local = bank ? riverStreets : streets;
+  const harvard = !state.plain && nearHarvard(x, y);
   const points = state.plain ? [] : blockTrees(x, y, along, local);
   // Only movement can keep drawing the previous block. Opening the page,
   // jumping to a distant camera or changing modes must never wait on a worker.
@@ -505,11 +534,19 @@ async function buildBlock(seq, x, y, force) {
   if (!force && !state.plain) {
     const ids = new Set(sites.map((site) => site.id));
     const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
-      ids.has(b[0]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)));
+      ids.has(b[0]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)));
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank);
+  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined);
+  const plaza = visiblePlaza(square, state.plain, x, y);
+  // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
+  const finished = !!plaza?.service_lanes;
+  if (harvard) {
+    paveSquare(g, x, y, finished);
+    squareLamps(g, streets.lights);
+  }
+  if (plaza) pavePlaza(g, plaza, nextMats);
   // Capture only the pavement meshes. The shared AO canvas still belongs
   // to the visible block until this one is ready to take its place.
   const pavement = { children: g.children.slice(), userData: g.userData };
@@ -517,7 +554,7 @@ async function buildBlock(seq, x, y, force) {
   const surfaceCount = g.children.length;
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, mats, foundry ? oldFence : null);
+  if (!state.plain) streetscape(g, streets, x, y, mats, (...run) => (foundry && oldFence(...run)) || oldPlaza(...run));
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -550,7 +587,7 @@ async function buildBlock(seq, x, y, force) {
   const street = along
     ? avenueLayer({
         all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
-        sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail,
+        sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail, square: harvard,
       })
     : null;
   // The bridge reads flat water and fence heights before the block moves onto terrain.
@@ -572,7 +609,11 @@ async function buildBlock(seq, x, y, force) {
   }
   if (detail) surfaces.bake(pavement, group, x, y);
   const remaining = nextBankRows ? ordinary.filter(b => !nextBankRows.has(b[4])) : ordinary;
-  houses(h, remaining, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells);
+  // The Avenue draws its own named fronts, so the Square adds only the buildings it leaves out.
+  const squareStart = h.children.length;
+  const mine = harvard ? addHarvardSquare(h, remaining, x, y, nextMats, finished, along ? isAvenueStudy : null) : remaining;
+  if (harvard) drapeSquareDetails(h, squareStart, terrain);
+  houses(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells);
   street?.finish();
   seatBuildings(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
     streets, mats: nextMats, plain: state.plain, sites: terrainSites });
@@ -580,6 +621,14 @@ async function buildBlock(seq, x, y, force) {
   if (!state.plain) {
     const flora = greenery(T, t, 0, { castShadows: true });
     flora.finish(buffers ?? generateTrees(T, points, 0, true));
+    if (plaza) {
+      const added = greenery(T, t, 0, { castShadows: true });
+      if (harvard && finished) for (const [east, north] of squareTrees()) added.tree(east, -north, 8);
+      const furnitureStart = h.children.length;
+      for (const [east, north] of furnishPlaza(h, plaza, group)) added.tree(east, -north, 9);
+      drapeSquareDetails(h, furnitureStart, terrain);
+      added.finish();
+    }
     drapeTrees(t, terrain);
     if (along) {
       canopyLight(t);
@@ -962,6 +1011,7 @@ function launchRide() {
 let pendingVisit; // Only the latest Back/Forward destination matters during a place load.
 const placeHash=p=>"#place="+placeKey(p);
 function syncPlaces(s){
+  $("squareBar").hidden = state.plain || !!localView || !nearSquare(s.x, s.y);
   const p=localView?.place;
   let next=p||nearbyPlace(s);
   if(next?.id==="river" && !onBlock(s.x,s.y)) next=null;
@@ -1079,7 +1129,8 @@ function setNetwork(next,update=true,scope){
     const s=at();
     const target="point="+Math.round(s.x)+","+Math.round(s.y)+(next&&foot?"~field":"");
     const filter=(network.scope==="dry"?"~routes":network.scope==="all"?"~networks":"")+
-      ($("networkInferred").checked?"":"~direct");
+      (network.subset?"~"+network.subset:$("networkInferred").checked?"":"~direct")+
+      ($("networkWire").checked?(next==="fixtures"?"~wires":""):"~no-wires");
     if(next || location.hash.startsWith("#point="))
       history.replaceState(null,"",viewLink(target,state)+(next?filter+"~"+next:""));
   }
@@ -1282,6 +1333,7 @@ function draw() {
     const roll = riding ? cameraRoll(bike.lean, wet) : 0;
     if (roll) cam.rotateZ(roll);
   }
+  yieldTraffic(state.roof ? null : s);
   lighting.setFog(state.plain, state.roof);
   if (avenue) {
     avenue.life.visible = !state.roof;
@@ -1325,6 +1377,9 @@ function draw() {
   }
   if (!streetMotion && life) life.group.visible = false;
   if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
+  // The pavement mirror and the main view must share the current wire layer.
+  network.syncOverhead(s, !localView && !state.roof && (!state.plain || network.mode) &&
+    !utilities.mode && !riverDesign, avenue?.life.userData, terrain);
   const glow = wet || liveLook?.nightFactor > 0;
   const reflective = wet && !utilities.mode && !network.mode;
   if (evening && (!glow || evening.wet !== reflective)) {
@@ -1978,6 +2033,7 @@ function describe(b) {
   const line = (a, v) => "<dt>" + a + "</dt><dd>" + clean(v) + "</dd>";
   const landmark = !state.plain && landmarkFor(b);
   const foundry = !state.plain && isFoundry(b) && matched;
+  const redrawn = !state.plain && !avenue?.affected.has(b[4]) && squareBuilding(b);
   const facade = !state.plain && avenue?.affected.get(b[4]);
   const notes = facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :
     "Mass Ave illustration. Shop names span different dates. Signs, windows and interiors are approximate. ") +
@@ -1985,15 +2041,17 @@ function describe(b) {
     "Choose Geometry to see the source shape."
     : bankRows?.has(b[4]) ? "Memorial Drive illustration. Façades are approximate. Some roofs use earlier city models. Choose Geometry for the source shape."
     : foundry ? "Illustrated Rogers Street entrance. Choose Geometry for the 2018 city model."
-    : landmark ? "Illustrative architecture. Choose Geometry for the city model." : pilot
+    : landmark ? "Illustrative architecture. Choose Geometry for the city model."
+    : redrawn ? redrawn.note + " Choose Geometry for the city model." : pilot
     ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
     : matched
       ? ""
       : "A registered city mesh is unavailable here.";
   let html =
     "<h2>" +
-    clean(foundry ? "The Foundry · " + site : landmark ? landmark.title : site) +
+    clean(foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
     "</h2>" +
+    (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
       ' in 3D →</a>' + (landmark.id === "668-32" ?
       ' <a href="campus/?site=mit&view=tunnels">See the tunnels →</a>' : '') + '</p>' : "") +
@@ -2600,7 +2658,7 @@ function controls(locate) {
     showMode();
     setWalk(false);
     await loadBlock(true);
-    if (chosen && (landmarkFor(chosen) || isFoundry(chosen))) describe(chosen);
+    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen))) describe(chosen);
     trees.visible = !state.roof;
   }
   for (const name of ["textures", "grade"]) {
@@ -2685,6 +2743,14 @@ function controls(locate) {
     }
   }
   restoreLayers(new URLSearchParams(location.search));
+  for (const b of $("squareBar").querySelectorAll("button"))
+    b.onclick = () => showSquare(b.dataset.square, true).catch((err) => {
+      console.error(err);
+      showSquare("today").catch(error);
+      notice("That version of the Square could not load.");
+    });
+  const squareAsked = viewName(new URLSearchParams(location.search).get("square"));
+  if (squareAsked !== "today") showSquare(squareAsked).catch(error);
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
   $("memorial").onchange = (e) => {
     state.memorial = e.target.checked;
@@ -2894,6 +2960,7 @@ async function start() {
     const [loc, ...modes] = requestedHash.slice(1).split("~");
     const stop = loc.startsWith("massave=") && avenuePlace(nav, loc.slice(8));
     if (stop) return goPlace(stop, true, true);
+    if (loc === "street=brattle") return goPlace(brattleEnd(), true, true);
     const place=/^(place|street)=([a-z]+)$/.exec(loc);
     if(place&&placeFor(place[2]))return goPlace(placeFor(place[2]),place[1]==="street",true,
       Object.hasOwn(stops,modes[0])?modes[0]:"pleasant",
@@ -2918,6 +2985,8 @@ async function start() {
         }
         turnToPath();
         $("networkInferred").checked=!modes.includes("direct");
+        network.subset=modes.includes("archive")?"archive":modes.includes("ducts")?"ducts":"";
+        $("showWires").checked=$("networkWire").checked=!modes.includes("no-wires");
         setNetwork(layer,true,scope);
       }
       return;

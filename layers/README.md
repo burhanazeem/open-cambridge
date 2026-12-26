@@ -129,6 +129,16 @@ python3 -m unittest layers.test_bus
 node --test viewer/bus.test.mjs viewer/walk-buses.test.mjs
 ```
 
+## A car-free Harvard Square
+
+**Car-free Harvard Square** on the [parcel map](../baseline.html#place=harvard&square=car-free&air=0) switches between today, the [Brattle block](../baseline.html#place=harvard&square=brattle&air=0) alone, and a car-free Square. Yellow is closed to cars, red streets gain traffic, blue streets lose it, and black is the southbound bus route, dashed in the tunnel. Point at a street for its figures. In the [street view](../walk.html?square=car-free#street=harvard), **Today**, **Brattle block** and **Car-free** appear near the Square.
+
+**Brattle block** closes only the block of Brattle Street by Felipe's and makes JFK Street two-way, an option in [the City Council's January 2026 order](https://cambridgerecord.org/items/por-2026-17.html). [The state road inventory](https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventory/MapServer/0) puts eastbound Route 2A on that block, so trucks and southbound buses would need another path, such as JFK Street, and the state would have to agree. The model puts about 755 vehicles an hour in the new southbound lane, close to all one lane can take. Its figures are in `brattle` and `brattle_closed`. The drawn outline stops at the Abbot Building so the mouth of JFK Street stays open.
+
+Both are scenarios to discuss, not City plans. The `today`, `brattle` and `scenario` figures are model estimates for a weekday morning peak hour from the [traffic study](../examples/car-free-harvard-square/README.md), option `outline_buses_in_tunnel`, as corrected on December 25, 2026. Where the figures differ from the study's first version, use these. City counts are listed apart from the estimates in `counts`, each with its date and source. `older` marks a 1998 to 2010 count that was reduced before the model used it. Changes under 40 vehicles an hour are not drawn. The paving follows the City's roadway polygons inside the study outline. Posts, tables, trees and people are illustrations. The switch is off by default and leaves the mapped streets unchanged.
+
+To try another outline, replace `area`, `paving`, `openings` and the modeled `streets` in [the scenario file](../data/car-free-harvard-square.json), then run `node --test viewer/car-free.test.mjs`.
+
 ## Local places
 
 **Local places** on the [parcel map](../baseline.html#place=central&shops=1&air=0) and under **Display** in the [street view](../walk.html?shops=1) show cafes, restaurants, food trucks, markets, shops, bookstores, cinemas and theaters. Everything that serves or sells food comes from a City permit. Shops and arts venues without one come from OpenStreetMap alone. Select a marker or sign for today's hours. **Hours & City record** on the card opens the full week, the permit ID and issue date, the hours filed with the permit and a link to each source. The filters are in the address, as `shops=food`, `shops=shops` or `shops=food.open`.

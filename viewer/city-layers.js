@@ -1,6 +1,7 @@
 import * as T from "three";
 import { dispose } from "./dispose.js";
 import { transparentStreet } from "./river-cutaway.js";
+import { nearWire, overheadGeometry } from "./overhead.js";
 import { cityFixtures } from "./city-fixtures.js";
 import waterfront from "../walk/memorial-park.json" with { type: "json" };
 import existing from "../walk/furniture.json" with { type: "json" };
@@ -109,9 +110,10 @@ export function pipeGeometry(rows,baseLights=new Set(),street,park=false){
   function tube(row,category,a,b,radius,shade=1){
     const d=b.clone().sub(a), len=d.length();
     if(!len)return;
-    const inferred=row[9]?.basis==="separate overhead layer";
-    const key=category+"-"+shade+"-"+inferred;
-    if(!bins.has(key))bins.set(key,{category,shade,inferred,items:[],matrices:[]});
+    const inferred=!!row[9]?.inferred;
+    const archive=!!row[9]?.archive, conduit=!!row[9]?.conduit;
+    const key=[category,shade,inferred,archive,conduit].join("-");
+    if(!bins.has(key))bins.set(key,{category,shade,inferred,archive,conduit,items:[],matrices:[]});
     const batch=bins.get(key);
     batch.items.push({row});
     batch.matrices.push(new T.Matrix4().compose(a.clone().lerp(b,.5),
@@ -170,12 +172,12 @@ export function pipeGeometry(rows,baseLights=new Set(),street,park=false){
       }
     }
   }
-  for(const {category,shade,inferred,items,matrices} of bins.values()){
+  for(const {category,shade,inferred,archive,conduit,items,matrices} of bins.values()){
     const color=new T.Color(networks[category][1]).multiplyScalar(shade);
     const mat=new T.MeshLambertMaterial({color,emissive:color,emissiveIntensity:.36,side:T.FrontSide});
     const mesh=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,12),mat,items.length);
     matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));
-    mesh.userData={category,items,inferred};
+    mesh.userData={category,items,inferred,archive,conduit};
     root.add(mesh);
   }
   root.userData.props=props;
@@ -191,6 +193,11 @@ async function load(path,compressed=false){
   const stream=new Response(bytes).body;
   return new Response(bytes[0]===31?stream.pipeThrough(new DecompressionStream("gzip")):stream).json();
 }
+export function planVisible(flags,subset,includeInferred){
+  if(flags.archive)return subset==="archive";
+  if(subset)return subset==="ducts" && !!flags.conduit;
+  return includeInferred || !flags.inferred;
+}
 export function networkViewer(scene,redraw,switchMode,lights){
   let baseLights;
   let mode="",scope="wet",pack,index,block,stamp,loading,routes;
@@ -198,16 +205,57 @@ export function networkViewer(scene,redraw,switchMode,lights){
   const filters=new Map();
   const inferred=$("networkInferred");
   inferred.onchange=()=>switchMode(mode);
+  let subset="",aerial,wires,wireKey,wireTerrain;
+  const wireBox=$("networkWire"), display=$("showWires");
+  const choices=Array.from(document.querySelectorAll("[data-plan]"));
+  for(const btn of choices)btn.onclick=()=>{subset=btn.dataset.plan;switchMode(mode);};
+  for(const input of [display,wireBox])input.onchange=()=>{
+    wireBox.checked=display.checked=input.checked;
+    if(mode)switchMode(mode);
+    else redraw();
+  };
+  function wireStatus(){
+    if(!wireKey)return;
+    const count=aerial.coverage[wireKey]?.counts||{};
+    const n=(count.pole||0)+(count.surveyPole||0), w=count.wire||0;
+    $("wireStatus").textContent=n+" pole"+(n===1?"":"s")+" · "+w+" span"+(w===1?"":"s")+" in grid ↗";
+    $("wireStatus").href="grid/#"+wireKey+"~wires";
+  }
+  load("overhead.json.gz",true).then(data=>{
+    aerial=data;
+    if(block){dispose(block);block=null;stamp=null;clear();}
+    redraw();
+  }).catch(()=>{$("wireStatus").textContent="Wire surveys unavailable";});
+  function syncOverhead(s,enabled,street,terrain){
+    const show=enabled && wireBox.checked && (!mode || mode==="fixtures" || !off.has("street"));
+    if(wires)wires.visible=!!show;
+    if(!aerial)return;
+    const [i,j]=cellAt(s.x,s.y,aerial.width), key=i+","+j;
+    if(wireKey!==key){
+      wireKey=key;
+      wireStatus();
+      dispose(wires);wires=null;
+    }
+    // Utility sections use level ground. The terrain object itself survives toggles.
+    const surface=!mode && terrain?.enabled ? terrain : null;
+    if(!show || (wires && wires.userData.street===street && wireTerrain===surface))return;
+    dispose(wires);
+    wires=overheadGeometry(vicinity(aerial,i,j),street,surface);
+    wireTerrain=surface;
+    scene.add(wires);
+  }
   const scopes=Array.from(document.querySelectorAll("[data-scope]"));
   for(const btn of scopes)btn.onclick=()=>switchMode(mode,true,btn.dataset.scope);
   function status(){
     const dest=$("networkStatus"), plans=scope!=="wet" && mode!=="fixtures";
     if(!stamp)return;
-    const count=(routes?.cells[stamp]||[]).filter(i=>inferred.checked ||
-      routes.rows[i][9].basis!=="separate overhead layer").length;
+    const count=(routes?.cells[stamp]||[]).filter(i=>{
+      const flags=routes.rows[i][9];
+      return planVisible(flags,subset,inferred.checked);
+    }).length;
     dest.textContent=!index.cells[stamp]?"Beyond city grid":"Grid "+stamp+" · "+
-      (plans?(!routes?"Routes unavailable":count?count+" plan traces":"No traces here"):"sources")+" ↗";
-    dest.href="grid/#"+stamp+(plans?"~routes"+(inferred.checked?"":"~direct"):"");
+      (plans?(!routes?"Routes unavailable":count?count+(count===1?" plan trace":" plan traces"):"No traces here"):"sources")+" ↗";
+    dest.href="grid/#"+stamp+(plans?"~routes"+(subset?"~"+subset:inferred.checked?"":"~direct"):"");
   }
   const off=new Set(["retired"]);
   const backdrop=new T.Group();
@@ -223,7 +271,7 @@ export function networkViewer(scene,redraw,switchMode,lights){
     for(const m of block.children){
       const key=m.userData.category;
       m.visible=inScope(key) && !off.has(key) && (mode!=="fixtures" || key==="street") &&
-        (!m.userData.inferred || inferred.checked);
+        (!Object.hasOwn(planNetworks,key) || planVisible(m.userData,subset,inferred.checked));
     }
     redraw();
   };
@@ -257,6 +305,12 @@ export function networkViewer(scene,redraw,switchMode,lights){
     for(const [key,button] of filters)button.hidden=!inScope(key);
     for(const btn of scopes)btn.setAttribute("aria-pressed",String(btn.dataset.scope===scope));
     $("networkLegend").hidden=scope==="wet";
+    for(const btn of choices)btn.setAttribute("aria-pressed",String(btn.dataset.plan===subset));
+    inferred.parentElement.hidden=!!subset;
+    $("networkNote").textContent=subset==="archive"?
+      "Circa 1920 plans and 2013 bridge crossings. Elevations and present locations unknown.":
+      subset==="ducts"?"Labeled ducts and conduits. Proposals dashed. Occupancy unknown.":
+      "Historical plans · proposals dashed. Depths and widths are illustrative.";
     status();
     $("networkPanel").hidden=!mode;
     $("networkWet").hidden=mode==="fixtures";
@@ -286,7 +340,7 @@ export function networkViewer(scene,redraw,switchMode,lights){
         baseLights??=new Set(lights().map(([x,y])=>x+","+y));
         const here=vicinity(pack,i,j);
         if(routes)here.push(...vicinity(routes,i,j));
-        block=pipeGeometry(here,baseLights,street,park);
+        block=pipeGeometry(aerial?here.filter(r=>r[0]!=="pole"):here,baseLights,street,park);
         scene.add(block);
         stamp=key;visible();
         status();
@@ -307,20 +361,25 @@ export function networkViewer(scene,redraw,switchMode,lights){
   }
   function pick(ray){
     if(!mode || !block)return false;
-    const hit=ray.intersectObjects(block.children.filter(m=>m.visible),false)[0];
+    const meshes=block.children.filter(m=>m.visible);
+    if(wires?.visible)meshes.push(...wires.children);
+    let hit=ray.intersectObjects(meshes,false)[0];
+    if(wires?.visible && (!hit || hit.distance>420))
+      hit=nearWire(wires,ray,innerWidth<740?10:6,innerHeight);
     if(!hit || hit.distance>420){clear();return mode!=="fixtures";}
     const row=hit.object.userData.items[hit.instanceId].row;
-    const [kind,src,id,title,info]=row, meta=index.sources[src];
+    const [kind,src,id,title,info]=row;
+    const meta=hit.object.parent===wires?aerial.sources[src]:index.sources[src];
     selection.hidden=false;
     selection.style.setProperty("--hue",networks[hit.object.userData.category][1]);
     $("networkTitle").textContent=title||meta.label;
     $("networkInfo").textContent=info || (fixtures.has(kind)?"Generic symbol at a mapped location.":"Depth and size may be schematic.");
-    if(planNetworks[kind]){
+    if(planNetworks[kind] || kind==="wire" || kind==="surveyPole"){
       $("networkInfo").textContent+=" "+[meta.date,row[9].layer].filter(Boolean).join(" · ");
     }
     $("networkSource").textContent=meta.label+" · "+id+" ↗";
     $("networkSource").href=meta.url;
     return true;
   }
-  return {get mode(){return mode;},get scope(){return scope;},get selected(){return !selection.hidden;},setView,render,pick,clear};
+  return {syncOverhead,get subset(){return subset;},set subset(value){subset=value;},get mode(){return mode;},get scope(){return scope;},get selected(){return !selection.hidden;},setView,render,pick,clear};
 }

@@ -310,6 +310,21 @@ export function drapeTrees(group, terrain) {
   if (terrain.enabled) for (const mesh of group.children) liftVertices(mesh, terrain);
 }
 
+// Harvard Square mixes building batches with paving, traffic and café furniture.
+// Keep actors rigid and leave every owned face and instance for seatBuildings.
+export function drapeSquareDetails(group, start, terrain) {
+  if (!terrain.enabled) return;
+  for (const root of group.children.slice(start)) {
+    const first = root.isMesh ? root : root.getObjectByProperty("isMesh", true);
+    const data = first?.userData;
+    if (!data || data.rows || data.instances || data.landmarkRow !== undefined || data.bldgID) continue;
+    const { x, z } = root.position;
+    if (x || z) root.position.y += terrain.elevationAt(x, -z);
+    else if (root.name === "Harvard Square ground") root.geometry = drapeGeometry(root.geometry, terrain);
+    else drapeDetails(root, terrain);
+  }
+}
+
 // Static street studies and waterfront scenery contain nested batches,
 // including LOD groups whose local origins differ from the city origin.
 // World coordinates locate the ground. Keep shared instanced models intact.
