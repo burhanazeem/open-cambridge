@@ -1,6 +1,7 @@
 // A local contact-shadow texture built once per block. The map is sampled
 // in world space, independently of the repeating material UVs.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { grassFinish } from "./memorial-lawn.mjs";
 import { sidewalk } from "../journey/central/sidewalk.mjs";
 import { grainMaps } from "./grain.js";
@@ -69,13 +70,40 @@ export function streetMaterials(source, pixels, anisotropy = 4) {
   // Keep an independent material for the illustrated avenues. A block
   // can still be visible while a neighbouring one is being prepared.
   let turf;
-  function bake(group, buildings, x, y) {
-    if (sections) sections.update(x, -y);
-    const size = 640,
-      scale = pixels / size;
-    // Keep the grid fixed to the block when the camera moves.
+  const size = 640, scale = pixels / size;
+  // Prepare only the incoming meshes. Painting the shared map must wait
+  // until the previous block can no longer be drawn.
+  function* prepare(group, buildings, x, y) {
     const cx = Math.round(x * scale) / scale,
       cy = Math.round(y * scale) / scale;
+    for (const mesh of group.children) {
+      if (mesh.material.aoMap !== field) continue;
+      if (group.userData.paved && mesh.material === mats.grass.mat) {
+        if (!turf) {
+          turf = mats.grass.mat.clone();
+          turf.onBeforeCompile = grassFinish;
+        }
+        mesh.material = turf;
+      }
+      yield;
+      const pos = mesh.geometry.attributes.position;
+      const uv = new T.BufferAttribute(new Float32Array(2 * pos.count), 2);
+      for (let i = 0; i < pos.count; i++) {
+        if (i && i % 16384 === 0) yield;
+        uv.setXY(i, 0.5 + (pos.getX(i) - cx) / size, 0.5 + (-pos.getZ(i) - cy) / size);
+      }
+      mesh.geometry.setAttribute("uv1", uv);
+    }
+    return () => paint(group, buildings, x, y, cx, cy);
+  }
+
+  function bake(...args) {
+    const publish = finishNow(prepare(...args));
+    publish();
+  }
+
+  function paint(group, buildings, x, y, cx, cy) {
+    if (sections) sections.update(x, -y);
     ctx.resetTransform();
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, pixels, pixels);
@@ -132,21 +160,6 @@ export function streetMaterials(source, pixels, anisotropy = 4) {
     }
     ctx.restore();
     field.needsUpdate = true;
-    for (const mesh of group.children) {
-      if (mesh.material.aoMap !== field) continue;
-      if (group.userData.paved && mesh.material === mats.grass.mat) {
-        if (!turf) {
-          turf = mats.grass.mat.clone();
-          turf.onBeforeCompile = grassFinish;
-        }
-        mesh.material = turf;
-      }
-      const pos = mesh.geometry.attributes.position;
-      const uv = new T.BufferAttribute(new Float32Array(2 * pos.count), 2);
-      for (let i = 0; i < pos.count; i++)
-        uv.setXY(i, 0.5 + (pos.getX(i) - cx) / size, 0.5 + (-pos.getZ(i) - cy) / size);
-      mesh.geometry.setAttribute("uv1", uv);
-    }
   }
-  return { mats, bake, get waterfront() { return waterfront(); } };
+  return { mats, bake, prepare, get waterfront() { return waterfront(); } };
 }

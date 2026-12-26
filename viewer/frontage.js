@@ -2,6 +2,7 @@
 // remain separate. Every small detail is instanced and picks back to its source row.
 import { longfellowFront } from "./longfellow.js";
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import { detailBay, belt } from "./details.js";
 import { storefront } from "./shop.js";
 import { streetDirection, wallSupports, shopClearance } from "./entry.js";
@@ -184,7 +185,7 @@ export function relief(group, mats, opts = {}) {
     glass = [],
     footings = [],
     profiles = new Map();
-  function flush() {
+  function* flushSteps() {
     for (const [items, material, isGlass, profile] of [
       [blocks, mats.solid.mat, false],
       [glass, mats.glass.mat, true],
@@ -192,6 +193,7 @@ export function relief(group, mats, opts = {}) {
       ...Array.from(profiles, ([name, items]) => [items, name === "opal" ? opal : profileFinish, false, name]),
     ]) {
       if (!items.length) continue;
+      yield;
       const mesh = new T.InstancedMesh(
         profile === "canvas" ? canvasProfile() : profile === "opal" ? new T.BoxGeometry() :
           profile ? windowProfile(profile) : isGlass ? new T.PlaneGeometry() : new T.BoxGeometry(),
@@ -203,6 +205,7 @@ export function relief(group, mats, opts = {}) {
       const rows = (mesh.userData.instances = new Uint32Array(items.length));
       const m = new T.Matrix4();
       for (let i = 0; i < items.length; i++) {
+        if (i && i % 1024 === 0) yield;
         const [row, X, Y, H, nx, ny, w, h, d, c] = items[i];
         m.set(-ny * w, 0, nx * d, X, 0, h, 0, H, -nx * w, 0, -ny * d, -Y, 0, 0, 0, 1);
         mesh.setMatrixAt(i, m);
@@ -505,5 +508,5 @@ export function relief(group, mats, opts = {}) {
     if (stats && (stats.bays || stats.courses || stats.frames)) b.workFront = stats;
     return placed;
   }
-  return { building, flush };
+  return { building, flushSteps, flush: () => finishNow(flushSteps()) };
 }

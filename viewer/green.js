@@ -1,3 +1,4 @@
+import { finishNow } from "./slices.mjs";
 import { shapeCrown } from "./tree-records.mjs";
 import { barkRelief } from "./bark-relief.mjs";
 // Distances in feet. Tree caliper is the diameter at breast height, in inches.
@@ -645,14 +646,22 @@ function treeGeometry(T, curb, castShadows) {
 
 // Ordered [x, z, caliper, distant?] tuples use exactly the same units and
 // defaults as tree(). All transferable arrays own their entire buffers.
-export function generateTrees(T, points, curb = 0, castShadows = false) {
+export function generateTrees(...args) {
+  return finishNow(generateTreeSteps(...args));
+}
+
+// A blocked worker must not put a whole block of trees on one frame.
+export function* generateTreeSteps(T, points, curb = 0, castShadows = false) {
   // Shrubs share the tree worker and batches. A string tag distinguishes
   // their width/height arguments from the normal numeric tree records.
   const { tree, shrub, collect } = treeGeometry(T, curb, castShadows);
+  let count = 0;
   for (const point of points) {
+    if (++count % 8 === 0) yield;
     if (point[0] === "shrub") shrub(point[1], point[2], point[3], point[4]);
     else tree(...point);
   }
+  yield;
   return collect();
 }
 

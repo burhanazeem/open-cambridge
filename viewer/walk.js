@@ -1,3 +1,4 @@
+import { uploadSteps } from "./walk-upload.mjs";
 import { seatEnvelopeGround } from "./envelope-ground.mjs";
 import { showChecks } from "./site-checks.mjs";
 import { scenarioPanel, wireProposal } from "./scenarios.mjs";
@@ -33,7 +34,7 @@ import { recordsFor } from "./walk-records.js";
 import { setWallFinish } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
 import { blockFinish, crossingView, neighborhoodMaterials } from "./walk-paving.mjs";
-import { rampGrades } from "./ramp-grades.mjs";
+import { rampGradeSteps } from "./ramp-grades.mjs";
 import { drawTactile } from "./tactile.mjs";
 import { drawApproachSigns } from "./approach-signs.mjs";
 import { afterRain, precipitation } from "./rain.js";
@@ -70,13 +71,13 @@ import {
 } from "./bike.mjs";
 import { finishNow, runSlices } from "./slices.mjs";
 import { drawGroundSteps } from "./ground.js";
-import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTrees, seatBuildingsSteps } from "./terrain.js";
+import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
-import { generateTrees, greenery } from "./green.js";
+import { generateTreeSteps, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
@@ -590,7 +591,9 @@ function advanceRide(dt) {
 function setup() {
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
-  contact = streetContact(renderer);
+  // On dense desktop displays the street view is already supersampled.
+  // Avoid an additional multisample resolve above a full HD frame.
+  contact = streetContact(renderer, { highDensityLimit: 2100000 });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -825,7 +828,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined, finish);
   if (finish) {
     drawTactile(g, x, y);
-    rampGrades(g, x, y);
+    yield;
+    yield* rampGradeSteps(g, x, y);
   }
   yield;
   if (illustratedStreet && state.stopSigns) drawApproachSigns(g, x, y);
@@ -896,6 +900,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
   drapeProps(g, terrain, surfaceCount);
+  yield;
   if (fittings) drapeDetails(fittings, terrain);
   if (street) drapeDetails(street.life, terrain);
   if (!sites.length && buildings) prepared = yield buildings;
@@ -945,7 +950,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     addDecks(h, ordinary, terrain, streets, x, y);
     yield;
     const flora = greenery(T, t, 0, { castShadows: true });
-    flora.finish(buffers ?? generateTrees(T, points, 0, true));
+    flora.finish(buffers ?? (yield* generateTreeSteps(T, points, 0, true)));
     if (plaza) {
       const added = greenery(T, t, 0, { castShadows: true });
       if (harvard && finished) for (const [east, north] of squareTrees()) added.tree(east, -north, 8);
@@ -954,8 +959,10 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       drapeSquareDetails(h, furnitureStart, terrain);
       added.finish();
     }
-    drapeTrees(t, terrain);
+    yield;
+    yield* drapeTreeSteps(t, terrain);
     canopyLight(t);
+    yield;
     if (along) {
       g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
       if (g.userData.leaves) {
@@ -964,6 +971,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       }
     }
   }
+  yield;
+  const paintGround = detail ? yield* surfaces.prepare(pavement, group, x, y) : null;
   yield;
   // Three would otherwise scan every new vertex for culling during the
   // first visible frame. Prepare those bounds in the same movement slices.
@@ -978,6 +987,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
       if (!target.boundingSphere) target.computeBoundingSphere();
       yield;
     }
+    // Rooftop panning hides the trees. A transit ride still uses street level.
+    yield* uploadSteps(renderer, state.roof && !ride?.pose ? [g, h] : [g, h, t]);
   }
   // The AO canvas and the active materials are shared with the visible
   // block. From here through publication never give up the main thread.
@@ -986,7 +997,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     lighting.tintTrees(t);
     if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
-  if (detail) surfaces.bake(pavement, group, x, y);
+  paintGround?.();
   for (const [b, appearance] of appearances) Object.assign(b, appearance);
   groundMats = street?.mats ?? nextMats;
   art.on.value = detail ? 1 : 0;
@@ -1811,7 +1822,7 @@ function draw() {
   if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
   network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
-    !utilities.mode && !riverDesign, avenue?.life.userData, terrain);
+    !utilities.mode && !riverDesign, avenue?.life.userData, terrain, previousMaterials);
   const glow = wet || liveLook?.nightFactor > 0 || timedLook?.nightFactor > 0;
   // The transparent X-ray copies have no mirror sampler.
   const reflective = wet && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);

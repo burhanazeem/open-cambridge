@@ -226,7 +226,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
   const applied = group.userData.housingDetails = new Map();
   let count = 0;
   for (const b of near) {
-    if (count === 8) {
+    if (count === 2) {
       yield;
       count = 0;
     }
@@ -430,11 +430,13 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
   }
   yield;
   workWalls.flush();
+  yield;
   workRoofs.flush();
   yield;
-  decoration.flush();
+  yield* decoration.flushSteps();
   yield;
   roofs.flush();
+  yield;
   attic.flush();
   for (const pair of groups.values()) {
     yield;

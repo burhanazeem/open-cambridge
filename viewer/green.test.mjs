@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
-import { generateTrees, greenery, treeTransfers } from "./green.js";
+import { generateTrees, generateTreeSteps, greenery, treeTransfers } from "./green.js";
 import { barkRelief } from "./bark-relief.mjs";
 import { dispose, disposeMaterials } from "./dispose.js";
 
@@ -181,4 +181,16 @@ test("a block swap frees old geometry immediately and releases its materials onc
   disposeMaterials(pending);
   assert.equal(pending.size, 0);
   assert.deepEqual(released, [geometry, material.map, material]);
+});
+
+test("inline fallback pauses between tree batches and matches worker geometry", () => {
+  const points = Array.from({ length: 20 }, (_, i) => [i * 12, -20, 12, true]);
+  points.push(["shrub", 9, 5, 3, 4]);
+  const steps = generateTreeSteps(T, points, 0, true);
+  const result = [];
+  let step;
+  while (!(step = steps.next()).done) result.push(step.value);
+  assert.ok(result.length >= 2);
+  assert.ok(result.every(value => value === undefined));
+  assert.deepEqual(step.value, generateTrees(T, points, 0, true));
 });

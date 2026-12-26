@@ -55,13 +55,13 @@ void main() {
 }`;
 
 // Avoid large multisampled frame buffers at supersampled or UHD resolutions.
-export function contactSamples(width, height, pixelRatio) {
+export function contactSamples(width, height, pixelRatio, highDensityLimit = 2500000) {
   const area = width * height;
-  if (area > 3200000 || (area > 2500000 && pixelRatio >= 1.4)) return 0;
+  if (area > 3200000 || (area > highDensityLimit && pixelRatio >= 1.4)) return 0;
   return area <= 1680000 ? 4 : 2;
 }
 
-export function streetContact(renderer, { stencil = false, film = false } = {}) {
+export function streetContact(renderer, { stencil = false, film = false, highDensityLimit } = {}) {
   const size = new T.Vector2();
   let target, quad;
   const view = new T.Camera();
@@ -126,7 +126,7 @@ export function streetContact(renderer, { stencil = false, film = false } = {}) 
       renderer.render(scene, cam);
       return;
     }
-    const samples = contactSamples(w, h, renderer.getPixelRatio());
+    const samples = contactSamples(w, h, renderer.getPixelRatio(), highDensityLimit);
     if (target && (target.width !== w || target.height !== h || target.samples !== samples)) release();
     if (!target) allocate(w, h, samples);
     const p = cam.projectionMatrix.elements;
