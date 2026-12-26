@@ -106,7 +106,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
       if (Math.min(w, h, d) <= 0.001) return;
       const pos = new T.Vector3(X + u * x + v * z, y + base + h / 2, -Y - v * x + u * z);
       const rotation = new T.Quaternion().setFromEuler(new T.Euler(0, Math.atan2(v, u) + turn, tilt, "YXZ"));
-      list.push([new T.Matrix4().compose(pos, rotation, new T.Vector3(w, h, d)), color, row]);
+      list.push([new T.Matrix4().compose(pos, rotation, new T.Vector3(w, h, d)), color, row, frame.trimGrade]);
     };
     function box(x, y, z, w, h, d, color, tilt = 0, turn = 0) {
       place(cubes, x, y, z, w, h, d, color, tilt, turn);
@@ -162,7 +162,10 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue") {
     const mesh = new T.InstancedMesh(shape, mat, list.length);
     const rows = (mesh.userData.instances = new Uint32Array(list.length));
     const color = new T.Color();
-    list.forEach(([transform, finish, row], i) => {
+    list.forEach(([transform, finish, row, grade], i) => {
+      // A lower entrance can have a different threshold from the rest
+      // of its block. Keep a sparse exception only on affected batches.
+      if (grade) (mesh.userData.trimGrades ??= new Float32Array(list.length))[i] = grade;
       mesh.setMatrixAt(i, transform);
       mesh.setColorAt(i, color.setHex(finish));
       rows[i] = row;

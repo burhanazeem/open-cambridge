@@ -1,9 +1,10 @@
+import { courtPlantings, courts } from "./neighborhood-gardens.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { readCity } from "./context.js";
 import { createWalls } from "./roam.mjs";
-import { racks, cycleParking } from "./district-racks.mjs";
+import { racks, schoolRacks, displayBikes, cycleParking } from "./district-racks.mjs";
 import { districtStudy } from "./districts.mjs";
 
 async function snapshot() {
@@ -35,14 +36,15 @@ test("rack anchors sit on the surveyed walks and the bikes clear solid buildings
   const walls = createWalls(B);
   assert.equal(new Set(racks.map((r) => r[1])).size, racks.length);
   assert.equal(new Set(racks.map((r) => r.slice(2, 4).join())).size, racks.length);
-  for (const [row, id, x, y, angle] of racks) {
+  for (const record of [...racks, ...schoolRacks, ...displayBikes]) {
+    const [row,id,x,y,angle] = record;
     assert.ok(districtStudy(B.find((b) => b[4] === row)));
-    assert.ok(
+    if (racks.includes(record)) assert.ok(
       streets.walks.some((p) => inside(p, x * 10, y * 10)),
       String(id),
     );
     const a = (angle * Math.PI) / 180;
-    for (const d of [-3, 0, 3]) {
+    for (const d of (displayBikes.includes(record) ? [0,1,3.43] : [-3,0,3])) {
       const X = x + d * Math.sin(a),
         Y = y + d * Math.cos(a);
       assert.ok(!walls.inside(X, Y));
@@ -70,4 +72,40 @@ test("parking uses one draw per block, with less detail on small screens and two
     mesh.geometry.dispose();
     mesh.material.dispose();
   }
+});
+
+test("illustrated planting beds stay off mapped routes and clear the tree inventory", async () => {
+  const { B, streets } = await snapshot();
+  const walls = createWalls(B);
+  const hits = [];
+  for (const [row, {trees, shrubs}] of courts) {
+    assert.ok(districtStudy(B.find((b) => b[4]===row)));
+    for (const [x,y,d] of [...trees,...shrubs]) {
+      assert.ok(d>0 && !walls.inside(x,y), String([row,x,y]));
+      for (const key of ["roads","walks","footpaths","drives","parking"])
+        if (streets[key].some((p) => inside(p,x*10,y*10))) hits.push([row,x,y,key]);
+    }
+    for (const [x,y] of trees)
+      if (streets.trees.some(([a,b]) => Math.hypot(x-a/10,y-b/10)<8)) hits.push([row,x,y,"tree"]);
+  }
+  assert.deepEqual(hits, []);
+});
+
+test("a garden follows the site through visibility and mobile detail changes", () => {
+  function draw(sites, x, mobile=false) {
+    const points=[];
+    courtPlantings(sites, {
+      tree: (x,z,d,far) => points.push([x,z,d,far]),
+      shrub: (x,z,w,h) => points.push(["shrub",x,z,w,h]),
+    },x,-1080,mobile);
+    return points;
+  }
+  const site=new Set([8257]);
+  assert.deepEqual(draw(null,1300),[]);
+  assert.deepEqual(draw(new Set([7916]),1300),[]);
+  assert.deepEqual(draw(site,2200),[]);
+  const near=draw(site,1300), far=draw(site,1700,true);
+  assert.ok(near.some(p=>p[0]==="shrub"));
+  assert.ok(near.some(p=>p[1]===1064 && p[3]===false));
+  assert.ok(far.length && far.length<near.length && far.every(p=>p[3]===true));
 });

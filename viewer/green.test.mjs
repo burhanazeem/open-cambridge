@@ -50,7 +50,7 @@ test("tree sheets survive block disposal while geometry and lighting are local",
 });
 
 test("tree geometry transfers without a canvas and mounts with the same data as inline trees", (t) => {
-  const points = [[10, 20], [1.3, -2.6, 6], [-8, -10, 36, true]];
+  const points = [[10, 20], [1.3, -2.6, 6], [-8, -10, 36, true], ["shrub", 6, -2, 4.5, 3.2]];
   const dense = Array.from({ length: 85 }, (_, i) => [i * 4.3, -20, 28]);
   const cases = [[points, false], [dense, true], [[], true]].map(([trees, castShadows]) => {
     const buffers = generateTrees({ Vector3: T.Vector3 }, trees, 3, castShadows);
@@ -68,7 +68,10 @@ test("tree geometry transfers without a canvas and mounts with the same data as 
   for (const { trees, castShadows, received } of cases) {
     const inline = new T.Group(), worker = new T.Group();
     const flora = greenery(T, inline, 3, { castShadows });
-    for (const point of trees) flora.tree(...point);
+    for (const point of trees) {
+      if (point[0] === "shrub") flora.shrub(...point.slice(1));
+      else flora.tree(...point);
+    }
     flora.finish();
     greenery(T, worker, 3, { castShadows }).finish(received);
     const transferred = new Set(treeTransfers(received));

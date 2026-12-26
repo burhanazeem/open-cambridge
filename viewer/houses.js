@@ -195,7 +195,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
     const ready = shells?.rows.get(row);
     const design = !plain && district?.sites.get(row);
     const shape = ready ? null : official || fallback(b, design?.height ?? avenue?.height(b));
-    const size = ready ?? dimensions(shape);
+    const size = ready ?? dimensions(shape, design?.supported);
     const { h, drop } = size;
     if (drop > 0 || (!official && !b[1] && !design?.height)) heightAdjustments.set(row, { drop, peak: h });
     if (!official && !ready) raiseLink(shape, design);

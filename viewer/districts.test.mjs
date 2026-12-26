@@ -8,7 +8,7 @@ import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { ensureTiles, hasModel, shellInputs, raiseLink } from "./houses.js";
 import { landmarkFor } from "./campus/landmarks.mjs";
 import { atlasColor, squareBuilding } from "./harvard-square-data.mjs";
-import { isAvenueStudy } from "./avenue.mjs";
+import { isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { selectPilot } from "./pilot.js";
 import { westHeight } from "./circuit-west.mjs";
 import { createWalls } from "./roam.mjs";
@@ -67,7 +67,8 @@ test("every study has a unique, current, previously generic wall", () => {
         !landmarkFor(b) &&
         !squareBuilding(b) &&
         !atlasColor(b) &&
-        !isAvenueStudy(b) &&
+        !isNamedAvenueStudy(b) &&
+        (!isAvenueStudy(b) || (row === 18176 && b[0] === "74-4" && b[1] === 83 && !b[6])) &&
         !westHeight(b) &&
         !b[9] &&
         !reviewed.has(row),
@@ -109,6 +110,44 @@ test("only the matching temporary fence at the illustrated Kendall station is hi
   assert.ok(!stationWork(sites, 1529, "FENCE", fence.slice(0, -2)));
   assert.ok(!stationWork(sites, 1529, "FENCE", fence.with(-1, 0)));
   assert.ok(!stationWork(null, 1529, "FENCE", fence));
+});
+
+test("the mobility hub removes just the matching temporary fence, never a retaining wall", () => {
+  const study = districtStudy(byRow.get(17900));
+  const sites = new Map([[17900, study]]);
+  const fence = [
+    85839, -47396, 85882, -47092, 85940, -46921, 86012, -46495, 86093, -46129,
+    86132, -46026, 86181, -45936, 86468, -45947, 86710, -45948, 86731, -46040,
+  ];
+  assert.ok(study.mobilityHub);
+  assert.ok(stationWork(sites, 462, "FENCE", fence));
+  assert.ok(!stationWork(sites, 462, "RETWALL", fence));
+  assert.ok(!stationWork(sites, 462, "FENCE", fence.with(5, 0)));
+  assert.ok(!stationWork(sites, 462, "FENCE", fence.slice(2)));
+  assert.ok(!stationWork(sites, 463, "FENCE", fence));
+  assert.ok(!stationWork(new Map(), 462, "FENCE", fence));
+});
+
+test("only matched walkway meshes keep their surveyed underside above grade", () => {
+  for (const [row, study] of plans) {
+    if (!study.supported) continue;
+    const shape = shapes.get(row), b = byRow.get(row);
+    const measured = dimensions(shape, true), ordinary = dimensions(shape);
+    assert.ok(ordinary.drop > 30);
+    assert.equal(measured.base, shape.floor);
+    assert.equal(measured.drop, 0);
+    assert.equal(study.type, "OVHD-WALKWAY");
+    assert.ok(Math.abs(measured.h - study.sourcePeak) < 0.005);
+    assert.equal(districtHeight(b), study.sourcePeak);
+    const [x, y] = b.box;
+    assert.equal(districtSites([b], x - 800, y, true, hasModel).get(row), study);
+    for (const metadata of [null, b[6].with(0, "new"), b[6].with(4, 75)])
+      assert.equal(districtStudy(b.with(6, metadata)), undefined);
+    const { faces } = wallPlanes(shape, measured, null, null, null, () => {});
+    const frames = districtFrames(b, faces, study, streets);
+    assert.ok(frames.length && frames.every(({ f }) => f.base >= ordinary.drop - 0.1));
+    assert.deepEqual(dimensions(shape), ordinary);
+  }
 });
 
 test("tour stops are outside footprints and return to their heading from the roof", () => {
@@ -171,7 +210,7 @@ test("all elevations fit their source triangles and draw at every detail level",
     try {
       const b = byRow.get(row);
       const shape = shapes.get(row) ?? fallback(b, study.height);
-      const size = dimensions(shape);
+      const size = dimensions(shape, study.supported);
       if (study.soffit) {
         assert.equal(study.type, "OVHD-WALKWAY");
         assert.ok(!b[6] && study.soffit > 10 && study.soffit < size.h);

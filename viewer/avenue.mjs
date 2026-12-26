@@ -95,8 +95,12 @@ const isKiosk = (b) => b[4] === 15272 && b[0] === "999-3888" && b[2] === "OUTBLD
 
 // Keep possible street designs on the rendering thread. They need the
 // original wall planes, and an unmatched row may use an illustrated height.
+export function isNamedAvenueStudy(b) {
+  return !!(isKiosk(b) || studyFor(b));
+}
+
 export function isAvenueStudy(b) {
-  return !!(isKiosk(b) || studyFor(b) || genericStudy(b));
+  return isNamedAvenueStudy(b) || !!genericStudy(b);
 }
 
 // Far walls use just two triangles per edge. A second row of real footprints

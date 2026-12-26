@@ -7,6 +7,7 @@ import { streetsideLife } from "./streetside-life.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
+import { gateOpenings, gates } from "./neighborhood-gates.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
@@ -40,6 +41,7 @@ import { createTimedSky } from "./timed-sky.mjs";
 import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
 import { streetscape } from "./intersection.js";
+import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
@@ -566,7 +568,13 @@ async function buildBlock(seq, x, y, force) {
   if (bank) riverStreets ??= localStreets(streets);
   const local = bank ? riverStreets : streets;
   const harvard = !state.plain && nearHarvard(x, y);
+  const frontages = !state.plain && state.districts
+    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere) : null;
   const points = state.plain ? [] : blockTrees(x, y, along, local);
+  courtPlantings(frontages, {
+    tree: (...point) => points.push(point),
+    shrub: (...point) => points.push(["shrub", ...point]),
+  }, x, y, innerWidth < 700);
   // Only movement can keep drawing the previous block. Opening the page,
   // jumping to a distant camera or changing modes must never wait on a worker.
   const pending = !force && points.length && requestTrees(seq, points);
@@ -575,8 +583,6 @@ async function buildBlock(seq, x, y, force) {
   // if a building ID no longer identifies one and only one footprint.
   const studies = along ? group.filter(studyFor) : [];
   const omit = along ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
-  const frontages = !state.plain && state.districts
-    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere) : null;
   const sites = state.plain ? [] : selectPilot(x, y, 485, omit).filter(({ id }) => {
     const b = byId.get(id);
     return !b || keep(b);
@@ -609,8 +615,9 @@ async function buildBlock(seq, x, y, force) {
   const surfaceCount = g.children.length;
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, fixtures, (...run) =>
-    (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run));
+  if (!state.plain) streetscape(g, streets, x, y, fixtures,
+    (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
+    gateOpenings(frontages, gates));
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -2199,6 +2206,10 @@ function describe(b) {
   const notes = exterior ? clean(exterior.name) + " · Illustrated façade. Windows, finishes and entrances are approximate. " +
     (exterior.height ? "Illustrated height " + fmt(exterior.height) + " ft" +
       (exterior.peak ? " at base, with an upper volume at " + fmt(exterior.peak) + " ft" : "") + ". " : "") +
+    (exterior.sourcePeak !== undefined && exterior.peak
+      ? "An illustrated upper volume reaches " + fmt(exterior.peak) +
+        " ft above grade. The City model shows an earlier construction stage. " : "") +
+    (exterior.supported ? "The deck keeps its clearance above the City model’s ground level. " : "") +
     (exterior.soffit ? "Illustrated underside " + fmt(exterior.soffit) + " ft above grade. " : "") +
     "Choose Geometry to see the source shape."
     : facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :

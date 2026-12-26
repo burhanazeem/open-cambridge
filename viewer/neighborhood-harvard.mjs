@@ -1,0 +1,26 @@
+// Additional elevations in Old Cambridge. These are render-only studies.
+// See walk/NEIGHBORHOOD-HARVARD.md for dated sources and limitations.
+import {kennedy,drawKennedy} from './neighborhood-harvard-kennedy.mjs'
+import {winthrop,drawWinthrop} from './neighborhood-harvard-winthrop.mjs'
+import {adams,drawAdams} from './neighborhood-harvard-adams.mjs'
+import {anchors,drawAnchors} from './neighborhood-harvard-anchors.mjs'
+import {clubs,drawClubs} from './neighborhood-harvard-clubs.mjs'
+import {cottages,drawCottages} from './neighborhood-harvard-cottages.mjs'
+import {corners,drawCorners} from './neighborhood-harvard-corners.mjs'
+import {pavilions,drawPavilions} from './neighborhood-harvard-pavilions.mjs'
+import {story,drawStory} from './neighborhood-harvard-story.mjs'
+import {auburn,drawAuburn} from './neighborhood-harvard-auburn.mjs'
+import {courts,drawCourts} from './neighborhood-harvard-courts.mjs'
+import {hilliard,drawHilliard} from './neighborhood-harvard-hilliard.mjs'
+import {yard,drawYard} from './neighborhood-harvard-yard.mjs'
+import {cgis,drawCgis} from './neighborhood-harvard-cgis.mjs'
+import {prescott,drawPrescott} from './neighborhood-harvard-prescott.mjs'
+import {ware,drawWare} from './neighborhood-harvard-ware.mjs'
+import {chapel,drawChapel} from './neighborhood-harvard-chapel.mjs'
+import {kirkland,drawKirkland} from './neighborhood-harvard-kirkland.mjs'
+import {divinity,drawDivinity} from './neighborhood-harvard-divinity.mjs'
+import {francis,drawFrancis} from './neighborhood-harvard-francis.mjs'
+import {garden,drawGarden} from './neighborhood-harvard-garden.mjs'
+import {radcliffe,drawRadcliffe} from './neighborhood-harvard-radcliffe.mjs'
+export const studies={...kennedy,...winthrop,...adams,...anchors,...clubs,...cottages,...corners,...pavilions,...story,...auburn,...courts,...hilliard,...yard,...cgis,...prescott,...ware,...chapel,...kirkland,...divinity,...francis,...garden,...radcliffe}
+export function draw(f,p,s){return drawKennedy(f,p,s)||drawWinthrop(f,p,s)||drawAdams(f,p,s)||drawAnchors(f,p,s)||drawClubs(f,p,s)||drawCottages(f,p,s)||drawCorners(f,p,s)||drawPavilions(f,p,s)||drawStory(f,p,s)||drawAuburn(f,p,s)||drawCourts(f,p,s)||drawHilliard(f,p,s)||drawYard(f,p,s)||drawCgis(f,p,s)||drawPrescott(f,p,s)||drawWare(f,p,s)||drawChapel(f,p,s)||drawKirkland(f,p,s)||drawDivinity(f,p,s)||drawFrancis(f,p,s)||drawGarden(f,p,s)||drawRadcliffe(f,p,s)}

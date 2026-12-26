@@ -5,7 +5,7 @@ import { Batch } from "./ground.js";
 import { facadeBatches } from "./avenue-batches.mjs";
 import { roofField } from "./avenue-light.mjs";
 import { illustrationHeight } from "./avenue-catalog.mjs";
-import { isAvenueStudy } from "./avenue.mjs";
+import { isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { districtFrames, faceDistance } from "./district-frames.mjs";
 import { districtWall, finishes } from "./district-wall.mjs";
 import { cycleParking } from "./district-racks.mjs";
@@ -16,7 +16,14 @@ import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
 import * as squares from "./district-squares.mjs";
 
-export const districts = [harvard, mit, kendall, squares];
+import * as harvardArea from "./neighborhood-harvard.mjs";
+import * as techArea from "./neighborhood-tech.mjs";
+import * as eastArea from "./neighborhood-east.mjs";
+import * as midArea from "./neighborhood-mid.mjs";
+import * as westArea from "./neighborhood-west.mjs";
+
+export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea];
+export const districts = [harvard, mit, kendall, squares, ...neighborhoods];
 const drawings = new Map();
 for (const district of districts)
   for (const [row, study] of Object.entries(district.studies)) {
@@ -26,8 +33,19 @@ for (const district of districts)
 
 export function districtStudy(b) {
   const study = drawings.get(b[4])?.study;
-  if (!study || study.id !== b[0] || b[2] !== (study.type ?? "BLDG") || b[9] || isAvenueStudy(b)) return;
+  if (!study || study.id !== b[0] || b[2] !== (study.type ?? "BLDG") || b[9]) return;
+  // Russell Street's corner shop shares an 83-foot fallback with its
+  // neighbor. Only this unmeshed, automatically illustrated shop changes
+  // here. A named Avenue illustration always takes precedence.
+  if (isAvenueStudy(b) && (b[4] !== 18176 || isNamedAvenueStudy(b))) return;
   if ((study.height || study.soffit) && (b[6] || study.sourceHeight !== b[1])) return;
+  if (study.supported && (b[2] !== "OVHD-WALKWAY" || !b[6] || study.sourcePeak == null)) return;
+  // Measured clearances and artwork based on a construction-stage mesh
+  // are valid only while its acquisition date, top and footprint match.
+  if (
+    study.sourcePeak !== undefined &&
+    (study.sourcePeak !== b[6]?.[4] || study.sourceDate !== b[6]?.[0] || study.sourceHeight !== b[1])
+  ) return;
   return study;
 }
 
@@ -41,7 +59,7 @@ export function districtSites(near, x, y, mobile, hasModel, owned) {
     if (!study || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
-    if (study.height || study.soffit || distance < (mobile ? 350 : 505)) sites.set(b[4], study);
+    if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505)) sites.set(b[4], study);
   }
   return sites;
 }
@@ -51,19 +69,42 @@ export function districtSites(near, x, y, mobile, hasModel, owned) {
 const stationFence = [
   70258, -56773, 70186, -57470, 69755, -57421, 69829, -56696, 69687, -56565, 69565, -56533,
 ];
+// The 2020 survey also contains a construction perimeter through the
+// later Binney Street mobility hub. See walk/NEIGHBORHOOD-EAST.md.
+const hubFence = [
+  85839, -47396, 85882, -47092, 85940, -46921, 86012, -46495, 86093, -46129,
+  86132, -46026, 86181, -45936, 86468, -45947, 86710, -45948, 86731, -46040,
+];
+// Two other construction runs inside the later 585 Kendall building
+// and across its doors. The adjacent 121 Broadway site is separate.
+const platformFences = new Map([
+  [447, [
+    79585,-49405,80305,-49528,80741,-49598,81560,-49735,81284,-51408,81171,-51399,80873,-51312,
+    80900,-51208,80819,-51186,80795,-51288,79487,-50911,79503,-50861,79127,-50749,79192,-50388,
+    79210,-50208,79275,-49896,79336,-49508,79369,-49373,79425,-49378,
+  ]],
+  [1544, [79151,-50615,78824,-50850,78388,-50719,77949,-50595,78472,-49350,79003,-49451]],
+]);
+// The previous construction perimeter crossed the completed entrance and
+// public terrace facing the park at 441 Morgan. See NEIGHBORHOOD-EAST.md.
+const morganFence = [
+  105811,-25171,105837,-25133,106255,-25255,106555,-25337,106804,-25411,
+  107677,-25653,107902,-25687,108052,-25688,108414,-25783,
+];
 export function stationWork(sites, id, kind, path) {
-  return (
-    id === 1529 &&
-    kind === "FENCE" &&
-    !!sites?.get(17920)?.canopy &&
-    path.length === stationFence.length &&
-    stationFence.every((x, i) => path[i] === x)
-  );
+  if (!sites || kind !== "FENCE") return false;
+  let fence;
+  if (id === 1529 && sites.get(17920)?.canopy) fence = stationFence;
+  if (id === 3903 && sites.get(17874)?.morganEntry) fence = morganFence;
+  if (id === 462 && sites.get(17900)?.mobilityHub) fence = hubFence;
+  if (!fence && sites.get(17977)?.platform) fence = platformFences.get(id);
+  return !!fence && path.length === fence.length && fence.every((x, i) => path[i] === x);
 }
 
 // Use the same height for shadows and distant silhouettes as at the curb.
 export function districtHeight(b) {
   const study = districtStudy(b);
+  if (study?.supported) return study.sourcePeak;
   return study?.peak ?? study?.height ?? illustrationHeight(b);
 }
 
@@ -92,8 +133,8 @@ export function districtLayer({
   });
   const pens = facadeBatches(group, sky, field, mobile, "District");
   const details = ornaments(group);
-  // Only fill the gap from a drawn entrance to the pavement. Keep these
-  // slabs under the surveyed walks and follow the terrain separately.
+  // Entry slabs and court paint sit below surveyed walks. Drape the
+  // whole batch over the terrain after drawing the walls.
   const paving = ground && walk && new Batch(walk);
   if (paving) paving.alignSlabs = true;
   const material = districtWall(field, mobile);
@@ -107,7 +148,7 @@ export function districtLayer({
       if (!study) return;
       // Distant extrusions still use these heights even when the window
       // batches have been culled. Disclose that on the parcel too.
-      if (study.height || study.soffit) affected.set(row, study);
+      if (study.height || study.peak || study.soffit || study.supported) affected.set(row, study);
       const draw = drawings.get(row).draw;
       const frames = districtFrames(b, faces, study, streets);
       if (!frames.length) return;
@@ -130,16 +171,16 @@ export function districtLayer({
         f.mobile = mobile;
         f.dist = faceDistance(f, x, y);
         f.fine = f.dist < (mobile ? 105 : 195);
-        if (f.dist > (mobile ? 405 : 570) && !study.peak && !study.soffit && !study.canopy) continue;
+        if (f.dist > (mobile ? 405 : 570) && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);
-        pen.apron = (path, tint = 0xf5f1ea) => {
+        pen.apron = (path, tint = 0xf5f1ea, marking = false) => {
           if (!paving || f.base > 3 || f.dist > 315) return;
           const ring = path.flatMap(([a, b]) => [
             10 * (f.X + a * f.u + b * f.v),
             10 * (f.Y + a * f.v - b * f.u),
           ]);
-          paving.plane([ring], 0.357, new T.Color(tint));
+          paving.plane([ring], marking ? 0.38 : 0.357, new T.Color(tint));
         };
         const custom = draw(f, pen, study);
         if (!custom && !frontage(f, pen, study)) continue;
