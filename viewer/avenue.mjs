@@ -91,6 +91,14 @@ function genericStudy(b) {
   return [b[0], office ? "office" : "shop", color, 0, "", b[7]?.[2]];
 }
 
+const isKiosk = (b) => b[4] === 15272 && b[0] === "999-3888" && b[2] === "OUTBLDG";
+
+// Keep possible street designs on the rendering thread. They need the
+// original wall planes, and an unmatched row may use an illustrated height.
+export function isAvenueStudy(b) {
+  return !!(isKiosk(b) || studyFor(b) || genericStudy(b));
+}
+
 // Far walls use just two triangles per edge. A second row of real footprints
 // avoids a white hole at the end of the block without a second city mesh load.
 function horizon(group, all, near, x, y, mobile) {
@@ -180,7 +188,7 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
     draw(b, faces, distance) {
       // The small street structure by the Essex entrance is a separate
       // outbuilding. Retain the City roof and all four mapped walls.
-      if (b[4] === 15272 && b[0] === "999-3888" && b[2] === "OUTBLDG" && distance < 320) {
+      if (isKiosk(b) && distance < 320) {
         let drew = false;
         const seen = new Set();
         for (const [pts, , r] of faces) {
