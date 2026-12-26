@@ -95,7 +95,7 @@ def sample(city):
     """Evan Fields’s 100 random centerline points, hand labeled from imagery in 2023, against the same points here."""
     from build import SCENARIOS, forward, runs
     np, s = city.np, SCENARIOS["central"]
-    usable, legal = city.blank(), city.allowed()[0] & ~city.taken
+    usable, legal = city.blank(), city.allowed()[0] & ~city.taken & city.in_city
     for n, (r, k) in enumerate(city.index):
         use = legal[r, k]
         for flag in city.clear(n, s["corner"], s["crosswalk"]):
@@ -114,4 +114,4 @@ def sample(city):
     return dict(points=len(rows), hand_labeled=round(float(theirs.mean()), 2), estimate=round(float(ours.mean()), 2),
                 standard_error_of_gap=round(float(gap.std(ddof=1) / len(rows) ** .5), 3),
                 estimate_without_corner_hydrant_bus_crosswalk_clearance=round(float(relaxed.mean()), 2),
-                citywide_estimate=round(float(usable[city.in_city].sum(1).mean()), 2))
+                citywide_estimate=round(float(usable[city.in_city.any(1)].sum(1).mean()), 2))

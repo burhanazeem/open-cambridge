@@ -1,15 +1,15 @@
 {
  "snapshot": "2026-12-25",
- "block_faces": 3874,
- "faces_with_parking": 2187,
- "low": 22125,
- "central": 25011,
- "high": 29223,
- "metered_or_marked": 2732,
- "if_unlisted_allowed": 8529,
- "curb_miles": 265.1,
- "open_miles": 86.1,
- "loading_or_sight_line_ft": 24745,
+ "block_faces": 3938,
+ "faces_with_parking": 2194,
+ "low": 21755,
+ "central": 24578,
+ "high": 28781,
+ "metered_or_marked": 2795,
+ "if_unlisted_allowed": 6052,
+ "curb_miles": 265.5,
+ "open_miles": 83.7,
+ "loading_or_sight_line_ft": 25621,
  "schedule_rows": {
   "10": 511,
   "6A": 563,
@@ -20,15 +20,28 @@
   "H": 577,
   "N": 296
  },
+ "schedule_rows_placed": {
+  "10": 459,
+  "6A": 496,
+  "7B": 784,
+  "9": 261,
+  "F": 225,
+  "G": 276,
+  "H": 509,
+  "N": 244
+ },
  "schedule_rows_not_placed": {
-  "10": 50,
-  "6A": 64,
-  "7B": 62,
-  "9": 58,
-  "F": 39,
-  "G": 58,
-  "H": 61,
-  "N": 50
+  "10": 52,
+  "6A": 67,
+  "7B": 64,
+  "9": 65,
+  "F": 42,
+  "G": 62,
+  "H": 68,
+  "N": 52
+ },
+ "schedule_rows_partial_hours": {
+  "9": 18
  },
  "studies": [
   {
@@ -37,10 +50,10 @@
    "date": "May 2014",
    "published": 1348,
    "compared": 1315,
-   "low": 1128,
-   "central": 1265,
-   "high": 1410,
-   "miss_percent": -3.8,
+   "low": 1117,
+   "central": 1255,
+   "high": 1394,
+   "miss_percent": -4.6,
    "first_pass_miss_percent": -3.3,
    "role": "Used to set the space length",
    "note": "Loading zones and taxi stands left out"
@@ -52,9 +65,9 @@
    "published": 2288,
    "compared": 2288,
    "low": 2033,
-   "central": 2314,
-   "high": 2616,
-   "miss_percent": 1.1,
+   "central": 2312,
+   "high": 2612,
+   "miss_percent": 1.0,
    "first_pass_miss_percent": 6.8,
    "role": "Used to check the side rules",
    "note": "The City total has no loading zones"
@@ -65,10 +78,10 @@
    "date": "March 2023",
    "published": 717,
    "compared": 717,
-   "low": 659,
-   "central": 735,
-   "high": 880,
-   "miss_percent": 2.5,
+   "low": 639,
+   "central": 716,
+   "high": 854,
+   "miss_percent": -0.1,
    "first_pass_miss_percent": 10.7,
    "role": "Used to find and fix errors",
    "note": "Permit and metered spaces only"
@@ -79,10 +92,10 @@
    "date": "October 2024",
    "published": 182,
    "compared": 162,
-   "low": 159,
-   "central": 180,
-   "high": 196,
-   "miss_percent": 11.1,
+   "low": 157,
+   "central": 179,
+   "high": 193,
+   "miss_percent": 10.5,
    "first_pass_miss_percent": 16.0,
    "role": "Used to find and fix errors",
    "note": "Municipal Lot 11 (31 spaces) and loading zones left out"
@@ -95,7 +108,7 @@
    "compared": 126,
    "low": 147,
    "central": 156,
-   "high": 189,
+   "high": 187,
    "miss_percent": 23.8,
    "first_pass_miss_percent": 67.5,
    "role": "Used to find and fix errors",
@@ -107,10 +120,10 @@
    "date": "March 2017",
    "published": 971,
    "compared": 952,
-   "low": 801,
-   "central": 905,
-   "high": 1022,
-   "miss_percent": -4.9,
+   "low": 775,
+   "central": 875,
+   "high": 991,
+   "miss_percent": -8.1,
    "first_pass_miss_percent": -1.8,
    "role": "Held out",
    "note": "971 is the supply after a redesign: 1,065 surveyed, less 94 planned removals. Loading is given only as 2% of spaces"
@@ -122,9 +135,9 @@
    "published": 650,
    "compared": 632,
    "low": 495,
-   "central": 531,
-   "high": 599,
-   "miss_percent": -16.0,
+   "central": 530,
+   "high": 597,
+   "miss_percent": -16.1,
    "first_pass_miss_percent": -1.9,
    "role": "Held out",
    "note": "Loading zones left out"
@@ -136,16 +149,16 @@
    "published": 351,
    "compared": 351,
    "low": 301,
-   "central": 338,
-   "high": 372,
-   "miss_percent": -3.7,
+   "central": 337,
+   "high": 371,
+   "miss_percent": -4.0,
    "first_pass_miss_percent": -3.7,
    "role": "Held out",
    "note": ""
   }
  ],
- "all_studies_miss_percent": -1.8,
- "held_out_miss_percent": -8.3,
+ "all_studies_miss_percent": -2.8,
+ "held_out_miss_percent": -10.0,
  "blocks": [
   {
    "study": "pearl",
@@ -249,7 +262,7 @@
    "start": "Putnam Ave",
    "end": "Chestnut St",
    "city": 23,
-   "estimate": 19
+   "estimate": 18
   },
   {
    "study": "pearl",
@@ -345,7 +358,7 @@
    "start": "Pearl St",
    "end": "Brookline St",
    "city": 25,
-   "estimate": 27
+   "estimate": 20
   },
   {
    "study": "pearl",
@@ -417,7 +430,7 @@
    "start": "Pearl St",
    "end": "Brookline St",
    "city": 30,
-   "estimate": 32
+   "estimate": 31
   },
   {
    "study": "pearl",
@@ -561,7 +574,7 @@
    "start": "Magazine St",
    "end": "Pearl St",
    "city": 32,
-   "estimate": 37
+   "estimate": 36
   },
   {
    "study": "garden",
@@ -617,7 +630,7 @@
    "start": "",
    "end": "",
    "city": 25,
-   "estimate": 23
+   "estimate": 21
   },
   {
    "study": "garden",
@@ -641,7 +654,7 @@
    "start": "",
    "end": "",
    "city": 39,
-   "estimate": 45
+   "estimate": 44
   },
   {
    "study": "garden",
@@ -681,7 +694,7 @@
    "start": "Garden St",
    "end": "Langdon St",
    "city": 48,
-   "estimate": 44
+   "estimate": 45
   },
   {
    "study": "garden",
@@ -689,7 +702,7 @@
    "start": "",
    "end": "",
    "city": 59,
-   "estimate": 80
+   "estimate": 69
   },
   {
    "study": "garden",
@@ -713,7 +726,7 @@
    "start": "Concord Ave",
    "end": "Garden St",
    "city": 19,
-   "estimate": 23
+   "estimate": 24
   },
   {
    "study": "garden",
@@ -729,7 +742,7 @@
    "start": "",
    "end": "",
    "city": 22,
-   "estimate": 18
+   "estimate": 11
   },
   {
    "study": "garden",
@@ -799,9 +812,9 @@
  "random_points": {
   "points": 100,
   "hand_labeled": 0.69,
-  "estimate": 0.57,
+  "estimate": 0.51,
   "standard_error_of_gap": 0.052,
-  "estimate_without_corner_hydrant_bus_crosswalk_clearance": 0.65,
-  "citywide_estimate": 0.56
+  "estimate_without_corner_hydrant_bus_crosswalk_clearance": 0.59,
+  "citywide_estimate": 0.55
  }
 }

@@ -6,7 +6,7 @@
 Reads sources/ and parking/inputs/ only. The method is described in README.md.
 Coordinates are EPSG 2249, US survey feet. Side 0 is left of a centerline, side 1 right.
 """
-import argparse, collections, csv, io, json, math
+import argparse, collections, csv, io, json, math, re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +22,8 @@ TOLERANCE = 2           # The last car in a run needs this much less than a full
 HYDRANT = 10            # Feet each way. Traffic Regulations §14.1(b)(4).
 BUS_BEHIND, BUS_AHEAD = 65, 15      # A bus zone around the pole, in the direction of travel.
 YES, STRONG = 3, 5         # Tickets per 100 curb feet in three years.
+PASSAGE = 10               # Traffic Regulations §14.1(b)(9)–(10).
+CAR_WIDTH = 7              # Illustrative parked car including clearance, in feet.
 # State parkways, highways and bridges. The City’s schedules and permit parking do not cover them.
 STATE = {"Memorial Dr", "Alewife Brook Pkwy", "Fresh Pond Pkwy", "Greenough Blvd", "Monsignor OBrien Hwy", "Concord Tpk",
          "Gerrys Landing Rd", "Gerrys Lndg", "Charlestown Ave", "Soldiers Field Rd", "Alewife T Station Access Rd",
@@ -126,8 +128,13 @@ class City:
         self.count = len(every)
         # Road edges: paved road less traffic islands.
         pieces = [(kind, shapely.make_valid(g)) for kind, g in self.layer("BASEMAP_Roads")]
-        self.road = shapely.union_all([g for kind, g in pieces if kind != "RD-TRAF-ISLAND"], grid_size=.01).difference(
-            shapely.union_all([g for kind, g in pieces if kind == "RD-TRAF-ISLAND"]))
+        islands = shapely.union_all([g for kind, g in pieces if kind == "RD-TRAF-ISLAND"])
+        self.road = shapely.union_all([g for kind, g in pieces if kind != "RD-TRAF-ISLAND"], grid_size=.01).difference(islands)
+        shapely.prepare(self.road)
+        shapely.prepare(islands)
+        on_road = shapely.contains_xy(self.road, *self.xy.T)
+        island = shapely.contains_xy(islands, *self.xy.T)
+        start = np.zeros((self.count, 2))
         rings = [shapely.get_coordinates(p) for p in shapely.get_parts(self.road.boundary)]
         edges = np.concatenate([np.stack([c[:-1], c[1:]], 1) for c in rings])
         edges = edges[np.hypot(*(edges[:, 1] - edges[:, 0]).T) > 1e-6]
@@ -135,13 +142,36 @@ class City:
         for side, sign in ((0, 1), (1, -1)):
             for a in range(0, self.count, 200000):
                 o, d = self.xy[a:a + 200000], self.left[a:a + 200000] * sign
-                i, j = tree.query(shapely.linestrings(np.stack([o, o + d * 70], 1)), predicate="intersects")
+                median = ~on_road[a:a + len(o)]
+                rays = np.stack([o, o + d * (70 + 35 * median[:, None])], 1)
+                i, j = tree.query(shapely.linestrings(rays), predicate="intersects")
                 e, v = edges[j, 0], edges[j, 1] - edges[j, 0]
                 cross = d[i, 0] * v[:, 1] - d[i, 1] * v[:, 0]
                 w = e - o[i]
                 with np.errstate(divide="ignore", invalid="ignore"):
                     hit = np.where(abs(cross) < 1e-9, np.inf, (w[:, 0] * v[:, 1] - w[:, 1] * v[:, 0]) / cross)
-                np.minimum.at(reach[a:a + 200000, side], i, np.where(hit >= -.01, hit, np.inf))
+                # Normally the first crossing exits the pavement. On a median
+                # (e.g. Langdon St) it enters the carriageway on that side.
+                dest = reach[a:a + len(o), side]
+                np.minimum.at(dest, i, np.where(hit >= 0, hit, np.inf))
+                start[a:a + len(o), side][median] = dest[median]
+                again = median[i] & (hit > dest[i] + .01)
+                dest[median] = np.inf
+                np.minimum.at(dest, i[again], hit[again])
+        # Some medians (Massachusetts Ave, Main St) are gaps in RD-PAVED
+        # with no separate island feature. Require pavement on both sides
+        # within 35 feet before treating an unmapped gap as a median.
+        self.divided = island | (~on_road & (start <= 35).all(1) & np.isfinite(reach).all(1))
+        reach[~(on_road | self.divided)] = np.inf
+        # A line representing just one carriageway can face an island.
+        # Do not put parking on that inner boundary or jump to another road.
+        self.out = self.left[:, None, :] * np.array([1, -1])[None, :, None]
+        beyond = self.xy[:, None, :] + self.out * (np.where(np.isfinite(reach), reach, 0) + .1)[:, :, None]
+        inner = shapely.contains_xy(islands, beyond[:, :, 0], beyond[:, :, 1])
+        # Width available to a car on each side. A median separates the two
+        # carriageways, so the width of the island never counts as pavement.
+        self.pavement = np.where(self.divided[:, None], reach - np.where(np.isfinite(start), start, 0), reach.sum(1)[:, None])
+        reach[inner] = np.inf
         typical = np.full((len(self.lines), 2), np.nan)
         for i in range(len(self.lines)):
             for side in (0, 1):
@@ -152,11 +182,13 @@ class City:
         usual = typical[self.segment]
         # A curb exists where the road edge is near its usual place for this block.
         self.edge = np.isfinite(reach) & (reach <= np.nan_to_num(usual) + 9) & (reach >= 3)
-        self.out = self.left[:, None, :] * np.array([1, -1])[None, :, None]
         self.curb = self.xy[:, None, :] + self.out * np.nan_to_num(np.where(self.edge, reach, usual))[:, :, None]
         self.curb_tree = shapely.STRtree(shapely.points(self.curb.reshape(-1, 2)))
         outline = shapely.union_all([shapely.Polygon(line(r["outline"])) for r in table("boundary.csv")])
-        self.in_city = shapely.contains_xy(outline, self.xy[:, 0], self.xy[:, 1])
+        # Streets on the boundary can have only one Cambridge side. Use the
+        # same point three feet in from each curb as in the study polygons.
+        at = self.curb - self.out * 3
+        self.in_city = shapely.contains_xy(outline, at[:, :, 0], at[:, :, 1])
 
     def heading(self, i, end):
         np, path = self.np, self.lines[i]
@@ -280,24 +312,34 @@ class City:
     def rules(self):
         """The July 2014 schedules, brought up to date with 2023–2025 tickets."""
         np, listed, self.unmatched = self.np, collections.defaultdict(self.blank), collections.Counter()
-        from streetnames import key
         def setback(node, streets):
             half = [self.width[i] / 2 for i, _ in self.streets.nodes[node] if self.segments[i][0]["Street"] not in streets and self.width[i] > 0]
             return min(max(half), 30) if half else 15
-        self.rows = collections.Counter()
+        self.rows, self.placed = collections.Counter(), collections.Counter()
+        self.partial = collections.Counter()
         for row in table("regulations-2014.csv"):
             name = row["schedule"]
             self.rows[name] += 1
-            if name == "9" and "ALL" not in row["hours"].upper():
-                continue                    # no stopping at rush hour leaves the space usable at other times
+            # A rush-hour restriction is evidence of a rule, not an all-day ban.
+            kind = "partial" if name == "9" and "ALL" not in row["hours"].upper() else name
             pieces = self.streets.resolve(row["street"], row["from"], row["to"], setback)
-            if not pieces:
-                self.unmatched[name] += 1
-                continue
-            for i, a, b in pieces:
+            placed = False
+            for i, a, b in pieces or ():
+                start = self.first[i] + int(a)
+                stop = min(self.first[i] + math.ceil(b), self.first[i + 1])
+                if b <= a or stop <= start:
+                    continue
                 for side in self.streets.sides(row["side"], i, a, b):
-                    listed[name][self.first[i] + int(a):min(self.first[i] + math.ceil(b), self.first[i + 1]), side] = True
+                    listed[kind][start:stop, side] = True
+                    placed = True
+            if placed:
+                self.placed[name] += 1
+                if kind == "partial":
+                    self.partial[name] += 1
+            else:
+                self.unmatched[name] += 1
         self.permit, self.timed = listed["7B"], (listed["10"] | listed["N"]) & ~listed["7B"]
+        self.partial_ban = listed["partial"]
         self.never = listed["6A"] | listed["9"] | listed["F"]
         self.zone = listed["H"] | listed["G"]
         place = collections.defaultdict(list)
@@ -307,7 +349,7 @@ class City:
         length = np.array([[clear[self.first[i]:self.first[i + 1], side].sum() for side in (0, 1)] for i in range(len(self.lines))])
         has = np.zeros((len(self.lines), 2), bool)
         for status, station, side in self.stalls:
-            has[self.segment[station], side] |= status != "Permanently Removed"
+            has[self.segment[station], side] |= status in SCENARIOS["high"]["meters"]
         self.meter_side = has[self.segment] & (listed["N"] | listed["10"])
         tickets = np.zeros((len(self.lines), 2))
         for row in table("tickets-2023-2025.csv"):
@@ -318,7 +360,8 @@ class City:
                 tickets[i, side] = sum(int(row[k]) for k in kinds)
         self.tickets = tickets
         self.rate = 100 * tickets / np.maximum(length, 40)
-        ban = np.array([[(self.never & clear)[self.first[i]:self.first[i + 1], side].sum() for side in (0, 1)] for i in range(len(self.lines))])
+        banned = self.never & clear
+        ban = np.array([banned[a:b].sum(0) for a, b in zip(self.first, self.first[1:])])
         self.whole = (ban >= .5 * np.maximum(length, 1))[self.segment]
         self.state = np.array([row["Street"] in STATE or "Bridge" in row["Street"] or "Ramp" in row["Street"] for row, _ in self.segments])
         # The City draws some two-way lanes up to 45 feet from the centerline, so match those by street name too.
@@ -332,46 +375,71 @@ class City:
             return np.array([all(near(i, f) for f in (.25, .5, .75)) for i in range(len(self.lines))])
         self.bike = beside(lambda r: r["status"] == "existing" and r["year"] >= "2015")
         self.planned = beside(lambda r: r["status"] == "planned")
+        self.assign_sides()
 
     def stalls_and_meters(self):
         np, shapely = self.np, self.shapely
         self.stalls, self.stall_mask = [], collections.defaultdict(self.blank)
-        shapely.prepare(self.road)
         for row in table("meters.csv"):
+            if row["status"] not in SCENARIOS["high"]["meters"]:
+                continue
             shape = shapely.Polygon(line(row["outline"]))
             middle = shape.centroid
             spot = self.nearest(middle.x, middle.y, 45)
             if not spot or not self.road.dwithin(middle, 3):
                 continue                    # off-street lots
             self.stalls.append((row["status"], *spot[:2]))
-            half = max(shape.minimum_rotated_rectangle.length / 4 - 2, 8)
+            # GEOS can report a floating-point warning even for a valid box.
+            with np.errstate(invalid="ignore"):
+                half = max(shape.minimum_rotated_rectangle.length / 4 - 2, 8)
             self.mark(self.stall_mask[row["status"]], *spot[:2], int(half), int(half))
         self.taken = self.stall_mask["In Service"] | self.stall_mask["Temp Out of Service"] | self.stall_mask["Out of Service"]
-        self.removed = self.stall_mask["Permanently Removed"]
-        self.accessible = [spot[:2] for r in table("accessible.csv") if (spot := self.nearest(float(r["x"]), float(r["y"]), 30))]
+        # Some City points describe spaces in named off-street lots. Others
+        # share a location with a meter. Reserve the remaining marked curb
+        # before fitting cars, including in the unlisted-curb alternative.
+        self.accessible = []
+        for row in table("accessible.csv"):
+            if re.search(r"\blot\b", row["street"], re.I):
+                continue
+            spot = self.nearest(float(row["x"]), float(row["y"]), 30)
+            if spot and not self.taken[spot[:2]]:
+                self.accessible.append(spot[:2])
+        for (station, side), count in collections.Counter(self.accessible).items():
+            half = 9 * count - 1
+            self.mark(self.taken, station, side, half, half)
 
     # Where parking is allowed ------------------------------------------------
 
-    def allowed(self, wide=False):
-        """Curb where parking is judged legal, and curb with no usable evidence either way."""
+    def assign_sides(self):
+        """Apply the same direction and clearance choices across all scenarios."""
+        np = self.np
         rate, across = self.rate[self.segment], self.rate[self.segment][:, ::-1]
         permit, timed, never, whole = self.permit, self.timed, self.never, self.whole
-        listed = (permit | timed & (rate >= YES)) & ~(self.removed & (rate < YES) & ~permit)
-        # A protected bike lane arrived after the schedules, and this side has few recent tickets for legal-side parking.
-        rebuilt = self.bike[self.segment][:, None] & ((rate < YES) | (rate < across / 4))
-        yes = listed & ~never & ~rebuilt
-        yes |= listed & never & whole & (rate >= STRONG)
-        yes |= ~listed & never & whole & (rate >= STRONG) & (rate >= across / 2)
-        yes |= ~listed & ~never & (rate >= YES)
-        unknown = ~listed & ~never & ~yes
-        if wide:            # any recent ticket at all, on a street at least 20 feet wide
-            more = unknown & (rate > 0) & (self.width[self.segment] >= 20)[:, None]
-            more |= permit & ~never & rebuilt
-            yes, unknown = yes | more, unknown & ~more
-        city = ~self.state[self.segment][:, None]
-        # Where stalls are mapped on a metered block side, the rest is loading, accessible or closed curb.
-        open_curb = city & ~self.zone & ~self.meter_side
-        return yes & open_curb, unknown & open_curb
+        self.rebuilt = self.bike[self.segment][:, None] & ((rate < YES) | (rate < across / 4))
+        available = ~self.state[self.segment][:, None] & ~self.zone & ~self.meter_side
+        supported = ~never & (permit | (rate >= YES))
+        override = never & whole & (rate >= STRONG) & (permit | timed | (rate >= across / 2))
+        yes = available & ~self.rebuilt & (supported | override)
+        maybe = available & ~never & ~yes
+        matched = permit | timed | self.partial_ban
+        extra = maybe & (permit | ((rate > 0) & (self.width[self.segment] >= 20)[:, None]))
+
+        # Reserve the through lane on each carriageway. If only one of
+        # two competing curbs fits, rank the evidence once, before fitting
+        # cars, rather than switching sides at every driveway.
+        rank = np.select([self.taken, yes, extra, maybe & ~matched], [4, 3, 2, 1], 0).astype(np.int8)
+        rank = np.where(self.edge & (rank > 0), rank * 4 + 2 * ~never + (permit | timed), 0)
+        narrow = ~self.divided & (self.pavement[:, 0] < PASSAGE + 2 * CAR_WIDTH) & (rank > 0).all(1)
+        left = (rank[:, 0] > rank[:, 1]) | ((rank[:, 0] == rank[:, 1]) & (rate[:, 0] >= rate[:, 1]))
+        blocked = (self.pavement < PASSAGE + CAR_WIDTH) | (narrow[:, None] & np.column_stack([~left, left]))
+        self.clearance = blocked & (yes | maybe)
+        self.yes = yes & ~blocked
+        self.high = self.yes | (extra & ~blocked)
+        self.unknown = maybe & ~matched & ~blocked
+        self.unconfirmed = maybe & matched & ~blocked
+
+    def allowed(self, wide=False):
+        return (self.high if wide else self.yes), self.unknown
 
     def clear(self, face, corner, crosswalk):
         """Flags along one face: no curb, corner, crosswalk, driveway, hydrant and bus stop."""
@@ -384,7 +452,7 @@ class City:
         np, s = self.np, SCENARIOS[scenario]
         yes = self.allowed(s["wide"])[0] if allowed is None else allowed
         open_curb = yes & ~self.taken
-        inside = self.in_city[:, None] & ~self.blank() if area is None else area
+        inside = self.in_city if area is None else self.in_city & area
         unmetered, metered = np.zeros(len(self.faces), int), np.zeros(len(self.faces), int)
         for n, (r, k) in enumerate(self.index):
             use = open_curb[r, k] & inside[r, k]
@@ -394,10 +462,10 @@ class City:
                 unmetered[n] = sum((b - a + TOLERANCE) // s["space"] for a, b in runs(use))
         if allowed is None:
             for status, station, side in self.stalls:
-                if status in s["meters"] and inside[station, side]:
+                if status in s["meters"] and inside[station, side] and not self.state[self.segment[station]]:
                     metered[self.face_of[self.segment[station], side]] += 1
-            for station, side in self.accessible:       # public accessible spaces outside the counted curb
-                if inside[station, side] and not yes[station, side] and not self.taken[station, side]:
+            for station, side in self.accessible:
+                if inside[station, side] and not self.state[self.segment[station]]:
                     metered[self.face_of[self.segment[station], side]] += 1
         return unmetered, metered
 
@@ -437,8 +505,26 @@ class City:
 
     def outline(self, face):
         np, (r, k) = self.np, self.index[face]
-        path = self.shapely.linestrings(self.curb[r, k][self.edge[r, k]])
-        return [[round(v, 6) for v in inverse(x, y)] for x, y in self.shapely.get_coordinates(path.simplify(1.5)).tolist()]
+        # Split before sampling. Filtering out missing stations first draws
+        # a straight line across ramps and intersections (Waverly St).
+        visible = self.edge[r, k] & self.in_city[r, k]
+        points = self.curb[r, k]
+        # Successive rays can hit different roads even with no missing
+        # station. Do not draw a connector across a sudden lateral jump.
+        jump = np.hypot(*np.diff(points, axis=0).T) > 10
+        starts = np.flatnonzero(visible & np.r_[True, ~visible[:-1] | jump])
+        stops = np.flatnonzero(visible & np.r_[~visible[1:] | jump, True]) + 1
+        paths = []
+        for a, b in zip(starts, stops):
+            part = points[a:b]
+            if len(part) == 1:  # Keep even a single sampled foot with a stall.
+                dx, dy = self.left[r[a]]
+                part = part[0] + np.array([[dy, -dx], [-dy, dx]]) / 2
+            path = self.shapely.linestrings(part).simplify(1.5)
+            paths.append([[round(v, 6) for v in inverse(x, y)] for x, y in self.shapely.get_coordinates(path)])
+        if len(paths) == 1:
+            return {"type": "LineString", "coordinates": paths[0]}
+        return {"type": "MultiLineString", "coordinates": paths}
 
 
 def describe(city):
@@ -451,42 +537,53 @@ def describe(city):
     fixes = {}
     with open(HERE / "corrections.csv", encoding="utf-8", newline="") as file:
         for row in csv.DictReader(file):
+            if row["face_id"] in fixes:
+                raise SystemExit(f"Duplicate correction: {row['face_id']}")
             fixes[row["face_id"]] = row
     for n, (r, k) in enumerate(city.index):
-        curb = city.edge[r, k]
-        if curb.sum() < 10 or city.in_city[r].mean() < .5:
+        curb = city.edge[r, k] & city.in_city[r, k]
+        # Retain even a short fragment if it carries a mapped stall.
+        if curb.sum() < 10 and not any(marked[n] for _, marked in totals.values()):
             continue
         i, side, _ = city.faces[n][0]
         left, feet = curb.copy(), {}
         _, corner, crosswalk, driveway, hydrant, bus = city.clear(n, s["corner"], s["crosswalk"])
         for name, flag in (("corner_ft", corner), ("crosswalk_ft", crosswalk), ("driveway_ft", driveway), ("hydrant_ft", hydrant),
                            ("bus_stop_ft", bus), ("metered_ft", city.taken[r, k]), ("loading_or_sight_line_ft", city.zone[r, k]),
-                           ("open_ft", yes[r, k]), ("unlisted_ft", unknown[r, k])):
+                           ("clearance_ft", city.clearance[r, k]), ("open_ft", yes[r, k]),
+                           ("unconfirmed_ft", city.unconfirmed[r, k]), ("unlisted_ft", unknown[r, k])):
             feet[name] = int((left & flag).sum())
             left &= ~flag
         feet["no_parking_ft"] = int(left.sum())
         segments = [j for j, _, _ in city.faces[n]]
-        use, rest = curb & yes[r, k], curb & ~corner
-        permit, never = city.permit[r, k] & rest, city.never[r, k] & rest
+        use = curb & yes[r, k] & ~corner & ~crosswalk & ~driveway & ~hydrant & ~bus & ~city.taken[r, k]
+        never = city.never[r, k]
         flags = []
+        if (city.edge[r, k] & ~city.in_city[r, k]).any():
+            flags.append("boundary clipped")
+        if (curb & city.divided[r]).any():
+            flags.append("divided road")
+        if feet["clearance_ft"]:
+            flags.append("width constraint")
+        if feet["unconfirmed_ft"]:
+            flags.append("unconfirmed 2014 rule")
         if city.state[segments].any():
             flags.append("state road")
-        if (use & never).sum() > 40:
+        if (use & never).any():
             flags.append("tickets outweigh a 2014 no-parking rule")
-        if (permit & ~never & ~yes[r, k] & ~city.taken[r, k] & ~city.zone[r, k] & ~city.meter_side[r, k]).sum() > 40 and not city.state[segments].any():
+        if (curb & city.permit[r, k] & city.unconfirmed[r, k] & city.rebuilt[r, k]).any():
             flags.append("2014 permit rule set aside")
-        if feet["unlisted_ft"] > 40:
-            flags.append("no public rule found for part")
+        if feet["unlisted_ft"]:
+            flags.append("no matched rule for part")
         if city.bike[segments].any():
             flags.append("separated bike lane since 2015")
         if city.planned[segments].any():
             flags.append("separated bike lane planned")
         unmetered, stalls = (int(v[n]) for v in totals["central"])
-        listed = (use & (city.permit[r, k] | city.timed[r, k])).sum() > use.sum() / 2
+        listed = (use & ~never & (city.permit[r, k] | city.timed[r, k])).sum() > use.sum() / 2
         basis = "schedule" if unmetered and listed else "tickets" if unmetered else ""
-        basis = "+".join(filter(None, ("meters" if stalls else "", basis))) or "none found"
+        basis = "+".join(filter(None, ("marked" if stalls else "", basis))) or "none counted"
         low, central, high = (int(totals[name][0][n] + totals[name][1][n]) for name in SCENARIOS)
-        low, high = min(low, central), max(high, central)
         name = city.segments[i][0]["ID"] + "-" + "LR"[side]
         if name in fixes:
             low = central = high = int(fixes[name]["spaces"])
@@ -513,7 +610,7 @@ def outputs(city):
     writer.writerows(rows)
     keep = [name for name in rows[0] if name != "tickets"]
     features = [json.dumps({"type": "Feature", "properties": {k: row[k] for k in keep if row[k] or k == "central"},
-                            "geometry": {"type": "LineString", "coordinates": shape}}, separators=(",", ":"), ensure_ascii=False)
+                            "geometry": shape}, separators=(",", ":"), ensure_ascii=False)
                 for row, shape in zip(rows, shapes)]
     total = {k: sum(row[k] for row in rows) for k in ("low", "central", "high", "metered_or_marked", "if_unlisted_allowed")}
     studies = validate.studies(city)
@@ -523,7 +620,9 @@ def outputs(city):
                "curb_miles": round(sum(row["curb_ft"] for row in rows) / 5280, 1),
                "open_miles": round(sum(row["open_ft"] for row in rows) / 5280, 1),
                "loading_or_sight_line_ft": sum(row["loading_or_sight_line_ft"] for row in rows),
-               "schedule_rows": dict(sorted(city.rows.items())), "schedule_rows_not_placed": dict(sorted(city.unmatched.items())),
+               "schedule_rows": dict(sorted(city.rows.items())), "schedule_rows_placed": dict(sorted(city.placed.items())),
+               "schedule_rows_not_placed": dict(sorted(city.unmatched.items())),
+               "schedule_rows_partial_hours": dict(sorted(city.partial.items())),
                "studies": studies, "all_studies_miss_percent": miss(studies),
                "held_out_miss_percent": miss([row for row in studies if row["role"] == "Held out"]),
                "blocks": validate.blocks(city), "random_points": validate.sample(city)}

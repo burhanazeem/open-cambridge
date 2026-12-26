@@ -14,7 +14,7 @@ Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yar
 
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
 
-[**Count the curb parking**](parking/) on any block. The citywide estimate is about 25,000 spaces. [Method, checks and limits](parking/README.md).
+[**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
 
 ## Help get a block right
 
