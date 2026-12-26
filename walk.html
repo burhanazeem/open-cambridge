@@ -191,42 +191,69 @@
       }
       #lightPicker {
         position: relative;
-        color: var(--ink);
-        height: 42px;
-        padding: 0;
-        border-radius: 21px;
-      }
-      #lightPicker svg {
-        width: 20px;
-        height: 20px;
-        position: absolute;
-        left: 11px;
-        pointer-events: none;
       }
       #light {
-        cursor: pointer;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        font-weight: 600;
-        padding: 0 8px 0 36px;
-        height: 100%;
-        border: none;
-        border-radius: inherit;
+        justify-content: flex-start;
+        gap: 8px;
+        height: 50px;
+        padding: 0 15px 0 11px;
+        border-radius: 14px;
+        background: var(--paper);
+        box-shadow: var(--shade);
       }
-      #light:focus-visible {
-        outline: 3px solid #176e7b;
+      #light svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
       }
-      @media (max-width: 1080px) {
-        #light {
-          width: 42px;
-          appearance: none;
-          padding: 0;
-          color: transparent;
-        }
-        #light option {
-          color: var(--ink);
-        }
+      #lightMenu {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 8px);
+        z-index: 9;
+        display: grid;
+        gap: 0;
+        width: 212px;
+        padding: 8px;
+        max-height: calc(100dvh - 94px);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      #lightMenu button {
+        justify-content: flex-start;
+        gap: 11px;
+        width: 100%;
+        padding: 12px;
+      }
+      #lightMenu button:focus-visible {
+        outline-offset: -3px;
+      }
+      #lightMenu [aria-selected="true"] {
+        background: #b4d3c8;
+      }
+      #lightMenu [aria-selected="true"]:after {
+        content: "✓";
+        margin-left: auto;
+        color: var(--pine);
+      }
+      #lightMenu hr {
+        width: calc(100% - 8px);
+        margin: 5px 4px;
+        border: 0;
+        border-top: 1px solid var(--edge);
+      }
+      /* A small sample of each sky, from the colors in lighting.js. */
+      #lightMenu i {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(var(--high) 20%, var(--low) 85%);
+        box-shadow: inset 0 0 0 1px #26375233;
+      }
+      #lightMenu [data-value="live"] i {
+        background: radial-gradient(circle, var(--pine) 0 2.5px, transparent 3px);
+        box-shadow: inset 0 0 0 1.5px var(--pine);
       }
       #detail {
         position: fixed;
@@ -792,20 +819,22 @@
       #level {position:static;transform:none;margin-left:auto}
       #toolbar {margin-left:0}
       [data-place] #toolbar {margin-left:auto}
-      #lightPicker {height:50px;border-radius:14px}
-      #lightPicker:after,summary:after {
+      #light:after,summary:after {
         content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;
         transform:translateY(-2px) rotate(45deg);pointer-events:none
       }
-      #lightPicker:after {position:absolute;right:15px}
-      #light {appearance:none;color:var(--ink);width:151px;padding:0 26px 0 38px}
+      #light {width:151px}
+      #light:after {flex:none;margin-left:auto}
       details {position:relative}
       summary {cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
         background:var(--paper);box-shadow:var(--shade);list-style:none;
         font-weight:600;padding:0 16px;border-radius:14px;height:50px}
       summary::-webkit-details-marker {display:none}
       summary:focus-visible {outline:3px solid var(--warm)}
-      details[open] summary:after {transform:translateY(2px) rotate(225deg)}
+      details[open] summary:after,#light[aria-expanded=true]:after {transform:translateY(2px) rotate(225deg)}
+      #light:focus-visible {outline:3px solid var(--warm)}
+      #light:hover {background:var(--pine);color:white}
+      #light[aria-expanded=true] {background:var(--ink);color:var(--paper)}
       #views summary,details[open] summary {background:var(--ink);color:var(--paper)}
       #views summary:hover,summary:hover {background:var(--pine);color:white}
       #destinations,#placeOptions {position:absolute;top:calc(100% + 8px);display:grid;gap:0;
@@ -843,9 +872,7 @@
         #toolbar {gap:6px}
         #searchbox {width:clamp(190px,22vw,245px)}
         header button,#style button,#level button,summary {font-size:13px;padding-inline:9px}
-        #light {width:139px;padding-left:32px;font-size:13px}
-        #lightPicker svg {left:8px}
-        #lightPicker:after {right:11px}
+        #light {width:139px;padding:0 11px 0 8px;font-size:13px}
       }
       @media(min-width:791px) and (max-width:1000px){
         #style {position:absolute;right:0;top:60px}
@@ -863,9 +890,9 @@
         #destinations,#placeOptions,#results {position:fixed;top:61px;right:10px;left:auto;z-index:9;max-height:calc(100dvh - 80px)}
         #results {left:10px;max-height:55dvh}
         #level {order:3;margin-left:0}
-        #lightPicker {order:4;height:42px}
-        #light {font-size:13px;width:147px;padding-left:34px}
-        #lightPicker svg {left:9px}
+        #lightPicker {order:4}
+        #light {height:42px;width:147px;padding:0 13px 0 9px;font-size:13px}
+        #lightMenu {left:auto;right:0;max-height:calc(100dvh - 122px)}
         #style {background:#dfe9db;box-shadow:none}
         #style button {flex:1}
         #placeBar {top:113px}
@@ -899,7 +926,7 @@
         #views summary svg{display:block;width:14px}
       }
       #scene.film { filter: url("#filmCurve"); }
-      #light:has(option[value="live"]:checked) {width:177px}
+      #lightPicker[data-value=live] #light {width:177px}
       #liveWeather {
         position:absolute;
         right:0;
@@ -915,12 +942,13 @@
         text-wrap:balance;
       }
       #liveWeather strong {color:var(--pine)}
-      header:has(details[open],#results:not(:empty)) #liveWeather {display:none}
+      header:has(details[open],#light[aria-expanded=true],#results:not(:empty)) #liveWeather {display:none}
       @media (max-height:530px) {
         body:has(#turns:not([hidden]),#turnPlan:not([hidden])) #liveWeather {display:none}
+        #lightMenu button {padding-block:9px}
       }
       @media(max-width:1120px){
-        #light:has(option[value="live"]:checked) {width:161px}
+        #lightPicker[data-value=live] #light {width:161px}
       }
       @media(min-width:791px) and (max-width:1000px){
         #liveWeather {top:118px}
@@ -1040,22 +1068,27 @@
         <button id="street" class="on">Street</button><button id="roof">Rooftops</button>
       </div>
       <div id="toolbar">
-        <label class="card" id="lightPicker" title="Illustrated light only. Shadows are approximate.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5" fill="#f6d691"/>
-            <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
-          </svg>
-          <select id="light" aria-label="Illustrative sunlight">
-            <option value="morning">Morning</option>
-            <option value="springAfterRain" selected>Spring mist</option>
-            <option value="day">Daylight</option>
-            <option value="autumn">Autumn sun</option>
-            <option value="golden">Golden hour</option>
-            <option value="blueHourEmber">Blue hour</option>
-            <option value="rain">After rain</option>
-            <option value="live">Live Cambridge</option>
-          </select>
-        </label>
+        <div id="lightPicker" data-value="springAfterRain">
+          <button type="button" id="light" aria-haspopup="listbox" aria-expanded="false" aria-controls="lightMenu"
+            aria-label="Illustrative sunlight: Spring mist" title="Illustrated light only. Shadows are approximate.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="#f6d691"/>
+              <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
+            </svg>
+            <span data-sky-label>Spring mist</span>
+          </button>
+          <div id="lightMenu" class="card" role="listbox" aria-label="Illustrative sunlight" hidden>
+            <button type="button" role="option" tabindex="-1" data-value="morning" aria-selected="false"><i aria-hidden="true" style="--high:#518bc0;--low:#ffecce"></i>Morning</button>
+            <button type="button" role="option" tabindex="-1" data-value="springAfterRain" aria-selected="true"><i aria-hidden="true" style="--high:#9dbfe3;--low:#eef0ea"></i>Spring mist</button>
+            <button type="button" role="option" tabindex="-1" data-value="day" aria-selected="false"><i aria-hidden="true" style="--high:#86b8e2;--low:#e7e8dc"></i>Daylight</button>
+            <button type="button" role="option" tabindex="-1" data-value="autumn" aria-selected="false"><i aria-hidden="true" style="--high:#1365a3;--low:#c6d9e6"></i>Autumn sun</button>
+            <button type="button" role="option" tabindex="-1" data-value="golden" aria-selected="false"><i aria-hidden="true" style="--high:#506ba7;--low:#ffc3a4"></i>Golden hour</button>
+            <button type="button" role="option" tabindex="-1" data-value="blueHourEmber" aria-selected="false"><i aria-hidden="true" style="--high:#1e3465;--low:#c68c74"></i>Blue hour</button>
+            <button type="button" role="option" tabindex="-1" data-value="rain" aria-selected="false"><i aria-hidden="true" style="--high:#10254c;--low:#8f87a0"></i>After rain</button>
+            <hr role="presentation" />
+            <button type="button" role="option" tabindex="-1" data-value="live" aria-selected="false"><i aria-hidden="true"></i>Live Cambridge</button>
+          </div>
+        </div>
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
@@ -1229,6 +1262,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=79dc878f37"></script>
+    <script defer src="walk/app.js?v=4f23bb44af"></script>
   </body>
 </html>

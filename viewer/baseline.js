@@ -1178,12 +1178,20 @@ function bind() {
     list.hidden = false;
   };
   q.onkeydown = (e) => {
-    if (e.key === "Enter") {
+    if (!list.hidden && !e.isComposing && e.key === "Enter") {
       const btn = list.querySelector("button");
       if (!found[btn?.dataset.hit]?.elsewhere) btn?.click();
     }
-    if (e.key === "Escape") list.hidden = true;
   };
+  // Classic script: load the shared helper without turning this file into a module.
+  import("./search-keys.mjs").then(({ bindSearchKeys }) => {
+    bindSearchKeys(q, list, {
+      close: () => {
+        list.hidden = true;
+      },
+      open: () => !list.hidden,
+    });
+  });
   document.addEventListener("pointerdown", (e) => {
     if (!e.target.closest("#searchBox")) list.hidden = true;
   });
