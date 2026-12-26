@@ -15,6 +15,7 @@
 //   102 inch federal width limit, built from the same boxes as the trains (walk-trains.js
 //   carGeometry). The yellow band is the MBTA's bus color; it is not a photograph or a livery.
 import * as T from "three";
+import { riding } from "./ride-camera.js";
 import { fetchLive, vehiclesUrl, distanceToLines, liveSession, staleReport } from "./rail.js";
 import { carGeometry, yawFor } from "./walk-trains.js";
 
@@ -132,7 +133,9 @@ export async function walkBuses(scene, nav) {
     const reports = new Map();
     for (const vehicle of next) {
       if (distanceToLines(vehicle.at, lines) > NEAR_FT) continue;
-      const old = buses.get(vehicle.id), prev = old?.info.vehicle;
+      const prior = buses.get(vehicle.id);
+      const old = prior?.info.vehicle.tripId === vehicle.tripId && prior?.info.vehicle.route === vehicle.route ? prior : null;
+      const prev = old?.info.vehicle;
       const same = prev && prev.at[0] === vehicle.at[0] && prev.at[1] === vehicle.at[1] &&
         prev.bearing === vehicle.bearing;
       const bus = same ? old : { shown: old?.shown };
@@ -146,8 +149,11 @@ export async function walkBuses(scene, nav) {
 
   const m = new T.Matrix4(), q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), v = new T.Vector3(), one = new T.Vector3(1, 1, 1);
   let last = performance.now();
+  const tint = new T.Color(), colors = [];
+  let pose = null;
   // Place every reported bus near (x, y). Returns how many are in range.
-  function update(x, y) {
+  function update(x, y, targetRide, colorFor) {
+    pose = null;
     const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
     last = now;
     let n = 0;
@@ -188,6 +194,19 @@ export async function walkBuses(scene, nav) {
         badge.visible = true;
         changed = true;
       }
+      if (colorFor || mesh.instanceColor) {
+        const color = colorFor?.(vehicle) || "#ffffff";
+        if (colors[n] !== color) {
+          colors[n] = color;
+          mesh.setColorAt(n, tint.set(color));
+          mesh.instanceColor.needsUpdate = true;
+          changed = true;
+        }
+      }
+      if (riding(targetRide, vehicle) && route) {
+        bus.onRoute ??= distanceToLines(vehicle.at, route.patterns.map(p => p.line)) <= NEAR_FT;
+        if (bus.onRoute) pose = bus.shown;
+      }
       mesh.userData.buses[n++] = bus.info;
     }
     if (mesh.count !== n) changed = true;
@@ -207,6 +226,7 @@ export async function walkBuses(scene, nav) {
 
   return {
     group, update, pick, data, routes,
+    get pose() { return pose; },
     get changed() { return changed; },
     get retrieved() { return retrieved; },
     get error() { return error; },
@@ -217,6 +237,8 @@ export async function walkBuses(scene, nav) {
       else {
         feed.stop();
         buses.clear();
+        pose = null;
+        retrieved = 0;
         error = null;
         mesh.count = mesh.userData.buses.length = 0;
         for (const badge of badges) badge.visible = false;

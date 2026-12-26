@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Group } from "three";
+import { Group, Color } from "three";
 import { local } from "./rail.js";
 import { BUS, badgeText, glide, headingFor, onStreet, walkBuses } from "./walk-buses.js";
 import { carGeometry } from "./walk-trains.js";
@@ -76,7 +76,8 @@ test("live buses reuse snaps, refresh picking data and redraw only visible chang
   const attributes = { longitude: -71.12, latitude: 42.37, bearing: 0, updated_at: new Date().toISOString() };
   const [x, y] = local(attributes.longitude, attributes.latitude);
   const routes = [{ id: "1", patterns: [{ line: [[x, y - 100], [x, y + 100]] }] }];
-  const vehicle = { id: "bus", attributes, relationships: { route: { data: { id: "1" } } } };
+  const vehicle = { id: "bus", attributes, relationships: { route: { data: { id: "1" } }, trip: { data: { id: "trip" } } } };
+  const target = { route: "1", vehicleId: "bus", tripId: "trip" };
   t.mock.method(globalThis, "fetch", async url =>
     Response.json(url === "data/bus-routes.json" ? { routes } : { data: [vehicle] }));
   let poll;
@@ -106,7 +107,17 @@ test("live buses reuse snaps, refresh picking data and redraw only visible chang
   assert.equal(mesh.instanceMatrix.version, version);
   assert.equal(nearest.mock.callCount(), initial);
 
-  assert.equal(buses.update(x + 3000, y), 0);
+  assert.equal(buses.update(x, y, target, () => "#e4513d"), 1);
+  assert.ok(Math.abs(buses.pose.at[0] - x - 6) < 1e-6, "camera follows the drawn lane, not raw GPS");
+  const color = new Color();
+  mesh.getColorAt(0, color);
+  assert.equal(color.getHexString(), "e4513d");
+  buses.update(x, y, { ...target, tripId: "other" });
+  assert.equal(buses.pose, null);
+  mesh.getColorAt(0, color);
+  assert.equal(color.getHexString(), "ffffff", "disabling delay colors restores the original materials");
+  assert.equal(buses.update(x + 3000, y, target), 0);
+  assert.equal(buses.pose, null);
   assert.equal(buses.changed, true);
   assert.equal(buses.update(x, y), 1);
   assert.equal(buses.changed, true);
@@ -118,7 +129,8 @@ test("live buses reuse snaps, refresh picking data and redraw only visible chang
   assert.ok(turned > initial);
   attributes.longitude += 0.0005; // outside street range but still near the route
   await poll();
-  assert.equal(buses.update(x, y), 0);
+  assert.equal(buses.update(x, y, target), 0);
+  assert.equal(buses.pose, null, "no ride position off the mapped street");
   assert.equal(buses.changed, true);
   const missed = nearest.mock.callCount();
   assert.ok(missed > turned);

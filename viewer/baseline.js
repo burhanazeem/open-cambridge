@@ -1,3 +1,8 @@
+import { createTrips } from "./trips.js";
+import { placeOnRoute } from "./bus.js";
+import { staleReport } from "./rail.js";
+import { isRail } from "./trip-data.js";
+
 // North-up State Plane Massachusetts Mainland, US survey feet. All overlays
 // share one transform. Reuse the last exact map extent while a new one loads.
 const $ = (id) => document.getElementById(id),
@@ -172,6 +177,78 @@ function refreshTransitPick(pick, layer) {
   const tip = $("railTip");
   if (tip.dataset.live === pick.id) tip.hidden = true;
 }
+
+// The board temporarily shows both networks. Keep the visitor's previous
+// layers and history year when they return to the parcel controls.
+let previousLayers, delayColor, marker;
+function liveMap() {
+  if (previousLayers) {
+    if (!$("rail").checked) { $("rail").checked = true; enableRail("live"); }
+    if (!$("bus").checked) { $("bus").checked = true; enableBus(); }
+    return;
+  }
+  previousLayers = { rail: $("rail").checked, mode: railMode(), bus: $("bus").checked,
+    route: $("busRoute").value || busWanted, compare };
+  closeShopCard();
+  $("railTip").hidden = true;
+  $("rail").checked = $("bus").checked = true;
+  $("busRoute").value = busWanted = "";
+  if (compare) { compare = false; show(); }
+  enableRail("live");
+  enableBus();
+}
+function restoreMap() {
+  marker = null;
+  if (!previousLayers) return;
+  const saved = previousLayers;
+  previousLayers = null;
+  $("rail").checked = saved.rail;
+  $("bus").checked = saved.bus;
+  compare = saved.compare;
+  enableRail(saved.mode);
+  enableBus(saved.route);
+  show();
+}
+function locateTrip(point, first) {
+  if (!point) return;
+  marker = point;
+  $("where").value = "custom";
+  if (first) move(...point, innerWidth <= 730 ? 920 : 1700);
+  else if (Math.hypot(point[0] - x, point[1] - y) > 1) { [x, y] = point; changed(); }
+  else paint();
+}
+function trackPosition() {
+  const target = trips.following;
+  if (!target) return;
+  const rail = isRail(target.route), layer = rail ? railLayer : busLayer;
+  const v = layer?.state.live.find(v => v.id === target.vehicleId && v.route === target.route &&
+    v.tripId === target.tripId && !staleReport(v));
+  if (!v) {
+    if (layer?.state.liveAt >= target.retrieved || layer?.state.live.some(v =>
+        v.id === target.vehicleId && v.measured >= target.measured && (v.tripId !== target.tripId || staleReport(v)))) {
+      marker = null;
+      trips.stopFollowing("Waiting for a matching vehicle position.");
+    }
+    return;
+  }
+  const at = rail ? v.at : placeOnRoute(layer.routes.get(v.route), v, layer.data.routes.flatMap(r => r.patterns)).at;
+  locateTrip(at, false);
+}
+const trips = createTrips({
+  mode: "map",
+  onFollow(target) { liveMap(); locateTrip(target.at, true); },
+  onLocate(s) { liveMap(); marker = null; locateTrip(s.point, true); paint(); },
+  onLeave() { marker = null; paint(); },
+  onColors(fn) {
+    delayColor = fn;
+    for (const layer of [busLayer, railLayer]) if (layer) layer.state.vehicleColor = fn;
+    paint();
+  },
+  onChange() { trackPosition(); if (zoomReady) share(); },
+  onClose: restoreMap,
+});
+$("departures").onclick = () => trips.open();
+
 function busText() {
   if (!busLayer) return;
   $("busDetail").textContent = busLayer.details();
@@ -284,12 +361,14 @@ async function enableBus(route) {
     const loaded = await busLoading;
     if (request !== busRequest || !$("bus").checked) return;
     busLayer = loaded;
+    busLayer.state.vehicleColor = delayColor;
   } catch {
     busLoading = undefined;
     if (request !== busRequest) return;
     $("bus").checked = false;
     $("busKey").hidden = true;
     $("busError").hidden = false;
+    if (trips.following && !isRail(trips.following.route)) trips.stopFollowing("Bus layer unavailable. Select Follow to retry.");
     share();
     return;
   }
@@ -302,6 +381,7 @@ async function enableBus(route) {
   busLayer.state.route = $("busRoute").value;
   busLayer.state.onchange = () => {
     refreshTransitPick($("busPick"), busLayer);
+    trackPosition();
     busText();
     paint();
   };
@@ -369,18 +449,21 @@ async function enableRail(mode) {
     const loaded = await railLoading;
     if (request !== railRequest || !$("rail").checked) return;
     railLayer = loaded;
+    railLayer.state.vehicleColor = delayColor;
   } catch {
     railLoading = undefined;
     if (request !== railRequest) return;
     $("rail").checked = false;
     $("railKey").hidden = true;
     $("railError").hidden = false;
+    if (trips.following && isRail(trips.following.route)) trips.stopFollowing("Train layer unavailable. Select Follow to retry.");
     share();
     return;
   }
   $("railError").hidden = true;
   railLayer.state.onchange = () => {
     refreshTransitPick($("railPick"), railLayer);
+    trackPosition();
     railText();
     paint();
   };
@@ -493,6 +576,18 @@ function draw() {
   if ($("shops").checked) shopLayer?.draw(ctx, W, H, x, y, z);
   if ($("bus").checked) busLayer?.draw(ctx, W, H, x, y, z);
   if ($("rail").checked) railLayer?.draw(ctx, W, H, x, y, z);
+  if (marker) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(W / 2 + (marker[0] - x) * z, H / 2 - (marker[1] - y) * z, 18, 0, Math.PI * 2);
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = "#fffefa";
+    ctx.stroke();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#075b59";
+    ctx.stroke();
+    ctx.restore();
+  }
   if (compare) {
     ctx.save();
     ctx.beginPath();
@@ -544,6 +639,19 @@ function share() {
   if ($("age").checked) qs.set("dates", "1");
   if (!$("lots").checked) qs.set("lots", "0");
   if (!$("air").checked) qs.set("air", "0");
+  if (previousLayers) {
+    if (previousLayers.rail) {
+      qs.set("rail", previousLayers.mode);
+      if (previousLayers.mode === "history") qs.set("ry", railYear());
+    } else qs.delete("rail");
+    if (previousLayers.compare) {
+      qs.set("year", $("year").value);
+      qs.set("split", Math.round(split * 100));
+    }
+    if (previousLayers.bus) qs.set("bus", previousLayers.route || "all");
+    else qs.delete("bus");
+  }
+  trips.writeParams(qs);
   history.replaceState(null, "", "#" + qs);
 }
 async function refresh(n) {
@@ -937,6 +1045,7 @@ function focus(i, b) {
   $("suggest").hidden = true;
 }
 function openHit(hit) {
+  trips.close();
   if (!hit) return;
   if (hit.point) {
     select(-1, null);
@@ -964,10 +1073,13 @@ function pick(a, b) {
     if (found) {
       const pick = $(trainHit ? "railPick" : "busPick");
       setTransitPick(pick, found);
+      if (found.stopId) return trips.open(found.stopId);
+      if (found.vehicle?.tripId && !staleReport(found.vehicle)) return trips.select(found.vehicle);
       if (innerWidth <= 730) $(pick.id === "busPick" ? "busKey" : "railKey").scrollIntoView({ block: "nearest" });
       return;
     }
   }
+  if (trips.visible) trips.close();
   if ($("shops").checked && shopLayer) {
     const items = shopLayer.hit(a, b);
     if (items) return openShopCard(items);
@@ -1112,7 +1224,7 @@ function bind() {
   };
   $("plus").onclick = () => zoom(1.6);
   $("minus").onclick = () => zoom(1 / 1.6);
-  $("all").onclick = () => place("city");
+  $("all").onclick = () => { trips.close(); place("city"); };
   const divider = $("splitter");
   divider.onpointerdown = (e) => divider.setPointerCapture(e.pointerId);
   divider.onpointermove = (e) => {
@@ -1153,6 +1265,7 @@ function bind() {
       const r = (v) => Math.hypot(q.offsetX - v.offsetX, q.offsetY - v.offsetY);
       if (r(old) > 4) zoom(r(e) / r(old), (q.offsetX + e.offsetX) / 2, (q.offsetY + e.offsetY) / 2);
     } else {
+      if (trips.following && (!drag || Math.hypot(e.offsetX-drag[0], e.offsetY-drag[1]) >= 5)) trips.stopFollowing();
       x -= (e.offsetX - old.offsetX) / z;
       y += (e.offsetY - old.offsetY) / z;
       $("where").value = "custom";
@@ -1173,6 +1286,7 @@ function bind() {
     if (e.key === "+" || e.key === "=") zoom(1.6);
     if (e.key === "-") zoom(1 / 1.6);
     if (e.key.startsWith("Arrow")) {
+      if (trips.following) trips.stopFollowing();
       e.preventDefault();
       x += (({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0) * 100) / z;
       y += (({ ArrowUp: 1, ArrowDown: -1 }[e.key] || 0) * 100) / z;
@@ -1313,6 +1427,12 @@ async function init() {
   }
   show();
   if (!$("air").checked && !compare) note("");
+  trips.startFromUrl(params);
+  addEventListener("hashchange", () => {
+    const next = new URLSearchParams(location.hash.slice(1));
+    if (next.has("departures") || next.has("trip")) trips.startFromUrl(next);
+    else trips.close();
+  });
   loadEvents().catch(() => evidenceUnavailable("Site history"));
   loadAssessments().catch(() => evidenceUnavailable("Assessment profiles"));
 }

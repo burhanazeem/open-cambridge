@@ -17,6 +17,7 @@
 //   from boxes. No photographs, logos or numbers. Cars follow the service shape, which is a
 //   drawing aid rather than a surveyed track.
 import * as T from "three";
+import { riding } from "./ride-camera.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
 
@@ -294,8 +295,11 @@ export async function walkTrains(scene, water) {
     else retrieved = Date.now();
   });
   let last = performance.now();
+  const tint = new T.Color();
+  let pose = null;
   // Place every reported train near (x, y). Returns how many are in range.
-  function update(x, y) {
+  function update(x, y, target, colorFor) {
+    pose = null;
     const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
     last = now;
     count = ghostCount = 0;
@@ -309,10 +313,12 @@ export async function walkTrains(scene, water) {
       if (!match) continue;
       const shape = shapes[match.index];
       let shown = drawn.get(vehicle.id);
-      if (!shown || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500) shown = { index: match.index, d: match.d };
+      if (!shown || shown.tripId !== vehicle.tripId || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500)
+        shown = { tripId: vehicle.tripId, index: match.index, d: match.d };
       shown.d += Math.sign(match.d - shown.d) * Math.min(Math.abs(match.d - shown.d), 90 * dt);
       drawn.set(vehicle.id, shown);
       const cars = carsAt(shape.line, shape.cum, shown.d, spec), final = spec.cars + (spec.lead ? 1 : 0) - 1;
+      const tracking = riding(target, vehicle), color = colorFor?.(vehicle);
       cars.forEach((car, i) => {
         const variant = car.lead ? "loco" : final === 0 ? "single" : i === 0 ? "head" : i === final ? "tail" : "car";
         const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
@@ -320,12 +326,16 @@ export async function walkTrains(scene, water) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
           place(stems, ghostCount++, car.center, yawFor(car.heading), -z / 2 + 0.5, [0.7, z, 0.7]);
+          if (color || k.ghost.instanceColor) k.ghost.setColorAt(k.g, tint.set(color || "#ffffff"));
+          if (tracking && !i) pose = { at: car.center, heading: car.heading, lift: -z };
           place(k.ghost, k.g++, car.center, yawFor(car.heading), -z);
           k.ghost.userData.cars.push({ ...info, depth: z });
           return;
         }
         if (k.n >= PER) return;
         const lift = heightAt(match.index, car.mid);
+        if (color || k.solid.instanceColor) k.solid.setColorAt(k.n, tint.set(color || "#ffffff"));
+        if (tracking && !i) pose = { at: car.center, heading: car.heading, lift };
         place(k.solid, k.n++, car.center, yawFor(car.heading), lift);
         k.solid.userData.cars.push(lift > 1 ? { ...info, height: lift } : info);
         count++;
@@ -333,6 +343,8 @@ export async function walkTrains(scene, water) {
       near++;
     }
     for (const k of kinds.values()) {
+      if (k.ghost.instanceColor) k.ghost.instanceColor.needsUpdate = true;
+      if (k.solid.instanceColor) k.solid.instanceColor.needsUpdate = true;
       k.solid.count = k.n;
       k.ghost.count = k.g;
       // Three.js caches the raycast bounds, but each update can move or replace every car.
@@ -353,6 +365,7 @@ export async function walkTrains(scene, water) {
 
   return {
     group, update, pick, data, fleet, depth: depthData,
+    get pose() { return pose; },
     get retrieved() { return retrieved; },
     get error() { return error; },
     set visible(on) {
@@ -362,6 +375,8 @@ export async function walkTrains(scene, water) {
       else {
         feed.stop();
         vehicles = [];
+        pose = null;
+        retrieved = 0;
         error = null;
         drawn.clear();
       }

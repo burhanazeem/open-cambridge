@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { carsAt, carGeometry, seriesAt, inWater, yawFor, CONSISTS } from "./walk-trains.js";
-import { measure } from "./rail.js";
+import { Group } from "three";
+import { walkTrains, carsAt, carGeometry, seriesAt, inWater, yawFor, CONSISTS } from "./walk-trains.js";
+import { local, measure } from "./rail.js";
 
 test("cars trail the head along the line and stop at its start", () => {
   const line = [[0, 0], [0, 1000]], cum = measure(line);
@@ -56,4 +57,37 @@ test("car models follow the fleet size and Railwayback's profile", () => {
     assert.ok(b.min.y > 0, route + " sits on the rails");
     assert.ok(g.attributes.color.count === g.attributes.position.count, route + " colors");
   }
+});
+
+test("X-ray ride follows the lead car and ends on stale data or a different trip", async t => {
+  const attributes = { longitude: -71.12, latitude: 42.37, bearing: 0, updated_at: new Date().toISOString() };
+  const [x, y] = local(attributes.longitude, attributes.latitude);
+  const target = { route: "Red", vehicleId: "train", tripId: "trip" };
+  const vehicle = { id: "train", attributes, relationships: { route: { data: { id: "Red" } }, trip: { data: { id: "trip" } } } };
+  const sources = {
+    "data/service-shapes.json": { shapes: [{ id: "line", route: "Red", line: [[x, y - 600], [x, y + 100]] }] },
+    "data/rail-depth.json": { shapes: [{ id: "line", grade: [7, 7], depth_ft: [30, 30] }] },
+    "data/train-fleet.json": {},
+  };
+  t.mock.method(globalThis, "fetch", async url => Response.json(sources[url] || { data: [vehicle] }));
+  let poll;
+  t.mock.method(globalThis, "setTimeout", fn => { poll = fn; });
+  const trains = await walkTrains(new Group(), []);
+  trains.visible = true;
+  t.after(() => { trains.visible = false; });
+  await new Promise(resolve => setImmediate(resolve));
+  trains.update(x, y, target);
+  assert.equal(trains.pose, null, "underground cars unavailable without X-ray");
+  trains.xray = true;
+  trains.update(x, y, target, () => "#ffb02e");
+  assert.equal(trains.pose.lift, -30);
+  assert.ok(Math.abs(trains.pose.at[1] - y + CONSISTS.Red.length / 2) < 1e-6);
+  vehicle.relationships.trip.data.id = "next";
+  await poll();
+  trains.update(x, y, target);
+  assert.equal(trains.pose, null);
+  attributes.updated_at = new Date(Date.now() - 180000).toISOString();
+  await poll();
+  trains.update(x, y, { ...target, tripId: "next" });
+  assert.equal(trains.pose, null);
 });

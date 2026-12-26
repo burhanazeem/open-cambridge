@@ -1010,7 +1010,12 @@
       .storeLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 0 0}
       #detail .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
       #detail .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
+      body[data-riding] :is(#nav, #junction, #placeBar) {display:none}
+      @media (max-width:790px) {
+        body:has(#tripPanel:not([hidden])) :is(#nav, #junction, #map, #placeBar) {display:none}
+      }
 </style>
+    <link rel="stylesheet" href="viewer/trips.css" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1094,6 +1099,7 @@
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
               <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <button id="departures" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>

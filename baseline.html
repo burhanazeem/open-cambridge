@@ -692,6 +692,7 @@ dialog{background:#fcf4e5}
 #shopCard .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 @media(max-width:730px){#shopCard{top:auto;left:8px;right:8px;bottom:28px;width:auto;max-height:68%;min-height:0}}
 </style>
+    <link rel="stylesheet" href="viewer/trips.css" />
   </head>
   <body>
     <header>
@@ -747,6 +748,7 @@ dialog{background:#fcf4e5}
           </div>
         </section>
         <section id="layers">
+          <button id="departures" aria-controls="tripPanel">Live departures <span>Ride along →</span></button>
           <label><input type="checkbox" id="lots" checked />FY2027 parcels</label>
           <label><input type="checkbox" id="age" />3D model dates</label>
           <label><input type="checkbox" id="air" checked />City imagery</label>
@@ -932,12 +934,12 @@ dialog{background:#fcf4e5}
       {
         "imports": {
           "minisearch": "./viewer/minisearch.js",
-          "./viewer/bus.js": "./viewer/bus.js?v=20261225-live",
-          "./viewer/rail.js": "./viewer/rail.js?v=20261225-live",
+          "./viewer/bus.js": "./viewer/bus.js?v=20261225-trips",
+          "./viewer/rail.js": "./viewer/rail.js?v=20261225-trips",
           "./viewer/storefronts.js": "./viewer/storefronts.js?v=20261225-live"
         }
       }
     </script>
-    <script src="viewer/baseline.js?v=20261225-live" defer></script>
+    <script type="module" src="viewer/baseline.js?v=20261225-trips"></script>
   </body>
 </html>
