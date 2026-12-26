@@ -4,6 +4,8 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 [**Take the 3D tour**](https://burhanazeem.github.io/open-cambridge/tour/) · [**Walk the city**](https://burhanazeem.github.io/open-cambridge/walk.html) · [**Compare Central Square in 1916 and today**](https://burhanazeem.github.io/open-cambridge/journey/central/?split=50) · [**Explore the map**](https://burhanazeem.github.io/open-cambridge/baseline.html)
 
+[Make a postcard of your block](https://burhanazeem.github.io/open-cambridge/postcards/) · [Find a tree on your street](https://burhanazeem.github.io/open-cambridge/trees/)
+
 Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, shops and stations.
 
 [Walk Mass Ave](walk/MASS-AVE.md) from the Arlington line through Porter, Harvard, Central and MIT to the Harvard Bridge. Other starting points include the [Stata Center](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) and the [Harvard Square kiosk](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard). [Choose a turn or add another place](walk/PLACES.md).
@@ -78,6 +80,8 @@ python3 check_project.py --viewer
 ```
 
 Run `python3 atlas.py --ui-only` after changing the viewer if the intermediate atlas and pilot files exist. The 20 task files in this snapshot were downloaded from the viewer. Refresh those files explicitly if the underlying data or prompts change. Several counts and example locations in the viewer refer to this specific release.
+
+The viewer checks also cover [postcards](postcards/) and [street trees](trees/). With Chrome, Playwright Core and a local server, run `node home/check-detours.cjs http://127.0.0.1:8000/` for desktop and touch checks. Set `BROWSER=webkit` to use Playwright WebKit. To refresh the two homepage illustrations, run `node home/detours.cjs http://127.0.0.1:8000/` with cwebp installed.
 
 To run the street viewer locally, serve the project root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [walk.html](http://127.0.0.1:8000/walk.html). It requires HTTP, WebGL 2 and support for gzip via DecompressionStream. The atlas HTML remains self-contained. Its Street view and Rooftops links use the public site when opened from a local file.
 

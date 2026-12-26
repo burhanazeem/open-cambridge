@@ -1,6 +1,6 @@
 # Cambridge postcards
 
-[Make a postcard](http://127.0.0.1:8000/postcards/) or start at [the Main Library](http://127.0.0.1:8000/postcards/#district=library). Search a Cambridge address or landmark, choose a palette and drag to reframe. The arrow keys also move the drawing. The circular arrows rotate the view by 15 degrees. Zoom and Reset view change the framing without changing the title.
+[Make a postcard](https://burhanazeem.github.io/open-cambridge/postcards/) or start at [the Main Library](https://burhanazeem.github.io/open-cambridge/postcards/#district=library). Search a Cambridge address or landmark, choose a palette and drag to reframe. The arrow keys also move the drawing. The circular arrows rotate the view by 15 degrees. Zoom and Reset view change the framing without changing the title.
 
 **Save postcard** renders a 2400 × 1600 PNG. The design includes an original decorative bridge stamp, a caption and a credit. The stamp has no postal value. The editable title starts with a place or street name. Review it before sharing. Search, caption and export run in the browser. Ordinary site requests load the local model data, including the tiles needed around the selected location.
 

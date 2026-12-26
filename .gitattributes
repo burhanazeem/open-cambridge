@@ -44,3 +44,7 @@ tour/photos/*.webp binary
 
 # Website film, separate from downloadable software archives.
 film/*.mp4 binary export-ignore
+
+# Postcard drawing utilities and the compact street tree map.
+postcards/library.mjs linguist-generated=true -diff
+trees/map.json.gz binary linguist-generated=true
