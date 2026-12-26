@@ -35,6 +35,10 @@ import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
+import { createTimeMachine } from "./time-machine.mjs";
+import { createTimedSky } from "./timed-sky.mjs";
+import { createStarField } from "./sky-stars.mjs";
+import { skyURL, skyView } from "./sky-clock.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
@@ -170,7 +174,7 @@ let sharpness = 4,
   pendingHUD = null,
   shownMap;
 // Created with the other controls, after the opening view.
-let skyMenu;
+let skyMenu, timeMachine, timedSky, timedLook, updateStars;
 const at = () => {
   const s = nav.sample(pos);
   return foot ? { ...s, x: foot[0], y: foot[1] } : s;
@@ -1472,6 +1476,8 @@ function draw() {
   }
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
+  // Recalculate for a new viewpoint, even if the clock is paused.
+  if (timedLook && Math.hypot(cx - timedLook.x, cy - timedLook.y) > 30) applyLighting();
   if (Math.hypot(cx - shadowCenter[0], cy - shadowCenter[1]) > 86) {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
@@ -1494,7 +1500,7 @@ function draw() {
   // The pavement mirror and the main view must share the current wire layer.
   network.syncOverhead(s, !localView && !state.roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life.userData, terrain);
-  const glow = wet || liveLook?.nightFactor > 0;
+  const glow = wet || liveLook?.nightFactor > 0 || timedLook?.nightFactor > 0;
   const reflective = wet && !utilities.mode && !network.mode;
   if (evening && (!glow || evening.wet !== reflective)) {
     evening.dispose();
@@ -1507,7 +1513,7 @@ function draw() {
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   else contact.draw(city, cam, !state.roof && state.grade && !state.plain &&
-    (avenue || river?.visible || district) && !pocket.matches && !wet && state.light !== "live");
+    (avenue || river?.visible || district) && !pocket.matches && !wet && state.light !== "live" && !timedLook);
   disposeMaterials(previousMaterials);
   refreshHUD(s);
   dirty = false;
@@ -1699,6 +1705,7 @@ function animateWeather(dt) {
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
   if(placeBusy || $("course").open){requestAnimationFrame(frame);return}
+  timeMachine.tick();
   if(localView?.animate(dt))dirty=true;
   if (bikeActive()) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
@@ -1883,7 +1890,17 @@ function syncPrecipitation(kind) {
   }
 }
 function applyLighting() {
-  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
+  if (timeMachine?.active) {
+    timedSky ??= createTimedSky(lighting);
+    timedLook = timedSky(timeMachine.instant, ...blockCenter(at()));
+    timeMachine.report(timedLook);
+  } else timedLook = null;
+  if (timedLook?.nightFactor > 0) {
+    updateStars ??= createStarField(skybox, () => dataFile("walk/sky-stars.json.gz"),
+      () => { dirty = true; }, () => notice("Stars unavailable. Reopen Time Machine to retry."));
+  }
+  updateStars?.(timedLook, renderer.getPixelRatio());
+  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, timedLook ?? liveLook);
   if (trees) {
     lighting.tintTrees(trees);
     if (avenue?.brookTrees) lighting.tintTrees(avenue.brookTrees);
@@ -1893,6 +1910,7 @@ function applyLighting() {
   dirty = true;
 }
 function syncLighting() {
+  timeMachine.show(state.light === "time" && !state.plain && !localView);
   const chip = $("liveWeather");
   chip.hidden = state.light !== "live" || state.plain || !!localView;
   if (chip.hidden) {
@@ -1911,6 +1929,24 @@ function syncLighting() {
     return;
   }
   if (!localView) applyLighting();
+}
+function chooseSky(value) {
+  lastUI = 0;
+  setWalk(false);
+  state.light = lightName(value);
+  skyMenu.show(state.light);
+  history.replaceState(null, "", skyURL(location.href, state.light, timeMachine.instant));
+  syncLighting();
+}
+function aimSky(which) {
+  if (!timedLook) return;
+  setWalk(false);
+  clearBike();
+  if (state.roof) changeView(false);
+  const { direction, altitude } = timedLook[which];
+  state.yaw = Math.atan2(direction.x, -direction.z);
+  state.tilt = Math.min(altitude * rad, 1.55);
+  dirty = true;
 }
 function showFinishes() {
   for (const name of ["textures", "grade"]) {
@@ -2338,6 +2374,20 @@ function controls(locate) {
   placeAddressTip();
   const q = $("search"),
     list = $("results");
+  // A saved sky angle belongs to the copied location. A new tour stop has
+  // its own camera, while Back should still restore the original sky view.
+  function visitStop(link) {
+    const url = new URL(location.href);
+    if (!url.searchParams.has("skyView")) {
+      if (url.hash === link) locate().catch(error);
+      else location.hash = link;
+      return;
+    }
+    url.searchParams.delete("skyView");
+    url.hash = link;
+    history.pushState(null, "", url);
+    visit(url.searchParams);
+  }
   const tour = $("districtStops");
   for (const stop of districtStops) tour.add(new Option(stop.name, stop.id));
   tour.onchange = () => {
@@ -2346,9 +2396,7 @@ function controls(locate) {
     $("views").open = false;
     $("views").querySelector("summary").focus();
     if (!stop) return;
-    const link = "#district=" + stop.id;
-    if (location.hash === link) locate().catch(error);
-    else location.hash = link;
+    visitStop("#district=" + stop.id);
   };
   const stops = $("avenueStops");
   for (const [id, title] of avenueStops) stops.add(new Option(title, id));
@@ -2357,8 +2405,7 @@ function controls(locate) {
     stops.value = "";
     $("views").open = false;
     $("views").querySelector("summary").focus();
-    if (location.hash === "#massave=" + id) goPlace(avenuePlace(nav, id), true, true).catch(error);
-    else location.hash = "massave=" + id;
+    visitStop("#massave=" + id);
   };
   for(const place of places){
     const button=document.createElement("button");
@@ -2645,8 +2692,13 @@ function controls(locate) {
     },
     { passive: false },
   );
+  $("timeMachine").addEventListener("focusin", () => {
+    setWalk(false);
+    clearBike();
+  });
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
+    if ($("timeMachine").contains(e.target)) return;
     if (e.key === "Escape") {
       if (skyMenu.isOpen) return skyMenu.close(true);
       for (const menu of [$("views"), $("placeSettings")]) {
@@ -2956,32 +3008,25 @@ function controls(locate) {
       list.replaceChildren();
       $("views").open = $("placeSettings").open = false;
     },
-    onChange(value) {
-      immediate();
-      setWalk(false);
-      state.light = lightName(value);
-      const url = new URL(location.href);
-      if (state.light === "springAfterRain") url.searchParams.delete("light");
-      else url.searchParams.set("light", state.light);
-      history.replaceState(null, "", url);
-      syncLighting();
-    },
+    onChange: chooseSky,
   });
   skyMenu.show(state.light);
-  watchWalkLinks(window, function visit(params) {
+  watchWalkLinks(window, visit);
+  function visit(params) {
     // A detailed scene owns the renderer until it has finished loading.
     if (placeBusy) {
       pendingVisit = () => visit(params);
       return;
     }
     skyMenu.close();
+    timeMachine.restore(params);
     Object.assign(state, walkSettings(params, location.hash));
     state.terrain = params.get("terrain") !== "0";
     syncTerrain();
     showPace();
     restoreLayers(params);
     locate().catch(error);
-  });
+  }
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
@@ -3124,10 +3169,26 @@ async function start() {
   for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
   byRow = new Map(B.map((b) => [b[4], b]));
   nav = createNavigator(streets.paths);
+  timeMachine = createTimeMachine($("timeMachine"), {
+    change: applyLighting, aim: aimSky,
+    live: () => {
+      chooseSky("live");
+      $("light").focus();
+    },
+    view: () => state.roof ? null : [(state.yaw / rad) % 360, state.tilt / rad],
+  });
   walls = createWalls(B);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
+    const view = skyView(new URLSearchParams(location.search));
+    await locateStreet();
+    if (view && timeMachine.active && !state.roof) {
+      Object.assign(state, view);
+      dirty = true;
+    }
+  }
+  async function locateStreet() {
     const requestedHash = location.hash;
     const [loc, ...modes] = requestedHash.slice(1).split("~");
     const stop = loc.startsWith("massave=") && avenuePlace(nav, loc.slice(8));
