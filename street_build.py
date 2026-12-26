@@ -45,13 +45,18 @@ def main():
         b.extend([models.get(b[4]),facades.get(str(b[4])),evidence.get(str(b[4])),reviews.get(str(b[4]))])
     data=dict(P=parcels,B=atlas['b'],water=atlas['w'])
     (output/'sites.dat').write_bytes(gzip.compress(json.dumps(data,separators=(',',':'),ensure_ascii=False).encode(),compresslevel=6,mtime=0))
-    worker = output/'tree-worker.js'
-    subprocess.run([str(viewer/'node_modules/.bin/esbuild'), 'tree-worker.js', '--minify',
-                    '--bundle', '--platform=browser', '--outfile=' + str(worker)], cwd=viewer, check=True)
-    # Import just Vector3 in the worker and preserve Three's notice in this standalone file.
-    notice = (viewer/'THREE-LICENSE').read_text().strip()
-    worker.write_bytes(('/*! ' + notice + ' */\n').encode() + worker.read_bytes())
-    worker_version = hashlib.sha256(worker.read_bytes()).hexdigest()[:12]
+    def bundle_worker(name, notices, *flags):
+        worker = output/name
+        subprocess.run([str(viewer/'node_modules/.bin/esbuild'), name, '--minify',
+                        '--bundle', '--platform=browser', *flags, '--outfile=' + str(worker)], cwd=viewer, check=True)
+        notice = '\n\n'.join((viewer/license).read_text().strip() for license in notices)
+        worker.write_bytes(('/*! ' + notice + ' */\n').encode() + worker.read_bytes())
+        return hashlib.sha256(worker.read_bytes()).hexdigest()[:12]
+
+    worker_version = bundle_worker('tree-worker.js', ['THREE-LICENSE'])
+    # Only numerical Three classes are needed to generate mesh buffers.
+    buildings_version = bundle_worker('building-worker.js', ['THREE-LICENSE', 'EARCUT-LICENSE'],
+                                      '--alias:three=three/src/Three.Core.js')
     subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'walk.js','--minify','--bundle','--platform=browser','--outfile=../walk/app.js'],cwd=viewer,check=True)
     sites_version = hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12]
     bundle=output/'app.js'
@@ -61,6 +66,7 @@ def main():
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
         .replace(b'@@WORKER@@',worker_version.encode())
         .replace(b'@@MEMORIAL@@',hashlib.sha256((output/'memorial-buildings.json').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@BUILDINGS@@',buildings_version.encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode()))
     v=hashlib.sha256((output/'app.js').read_bytes()).hexdigest()[:10]
     page = (viewer/'walk.html').read_text().replace('@@APP@@', 'walk/app.js?v=' + v)

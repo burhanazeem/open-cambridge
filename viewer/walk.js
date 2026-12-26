@@ -2,7 +2,7 @@ import { campusCanopy } from "./avenue-campus.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { onAvenue, avenueLayer } from "./avenue.mjs";
+import { onAvenue, avenueLayer, isAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { networkViewer, modes as gridModes } from "./city-layers.js";
 import { utilityViewer, transparentStreet } from "./river-cutaway.js";
@@ -44,12 +44,13 @@ import {
 } from "./bike.mjs";
 import { drawGround } from "./ground.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { houses, ensureTiles, hasModel } from "./houses.js";
+import { houses, ensureTiles, hasModel, shellInputs } from "./houses.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { generateTrees, greenery } from "./green.js";
-import { treeJobs } from "./tree-jobs.mjs";
+import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
+import { geometryJobs } from "./geometry-jobs.mjs";
 import { riverPark, nearMemorial, memorialRecords, illustrateBank, localStreets } from "./memorial-layer.mjs";
-import { addPilot } from "./pilot.js";
+import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { walkTrains } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
@@ -386,7 +387,18 @@ let shadowCenter = [Infinity, Infinity];
 function blockCenter(s) {
   return state.roof && focusB ? focusB : [s.x, s.y];
 }
-const requestTrees = treeJobs(() => new Worker("walk/tree-worker.js?v=@@WORKER@@"));
+const requestTrees = geometryJobs(
+  () => new Worker("walk/tree-worker.js?v=@@WORKER@@"),
+  (output) => output.wood && output.leaves,
+);
+const requestBuildings = geometryJobs(
+  () => new Worker("walk/building-worker.js?v=@@BUILDINGS@@"),
+  ({ shells, pilot }, input) =>
+    shells.rows instanceof Map && shells.rows.size === input.houses.length &&
+    shells.vertices instanceof Float32Array && shells.surfaces instanceof Uint8Array &&
+    shells.vertices.length === shells.surfaces.length * TRIANGLE_FLOATS &&
+    Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
+);
 const previousMaterials = new Set();
 function blockTrees(x, y, along, local) {
   const ordered = [];
@@ -447,7 +459,20 @@ async function buildBlock(seq, x, y, force) {
   const points = state.plain ? [] : blockTrees(x, y, along, local);
   // Only movement can keep drawing the previous block. Opening the page,
   // jumping to a distant camera or changing modes must never wait on a worker.
-  const pending = !force && requestTrees(seq, points);
+  const pending = !force && points.length && requestTrees(seq, points);
+  // Four of the pilot sites also have a street study. Choose a single
+  // owner before either generator emits walls, and leave the pilot alone
+  // if a building ID no longer identifies one and only one footprint.
+  const studies = along ? group.filter(studyFor) : [];
+  const omit = along ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
+  const sites = state.plain ? [] : selectPilot(x, y, 485, omit);
+  let buildings;
+  if (!force && !state.plain) {
+    const ids = new Set(sites.map((site) => site.id));
+    const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
+      ids.has(b[0]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)));
+    if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
+  }
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
   const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank);
   // Capture only the pavement meshes. The shared AO canvas still belongs
@@ -467,12 +492,15 @@ async function buildBlock(seq, x, y, force) {
       surfaces.mats.glass = { ...mats.glass, mat: glass };
     }
   }
-  // Four of the pilot sites also have a street study. Choose a single
-  // owner before either generator emits walls, and leave the pilot alone
-  // if a building ID no longer identifies one and only one footprint.
-  const studies = along ? group.filter(studyFor) : [];
-  const omit = along ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
-  const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass, omit);
+  // Pilot meshes come before the landmark and street layers. On blocks
+  // without a pilot, overlap those layers with the ordinary roof and wall job.
+  let prepared = sites.length && buildings ? await buildings : null;
+  if (seq !== stamp) {
+    dispose(g);
+    dispose(h);
+    return;
+  }
+  const pilot = mountPilot(h, prepared?.pilot ?? buildPilot(sites), finishGlass);
   const ordinary = addLandmarks(h, group, state.plain);
   // Reserve named Avenue facades before houses() draws them. The Avenue's
   // affected map is populated during that draw, too late to decide ownership.
@@ -487,10 +515,11 @@ async function buildBlock(seq, x, y, force) {
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail,
       })
     : null;
-  // While moving, let the camera draw the current block before building
-  // the houses. A search or explicit jump has no intervening view to show.
-  if (!force && points.length && !document.hidden)
-    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  // Give the current view a frame during a move. Detailed pilot generation
+  // already yields to the camera unless it fell back to the renderer.
+  if (!force && !document.hidden && (along || (!prepared && points.length)))
+    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  if (!sites.length && buildings) prepared = await buildings;
   const buffers = pending ? await pending : null;
   if (seq !== stamp) {
     street?.field.texture.dispose();
@@ -500,7 +529,7 @@ async function buildBlock(seq, x, y, force) {
   }
   if (detail) surfaces.bake(pavement, group, x, y);
   const remaining = nextBankRows ? ordinary.filter(b => !nextBankRows.has(b[4])) : ordinary;
-  houses(h, remaining, pilot, nextMats, state.plain, streets, x, y, study, street);
+  houses(h, remaining, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells);
   street?.finish();
   groundMats = street?.mats ?? nextMats;
   if (!state.plain) {

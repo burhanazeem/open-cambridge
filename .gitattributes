@@ -11,6 +11,7 @@ walk/memorial-paths.json linguist-generated=true
 walk/memorial-waterfront.json linguist-generated=true
 walk/app.js linguist-generated=true -diff
 walk/tree-worker.js linguist-generated=true -diff
+walk/building-worker.js linguist-generated=true -diff
 walk/tiles/* linguist-generated=true
 walk/sites.dat binary
 walk/streets.json.gz binary
