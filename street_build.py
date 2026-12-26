@@ -56,10 +56,11 @@ def main():
     v=hashlib.sha256((output/'app.js').read_bytes()).hexdigest()[:10]
     page = (viewer/'walk.html').read_text().replace('@@APP@@', 'walk/app.js?v=' + v)
     (root/'walk.html').write_text(page.replace('@@SITES@@', sites_version))
-    subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'streets.js','--minify','--bundle','--platform=browser','--outfile=../walk/traffic.js'],cwd=viewer,check=True)
+    subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'traffic.js','--minify','--bundle','--platform=browser','--outfile=../walk/traffic.js'],cwd=viewer,check=True)
     bundle=output/'traffic.js'
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode()))
     v=hashlib.sha256((output/'traffic.js').read_bytes()).hexdigest()[:10]
-    (root/'streets.html').write_text((viewer/'streets.html').read_text().replace('@@TRAFFIC@@','walk/traffic.js?v='+v))
+    for page in ('streets.html', 'central-traffic.html'):
+        (root/page).write_text((viewer/page).read_text().replace('@@TRAFFIC@@','walk/traffic.js?v='+v))
     print(len(parcels),len(atlas['b']),len(models),len(facades))
 if __name__=='__main__':main()
