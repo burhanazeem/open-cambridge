@@ -22,7 +22,7 @@ import { createSkyMenu } from "./sky-menu.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { linkedBuilding, lotLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
@@ -47,6 +47,7 @@ import { houses, ensureTiles, hasModel } from "./houses.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { generateTrees, greenery } from "./green.js";
 import { treeJobs } from "./tree-jobs.mjs";
+import { riverPark, nearMemorial, memorialRecords, illustrateBank, localStreets } from "./memorial-layer.mjs";
 import { addPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { walkTrains } from "./walk-trains.js";
@@ -75,7 +76,7 @@ const city = new T.Scene(),
   cam = new T.PerspectiveCamera(61, 1, 0.35, 1450),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
-let avenue;
+let avenue, river, riverStreets, bankRows;
 let renderer,
   lighting,
   liveLook,
@@ -111,7 +112,7 @@ let state = {
   range: 225,
   angle: 38 * rad,
   plain: false,
-  ...walkSettings(new URLSearchParams(location.search)),
+  ...walkSettings(new URLSearchParams(location.search), location.hash),
   auto: false,
   showBars: true,
 };
@@ -386,11 +387,11 @@ function blockCenter(s) {
 }
 const requestTrees = treeJobs(() => new Worker("walk/tree-worker.js?v=@@WORKER@@"));
 const previousMaterials = new Set();
-function blockTrees(x, y, along) {
+function blockTrees(x, y, along, local) {
   const ordered = [];
   const tree = (...point) => ordered.push(point);
   const maxTrees = innerWidth < 650 ? 50 : 85;
-  const points = streets.trees.filter(
+  const points = local.trees.filter(
     (p) => Math.abs(p[0] - 10 * x) < 3300 && Math.abs(p[1] - 10 * y) < 3300,
   );
   const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
@@ -403,7 +404,7 @@ function blockTrees(x, y, along) {
     campusCanopy({ tree }, x, y, innerWidth < 700);
     const nearTrees = new Set(detailed);
     const compact = innerWidth < 700;
-    const farTrees = streets.trees.filter(p => !nearTrees.has(p) &&
+    const farTrees = local.trees.filter(p => !nearTrees.has(p) &&
       distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
     farTrees.sort((a, b) => distance(a) - distance(b));
     for (const p of farTrees.slice(0, compact ? 70 : 175))
@@ -429,7 +430,8 @@ async function loadBlock(force = false) {
   }
 }
 async function buildBlock(seq, x, y, force) {
-  const missing = await ensureTiles(x, y);
+  const bank = !state.plain && state.memorial && nearMemorial(x, y);
+  const [missing, records] = await Promise.all([ensureTiles(x, y), bank ? memorialRecords() : null]);
   if (seq !== stamp) return;
   const g = new T.Group(),
     h = new T.Group(),
@@ -439,12 +441,14 @@ async function buildBlock(seq, x, y, force) {
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
   const nextMats = detail ? surfaces.mats : mats;
   const along = !state.plain && state.avenue && onAvenue(streets, x, y);
-  const points = state.plain ? [] : blockTrees(x, y, along);
+  if (bank) riverStreets ??= localStreets(streets);
+  const local = bank ? riverStreets : streets;
+  const points = state.plain ? [] : blockTrees(x, y, along, local);
   // Only movement can keep drawing the previous block. Opening the page,
   // jumping to a distant camera or changing modes must never wait on a worker.
   const pending = !force && requestTrees(seq, points);
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = drawGround(g, streets, water, x, y, nextMats, riverWork, along);
+  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank);
   // Capture only the pavement meshes. The shared AO canvas still belongs
   // to the visible block until this one is ready to take its place.
   const pavement = detail && { children: g.children.slice(), userData: g.userData };
@@ -465,11 +469,20 @@ async function buildBlock(seq, x, y, force) {
   // Four of the pilot sites also have a street study. Choose a single
   // owner before either generator emits walls, and leave the pilot alone
   // if a building ID no longer identifies one and only one footprint.
-  const omit = along ? new Set(group.filter(b => studyFor(b) && byId.get(b[0]) === b).map(b => b[0])) : null;
+  const studies = along ? group.filter(studyFor) : [];
+  const omit = along ? new Set(studies.filter(b => byId.get(b[0]) === b).map(b => b[0])) : null;
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass, omit);
+  const ordinary = addLandmarks(h, group, state.plain);
+  // Reserve named Avenue facades before houses() draws them. The Avenue's
+  // affected map is populated during that draw, too late to decide ownership.
+  const nextBankRows = records ? illustrateBank(h, ordinary, byRow, records, pilot, new Set(studies.map(b => b[4]))) : null;
+  // Killian Court can span the edge of the loaded block. Keep its far wings
+  // out of the Avenue's background wall batch as well.
+  const loaded = along && nextBankRows ? new Set(group) : null;
+  if (loaded) for (const row of nextBankRows) loaded.add(byRow.get(row));
   const street = along
     ? avenueLayer({
-        all: B, near: group, streets, x, y, ground: g, group: h, mats: nextMats,
+        all: B, near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
         sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail,
       })
     : null;
@@ -485,7 +498,8 @@ async function buildBlock(seq, x, y, force) {
     return;
   }
   if (detail) surfaces.bake(pavement, group, x, y);
-  houses(h, addLandmarks(h, group, state.plain), pilot, nextMats, state.plain, streets, x, y, study, street);
+  const remaining = nextBankRows ? ordinary.filter(b => !nextBankRows.has(b[4])) : ordinary;
+  houses(h, remaining, pilot, nextMats, state.plain, streets, x, y, study, street);
   street?.finish();
   groundMats = street?.mats ?? nextMats;
   if (!state.plain) {
@@ -497,6 +511,11 @@ async function buildBlock(seq, x, y, force) {
   evening?.dispose();
   evening = null;
   avenue?.field.texture.dispose();
+  // Publish the river, picking rows and block together after any pending
+  // worker job. A newer camera can supersede this block while it waits.
+  if (bank) river ??= riverPark(city, true);
+  if (river) river.visible = bank;
+  bankRows = nextBankRows;
   avenue = street;
   transparentStreet(ground,null);
   xrayGround(false,ground);
@@ -678,12 +697,46 @@ function parcelOverlay() {
 }
 // A short local walk is connected to a street, never part of the street graph.
 let localView=null,placeBusy=false,nearby=null;
+const riverRide = {id:"memorial", title:"Memorial Drive", hint:"Ride & race"};
+function launchRide() {
+  const dialog = $("course");
+  if (dialog.open) return;
+  $("views").open = false;
+  setWalk(false);
+  held.clear();
+  pauseRide();
+  const ride = document.createElement("iframe");
+  ride.title = "Memorial Drive";
+  const embedded = $("memorialPage");
+  if (embedded) {
+    const bytes = Uint8Array.from(atob(embedded.textContent), c => c.charCodeAt(0));
+    ride.srcdoc = new TextDecoder().decode(bytes);
+  } else ride.src = "memorial.html";
+  // Keep an exit outside the iframe until its first rendered frame. The
+  // response may be missing, or WebGL may be unavailable on this device.
+  const back = document.createElement("button");
+  back.textContent = "← Back to city";
+  back.onclick = () => dialog.close();
+  ride.addEventListener("rideready", () => {
+    back.remove();
+    if (dialog.open) ride.focus();
+  }, { once: true });
+  dialog.replaceChildren(ride, back);
+  dialog.showModal();
+  dialog.onclose = () => {
+    dialog.replaceChildren();
+    canvas.focus({ preventScroll:true });
+    clock.getDelta();
+    dirty = true;
+  };
+}
 let pendingVisit; // Only the latest Back/Forward destination matters during a place load.
 const placeHash=p=>"#place="+placeKey(p);
 function syncPlaces(s){
   const p=localView?.place;
   let next=p||nearbyPlace(s);
   if(next?.id==="river" && !onBlock(s.x,s.y)) next=null;
+  if(!next && !state.plain && state.memorial && nearMemorial(s.x,s.y,180)) next=riverRide;
   const river=next?.id==="river";
   const design = riverDesign && !state.plain;
   if (nearby === next && (!river || ($("riverCompare").disabled === state.plain &&
@@ -940,7 +993,7 @@ function draw() {
     avenue.life.visible = !state.roof;
     if (avenue.skyline) avenue.skyline.visible = !state.roof;
   }
-  const longView = avenue && !state.roof;
+  const longView = (avenue || river?.visible) && !state.roof;
   if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
     city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00056;
   }
@@ -1017,10 +1070,7 @@ function setBike(on, announce = true) {
   }
   state.bike = on;
   clearBike();
-  const url = new URL(location.href);
-  if (on) url.searchParams.set("bike", "1");
-  else url.searchParams.delete("bike");
-  history.replaceState(null, "", url);
+  history.replaceState(null, "", bikeLink(location.href, on));
   if (on && announce) {
     canvas.focus({ preventScroll: true });
     notice($("pedal").offsetWidth
@@ -1160,7 +1210,7 @@ function animateWeather(dt) {
 }
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
-  if(placeBusy){requestAnimationFrame(frame);return}
+  if(placeBusy || $("course").open){requestAnimationFrame(frame);return}
   if(localView?.animate(dt))dirty=true;
   if (bikeActive()) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
@@ -1252,8 +1302,10 @@ function closeDetails() {
 }
 function updateLink() {
   if (P[selected]) history.replaceState(null, "", lotLink(selected, P[selected][2], state, chosen, matched));
-  else if (location.hash.startsWith("#point="))
-    history.replaceState(null, "", viewLink(location.hash.slice(1).split("~")[0], state));
+  else {
+    const link = pointViewLink(location.hash, state);
+    if (link) history.replaceState(null, "", link);
+  }
 }
 function changeView(roof) {
   if (state.roof === roof) return;
@@ -1372,6 +1424,8 @@ function showMode() {
   skyMenu?.show(state.light);
   if (state.plain) skyMenu?.close();
   $("lightPicker").hidden = state.plain;
+  $("memorial").checked = state.memorial;
+  $("memorial").disabled = state.plain;
   $("avenue").checked = state.avenue;
   $("avenue").disabled = state.plain;
   $("surfaces").checked = state.textured;
@@ -1389,7 +1443,7 @@ function approach(x, y, street) {
   if (nav.sample(pos2).name === q.name) pos = pos2;
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
-async function goPoint(x, y, address = "", building) {
+async function goPoint(x, y, address = "", building, riverbend = false) {
   releasePlace(false);
   setWalk(false);
   clearBike();
@@ -1409,12 +1463,17 @@ async function goPoint(x, y, address = "", building) {
   state.range = 155;
   const point = "point=" + Math.round(x) + "," + Math.round(y);
   $("atlas").href = "Cambridge.html#" + point;
+  if (riverbend) {
+    foot = [x, y];
+    state.yaw = -0.74;
+    state.tilt = 0;
+  }
   showMode();
-  history.replaceState(null, "", viewLink(point, state));
+  if (!riverbend) history.replaceState(null, "", viewLink(point, state));
   await loadBlock(true);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
-  notice((address || "Map location") + " · City map point, no lot", 2300);
+  if (!riverbend) notice((address || "Map location") + " · City map point, no lot", 2300);
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
@@ -1576,6 +1635,7 @@ function describe(b) {
     "Mass Ave illustration. Shop names span different dates. Signs, windows and interiors are approximate. ") +
     (facade.estimate ? "Illustrated height " + fmt(facade.estimate) + " ft. " : "") +
     "Choose Geometry to see the source shape."
+    : bankRows?.has(b[4]) ? "Memorial Drive illustration. Façades are approximate. Some roofs use earlier city models. Choose Geometry for the source shape."
     : foundry ? "Illustrated Rogers Street entrance. Choose Geometry for the 2018 city model."
     : landmark ? "Illustrative architecture. Choose Geometry for the city model." : pilot
     ? "Custom facade study from Walk Cambridge. Check Geometry for the city record."
@@ -1729,7 +1789,14 @@ function controls(locate) {
     setWalk(false);riverDesign=!riverDesign;
     syncPlaces(at());loadBlock(true).catch(error);
   };
+  $("riverRace").onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    launchRide();
+  };
+  $("riverBend").onclick = () => { $("views").open = false; };
   $("openSpot").onclick=()=>{
+    if (nearby === riverRide) return launchRide();
     if(nearby)goPlace(nearby.id==="alewife"?placeFor("deck"):nearby).catch(error);
   };
   $("backToCity").onclick=()=>{setWalk(false);releasePlace()};
@@ -2228,6 +2295,15 @@ function controls(locate) {
   }
   restoreLayers(new URLSearchParams(location.search));
   $("slowWalk").onchange = (event) => setPace(event.target.checked ? "stroll" : 1);
+  $("memorial").onchange = (e) => {
+    state.memorial = e.target.checked;
+    const url = new URL(location.href);
+    if (state.memorial) url.searchParams.delete("memorial");
+    else url.searchParams.set("memorial", "0");
+    history.replaceState(null, "", url);
+    loadBlock(true).catch(error);
+  };
+  if (location.protocol === "file:") $("riverRace").href = "Memorial-Drive.html";
   $("avenue").onchange = (e) => {
     state.avenue = e.target.checked;
     const url = new URL(location.href);
@@ -2271,7 +2347,7 @@ function controls(locate) {
       return;
     }
     skyMenu.close();
-    Object.assign(state, walkSettings(params));
+    Object.assign(state, walkSettings(params, location.hash));
     showPace();
     restoreLayers(params);
     locate().catch(error);
@@ -2407,6 +2483,7 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
+    if (loc === "riverbend") return goPoint(-3716.99, -1971.95, "Riverbend Park", null, true);
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
     if (point) return goPoint(+point[1], +point[2]);
     const index = P.findIndex((p) => p[2] === loc);

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createSearch } from "./addresses.mjs";
-import { linkedBuilding, lotLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
 const { P, B } = read("sites.dat");
@@ -37,6 +37,30 @@ test("an open card comes before the searched building, and only on the same lot"
 test("a point without a parcel keeps roof and geometry modes without a building row", () => {
   assert.equal(viewLink("point=-389,456", { roof: true, plain: true }), "#point=-389,456~roof~geometry");
   assert.equal(viewLink("point=-389,456", street), "#point=-389,456");
+  assert.equal(pointViewLink("#point=-389,456~roof", street), "#point=-389,456");
+  assert.equal(pointViewLink("#place=river", street), null);
+});
+
+test("Riverbend preserves a cycling opt-out and both display modes across reload and history", () => {
+  const start = new URL("https://example.org/walk.html?memorial=0#riverbend");
+  const rides = url => walkSettings(url.searchParams, url.hash).bike;
+  assert.equal(rides(start), true);
+  const off = bikeLink(start.href, false);
+  off.hash = pointViewLink(off.hash, { roof: true, plain: true });
+  assert.equal(off.hash, "#riverbend~roof~geometry");
+  assert.equal(off.search, "?memorial=0&bike=0");
+  assert.equal(rides(new URL(off.href)), false);
+  assert.equal(pointViewLink(off.hash, street), "#riverbend");
+  assert.equal(rides(bikeLink(off.href, true)), true);
+  const win = new EventTarget(), visits = [];
+  watchWalkLinks(win, params => visits.push(walkSettings(params, win.location.hash).bike));
+  for (const url of [start, off, start]) {
+    win.location = url;
+    win.dispatchEvent(new Event("popstate"));
+  }
+  assert.deepEqual(visits, [true, false, true]);
+  off.hash = "#place=river";
+  assert.equal(bikeLink(off.href, false).search, "?memorial=0");
 });
 
 test("Walk restores cycling mode and loads the destination once per history entry", () => {
@@ -55,11 +79,11 @@ test("Walk restores cycling mode and loads the destination once per history entr
 
 test("returning to a plain Walk link resets the lighting, finishes, speed and cycling", () => {
   const settings = (search) => walkSettings(new URLSearchParams(search));
-  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&avenue=0&surfaces=basic&grade=off&textures=0"), {
-    bike: true, light: "golden", pace: "stroll", avenue: false, textured: false, grade: false, textures: false,
+  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&memorial=0&avenue=0&surfaces=basic&grade=off&textures=0"), {
+    bike: true, light: "golden", pace: "stroll", memorial: false, avenue: false, textured: false, grade: false, textures: false,
   });
   assert.deepEqual(settings(""), {
-    bike: false, light: "springAfterRain", pace: 1, avenue: true, textured: true, grade: true, textures: true,
+    bike: false, light: "springAfterRain", pace: 1, memorial: true, avenue: true, textured: true, grade: true, textures: true,
   });
 });
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
-    <script defer src="walk/app.js?v=9abd2e8ee4" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=de574d82b1" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -871,6 +871,10 @@
       #riverControls button {font-size:14px;padding:10px}
       @media(max-width:660px){#riverControls select,#riverControls button{font-size:12px}
         #riverControls {gap:2px} #riverControls a{font-size:12px;padding:6px}}
+      #course {margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#10292c}
+      #course iframe {display:block;width:100%;height:100%;border:0}
+      #course > button {position:absolute;top:max(16px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));border-radius:24px;padding:12px 18px;background:#fffdf4;color:#10292c}
+      #course::backdrop {background:#10292c}
       [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig),
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
@@ -1139,6 +1143,8 @@
             <option value="" disabled selected>Mass Ave stops · 4.51 mi</option>
           </select>
           <div id="places"></div>
+          <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
+          <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
         </nav>
@@ -1179,6 +1185,7 @@
             <div id="citySettings">
               <label><input id="grade" type="checkbox" checked> Film contrast</label>
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
+              <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
               <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
               <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
@@ -1204,6 +1211,7 @@
       </div>
     </header>
 
+    <dialog id="course" aria-label="Memorial Drive ride"></dialog>
     <div id="placeBar" class="card" hidden>
       <span id="vicinity"></span><button id="openSpot">View potential →</button>
       <div id="riverControls" hidden>
