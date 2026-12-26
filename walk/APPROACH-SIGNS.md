@@ -2,6 +2,8 @@
 
 Checked December 26, 2026. The [drawing data](approach-signs.json) places 297 estimated signs at 242 street pairs. These are selected historical controls with matching pavement evidence. The dates vary, the pole locations are inferred and many approaches are missing. Keep this layer out of routing, traffic replay, accessibility checks and any count of current City signs.
 
+The 297 signs are off by default. In **Walk → Display**, turn on **STOP signs (approximate)** or add `?stops=1` to a Walk URL. Try [Berkshire at Cambridge](../walk.html?light=day&stops=1#crossing=berkshire) or [Antrim at Broadway](../walk.html?light=day&stops=1#crossing=antrim). The **Detailed street surfaces** switch works independently. Geometry and the design and utility overlays always hide these signs.
+
 ## What supports a sign
 
 The City of Cambridge [traffic regulations](https://www.cambridgema.gov/transportation/aboutus/trafficregulations) list controlled approaches in [Schedule B, Section 8.2](https://www.cambridgema.gov/~/media/Files/Traffic/trafficregulations/schedules/bschedulejuly2014.pdf). The available table is dated September 15, 2014. Its 608 rows include removals, replacements and duplicate entries. The [index](approach-signs.csv) links each drawing to a page and data row within that page, counting from 1 and excluding the header. It also records the travel direction, the City GIS street names and the one-based shapefile rows for the incoming centerline and painted bar. The PDF is not redistributed.

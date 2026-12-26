@@ -553,7 +553,8 @@ async function buildBlock(seq, x, y, force) {
   // Leave the plan studies and utility symbols with their own ground.
   const plaza = visiblePlaza(square, state.plain, x, y);
   g.userData.cutaway = !!(network?.mode || utilities?.mode);
-  const finish = detail && !g.userData.cutaway && !riverDesign && !plaza
+  const illustratedStreet = !state.plain && !g.userData.cutaway && !riverDesign && !plaza;
+  const finish = detail && illustratedStreet
     ? blockFinish(streets, sidewalkData, paintData, x, y, along) : null;
   const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront
     : finish && !along ? (surfaces.neighborhood ??= neighborhoodMaterials(surfaces.mats)) : surfaces.mats;
@@ -588,8 +589,8 @@ async function buildBlock(seq, x, y, force) {
   if (finish) {
     drawTactile(g, x, y);
     rampGrades(g, x, y);
-    drawApproachSigns(g, x, y);
   }
+  if (illustratedStreet && state.stopSigns) drawApproachSigns(g, x, y);
   // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
   const finished = !!plaza?.service_lanes;
   if (harvard) {
@@ -731,6 +732,9 @@ async function buildBlock(seq, x, y, force) {
   dispose(solids, previousMaterials);
   dispose(trees, previousMaterials);
   ground = g;
+  // Keep the URL preference when a plan or Geometry hides estimates.
+  $("stopSigns").disabled = !illustratedStreet;
+  $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
   trees = t;
   trees.visible = !state.roof;
@@ -2924,6 +2928,14 @@ function controls(locate) {
     const url = new URL(location.href);
     if (state.textured) url.searchParams.delete("surfaces");
     else url.searchParams.set("surfaces", "basic");
+    history.replaceState(null, "", url);
+    loadBlock(true).catch(error);
+  };
+  $("stopSigns").onchange = (e) => {
+    state.stopSigns = e.target.checked;
+    const url = new URL(location.href);
+    if (state.stopSigns) url.searchParams.set("stops", "1");
+    else url.searchParams.delete("stops");
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };

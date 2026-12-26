@@ -899,6 +899,7 @@
       #placeOptions label {display:flex;align-items:center;gap:8px;cursor:pointer}
       #placeOptions select {font:inherit;color:inherit;padding:6px;border-radius:6px;background:var(--paper)}
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
+      #stopSignNote {display:block;margin:3px 0 0 25px;font-size:12px;line-height:1.35;color:#475566}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
@@ -1293,7 +1294,11 @@
               <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
               <label title="Illustrated building details near squares and campuses. Choose Geometry to see the original shapes."><input id="districts" type="checkbox" checked> Square and campus façades</label>
               <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses hide simulated traffic."><input id="activity" type="checkbox" checked> Simulated street life</label>
-              <label title="City paving and paint records with estimated finishes, ramps and STOP sign locations. Dates vary. Choose Geometry for the original street surfaces."><input id="surfaces" type="checkbox" checked> Detailed street surfaces and signs</label>
+              <label title="City paving and paint records with estimated finishes and ramps. Choose Geometry for the original street surfaces."><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <div>
+                <label><input id="stopSigns" type="checkbox" aria-describedby="stopSignNote" autocomplete="off"> STOP signs (approximate)</label>
+                <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
+              </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>

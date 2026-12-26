@@ -4,16 +4,18 @@ Walk extends the ground finish from Mass Ave and Memorial Drive to neighborhood 
 
 ## Walk around Cambridge
 
-In Walk, **Display → Detailed street surfaces and signs** controls the extra rendering. Switch to **Geometry** to see the original city shapes. The following links reopen the same camera in daylight. Use Rooftops to check how the corner fits the block.
+In **Walk → Display**, use **Detailed street surfaces** for pavement and ramp details. The separate **STOP signs (approximate)** switch is off by default. Turn it on or add `?stops=1` to a Walk URL to see 297 estimated signs. Geometry and the design and utility overlays hide these signs regardless of that setting.
+
+The following links reopen each camera in daylight. Antrim and Berkshire open with the signs enabled. Switch to **Geometry** to see the original city shapes or **Rooftops** to check how the corner fits the block.
 
 | Street view | Look for |
 | --- | --- |
 | [Ash at Brattle](../walk.html?light=day#crossing=ash) | Brick running bond, a concrete return and a green bike crossing |
 | [Hampshire at Prospect](../walk.html?light=day#crossing=prospect) | Curb slope, iron warning panel and crosswalk wear |
-| [Antrim at Broadway](../walk.html?light=day#crossing=antrim) | Two sidewalk materials, an open tree well and a STOP sign |
+| [Antrim at Broadway](../walk.html?light=day&stops=1#crossing=antrim) | Two sidewalk materials, an open tree well and a STOP sign |
 | [Cambridge Street](../walk.html?light=day#crossing=cambridge) | Bicycle outlines, yellow centerlines and SCHOOL lettering |
 | [Hampshire at Norfolk](../walk.html?light=day#crossing=norfolk) | Short double dashes, green paint and covers |
-| [Berkshire at Cambridge](../walk.html?light=day#crossing=berkshire) | Northbound stop bar and sign orientation |
+| [Berkshire at Cambridge](../walk.html?light=day&stops=1#crossing=berkshire) | Northbound stop bar and sign orientation |
 | [Central Square](../walk.html?light=day#crossing=central) | A ramp meeting the Mass Ave street details |
 
 ### Sidewalk material and planting beds

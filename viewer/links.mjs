@@ -54,6 +54,7 @@ export function walkSettings(params, hash = "") {
     avenue: params.get("avenue") !== "0",
     districts: params.get("districts") !== "0",
     textured: params.get("surfaces") !== "basic",
+    stopSigns: params.get("stops") === "1",
     light: lightName(params.get("light")),
     bike: riverbend(hash) ? params.get("bike") !== "0" : params.get("bike") === "1",
   };
