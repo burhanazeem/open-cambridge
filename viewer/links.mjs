@@ -10,11 +10,16 @@ export const onLot = (building, lot) => building?.[2] === "BLDG" && building[5][
 export const searchedBuilding = (buildings, { building, lot }) =>
   (building && buildings.find((b) => b[0] === building && onLot(b, lot))) || undefined;
 
+// Locations without a lot still need to preserve the selected display modes.
+export function viewLink(loc, { roof, plain }) {
+  return "#" + loc + (roof ? "~roof" : "") + (plain ? "~geometry" : "");
+}
+
 // Name the first of these buildings that stands on the lot. A large lot can hold many, and
 // without a row the link opens the lot's main building.
-export function lotLink(lot, loc, { roof, plain }, ...buildings) {
+export function lotLink(lot, loc, state, ...buildings) {
   const building = buildings.find((b) => onLot(b, lot));
-  return "#" + loc + (roof ? "~roof" : "") + (plain ? "~geometry" : "") + (building ? "~row-" + building[4] : "");
+  return viewLink(loc, state) + (building ? "~row-" + building[4] : "");
 }
 
 // The building a link names, or undefined when the row is absent or on another lot.

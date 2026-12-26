@@ -49,7 +49,9 @@ def validate(catalog, root=ROOT):
         if bool(layer["files"]) == (layer["status"] == "planned"):
             raise ValueError(f"{key}: only planned layers omit files")
         for name in layer["files"]:
-            local_file(name)
+            path = local_file(name)
+            if layer["kind"] in {"geometry", "observation"} and path.suffix in {".glb", ".html"}:
+                raise ValueError(f"{key}: app or rendered scene listed as a source layer")
         unknown = set(layer.get("sources", [])) - labels
         if unknown:
             raise ValueError(f"{key}: unknown source labels {sorted(unknown)}")
@@ -58,8 +60,13 @@ def validate(catalog, root=ROOT):
                 raise ValueError(f"{key}: unknown dependency {dep}")
 
     order = TopologicalSorter({k: v["depends"] for k, v in layers.items()}).static_order()
+    illustrative = set()
     for key in order:
         layer = layers[key]
+        if layer["kind"] in {"scenario", "presentation"} or illustrative.intersection(layer["depends"]):
+            if layer["kind"] == "observation":
+                raise ValueError(f"{key}: observation depends on a presentation or scenario")
+            illustrative.add(key)
         for dep in layer["depends"]:
             parent = layers[dep]
             if parent.get("optional") and not layer.get("optional"):

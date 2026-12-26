@@ -130,6 +130,8 @@ neutral.userData.shared = true;
 const rgb = (v, t = 1) => [v * t, v * t, v * t];
 export function houses(group, near, skip, mats, plain, streets, x, y, study, avenue) {
   const groups = new Map();
+  // Keep display adjustments on this block, separate from the source records.
+  const heightAdjustments = (group.userData.heightAdjustments = new Map());
   function batch(mat) {
     if (!groups.has(mat)) groups.set(mat, new Batch(mat));
     return groups.get(mat);
@@ -150,6 +152,8 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
     // The ground plane is level. Some OBJ walls extend far below their catalog base.
     const base = min > floor + 0.5 ? min : floor,
       h = max - base;
+    if (base > floor || (!official && !b[1]))
+      heightAdjustments.set(row, { drop: base - floor, peak: h });
     const verts = [];
     for (let n = 0; n < v.length; n += 3)
       verts.push([v[n], v[n + 1], Math.max(-0.15, v[n + 2] - base)]);
