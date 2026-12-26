@@ -24,11 +24,14 @@ export function displaySeed(label, seed) {
 const vertexShader = `
   #include <fog_pars_vertex>
   attribute vec4 room;
+  attribute float wallBase;
   flat varying vec4 pane;
   varying vec2 localUV;
+  flat varying float floorY;
   varying vec3 point, outward;
   void main() {
     pane = room;
+    floorY = wallBase;
     localUV = uv;
     point = position;
     outward = normal;
@@ -42,8 +45,8 @@ const projection = `
  vec4 bwWall(float index,vec2 point,float level){
   vec2 origin=vec2(mod(index,4.),floor(index*.25));
   vec2 box=vec2(point.x,1.-point.y);
-  vec2 pad=exp2(ceil(level))/vec2(textureSize(bwInterior,0))*vec2(4.,9.);
-  return textureLod(bwInterior,(origin+clamp(box,pad,1.-pad))/vec2(4.,9.),level);
+  vec2 pad=exp2(ceil(level))/vec2(textureSize(bwInterior,0))*vec2(4.,12.);
+  return textureLod(bwInterior,(origin+clamp(box,pad,1.-pad))/vec2(4.,12.),level);
  }
  float bwLine(float x,float width,float blur){
   return 1.-smoothstep(width-blur,width+blur,abs(x));
@@ -59,7 +62,10 @@ const projection = `
   float books=fract(id*9.846+.88);
   float style=shop>.5?12.+floor(id*4.):office>.5?8.+floor(id*4.):floor(id*8.);
   float lobby=step(14.5,style);
-  bool door=pane.w==3.;
+  bool extra=pane.w>=6.;
+  bool publicRoom=pane.w>=8.;
+  float scene=publicRoom ? 44.+floor(id*2.) : (extra ? style+24. : style);
+  bool door=pane.w==3.||pane.w==7.||pane.w==9.;
   vec2 halfRoom=size+vec2(.872+.443*rnd+.913*office,.55-.36*shop);
   float deep=3.38+1.258*rnd+1.788*office;
   // The shop's wall, lighting and displays span mullions. Project them in a
@@ -67,7 +73,7 @@ const projection = `
   float origin=0.;
   if(shop>.5){
    origin=dot(point.xz,vec2(outward.z,-outward.x))*(1200./3937.)-at.x;
-   float height=point.y*(1200./3937.);
+   float height=publicRoom?localUV.y*size.y*2.:(point.y-floorY)*(1200./3937.);
    halfRoom=vec2(16.,max(1.,.5*(height-at.y+size.y+.22)));
    at.y=height-halfRoom.y;
    deep=4.71+1.92*lobby;
@@ -87,7 +93,7 @@ const projection = `
   vec3 lit=vec3(0.);
   vec3 body;
   if(d>=deep-.0001){
-   body=bwWall(style,wall,mip).rgb;
+   body=bwWall(scene,wall,mip).rgb;
   }else if(reach.x<reach.y){
    vec2 side=vec2(d/deep,wall.y);
    if(hit.x<0.)side.x=1.-side.x;
@@ -135,7 +141,7 @@ const projection = `
    vec2 crossAt=(at+slope*middle)*.5/halfRoom+.5;
    if(shop>.5)crossAt.x=fract((origin+at.x+slope.x*middle)/(3.93+2.38*lobby));
    else if(books<.5)crossAt.x=1.-crossAt.x;
-   vec4 object=bwWall(style+16.,crossAt,mip);
+   vec4 object=bwWall(publicRoom?scene+2.:style+(extra?28.:16.),crossAt,mip);
    if(office+shop<.1&&books>.761)object=bwWall(16.+floor(books*6.671),crossAt,mip);
    vec2 margin=min(crossAt,1.-crossAt);
    float mask=object.a*smoothstep(.0,.13,d-middle)*smoothstep(.0,.045,min(margin.x,margin.y));
@@ -257,6 +263,7 @@ const fragmentShader = `
   #include <fog_pars_fragment>
   flat varying vec4 pane;
   varying vec2 localUV;
+  flat varying float floorY;
   varying vec3 point, outward;
   uniform vec3 high, low, towardSun;
   uniform float nightFactor, dusk, cloudBias;
@@ -273,10 +280,10 @@ const fragmentShader = `
     float id = clamp(pane.z,0.,.99999);
     float variation = fract(id*17.38+.43);
     reflected.y += (variation-.5)*.011;
-    float smoked = step(3.5,pane.w);
+    float smoked = step(3.5,pane.w)-step(5.5,pane.w);
     float shop = step(1.5,pane.w)-smoked;
     float office = step(.5,pane.w)-shop;
-    float door = step(2.5,pane.w)-smoked;
+    float door = pane.w==3.||pane.w==7.||pane.w==9.?1.:0.;
     float lobby = shop*step(.75,id);
     vec2 size = max(vec2(.03),pane.xy*(600./3937.));
     vec2 at = (localUV*2.-1.)*size;
@@ -296,7 +303,7 @@ const fragmentShader = `
       vec3 rooms = bwHome(at,size,ray,id,office,shop,power,shade,tint,pixel,dark);
       inside = mix(rooms,inside,smoothstep(.10,.19,pixel));
     }
-    vec3 view = cityMirror(point,n,normalize(reflected),pixel);
+    vec3 view = cityMirror(point-vec3(0.,floorY,0.),n,normalize(reflected),pixel);
     float glancing = 1.-clamp(ray.z,.0,1.);
     float fresnel = .151+.13*office+.035*variation+.135*shop+.09*lobby;
     float coating = mix(fresnel,.88,pow(glancing,2.65));
@@ -305,6 +312,13 @@ const fragmentShader = `
     // the buff fins. Keep a faint bronze reflection and hints of lights.
     inside *= 1.-.82*smoked;
     coat *= mix(vec3(1.),vec3(.32,.275,.24),smoked);
+    // Cool coated curtain walls. Reflections sample the same roof field
+    // and sky as other windows, with less light from the room behind.
+    if(pane.w==5.) {
+      coat = mix(vec3(.46,.64,.73),vec3(.59,.74,.82),variation);
+      coating = mix(.61,.94,pow(glancing,2.2));
+      inside += vec3(.028,.049,.068)*(1.-dark);
+    }
     vec3 glass = mix(inside,view*coat,coating);
     vec2 reveal = size-abs(at);
     float edge = min(reveal.x,reveal.y);
@@ -321,7 +335,8 @@ const fragmentShader = `
 
 // The geometry is a batch of vertical, world-space quads. Its room attribute
 // stores width and height in feet, a stable [0,1] seed, and a pane class
-// (0 home, 1 office, 2 shop, 3 door, 4 smoked office).
+// (0 home, 1 office, 2 shop, 3 door, 4 smoked office, 5 reflective curtain wall,
+// 6 additional street display, 7 matching door, 8 library / gallery, 9 its door).
 // The caller owns the shared roof field.
 export function avenueGlass(T, sky, field, mobile = false) {
   const atlas = roomAtlas(T, mobile);
@@ -346,6 +361,10 @@ export function avenueGlass(T, sky, field, mobile = false) {
     vertexShader,
     fragmentShader,
   });
+  // Terrain seats the pane vertices in world space. The room and the
+  // shared reflection field remain relative to the foot of the building.
+  material.userData.architecture = true;
+  material.defaultAttributeValues.wallBase = [0];
   material.addEventListener("dispose", atlas.release);
   return material;
 }

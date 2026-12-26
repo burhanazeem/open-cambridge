@@ -1043,3 +1043,34 @@ export function streetRider(seed = 617) {
     },
   };
 }
+
+// A parked version of the same commuter bicycle. Front is local -Z.
+// The single pose is baked before the rack and other bikes are batched.
+export function parkedCycle(color, detail, variant) {
+  const model = tailor(false);
+  const pose = bicycle(model, color, detail, false);
+  const { stitch, bead } = model;
+  // Lock, rear carrier, rack stays and taillight.
+  stitch(black, [0, 2.36, -.19], [.38, 2.36, .02], .048);
+  stitch(black, [.38, 2.36, .02], [.38, 1.94, .05], .048);
+  stitch(0xc99931, [.38, 1.94, .05], [0, 2.17, -.2], .073);
+  if (variant % 3 !== 1) {
+    for (const x of [-.21, .21]) {
+      stitch(metal, [x, 2.34, -1.02], [x, 2.34, -2.55], .036);
+      stitch(metal, [x, 1.1, -1.84], [x, 2.34, -2.39], .031);
+      stitch(metal, [x, 1.1, -1.84], [x, 2.34, -1.47], .031);
+    }
+    for (const z of [-2.55, -2.18, -1.71, -1.03]) stitch(metal, [-.21, 2.34, z], [.21, 2.34, z], .039);
+    bead(0xba291c, 0, 2.24, -2.55, .14, .081, .075);
+    if (variant % 2) {
+      // Rolled pannier on one side.
+      const dye = variant % 5 < 2 ? 0x9e5439 : 0x334552;
+      model.form(dye, [[1.23,.21,.41,-1.99,.65],[2.23,.29,.65,-1.97],[2.41,.27,.59,-1.97]], 8, -.47);
+      stitch(black, [-.47, 2.4, -2.57], [-.47, 2.4, -1.35], .091);
+      stitch(cream, [-.757, 1.61, -2.28], [-.757, 1.61, -1.63], .046);
+    }
+  }
+  const geometry = model.finish();
+  pose(variant * .73);
+  return geometry;
+}
