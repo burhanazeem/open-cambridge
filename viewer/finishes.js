@@ -14,7 +14,8 @@ function tile(w, h, fn, an = 4) {
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
-  fn(c.getContext("2d"), w, h);
+  // The procedural grain reads the whole tile before its first upload.
+  fn(c.getContext("2d", { willReadFrequently: true }), w, h);
   const tex = new T.CanvasTexture(c);
   tex.colorSpace = T.SRGBColorSpace;
   tex.wrapS = tex.wrapT = T.RepeatWrapping;

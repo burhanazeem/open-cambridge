@@ -148,7 +148,10 @@ export function isAvenueStudy(b) {
 
 // Far walls use just two triangles per edge. A second row of real footprints
 // avoids a white hole at the end of the block without a second city mesh load.
-function* horizon(group, all, near, x, y, mobile, height) {
+// On ordinary streets haze hides low walls first. Carry just the taller
+// silhouettes past the geometry tiles so they don't appear against the sky.
+export function* skylineSteps({ group, all, near, x, y, mobile, displayHeight = illustrationHeight }, corridor = false) {
+  const radius = corridor ? (mobile ? 1320 : 1970) : (mobile ? 1150 : 1500);
   const loaded = new Set(near);
   const points = [],
     tints = [],
@@ -159,10 +162,11 @@ function* horizon(group, all, near, x, y, mobile, height) {
     if (++count % 1024 === 0) yield;
     if (loaded.has(b) || b[2] !== "BLDG") continue;
     const [l, s, r, n] = b.box;
-    if (Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0)) > (mobile ? 1320 : 1970)) continue;
-    const h = height(b);
-    if (h < 12) continue;
-    const col = new T.Color([0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
+    if (Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0)) > radius) continue;
+    const h = displayHeight(b);
+    if (h < (corridor ? 12 : 48)) continue;
+    const study = studyFor(b) || genericStudy(b);
+    const col = new T.Color(study?.[2] ?? [0x916557, 0xb7a995, 0x948882, 0x8f7167, 0x817a79][b[4] % 5]);
     for (const [ring] of b[3])
       for (let j = 0; j < ring.length; j += 2) {
         const k = (j + 2) % ring.length;
@@ -201,7 +205,7 @@ function* horizon(group, all, near, x, y, mobile, height) {
     );
   };
   const mesh = new T.Mesh(geo, material);
-  mesh.name = "Avenue distance";
+  mesh.name = corridor ? "Avenue distance" : "Neighborhood distance";
   mesh.userData.rows = new Uint32Array(rows);
   group.add(mesh);
   return mesh;
@@ -213,7 +217,7 @@ export function avenueLayer(options) {
 
 export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mats, sky, mobile, fineRange, textured, square, displayHeight = illustrationHeight }) {
   const lines = axis(streets);
-  const skyline = yield* horizon(group, all, near, x, y, mobile, displayHeight);
+  const skyline = yield* skylineSteps({ group, all, near, x, y, mobile, displayHeight }, true);
   const life = new T.Group();
   group.add(life);
   yield;
@@ -275,7 +279,8 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       }
       const named = studyFor(b),
         study = named || genericStudy(b);
-      if (!study || distance > (mobile ? 395 : 540)) return;
+      if (!study) return;
+      const distant = distance > (mobile ? 395 : 540);
       const planes = new Map();
       for (const face of faces) {
         if (!planes.has(face[2])) planes.set(face[2], []);
@@ -313,7 +318,12 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       candidates.sort((a, b) => b.score - a.score);
       const best = candidates.find((c) => c.f.front);
       if (!best) return;
+      // Use the same supported wall planes on both sides of the drawing
+      // limit. Beyond it, share flat windows and skip the projecting trim.
       const color = new T.Color(study[2]);
+      const finish = distant
+        ? { color, profile: study[1] === "office" ? "modern" : "single" }
+        : { color, material: wall };
       const limit = b[4] === 5235 ? Infinity : best.f.dist + (named && b[4] === 17064 ? 25 : 14);
       // The MIT wings turn at secondary street faces. Continue the
       // campus windows only from a front that is actually drawn.
@@ -331,6 +341,8 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
           const inset = .35;
           f = { ...f, X: f.X + inset * f.u, Y: f.Y + inset * f.v, w: f.w - 2 * inset };
         } else if (candidate.extra && !exposedReturn(b, f, best.f, near)) continue;
+        for (const [, , plane] of planes.get(reg)) plane.avenue = finish;
+        if (distant) continue;
         const useShops = candidate === best && (!!named || b.use !== "Office");
         const art = study.slice();
         if (candidate !== best) art[4] = "";
@@ -341,9 +353,8 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
           art[1] = study[1] === "office" ? "office" : "shop";
           design({ ...f, row: 0 }, pens.writer(f), art, false);
         } else design(f, pens.writer(f), art, useShops);
-        for (const [, , plane] of planes.get(reg)) plane.avenue = { material: wall, color };
       }
-      affected.set(b[4], { named: !!named, estimate: (!b[6] && study[3]) || 0 });
+      if (!distant) affected.set(b[4], { named: !!named, estimate: (!b[6] && study[3]) || 0 });
       return true;
     },
     finish() {

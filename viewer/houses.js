@@ -23,7 +23,8 @@ import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map();
 async function loadTile(tile) {
-  const res = await fetch("walk/tiles/" + tile.file);
+  // A stalled response must reach the same fallback and retry as a missing tile.
+  const res = await fetch("walk/tiles/" + tile.file, { signal: AbortSignal.timeout?.(8000) });
   if (!res.ok) throw Error("Tile " + tile.id + " is unavailable");
   const data = await res.arrayBuffer();
   const u = new Uint32Array(data),
@@ -310,7 +311,9 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       ((housing || work) && !aux && flatCover(b, !!project)) || mats.shingle.mat;
     const interior = (b.residential ? 0 : 2) + ((row * 0.618) % 1) * 0.4;
     const top = design?.crown;
-    const upperWall = distant && top && paint(top[1]);
+    // A nearby district can also have no eligible frames. Its crown
+    // still belongs to the shell, just as in the worker pass.
+    const upperWall = top && paint(top[1]);
     const crownColor = top?.[3] && new T.Color(top[1]).multiplyScalar(1 / .55);
     const roofColor = design?.roof != null && new T.Color(design.roof).multiplyScalar(1 / .55);
     if (ready) {
@@ -330,7 +333,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       view.windows = 0;
       continue;
     }
-    const slopes = housing && view.detailed && distance < (detail.finish ?? 145) ? [] : null;
+    const slopes = housing && view.detailed && distance < (detail.residential ?? detail.finish ?? 145) ? [] : null;
     const roofFaces = !distant && design?.seams ? [] : null;
     const drawRoof = (pts, shade) => {
       roofFaces?.push(pts);
@@ -368,7 +371,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       ? workRoofs.building(b, shape, size, distance) : null;
     const edge = closeWork && !housing ?
       roofs.building({...b, homeDetail:true}, shape, size, distance, style) : null;
-    if (housing && !aux && distance < 230) {
+    if (housing && !aux && distance < (detail.residential ?? 230)) {
       const profile = roofs.building(view, shape, size, distance, style);
       const openings = view.detailed && slopes ? atticOpenings(view, faces, h, slopes) : [];
       attic.add(view, openings, style, distance < 95);
@@ -381,7 +384,10 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       const art = reg.district ?? reg.avenue;
       const upper = upperWall && tri.every(p => Math.fround(p[2]) >= top[0]);
       const wallTint = upper ? upperWall : baseTint;
-      const material = art?.material ?? (upper ? neutral : view.detailed
+      const finish = art?.profile
+        ? (noWindows ? paintedWall() : distantWindows(paintedWall(), false, art.profile))
+        : art?.material;
+      const material = finish ?? (upper ? neutral : view.detailed
         ? body
         : plain
           ? neutral
@@ -411,7 +417,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
         art?.uv ?? uv,
         eave,
         interior,
-        frame,
+        frame || (art?.profile && paint(style.trim)),
       );
     });
     const site =

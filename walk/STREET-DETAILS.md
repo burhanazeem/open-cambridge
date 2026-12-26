@@ -42,3 +42,5 @@ node viewer/check-memorial.cjs http://127.0.0.1:8000/
 ```
 
 Set `BROWSER=webkit` for a matching Playwright WebKit installation or `PHONE=1` for an emulated touch viewport. The first script accepts `ONLY=walk` or `ONLY=race`. It checks the activity switch, reduced motion, Geometry, weather presets, viewport changes and one lap including all ten legs. Set `LAPS=3` to exercise both lap transitions and the separate three-lap record. The second checks all three rides and returning to Walk. Both accelerate the frame clock during long runs. Their timings are useful for comparisons on the same machine. Actual device performance will vary.
+
+For a Chrome check of Walk’s block loading, run `node viewer/check-walk-streaming.cjs http://127.0.0.1:8000/`. It compares seven street views at the same camera position on either side of a block refresh, then measures animation frame gaps on a 4× walk through Central Square. The image check allows small changes in trees and distant trim. The timing check prints the result for comparison on the same device.

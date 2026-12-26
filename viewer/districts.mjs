@@ -50,6 +50,13 @@ export function districtStudy(b) {
   return study;
 }
 
+// A wide shopfront can fill most of a street even two blocks away.
+// Give those faces more overlap before reducing them to shell paint.
+function frontageOverlap(b, study) {
+  const [l, s, r, n] = b.box;
+  return study.use === "shop" ? Math.min(130, Math.max(0, Math.max(r - l, n - s) - 100)) : 0;
+}
+
 // Decide before either the distant building worker or the waterfront can
 // claim the same wall. When a City mesh is missing, leave its normal
 // fallback intact rather than projecting surveyed details onto an extrusion.
@@ -60,7 +67,7 @@ export function districtSites(near, x, y, mobile, hasModel, owned, distantSites)
     if (!study || owned?.(b) || (b[6] && !hasModel(b[4]))) continue;
     const [l, s, r, n] = b.box;
     const distance = Math.hypot(Math.max(l - x, x - r, 0), Math.max(s - y, y - n, 0));
-    if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505)) sites.set(b[4], study);
+    if (study.height || study.peak || study.soffit || study.supported || distance < (mobile ? 350 : 505) + frontageOverlap(b, study)) sites.set(b[4], study);
     // Keep the same palette on a distant shell without asking for facade
     // geometry or a lighting atlas. Only the active sites own custom drawings.
     else if (b[2] === "BLDG" && !study.dependsOn) distantSites?.set(b[4], study);
@@ -162,6 +169,7 @@ export function districtLayer({
       if (study.height || study.peak || study.soffit || study.supported) affected.set(row, study);
       const draw = drawings.get(row).draw;
       const frames = districtFrames(b, faces, study, streets);
+      const extra = frontageOverlap(b, study);
       if (!frames.length) return;
       const paint = (tone, kind) => {
         const uv = [finishes.indexOf(kind), (row % 197) / 7];
@@ -182,7 +190,7 @@ export function districtLayer({
         f.mobile = mobile;
         f.dist = faceDistance(f, x, y);
         f.fine = f.dist < (fineRange ?? (mobile ? 105 : 195));
-        if (f.dist > (mobile ? 405 : 570) && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
+        if (f.dist > (mobile ? 405 : 570) + extra && !study.peak && !study.soffit && !study.supported && !study.canopy) continue;
         const pen = pens.writer(f);
         pen.form = details.writer(f);
         pen.apron = (path, tint = 0xf5f1ea, marking = false) => {

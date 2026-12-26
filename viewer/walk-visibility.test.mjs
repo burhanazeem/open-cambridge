@@ -23,6 +23,8 @@ test("the worker never replaces foreground trim during a 155 foot walk", () => {
   assert.ok(walkDetail.entry >= walkDetail.windows);
   assert.ok(walkDetail.windows >= walkDetail.shop);
   assert.ok(walkDetail.trim >= stride + 80);
+  assert.ok(walkDetail.residential >= stride + 140);
+  assert.ok(walkDetail.residential <= walkDetail.windows);
   for (const key of ["apartments", "commercial", "finish"]) {
     assert.ok(walkDetail[key] >= stride + 50, key);
     assert.ok(walkDetail[key] <= walkDetail.entry, key);

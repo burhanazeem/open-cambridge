@@ -16,7 +16,7 @@ import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
 import { stride, walkDetail, avenueRange, streetDensity, shadowTile, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
-import { avenueDistance, onAvenue, avenueLayerSteps, isAvenueStudy } from "./avenue.mjs";
+import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { networkViewer, modes as gridModes } from "./city-layers.js";
 import { utilityViewer, transparentStreet } from "./river-cutaway.js";
@@ -115,7 +115,7 @@ const city = new T.Scene(),
   cam = new T.PerspectiveCamera(61, 1, STREET_NEAR, 1450),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
-let district, avenue, river, riverStreets, bankRows;
+let district, avenue, skyline, river, riverStreets, bankRows;
 let contact, life, traffic;
 let streetMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
@@ -632,6 +632,7 @@ function setup() {
   size();
   addEventListener("resize", size);
 }
+const tileNotice = "Some city models could not load. Showing footprint volumes here.";
 function notice(s, lasting = 3800) {
   clearTimeout(statusTimer);
   $("notice").textContent = s;
@@ -870,17 +871,22 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (frontages) for (const row of frontages.keys()) reserved.add(row);
   const nextBankRows = records ? illustrateBank(h, station ? ordinary.filter(b => records.has(b[4])) : ordinary, byRow, records, pilot, reserved) : null;
   // Killian Court can span the edge of the loaded block. Keep its far wings
-  // out of the Avenue's background wall batch as well.
-  const loaded = along && nextBankRows ? new Set(group) : null;
+  // out of the background wall batch as well.
+  const loaded = nextBankRows ? new Set(group) : null;
   if (loaded) for (const row of nextBankRows) loaded.add(byRow.get(row));
   yield;
+  const context = {
+    all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, x, y, group: h,
+    mobile: innerWidth < 700, displayHeight: state.districts ? (b) => districtHeight(b, frontages) : undefined,
+  };
   const street = stage.street = along
     ? yield* avenueLayerSteps({
-        all: cleared < 0 ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: fixtures,
-        sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.trim, textured: detail, square: harvard,
-        displayHeight: state.districts ? (b) => districtHeight(b, frontages) : undefined,
+        ...context, streets, ground: g, mats: fixtures,
+        sky: lighting.windowSky, fineRange: walkDetail.trim, textured: detail, square: harvard,
       })
     : null;
+  const nextSkyline = street ? street.skyline :
+    state.plain || !state.avenue ? null : yield* skylineSteps(context);
   // The bridge reads flat water and fence heights before the block moves onto terrain.
   yield* drapeGroundSteps(pavement, terrain, x, y);
   yield;
@@ -985,6 +991,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
+  skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
   // Three releases a shader program when its last material is disposed.
@@ -1012,7 +1019,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   mapLots = P.filter((p) => near(p.box, x, y, 555));
   dirty = true;
   lastUI = 0;
-  if (missing) notice("Some city models could not load. Showing footprint volumes here.");
+  if (missing) notice(tileNotice);
+  else if ($("notice").textContent === tileNotice) $("notice").hidden = true;
   if (!$("detail").hidden && chosen) describe(chosen);
 }
 function updateMap(s) {
@@ -1735,12 +1743,10 @@ function draw() {
     const roll = riding ? cameraRoll(bike.lean, wet) : 0;
     if (roll) cam.rotateZ(roll);
   }
-  yieldTraffic(roof ? null : s);
+  yieldTraffic(roof ? null : s, solids);
   lighting.setFog(state.plain, roof);
-  if (avenue) {
-    avenue.life.visible = !roof;
-    if (avenue.skyline) avenue.skyline.visible = !roof;
-  }
+  if (avenue) avenue.life.visible = !roof;
+  if (skyline) skyline.visible = !roof;
   const longView = (avenue || river?.visible) && !roof;
   if (river?.visible) {
     river.userData.autumn.value = state.light === "autumn";
@@ -1752,8 +1758,9 @@ function draw() {
     !state.plain && !utilities.mode && !network.mode;
   if (!state.plain && !roof &&
       ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
-    const distance = Math.min(avenue ? avenueDistance(streets, s.x, s.y) : Infinity,
-      river?.visible ? memorialDistance(s.x, s.y) : Infinity);
+    // A vehicle can enter the blend while the corridor model is still loading.
+    const distance = Math.min(state.avenue ? avenueDistance(streets, s.x, s.y) : Infinity,
+      state.memorial ? memorialDistance(s.x, s.y) : Infinity);
     city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
   }
   const far = state.plain || roof ? 1450 : 2200;

@@ -80,6 +80,20 @@ test("block swaps keep wall and roof finishes, colors and texture coordinates", 
   }
 });
 
+test("wide shop fronts cover an extra block approach on both screen sizes", async t => {
+  t.mock.method(globalThis, "fetch", async file =>
+    new Response(readFileSync(new URL("../" + file.split("?")[0], import.meta.url))));
+  const { B } = await readCity();
+  const b = B.find(b => b[4] === 7288); // One Brattle Square
+  const [x, y] = b.box;
+  for (const mobile of [true, false]) {
+    const at = d => districtSites([b], x - d, y, mobile, () => true);
+    const limit = mobile ? 350 : 505;
+    assert.ok(at(limit + 50).has(b[4]));
+    assert.ok(!at(limit + 150).has(b[4]));
+  }
+});
+
 test("district walls, crowns and roofs retain the illustrated palette beyond the drawing range", async t => {
   t.mock.method(globalThis, "fetch", async file =>
     new Response(readFileSync(new URL("../" + file.split("?")[0], import.meta.url))));
@@ -88,12 +102,13 @@ test("district walls, crowns and roofs retain the illustrated palette beyond the
   const b = B.find(b => b[4] === row);
   const [x, y] = b.box;
   assert.equal(await ensureTiles(x, y), 0);
-  function draw(d, worker = false) {
+  function draw(d, worker = false, noFrames = false) {
     const group = new T.Group(), distant = new Map();
     const sites = districtSites([b], x - d, y, false, hasModel, null, distant);
-    assert.equal(sites.has(row), !d);
-    assert.equal(distant.has(row), !!d);
+    assert.equal(sites.has(row), d < 505);
+    assert.equal(distant.has(row), d >= 505);
     const layer = districtLayer({ sites, group, near: [b], x: x - d, y, streets, field: {} });
+    if (noFrames) layer.draw = () => false;
     const shells = worker ? buildShells(shellInputs([b], x - d, y, undefined, walkDetail).houses) : null;
     if (worker) assert.ok(shells.rows.has(row));
     houses(group, [b], new Set(), mats, false, streets, x - d, y,
@@ -116,6 +131,7 @@ test("district walls, crowns and roofs retain the illustrated palette beyond the
     return colors.sort();
   }
   const near = draw(0);
+  assert.deepEqual(draw(490, false, true), near, "retain the crown even if no frames are drawn");
   assert.deepEqual(draw(510), near);
   assert.deepEqual(draw(510, true), near);
   const rejected = new Map();

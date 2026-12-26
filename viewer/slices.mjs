@@ -7,6 +7,10 @@ export function finishNow(steps) {
 }
 
 function resumeLater() {
+  // Yield to input and painting before resuming another batch. Ordinary
+  // background tasks avoid the minimum delay of repeated nested timers.
+  if (globalThis.scheduler?.postTask)
+    return globalThis.scheduler.postTask(() => {}, { priority: "background" });
   return new Promise(resolve => setTimeout(resolve, 0));
 }
 

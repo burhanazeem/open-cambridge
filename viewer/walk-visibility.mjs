@@ -4,6 +4,9 @@ export const stride = 155;
 export const walkDetail = {
   entry: stride + 170,
   windows: stride + 155,
+  // Keep openings, shutters and gable windows together. Mouldings can
+  // step down independently without changing the shape of an opening.
+  residential: stride + 145,
   shop: stride + 125,
   trim: stride + 85,
   // The large-building and decorative passes have their own distance

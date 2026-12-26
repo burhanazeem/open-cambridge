@@ -94,13 +94,18 @@ export function traffic(limit = 15) {
   });
   return out.slice(0, limit);
 }
-let parked = [];
+// A replacement block can be built and then cancelled while the previous
+// one is still visible. Do not keep either block alive through its actors.
+const parkedByBlock = new WeakMap();
 export function parkTraffic(group, limit) {
-  parked = traffic(limit).map((p, i) => poseActor(createActor(p.kind, "harvard-road-" + i), { ...p, elevation: 0.02 }));
+  const parked = traffic(limit).map((p, i) => poseActor(createActor(p.kind, "harvard-road-" + i), { ...p, elevation: 0.02 }));
+  parkedByBlock.set(group, parked);
   group.add(...parked);
 }
 // The walk follows street centerlines, so a vehicle steps aside when the viewer reaches it.
-export function yieldTraffic(viewer) {
+export function yieldTraffic(viewer, group) {
+  const parked = parkedByBlock.get(group);
+  if (!parked) return;
   for (const o of parked) o.visible = !viewer || Math.hypot(o.position.x - viewer.x, o.position.z + viewer.y) > (o.userData.kind === "bus" ? 40 : 26);
 }
 

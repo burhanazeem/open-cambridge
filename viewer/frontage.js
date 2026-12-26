@@ -233,6 +233,7 @@ export function relief(group, mats, opts = {}) {
       planes.get(r).push([pts, s]);
     }
     const work = b.workDetail && !b.residential && b[2] === "BLDG" ? b.workDetail : null;
+    const trim = (b.homeDetail ? opts.residential : undefined) ?? opts.trim ?? 105;
     const scheme = work && workFinish(style, work);
     const stats = work && { bays: 0, doors: 0, awnings: 0, lights: 0, courses: 0 };
     const choose = !site && dist < (opts.shop ?? 155);
@@ -304,7 +305,7 @@ export function relief(group, mats, opts = {}) {
           ?? (Math.sign(d - cx * r.nx - cy * r.ny) || 1),
         nx = side * r.nx,
         ny = side * r.ny;
-      const near = dist < (opts.trim ?? 105),
+      const near = dist < trim,
         front = site ? nx * site.u + ny * site.v > 0.6 : true;
       const low = style.kind === "wood" && end > 14 ? 1.75 : 0.65;
       const count = Math.max(1, Math.min(20, Math.round((end - 0.65) / r.band)));

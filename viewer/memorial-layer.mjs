@@ -56,7 +56,7 @@ export function memorialDistance(x, y) {
 // always show the original tiles, including if the optional layer is offline.
 let loading, finish;
 export function memorialRecords() {
-  return (loading ??= fetch("walk/memorial-buildings.json?v=@@MEMORIAL@@")
+  return (loading ??= fetch("walk/memorial-buildings.json?v=@@MEMORIAL@@", { signal: AbortSignal.timeout?.(8000) })
     .then((r) => {
       if (!r.ok) throw Error("Could not load the Memorial Drive buildings");
       return r.json();

@@ -32,3 +32,27 @@ test("a newer camera supersedes work even while waiting on a worker", async () =
   await runSlices(build(), () => current);
   assert.equal(disposed, 1);
 });
+
+test("the default slice resumes at background priority and also works without a task scheduler", async t => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "scheduler");
+  t.after(() => {
+    if (previous) Object.defineProperty(globalThis, "scheduler", previous);
+    else delete globalThis.scheduler;
+  });
+  const calls = [];
+  function* build() {
+    yield;
+    return 42;
+  }
+  const scheduler = {
+    async postTask(callback, { priority }) {
+      calls.push(priority);
+      callback();
+    },
+  };
+  for (const value of [scheduler, undefined]) {
+    Object.defineProperty(globalThis, "scheduler", { value, configurable: true });
+    assert.equal(await runSlices(build(), () => true, undefined, 0), 42);
+  }
+  assert.deepEqual(calls, ["background"]);
+});
