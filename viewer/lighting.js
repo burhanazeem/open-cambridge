@@ -133,7 +133,7 @@ function skyMaterial(texture) {
       void main(){
         ray = position;
         cloudUV = vec2(uv.x, uv.y * 2.0 - .85);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        gl_Position = (projectionMatrix * modelViewMatrix * vec4(position, 1.)).xyww;
       }`,
     fragmentShader: `
       varying vec3 ray;
@@ -197,6 +197,16 @@ function skyMaterial(texture) {
 export function createLighting(sun, fill, dome, fog, background) {
   const defaultBackground = background?.clone();
   const daylight = dome.material;
+  // Draw after opaque scenery, before transparent weather and overlays.
+  // Keep the original UVs and force far depth even beyond the dome's radius.
+  dome.renderOrder = 10;
+  daylight.depthWrite = false;
+  daylight.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <project_vertex>",
+      "#include <project_vertex>\n gl_Position = gl_Position.xyww;",
+    );
+  };
   const tinted = skyMaterial(daylight.map);
   const u = tinted.uniforms;
   const towardMoon = new T.Vector3();

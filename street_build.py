@@ -45,6 +45,13 @@ def main():
         b.extend([models.get(b[4]),facades.get(str(b[4])),evidence.get(str(b[4])),reviews.get(str(b[4]))])
     data=dict(P=parcels,B=atlas['b'],water=atlas['w'])
     (output/'sites.dat').write_bytes(gzip.compress(json.dumps(data,separators=(',',':'),ensure_ascii=False).encode(),compresslevel=6,mtime=0))
+    worker = output/'tree-worker.js'
+    subprocess.run([str(viewer/'node_modules/.bin/esbuild'), 'tree-worker.js', '--minify',
+                    '--bundle', '--platform=browser', '--outfile=' + str(worker)], cwd=viewer, check=True)
+    # Import just Vector3 in the worker and preserve Three's notice in this standalone file.
+    notice = (viewer/'THREE-LICENSE').read_text().strip()
+    worker.write_bytes(('/*! ' + notice + ' */\n').encode() + worker.read_bytes())
+    worker_version = hashlib.sha256(worker.read_bytes()).hexdigest()[:12]
     subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'walk.js','--minify','--bundle','--platform=browser','--outfile=../walk/app.js'],cwd=viewer,check=True)
     sites_version = hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12]
     bundle=output/'app.js'
@@ -52,6 +59,7 @@ def main():
     license_text=(viewer/'BOSTON-DRIVE-LICENSE').read_text().strip()
     bundle.write_bytes(('/*! '+license_text+' */\n').encode()+bundle.read_bytes())
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
+        .replace(b'@@WORKER@@',worker_version.encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode()))
     v=hashlib.sha256((output/'app.js').read_bytes()).hexdigest()[:10]
     page = (viewer/'walk.html').read_text().replace('@@APP@@', 'walk/app.js?v=' + v)
