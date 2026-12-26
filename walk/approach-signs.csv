@@ -1,0 +1,298 @@
+page,row,street,cross,heading,centerline_row,paint_row
+1,10,Allston St,Brookline St,SE,478,79393
+1,11,Allston St,Magazine St,E,481,79425
+1,13,Allston St,Pleasant St,SE,181,79432
+1,14,Allston St,Sidney St,SE,476,79225
+1,16,Alpine St,Vassal Ln,SW,184,79706
+1,20,Amory St,Hampshire St,N,16,78886
+1,22,Antrim St,Broadway,SW,1655,78880
+1,25,Appleton St,Concord Ave,N,718,80081
+1,26,Appleton St,Huron Ave,N,1010,80074
+1,28,Ash St,Brattle St,N,1012,80092
+1,32,Auburn St,Pearl St,W,919,79053
+2,2,Avon Hill St,Linnaean St,SE,1014,79810
+2,5,Bates St,Raymond St,W,1275,79817
+2,7,Bay St,Franklin St,N,1277,79321
+2,8,Bay St,Green St,N,1276,79325
+2,8,Bay St,Green St,S,209,79327
+2,9,Bay St,Massachusetts Ave,N,209,79328
+2,10,Bay State Rd,New St,W,2276,79669
+2,11,Berkshire St,Cambridge St,N,128,78521
+2,12,Bigelow St,Harvard St,NE,72,79109
+2,16,Birch St,Concord Ave,SW,1884,79670
+2,18,Bishop Allen Dr,Inman St,W,1296,79115
+2,19,Bishop Allen Dr,Main St,S,1286,79084
+2,21,Bishop Allen Dr,Norfolk St,E,2409,79106
+2,21,Bishop Allen Dr,Norfolk St,W,2278,79104
+2,24,Blackstone St,Western Ave,N,1288,79450
+2,29,Boardman St,Broadway,N,1295,79093
+2,30,Bond St,Concord Ave,S,1297,88009
+2,31,Bond St,Garden St,NE,1297,79793
+2,32,Bow St,Plympton St,E,1299,80121
+2,41,Brookford St,Massachusetts Ave,NE,605,79755
+2,42,Bryant St,Irving St,W,1329,79997
+3,1,Buckingham St,Concord Ave,NE,821,88218
+3,8,Channing St,Brattle St,N,2485,80062
+3,9,Channing St,Mt Auburn St,S,2483,80021
+3,11,Charles St,Fifth St,E,1363,78976
+3,11,Charles St,Fifth St,W,1362,79159
+3,12,Charles St,Fulkerson St,W,1364,78964
+3,13,Charles St,Second St,E,2392,79182
+3,14,Charles St,Sixth St,E,1364,78972
+3,22,Cherry St,Washington St,N,1366,79083
+3,23,Chester St,Massachusetts Ave,SW,1937,79581
+3,24,Chestnut St,Brookline St,NW,1367,79236
+3,24,Chestnut St,Brookline St,SE,699,79398
+3,25,Chestnut St,Magazine St,NW,2156,79396
+3,26,Chestnut St,Magazine St,SE,1200,79419
+3,27,Chestnut St,Pearl St,SE,2160,79395
+3,28,Chestnut St,Pleasant St,W,688,79455
+3,29,Chestnut St,Sidney St,SE,1367,79245
+3,30,Chilton St,Concord Ave,S,1368,79664
+3,34,Clark St,Broadway,SW,1374,78930
+3,35,Clark St,Hampshire St,W,140,89390
+3,37,Clay St,Rindge Ave,S,1377,79550
+4,1,Copley St,Walden St,SE,1397,79652
+4,2,Cottage Park Ave,Massachusetts Ave,NE,2553,78636
+4,3,Cottage St,Magazine St,NW,2185,79388
+4,8,Crawford St,Broadway,NE,1657,79478
+4,11,Cushing St,Belmont St,S,1406,93448
+4,12,Dana St,Cambridge St,N,2216,79488
+4,13,Dana St,Massachusetts Ave,S,1413,79465
+4,18,Davis St,Broadway,NE,1422,79031
+4,21,Dodge St,Western Ave,S,671,79369
+4,22,Donnell St,Concord Ave,SW,2230,79819
+4,29,Dunster St,Mt Auburn St,N,823,80131
+4,30,Dunster St,Mt Auburn St,S,1729,80130
+4,32,Edmunds St,Massachusetts Ave,NE,604,78637
+4,33,Eighth St,Otis St,N,2244,78901
+4,34,Ellery St,Broadway,S,2251,79470
+4,35,Ellery St,Massachusetts Ave,S,2249,79466
+4,36,Ellsworth Ave,Broadway,S,2254,79477
+4,37,Elm St,Broadway,N,1429,79099
+4,38,Elm St,Cambridge St,N,132,78877
+4,41,Erie St,Brookline St,NW,1436,79257
+4,42,Erie St,Brookline St,SE,1437,79382
+5,1,Erie St,Sidney St,SE,1436,79253
+5,1,Erie St,Sidney St,NW,1435,79252
+5,4,Essex St,Harvard St,N,67,79108
+5,7,Fairmont St,Pleasant St,NW,2138,79430
+5,9,Fairview Ave,Oxford Ave,E,1702,79543
+5,11,Fayerweather St,Concord Ave,N,1029,79700
+5,11,Fayerweather St,Concord Ave,S,1030,79645
+5,14,Felton St,Broadway,S,1037,79202
+5,15,Fenno St,Sherman St,E,1038,79841
+5,15,Fenno St,Sherman St,W,1039,79840
+5,16,Fern St,Field St,NE,1223,79516
+5,18,Fifth St,Cambridge St,S,315,79150
+5,19,Fifth St,Charles St,N,290,78978
+5,19,Fifth St,Charles St,S,1444,78977
+5,20,Fifth St,Gore St,N,315,79139
+5,21,Fifth St,Gore St,S,1042,86254
+5,23,Fifth St,Hurley St,N,1444,78966
+5,23,Fifth St,Hurley St,S,252,78968
+5,24,Fifth St,Spring St,S,1043,78868
+5,25,Fifth St,Spring St,N,252,78866
+5,26,Fifth St,Thorndike St,N,1043,87118
+5,26,Fifth St,Thorndike St,S,312,87119
+5,29,Flagg St,Banks St,E,211,79338
+5,29,Flagg St,Banks St,W,212,79335
+5,31,Florence St,Magazine St,SE,2150,79420
+5,32,Follen St,Concord Ave,SW,1447,87941
+5,33,Forest St,Frost St,E,382,79892
+5,35,Foster St,Sparks St,E,1187,80039
+5,35,Foster St,Sparks St,W,554,80040
+5,39,Franklin St,Pleasant St,SE,1460,79358
+5,43,Franklin St,Sidney St,SE,2461,79040
+6,2,Franklin St,Sidney St,NW,2567,79283
+6,4,Frost St,Forest St,N,372,79937
+6,7,Fulkerson St,Charles St,S,2220,78963
+6,9,Fulkerson St,Thorndike St,S,94,78896
+6,13,Garfield St,Oxford St,E,402,79935
+6,15,Gibson St,Mt Auburn St,S,406,80042
+6,18,Glenwood Ave,Pearl St,SE,2152,79229
+6,21,Gore St,Fifth St,E,414,79149
+6,22,Gore St,Third St,E,302,86239
+6,22,Gore St,Third St,W,175,86683
+6,25,Gorham St,Hammond St,S,362,79986
+6,26,Gorham St,Hammond St,N,827,80003
+6,27,Gorham St,Wendell St,N,362,79979
+6,27,Gorham St,Wendell St,S,361,79978
+6,30,Granite St,Pearl St,E,420,79230
+6,31,Grant St,Banks St,E,210,79347
+6,32,Gray Gardens East,Garden St,SW,1537,79796
+6,33,Green St,Brookline St,NW,2457,79048
+6,35,Green St,Pearl St,NW,916,79055
+6,36,Green St,Pleasant St,NW,2437,79513
+6,37,Green St,Putnam Ave,W,1475,79344
+6,42,Grozier Rd,Huron Ave,S,1478,79712
+7,1,Hadley St,Massachusetts Ave,SW,1480,79880
+7,2,Hamilton St,Brookline St,W,944,79256
+7,3,Hamilton St,Magazine St,NW,1203,79386
+7,8,Hancock St,Franklin St,S,616,79376
+7,9,Hancock St,Green St,SW,617,79324
+7,10,Hancock St,Harvard St,N,11,79500
+7,14,Harvard St,Norfolk St,E,41,79101
+7,15,Harvard St,Portland St,SE,625,79069
+7,19,Harvey St,Cedar St,W,866,79597
+7,20,Haskell St,Rindge Ave,N,1490,79629
+7,20,Haskell St,Rindge Ave,S,726,79569
+7,24,Henry St,Brookline St,W,1327,79238
+7,26,Henry St,Sidney St,W,922,79274
+7,27,Hews St,Western Ave,S,1499,79206
+7,32,Holden St,Scott St,NW,426,79992
+7,34,Holly Ave,Huron Ave,NW,470,79797
+7,37,Houghton St,Prospect St,E,12,78847
+7,39,Hovey Ave,Cambridge St,S,2104,79491
+7,41,Howard St,Kinnaird St,N,1521,79359
+8,1,Hubbard Ave,Walden St,E,1522,79873
+8,2,Hubbard Park Rd,Sparks St,E,1523,80038
+8,5,Hurley St,Second St,E,262,79185
+8,5,Hurley St,Second St,W,272,79186
+8,6,Hurley St,Sixth St,W,251,78965
+8,7,Hurley St,Third St,E,257,79171
+8,7,Hurley St,Third St,W,248,79172
+8,10,Huron Ave,Raymond St,NE,1528,88394
+8,11,Hutchinson St,Walden St,NW,1074,79770
+8,14,Irving St,Bryant St,S,847,79998
+8,16,Irving St,Cambridge St,S,1551,79494
+8,21,James St,Mason St,N,572,80090
+8,22,Jay St,Kinnaird St,N,2258,79354
+8,31,Kinnaird St,Putnam Ave,W,214,79330
+8,35,Kinnaird St,Western Ave,N,1196,79416
+8,36,Lakeview Ave,Brattle St,S,813,80143
+8,39,Langdon St,Chauncy St,S,1805,79950
+8,43,Laurel St,River St,N,2136,79440
+9,3,Lawn St,Oxford Ave,W,1584,79542
+9,5,Lawrence St,Magazine St,NW,2212,79387
+9,8,Leonard Ave,Cambridge St,S,1877,79486
+9,10,Lexington Ave,Brattle St,S,541,80023
+9,11,Lexington Ave,Huron Ave,N,540,79711
+9,15,Lincoln St,Windsor St,E,1589,78860
+9,22,Lopez Ave,Hurley St,S,261,79173
+9,28,Lowell St,Mt Auburn St,S,1599,80058
+9,29,Madison St,Garden St,N,474,88389
+9,30,Magazine St,Franklin St,NE,1605,79066
+9,30,Magazine St,Franklin St,SW,23,79065
+9,32,Magazine St,Memorial Dr,S,2149,79208
+9,34,Magee St,Putnam Ave,W,1044,79331
+9,36,Manassas Ave,Huron Ave,NW,1232,80055
+9,37,Maple Ave,Broadway,S,1056,79499
+9,38,Marion St,Cambridge St,S,1600,79120
+9,39,Market St,Clark St,SE,1062,78929
+9,39,Market St,Clark St,NW,1061,78931
+9,40,Market St,Windsor St,SE,1064,78923
+9,41,Martin St,Bowdoin St,Both,458,79804
+9,41,Martin St,Bowdoin St,Both,459,79802
+9,42,Martin St,Massachusetts Ave,E,457,79923
+10,8,Merrill St,Broadway,NE,1001,79476
+10,9,Middlesex St,Pemberton St,S,1640,79623
+10,10,Middlesex St,Rindge Ave,N,1636,79632
+10,17,Mt Vernon St,Massachusetts Ave,E,1238,79915
+10,20,Munroe St,Third St,E,2640,78934
+10,24,Norfolk St,Cambridge St,NE,1871,78878
+10,25,Norfolk St,Hampshire St,N,1167,83502
+10,26,Norfolk St,Hampshire St,S,1171,83480
+10,27,Norfolk St,Harvard St,S,1680,79100
+10,28,Norfolk St,Massachusetts Ave,S,1866,79050
+10,31,Orchard St,Beech St,SE,1625,79792
+10,32,Osborn St,Main St,N,173,94155
+10,35,Otis St,Fifth St,E,311,78865
+10,35,Otis St,Fifth St,W,316,79131
+10,37,Otis St,Second St,W,1697,79148
+10,39,Otis St,Sixth St,W,311,87162
+10,40,Otis St,Third St,E,1698,79143
+10,43,Pacific St,Sidney St,NW,918,79286
+11,3,Parker St,Concord Ave,NE,2132,88005
+11,7,Pemberton St,Sherman St,W,781,79634
+11,8,Phillips Pl,Mason St,S,783,80089
+11,9,Pine St,Washington St,S,786,79095
+11,10,Pleasant St,Putnam Ave,NE,689,79436
+11,13,Plymouth St,Berkshire St,W,137,78926
+11,14,Plympton St,Massachusetts Ave,N,1647,80124
+11,15,Plympton St,Mt Auburn St,N,1646,80122
+11,17,Portsmouth St,Hampshire St,W,133,88816
+11,18,Potter St,Third St,E,636,78935
+11,19,Prentiss St,Oxford St,W,1737,79983
+11,21,Prescott St,Cambridge St,N,828,79941
+11,23,Putnam Ave,Sidney St,Both,768,79244
+11,23,Putnam Ave,Sidney St,Both,769,79249
+11,24,Putnam Ave,Waverly St,SE,770,79275
+11,26,Quincy St,Harvard St,S,1802,80006
+11,31,Raymond St,Walden St,Both,1105,79867
+11,31,Raymond St,Walden St,Both,1111,79868
+11,34,Reed St,Rindge Ave,S,1672,79555
+11,39,Richdale Ave,Upland Rd,S,1565,79900
+11,42,Riedesel Ave,Brattle St,S,528,80047
+12,2,Roberts Rd,Cambridge St,S,2275,79492
+12,3,Robinson St,Garden St,SW,1558,79814
+12,4,Robinson St,Raymond St,E,462,79816
+12,7,Rockingham St,Henry St,N,706,79233
+12,9,Rogers St,First St,E,267,79193
+12,10,Rogers St,Second St,W,267,79179
+12,13,Royal Ave,Huron Ave,SW,1784,80073
+12,21,Sciarappa St,Cambridge St,N,319,79141
+12,21,Sciarappa St,Cambridge St,S,421,79142
+12,22,Sciarappa St,Charles St,S,1790,79158
+12,23,Sciarappa St,Gore St,N,421,86250
+12,23,Sciarappa St,Gore St,S,1788,86253
+12,24,Sciarappa St,Hurley St,S,2560,79162
+12,26,Sciarappa St,Otis St,S,319,79129
+12,26,Sciarappa St,Otis St,N,318,79137
+12,27,Sciarappa St,Spring St,S,1789,79135
+12,27,Sciarappa St,Spring St,N,2561,79136
+12,32,Sellers St,Massachusetts Ave,NE,2316,79364
+12,33,Seventh St,Thorndike St,S,304,87153
+12,34,Shea Rd,Locke St,E,1102,79590
+12,40,Sidney St,Putnam Ave,S,925,79222
+12,42,Sixth St,Otis St,S,309,87168
+12,42,Sixth St,Otis St,N,308,87171
+12,43,Sixth St,Spring St,S,1175,78871
+12,43,Sixth St,Spring St,N,285,78869
+13,2,Soden St,Western Ave,S,2398,79353
+13,6,Spring St,Fifth St,E,2376,78867
+13,6,Spring St,Fifth St,W,254,79132
+13,7,Spring St,Fulkerson St,W,93,78857
+13,9,Spring St,Second St,W,273,79177
+13,10,Spring St,Sixth St,E,1823,78872
+13,10,Spring St,Sixth St,W,2379,78870
+13,11,Spring St,Third St,E,258,79174
+13,11,Spring St,Third St,W,259,79175
+13,13,Spruce Ave,Cushing St,W,1184,79519
+13,19,State St,Windsor St,E,2226,79037
+13,22,Suffolk St,Columbia St,E,2282,79086
+13,23,Sumner Rd,Kirkland St,N,2432,79947
+13,25,Surrey St,Putnam Ave,E,1780,79342
+13,31,Thorndike St,Sciarappa St,E,313,87063
+13,31,Thorndike St,Sciarappa St,W,237,87062
+13,32,Thorndike St,Second St,E,1829,87114
+13,34,Thorndike St,Sixth St,E,306,87132
+13,34,Thorndike St,Sixth St,W,310,87124
+13,36,Tierney St,Huron Ave,E,1233,79800
+13,37,Traill St,Mt Auburn St,S,816,80020
+13,38,Tremont St,Broadway,S,860,78918
+13,39,Tremont St,Cambridge St,S,856,79127
+13,40,Tremont St,Hampshire St,S,858,83427
+13,41,Trowbridge St,Kirkland St,N,829,79493
+13,43,Tufts St,Pearl St,SE,701,79227
+14,1,Union St,Hampshire St,S,1832,88713
+14,3,Upland Rd,Huron Ave,SE,352,79822
+14,4,Upland Rd,Raymond St,SW,2195,79865
+14,5,Upton St,Magazine St,SE,2288,79401
+14,7,Vassal Ln,Fayerweather St,E,1572,79715
+14,10,Vassal Ln,Reservoir St,SE,1570,79714
+14,13,Vineyard St,Cushing St,E,1179,79537
+14,16,Walden St,Raymond St,Both,2429,79869
+14,16,Walden St,Raymond St,Both,2442,79866
+14,21,Walker St,Shepard St,N,822,79807
+14,22,Ware St,Harvard St,S,1557,79483
+14,25,Washington Ave,Upland Rd,N,1240,79857
+14,26,Washington St,Cherry St,W,145,79082
+14,29,Washington St,Norfolk St,W,36,79103
+14,30,Washington St,Portland St,E,2222,79070
+14,33,Watson St,Brookline St,E,2311,79391
+14,37,Willard St,Mt Auburn St,S,577,91690
+14,38,William St,Magazine St,SE,2315,79402
+14,42,Windsor St,Cambridge St,S,1875,79152
+15,5,Yerxa Rd,Pemberton St,S,1107,79630
+15,6,Yerxa Rd,Rindge Ave,N,1642,79628

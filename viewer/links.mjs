@@ -19,7 +19,7 @@ export function viewLink(loc, { roof, plain }) {
 // opt-out must survive changing the view, copying the URL and going Back.
 const riverbend = (hash) => /^#riverbend(?:~|$)/.test(hash);
 export function pointViewLink(hash, state) {
-  return riverbend(hash) || hash.startsWith("#point=") || hash.startsWith("#district=") ? viewLink(hash.slice(1).split("~")[0], state) : null;
+  return riverbend(hash) || /^#(?:point|district|crossing)=/.test(hash) ? viewLink(hash.slice(1).split("~")[0], state) : null;
 }
 
 export function bikeLink(href, on) {
@@ -54,6 +54,7 @@ export function walkSettings(params, hash = "") {
     avenue: params.get("avenue") !== "0",
     districts: params.get("districts") !== "0",
     textured: params.get("surfaces") !== "basic",
+    stopSigns: params.get("stops") === "1",
     light: lightName(params.get("light")),
     bike: riverbend(hash) ? params.get("bike") !== "0" : params.get("bike") === "1",
   };
