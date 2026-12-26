@@ -37,6 +37,7 @@ def main():
         workbooks = sorted(p.relative_to(ROOT) for p in (ROOT / "lots").glob("test_*.cjs"))
         run("node", "--test", *map(str, workbooks))
         run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
+        run("node", "--test", "shadow/engine.test.cjs", "shadow/neighbors.test.cjs")
         run("node", "viewer/coverage.cjs", "--check")
     print("Open Cambridge checks passed.")
 
