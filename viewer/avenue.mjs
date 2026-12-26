@@ -13,7 +13,7 @@ import { avenueBrook } from "./avenue-brook.mjs";
 import { avenueTransit } from "./avenue-transit.mjs";
 import { avenuePaint } from "./avenue-paint.mjs";
 import { avenueBridge } from "./avenue-bridge.mjs";
-import { avenueLife } from "./avenue-life.mjs";
+import { avenueLifeSteps } from "./avenue-life.mjs";
 
 const cache = new WeakMap();
 function axis(streets) {
@@ -221,7 +221,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
   const life = new T.Group();
   group.add(life);
   yield;
-  avenueLife(life, streets, x, y, mats, mobile, square);
+  yield* avenueLifeSteps(life, streets, x, y, mats, mobile, square);
   yield;
   avenuePaint(life, x, y, mobile, streets, lines);
   avenueTransit(life, streets, x, y, mats, mobile);

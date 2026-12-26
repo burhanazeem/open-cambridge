@@ -7,6 +7,7 @@ import { createActor, poseActor, disposeActor } from "./vehicles.js";
 import { streetFigure } from "./streetside-figure.mjs";
 import { drawFurniture } from "./furniture.js";
 import avenue from "../walk/avenue-life.json" with { type: "json" };
+import { finishNow } from "./slices.mjs";
 import { station } from "./avenue-subway.mjs";
 
 const actors = new Map();
@@ -49,7 +50,7 @@ export function selectFigures(x, y, mobile = false) {
   };
 }
 
-function snapshot(group, figures, mobile) {
+function* snapshot(group, figures, mobile) {
   const bodies = [],
     contacts = [];
   const up = new T.Vector3(0, 1, 0);
@@ -64,6 +65,7 @@ function snapshot(group, figures, mobile) {
       const friend = walker && items.find((p) => p.id !== id && (p.a - a) ** 2 + (p.b - b) ** 2 < 4.1 ** 2);
       const angle = friend ? Math.atan2(friend.b - b, friend.a - a) + 0.17 : bearing;
       const heading = angle - Math.PI / 2;
+      if (bodies.length && bodies.length % 4 === 0) yield;
       const body = portrait(kind, id, walker && range < (mobile ? 50 : 87)).clone();
       body.rotateY(heading);
       body.translate(a, walker ? step : 0, -b);
@@ -79,6 +81,7 @@ function snapshot(group, figures, mobile) {
     }
   }
   if (!bodies.length) return;
+  yield;
   const mesh = new T.Mesh(
     mergeGeometries(bodies),
     new T.MeshLambertMaterial({
@@ -166,7 +169,11 @@ export function poleSpans(group, poles, name = "Mass Ave") {
   group.add(cables);
 }
 
-export function avenueLife(group, streets, x, y, mats, mobile = false, square = false) {
+export function avenueLife(...args) {
+  return finishNow(avenueLifeSteps(...args));
+}
+
+export function* avenueLifeSteps(group, streets, x, y, mats, mobile = false, square = false) {
   // The source features already include the avenue bearing and support
   // points. Skip allocations when looking at a different part of Cambridge.
   const nearby = avenue.fixtures.filter(([kind, a, b]) => {
@@ -177,6 +184,7 @@ export function avenueLife(group, streets, x, y, mats, mobile = false, square = 
   group.userData.avenueFixtures = nearby;
   if (!nearby.length) return;
   drawFurniture(group, nearby, x, y, mats, { avenue: true, mobile, main: "green", other: "red" });
+  yield;
   const figures = selectFigures(x, y, mobile);
   if (Math.hypot(x - 5062, y + 6849) < (mobile ? 236 : 360)) {
     // Small illustrative groups on opposite sides of the center stair rail.
@@ -199,6 +207,7 @@ export function avenueLife(group, streets, x, y, mats, mobile = false, square = 
       });
     }
   }
-  snapshot(group, figures, mobile);
+  yield* snapshot(group, figures, mobile);
+  yield;
   station(group, x, y, mobile, square);
 }

@@ -183,6 +183,11 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
   // One vertex: lattice u and v, then position, normal and the other attributes.
   const S = 2 + sizes.reduce((a, b) => a + b, 0);
   const index = geometry.index?.array, count = index ? index.length : geometry.attributes.position.count;
+  // Keep indices outside the interpolated attributes. Share a vertex only
+  // by its input index or when a cut point belongs to both clipped halves.
+  // Coincident points with different normals, paint or UVs stay distinct.
+  const source = S, output = S + 1;
+  const emitted = index ? new Int32Array(geometry.attributes.position.count).fill(-1) : null;
   const slope = [0, 0];
   let room = Math.max(1024, 2 * count), made = 0, ix = new Uint32Array(3 * room), corners = 0;
   const out = sizes.map((n) => new Float32Array(n * room));
@@ -212,8 +217,9 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       if (d <= 0) below.push(p);
       if (d >= 0) above.push(p);
       if (d * e < 0) {
-        const t = d / (d - e), m = cuts[used++] ??= new Float64Array(S);
+        const t = d / (d - e), m = cuts[used++] ??= new Float64Array(S + 2);
         for (let h = 0; h < S; h++) m[h] = p[h] + (q[h] - p[h]) * t;
+        m[source] = m[output] = -1;
         below.push(m);
         above.push(m);
       }
@@ -229,7 +235,11 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
     }
     if (corners + 3 * n > ix.length) ix = grow(ix);
     for (let i = 0; i < n; i++) {
-      const p = poly[i], x = p[2], y = -p[4], at = 3 * (made + i);
+      const p = poly[i];
+      if (p[output] >= 0) continue;
+      p[output] = made;
+      if (p[source] >= 0) emitted[p[source]] = made;
+      const x = p[2], y = -p[4], at = 3 * made;
       terrain.slopeAt(x, y, slope);
       out[0][at] = x;
       out[0][at + 1] = p[3] + terrain.elevationAt(x, y);
@@ -240,14 +250,14 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       out[1][at + 1] = b / len;
       out[1][at + 2] = c / len;
       for (let k = 2, h = 8; k < sizes.length; h += sizes[k++])
-        for (let m = 0; m < sizes[k]; m++) out[k][sizes[k] * (made + i) + m] = p[h + m];
+        for (let m = 0; m < sizes[k]; m++) out[k][sizes[k] * made + m] = p[h + m];
+      made++;
     }
     for (let k = 2; k < n; k++) {
-      ix[corners++] = made;
-      ix[corners++] = made + k - 1;
-      ix[corners++] = made + k;
+      ix[corners++] = poly[0][output];
+      ix[corners++] = poly[k - 1][output];
+      ix[corners++] = poly[k][output];
     }
-    made += n;
   }
   // Walk the lattice bands that a polygon covers along one axis.
   function bands(poly, axis, visit) {
@@ -271,13 +281,15 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
       rest = more;
     }
   }
-  const corner = [0, 1, 2].map(() => new Float64Array(S));
+  const corner = [0, 1, 2].map(() => new Float64Array(S + 2));
   for (let f = 0; f < count; f += 3) {
-    if (f && !(f % 768)) yield;
+    if (f && !(f % 384)) yield;
     used = 0;
     const tri = corner;
     for (let c = 0; c < 3; c++) {
       const i = index ? index[f + c] : f + c, p = tri[c];
+      p[source] = index ? i : -1;
+      p[output] = emitted ? emitted[i] : -1;
       for (let k = 0, h = 2; k < sizes.length; h += sizes[k++])
         for (let m = 0; m < sizes[k]; m++) p[h + m] = arrays[k][i * sizes[k] + m];
       p[0] = (p[2] - west) / LATTICE;
@@ -303,15 +315,20 @@ export function* drapeGeometrySteps(geometry, terrain, center) {
   }
   const g = new T.BufferGeometry();
   names.forEach((name, k) => g.setAttribute(name, new T.BufferAttribute(out[k].slice(0, made * sizes[k]), sizes[k])));
-  g.setIndex(new T.BufferAttribute(ix.slice(0, corners), 1));
+  // 65535 is reserved for primitive restart. All output vertices are indexed.
+  const indices = made <= 65535 ? new Uint16Array(ix.subarray(0, corners)) : ix.slice(0, corners);
+  g.setIndex(new T.BufferAttribute(indices, 1));
   geometry.dispose();
   return g;
 }
 
 // Lift vertices without cutting. Trunks, poles and lamp arms are narrow, so each base meets the ground.
-function liftVertices(mesh, terrain) {
+function* liftVertices(mesh, terrain) {
   const p = mesh.geometry.attributes.position;
-  for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + terrain.elevationAt(p.getX(i), -p.getZ(i)));
+  for (let i = 0; i < p.count; i++) {
+    if (i && i % 8192 === 0) yield;
+    p.setY(i, p.getY(i) + terrain.elevationAt(p.getX(i), -p.getZ(i)));
+  }
   p.needsUpdate = true;
   mesh.geometry.computeBoundingSphere();
 }
@@ -326,14 +343,18 @@ export function* drapeGroundSteps(group, terrain, x, y) {
   for (const mesh of group.children) {
     yield;
     if (mesh.isInstancedMesh) drapeDetails(mesh, terrain);
-    else if (mesh.name === "Street lights") liftVertices(mesh, terrain);
+    else if (mesh.name === "Street lights") yield* liftVertices(mesh, terrain);
     else mesh.geometry = yield* drapeGeometrySteps(mesh.geometry, terrain, [x, y]);
   }
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
 }
 
 export function drapeTrees(group, terrain) {
-  if (terrain.enabled) for (const mesh of group.children) liftVertices(mesh, terrain);
+  return finishNow(drapeTreeSteps(group, terrain));
+}
+
+export function* drapeTreeSteps(group, terrain) {
+  if (terrain.enabled) for (const mesh of group.children) yield* liftVertices(mesh, terrain);
 }
 
 // Harvard Square mixes building batches with paving, traffic and café furniture.
@@ -585,7 +606,10 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
       if (b) yield* seatShell(root, b);
     } else if (d.rows) yield* seatShell(root);
   }
-  for (const batch of new Set([brick, stone])) batch.mount(group);
+  for (const batch of new Set([brick, stone])) {
+    yield;
+    yield* batch.mount(group);
+  }
   return sites;
 
   // Where a hill crosses a wall, windows of the storey it cuts would stand half in the ground. The
@@ -663,7 +687,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
     // Windows, bars and trim arrive in long runs owned by the same building.
     let placement, panes;
     for (let i = 0; i < mesh.count; i++) {
-      if (i && !(i % 2048)) yield;
+      if (i && !(i % 512)) yield;
       if (!i || rows[i] !== rows[i - 1]) {
         const b = find(rows[i]);
         placement = b && site(b);
@@ -743,7 +767,7 @@ export function* seatBuildingsSteps(group, terrain, { find, byId, streets, mats,
     const rows = mesh.userData.rows;
     let b, siteAt;
     for (let f = 0; f < faces; f++) {
-      if (f && !(f % 2048)) yield;
+      if (f && !(f % 512)) yield;
       if (!f || (!owner && rows[f] !== rows[f - 1])) {
         b = owner || find(rows[f]);
         siteAt = b && site(court ? find(17173) : b);
@@ -797,20 +821,65 @@ function upright(p, a, b, c) {
   return Math.abs(ny) <= 0.3 * Math.hypot(nx, ny, nz);
 }
 
+// Record each side once. Write straight into the final typed buffers in
+// bounded batches, preserving the original triangle order for picking.
 function foundation(finish) {
-  const pos = [], uv = [], color = [], rows = [];
-  const bases = finish.mat.userData.architecture ? [] : null;
+  const sides = [];
   return {
     quad(row, x, z, X, Z, low, top, c, base) {
-      const w = Math.hypot(X - x, Z - z) / finish.w, l = low / finish.h, t = top / finish.h;
-      pos.push(x, low, z, X, low, Z, X, top, Z, x, low, z, X, top, Z, x, top, z);
-      uv.push(0, l, w, l, w, t, 0, l, w, t, 0, t);
-      for (let i = 0; i < 6; i++) color.push(c.r, c.g, c.b);
-      bases?.push(base, base, base, base, base, base);
-      rows.push(row, row);
+      sides.push(row, x, z, X, Z, low, top, c.r, c.g, c.b, base);
     },
-    mount(group) {
-      if (pos.length) group.add(wallMesh({ pos, uv, color, rows, bases }, finish.mat, "Foundations"));
+    *mount(group) {
+      const count = sides.length / 11;
+      if (!count) return;
+      const vertices = count * 4;
+      const pos = new Float32Array(vertices * 3), normals = new Float32Array(vertices * 3);
+      const uv = new Float32Array(vertices * 2), color = new Float32Array(vertices * 3);
+      const bases = finish.mat.userData.architecture ? new Float32Array(vertices) : null;
+      const rows = new Uint32Array(count * 2);
+      // WebGL reserves 65535 for primitive restart.
+      const Index = vertices <= 65535 ? Uint16Array : Uint32Array;
+      const index = new Index(6 * count), normal = new T.Vector3();
+      for (let i = 0; i < count; i++) {
+        if (i && i % 512 === 0) yield;
+        const a = i * 11, v = i * 4, j = i * 6;
+        const x = sides[a + 1], z = sides[a + 2], X = sides[a + 3], Z = sides[a + 4];
+        const low = sides[a + 5], top = sides[a + 6];
+        const w = Math.hypot(X - x, Z - z) / finish.w;
+        const l = low / finish.h, t = top / finish.h;
+        // Only the diagonal is shared. Adjoining sides have their own UVs and normals.
+        pos.set([x, low, z, X, low, Z, X, top, Z, x, top, z], 3 * v);
+        uv.set([0, l, w, l, w, t, 0, t], 2 * v);
+        rows[i * 2] = rows[i * 2 + 1] = sides[a];
+        index[j] = index[j + 3] = v;
+        index[j + 1] = v + 1;
+        index[j + 2] = index[j + 4] = v + 2;
+        index[j + 5] = v + 3;
+        // Match computeVertexNormals on the float32 positions. Both triangles
+        // lie in the same vertical plane, so normalize just once per side.
+        const at = 3 * v, h = pos[at + 7] - pos[at + 1];
+        normal.set(Math.fround(h * (pos[at + 2] - pos[at + 5])), 0,
+          Math.fround(h * (pos[at + 3] - pos[at]))).normalize();
+        for (let k = v; k < v + 4; k++) {
+          normal.toArray(normals, 3 * k);
+          color[3 * k] = sides[a + 7];
+          color[3 * k + 1] = sides[a + 8];
+          color[3 * k + 2] = sides[a + 9];
+          if (bases) bases[k] = sides[a + 10];
+        }
+      }
+      const g = new T.BufferGeometry();
+      g.setIndex(new T.BufferAttribute(index, 1));
+      g.setAttribute("position", new T.BufferAttribute(pos, 3));
+      g.setAttribute("normal", new T.BufferAttribute(normals, 3));
+      g.setAttribute("uv", new T.BufferAttribute(uv, 2));
+      g.setAttribute("color", new T.BufferAttribute(color, 3));
+      if (bases) g.setAttribute("wallBase", new T.BufferAttribute(bases, 1));
+      const mesh = new T.Mesh(g, finish.mat);
+      mesh.name = "Foundations";
+      mesh.userData.rows = rows;
+      mesh.receiveShadow = mesh.castShadow = true;
+      group.add(mesh);
     },
   };
 }

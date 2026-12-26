@@ -426,10 +426,13 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   const localCurbs = (group.userData.localCurbs = []);
   nearby(streets.curbs, "line", x, y, radius, (line) => {
     for (const l of deck ? reidCurbs(line) : [line]) {
-      curb(solid, l);
       localCurbs.push(l);
     }
   });
+  for (let i = 0; i < localCurbs.length; i++) {
+    if (i && i % 32 === 0) yield;
+    curb(solid, localCurbs[i]);
+  }
 
   yield;
   const segments = [];
@@ -446,16 +449,22 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
-    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1) && !ownLamp(p * 0.1, q * 0.1))
+    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1) && !ownLamp(p * 0.1, q * 0.1)) {
+      if (heads.length && heads.length % 16 === 0) yield;
       heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue));
+    }
   }
   yield;
   const fittings = study?.build(group, {grass, road, walk, solid});
   grass.mount(group, "Ground and verges");
+  yield;
   road.mount(group, "Roads, parking and driveways");
+  yield;
   walk.mount(group, "Sidewalks and footpaths");
   yield;
   solid.mount(group, "Curbs, paint and water");
+  yield;
   hardware.mount(group, "Street lights", true);
+  yield;
   return fittings;
 }

@@ -90,8 +90,11 @@ async function timeCentral(browser) {
     }));
     assert.deepEqual(errors, []);
     // Report timing rather than failing slower or heavily loaded machines.
-    console.log("Central 4×", gaps.length, "intervals,", gaps.filter(n => n > 50).length,
-      "over 50 ms,", gaps.filter(n => n > 100).length, "over 100 ms, max", Math.max(...gaps).toFixed(1), "ms");
+    gaps.sort((a, b) => a - b);
+    const percentile = p => gaps[Math.ceil(p * gaps.length) - 1].toFixed(1);
+    console.log("Central 4×", gaps.length, "intervals, p95", percentile(.95), "ms, p99", percentile(.99),
+      "ms,", gaps.filter(n => n > 50 && n <= 100).length, "over 50 through 100 ms,",
+      gaps.filter(n => n > 100).length, "over 100 ms, max", gaps.at(-1).toFixed(1), "ms");
   } finally { await page.close(); }
 }
 
