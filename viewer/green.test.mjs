@@ -2,13 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { generateTrees, greenery, treeTransfers } from "./green.js";
+import { barkRelief } from "./bark-relief.mjs";
 import { dispose, disposeMaterials } from "./dispose.js";
 
 function mockCanvas(t) {
   const noop = () => {};
   const ctx = {
     createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
-    putImageData: noop, save: noop, translate: noop, scale: noop, restore: noop,
+    putImageData: t.mock.fn(), save: noop, translate: noop, scale: noop, restore: noop,
     beginPath: noop, moveTo: noop, quadraticCurveTo: noop, lineTo: noop, fill: noop, stroke: noop,
   };
   const createElement = t.mock.fn(() => ({ getContext: () => ctx }));
@@ -16,6 +17,39 @@ function mockCanvas(t) {
   t.after(() => { delete globalThis.document; });
   return createElement;
 }
+
+test("MapSynth furrows tile on the existing bark sheet without a visible seam", (t) => {
+  assert.match(barkRelief, /^[0-9a-f]{16384}$/);
+  const canvases = mockCanvas(t);
+  const scene = new T.Group();
+  // A fresh namespace avoids the shared texture cache from another test.
+  const trees = greenery({ ...T }, scene, 0, { castShadows: true });
+  trees.tree(10, 20);
+  trees.finish();
+  assert.equal(canvases.mock.callCount(), 2);
+  const { map } = scene.children[0].material;
+  const { width, height } = map.image;
+  assert.deepEqual([width, height], [512, 1024]);
+  assert.equal(map.wrapS, T.RepeatWrapping);
+  assert.equal(map.wrapT, T.RepeatWrapping);
+  const { data } = map.image.getContext("2d").putImageData.mock.calls[0].arguments[0];
+  const value = (x, y) => data[4 * (x + y * width)];
+  // Compare the join with adjacent pixels inside the texture, allowing for grain.
+  for (const [across, along, pixel] of [
+    [width, height, value],
+    [height, width, (y, x) => value(x, y)],
+  ]) {
+    let seam = 0, interior = 0;
+    for (let i = 0; i < along; i++) {
+      seam += Math.abs(pixel(0, i) - pixel(across - 1, i));
+      for (let j = 1; j < across; j++) interior += Math.abs(pixel(j, i) - pixel(j - 1, i));
+    }
+    const average = interior / (across - 1);
+    assert.ok(average / along > 2, "bark contains texture");
+    assert.ok(seam < 1.5 * average, "no abrupt jump at the repeating edge");
+  }
+  dispose(scene);
+});
 
 test("tree sheets survive block disposal while geometry and lighting are local", (t) => {
   const createElement = mockCanvas(t);
