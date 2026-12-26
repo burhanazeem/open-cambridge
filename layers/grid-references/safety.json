@@ -1,0 +1,18 @@
+{
+  "title": "20 mph Safety Zones",
+  "layer": "SafetyZoneSign",
+  "id": "3ac766c60ccc4b65ba111743fa230d76",
+  "count": 684,
+  "geometry": "esriGeometryPoint",
+  "service": "https://services1.arcgis.com/WnzC35krSYGuYov4/arcgis/rest/services/20_mph_Safety_Zones_WFL1/FeatureServer/3",
+  "sourceUrl": "https://www.arcgis.com/home/item.html?id=3ac766c60ccc4b65ba111743fa230d76",
+  "lastEdit": "2025-08-19",
+  "fields": [
+    "OBJECTID",
+    "SignID",
+    "Street",
+    "Cross_St",
+    "Status"
+  ],
+  "notes": "This map shows streets that have 20 mph speed limits and the approximate location of safety zone signs."
+}
