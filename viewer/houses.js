@@ -4,7 +4,7 @@ import * as T from "three";
 import { facadeCanvas, FACADE_KINDS } from "./facades.js";
 import { shadeArchitecture } from "./architecture.js";
 import { commercialWalls } from "./commercial-walls.mjs";
-import { commercialRoofs } from "./commercial-roofs.mjs";
+import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
 import { kendallTiers } from "./commercial.mjs";
 import { relief, frontageStyle } from "./frontage.js";
 import { addEntry, planEntry } from "./entry.js";
@@ -323,7 +323,8 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
     // On the Avenue only unclaimed side and rear planes receive relief.
     const walls = closeWork && !b.detailed ?
       workWalls.building(b, faces, levels, style, distance, streets) : null;
-    const equipment = closeWork && official ? workRoofs.building(b, shape, size, distance) : null;
+    const equipment = official && !plain && !replaceFront && !aux && useCityRoof(b, design)
+      ? workRoofs.building(b, shape, size, distance) : null;
     const edge = closeWork && !housing ?
       roofs.building({...b, homeDetail:true}, shape, size, distance, style) : null;
     if (housing && !aux && distance < 230) {
@@ -370,7 +371,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
     if (site) addEntry({ row, faces, b, group, streets, site });
     b.shop = null;
     b.windows = b.detailed ? decoration.building(b, faces, levels, site, style, distance, streets) : 0;
-    if (closeWork && (walls || equipment || b.workFront || project || (edge && Object.values(edge).some(Boolean))))
+    if (equipment || (closeWork && (walls || b.workFront || project || (edge && Object.values(edge).some(Boolean)))))
       workplaces.set(row, { walls, equipment, edge, front:b.workFront, project });
   }
   workWalls.flush();

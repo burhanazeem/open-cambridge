@@ -11,6 +11,12 @@ const curb = 0x545f61, vent = 0x303a3e, gasket = 0x232d34, rim = 0xc9cdc5;
 const enamel = [0xadb4ae, 0x919d9d, 0xb5b2a6, 0xa7aaa4];
 const cells = [0x263d5c, 0x2a4465, 0x23384d, 0x324e69];
 
+// A district can own the walls while the City mesh still supplies the roof.
+// A different height or a suspended structure invalidates the fitted plane.
+export function useCityRoof(b, design) {
+  return !!b.business && !(design?.height || design?.peak || design?.supported || design?.soffit);
+}
+
 // No geometry or materials are cached per building. Each block gets at
 // most two draws, one for rectilinear pieces and one for circular fans.
 export function commercialRoofs(group) {

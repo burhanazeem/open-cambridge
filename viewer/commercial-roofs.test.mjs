@@ -5,7 +5,8 @@ import { gunzipSync } from "node:zlib";
 import * as T from "three";
 import { dimensions } from "./building-geometry.mjs";
 import { seatBuildings } from "./terrain.js";
-import { commercialRoofs } from "./commercial-roofs.mjs";
+import { districtStudy } from "./districts.mjs";
+import { commercialRoofs, useCityRoof } from "./commercial-roofs.mjs";
 import survey from "./commercial-roofs.json" with { type: "json" };
 import businesses from "./commercial.json" with { type: "json" };
 
@@ -30,6 +31,18 @@ for (const name of new Set(Object.values(survey).map(s => s[1]))) {
     pos += n+m;
   }
 }
+
+test("district façades retain surveyed roof fittings only on the original City support", () => {
+  const b = buildings.get(4213), design = districtStudy(b);
+  assert.equal(design.name, "River Street market");
+  assert.ok(useCityRoof(b, design));
+  const shape = solids.get(4213);
+  const counts = commercialRoofs(new T.Group()).building(b, shape, dimensions(shape), 0);
+  assert.equal(counts.arrays, 24);
+  for (const key of ["height", "peak", "supported", "soffit"])
+    assert.equal(useCityRoof(b, { ...design, [key]: 1 }), false);
+  assert.equal(useCityRoof({ ...b, business: null }, design), false);
+});
 
 test("commercial roof instances retain unique survey IDs, host, height and fitted plan", () => {
   const group = new T.Group(), kit = commercialRoofs(group), rows = new Map();
