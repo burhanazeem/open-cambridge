@@ -165,7 +165,7 @@ const metal = new T.Color(0x505b60),
 const lamp = new T.Color(0xb7bec0),
   lens = new T.Color(0xfff2ce);
 const plinth = new T.Color(0xb5aea2);
-function streetLight(batch, x, y, segments, close) {
+function streetLight(batch, x, y, segments, close, avenue) {
   const [u, v] = towardRoad(x, y, segments);
   const N = close ? 10 : 6;
   // Lathe sections in the vertical plane facing the nearest street. Each
@@ -186,6 +186,23 @@ function streetLight(batch, x, y, segments, close) {
           batch.ix.push(a, b, b + N, a, b + N, a + N);
         }
     }
+  }
+  // The map supplies the pole centers. Around Lobby 7, the photographic
+  // reference shows dark, downward-facing bells on braced arms.
+  const along = (x - 5008) * .41 - (y + 6873) * .91;
+  const across = (x - 5008) * .91 + (y + 6873) * .41;
+  if (avenue && along > -404 && along < 524 && Math.abs(across) < 61) {
+    const iron = new T.Color(0x222b2b);
+    lathe([[0, 0, .62],[0,.86,.57],[0,1,.4],[0,4.21,.32],[0,4.32,.23],[0,24.7,.178],
+      [0,24.8,.29],[0,25.15,.15],[0,25.45,.04]],iron);
+    if (close) for(const h of [1.3,4.1,15.9,21.4,23.02,24.57])
+      lathe([[0,h,.33],[0,h+.16,.34],[0,h+.29,.245]],iron);
+    lathe([[0,22.35,.13],[3.7,22.35,.13],[4.33,22.1,.15],[4.5,21.71,.17]],iron);
+    lathe([[0,24.17,.13],[3.73,22.35,.135]],iron);
+    lathe([[4.5,19.66,1.23],[4.5,19.84,1.26],[4.5,20.02,.93],[4.5,20.85,.78],
+      [4.5,21.39,.41],[4.5,21.6,.2],[4.5,21.77,.21]],iron);
+    lathe([[4.5,19.37,.07],[4.5,19.51,.63],[4.5,19.66,1.06]],lens);
+    return new T.Vector3(x+u*4.5,19.26,-y-v*4.5);
   }
   // A gently rising cantilever with an oval LED head. Positions are measured,
   // fixture type, orientation and dimensions are representative.
@@ -269,7 +286,7 @@ function streetLight(batch, x, y, segments, close) {
   return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
-export function drawGround(group, streets, water, x, y, mats, ownLamp = () => false) {
+export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false, ownLamp = () => false) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -281,16 +298,16 @@ export function drawGround(group, streets, water, x, y, mats, ownLamp = () => fa
 
   // A slightly lower continuous plane closes small gaps between different
   // survey dates. The raised land mask is cut around roads, ponds and rivers.
-  const a = 925;
+  const a = 925, floor = river ? -4.65 : -0.27;
   grass.quad(
-    [x - a, y - a, -0.27],
-    [x + a, y - a, -0.27],
-    [x + a, y + a, -0.27],
-    [x - a, y + a, -0.27],
+    [x - a, y - a, floor],
+    [x + a, y - a, floor],
+    [x + a, y + a, floor],
+    [x - a, y + a, floor],
     white,
   );
   surface(streets.lawns, grass, 0.31);
-  surface(water, solid, -0.13, new T.Color(0x517f93));
+  surface(water, solid, river ? -4.5 : -0.13, new T.Color(0x517f93));
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
@@ -318,12 +335,14 @@ export function drawGround(group, streets, water, x, y, mats, ownLamp = () => fa
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
-    if (d2 < radius * radius && !ownLamp(p * 0.1, q * 0.1))
-      heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220));
+    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1) && !ownLamp(p * 0.1, q * 0.1))
+      heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue));
   }
+  const fittings = study?.build(group, {grass, road, walk, solid});
   grass.mount(group, "Ground and verges");
   road.mount(group, "Roads, parking and driveways");
   walk.mount(group, "Sidewalks and footpaths");
   solid.mount(group, "Curbs, paint and water");
   hardware.mount(group, "Street lights", true);
+  return fittings;
 }

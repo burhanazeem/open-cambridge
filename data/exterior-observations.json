@@ -1,0 +1,91 @@
+{
+  "snapshot": "cambridge-2026-12-23",
+  "records": [
+    {
+      "row": 945,
+      "building": "357-1",
+      "parcel": "F_759132_2961392",
+      "address": "0 Harvard Sq",
+      "feature": "Shallow arches cross in the copper roof above brick and limestone piers.",
+      "name": "Harvard Square Kiosk",
+      "reviewed": "2026-12-23",
+      "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/l121_kiosk_final_report_113017.pdf"
+    },
+    {
+      "row": 6363,
+      "building": "424-2",
+      "parcel": "F_759602_2960664",
+      "address": "44 Bow St",
+      "feature": "An ibis crowns the round corner tower above its red tile dome.",
+      "name": "Harvard Lampoon Building",
+      "reviewed": "2026-12-23",
+      "source": "https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/awards_slides.pdf#page=181"
+    },
+    {
+      "row": 6490,
+      "building": "408-5",
+      "parcel": "F_760421_2960673",
+      "feature": "Large stained glass windows break up the gray fieldstone and granite walls.",
+      "name": "Old Cambridge Baptist Church",
+      "reviewed": "2026-12-23",
+      "source": "https://www.ballettheatre.org/cambridge-studios/"
+    },
+    {
+      "row": 7349,
+      "building": "355-8",
+      "parcel": "F_758395_2961343",
+      "feature": "Brick walls at both ends contrast with the wooden clapboards along the sides.",
+      "name": "Brattle Hall",
+      "reviewed": "2026-12-23",
+      "source": "https://npgallery.nps.gov/GetAsset/e3d5c9eb-fe40-4659-b78c-ee3c7e0672b3"
+    },
+    {
+      "row": 8507,
+      "building": "288-12",
+      "parcel": "F_757497_2962527",
+      "address": "101 Brattle St",
+      "feature": "Four fluted Corinthian columns support a curved front porch with a cast-iron railing above.",
+      "name": "Oliver Hastings House",
+      "reviewed": "2026-12-23",
+      "source": "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/70000681_text"
+    },
+    {
+      "row": 8639,
+      "building": "288-1",
+      "parcel": "F_757123_2962624",
+      "feature": "The yellow front has white pilasters, green shutters and a central white door. The proportions are approximate.",
+      "name": "Longfellow House",
+      "reviewed": "2026-12-23",
+      "source": "https://www.nps.gov/long/planyourvisit/park-brochure.htm"
+    },
+    {
+      "row": 8798,
+      "building": "264-46",
+      "parcel": "F_755000_2962842",
+      "feature": "The rooftop railing alternates solid panels with groups of turned balusters aligned over the windows.",
+      "name": "Hooper-Lee-Nichols House",
+      "reviewed": "2026-12-23",
+      "source": "https://historycambridge.org/wp-content/uploads/2017/03/chronicle-summer-2006.pdf#page=9"
+    },
+    {
+      "row": 15492,
+      "building": "674-1",
+      "parcel": "F_767874_2957253",
+      "completed": 2020,
+      "feature": "The 17-story building has a terracotta-colored exterior and a transparent ground floor.",
+      "name": "314 Main Street",
+      "reviewed": "2026-12-23",
+      "source": "https://capitalprojects.mit.edu/projects/314-main-street-kendall-square"
+    },
+    {
+      "row": 17471,
+      "building": "620-10",
+      "parcel": "F_768934_2957450",
+      "completed": 2022,
+      "feature": "MIT dates completion of the residential tower to 2022. The linked city model predates completion.",
+      "name": "165 Main Street",
+      "reviewed": "2026-12-23",
+      "source": "https://capitalprojects.mit.edu/projects/165-main-street-kendall-square"
+    }
+  ]
+}

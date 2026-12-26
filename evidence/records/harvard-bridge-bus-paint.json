@@ -1,0 +1,11 @@
+{
+  "place": "Harvard Bridge northbound approach to Memorial Drive, Cambridge",
+  "period": "City of Cambridge 2026 aerial imagery",
+  "claim": "Two white bus lane legends and a series of white right-turn arrows sit on gray pavement on the east side of the double yellow center line.",
+  "source": "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=766190,2954800,766625,2955480&bboxSR=2249&imageSR=2249&size=800,1250&format=jpg&f=image",
+  "credit": "City of Cambridge GIS, Cambridge 2026 aerial service",
+  "source_date": "2026",
+  "locator": "North-up image. Follow the lane between the queue and the bicycle buffer from the Memorial Drive crosswalk toward Boston. The two text groups lie near pixels (352,500) and (492,882) of the 800 by 1250 export.",
+  "checked": "2026-12-25",
+  "limits": "The image covers only the Cambridge approach. The acquisition day, individual marking dimensions and subsequent changes are unknown."
+}

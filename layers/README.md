@@ -3,8 +3,20 @@
 Start with a place and a date. A resident looking at Harvard Square should be able to hide a train, a proposed bus route, or the evening light and still inspect the same dated map. The [layer catalog](catalog.json) records what each part depends on. It is an index for contributors. The Central Square overlay uses a local snapshot. It works without contacting a live transit service.
 
 - **Published** entries point to current files. The [source register](../data/source-dates.csv) and [model dates](../data/building-dates.csv) describe their evidence. Dates vary within the 2026 map.
-- **Probe** means an offline experiment. The MBTA reader below keeps a separate station and stop graph.
-- **Planned** entries are design notes. Surveyed tracks and tunnels, terrain, timetables, live positions and vehicle playback are future work.
+- **Probe** marks an experimental layer. Most use pinned files. The live vehicle view requests current positions while it is on.
+- **Planned** entries are design notes. They include surveyed tracks and tunnels, terrain, timetables and vehicle playback.
+
+## Where to make a change
+
+| Change | Edit or check here | What it affects |
+| --- | --- | --- |
+| Municipal geometry, intersections or dates | [Source register](../data/source-dates.csv), [footprints](../buildings.md), [parcel matches](../data/building-parcel-overlaps.csv) and [City models](../walk/MESHES.md) | A dated snapshot. Keep all intersections, including small ones. |
+| Independent evidence | [Evidence records](../evidence/README.md) | A submission stays separate until someone checks the source and its match. |
+| Checked building information | [History](../data/site-history.json), [assessor notes](../data/assessment-notes.json) and [exterior descriptions](../data/exterior-observations.json) | [Building review](../verify/README.md) and the Walk cards. The [wall families](../walk/tiles/facades.json) come from the assessment import. |
+| Artwork and lighting | [Landmark styles](../viewer/landmark-styles.json), [houses](../viewer/houses.js) and [lighting](../viewer/lighting.js) | Walk appearance. The [coverage audit](../COVERAGE.md) counts the details the renderer draws. |
+| Applications and simulations | [Review](../verify/), [Walk](../viewer/walk.js), [scenarios](../viewer/scenario.mjs), [examples](../examples/) and [historical scenes](../journey/) | Consumers of the snapshot. An app link never adds a source note. |
+
+For example, the Longfellow House description names yellow walls and green shutters. Its precise paint colors are an artist’s choice. `street_build.py` combines the two only when packaging `walk/tiles/observations.json` and `walk/sites.dat`. Edit the source files above and [rebuild Walk](../README.md#rebuild-the-snapshot). The geometry view also uses a level plane and schematic street furniture. Read the dated source fields for measurements.
 
 [Use the city in another engine](SCENES.md). The optional scene exporter links each 3D volume to its footprint and parcel overlaps. The walk, a planning study and a game can each use a different rendering of the same records.
 
@@ -79,6 +91,8 @@ The [depth record](../data/rail-depth.json) marks each vertex of a service shape
 | Central | 33 to 40 | 23 to 27 ft |
 | Kendall/MIT | 28 to 32 | 20 to 23 ft |
 
+Where the source grade is missing, depth and height stay null. Walk can bridge a gap for display when both ends are underground or both are elevated. It leaves ambiguous gaps undrawn.
+
 A tunnel between stations need not follow a straight line in depth. Use a published profile or survey to replace the interpolation. Keep its datum and date.
 
 ### Shapes, history and sources
@@ -117,9 +131,11 @@ node --test viewer/bus.test.mjs viewer/walk-buses.test.mjs
 
 ## A car-free Harvard Square
 
-**Car-free Harvard Square** on the [parcel map](../baseline.html#place=harvard&square=car-free&air=0) switches between today and a hypothetical closure. Yellow is closed to cars, red streets gain traffic, blue streets lose it, and black is the southbound bus route, dashed in the tunnel. Point at a street for its figures. In the [street view](../walk.html?square=car-free#street=harvard), **Today** and **Car-free** appear near the Square.
+**Car-free Harvard Square** on the [parcel map](../baseline.html#place=harvard&square=car-free&air=0) switches between today, the [Brattle block](../baseline.html#place=harvard&square=brattle&air=0) alone, and a car-free Square. Yellow is closed to cars, red streets gain traffic, blue streets lose it, and black is the southbound bus route, dashed in the tunnel. Point at a street for its figures. In the [street view](../walk.html?square=car-free#street=harvard), **Today**, **Brattle block** and **Car-free** appear near the Square.
 
-This is a scenario to discuss, not a City plan. The `today` and `scenario` figures are model estimates for a weekday morning peak hour from the [traffic study](../examples/car-free-harvard-square/README.md), option `outline_buses_in_tunnel`, as corrected on December 25, 2026. Where the figures differ from the study's first version, use these. City counts are listed apart from the estimates in `counts`, each with its date and source. `older` marks a 1998 to 2010 count that was reduced before the model used it. Changes under 40 vehicles an hour are not drawn. The paving follows the City's roadway polygons inside the study outline. Posts, tables, trees and people are illustrations. The switch is off by default and leaves the mapped streets unchanged.
+**Brattle block** closes only the block of Brattle Street by Felipe's and makes JFK Street two-way, an option in [the City Council's January 2026 order](https://cambridgerecord.org/items/por-2026-17.html). [The state road inventory](https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventory/MapServer/0) puts eastbound Route 2A on that block, so trucks and southbound buses would need another path, such as JFK Street, and the state would have to agree. The model puts about 755 vehicles an hour in the new southbound lane, close to all one lane can take. Its figures are in `brattle` and `brattle_closed`. The drawn outline stops at the Abbot Building so the mouth of JFK Street stays open.
+
+Both are scenarios to discuss, not City plans. The `today`, `brattle` and `scenario` figures are model estimates for a weekday morning peak hour from the [traffic study](../examples/car-free-harvard-square/README.md), option `outline_buses_in_tunnel`, as corrected on December 25, 2026. Where the figures differ from the study's first version, use these. City counts are listed apart from the estimates in `counts`, each with its date and source. `older` marks a 1998 to 2010 count that was reduced before the model used it. Changes under 40 vehicles an hour are not drawn. The paving follows the City's roadway polygons inside the study outline. Posts, tables, trees and people are illustrations. The switch is off by default and leaves the mapped streets unchanged.
 
 To try another outline, replace `area`, `paving`, `openings` and the modeled `streets` in [the scenario file](../data/car-free-harvard-square.json), then run `node --test viewer/car-free.test.mjs`.
 

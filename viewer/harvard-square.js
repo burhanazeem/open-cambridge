@@ -539,7 +539,7 @@ function pavilion(group, k) {
   lathe(group, x, y, [[5.2, 11], [5.2, 12.2], [4.9, 12.7], [3.7, 14.2], [1.9, 15.3], [0.5, 15.8], [0.35, 17], [0.12, 17.4], [0.08, 23]], 0x57594c, row, 32);
 }
 
-function furniture(group, k, idea) {
+function entrance(group, k) {
   // Station entrance: a glass shelter on posts, on the footprint in the 2019 site plan.
   const c = plan(27, -69), across = [UP[1], -UP[0]], half = [11.2, 14];
   const spot = (u, v) => plan(27 + u, -69 + v);
@@ -560,7 +560,9 @@ function furniture(group, k, idea) {
   // Stairs going down, seen from the entrance.
   for (let i = 0; i < 7; i++) box(-7 + i * 2, 0, 0.68, 1.2, 0.06, 20, i % 2 ? "#2f2f2f" : "#777570");
   for (const v of [-10.4, 10.4]) box(-2, v, 3.1, 17, 0.14, 0.14, "#b9bec0");
+}
 
+function furniture(group, k, idea) {
   patch(group, plan, [[-17, -27], [17, -27], [17, 27], [-17, 27]], 0.41, idea ? 0x9a6a58 : 0x5b5c5d);
   if (!idea) return construction(group, k, plan, planters);
   // Planting beds behind granite seat walls.
@@ -638,10 +640,15 @@ export function squareLamps(group, lights) {
 export const squareTrees = () => planters.flatMap(p => p.trees.map(q => plan(...q)));
 
 // Adds the illustrated Square and returns the rows still to be drawn from the City's shapes.
-export function addHarvardSquare(group, rows, x, y, mats, idea = false) {
+// Buildings this file draws or refinishes, so no other generator does the same work.
+export const drawnHere = b => !!squareBuilding(b) || finishes[b[4]]?.[0] === b[0] || [KIOSK, PAVILION].some(s => s.row === b[4] && s.id === b[0]);
+// "owned" picks out rows the Massachusetts Avenue layer draws. That layer also has the station
+// entrance and the elevator, so with it on they are left out here.
+export function addHarvardSquare(group, rows, x, y, mats, idea = false, owned = null) {
   if (!nearHarvard(x, y)) return rows;
   const k = kit(group, mats), done = new Set();
   for (const b of rows) {
+    if (owned?.(b)) continue;
     const spec = squareBuilding(b);
     if (spec) {
       erect(k, b, spec, rows);
@@ -651,13 +658,14 @@ export function addHarvardSquare(group, rows, x, y, mats, idea = false) {
     } else if (b[4] === KIOSK.row && b[0] === KIOSK.id) {
       kiosk(group, k);
       done.add(b);
-    } else if (b[4] === PAVILION.row && b[0] === PAVILION.id) {
+    } else if (!owned && b[4] === PAVILION.row && b[0] === PAVILION.id) {
       pavilion(group, k);
       done.add(b);
     }
   }
   if (nearHarvard(x, y, 700)) {
     const phone = globalThis.innerWidth < 650;
+    if (!owned) entrance(group, k);
     furniture(group, k, idea);
     if (!idea) parkTraffic(group, phone ? 8 : 15);
     if (rows.some(b => b[4] === 7399 && b[0] === "318-25")) lehmanHall(k, wallFront);
@@ -667,7 +675,7 @@ export function addHarvardSquare(group, rows, x, y, mats, idea = false) {
   k.flush();
   return rows.filter(b => !done.has(b)).map(b => {
     const [id, material] = finishes[b[4]] || [];
-    if (id !== b[0]) return b;
+    if (id !== b[0] || owned?.(b)) return b;
     const copy = Object.create(b);
     copy[9] = { ...b[9], material, tone: material === "brick" ? 0 : undefined };
     return copy;

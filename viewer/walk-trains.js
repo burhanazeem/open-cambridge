@@ -146,6 +146,29 @@ export function seriesAt(values, cum, d) {
   return a + (b - a) * (d - cum[k - 1]) / (cum[k] - cum[k - 1] || 1);
 }
 
+// For drawing cars and tracks only. Interpolate by distance between matching
+// subway or elevated grades. Leave other gaps undrawn and the source untouched.
+function displayProfile(source, cum) {
+  if (!source?.grade?.includes(null)) return source;
+  const grade = source.grade.slice();
+  const depth = source.depth_ft?.slice(), height = source.height_ft?.slice();
+  for (let k = 0; k < grade.length; k++) {
+    if (grade[k] != null) continue;
+    const left = k - 1;
+    while (k < grade.length && grade[k] == null) k++;
+    if (left < 0 || k === grade.length || grade[left] !== grade[k]) continue;
+    const values = grade[k] === 7 ? depth : grade[k] === 4 ? height : null;
+    if (values?.[left] == null || values[k] == null) continue;
+    const span = cum[k] - cum[left];
+    if (!(span > 0)) continue;
+    for (let j = left + 1; j < k; j++) {
+      grade[j] = grade[k];
+      values[j] = values[left] + (values[k] - values[left]) * (cum[j] - cum[left]) / span;
+    }
+  }
+  return { grade, depth_ft: depth, height_ft: height };
+}
+
 export async function walkTrains(scene, water) {
   const [response, depthResponse, fleetResponse] = await Promise.all([fetch("data/service-shapes.json"),
     fetch("data/rail-depth.json").catch(() => null), fetch("data/train-fleet.json").catch(() => null)]);
@@ -154,19 +177,22 @@ export async function walkTrains(scene, water) {
   const depthData = depthResponse?.ok ? await depthResponse.json() : null;
   const fleet = fleetResponse?.ok ? await fleetResponse.json() : null;
   const byId = new Map((depthData?.shapes || []).map(s => [s.id, s]));
-  const shapes = data.shapes.map(s => ({ route: s.route, direction: s.direction, line: s.line, cum: measure(s.line),
-    depth: byId.get(s.id) }));
+  const shapes = data.shapes.map(s => {
+    const cum = measure(s.line);
+    return { route: s.route, direction: s.direction, line: s.line, cum, depth: displayProfile(byId.get(s.id), cum) };
+  });
   // Underground stretches: MassGIS grade 7 where known; otherwise Red Line away from mapped water.
   const under = data.shapes.map((s, i) => {
     const known = shapes[i].depth?.grade;
-    if (known) return known.map(g => g === 7);
+    if (known) return known.map(g => g == null ? null : g === 7);
     return s.line.map(([e, n]) => s.route === "Red" && !inWater(e, n, water));
   });
   const undergroundAt = (i, d) => {
     const { cum } = shapes[i];
     let k = cum.findIndex(c => c >= d);
     if (k < 0) k = cum.length - 1;
-    return under[i][k] || under[i][Math.max(0, k - 1)];
+    const a = under[i][Math.max(0, k - 1)], b = under[i][k];
+    return a == null || b == null ? null : a || b;
   };
   const heightAt = (i, d) => {
     const h = shapes[i].depth?.height_ft;
@@ -242,7 +268,7 @@ export async function walkTrains(scene, water) {
     const h = shapes[i].depth?.height_ft;
     let sincePost = 0;
     for (let k = 1; k < s.line.length; k++) {
-      if (under[i][k] || under[i][k - 1]) continue;
+      if (under[i][k] !== false || under[i][k - 1] !== false) continue;
       const [a, b] = s.line[k - 1], [c, d] = s.line[k], len = Math.hypot(c - a, d - b) || 1;
       const lift = h ? ((h[k - 1] || 0) + (h[k] || 0)) / 2 : 0;
       if (lift > 1) {
@@ -314,9 +340,11 @@ export async function walkTrains(scene, water) {
       drawn.set(vehicle.id, shown);
       const cars = carsAt(shape.line, shape.cum, shown.d, spec), final = spec.cars + (spec.lead ? 1 : 0) - 1;
       cars.forEach((car, i) => {
+        const underground = undergroundAt(match.index, car.mid);
+        if (underground == null) return;
         const variant = car.lead ? "loco" : final === 0 ? "single" : i === 0 ? "head" : i === final ? "tail" : "car";
         const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
-        if (undergroundAt(match.index, car.mid)) {
+        if (underground) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
           place(stems, ghostCount++, car.center, yawFor(car.heading), -z / 2 + 0.5, [0.7, z, 0.7]);
@@ -335,6 +363,8 @@ export async function walkTrains(scene, water) {
     for (const k of kinds.values()) {
       k.solid.count = k.n;
       k.ghost.count = k.g;
+      // Three.js caches the raycast bounds, but each update can move or replace every car.
+      k.solid.boundingSphere = k.ghost.boundingSphere = null;
       k.solid.instanceMatrix.needsUpdate = k.ghost.instanceMatrix.needsUpdate = true;
     }
     stems.count = ghostCount;

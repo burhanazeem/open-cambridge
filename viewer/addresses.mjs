@@ -14,6 +14,7 @@ export const norm = (s) =>
     .replace(/massachusetts\b/g, "mass")
     .replace(/[^a-z0-9]/g, "");
 const NONE = 9;
+const compareLabels = new Intl.Collator("en", { numeric: true }).compare;
 // "25-1/2", "25 1/2" and "25.5" are the same door. Keep a half distinct from a range ending in 12.
 const suffixKey = (s) => s.toLowerCase().replace(/1\/2|\.5/g, "half").replace(/[^a-z0-9]/g, "");
 
@@ -34,14 +35,15 @@ function streetKeys(street) {
   });
 }
 
-function entry(label, lot, building, parcel, point = null) {
+function entry(keysByStreet, label, lot, building, parcel, point = null) {
   const { number, suffix, street } = splitAddress(label);
   const end = parcel && number !== null && /^[a-z]?-(\d+)[a-z]?$/i.exec(suffix);
+  if (!keysByStreet.has(street)) keysByStreet.set(street, streetKeys(street));
   return {
     label, lot, building, parcel, point, number,
     text: norm(label),
     suffix: suffixKey(suffix),
-    streets: streetKeys(street),
+    streets: keysByStreet.get(street),
     // Only the parcel list writes ranges. In the address list 50-4 means door 4 at number 50.
     end: end && Number(end[1]) > number ? Number(end[1]) : null,
   };
@@ -79,7 +81,7 @@ export function addressesByLot(addresses) {
   const street = (label) => splitAddress(label).street;
   for (const [loc, labels] of lots)
     lots.set(loc, [...labels].sort((a, b) =>
-      street(a).localeCompare(street(b)) || a.localeCompare(b, "en", { numeric: true })));
+      street(a).localeCompare(street(b)) || compareLabels(a, b)));
   return lots;
 }
 
@@ -105,11 +107,11 @@ export function placeAddressTip() {
 
 // Suggest real street names for a misspelled one, best first. A street that exists, or
 // the start of one, needs no correction even if the house number is missing from it.
-function streetSpeller(entries) {
+function streetSpeller(keysByStreet) {
   const names = new Map();
-  for (const e of entries) {
-    const { street } = splitAddress(e.label);
-    if (street && !names.has(norm(street))) names.set(norm(street), { street, keys: e.streets });
+  for (const [street, keys] of keysByStreet) {
+    const key = norm(street);
+    if (street && !names.has(key)) names.set(key, { street, keys });
   }
   const streets = [...names.values()];
   const short = { street: "st", avenue: "ave", road: "rd" };
@@ -146,14 +148,16 @@ const sameDigits = (a, b) => String(a).replace(/(.)\1+/g, "$1") === String(b).re
 // parcels: [address, map-lot, loc_id, ...]. addresses: [address, loc_id, building_id], or
 // [address, "", building_id, x, y] for a door without a lot. Those results have a point and no lot.
 export function createSearch(parcels, addresses = []) {
+  // Share keys only for identical spellings. A partial "Massachu" must still distinguish Mass Ave.
+  const keysByStreet = new Map();
   const byLoc = new Map(parcels.map((p, i) => [p[2], i]));
-  const entries = parcels.map((p, i) => entry(p[0], i, null, true));
+  const entries = parcels.map((p, i) => entry(keysByStreet, p[0], i, null, true));
   for (const [label, loc, building, x, y] of addresses)
-    if (!loc) entries.push(entry(label, null, building || null, false, [x, y]));
-    else if (byLoc.has(loc)) entries.push(entry(label, byLoc.get(loc), building || null, false));
+    if (!loc) entries.push(entry(keysByStreet, label, null, building || null, false, [x, y]));
+    else if (byLoc.has(loc)) entries.push(entry(keysByStreet, label, byLoc.get(loc), building || null, false));
   const lots = parcels.map((p) => [p[1].toLowerCase(), norm(p[1]), norm(p[2])]);
 
-  const spell = streetSpeller(entries);
+  const spell = streetSpeller(keysByStreet);
 
   function find(text, limit) {
     const typed = text.split(",")[0].trim();
@@ -185,7 +189,7 @@ export function createSearch(parcels, addresses = []) {
         Boolean(a.e.point) - Boolean(b.e.point) ||
         // Prefer the City's own door number when it is asked for, and the parcel label otherwise.
         (number !== null && q.key ? a.e.parcel - b.e.parcel : b.e.parcel - a.e.parcel) ||
-        a.e.label.localeCompare(b.e.label, "en", { numeric: true }))
+        compareLabels(a.e.label, b.e.label))
       .filter(({ e }) => e.point || (!seen.has(e.lot) && seen.add(e.lot)))
       .slice(0, limit)
       .map(({ e, r }) => ({ hit: { lot: e.lot, label: e.label, building: e.building, point: e.point }, r }));

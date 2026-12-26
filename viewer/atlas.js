@@ -1,4 +1,5 @@
-import earcut from "earcut";
+// Preserve the shipped atlas triangulation independently of the Walk mesh builder.
+import earcut from "earcut-atlas";
 import { addressesByLot, addressList, createSearch, placeAddressTip } from "./addresses.mjs";
 import { atlasColor, names, specHeight, squareBuilding } from "./harvard-square-data.mjs";
 import square from "../walk/harvard-square.json";

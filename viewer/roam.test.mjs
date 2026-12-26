@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { alongPath, bearing, createWalls, look, rejoin } from "./roam.mjs";
+import { alongPath, bearing, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
 import { placeFor, promenade } from "./places.mjs";
 
 const close = (a, b) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) < 1e-6, a + " ≠ " + b));
@@ -80,4 +80,17 @@ test("forward and reverse stay consistent through Central Square's first bend", 
     assert.equal(alongPath(path, d, bearing(keys("s"), yaw)), -1);
     assert.equal(alongPath(path, d, bearing(keys("w"), yaw + Math.PI)), -1);
   }
+});
+
+test("pausing discards held movement until a fresh key press", () => {
+  const held = new Set();
+  for (const key of ["w", "ArrowRight", "a", "ArrowDown"]) {
+    assert.equal(pressMovement(held, key, false), true);
+    assert.ok(held.has(key));
+    held.clear();
+    assert.equal(pressMovement(held, key, true), true);
+    assert.equal(held.size, 0);
+  }
+  assert.equal(pressMovement(held, "b", false), false);
+  assert.equal(held.size, 0);
 });

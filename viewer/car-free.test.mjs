@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { change, streetCard, streetStyle, viewName } from "./car-free.js";
+import { change, streetCard, streetStyle, version, viewName } from "./car-free.js";
 import { furnish, inside } from "./walk-car-free.js";
 
 const data = JSON.parse(await readFile(new URL("../data/car-free-harvard-square.json", import.meta.url)));
@@ -32,6 +32,27 @@ test("every count has a date, a City source and a label that sets it apart from 
   const s = { name: "Test", toward: ["north", null], today: [140, null], scenario: [265, null],
     counts: [{ when: "1998", vehicles: 174, toward: "northbound", older: true }] };
   assert.match(streetCard(s, "today").lines.at(-1), /^Older City count, 1998: 174 northbound, reduced/);
+});
+
+test("the Brattle version closes one block and makes JFK Street two-way", () => {
+  assert.equal(viewName("brattle"), "brattle");
+  const shut = data.streets.filter(s => s.brattle_closed);
+  assert.ok(shut.length && shut.every(s => s.name === "Brattle Street"));
+  for (const s of shut) {
+    assert.ok(s.brattle.every(n => !n));
+    assert.match(streetCard(s, "brattle").lines[0], /^Closed to cars/);
+  }
+  const jfk = data.streets.find(s => s.name === "John F. Kennedy Street" && s.brattle[1] === 755);
+  assert.ok(jfk.line.length > 3 && jfk.today[1] === 0);
+  assert.ok(streetCard(jfk, "brattle").lines.includes("Southbound: about 0 → 755 vehicles an hour"));
+  assert.equal(streetCard(jfk, "today").lines.filter(l => /bound: about/.test(l)).length, 1, "today lists only the direction cars use");
+  const block = version(data, "brattle"), edges = block.paving.flatMap(p => p.flatMap(r => r.flatMap((_, i) => i % 2 ? [] :
+    [[r[i], r[i + 1], r[(i + 2) % r.length], r[(i + 3) % r.length]].map(v => v / 10)])));
+  assert.ok(inside(edges, -2124, -1686), "the block is paved");
+  for (const [x, y] of jfk.line) assert.ok(!inside(edges, x, y), "JFK Street stays open");
+  const { items, posts } = furnish(block);
+  assert.ok(items.length > 3 && posts.length > 5);
+  assert.equal(version(data, "today"), null);
 });
 
 test("the card labels estimates and says when a street is closed", () => {

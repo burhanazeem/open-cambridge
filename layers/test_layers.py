@@ -18,6 +18,20 @@ class CatalogTests(unittest.TestCase):
                 c["layers"]["lots"]["depends"] = [dep]
                 check.validate(c)
 
+    def test_observations_cannot_come_from_apps_or_scenarios(self):
+        for dep in ("walk", "scenario", "building-review"):
+            with self.subTest(dep=dep), self.assertRaises(ValueError):
+                c = check.load()
+                c["layers"]["counts"]["depends"] = [dep]
+                check.validate(c)
+
+    def test_generated_scenes_and_apps_are_not_source_layers(self):
+        for key in ("scene-export", "building-review", "walk"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                c = check.load()
+                c["layers"][key]["kind"] = "observation"
+                check.validate(c)
+
     def test_cycle_and_broken_references(self):
         for field, value in [("depends", ["footprints"]), ("files", ["../outside"]),
                              ("sources", ["unknown"]), ("files", [])]:

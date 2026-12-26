@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>River at Pleasant · Open Cambridge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173e43;background:#fcfbf3;font:16px/1.47 system-ui,sans-serif}
+main{width:min(1420px,94%);margin:auto}a{color:#00645f;text-underline-offset:3px}a:hover{color:#a24224}
+header,nav,.row,.source,.key{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center}
+header,.row{justify-content:space-between}header{padding:18px 0 13px;border-bottom:1px solid #9faea5;font-size:14px}
+.brand,.micro{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.brand{text-decoration:none}.micro{color:#944120}
+h1,h2{font:normal 49px/1.05 Georgia,serif;letter-spacing:-.03em;margin:0}h1{margin:19px 0 6px}h2{font-size:27px;margin:5px 0 9px}
+p{margin:0 0 9px}.sub{color:#516263;font-size:15px}button,summary{font:600 14px system-ui;color:#204b4c;cursor:pointer}
+button{padding:9px 13px;border:1px solid #a1b4ab;background:#fffef8;border-radius:5px}button:hover{background:#e5efe8}
+button[aria-pressed=true]{background:#184c4c;color:#fffef1;border-color:#184c4c}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #bd6418;outline-offset:3px}
+.tools{padding:8px 0 11px}.tools nav,nav.controls{gap:6px}label{display:inline-flex;gap:5px;align-items:center;font-size:14px}
+input{accent-color:#135956;width:16px;height:16px}
+.map{position:relative;border:1px solid #8c9f94;background:#e6e8d6;overflow:hidden}
+#plan{width:100%;display:block;aspect-ratio:2.5;background:#e6e8d6;touch-action:pan-y}
+#plan [data-ref]{cursor:pointer}#plan [data-ref]:hover,#plan .picked{stroke:#df7117!important;stroke-width:1.05!important}
+#plan .mark,#design{cursor:pointer}#plan g.picked{filter:drop-shadow(0 0 1px #e35a0d)}#plan .mark:hover text{text-decoration:underline}
+#plan text{font-family:system-ui,sans-serif}#plan .inactive{display:none}
+#compass,.scale{position:absolute;pointer-events:none;color:#19363c;line-height:1.2}
+#compass{right:11px;top:11px;background:#fffcf1d9;border-radius:50%}.scale{left:12px;bottom:10px;background:#fffcf1ee;padding:6px 10px;font-size:12px}
+#bar{border:solid #19363c;border-width:0 1.5px 2.5px;height:5px}
+.tag{position:absolute;top:11px;left:12px;background:#16444c;color:white;padding:5px 10px;font-size:12px}
+.key{font-size:13px;gap:7px 18px;padding:10px 0}.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:12px;height:12px;display:inline-block;background:var(--c);border:1px solid #3c5454;border-radius:2px}
+.key i.dot{border-radius:50%}.source{display:grid;grid-template-columns:1.25fr 1fr;gap:18px 35px;border-top:1px solid #9faea5;padding:16px 0;align-items:start}
+#status{min-height:126px}#status p,.source p{font-size:15px}.source nav,footer,details{font-size:14px}
+details{padding:14px 0;border-top:1px solid #bdc3b9}summary{margin:0 0 6px}
+footer{padding:15px 0 30px;color:#4b6462;border-top:1px solid #9faea5}
+[hidden]{display:none!important}
+@media(max-width:760px){.source{grid-template-columns:1fr;gap:15px}main{width:93%}h1{font-size:37px}.row{gap:7px}
+#plan{aspect-ratio:1.18}#plan.overview{aspect-ratio:1.77}header{font-size:13px;gap:6px}button{font-size:13px;padding:8px}nav{gap:6px 13px}
+.key{font-size:12px;gap:6px 10px}.sub{font-size:14px}.tag{font-size:10px;top:6px;left:6px}#compass{top:4px;right:4px}.scale{bottom:5px;left:5px}
+#status{min-height:0}.tools label{font-size:13px}}
+</style>
+</head>
+<body><main>
+<header><a class="brand" href="https://github.com/burhanazeem/open-cambridge">Open Cambridge / Street study</a>
+<nav><a href="../../walk.html?light=day#place=river">Walk in 3D ↗</a><a href="https://github.com/burhanazeem/open-cambridge/issues/82">Citywide sources ↗</a></nav></header>
+<div class="row"><div><h1>River at Pleasant</h1>
+<p class="sub">Kinnaird to William · Cambridgeport, Massachusetts</p></div>
+<nav class="controls" aria-label="Street evidence">
+<button data-mode="gis" aria-pressed="true">City GIS</button><button data-mode="design" aria-pressed="false">2022 marking plan</button>
+</nav></div>
+<div class="row tools"><nav id="views" aria-label="Focus on a crossing"></nav>
+<nav aria-label="Visible features"><label><input type="checkbox" id="objects" checked>Street fixtures</label><label><input type="checkbox" id="canopy" checked>Trees</label><label><input type="checkbox" id="labels" checked>Sign index</label></nav></div>
+<div class="map">
+<svg id="plan" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Plan view of River Street with the line toward Central Square running right. Select a feature to see its record.">
+<defs>
+ <pattern fill="none" id="brick" width="2.7" height="1.45" patternUnits="userSpaceOnUse"><rect width="2.7" height="1.45" fill="#d69d80"/><path d="M0 0H2.7M0 .725H2.7M.3 0V.725M1.65 .725V1.45" stroke="#9d604c" stroke-width=".102"/></pattern>
+ <pattern fill="none" id="concrete" width="5.4" height="5.4" patternUnits="userSpaceOnUse"><rect width="5.4" height="5.4" fill="#e5deca"/><path fill="none" d="M0 5.4V0H5.4" stroke="#bcb29d" stroke-width=".23"/></pattern>
+ <pattern fill="none" id="roof" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><rect width="5" height="5" fill="#d7d2c0"/><path d="M0 0V5" stroke="#c4beab" stroke-width=".65"/></pattern>
+ <pattern fill="none" id="steps" width="3" height="1" patternUnits="userSpaceOnUse"><rect width="3" height="1" fill="#e4dace"/><path d="M0 0H3" stroke="#907865" stroke-width=".34"/></pattern>
+ <pattern fill="none" id="grate" width=".6" height=".6" patternUnits="userSpaceOnUse"><rect width=".6" height=".6" fill="#233c44"/><path d="M0 0V.6" stroke="#d2d7bf" stroke-width=".25"/></pattern>
+</defs>
+<g id="base" fill-rule="evenodd"></g><g id="gis"></g><g id="design"></g>
+<g id="points"></g><g id="trees"></g><g id="streetnames" pointer-events="none"></g><g id="blades"></g>
+</svg>
+<div id="stamp" class="tag"></div>
+<svg viewBox="0 0 44 54" width="42" height="52" id="compass" aria-label="North is toward the upper right"><g transform="rotate(24.67 22 27)"><text x="22" y="12" font-family="system-ui" font-size="11" font-weight="700" text-anchor="middle">N</text><path d="M22 15L15 43L22 37L29 43Z" fill="#183c45"/><path d="M22 19V36L27 40Z" fill="#fcfbf3"/></g></svg>
+<div class="scale"><span id="feet"></span><div id="bar"></div></div>
+</div>
+<div class="key" id="legend"></div>
+<div class="source"><div id="status" aria-live="polite"></div><div><div class="micro">Utility records / Same block</div>
+<h2>Below the street</h2>
+<p><a href="../../walk.html?light=day#place=river~underground">Transparent street</a> · <a href="../../walk.html?light=day#place=river~below">Walk below grade</a> · <a href="../../walk.html?light=day#place=river~block">Full block</a></p>
+<p>Choose a utility in 3D to open its drawing. The model combines earlier electrical records, planned lines and revised drainage work. Depths include schematic estimates. Installation and clearance are unverified.</p>
+<nav id="utility"></nav></div></div>
+<details><summary>Check the underground drawings</summary>
+<p>The 11 layers show 136 runs and 119 structures or fittings. Electrical and gas test pits give estimates only at their sample points. Fiber, cable TV and fire alarm routes come from earlier records. Irrigation controls follow planned sleeves by inference. The proposed Tubman gas route is separate from earlier gas mains. Unknown depths use drawing heights so the systems can be compared. The sanitary sewer gap is unresolved. The June 2024 drain revision differs from the 2022 design in several places.</p>
+<nav id="undergroundSheets"></nav>
+<p><a href="sources.html">Citywide guide and 40 GIS downloads</a></p>
+<p>Use the arrows above GeoIndex to compare storm and sanitary records. Check the status of overlapping water lines. For illustration only.</p>
+</details>
+<details><summary>What the 3D walk shows</summary>
+<p>Start with <a href="../../walk.html?light=day#place=river~kinnaird">Kinnaird</a> and press Walk to follow the north sidewalk. Jump to <a href="../../walk.html?light=day#place=river~cottage">Cottage</a>, <a href="../../walk.html?light=day#place=river">Pleasant</a> or <a href="../../walk.html?light=day#place=river~william">William</a>. The gold button compares the street design with the GIS base.</p>
+<p>The 3D study interprets the 2022 plan, including the ramps and curb extensions. The sign artwork, mounting heights, lights, trees and textures are illustrative. Three lamp bases shift toward the curb to clear the cycle track. The historic and utility links below provide additional evidence.</p>
+</details>
+<details><summary>How to read the two views</summary>
+<p>City GIS uses dated Open Cambridge and City of Cambridge files. Select a shape to see its source and one-based row. The source dates vary. Tree crowns, shadows, textures, fixture symbols and some line widths are illustrative. Sign labels identify cross streets from the design schedule, independent of post locations.</p>
+<p>The marking study replaces GIS paint with selected details from TR-1.05 over the same GIS background. Alignment uses baseline L9. Lane widths, offsets and crossings were read approximately from the sheet. An overhang or gap can indicate different dates or drawing uncertainty. No field or as-built check has been made.</p>
+<nav id="sheets"></nav></details>
+<details><summary>Historical evidence and source terms</summary>
+<p>GeoIndex links two earlier maps, an early set of three drawings and a later drainage revision. Use these to compare eras. The River survey uses the Cambridge vertical datum. The City terrain files use NAVD88. Confirm datum and depth conventions before combining any elevations.</p>
+<nav id="past"></nav></details>
+<footer>Study in progress · Sources checked December 25, 2026. Map geometry from City of Cambridge GIS under <a href="https://opendatacommons.org/licenses/pddl/1.0/">PDDL 1.0</a>. Separate terms apply to drawings and linked maps. For visual comparison only.</footer>
+</main>
+<script src="block.js"></script>
+<script src="plan.js"></script>
+</body></html>

@@ -121,7 +121,7 @@ async function start(){
   rows=data.rows.map(vals=>{
     const r=Object.fromEntries(data.columns.map((c,i)=>[c,vals[i]]));
     r.notes=data.notes?.[r.row]||[];
-    r.terms=[...new Set([r.street,r.parcel,r.building,r.map_lot,r.address,
+    r.terms=[...new Set([r.street,r.parcel,r.building,r.map_lot,r.address,r.wall,
       ...(city[r.parcel]||[]),...r.notes.map(e=>e.description)].filter(Boolean).flatMap(value=>[value.toLowerCase(),fold(value)]))];
     return r;
   });

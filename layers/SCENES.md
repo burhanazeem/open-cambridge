@@ -31,7 +31,9 @@ await city.update(here, 125, ahead);
 // Update the window as the camera moves. On teardown call city.clear().
 ```
 
-A single GLB is centered locally. For multiple files add each tile's `offset_m` once. The adapter already does this. Cells are spaced 256 m apart. Each whole building belongs to the cell containing its footprint centroid. This leaves overhangs and avoids duplicate hits. Load using `bounds_m` in the index, which includes mesh overhangs. A standalone cell can have buildings projecting past its edges or missing neighbors. Parcel and street surfaces are clipped to the cell. Merge parcel fragments by their global ID.
+A single GLB is centered locally. For multiple files add each tile's `offset_m` once. The adapter already does this. Cells are spaced 256 m apart. Each whole building belongs to the cell containing its footprint centroid. This leaves overhangs and avoids duplicate hits. A standalone cell can have buildings projecting past its edges or missing neighbors. Parcel and street surfaces are clipped to the cell. Merge parcel fragments by their global ID.
+
+Use `bounds_m` in the index to find candidate tiles. The horizontal bounds cover the GLB meshes and any JSON outlines without a solid, including those that cross a cell edge. The vertical bounds describe the GLB alone. For a footprint query, read the candidates’ JSON files and test the point against `parts` in tile-local coordinates. A tile can match the search even when its GLB has nothing at that point.
 
 ## Rendering and editing
 
@@ -70,6 +72,6 @@ node --test viewer/scene.test.mjs
 node viewer/check-city.mjs /tmp/cambridge
 ```
 
-The tests cast a ray at a real parcel, cross a seam, simulate a failed load, and check resource release. The full check verifies the input and output hashes, footprint rows, ring counts and parcel coverage. It then moves a camera window 6.2 km east in 50 m steps. On this release it loads 49 distinct tiles with at most nine mounted at once. This tests loading and identity. It does not measure frame rate or model a safe flight path.
+The tests cast a ray at a real parcel, query the sample’s two footprints without solids, cross a seam, simulate a failed load, and check resource release. The full check verifies the input and output hashes, footprint rows, heights, ring counts, parcel links and overlap shares. It checks that the indexed bounds include every GLB mesh and every outline without a solid. It then moves a camera window 6.2 km east in 50 m steps. On this release it loads 51 distinct tiles with at most nine mounted at once. This tests loading and identity. It does not measure frame rate or model a safe flight path.
 
 Source geometry comes from the City of Cambridge, Massachusetts. Preserve the dates and source links in the index. See [parcels](../PARCELS.md), [footprints](../buildings.md), [streets](../STREETS.md) and the [project code license](../LICENSE).

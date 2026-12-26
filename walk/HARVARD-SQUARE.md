@@ -1,6 +1,6 @@
 # Harvard Square
 
-[Open the street view](https://burhanazeem.github.io/open-cambridge/walk.html#street=harvard). The walk, the 3D atlas and the vector map share one illustrated Square. **Today** shows the plaza fenced for construction, as in fall 2026. **Car-free** shows it finished. Choose **Geometry** in the walk for the City's shapes without it.
+[Open the street view](https://burhanazeem.github.io/open-cambridge/walk.html#street=harvard). The walk, the 3D atlas and the vector map share one illustrated Square. **Today** shows the plaza fenced for construction, as in fall 2026. **Brattle block** keeps today's scene and closes one block. **Car-free** shows the plaza finished. Choose **Geometry** in the walk for the City's shapes without it.
 
 ## What is drawn
 
@@ -8,6 +8,7 @@
 - [The current scene](../viewer/harvard-square-now.js) draws the fences, barriers, temporary asphalt, stopped traffic, the bank's rooftop sign and Lehman Hall's pilasters and pediment. Vehicles are invented, and one hides when the walk reaches it.
 - [The generator](../viewer/harvard-square.js) draws those fronts, the kiosk and its sign, the round pavilion, the glass subway shelter, planters, benches, lamps and people. Shop names are left out. People are invented.
 - [The paving script](harvard_square.py) cuts the brick areas out of the mapped streets into [harvard-square.json](harvard-square.json). Run it with `--check` to compare (needs shapely).
+- With **Mass Ave street details** on, the [Avenue layer](AVENUE-NORTH.md) draws the fronts it names along Massachusetts Avenue (the Coop, College House, 1414, the Read Block, the Savings Bank and the Smith Campus Center) and the station entrance and elevator. This page's versions of those appear only with it off. The kiosk, the plaza, the Abbot Building and the rest are always drawn here.
 - Six neighboring buildings change wall material only. The two Yard halls (rows 7604 and 7623) are brick in the 2019 aerial view. The brick on row 16992 is a guess.
 
 ## References, checked December 25, 2026

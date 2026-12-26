@@ -18,21 +18,26 @@ export function carFreeData() {
   return loading;
 }
 
-export const viewName = value => (value === "car-free" ? "car-free" : "today");
+// "brattle" closes only the Brattle Street block, with JFK Street two-way. "car-free" closes the whole Square.
+export const viewName = value => (["brattle", "car-free"].includes(value) ? value : "today");
+// The outline, paving and openings of a version. Null for today's streets.
+export const version = (data, view) => (view === "car-free" ? data : view === "brattle" ? data.brattle : null);
+const flows = (street, view) => (view === "brattle" ? street.brattle : street.scenario);
+const closed = (street, view) => (view === "brattle" ? street.brattle_closed : street.closed);
 const total = flow => (flow[0] || 0) + (flow[1] || 0);
-export const change = street => total(street.scenario) - total(street.today);
+export const change = (street, view = "car-free") => total(flows(street, view)) - total(street.today);
 const number = n => n.toLocaleString("en-US");
 
 export function streetCard(street, view) {
   const lines = [];
-  if (view === "car-free" && street.closed)
+  if (view !== "today" && closed(street, view))
     lines.push("Closed to cars in this version. Today about " + number(total(street.today)) + " vehicles an hour");
   else
     street.toward.forEach((to, i) => {
-      const a = street.today[i] || 0, b = street.scenario[i] || 0;
-      if (!to || (!a && !b)) return;
+      const a = street.today[i] || 0, b = flows(street, view)[i] || 0;
+      if (!to || (!a && (view === "today" || !b))) return;
       lines.push(to[0].toUpperCase() + to.slice(1) + "bound: about " +
-        (view === "car-free" ? number(a) + " → " + number(b) : number(a)) + " vehicles an hour");
+        (view !== "today" ? number(a) + " → " + number(b) : number(a)) + " vehicles an hour");
     });
   if (!lines.length) lines.push("No car traffic in the model");
   lines.push("Model estimate, weekday morning peak");
@@ -45,9 +50,9 @@ export function streetCard(street, view) {
 
 // How one street is drawn: a color and a width in feet, or null to leave it out.
 export function streetStyle(street, view) {
-  if (view !== "car-free") return total(street.today) ? { color: "#52708a", feet: 5 + total(street.today) / 40 } : null;
-  const d = change(street);
-  if (street.closed || Math.abs(d) < MIN_CHANGE) return null;
+  if (view === "today") return total(street.today) ? { color: "#52708a", feet: 5 + total(street.today) / 40 } : null;
+  const d = change(street, view);
+  if (closed(street, view) || Math.abs(d) < MIN_CHANGE) return null;
   return { color: d > 0 ? "#c8402f" : "#2f75b5", feet: 7 + Math.abs(d) / 11 };
 }
 
@@ -61,9 +66,10 @@ export async function carFreeLayer() {
     const trace = line => line.forEach((p, i) => (i ? ctx.lineTo(...screen(p)) : ctx.moveTo(...screen(p))));
     ctx.save();
     ctx.lineJoin = ctx.lineCap = "round";
-    if (state.view === "car-free") {
+    const plan = version(data, state.view);
+    if (plan) {
       ctx.beginPath();
-      for (const poly of data.area) for (const ring of poly) {
+      for (const poly of plan.area) for (const ring of poly) {
         trace(ring);
         ctx.closePath();
       }
@@ -106,7 +112,7 @@ export async function carFreeLayer() {
         ctx.stroke();
       }
     for (const [street] of pen)
-      if (state.view === "car-free" || total(street.today)) shown.push([street, street.line.map(screen)]);
+      if (plan || total(street.today)) shown.push([street, street.line.map(screen)]);
     if (state.view === "car-free")
       for (const part of data.southbound_buses) {
         ctx.beginPath();

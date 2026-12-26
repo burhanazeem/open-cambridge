@@ -1,0 +1,11 @@
+{
+  "place": "675 Massachusetts Avenue at Prospect Street (cambridge-2026-12-23, row 14508, building 584-4, primary parcel F_763234_2958728)",
+  "period": "November 2026",
+  "claim": "The end of the illuminated Leader Bank sign is visible on the Massachusetts Avenue frontage by the corner pier.",
+  "source": "https://commons.wikimedia.org/wiki/File:Northbound_MBTA_route_1_bus_at_Central_Square_November_2026.jpg",
+  "credit": "4300streetcar, Wikimedia Commons",
+  "source_date": "2026-11-07",
+  "locator": "Left edge of frame, immediately left of the pale corner pier. The last letters of the name face the camera across Massachusetts Avenue.",
+  "checked": "2026-12-25",
+  "limits": "Only the end of the sign is in frame. The complete name is visible from Prospect in the October 2026 photograph recorded in central-square-leader-bank.json. Sign width and lettering size remain estimates."
+}

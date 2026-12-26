@@ -47,7 +47,7 @@ npm ci --prefix viewer --ignore-scripts --no-audit --no-fund
 python3 check_project.py --viewer
 ```
 
-These are the same checks configured for pull requests. [Rebuild the atlas and walk](README.md#rebuild-the-snapshot) before testing a change to their bundled code. For a coverage change run `node viewer/coverage.cjs`, then `python3 verify/build.py` to update the linked index. Review the diff and rerun the checks. A passing check only validates structure and consistency. A person still reviews the evidence.
+These are the same checks configured for pull requests. [Rebuild the atlas and walk](README.md#rebuild-the-snapshot) before testing a change to their bundled code. Run `node viewer/coverage.cjs` for a change to illustration coverage. Run `python3 verify/build.py` for a change to building records or example links. The [layer guide](layers/README.md#where-to-make-a-change) explains which files to edit. Review the diff and rerun the checks. A passing check only validates structure and consistency. A person still reviews the evidence.
 
 ### Maintainer release inventory
 

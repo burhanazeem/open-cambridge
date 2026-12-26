@@ -43,7 +43,7 @@ Search by address or map–lot. Select a lot to see two area measures and open t
 
 The [source register](data/source-dates.csv) lists the individual layers and date conventions. [All feature dates](data/building-dates.csv) link the footprint row to the primary assessing parcel, 3D source, dates and review flags. The [short review list](data/date-review.csv) contains the 12 detected date conflicts in this release. Eleven come from the reported year built and one from a dated project completion. Missing or approximate dates can hide other conflicts. The count is a lower bound on records requiring investigation.
 
-The [independent building notes](walk/tiles/observations.json) identify sources for individual landmarks. Dates marked “checked” record when the reference was reviewed. The cited feature may describe a historic condition. The [City’s address points](https://www.cambridgema.gov/gis/gisdatadictionary/address/address_addresspoints) help distinguish 101 Brattle from the parcel labeled 99 Brattle and 44 Bow from its Mount Auburn Street parcel. A note does not imply that every feature has been modeled.
+The [independent building notes](data/exterior-observations.json) identify sources for individual landmarks. Dates marked “checked” record when the reference was reviewed. The cited feature may describe a historic condition. The [City’s address points](https://www.cambridgema.gov/gis/gisdatadictionary/address/address_addresspoints) help distinguish 101 Brattle from the parcel labeled 99 Brattle and 44 Bow from its Mount Auburn Street parcel. A note does not imply that every feature has been modeled.
 
 ## Historical comparison
 

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mass Ave &amp; Prospect · Traffic replay · Open Cambridge</title>
+  <meta name="description" content="Replay a day of traffic counts at 19 Cambridge intersections. Explore each 15-minute interval by vehicle type and direction.">
+  <link rel="icon" href="home/block.svg">
+  <link rel="stylesheet" href="viewer/central.css">
+  <script src="walk/traffic.js?v=de659b40b8" defer></script>
+</head>
+<body data-study="central">
+  <header>
+    <a class="brand" href="./"><img src="home/block.svg" width="44" height="44" alt=""><span>Open Cambridge</span></a>
+    <div class="place">
+      <h1><button id="choose" aria-haspopup="dialog" aria-controls="picker" title="Choose an intersection">
+        <span id="location">Mass Ave &amp; Prospect</span>
+        <svg width="15" height="10" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 1.5 7.5 8 14 1.5" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+      </button></h1>
+      <div>Dec 16, 2026 · <button id="browse" aria-haspopup="dialog" aria-controls="picker">19 intersections</button></div>
+    </div>
+    <nav>
+      <a id="walk" href="walk.html#place=central">Walk here ↗</a>
+      <button id="about">Data &amp; limits</button>
+    </nav>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="view" tabindex="0" aria-label="Historical traffic illustration. Drag or use the arrow keys to look around. Scroll to zoom."></canvas>
+      <div id="loading" role="status">Loading traffic counts…</div>
+      <div id="gap" role="status" hidden>No count for this quarter hour</div>
+      <div class="cameras" role="group" aria-label="Camera angle">
+        <button data-view="aerial" aria-pressed="true">Aerial</button>
+        <button data-view="curb">Curbside</button>
+        <button data-view="plan">Overhead</button>
+      </div>
+      <div id="zoom">
+        <button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button>
+      </div>
+      <div class="caption" id="simulation">Simulated movement</div>
+      <button id="clear" hidden></button>
+    </div>
+    <aside aria-label="Traffic counts">
+      <section class="summary">
+        <div>
+          <div class="eyebrow"><span id="status">Counted</span> <span id="interval"></span></div>
+          <h2><span id="total"></span> <span id="unit">movements</span></h2>
+        </div>
+        <button id="turns" aria-expanded="false" aria-controls="directions">Directions</button>
+      </section>
+      <div id="classes">
+        <div><strong id="car"></strong>Light vehicles</div>
+        <div><strong id="bus"></strong>Buses</div>
+        <div><strong id="truck"></strong>Trucks</div>
+        <div id="unclassified" hidden title="Motorized vehicles without a more specific classification"><strong id="other"></strong>Other motor</div>
+        <div><strong id="bike"></strong>Bikes</div>
+      </div>
+      <div id="coverage" hidden></div>
+      <section id="directions">
+        <div class="row">
+          <h3>By direction</h3>
+          <button id="all">Show all</button>
+        </div>
+        <div class="columns eyebrow"><span>From</span><span></span><span>To</span><span>Count</span></div>
+        <div id="routes" role="group" aria-label="Filter the replay by direction"></div>
+        <p>Choose a row to replay just that movement.</p>
+        <p id="leg-note" hidden></p>
+      </section>
+    </aside>
+  </main>
+  <footer aria-label="Playback">
+    <div id="controls">
+      <div class="group">
+        <button id="play" aria-label="Play" title="Play or pause (space)"></button>
+        <select id="speed" aria-label="Playback speed">
+          <option value="1">1×</option><option value="3">3×</option>
+          <option value="10">10×</option><option value="60">60×</option>
+          <option value="300">300×</option>
+        </select>
+        <div id="time">
+          <time id="clock"></time>
+          <span title="As published by the City. The local time offset is unconfirmed.">Source time</span>
+        </div>
+      </div>
+      <div id="scale"><strong id="sum"></strong> movements · 15 min per bar</div>
+      <div class="group jumps">
+        <button id="prev" aria-label="Previous 15 minutes">−15 min</button>
+        <button id="next" aria-label="Next 15 minutes">+15 min</button>
+        <button id="peak">Busiest interval</button>
+        <button id="bikes">Most bikes</button>
+      </div>
+    </div>
+    <div id="chart">
+      <div id="bars" aria-hidden="true"></div>
+      <div id="cursor"></div>
+      <input id="seek" type="range" min="0" max="86399" step="1" value="0" aria-label="Time as published by the City. Use arrow keys for seconds or Page Up and Page Down for 15 minutes.">
+      <div id="tip" hidden></div>
+    </div>
+    <div id="axis" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+  </footer>
+  <dialog id="picker" aria-labelledby="picker-title">
+    <form method="dialog"><button aria-label="Close intersection list">×</button></form>
+    <h2 id="picker-title">Choose an intersection</h2>
+    <div class="date">Dec 16, 2026 · Select a location to keep the same playback time.</div>
+    <div class="picker-body">
+      <section id="map-panel" aria-label="Cambridge sensor locations">
+        <div id="map">
+          <canvas id="network" width="1400" height="1050" aria-hidden="true"></canvas>
+          <div id="pins"></div>
+        </div>
+        <div id="highlight"><h3 id="pin-title"></h3><div id="pin-info"></div></div>
+      </section>
+      <section id="options">
+        <div class="sortable" role="group" aria-label="Sort the intersections">
+          <button data-sort="title">Intersection</button><button data-sort="total">Total</button><button data-sort="bicycle">Bikes</button>
+        </div>
+        <div id="locations"></div>
+        <p>Total includes bikes. * Some intervals are missing.</p>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="notes" aria-labelledby="notes-title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="notes-title">Reading the replay</h2>
+    <p>The <a href="https://data.cambridgema.gov/d/jwtp-n65u">City of Cambridge Miovision data</a> track movements by entry, exit and vehicle class. Each bar shows one quarter hour. Someone passing two sensors counts at both.</p>
+    <p id="day-counts"></p>
+    <p>The clock follows the published timestamps. Row identifiers suggest UTC, but the City’s time column leaves the zone unspecified. These times may differ from Cambridge local time.</p>
+    <p>Each recorded motor vehicle or bicycle movement gets one simulated crossing. Speeds, queues, signals, lane choices and exact arrival times are illustrative. Street geometry comes from several dates. Daylight is fixed. The bus counts are independent of live MBTA service.</p>
+    <p id="interpretation"></p>
+    <p>Hatched bars mark missing reports. Other intervals can still have partial coverage. An empty direction means no movements were reported for that pair in the interval.</p>
+    <p><span id="pedestrians"></span> <a href="https://data.cambridgema.gov/d/7zcp-kyfg">Daily pedestrian counts ↗</a></p>
+    <a id="download" download>Download counts</a>
+    <a id="source" target="_blank" rel="noopener">City rows ↗</a>
+    <a href="streets.html">Try Hampshire &amp; Prospect →</a>
+  </dialog>
+  <noscript>Enable JavaScript to run the replay or <a href="https://data.cambridgema.gov/d/jwtp-n65u">read the City counts</a>.</noscript>
+</body>
+</html>
