@@ -14,6 +14,7 @@ function reports(route, now, assignment = "current") {
   const vehicle = { type: "vehicle", id, relationships: { ...relationships },
     attributes: { latitude: 42.3655, longitude: -71.10359, label: id, direction_id: 1, bearing: 316,
       updated_at: at(assignment === "stale" ? -130 : -5) } };
+  if (train) vehicle.attributes.carriages = ["1800", "1801", "1802", "1803", "1804", "1805"].map(label => ({ label }));
   if (assignment === "changed") vehicle.relationships.trip = link("trip", "different-run");
   const trip = { type: "trip", id: "run-" + id, relationships: { route: relationships.route },
     attributes: { headsign: train ? "Alewife" : "Harvard" } };
@@ -82,6 +83,17 @@ async function check(page, phone) {
   await page.click(".tp-fold");
   await page.click(".tp-fold");
 
+  // Pick the second car, below the lead car in this fixed Central Square view.
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+  if (phone) await page.touchscreen.tap(195, 445);
+  else await page.mouse.click(806, 655);
+  await page.click(".tp-vehicle summary");
+  await waitText(".tp-vehicle", "Car 1801");
+  await waitText(".tp-vehicle", "Car 2 of 6");
+  await waitText(".tp-vehicle", "Underground");
+  await waitForRide("train");
+  await waitText(".tp-caption", "Following 1800");
+  await page.click(".tp-vehicle summary");
   // Tour navigation should drop the ride in the new entry only.
   await page.click("#views summary");
   await page.selectOption("#avenueStops", "cantab");
@@ -130,6 +142,22 @@ async function check(page, phone) {
   await page.click(".tp-close");
   for (const key of ["vehicle", "route", "trip", "departures", "tripColors"]) assert.equal(params().has(key), false);
   for (const key of ["bikes", "bike", "buses"]) assert.equal(params().get(key), "1");
+  await page.click("#placeSettings summary");
+  // A ride can turn on a temporary bus layer. Explicitly locating a bus
+  // from that ride should leave it on when returning to the sidewalk.
+  await page.uncheck("#buses");
+  await page.click("#departures");
+  await row("1852").click();
+  await waitForRide("bus");
+  assert.equal(params().has("buses"), false);
+  await page.click("#placeSettings summary");
+  await page.click(phone ? "#nearestBus" : "#routeOne");
+  await waitForRide("");
+  await page.waitForSelector("#tripPanel", { state: "hidden" });
+  assert.ok(await checked("buses"), "bus finder keeps the located vehicle visible");
+  assert.equal(params().get("buses"), "1");
+  assert.equal(params().get("bikes"), "1");
+  await waitText("#notice", "MBTA report");
   await page.click("#placeSettings summary");
   await page.uncheck("#buses");
   await page.uncheck("#bikes");

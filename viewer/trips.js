@@ -44,6 +44,7 @@ export function createTrips({ mode, onFollow, onLeave, onLocate, onColors, onCha
       <div class="tp-actions"></div>
     </div>
     <div class="tp-body">
+      <details class="tp-vehicle" hidden></details>
       <div class="tp-filters" aria-label="Filter departures"></div>
       <div class="tp-state" role="status"></div>
       <div class="tp-list"></div>
@@ -59,7 +60,7 @@ export function createTrips({ mode, onFollow, onLeave, onLocate, onColors, onCha
   const find = name => panel.querySelector(".tp-" + name);
   const stop = find("stop"), list = find("list"), filters = find("filters"), actions = find("actions");
   const status = find("state"), title = find("name"), back = find("back"), color = find("color");
-  const fold = find("fold"), body = find("body");
+  const fold = find("fold"), body = find("body"), vehicle = find("vehicle");
   function collapse(value) {
     body.hidden = value;
     fold.setAttribute("aria-expanded", String(!value));
@@ -148,6 +149,9 @@ export function createTrips({ mode, onFollow, onLeave, onLocate, onColors, onCha
     reason = routeFilter = "";
     rows = [];
     actions.replaceChildren();
+    vehicle.hidden = true;
+    vehicle.open = false;
+    vehicle.replaceChildren();
     title.hidden = stop.hidden = back.hidden = filters.hidden = true;
     find("kicker").hidden = false;
     find("caption").textContent = find("clock").textContent = "";
@@ -204,12 +208,21 @@ export function createTrips({ mode, onFollow, onLeave, onLocate, onColors, onCha
     const id = row.parent || row.stopId;
     if (validId(id)) open(id, { id, name: row.name });
   }
-  function select(v) {
-    if (validId(v?.tripId)) inspect({ ...v, vehicleId: v.id });
+  function select(v, card) {
+    if (validId(v?.tripId)) inspect({ ...v, vehicleId: v.id }, card);
   }
-  async function inspect(next) {
+  async function inspect(next, card) {
     if (!validId(next.tripId) || !await prepare()) return;
     trip = next;
+    // A touch selection has no hover card. Keep the selected car's own
+    // number and facts separate from the live report for the lead car.
+    if (card) {
+      const label = card.vehicle?.label;
+      const name = isRail(trip.route) ? "Car" : "Bus";
+      vehicle.append(el("summary", "", (label ? name + " " + label : name + " details") + " · at selection"),
+        ...card.lines.map(line => el("p", "", line)));
+      vehicle.hidden = false;
+    }
     desired = true;
     back.hidden = title.hidden = false;
     find("kicker").hidden = true;

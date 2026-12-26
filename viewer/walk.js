@@ -241,18 +241,20 @@ function showTrainCard(info, x, y) {
   const layer = info?.bus ? buses : trains;
   transitTip = info && { layer, retrieved: layer.retrieved, vehicle: info.vehicle };
   if (!info) return void (tip.hidden = true);
+  showCard(vehicleCard(info), x, y);
+}
+function vehicleCard(info) {
   if (info.bus) {
     const {vehicle} = info;
     const card = busCard(info.route, {...vehicle, status: null});
     const status = stopStatus(vehicle.status, buses.stops.get(vehicle.stop));
     if (status) card.lines.splice(1, 0, status);
-    return showCard(card, x, y);
+    return card;
   }
   const route = trains.data.routes.find((r) => r.id === info.route);
-  const card = trainCard({ fleet: trains.fleet, vehicle: info.vehicle, routeName: route?.name || info.route, car: info,
+  return trainCard({ fleet: trains.fleet, vehicle: info.vehicle, routeName: route?.name || info.route, car: info,
     where: info.depth != null ? "Underground, about " + Math.round(info.depth) + " ft down"
       : info.height != null ? "Elevated, about " + Math.round(info.height) + " ft up" : "" });
-  showCard(card, x, y);
 }
 function hideTreeCard() { $("treeTip").hidden = true; }
 function showTreeCard(card, x, y) {
@@ -376,8 +378,6 @@ async function visitBus(routeId) {
     return;
   }
   $("placeSettings").open = false;
-  if (utilities.mode) setUnderground("");
-  changeView(false);
   const { at: [x,y], heading, vehicle, route } = report;
   const dx = Math.sin(heading), dy = Math.cos(heading);
   // Try the curb side a short distance ahead of the bus. At a corner
@@ -393,6 +393,16 @@ async function visitBus(routeId) {
     break;
   }
   if (!eye) { notice("No clear street view near this report.", 2700); return; }
+  // A successful finder action explicitly requests live buses, even if
+  // the ride had enabled them temporarily. Keep the chosen bus in view.
+  if (ride?.layer === "buses" && ride.borrowed) {
+    ride.borrowed = false;
+    const url = new URL(location.href);
+    url.searchParams.set("buses", "1");
+    history.replaceState(null, "", url);
+  }
+  if (utilities.mode) setUnderground("");
+  changeView(false);
   const [e,n] = eye;
   const target = { focus: [x,y], yaw: ang(x+6*dx-e,y+6*dy-n), tilt: .026 };
   await goPoint(e, n, { stop: target });
@@ -2931,7 +2941,7 @@ function controls(locate) {
     } else {
       showTrainCard(null);
       closeDetails();
-      trips.select(car.vehicle);
+      trips.select(car.vehicle, vehicleCard(car));
     }
     return true;
   }
