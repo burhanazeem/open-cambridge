@@ -33,6 +33,7 @@ def main():
         tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "journey/central", "tour", "tour/people", "tour/then", "tour/stata")
                        for p in (ROOT / folder).glob("*.test.mjs"))
         run("node", "--test", *map(str, tests), "viewer/test-streetlinks.mjs")
+        run("node", "--test", "shadow/engine.test.cjs", "shadow/neighbors.test.cjs")
         run("node", "viewer/coverage.cjs", "--check")
     print("Open Cambridge checks passed.")
 
