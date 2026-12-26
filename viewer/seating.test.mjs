@@ -44,11 +44,44 @@ test("reversed foundation edges merge only for the exact same endpoints and buil
   seat();
   const skirt = group.getObjectByName("Foundations");
   assert.deepEqual([...skirt.userData.rows], [3, 3, 7, 7, 3, 3]);
-  const { position, uv, wallBase } = skirt.geometry.attributes;
+  assert.equal(skirt.geometry.attributes.position.count, 3 * 4);
+  assert.ok(skirt.geometry.index.array instanceof Uint16Array);
+  assert.equal(skirt.geometry.index.count, 3 * skirt.userData.rows.length);
+  const { position, uv, wallBase, normal } = skirt.geometry.toNonIndexed().attributes;
   assert.equal(position.getZ(13), Math.fround(4.0001));
   assert.deepEqual([...position.array.slice(0, 18)], [1, 4, 0, 1, 4, 4, 1, 8, 4, 1, 4, 0, 1, 8, 4, 1, 8, 0]);
   assert.deepEqual([...uv.array.slice(0, 12)], [0, 1, 2, 1, 2, 2, 0, 1, 2, 2, 0, 2]);
   assert.deepEqual([...wallBase.array], [8, 16, 8].flatMap(h => Array(6).fill(h)));
+  for (let i = 0; i < normal.count; i++) {
+    assert.equal(normal.getX(i), i >= 6 && i < 12 ? 1 : -1);
+    assert.equal(Math.hypot(normal.getY(i), normal.getZ(i)), 0);
+  }
+  // Pick both halves of each building's foundation, including the reversed edge.
+  mat.side = T.DoubleSide;
+  for (const [y, z, face, row] of [[6, 1, 1, 3], [6, 3, 0, 3], [14, 1, 2, 7], [14, 3, 3, 7]]) {
+    const ray = new T.Raycaster(new T.Vector3(0, y, z), new T.Vector3(1, 0, 0));
+    const [hit] = ray.intersectObject(skirt);
+    assert.equal(hit.faceIndex, face);
+    assert.equal(hit.object.userData.rows[hit.faceIndex], row);
+  }
+});
+
+test("large foundations retain the last diagonal wall across the WebGL restart index", () => {
+  const { group, mat, seat } = fixture();
+  const count = 16384, positions = new Float32Array(count * 9);
+  for (let i = 0; i < count; i++) {
+    const x = i * 4;
+    positions.set([x, 0, 0, x + 3, 0, 4, x + 3, 6, 4], i * 9);
+  }
+  const mesh = new T.Mesh(new T.BufferGeometry(), mat);
+  mesh.geometry.setAttribute("position", new T.BufferAttribute(positions, 3));
+  mesh.userData.rows = new Uint32Array(count).fill(3);
+  group.add(mesh);
+  seat();
+  const { index, attributes: { normal } } = group.getObjectByName("Foundations").geometry;
+  assert.ok(index.array instanceof Uint32Array);
+  assert.deepEqual([...index.array.slice(-6)], [65532, 65533, 65534, 65532, 65534, 65535]);
+  assert.deepEqual([...normal.array.slice(-3)], [Math.fround(-0.8), 0, Math.fround(0.6)]);
 });
 
 test("pane visibility and placement reset when a batch changes owners or crosses unowned objects", () => {

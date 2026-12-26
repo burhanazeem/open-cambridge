@@ -226,7 +226,9 @@ export function networkViewer(scene,redraw,switchMode,lights){
     if(block){dispose(block);block=null;stamp=null;clear();}
     redraw();
   }).catch(()=>{$("wireStatus").textContent="Wire surveys unavailable";});
-  function syncOverhead(s,enabled,street,terrain){
+  // Keep the outgoing pole and wire shader programs alive until this
+  // frame has drawn the replacement grid. Geometry still retires now.
+  function syncOverhead(s,enabled,street,terrain,previousMaterials){
     const show=enabled && wireBox.checked && (!mode || mode==="fixtures" || !off.has("street"));
     if(wires)wires.visible=!!show;
     if(!aerial)return;
@@ -234,12 +236,12 @@ export function networkViewer(scene,redraw,switchMode,lights){
     if(wireKey!==key){
       wireKey=key;
       wireStatus();
-      dispose(wires);wires=null;
+      dispose(wires,previousMaterials);wires=null;
     }
     // Utility sections use level ground. The terrain object itself survives toggles.
     const surface=!mode && terrain?.enabled ? terrain : null;
     if(!show || (wires && wires.userData.street===street && wireTerrain===surface))return;
-    dispose(wires);
+    dispose(wires,previousMaterials);
     wires=overheadGeometry(vicinity(aerial,i,j),street,surface);
     wireTerrain=surface;
     scene.add(wires);

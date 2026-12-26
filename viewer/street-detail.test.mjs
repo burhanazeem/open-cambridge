@@ -52,6 +52,11 @@ test("the corridor sky follows the selected sun and gives back live, wet and pla
 test("street contacts respect the active render target, quality cap, stencil and resize", () => {
   assert.equal(contactSamples(1280, 760, 1), 4);
   assert.equal(contactSamples(1920, 1080, 1), 2);
+  // Walk at a 1280 by 800 CSS viewport with 1.55 drawing pixels per CSS pixel.
+  assert.equal(contactSamples(1984, 1240, 1.55, 2100000), 0);
+  assert.equal(contactSamples(1984, 1240, 1.55), 2);
+  assert.equal(contactSamples(1920, 1080, 1, 2100000), 2);
+  assert.equal(contactSamples(565, 1223, 1.45, 2100000), 4);
   assert.equal(contactSamples(3200, 1800, 2), 0);
   assert.equal(contactSamples(3840, 2160, 1), 0);
   const original = {},

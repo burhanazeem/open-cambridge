@@ -135,14 +135,28 @@ test("detail starts off, follows each light, and never edits the plain materials
   globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (_, k) => (k === "createImageData" || k === "getImageData" ? (a, b, w, h) => ({ data: new Uint8ClampedArray(4 * (w ?? a) * (h ?? b)) }) : () => ({ addColorStop() {} })), set: () => true }) }) };
   try {
     const source = Object.fromEntries(["solid", "boards", "shingle", "brick", "pave", "walk", "grass"].map((k) => [k, { mat: new T.MeshLambertMaterial({ map: new T.Texture() }), w: 1, h: 1 }]));
-    const { mats } = streetMaterials(source, 64, 8);
+    const { mats, prepare } = streetMaterials(source, 64, 8);
     for (const k of Object.keys(source)) {
       assert.equal(Object.hasOwn(source[k].mat, "onBeforeCompile"), false, k);
       assert.ok(Object.hasOwn(mats[k].mat, "onBeforeCompile"), k);
       assert.notEqual(mats[k].mat, source[k].mat);
     }
     assert.equal(mats.brick.mat.map, source.brick.mat.map, "finishes still paint one shared texture");
-    } finally {
+    const geo = new T.PlaneGeometry(4, 4).rotateX(-Math.PI / 2);
+    const block = new T.Group().add(new T.Mesh(geo, mats.pave.mat));
+    const field = mats.pave.mat.aoMap, version = field.version;
+    const cancelled = prepare(block, [], 22, 25);
+    assert.equal(cancelled.next().done, false);
+    cancelled.return();
+    assert.equal(geo.attributes.uv1, undefined);
+    const ready = prepare(block, [], 22, 25);
+    let step;
+    do step = ready.next(); while (!step.done);
+    assert.equal(typeof step.value, "function");
+    assert.equal(geo.attributes.uv1.count, 4);
+    assert.equal(field.version, version, "the visible shadow map stays untouched until publication");
+    geo.dispose();
+  } finally {
     if (before === undefined) delete globalThis.document; else globalThis.document = before;
   }
 });

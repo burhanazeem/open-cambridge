@@ -1,6 +1,7 @@
 // Local relief in the illustrated layer only. A fitted warning plate fixes
 // the orientation. The run and flares are estimates, not surveyed grades.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import panels from "../walk/tactile.json" with { type: "json" };
 
 const drop = .37;
@@ -72,7 +73,7 @@ function fold(face, planes) {
 
 // Cut only nearby triangles. Preserve the indexed vertices for the rest
 // of the block. Do this before terrain draping so flat mode also works.
-function lower(g, ramps, solid) {
+function* lower(g, ramps, solid) {
   const { position, uv, color, pavingType } = g.attributes;
   const pos = position.array, ids = g.index.array, added = [], index = [];
   function vertex(i) {
@@ -80,6 +81,9 @@ function lower(g, ramps, solid) {
       color.getX(i), color.getY(i), color.getZ(i), pavingType?.getX(i) ?? 0];
   }
   for (let i=0; i<ids.length; i+=3) {
+    // A long sidewalk may cross several ramps. Pause between faces,
+    // keeping all fragments of one cut in the same triangle order.
+    if (i && i % 768 === 0) yield;
     const a = ids[i], b = ids[i+1], c = ids[i+2];
     // On the solid batch touch only granite and sidewalk bedding.
     if (solid ? uv.getY(a) >= 0 && Math.abs(pos[3*a+1]-.354) > .001 : pos[3*a+1] < .3) {
@@ -107,6 +111,7 @@ function lower(g, ramps, solid) {
     }
   }
   if (!added.length) return;
+  yield;
   for (const [name,start] of [["position",0],["uv",4],["color",6],["pavingType",9]]) {
     const attr = g.attributes[name];
     if (!attr) continue;
@@ -123,12 +128,19 @@ function lower(g, ramps, solid) {
   g.computeVertexNormals();
 }
 
-export function rampGrades(group, x, y, rows = panels) {
+export function rampGrades(...args) {
+  return finishNow(rampGradeSteps(...args));
+}
+
+export function* rampGradeSteps(group, x, y, rows = panels) {
   const ramps = rows.filter(([,a,b]) => (a/10-x)**2+(b/10-y)**2 <= 325**2).map(profile);
   if (!ramps.length) return;
   for (const mesh of group.children) {
     const solid = mesh.name === "Curbs, paint and water";
     if (solid || mesh.name === "Ground and verges" || mesh.name === "Sidewalks and footpaths" ||
-        mesh.name === "Illustrative cast iron warning panels") lower(mesh.geometry,ramps,solid);
+        mesh.name === "Illustrative cast iron warning panels") {
+      yield* lower(mesh.geometry,ramps,solid);
+      yield;
+    }
   }
 }
