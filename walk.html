@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
-    <script defer src="walk/app.js?v=9620dfea3b" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=13f980bf11" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -1047,7 +1047,11 @@
       #timeMachine .skyBodies button:disabled {cursor:default;opacity:.68;background:none}
       .skyBodies svg {width:16px;height:16px;flex:none}
       #skyLit {border-left:1px solid #26375233;padding-left:5px;font-weight:500}
-      #timeMachine small {display:block;font-size:11.5px;color:#516176;margin-top:5px}
+      #timeMachine small {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+        font-size:11.5px;color:#516176;margin-top:5px}
+      #timeMachine #skyAbout,#skyNotes a {padding:0;min-height:0;font-size:inherit;color:var(--pine);text-decoration:underline}
+      #skyNotes {margin:6px 0 0;font-size:12px}
+      #skyNotes a {display:inline}
       @media(min-width:791px) and (max-width:1000px) {
         #timeMachine {top:118px;max-height:calc(100dvh - 215px)}
       }
@@ -1425,7 +1429,17 @@
               Moon <span></span><b id="skyLit"></b>
             </button>
           </div>
-          <small>Simulated clear sky · The city stays as mapped.</small>
+          <small>Clear sky · City unchanged
+            <button id="skyAbout" aria-expanded="false" aria-controls="skyNotes">How it works</button>
+          </small>
+          <p id="skyNotes" hidden>
+            Tap the Sun or Moon to look toward it. Buildings may block the view.
+            The clock uses New York time rules from 1600 to 2200. Early dates use the modern calendar.
+            <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+            calculates directions without atmospheric refraction. Shadows and brightness are illustrative.
+            Stars from David Nash’s <a href="https://github.com/astronexus/HYG-Database/tree/main/hyg" target="_blank" rel="noopener">HYG 4.1</a>
+            subset under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          </p>
         </div>
       </section>
     </header>

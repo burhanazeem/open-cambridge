@@ -31,6 +31,7 @@ import { watchLiveWeather } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
 import { createTimeMachine } from "./time-machine.mjs";
 import { createTimedSky } from "./timed-sky.mjs";
+import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
@@ -165,7 +166,7 @@ let sharpness = 4,
   pendingHUD = null,
   shownMap;
 // Created with the other controls, after the opening view.
-let skyMenu, timeMachine, timedSky, timedLook;
+let skyMenu, timeMachine, timedSky, timedLook, updateStars;
 const at = () => {
   const s = nav.sample(pos);
   return foot ? { ...s, x: foot[0], y: foot[1] } : s;
@@ -1837,6 +1838,11 @@ function applyLighting() {
     timedLook = timedSky(timeMachine.instant, ...blockCenter(at()));
     timeMachine.report(timedLook);
   } else timedLook = null;
+  if (timedLook?.nightFactor > 0) {
+    updateStars ??= createStarField(skybox, () => dataFile("walk/sky-stars.json.gz"),
+      () => { dirty = true; }, () => notice("Stars unavailable. Reopen Time Machine to retry."));
+  }
+  updateStars?.(timedLook, renderer.getPixelRatio());
   renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, timedLook ?? liveLook);
   if (trees) {
     lighting.tintTrees(trees);

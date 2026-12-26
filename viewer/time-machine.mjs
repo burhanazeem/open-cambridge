@@ -73,6 +73,7 @@ export function createTimeMachine(root, { change, live, aim, view }) {
     setPlaying(false);
     const times = instants(day.value, time.value);
     if (!times.length || !day.validity.valid || !time.validity.valid) {
+      repeat.hidden = true;
       error.textContent = !day.validity.valid || !day.value ? "Choose a date from 1600 to 2200." :
         !time.value ? "Enter a complete time." : "That time is skipped in Cambridge. Choose another time.";
       error.hidden = false;
@@ -101,6 +102,12 @@ export function createTimeMachine(root, { change, live, aim, view }) {
     setPlaying(!playing);
   };
   get("skyLive").onclick = live;
+  const about = get("skyAbout"), notes = get("skyNotes");
+  about.onclick = () => {
+    notes.hidden = !notes.hidden;
+    about.setAttribute("aria-expanded", String(!notes.hidden));
+    if (!notes.hidden) notes.scrollIntoView({ block: "nearest" });
+  };
   function pointAt(which) {
     aim(which);
     const box = root.getBoundingClientRect();

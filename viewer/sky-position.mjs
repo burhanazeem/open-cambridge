@@ -1,5 +1,5 @@
 // See walk/SKY.md for coordinates, time standards and how to check the sky.
-import { Body, Equator, MakeTime, Observer, Rotation_EQJ_HOR } from "astronomy-engine";
+import { BaryState, Body, C_AUDAY, Equator, MakeTime, Observer, Rotation_EQJ_HOR } from "astronomy-engine";
 import { Matrix3, Vector3 } from "three";
 import { gridHeading, latLng } from "./streetlinks.mjs";
 
@@ -36,5 +36,9 @@ export function skyAt(ms, x, y) {
   const right = moon.direction.clone().cross(new Vector3(0, 1, 0)).normalize();
   const up = right.clone().cross(moon.direction);
   moon.limb = Math.atan2(-up.dot(moon.light), right.dot(moon.light)) / rad;
-  return { sun, moon, rotation, x, y };
+  // Earth's barycentric velocity in units of c gives first-order annual
+  // aberration for distant stars. Equator already handles the solar system.
+  const earth = BaryState(Body.Earth, time);
+  const aberration = new Vector3(earth.vx, earth.vy, earth.vz).divideScalar(C_AUDAY);
+  return { sun, moon, rotation, years: time.tt / 365.25, aberration, x, y };
 }
