@@ -19,7 +19,7 @@ def main():
     if not __debug__:
         parser.error("Use Python without -O so validation assertions are enabled.")
     python = sys.executable
-    for folder in (".", "layers", "examples/amendment-bridge", "evidence", "lots", "housing"):
+    for folder in (".", "layers", "examples/amendment-bridge", "evidence", "lots", "housing", "parking"):
         run(python, "-m", "unittest", "discover", "-s", folder, "-q")
     run(python, "evidence/check.py")
     run(python, "layers/check.py")
@@ -34,9 +34,9 @@ def main():
     if args.viewer:
         for script in ("examples/berkshire/block.js", "verify/review.js", "housing/app.js"):
             run("node", "--check", script)
-        tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "journey/central", "tour", "tour/people", "tour/then", "tour/stata")
+        tests = sorted(p.relative_to(ROOT) for folder in ("viewer", "parking", "journey/central", "tour", "tour/people", "tour/then", "tour/stata")
                        for p in (ROOT / folder).glob("*.test.mjs"))
-        for script in ("lots/app.js", "lots/map.js", "capacity/app.js"):
+        for script in ("lots/app.js", "lots/map.js", "capacity/app.js", "parking/app.js"):
             run("node", "--check", script)
         workbooks = sorted(p.relative_to(ROOT) for p in (ROOT / "lots").glob("test_*.cjs"))
         run("node", "--test", *map(str, workbooks), "capacity/model.test.cjs")
