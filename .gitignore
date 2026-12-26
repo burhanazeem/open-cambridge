@@ -13,3 +13,6 @@ answer.json
 proposal.md
 *.local.*
 !/verify/buildings.json
+
+# Building models: downloaded photos, laser points and outputs stay local
+/building-models/work/
