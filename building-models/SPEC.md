@@ -60,6 +60,8 @@ For a gable, the word is the direction the ridge runs, `at` its position across 
 
 A mass goes down to the ground unless it has a `base`. Overlapping masses merge.
 
+Top level `paint` colors a stretch of a mass between two heights: `[{"on": "A", "z": [-5, 3], "color": "#96979c"}]`. Optional `wall` limits it to one side.
+
 ## Openings
 
 | type | fields |
@@ -91,6 +93,7 @@ Mark `px` around the opening, or around the outside of the trim for `casing`. It
 | key | meaning |
 | --- | --- |
 | `openings` | windows and doors by wall: `{"on": "front A", "px": [[...]], "door": [[...]]}` plus window options, `shutters`, `hood` |
+| `windows` | window options by name pattern, such as `{"*": {"grid": [2, 1], "both": true}}` |
 | `bays` | a projecting bay window: `on`, `px`, `depth`, `floors` |
 | `porches` | turns a drafted part, or an `area`, into an open porch: `top`, `levels`, `open`, `rail`, `deck`, `gable`, `steps` |
 | `dormers` | a dormer read from the photo: `on`, `px`, `head`, `inset`, `depth` |

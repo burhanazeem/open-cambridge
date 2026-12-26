@@ -129,13 +129,19 @@ class Building:
         s.facts = json.load(open(s.d / "facts.json"))
         f = s.d / "solved.json"
         s.boxes = json.load(open(f))["boxes"] if f.exists() else {}
-        parts = [p for p in expand(s.spec, s.facts, s.boxes) if not p.get("hidden")]
+        parts = expand(s.spec, s.facts, s.boxes)
         lost = [o for o in s.boxes if o not in {p["name"] for p in parts} and "outline" not in o]
+        parts = [p for p in parts if not p.get("hidden")]
         if lost:
             print("off the wall, left out:", ", ".join(lost))
         s.spec["parts"] = [p for p in parts if "px" not in p or p["name"] in s.boxes]  # no camera, no measured windows
         s.out, s.walls, s.holes = [], {}, []
         s.color = {**COLORS, **s.spec.get("colors", {})}
+        known = {p["name"] for p in s.spec["parts"]}
+        for q in s.spec.get("paint", []):
+            assert q["on"] in known, f"paint: no part named {q['on']}"
+            assert q["z"][0] < q["z"][1], f"paint on {q['on']}: z must be [bottom, top]"
+            assert q.get("wall", "front") in SIDE, f"paint on {q['on']}: wall must be one of {list(SIDE)}"
         s.terrain()
 
     def terrain(s):
@@ -278,7 +284,7 @@ class Building:
                 )
                 + on(u0 - 0.25, u1 + 0.25, -0.05, 0.2, z0 - 0.4, z0),
             )
-        F, G, u = [], on(a, b, -0.37, -0.24, lo, hi), a
+        F, P_, G, u = [], [], on(a, b, -0.37, -0.24, lo, hi), a
         g = p.get("grid", [0, 0])
         r = 0.16
         mid = (lo + hi) / 2
@@ -287,7 +293,7 @@ class Building:
             f = on(u, u + k, -0.33, -0.1, lo, hi) - on(u + r, u + k - r, -1, 1, lo + r, hi - r)
             if hung:
                 f += on(u, u + k, -0.33, -0.1, mid - r / 2, mid + r / 2)
-            nx, nz = g
+            nx, nz = g[i] if np.ndim(g) == 2 else g  # one pattern, or one for each joined sash
             za = mid if hung and not p.get("both") else lo
             f = total(
                 [f]
@@ -300,9 +306,11 @@ class Building:
             F.append(f)
             u += k
             if i < len(w) - 1:
-                F.append(on(u, u + post, -0.33, -0.06, lo, hi))
+                P_.append(on(u, u + post, -0.33, -0.06 if trim != "casing" else 0.14, lo, hi))
                 u += post
         s.add(n + " frame", "frame", src, total(F))
+        if P_:  # between joined windows: more trim on a wooden house, more sash in a masonry opening
+            s.add(n + " post", "trim" if trim == "casing" else "frame", src, total(P_))
         s.add(n + " glass", "glass", src, G)
 
     def windows(s, p):  # the same window repeated along a wall
@@ -428,6 +436,12 @@ class Building:
         ax, sg = SIDE[p["wall"]]
         (u0, u1), n, run = p["span"], p["count"], p.get("run", 0.95)
         mid = (u0 + u1) / 2
+        if p["from"] == "guess" and "to" not in p:  # a guessed count must give steps a person could climb
+            e = p["at"] + sg * run * (n - 1)
+            rise = p["z"] - (s.ground(e, mid) if ax == 0 else s.ground(mid, e))
+            if rise < 0.5:
+                return
+            n = max(2, round(rise / 0.6))
         e = p["at"] + sg * run * (n - 1)
         to = p.get("to", s.ground(e, mid) if ax == 0 else s.ground(mid, e))
         r = (p["z"] - to) / n
@@ -528,7 +542,16 @@ class Building:
             getattr(s, p["type"])(p)
         holes = total([h for _, h in s.holes])
         for n, (mat, src, m) in s.walls.items():
-            s.add(n, mat, src, m - holes if holes else m)
+            m = m - holes if holes else m
+            for i, q in enumerate(s.spec.get("paint", [])):  # a stretch of this wall in its own color
+                if q["on"] == n:
+                    x0, y0, _, x1, y1, _ = m.bounding_box()
+                    a = dict(front=[x0 - 1, x0 + 0.2, y0 - 1, y1 + 1], back=[x1 - 0.2, x1 + 1, y0 - 1, y1 + 1], left=[x0 - 1, x1 + 1, y1 - 0.2, y1 + 1], right=[x0 - 1, x1 + 1, y0 - 1, y0 + 0.2])
+                    cut = box(*a.get(q.get("wall"), [x0 - 1, x1 + 1, y0 - 1, y1 + 1]), *q["z"])
+                    s.color[f"{mat} on {n} {i + 1}"] = q["color"]
+                    s.add(f"{n} on {i + 1}", f"{mat} on {n} {i + 1}", src, m ^ cut)
+                    m = m - cut
+            s.add(n, mat, src, m)
         return s.out
 
 
@@ -547,7 +570,7 @@ def main(d):
     loose = [round(m.volume(), 2) for m in bodies[1:]]
     print(f"{len(parts)} parts, watertight {whole.is_watertight}, {len(whole.faces)} triangles, loose pieces {loose or 'none'}")
     P = [(n, m, s, as_mesh(x).vertices, as_mesh(x).faces) for n, m, s, x in parts]
-    pickle.dump(dict(parts=P, colors=b.color), open(d / "parts.pkl", "wb"))
+    pickle.dump(dict(parts=P, colors=b.color, walls=list(b.walls)), open(d / "parts.pkl", "wb"))
     scene = trimesh.Scene()
     Y = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]]) * 0.3048006
     for i, (n, m, s_, V, F) in enumerate(P):

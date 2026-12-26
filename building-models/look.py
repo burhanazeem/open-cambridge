@@ -14,10 +14,12 @@ import cv2, numpy as np, trimesh
 from shapely.geometry import Polygon
 
 
-def raster(P, colors, cam=None, view=None, size=(1600, 1200), light=(-0.5, 0.45, 0.8)):
-    """P: parts [(name, material, source, vertices, faces)]. cam: solved photo camera. view: (eye, target, zoom)."""
+def raster(P, colors, cam=None, view=None, size=(1600, 1200), light=(-0.5, 0.45, 0.8), depth=False):
+    """P: parts [(name, material, source, vertices, faces)]. cam: solved photo camera. view: (eye, target, zoom).
+    With depth, also returns for each pixel its distance, the number of the part it shows, and which way that surface faces."""
     W, H = size
     Zb = np.full((H, W), np.inf)
+    part, face = np.full((H, W), -1), np.zeros((H, W, 3))
     C = np.full((H, W, 3), (244, 240, 236), float)
     l = np.array(light)
     l = l / np.linalg.norm(l)
@@ -32,7 +34,7 @@ def raster(P, colors, cam=None, view=None, size=(1600, 1200), light=(-0.5, 0.45,
         x = np.cross(z, [0, 0, 1])
         x /= np.linalg.norm(x)
         R, f = np.array([x, np.cross(z, x), z]), view[2]
-    for n, m, _, V, F in P:
+    for k, (n, m, _, V, F) in enumerate(P):
         base = np.array([int(colors[m][j : j + 2], 16) for j in (5, 3, 1)], float)
         q = (V - o) @ R.T
         d = q[:, 2]
@@ -58,12 +60,13 @@ def raster(P, colors, cam=None, view=None, size=(1600, 1200), light=(-0.5, 0.45,
             sub = Zb[y0 : y1 + 1, x0 : x1 + 1]
             i &= z < sub
             sub[i] = z[i]
+            part[y0 : y1 + 1, x0 : x1 + 1][i], face[y0 : y1 + 1, x0 : x1 + 1][i] = k, nn
             C[y0 : y1 + 1, x0 : x1 + 1][i] = base * (0.55 + 0.55 * max(0, nn @ l))
     im = np.clip(C, 0, 255).astype(np.uint8)
     dz = np.where(np.isfinite(Zb), Zb, 400)
     e = abs(cv2.Laplacian(1 / dz, cv2.CV_64F, ksize=1)) * dz
     im[e > 0.015] = (im[e > 0.015] * 0.55).astype(np.uint8)
-    return im
+    return (im, Zb, part, face) if depth else im
 
 
 def edges(photo, im):

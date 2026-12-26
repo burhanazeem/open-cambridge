@@ -35,6 +35,9 @@ With an AI assistant, ask for "a model of 55 Fayerweather St" and point it to [W
 | Camera position, window sizes in feet | `solve.py` | no |
 | 3D model (GLB) | `build.py` | no |
 | Model over photo, four views, before and after | `look.py` | no |
+| Photo painted on the model, seen from the sides and above | `drape.py` | no |
+| Paint color of each wall, measured from the photo by height | `paint.py` | no |
+| Each window: photo beside model, measured colors | `panes.py` | no |
 | Score against laser and floor area | `check.py` | no |
 | Pass, or the reasons a person or stronger model should look | `gate.py` | no |
 | Offline viewer and shareable record | `pack.py` | no |

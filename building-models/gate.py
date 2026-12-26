@@ -88,6 +88,19 @@ def main(d):
                 if not (1.2 < w < 6 and 1.3 < z1 - z0 < 8.5):
                     odd.append(p["name"])
         out["off_the_wall"], out["odd_size"] = lost, odd
+        low = np.load(d / "points.npy")
+        low = low[low[:, 3] == 2]
+        for p in real:  # roof corners alone can fit a camera that is feet off at the ground: doors show it
+            if p["type"] == "door" and p["name"] in kept:
+                u0, u1, z0, z1 = sol["boxes"][p["name"]]
+                axis = 0 if p["wall"] in ("front", "back") else 1
+                at = [p["at"], (u0 + u1) / 2][:: 1 if axis == 0 else -1]
+                sill = z0 - float(np.median(low[np.argsort(np.hypot(*(low[:, :2] - at).T))[:15], 2]))
+                out["door_ft"], out["sill_ft"] = round(z1 - z0, 1), round(sill, 1)
+                if not 5.8 < z1 - z0 < 8.8:
+                    why.append(f"a door {z1 - z0:.1f} ft tall")
+                if not -0.4 < sill < 7:
+                    why.append(f"a door sill {sill:.1f} ft above the ground")
         if out["corner_px"] > 20:
             why.append(f"corners miss by {out['corner_px']} px")
         if s is not None and s < 0.58:
@@ -98,6 +111,10 @@ def main(d):
             why.append("window boxes do not sit on edges in the photo")
         if len(lost) + len(odd) > max(1, 0.2 * len(B)):
             why.append(f"{len(lost)} openings off the wall, {len(odd)} an odd size")
+        if (d / "windows.json").exists():
+            out["buried"] = [n for n, v in json.load(open(d / "windows.json"))["windows"].items() if v["buried"]]
+            if out["buried"]:
+                why.append(f"{len(out['buried'])} windows buried in a wall")
     if (d / "check.json").exists():  # a photo cannot show most of the roof, the laser can
         out["roof_ft"] = json.load(open(d / "check.json"))["model"]["median_ft"]
         if out["roof_ft"] > 0.5:

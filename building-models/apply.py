@@ -5,7 +5,7 @@
 
 readings.json: {"9544": {"material": "brick", "colors": {...}, "marks": [[u, v, "A.fl"], ...], ...}}
 
-Pixels are read off read.png. Keys: material, roof (material names), colors, photo, marks, edges, openings, porches, bays, dormers, blank, notes, unresolved,
+Pixels are read off read.png. Keys: material, roof (material names), colors, photo, marks, edges, openings, windows, paint, porches, bays, dormers, blank, notes, unresolved,
 drop (part names to remove), set ({part: {field: value}}), parts (extra parts). SPEC.md explains them.
 """
 
@@ -41,7 +41,7 @@ def apply(spec, r):
     spec["parts"] = [p for p in spec["parts"] if p["name"] not in have] + r.get("parts", [])
     if r.get("marks"):
         spec["photos"] = {r.get("photo", "photo-0"): dict(marks=r["marks"], edges=r.get("edges", []))}
-    for k in ("colors", "openings", "porches", "bays", "dormers", "blank", "stoop", "notes", "unresolved"):
+    for k in ("colors", "openings", "porches", "bays", "dormers", "windows", "paint", "blank", "stoop", "notes", "unresolved"):
         if k in r:
             spec[k] = r[k]
     spec["fill"] = r.get("fill", True)

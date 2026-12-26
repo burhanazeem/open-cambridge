@@ -30,12 +30,15 @@ This builds the model and prints the gate's verdict. The two flags are saved wit
 
 ## 3. Review
 
-View `DIR/compare.png` and `DIR/views.png`. Fix `readings.json` and apply again, in this order:
+View `DIR/drape.png`, `DIR/compare.png` and `DIR/views.png`. Fix `readings.json` and apply again, in this order:
 
-1. Red edges that miss real edges. Everything wrong means a wrong corner name. One thing wrong means its position.
-2. The roof. Compare it with the laser score. Do not remove a dormer or chimney the laser measured because the photo does not show it.
-3. Porches and bays modeled as solid blocks, or missing.
-4. Missing or extra windows and doors, then colors.
+1. The photo painted on the model, in `drape.png`. Siding should end where walls end. Sky, a neighbor or part of the front painted on a side wall means the camera or that wall is off, even if the edges in `compare.png` look right. The front of the house spilling onto the ground means the height is off: mark a corner at ground level, as `[x, y, X, Y, Z]`. Ignore trees and cars.
+2. Red edges that miss real edges. Everything wrong means a wrong corner name. One thing wrong means its position.
+3. The roof. Compare it with the laser score. Do not remove a dormer or chimney the laser measured because the photo does not show it.
+4. Porches and bays modeled as solid blocks, or missing.
+5. Openings. `DIR/openings.png` outlines measured openings in green and guessed windows in red on the photo. A red box on a wall you can see is a mistake: list the real window, or add the wall to `blank`. Then missing or extra windows and doors. A window marked BURIED in `DIR/windows.png` is behind another wall.
+6. Paint. `DIR/paint.png` straightens each wall beside the model, with its color at each height and a red bar where that differs. `DIR/paint.json` has the numbers. Correct `colors`, and add `paint` for a foundation or band you can see in the photo. A red bar over a shrub, shadow, car or snow is not paint.
+7. Window style. `DIR/windows.png` puts each window from the photo beside the same window in the model. Set `windows` for muntins and sash type, and `trim` and `frame` colors. `DIR/windows.json` has the colors measured from the photo: use them unless shade, glare or a branch spoiled them.
 
 `PY building-models/look.py DIR --zoom photo-0 u0 v0 u1 v1` compares a small region. Two rounds normally do it. Stop when the remaining differences are smaller than a window frame. A gate pass is not a review: look anyway.
 

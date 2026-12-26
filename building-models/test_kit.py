@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-import build, check, draft, gather, made, pack, shorthand, solve, survey
+import build, check, draft, gather, made, pack, paint, shorthand, solve, survey
 
 
 def house(d):
@@ -109,6 +109,44 @@ class Kit(unittest.TestCase):
         by_hand = dict(type="window", name="mine", wall="front", at=-4, px=["photo-0", 0, 0, 9, 9])
         kept = shorthand.expand(dict(parts=[body, by_hand]), facts, {"mine": [5, 8, 4, 9]})
         self.assertEqual([p["at"] for p in kept if p["name"] == "mine"], [-4])
+
+    def test_window_style_and_bay_face(self):
+        bay = dict(type="mass", name="bay 1", area=[[-19, 6], [-20, 6], [-20, 3], [-22.4, 2], [-22.4, -1], [-20, -2], [-20, -5], [-19, -5]], top=20)
+        self.assertAlmostEqual(shorthand.face(dict(parts=[bay]), "front bay 1")[1], -22.4)
+        spec = dict(parts=[bay], openings=[{"on": "front bay 1", "px": [[0, 0, 9, 9], [9, 0, 18, 9]]}], windows={"*": {"grid": [2, 1]}, "* 2": {"grid": [0, 0]}})
+        got = {p["name"]: p.get("grid") for p in shorthand.expand(spec, dict(around=dict(neighbors=[]))) if p["type"] == "window"}
+        self.assertEqual(got, {"front bay 1 window 1": [2, 1], "front bay 1 window 2": [0, 0]})
+
+    def test_mapped_steps_move_to_the_door(self):
+        body = dict(type="mass", name="A", area=[0, 30, -12, 12], top=20)
+        steps = {"type": "steps", "name": "steps 1", "wall": "front", "at": -1, "z": 2.6, "span": [4, 8], "count": 4, "from": "guess"}
+        spec = dict(parts=[body, steps], openings=[{"on": "front A", "door": [[0, 0, 9, 9]]}])
+        got = shorthand.expand(spec, dict(around=dict(neighbors=[])), {"front A door 1": [3, 6, 1.8, 8.5]})
+        self.assertEqual([(p["span"], p["z"]) for p in got if p["type"] == "steps"], [([2.5, 6.5], 1.8)])
+
+    def test_guess_copies_the_nearest_window_on_its_floor(self):
+        w = lambda n, at: {"type": "window", "name": n, "wall": "front", "at": at, "px": ["photo-0", 0, 0, 1, 1], "grid": [2, 1] if n == "near" else [3, 2]}
+        parts = [w("near", 0), w("far", -30), w("attic", 0), {**w("picture", 0), "panes": 3}]
+        boxes = {"near": [0, 2.4, 4, 9], "far": [0, 3, 4, 9], "attic": [0, 2, 20, 23], "picture": [0, 4, 4, 9]}
+        self.assertEqual(shorthand.neighbor(parts, boxes, (3, 8), (4, 9)), (2.4, {"grid": [2, 1]}))
+        self.assertIsNone(shorthand.neighbor(parts, boxes, (3, 8), (12, 17)))
+
+    def test_window_on_a_bay_side_is_not_drawn_twice(self):
+        bay = dict(type="mass", name="bay 1", area=[[0, -6], [-3, -3], [-3, 3], [0, 6]], top=20)
+        w = lambda n: {"type": "window", "name": f"front bay 1 window {n}", "wall": "front", "at": -3, "px": ["photo-0", 0, 0, 1, 1]}
+        parts = [bay, w(1), w(2)]
+        boxes = {"front bay 1 window 1": [-1.5, 1.5, 4, 9], "front bay 1 window 2": [3.8, 5, 4.1, 9]}
+        sides = shorthand.beside({}, parts, boxes)
+        self.assertEqual(len(sides), 2)  # one on each slanted side
+        self.assertEqual([p.get("hidden", False) for p in parts[1:]], [False, True])
+
+    def test_paint_finds_a_foundation(self):
+        n = np.random.default_rng(1)
+        z, u = n.uniform(0, 20, 60000), n.uniform(0, 20, 60000)
+        bgr = np.where((z < 3)[:, None], (156, 151, 150), (61, 58, 110)) + n.normal(0, 3, (60000, 3))
+        body, some, _ = paint.bands(z, bgr, u)
+        self.assertEqual([b["z"] for b in some], [[0, 3]])
+        self.assertLess(paint.apart(np.array([[61, 58, 110.0]]), np.array([[int(body[i : i + 2], 16) for i in (5, 3, 1)]], float))[0], 2)
 
     def test_reader_flags(self):
         r, rest = made.flags(["r.json", "--model", "any-vendor/model-2", "9544", "--thinking", "8192"])

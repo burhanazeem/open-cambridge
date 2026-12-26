@@ -24,13 +24,24 @@ Orange `bay N` areas are parts of the footprint in front of a wing: a bay window
   For windows joined in one frame, use a separate entry with `"panes": 2` or 3. Other options for an entry:
   `"shutters": true`, `"hood": true` (small roof over a door), `"grid": [3, 2]` (small panes across, down).
   A door box covers the door leaf only, down to its sill.
+- `windows`: muntins and sash type, by window name, from `windows.png` after the first build. `"*"` covers all, and a later
+  pattern wins: `{"*": {"grid": [2, 1], "both": true}, "front A window 3": {"grid": [0, 0]}}`. `grid` is panes across and up.
+  Without `both` it divides the upper sash only. With `both` it divides the whole window, so six-over-six is `[3, 4]` and
+  two-over-two is `[2, 1]`. Joined windows can take one pattern each: `[[2, 2], [3, 2], [2, 2]]`. `"style": "casement"` has no middle rail. Leave out what you cannot see.
 - `bays`: `[{"on": "front A", "px": [...], "depth": 2.5, "floors": 1}]` a projecting bay window the plan does not show
   as `bay N`. The box covers the whole bay. Do not also list its windows.
 - `porches`: `{"bay 1": {"top": 12, "levels": [3], "open": ["front"], "steps": "front"}}` when a `bay N` or wing is
   really an open porch. `top` is its roof height and `levels` its floor heights, in feet. `"gable": 4` for a pitched
   porch roof rising 4 ft, `"deck": true` for railings on top, `"rail": false` for no railings.
+- `blank`: `["left A"]` a wall you can see that has no windows. Walls with nothing listed get guessed windows, copied from the
+  nearest measured one on that floor. So for every wall in view, list its windows or list it here.
+- Ground: when a wall corner's foot is in view, add it to `marks` as `[x, y, X, Y, Z]`, with `Z` the ground height there. Roof
+  corners alone can fit well and still leave doors and steps feet too high or too low.
 - `material`: `wood`, `brick`, `concrete` (also stucco) or `stone`.
-- `colors`: hex for `wood` (or whichever material), `trim`, `door`, and `roof` if visible. Judge the sunlit color.
+- `colors`: hex for `wood` (or whichever material), `trim`, `frame` (the window sash), `door`, and `roof` if visible. Judge the sunlit color.
+- `paint`: `[{"on": "bay 1", "z": [9, 11.2], "color": "#b89c7c"}]` a stretch of wall in another color, between two heights
+  in feet: a foundation, a band between floors. Start a foundation at -5. Add `"wall": "front"` to color one side only.
+  Usually set after the first build, from `paint.png`. The projected photo is a check, never a texture for the model.
 - `notes`: anything important the keys cannot say. `skip`: a reason, if the photo is unusable or shows another building.
 
 ## Example

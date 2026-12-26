@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 # Everything that can change a reading or the shape. Editing help text elsewhere does not make old models look outdated.
-KIT = "gather survey draft sheet apply shorthand solve build check gate".split()
+KIT = "gather survey draft sheet apply shorthand solve build panes paint check gate".split()
 FILES = [f"{n}.py" for n in KIT] + ["READING.md", "requirements.txt"]
 WHO = "Say who read the photo: --model ID --thinking LEVEL (write unknown if you cannot tell), or --by-hand."
 

@@ -50,7 +50,7 @@ def reading(row):
 
 def finish(row):
     d, warn = WORK / row, ""
-    for s in ("solve", "build", "look", "check", "gate", "pack"):
+    for s in ("solve", "build", "look", "panes", "drape", "paint", "check", "gate", "pack"):
         code, text = run(s, d)
         if code:
             return f"{row}: {s} stopped: {text.splitlines()[-1]}"

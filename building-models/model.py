@@ -51,9 +51,9 @@ def start(target):
 
 
 def finish(d):
-    for s in ("solve", "build", "look", "check", "gate", "pack"):
+    for s in ("solve", "build", "look", "panes", "drape", "paint", "check", "gate", "pack"):
         step(s, d)
-    print(f"Review {d}/compare.png and {d}/views.png")
+    print(f"Review {d}/drape.png, {d}/paint.png, {d}/windows.png, {d}/compare.png and {d}/views.png")
 
 
 def main(a):

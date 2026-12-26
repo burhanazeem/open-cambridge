@@ -8,6 +8,7 @@
   "blank":    ["left A"]     walls seen to have no windows
 """
 
+from fnmatch import fnmatchcase as fnmatch
 import numpy as np, shapely
 from shapely.geometry import Polygon, box
 
@@ -39,6 +40,9 @@ def face(spec, on):
             if not g.contains(shapely.Point(probe)):
                 k = round(m[ax] * 2) / 2
                 found[k] = (found.get(k, (0, 0))[0] + L, m[ax])
+    front = [m for L, m in found.values() if L > 1.5]
+    if name.startswith("bay") and front:  # a bay is named for its projecting face, however short
+        return wall, float(max(front, key=lambda m: sg * m)), *((y0, y1) if ax == 0 else (x0, x1))
     at = max(found.values())[1] if found else dict(front=x0, back=x1, left=y1, right=y0)[wall]
     return wall, float(at), *((y0, y1) if ax == 0 else (x0, x1))
 
@@ -100,6 +104,11 @@ def expand(spec, facts, boxes=None):
                 k = f"{o['on']} {'door' if kind == 'door' else 'window'}"
                 n[k] = n.get(k, 0) + 1
                 parts.append({"type": "door" if kind == "door" else "window", "name": f"{k} {n[k]}", "wall": wall, "at": at, "auto": True, "out": o.get("out", 0), "px": [o.get("photo", photo), *q], "from": "photo", **{k: o[k] for k in KEEP if k in o}})  # fmt: skip
+    for p in parts:  # muntins and sash type by window name; a later, narrower pattern wins
+        if p["type"] == "window" and "px" in p:
+            for k, o in spec.get("windows", {}).items():
+                if fnmatch(p["name"], k):
+                    p.update(o)
     for p in parts:
         if p.get("auto") and p["name"] in boxes:
             p["at"] = surface(parts, p, boxes[p["name"]]) + p.pop("out", 0) * SIDE[p["wall"]][1]
@@ -136,8 +145,8 @@ def expand(spec, facts, boxes=None):
         if o.get("window", True):
             w = (u1 - u0) * 0.2
             parts.append({"type": "window", "name": f"{name} glass", "wall": wall, "at": at, "box": [u0 + w, u1 - w, z0 + 0.3, eave - 0.5], "trim": "none", "from": "photo"})
-    parts = [p for p in parts if not off_wall(p, parts, boxes)]
-    parts += beside(spec, parts, boxes)
+    turned = beside(spec, parts, boxes)  # first, since a window on a bay's slant is off its front wall
+    parts = [p for p in parts if p.get("hidden") or not off_wall(p, parts, boxes)] + turned
     if spec.get("stoop", True):  # a door above the ground gets plain steps, unless the City mapped some there
         have = [p for p in parts if p["type"] == "steps" or "porch" in p["name"] or p["name"].rsplit(" floor", 1)[0] in spec.get("porches", {})]
         for p in [p for p in parts if p["type"] == "door" and p["name"] in boxes]:
@@ -145,21 +154,33 @@ def expand(spec, facts, boxes=None):
             ax, sg = SIDE[p["wall"]]
             at = shapely.Point((p["at"], (u0 + u1) / 2) if ax == 0 else ((u0 + u1) / 2, p["at"]))
             near = [q for q in have if q["type"] == "steps" and q["wall"] == p["wall"] and at.distance(shapely.Point((q["at"], sum(q["span"]) / 2) if ax == 0 else (sum(q["span"]) / 2, q["at"]))) < 8] + [q for q in have if "area" in q and shape(q["area"]).distance(at) < 2]
+            for q in [q for q in near if q["type"] == "steps" and q.get("from") == "guess"][:1]:  # the City's outline is rough: the photo places the door
+                c, w = (u0 + u1) / 2, q["span"][1] - q["span"][0]
+                q["span"] = [round(c - w / 2, 2), round(c + w / 2, 2)]
+                if abs(q["at"] - p["at"]) < 3 and z0 > 0.9:
+                    q["z"], q["count"] = round(z0, 2), max(2, round(z0 / 0.6))
             if z0 > 0.9 and not near:
                 parts.append({"type": "block", "name": f"{p['name']} landing", "wall": p["wall"], "area": sorted([p["at"], p["at"] + sg * 3]) + [u0 - 0.6, u1 + 0.6] if ax == 0 else [u0 - 0.6, u1 + 0.6] + sorted([p["at"], p["at"] + sg * 3]), "z": ["ground", z0], "material": "concrete", "from": "photo"})
                 parts.append({"type": "steps", "name": f"{p['name']} steps", "wall": p["wall"], "at": p["at"] + sg * 3, "z": z0, "span": [u0 - 0.6, u1 + 0.6], "count": max(2, round(z0 / 0.6)), "material": "concrete", "from": "guess"})
     if spec.get("fill") and boxes is not None:
         parts += guesses(spec, facts, parts, boxes)
+    for p in parts:  # guessed windows take the house style
+        if p.get("from") == "guess" and p["type"] in ("window", "windows", "fill"):
+            for k, v in spec.get("windows", {}).get("*", {}).items():  # unless they already copy a neighbor
+                p.setdefault(k, v)
     return parts
 
 
 def beside(spec, parts, boxes):
-    """Repeat a bay's front windows on its slanted sides, which wall-by-wall pixels cannot measure."""
+    """Windows on a bay's slanted sides. One marked there in the photo is turned onto that side; a side with none marked repeats the front ones."""
     out = []
     for p in [p for p in parts if p["type"] == "mass" and p["name"].startswith("bay") and np.ndim(p["area"][0])]:
         P = np.array(p["area"])
         c = P.mean(0)
-        rows = [boxes[w["name"]] for w in parts if w["type"] == "window" and not w.get("hidden") and w["name"].split(" ", 1)[1].startswith(p["name"] + " ") and w["name"] in boxes]
+        own = [w for w in parts if w["type"] == "window" and not w.get("hidden") and w["name"].split(" ", 1)[1].startswith(p["name"] + " ") and w["name"] in boxes]
+        flat = [sorted((a[1], b[1])) for a, b in zip(P, np.roll(P, -1, 0)) if abs(a[0] - b[0]) < 0.12 * abs(a[1] - b[1]) and min(a[0], b[0]) < P[:, 0].min() + 0.3]
+        aside = [w for w in own if w["wall"] == "front" and flat and P[:, 1].min() - 0.5 < np.mean(boxes[w["name"]][:2]) < P[:, 1].max() + 0.5 and not flat[0][0] - 0.3 < np.mean(boxes[w["name"]][:2]) < flat[0][1] + 0.3]
+        rows = [boxes[w["name"]] for w in own if w not in aside]
         rows += [w["box"] for w in parts if w["type"] == "window" and w["name"].startswith(p["name"] + " window")]
         for a, b in zip(P, np.roll(P, -1, 0)):
             e, L = b - a, np.hypot(*(b - a))
@@ -167,7 +188,14 @@ def beside(spec, parts, boxes):
                 continue
             m, n = (a + b) / 2, np.array([e[1], -e[0]]) / L
             n = n if n @ (m - c) > 0 else -n
-            for z in sorted({(round(r[2], 1), round(r[3], 1)) for r in rows}):
+            here = [w for w in aside if n[0] < 0 and (np.mean(boxes[w["name"]][:2]) - np.mean(flat[0])) * n[1] > 0]
+            for w in here:
+                w["hidden"] = True  # drawn on the slanted side instead of facing the street
+            floors = []
+            for r in sorted([boxes[w["name"]] for w in here] or rows, key=lambda r: r[2]):  # one window a floor
+                if not floors or r[2] > floors[-1][1] - 1:
+                    floors.append((round(r[2], 1), round(r[3], 1)))
+            for z in floors:
                 w = min(2.6, L - 0.7) / 2
                 out.append({"type": "window", "name": f"{p['name']} side {len(out) + 1}", "wall": "front", "at": 0, "box": [-w, w, *z], "turn": [*m.round(2).tolist(), float(np.degrees(np.arctan2(n[1], n[0]))) - 180], "from": "photo"})
     return out
@@ -264,6 +292,25 @@ def levels(parts, boxes, eave):
     return rows
 
 
+LOOK = ("style", "grid", "both", "trim", "sill", "lintel", "shutters")
+
+
+def neighbor(parts, boxes, at, z):
+    """The nearest measured window on the same floor, as (width, looks). Picture windows, tiny ones and other floors do not count."""
+    best = None
+    for p in parts:
+        b = boxes.get(p["name"])
+        if p["type"] != "window" or "px" not in p or b is None or np.ndim(p.get("panes", 1)) or p.get("panes", 1) != 1:
+            continue
+        w, m = b[1] - b[0], ((p["at"], (b[0] + b[1]) / 2) if SIDE[p["wall"]][0] == 0 else ((b[0] + b[1]) / 2, p["at"]))
+        if not 1.8 < w < 4.2 or min(b[3], z[1]) - max(b[2], z[0]) < 0.6 * (z[1] - z[0]):
+            continue
+        d = np.hypot(m[0] - at[0], m[1] - at[1])
+        if best is None or d < best[0]:
+            best = d, round(w, 1), {k: p[k] for k in LOOK if k in p}
+    return best and best[1:]
+
+
 def guesses(spec, facts, parts, boxes):
     out, seen = [], {" ".join(o["on"].split()) for o in spec.get("openings", [])} | set(spec.get("blank", []))
     body = [p for p in spec["parts"] if p["type"] == "mass" and "base" not in p and p["name"] not in spec.get("porches", {})]
@@ -287,5 +334,6 @@ def guesses(spec, facts, parts, boxes):
                 eave = min(top_at(p, *pt(c, 0)) for c in cs)
                 for j, (z0, z1) in enumerate(levels(parts, boxes, eave)):
                     if z1 < eave - 0.7:
-                        out.append({"type": "fill", "name": f"{wall} {p['name']} {len(out)}", "wall": wall, "at": at, "centers": [round(c, 1) for c in cs], "width": 2.8, "z": [round(float(z0), 1), round(float(z1), 1)]})
+                        width, looks = neighbor(parts, boxes, pt((lo + hi) / 2, 0), (z0, z1)) or (2.8, {})
+                        out.append({"type": "fill", "name": f"{wall} {p['name']} {len(out)}", "wall": wall, "at": at, "centers": [round(c, 1) for c in cs], "width": width, "z": [round(float(z0), 1), round(float(z1), 1)], **looks})
     return out
