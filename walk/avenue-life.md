@@ -1,6 +1,6 @@
 # Mass Ave street furniture and people
 
-The Illustrated layer in [Walk](../walk.html#street=central) shows a still reconstruction. Geometry mode omits these additions. They do not affect parcel records, the 1916 street, route instructions, live vehicle positions or collision boundaries.
+The Illustrated layer in [Walk](../walk.html#street=central) includes this fixed snapshot alongside [moving pedestrians, runners and cyclists](STREET-LIFE.md). Geometry mode omits these additions. They do not affect parcel records, the 1916 street, route instructions, live vehicle positions or collision boundaries.
 
 ## What the records support
 

@@ -305,8 +305,9 @@ function makeAtlas() {
 
 // Keep Lambert lighting, shadow maps, fog and color management intact. The
 // small view-dependent glint is an illustrated horizon, not a captured scene.
-export function buildingFinish() {
+export function buildingFinish(renderer) {
   const atlas = makeAtlas();
+  renderer?.initTexture(atlas);
   const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.facadeAtlas = { value: atlas };
