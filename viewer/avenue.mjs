@@ -158,7 +158,7 @@ function horizon(group, all, near, x, y, mobile) {
   return mesh;
 }
 
-export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky, mobile, textured }) {
+export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky, mobile, textured, square }) {
   const lines = axis(streets);
   const field = roofField(near, x, y, mobile, illustrationHeight);
   field.paths = streets.paths;
@@ -167,7 +167,7 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
   const affected = new Map();
   const skyline = horizon(group, all, near, x, y, mobile);
   const life = new T.Group();
-  avenueLife(life, streets, x, y, mats, mobile);
+  avenueLife(life, streets, x, y, mats, mobile, square);
   avenuePaint(life, x, y, mobile, streets, lines);
   avenueTransit(life, streets, x, y, mats, mobile);
   avenueBridge(life, streets, x, y, mats, mobile, ground);
