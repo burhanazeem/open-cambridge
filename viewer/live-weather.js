@@ -141,15 +141,21 @@ export function parseOpenMeteo(data) {
 export async function fetchWeather(signal = new AbortController().signal, request = fetch) {
   for (const [url, parse] of [[nws, parseNWS], [meteo, parseOpenMeteo]]) {
     if (signal.aborted) break;
+    // Keep the same five-second deadline and cancellation on browsers without AbortSignal.any.
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    signal.addEventListener("abort", abort, { once: true });
+    const timeout = setTimeout(abort, 5000);
     try {
-      const response = await request(url, {
-        signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
-      });
+      const response = await request(url, { signal: controller.signal });
       if (!response.ok) continue;
       const weather = parse(await response.json());
-      if (fresh(weather, Date.now())) return weather;
+      if (!controller.signal.aborted && fresh(weather, Date.now())) return weather;
     } catch {
       // A timeout, network error or malformed observation can use the next source.
+    } finally {
+      clearTimeout(timeout);
+      signal.removeEventListener("abort", abort);
     }
   }
   return null;

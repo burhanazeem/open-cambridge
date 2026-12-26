@@ -335,6 +335,8 @@ export async function walkTrains(scene, water) {
     for (const k of kinds.values()) {
       k.solid.count = k.n;
       k.ghost.count = k.g;
+      // Three.js caches the raycast bounds, but each update can move or replace every car.
+      k.solid.boundingSphere = k.ghost.boundingSphere = null;
       k.solid.instanceMatrix.needsUpdate = k.ghost.instanceMatrix.needsUpdate = true;
     }
     stems.count = ghostCount;
