@@ -168,7 +168,13 @@ export function drapeGeometry(geometry, terrain, center) {
   const names = Object.keys(geometry.attributes), { west, north } = terrain.data.grid;
   names.sort((a, b) => (b === "position") - (a === "position") || (b === "normal") - (a === "normal"));
   const sizes = names.map((n) => geometry.attributes[n].itemSize),
-    arrays = names.map((n) => geometry.attributes[n].array);
+    arrays = names.map((n) => {
+      // A normalized byte color becomes a float after clipping. Interpolate
+      // its linear channel value, or all nonzero colors will saturate.
+      const a = geometry.attributes[n];
+      if (!a.normalized) return a.array;
+      return Float32Array.from(a.array, (_, i) => a.getComponent(Math.floor(i/a.itemSize), i%a.itemSize));
+    });
   // One vertex: lattice u and v, then position, normal and the other attributes.
   const S = 2 + sizes.reduce((a, b) => a + b, 0);
   const index = geometry.index?.array, count = index ? index.length : geometry.attributes.position.count;
@@ -186,6 +192,10 @@ export function drapeGeometry(geometry, terrain, center) {
     lo[0] = Math.floor(u - r); hi[0] = Math.ceil(u + r);
     lo[1] = Math.floor(v - r); hi[1] = Math.ceil(v + r);
   }
+  // Each intersection is shared by both halves. Reuse its storage only
+  // after the parts that reference it have been emitted into the output.
+  const cuts = [];
+  let used = 0;
   // Split a polygon by a*u + b*v = c into the part below and the part above.
   function split(poly, a, b, c) {
     const below = [], above = [], n = poly.length;
@@ -197,7 +207,7 @@ export function drapeGeometry(geometry, terrain, center) {
       if (d <= 0) below.push(p);
       if (d >= 0) above.push(p);
       if (d * e < 0) {
-        const t = d / (d - e), m = new Float64Array(S);
+        const t = d / (d - e), m = cuts[used++] ??= new Float64Array(S);
         for (let h = 0; h < S; h++) m[h] = p[h] + (q[h] - p[h]) * t;
         below.push(m);
         above.push(m);
@@ -249,12 +259,16 @@ export function drapeGeometry(geometry, terrain, center) {
     for (; k < end && rest.length > 2; k++) {
       if (max <= k + 1 + 1e-7) return visit(rest, k);
       const [part, more] = split(rest, a, b, k + 1);
+      // Keep the edge shared with 'more', release cuts made inside this band.
+      const mark = used;
       visit(part, k);
+      used = mark;
       rest = more;
     }
   }
   const corner = [0, 1, 2].map(() => new Float64Array(S));
   for (let f = 0; f < count; f += 3) {
+    used = 0;
     const tri = corner;
     for (let c = 0; c < 3; c++) {
       const i = index ? index[f + c] : f + c, p = tri[c];
@@ -463,28 +477,31 @@ function drapePaint(mesh, terrain) {
 // the lowest ground along the footprint.
 export function buildingSite(b, terrain, streets) {
   if (!terrain.enabled) return { base: 0, bottom: 0, low: 0, high: 0, street: 0 };
-  const points = [];
+  const road = streets?.paths && streetDirection(streets, (b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2, b.address);
+  // Keep just the distance along the street direction and the corresponding
+  // height. Accumulate the street average in the original sampling order.
+  const samples = [];
+  let low = Infinity, high = -Infinity, edge = -Infinity;
   for (const [ring] of b[3])
     for (let i = 0; i < ring.length; i += 2) {
       const j = (i + 2) % ring.length, x = ring[i] / 10, y = ring[i + 1] / 10,
         dx = ring[j] / 10 - x, dy = ring[j + 1] / 10 - y, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / SAMPLE));
       for (let k = 0; k < n; k++) {
-        const u = x + (dx * k) / n, v = y + (dy * k) / n;
-        points.push([u, v, terrain.elevationAt(u, v)]);
+        const u = x + (dx * k) / n, v = y + (dy * k) / n, h = terrain.elevationAt(u, v);
+        const reach = road ? u * road.dx + v * road.dy : 0;
+        low = Math.min(low, h);
+        high = Math.max(high, h);
+        edge = Math.max(edge, reach);
+        samples.push(reach, h);
       }
     }
-  let low = Infinity, high = -Infinity;
-  for (const p of points) {
-    low = Math.min(low, p[2]);
-    high = Math.max(high, p[2]);
+  let sum = 0, count = 0;
+  for (let i = 0; i < samples.length; i += 2) {
+    if (samples[i] <= edge - 6) continue;
+    sum += samples[i + 1];
+    count++;
   }
-  const road = streets?.paths && streetDirection(streets, (b.box[0] + b.box[2]) / 2, (b.box[1] + b.box[3]) / 2, b.address);
-  let front = points;
-  if (road) {
-    const reach = (p) => p[0] * road.dx + p[1] * road.dy, edge = Math.max(...points.map(reach));
-    front = points.filter((p) => reach(p) > edge - 6);
-  }
-  const street = front.reduce((sum, p) => sum + p[2], 0) / front.length;
+  const street = sum / count;
   return { base: Math.max(street, Math.min(high - BURY, street + LIFT)), bottom: low - MARGIN, low, high, street };
 }
 
@@ -496,8 +513,11 @@ const footingBrick = tint(0xb9a298), footingStone = tint(0xa7a197), footingPlain
 export function seatBuildings(group, terrain, { find, byId, streets, mats, plain, sites = new Map() }) {
   if (!terrain.enabled) return sites;
   function site(b) {
-    if (!sites.has(b)) sites.set(b, buildingSite(b, terrain, streets));
-    return sites.get(b);
+    const cached = sites.get(b);
+    if (cached) return cached;
+    const result = buildingSite(b, terrain, streets);
+    sites.set(b, result);
+    return result;
   }
   const brick = foundation(plain ? mats.solid : mats.brick), stone = foundation(mats.solid);
   // The finish of a building's own footing course wins, so corners show one material.
@@ -506,13 +526,22 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     : ["stone", "concrete", "stucco", "glass", "metal", "drum"].includes(
         group.userData.districtWalls?.get(b[4])?.kind ?? b[7]?.[0],
       ) ? [stone, footingStone] : [brick, footingBrick]);
-  const seen = new Set();
+  // Index edges by the lesser endpoint's x coordinate. Check all remaining
+  // coordinates and the owner exactly, without serializing floats per edge.
+  const seen = new Map();
+  function duplicate(row, x, z, X, Z) {
+    if (x > X || (x === X && z > Z)) return duplicate(row, X, Z, x, z);
+    let edges = seen.get(x);
+    if (!edges) seen.set(x, edges = []);
+    for (let i = 0; i < edges.length; i += 4)
+      if (edges[i] === z && edges[i + 1] === X && edges[i + 2] === Z && edges[i + 3] === row) return true;
+    edges.push(z, X, Z, row);
+    return false;
+  }
   function skirt(b, x, z, X, Z, top) {
-    const { base, bottom } = site(b);
     if (Math.hypot(X - x, Z - z) < 0.05) return;
-    const ends = [x + "," + z, X + "," + Z].sort().join("/") + "/" + b[4];
-    if (seen.has(ends)) return;
-    seen.add(ends);
+    if (duplicate(b[4], x, z, X, Z)) return;
+    const { base, bottom } = site(b);
     const [batch, color] = footing(b);
     batch.quad(b[4], x, z, X, Z, bottom, base + top, color, base);
   }
@@ -535,8 +564,8 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     else if (d.instances) seatInstances(root, d.instances);
     else if (d.bldgID) {
       const b = byId(d.bldgID);
-      if (b) seatShell(root, () => b);
-    } else if (d.rows) seatShell(root, (face) => find(d.rows[face]));
+      if (b) seatShell(root, b);
+    } else if (d.rows) seatShell(root);
   }
   for (const batch of new Set([brick, stone])) batch.mount(group);
   return sites;
@@ -547,27 +576,31 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     const found = new Map();
     for (const mesh of group.children) {
       if (mesh.name !== "Glazing" || !mesh.userData.instances) continue;
-      const m = mesh.instanceMatrix.array;
-      mesh.userData.instances.forEach((row, i) => {
-        const b = find(row);
-        if (!b) return;
-        const { base, high } = site(b), k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
-        if (high - base < BURY + 0.2) return;
-        if (terrain.elevationAt(m[k + 12], -m[k + 14]) < base + y - half + 0.5) return;
+      const m = mesh.instanceMatrix.array, rows = mesh.userData.instances;
+      let placement;
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        if (!i || row !== rows[i - 1]) {
+          const b = find(row);
+          placement = b && site(b);
+        }
+        if (!placement || placement.high - placement.base < BURY + 0.2) continue;
+        const k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
+        if (terrain.elevationAt(m[k + 12], -m[k + 14]) < placement.base + y - half + 0.5) continue;
         if (!found.has(row)) found.set(row, []);
         found.get(row).push([m[k + 12], m[k + 14], y, half + 2]);
-      });
+      }
     }
     return found;
   }
   // The pane itself, or the sill, head, bars and shutters around it.
-  function besideSunk(row, x, y, z) {
-    return sunk.get(row)?.some((p) => Math.abs(y - p[2]) < p[3] && Math.hypot(x - p[0], z - p[1]) < 3.2);
+  function besideSunk(panes, x, y, z) {
+    return panes.some((p) => Math.abs(y - p[2]) < p[3] && Math.hypot(x - p[0], z - p[1]) < 3.2);
   }
 
   // Farther walls carry their windows in the texture, one column to each unit of u and one storey to
   // each unit of v. Cover the storeys that the hill cuts with the plain strip under the same windows.
-  function blankWall(b, blank, p, uv, color, [a, e, o]) {
+  function blankWall(b, blank, p, uv, color, a, e, o) {
     const { base, high } = site(b);
     if (high - base < BURY + 0.2) return;
     const at = (i) => [p.getX(i), p.getY(i), p.getZ(i), uv.getX(i), uv.getY(i)], A = at(a), E = at(e), O = at(o);
@@ -608,16 +641,24 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     const m = mesh.instanceMatrix.array, color = new T.Color();
     const bases = mesh.material.userData.architecture && new Float32Array(mesh.count);
     if (bases) mesh.geometry.setAttribute("wallBase", new T.InstancedBufferAttribute(bases, 1));
+    const trim = mesh.name === "Architectural trim", glazing = mesh.name === "Glazing";
+    // Windows, bars and trim arrive in long runs owned by the same building.
+    let placement, panes;
     for (let i = 0; i < mesh.count; i++) {
-      const b = find(rows[i]), k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
+      if (!i || rows[i] !== rows[i - 1]) {
+        const b = find(rows[i]);
+        placement = b && site(b);
+        panes = sunk.get(rows[i]);
+      }
+      const k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
       // Street furniture can share a batch with a building, without a source row.
-      if (!b) {
+      if (!placement) {
         const h = terrain.elevationAt(m[k + 12], -m[k + 14]);
         if (bases) bases[i] = h;
         m[k + 13] += h;
         continue;
       }
-      const { base, bottom } = site(b);
+      const { base, bottom } = placement;
       if (bases) bases[i] = base;
       m[k + 13] += base;
       if (mesh.userData.seatTrim) {
@@ -636,12 +677,12 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
         continue;
       }
       // Mass Ave columns, doorways and display panels keep their full dimensions.
-      if (mesh.name !== "Architectural trim" && mesh.name !== "Glazing") continue;
+      if (!trim && !glazing) continue;
       if (y - half > 0.03) {
-        if (besideSunk(rows[i], m[k + 12], y, m[k + 14])) m.fill(0, k, k + 12);
+        if (panes && besideSunk(panes, m[k + 12], y, m[k + 14])) m.fill(0, k, k + 12);
         continue;
       }
-      if (!mesh.instanceColor || mesh.name === "Glazing") continue;
+      if (!mesh.instanceColor || glazing) continue;
       mesh.getColorAt(i, color);
       const batch = mesh.material.map && !plain ? brick : stone;
       if (!course.has(rows[i])) course.set(rows[i], [batch, color.clone()]);
@@ -679,19 +720,21 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     // Never pull the bottom vertices of a doorway or shop pane down
     // through its plinth when the sidewalk falls away.
     const extend = index && !mesh.name.startsWith("Avenue ") && !mesh.name.startsWith("District ");
+    const rows = mesh.userData.rows;
+    let b, siteAt;
     for (let f = 0; f < faces; f++) {
-      const b = owner(f), siteAt = b && site(court ? find(17173) : b);
+      if (!f || (!owner && rows[f] !== rows[f - 1])) {
+        b = owner || find(rows[f]);
+        siteAt = b && site(court ? find(17173) : b);
+      }
       const first = 3 * f;
-      // Most faces in a detailed block are indexed, or lie wholly above
-      // the foundation. Only allocate corner coordinates for possible skirts.
-      if (b && !solid && !index && (p.getY(first) < 0.6 || p.getY(first + 1) < 0.6 || p.getY(first + 2) < 0.6)) {
-        const at = [first, first + 1, first + 2].map(i => [p.getX(i), p.getY(i), p.getZ(i)]);
+      // Inspect the unseated triangle in place. A skirt needs two low corners.
+      if (b && !solid && !index) {
         for (let c = 0; c < 3; c++) {
-          const a = at[c], e = at[(c + 1) % 3], o = at[(c + 2) % 3];
-          if (a[1] >= 0.6 || e[1] >= 0.6 || !upright(a, e, o)) continue;
-          skirt(b, a[0], a[2], e[0], e[2], Math.min(a[1], e[1]));
-          if (windows && !b.detailed)
-            blankWall(b, blank, p, uv, color, [first + c, first + (c + 1) % 3, first + (c + 2) % 3]);
+          const a = first + c, e = first + (c + 1) % 3, o = first + (c + 2) % 3;
+          if (p.getY(a) >= 0.6 || p.getY(e) >= 0.6 || !upright(p, a, e, o)) continue;
+          skirt(b, p.getX(a), p.getZ(a), p.getX(e), p.getZ(e), Math.min(p.getY(a), p.getY(e)));
+          if (windows && !b.detailed) blankWall(b, blank, p, uv, color, a, e, o);
         }
       }
       for (let c = 0; c < 3; c++) {
@@ -725,9 +768,11 @@ function wallMesh({ pos, uv, color, rows, bases }, material, name) {
   return mesh;
 }
 
-function upright(a, b, c) {
-  const u = b.map((n, i) => n - a[i]), v = c.map((n, i) => n - a[i]);
-  const nx = u[1] * v[2] - u[2] * v[1], ny = u[2] * v[0] - u[0] * v[2], nz = u[0] * v[1] - u[1] * v[0];
+function upright(p, a, b, c) {
+  const x = p.getX(a), y = p.getY(a), z = p.getZ(a);
+  const ux = p.getX(b) - x, uy = p.getY(b) - y, uz = p.getZ(b) - z;
+  const vx = p.getX(c) - x, vy = p.getY(c) - y, vz = p.getZ(c) - z;
+  const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
   return Math.abs(ny) <= 0.3 * Math.hypot(nx, ny, nz);
 }
 
@@ -737,13 +782,10 @@ function foundation(finish) {
   return {
     quad(row, x, z, X, Z, low, top, c, base) {
       const w = Math.hypot(X - x, Z - z) / finish.w, l = low / finish.h, t = top / finish.h;
-      const corners = [[x, low, z, 0, l], [X, low, Z, w, l], [X, top, Z, w, t], [x, top, z, 0, t]];
-      for (const i of [0, 1, 2, 0, 2, 3]) {
-        pos.push(corners[i][0], corners[i][1], corners[i][2]);
-        uv.push(corners[i][3], corners[i][4]);
-        color.push(c.r, c.g, c.b);
-        bases?.push(base);
-      }
+      pos.push(x, low, z, X, low, Z, X, top, Z, x, low, z, X, top, Z, x, top, z);
+      uv.push(0, l, w, l, w, t, 0, l, w, t, 0, t);
+      for (let i = 0; i < 6; i++) color.push(c.r, c.g, c.b);
+      bases?.push(base, base, base, base, base, base);
       rows.push(row, row);
     },
     mount(group) {

@@ -6,6 +6,9 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { streetsideLife } from "./streetside-life.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
+import { addDecks } from "./neighborhoods/decks.mjs";
+import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
+import { projectSources } from "./commercial.mjs";
 import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
 import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
@@ -634,6 +637,10 @@ async function buildBlock(seq, x, y, force) {
   // Reserve named Avenue facades before houses() draws them. The Avenue's
   // affected map is populated during that draw, too late to decide ownership.
   const reserved = new Set(studies.map(b => b[4]));
+  // Hand ordinary shells back to the detailed renderer near the camera.
+  if (records) for (const b of ordinary)
+    if (b.business?.peak || (near(b.box, x, y, 250) && useHouseShell(b, records.get(b[4]), hasModel(b[4]))))
+      reserved.add(b[4]);
   if (records && cleared >= 0) for (const b of B) if (!keep(b)) reserved.add(b[4]);
   if (frontages) for (const row of frontages.keys()) reserved.add(row);
   const nextBankRows = records ? illustrateBank(h, station ? ordinary.filter(b => records.has(b[4])) : ordinary, byRow, records, pilot, reserved) : null;
@@ -680,6 +687,8 @@ async function buildBlock(seq, x, y, force) {
     } : undefined,
   });
   houses(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict);
+  if (!state.plain && (nextBankRows || pilot.size))
+    studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
   const aprons = nextDistrict?.finish();
   if (aprons) aprons.geometry = drapeGeometry(aprons.geometry, terrain, [x, y]);
   street?.finish();
@@ -687,6 +696,7 @@ async function buildBlock(seq, x, y, force) {
     streets, mats: nextMats, plain: state.plain, sites: terrainSites });
   groundMats = street?.mats ?? nextMats;
   if (!state.plain) {
+    addDecks(h, ordinary, terrain, streets, x, y);
     const flora = greenery(T, t, 0, { castShadows: true });
     flora.finish(buffers ?? generateTrees(T, points, 0, true));
     if (plaza) {
@@ -2147,6 +2157,14 @@ async function reportEvidence(panel, b, p) {
     source.title = "Source checked " + e.checked;
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
+  if (!state.plain && b.business?.peak) {
+    for (const [label,url] of projectSources(b[4])) {
+      const source = append("a", label + " ↗");
+      source.href = url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+    }
+  }
   const campus = !state.plain && landmarkFor(b);
   if (!state.plain && isFoundry(b) && hasModel(foundryRow)) {
     const photo = append("a", "Foundry facade · City photo ↗");
@@ -2215,7 +2233,7 @@ function describe(b) {
       : "A registered city mesh is unavailable here.";
   let html =
     "<h2>" +
-    clean(foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
+    clean(!state.plain && b[4] === 17977 && b.business?.peak ? "585 Kendall Street" : foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
     "</h2>" +
     (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
@@ -2225,7 +2243,7 @@ function describe(b) {
     (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
-    (landmark ? line("Parcel address",site) : "") +
+    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -2264,8 +2282,28 @@ function describe(b) {
   if (display?.drop)
     flags.push("The viewer lowers this model by " + fmt(display.drop) +
       " ft to sit on level ground. The displayed peak is " + fmt(display.peak) + " ft.");
+  else if (display?.commercial)
+    flags.push(b[4] === 17977
+      ? "The developer describes 585 Kendall as 250 ft tall. The illustrated setbacks are estimates."
+      : b[4] === 17973 ? "The 250 ft illustration uses the planned height and 16 reported floors."
+      : "The estimated 60 ft peak uses four reported floors at 15 ft per floor.");
+  else if (display?.housing)
+    flags.push("Height unknown. The illustration estimates " + fmt(display.peak) +
+      " ft from the recorded floor count.");
   else if (display)
     flags.push("Height unknown. The " + display.peak.toFixed(2) + " ft thickness only marks the footprint.");
+  const work = solids?.userData.commercialDetails?.get(b[4]);
+  if (work && !state.plain) {
+    flags.push("Commercial details are illustrative. FY2027 parcel use does not establish current tenants.");
+    if (work.equipment)
+      flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
+  }
+  const joinery = solids?.userData.housingDetails?.get(b[4]);
+  if (joinery && !state.plain) {
+    if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +
+      " roof follows the assessor category. Its slopes and orientation are estimates.");
+    flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+  }
   if (p && b[5][0][1] < 90)
     flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");
   if (matched && b[1] && Math.abs(b[1] - model[4]) >= 5)

@@ -540,3 +540,16 @@ test("district piers reach the downhill curb without moving their tops or upper 
     close(m[i+5], before[i+5], .001);
   }
 });
+
+test("packed paving retains its linear colors across the terrain grid", () => {
+  const g = new T.PlaneGeometry(94, 81).rotateX(-Math.PI / 2).translate(-4100,0,-1500);
+  const rgb = Array.from({length:g.attributes.position.count},()=>[64,128,170]).flat();
+  g.setAttribute("color", new T.Uint8BufferAttribute(rgb,3,true));
+  const color = drapeGeometry(g,city).attributes.color;
+  assert.ok(color.count > 4);
+  for (let i=0;i<color.count;i++) {
+    close(color.getX(i),64/255,1e-6);
+    close(color.getY(i),128/255,1e-6);
+    close(color.getZ(i),170/255,1e-6);
+  }
+});

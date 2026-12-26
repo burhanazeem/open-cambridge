@@ -1,0 +1,11 @@
+{
+  "place": "290 Binney St, Cambridge, MA (cambridge-2026-12-23, row 17973, building 591-3, address ID 32824, primary parcel F_767676_2958560 on lot 30-45, also overlaps 30-51)",
+  "period": "April 30, 2026, reported date of full placement in service",
+  "claim": "BXP reports 16 stories at the laboratory building it placed in service at 290 Binney Street.",
+  "source": "https://www.sec.gov/Archives/edgar/data/1043121/000103754026000034/bxp-20260630.htm",
+  "credit": "BXP, Inc. and Boston Properties Limited Partnership, Form 10-Q for the quarter ended June 30, 2026, SEC EDGAR",
+  "source_date": "2026-08-06",
+  "locator": "Page 47, Investment Activity, opening paragraph. Note 3 gives the April 30 date for 290 Binney Street. Signature pages 92 and 93 date the report.",
+  "checked": "2026-12-26",
+  "limits": "The report gives no floor spacing or measured height in feet. Placement in service does not establish when occupants moved in. See binney-290-planned-height.json for the separate development program."
+}

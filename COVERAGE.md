@@ -4,6 +4,16 @@ Use the [street totals](data/street-coverage.csv) to pick a group, then open the
 
 The report measures what the close-up renderer builds. Window positions, colors, stairs, doors and canopies are illustrations. A person still needs to check any claim about an actual exterior against a dated public source.
 
+See the [residential study](viewer/residential.md) for the housing selection, roof forms, raised decks and exclusions. The regular window count excludes attic details, roof trim and deck components.
+
+The [commercial study](viewer/commercial.md) adds storefronts, lobbies, upper wall details and rooftop equipment. This report centers the standard renderer on each building. Custom scenes can retain a different façade or roof. Only the storefront planner contributes to the shop totals. An illustrated lobby can also have doors and a canopy.
+
+The optional building reports cover 11,644 eligible housing rows and 1,212 eligible commercial rows. Their 414 shared rows count once in the 12,442 distinct candidates. Running the standard renderer in isolation records housing details on 11,459 and commercial details on 1,202, with 408 in both. These counts omit dedicated renderers and do not measure the number of changed views. Reproduce them from the repository root with the following command.
+
+```sh
+node viewer/coverage.cjs --check --housing /tmp/housing-render.json --commercial /tmp/commercial-render.json
+```
+
 ## Reading the snapshot
 
 | Measure | All building footprints | With a parcel address label |
@@ -11,17 +21,17 @@ The report measures what the close-up renderer builds. Window positions, colors,
 | City type `BLDG` | 14,206 | 13,312 |
 | Original study buildings | 238 | 233 |
 | Other buildings tested for new detail | 13,968 | 13,079 |
-| Other buildings with new windows | 13,060 | 12,205 |
-| Regular window bays across those buildings | 670,906 | 616,246 |
-| Other buildings with residential entrances | 7,368 | 7,368 |
-| Other buildings with both regular windows and a residential entrance | 7,367 | 7,367 |
-| Other buildings with a commercial door | 88 | 88 |
-| Storefront bays on those buildings | 210 | 210 |
-| Other buildings with any new window, trim or entry geometry | 13,067 | 12,209 |
+| Other buildings with new windows | 13,184 | 12,329 |
+| Regular window bays across those buildings | 744,175 | 689,515 |
+| Other buildings with residential entrances | 7,449 | 7,449 |
+| Other buildings with both regular windows and a residential entrance | 7,448 | 7,448 |
+| Other buildings with a storefront door | 100 | 100 |
+| Storefront bays on those buildings | 233 | 233 |
+| Other buildings with any new window, trim or entry geometry | 13,520 | 12,662 |
 
 The original four-street study produces geometry for **304** IDs. It includes 238 buildings plus 66 outbuildings, walkways and mobile structures. The list includes all 304 and leaves the new layout fields blank for them. Street totals count these other 66 only in `pilot_other`. A study building can belong to a cross street in the parcel data.
 
-There are 706 street and place labels. New window geometry appears under 671 and new entrances under 580. The last summary row has an empty street. It accounts for 894 buildings, including 838 with no parcel overlap and 56 with no address on the selected parcel. The 13,312 labeled buildings include 28 street names without a number. One parcel uses the number zero.
+There are 706 street and place labels. New window geometry appears under 677 and new entrances under 583. The last summary row has an empty street. It accounts for 894 buildings, including 838 with no parcel overlap and 56 with no address on the selected parcel. The 13,312 labeled buildings include 28 street names without a number. One parcel uses the number zero.
 
 ## What each field measures
 
@@ -29,13 +39,13 @@ There are 706 street and place labels. New window geometry appears under 671 and
 - `mesh_matched` indicates a loaded [City 3D model](walk/MESHES.md). The mesh date and parcel record can differ. Other geometry uses extruded footprints. The `flags` column identifies missing links, street-only and zero-number labels, overlap below 85%, secondary buildings, and recorded construction years later than the model year.
 - `wall_family`, `reported_stories`, `roof_form` and `roof_cover` come from the [assessing links](walk/FACADES.md). There are 5,992 buildings with all three of wall family, stories and roof form. `residential_levels` separately counts documented occupied levels. A blank means that attribute was unavailable. `site_hint` marks an independent source note, which may include a visual hint.
 - Porch, stair and deck polygon counts refer to [spatial matches](walk/PORCHES.md). Of all buildings, 9,950 have a porch or stair match. A match can lie behind the building. The `mapped_*_used` flags indicate which features guided the selected entry. `hood_or_canopy`, `porch_posts` and `bay_trim_count` describe the illustration.
-- `close_layout` records the original pilot, a storefront, generated windows, trim only, a detailed pass without relief, a standard textured volume or empty geometry. Each regular `window_bays` unit produces two glazing planes. `glass_planes` also includes the separate `shop_planes` count. `trim_instances` includes footing and storefront pieces. `entry_added` requires a separate residential entrance mesh. Standard paint, distant textures and pilot illustrations have no comparable bay count. Street columns beginning with `new_` cover only buildings outside the original study. Counts measure distinct building rows except for bay and door totals. Categories can overlap.
+- `close_layout` records the original pilot, a storefront, generated windows, trim only, a detailed pass without relief, a standard textured volume or empty geometry. Each regular `window_bays` unit produces two glazing planes. `glass_planes` also includes the separate `shop_planes` count and commercial curtain-wall glazing. `trim_instances` includes footing and storefront pieces. `entry_added` requires a separate residential entrance mesh. Standard paint, distant textures and pilot illustrations have no comparable bay count. Street columns beginning with `new_` cover only buildings outside the original study. Counts measure distinct building rows except for bay and door totals. Categories can overlap.
 
 ## Storefronts
 
-The 88 illustrated shopfronts span 27 street labels. For example, [561 Cambridge St](https://burhanazeem.github.io/open-cambridge/walk.html#F_768146_2960837) has three illustrated bays sharing one door. The display gives no business names. Each site can have one shop wall of up to four bays in the close view.
+The 100 illustrated shopfronts span 31 street labels. For example, [561 Cambridge St](https://burhanazeem.github.io/open-cambridge/walk.html#F_768146_2960837) has three illustrated bays sharing one door. The display gives no business names. Each site can have one shop wall of up to four bays in the close view.
 
-The selector compares `parcel_use` with `assessor_style`. A retail store, restaurant, market, fast-food restaurant or shopping center must have a compatible commercial or mixed-use parcel label. A mixed neighborhood center record qualifies only with an explicit ground-floor commercial designation. Residential-only parcels and office sites are excluded. The building must overlap its primary parcel by at least 85% of its footprint. The renderer checks for a continuous ground-level wall facing the named street, sufficient width and height, and clearance from road surfaces and other walls. The evidence supports an illustration. It cannot establish a current tenant, exact door location, display glazing or awning.
+The selector compares `parcel_use` with `assessor_style`. A retail store, restaurant, market, fast-food restaurant or shopping center must have a compatible commercial or mixed-use parcel label. A mixed neighborhood center can qualify with an explicit ground-floor commercial designation or a matching food permit and compatible commercial use. A linked permit can also support a ground-floor shop on a parcel with an assessment link and explicit ground-floor commercial use. Residential-only parcels and office sites are excluded. The building must overlap its primary parcel by at least 85% of its footprint. The renderer checks for a continuous ground-level wall facing the named street, sufficient width and height, and clearance from road surfaces and other walls. The evidence supports an illustration. It cannot establish a current tenant, exact door location, display glazing or awning.
 
 ## Rebuild and test
 

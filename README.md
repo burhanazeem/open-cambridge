@@ -83,6 +83,8 @@ To run the street viewer locally, serve the project root with `python3 -m http.s
 
 After the first full build, edit the street viewer and run `python3 street_build.py`. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. [Zoning envelopes](ZONING.md) have their own source refresh. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
 
+Walk’s illustrated view adds [residential roofs and windows](viewer/residential.md), [raised decks](viewer/neighborhoods/README.md) and [commercial façades and rooftop equipment](viewer/commercial.md). Switch to Geometry at the same camera to inspect the source model. The [coverage report](COVERAGE.md) explains the selection and counts.
+
 </details>
 
 ## How the drawing works
