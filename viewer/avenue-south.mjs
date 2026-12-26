@@ -1,21 +1,16 @@
+import { garage } from "./avenue-garage.mjs";
+import { religiousCenter, leeBuilding, bosworth } from "./avenue-campus.mjs";
 // Street studies from the river to Plympton Street. See walk/AVENUE-SOUTH.md.
 // [December 2026 BldgID, treatment, finish, fallback feet, text, floors]
 // The wall frame comes from avenue.mjs. Dimensions below are illustrated feet.
 export const southCatalog = {
   3741: ["728-1", "maseeh", 0x974c41, 0, "", 6],
-  3800: ["708-1", "w11", 0x914338, 0, "", 4],
+  3800: ["708-1", "w11", 0xd9cdad, 14.5, "", 1],
   17066: ["668-1", "institute", 0xd7cbbc, 72, "", 4],
   17065: ["668-5", "institute", 0xd7cbbc, 73, "", 4],
-  17064: [
-    "668-7",
-    "rogers",
-    0xd9d1bf,
-    0,
-    "MASSACHVSETTS INSTITVTE OF TECHNOLOGY|WILLIAM BARTON ROGERS FOVNDER",
-    4,
-  ],
+  17064: ["668-7", "rogers", 0xefe6d4, 0, "MASSACHVSETTS INSTITVTE OF TECHNOLOGY|WILLIAM BARTON ROGERS FOVNDER", 4],
   17174: ["999-5043", "institute", 0xd7cbbc, 73, "", 4],
-  17062: ["668-9", "institute", 0xcebfa9, 74, "", 4],
+  17062: ["668-9", "lee", 0xe3dac8, 74, "", 4],
   17061: ["668-33", "institute", 0xd8cfbb, 71, "", 4],
   17060: ["668-35", "institute", 0xd8cfbb, 72, "", 4],
   3922: ["708-18", "stratton", 0xbdb6a6, 0, "", 5],
@@ -50,6 +45,7 @@ export const southCatalog = {
   5084: ["539-12", "shop", 0xad684e, 0, "TANJORE", 1],
   5175: ["490-37", "masonry", 0x925141, 0, "", 7],
   5184: ["490-36", "masonry", 0x89483b, 0, "", 4],
+  438: ["493-10", "garage", 0xe4dfd0, 0, "JOHN & NICK’S", 1],
   16613: ["490-30", "masonry", 0x9a5b4d, 0, "", 3],
   5168: ["539-6", "corner", 0x84533f, 18, "MASS AVE DINER|DANA HILL LIQUORS|THE PLOUGH AND STARS", 1],
   5200: ["524-7", "masonry", 0x92543d, 0, "", 4],
@@ -99,16 +95,7 @@ function vault(box, x, y, z, w, rise, trim, depth = 0.86, fill = iron) {
     const width = w * Math.sin(a) * Math.sin(half / n);
     box(x + dx * Math.cos(half / n), y - 0.04, z - 0.08, width + 0.034, dy + 0.05, depth * 0.53, fill);
     const dyStep = 2 * rise * Math.cos(a) * Math.sin(half / n);
-    box(
-      x + dx,
-      y + dy - 0.28,
-      z,
-      Math.hypot(width, dyStep) + 0.03,
-      0.6,
-      depth,
-      trim,
-      -Math.atan2(dyStep, width),
-    );
+    box(x + dx, y + dy - 0.28, z, Math.hypot(width, dyStep) + 0.03, 0.6, depth, trim, -Math.atan2(dyStep, width));
   }
 }
 
@@ -129,18 +116,19 @@ function stairs(p, x, w, h, n, run, landing) {
     p.box(x, y - 0.12, z, w + 0.06, 0.14, depth + 0.09, limestone);
   }
   // The cap follows the stair pitch between the first and last posts.
-  const last = Math.floor((n - 1) / 3) * 3;
+  const last = n - 1;
   for (const dir of w > 70 ? [-1, 0, 1] : [-1, 1]) {
     const at = x + dir * (w * 0.5 - 0.75);
-    for (let i = 0; i <= last; i += 3)
-      p.column(at, h * (1 - i / n), landing + (i + 0.5) * depth, 0.13, 3.11, iron);
+    for (let i = 0; i <= last; i++) {
+      if (i % 3 === 0 || i === last) p.column(at, h * (1 - i / n), landing + (i + 0.5) * depth, 0.13, 3.11, iron);
+    }
     p.box(
       at,
       h * (1 - last / (2 * n)) + 3,
       landing + ((last + 1) * depth) / 2,
       (Math.hypot(run, h) * last) / n + 0.34,
-      0.16,
-      0.16,
+      0.17,
+      0.17,
       iron,
       Math.atan2(h, run),
       half,
@@ -148,16 +136,15 @@ function stairs(p, x, w, h, n, run, landing) {
   }
 }
 
-// The court end of W11 uses the same divided sash as the avenue side.
 // At Maseeh Hall, use the actual projecting planes of the municipal mesh.
-function riverBrick(f, p, dorm) {
+function riverBrick(f, p) {
   const { w, h, fine } = f,
     { box, glass } = p;
-  const tall = dorm ? 6 : 4,
+  const tall = 7,
     level = (h - 4.75) / tall;
-  const count = Math.max(1, Math.round(w / (dorm ? 13.4 : 9.42))),
+  const count = Math.max(1, Math.round(w / 13.4)),
     span = w / count;
-  const pair = dorm && span > 10,
+  const pair = span > 10,
     sash = Math.min(pair ? 3.63 : 4.83, span * 0.59),
     halfWidth = pair ? sash + 0.27 : sash * 0.5;
   for (let j = 0; j < tall; j++) {
@@ -168,26 +155,18 @@ function riverBrick(f, p, dorm) {
       box(x, y - 0.29, 0.22, 2 * halfWidth + 0.85, high + 0.65, 0.62, limestone);
       for (const dx of pair ? [-halfWidth * 0.5, halfWidth * 0.5] : [0]) {
         const cx = x + dx;
-        glass(cx, y, 0.56, sash, high, dorm ? 0 : 1);
+        glass(cx, y, 0.56, sash, high, 0);
         box(cx, y + high * 0.5, 0.68, sash, 0.16, 0.16, limestone);
         for (const dir of [-1, 1]) {
-          box(
-            cx + (dir * sash) / 6,
-            y + (dorm ? high * 0.5 : 0),
-            0.65,
-            0.087,
-            dorm ? high * 0.5 : high,
-            0.11,
-            limestone,
-          );
-          if (!dorm || dir === 1) box(cx, y + high * (0.5 + 0.25 * dir), 0.65, sash, 0.085, 0.11, limestone);
+          box(cx + (dir * sash) / 6, y + high * 0.5, 0.65, 0.087, high * 0.5, 0.11, limestone);
+          if (dir === 1) box(cx, y + high * (0.5 + 0.25 * dir), 0.65, sash, 0.085, 0.11, limestone);
         }
       }
       box(x, y - 0.49, 0.43, 2 * halfWidth + 1.12, 0.28, 0.84, sand);
     }
   }
   for (const y of [0.78, h - 0.9]) box(w / 2, y, 0.41, w, 0.43, 0.89, sand);
-  if (dorm) {
+  {
     for (const y of [2.07 + level, 2.07 + 4 * level]) box(w / 2, y, 0.46, w, 0.45, 0.91, sand);
     for (let j = 0; j < h - 1.68; j += 1.74) {
       const a = fine && j % 3.48 < 1 ? 1.22 : 0.72;
@@ -197,106 +176,102 @@ function riverBrick(f, p, dorm) {
   }
 }
 
-function institute(f, p) {
-  const { w, h } = f;
-  const n = Math.max(1, Math.round(w / 12)),
-    step = w / n;
-  p.box(w / 2, 0.15, 0.39, w, 8.26, 0.95, sand);
-  for (let i = 0; i < n; i++) {
-    const x = (i + 0.5) * step;
-    p.box(x, 9, 0.24, step * 0.75, h - 24, 0.49, 0xb2ab9e);
-    for (let j = 0; j < 3; j++) {
-      const y = 10 + (j * (h - 26)) / 3,
-        high = (h - 26) / 3 - 1.64;
-      light(p, x, y, step * 0.61, high, 0.59, limestone);
-      if (f.fine) for (const a of [-1, 1]) p.box(x + a * step * 0.11, y, 0.92, 0.14, high, 0.19, sand);
-    }
-    p.box(i * step + 0.69, 8.4, 0.57, 1.31, h - 21, 0.85, limestone);
-    light(p, x, h - 14, step * 0.47, 5, 0.35, sand);
-  }
-  for (const y of [8, h - 8, h - 6, h - 1]) p.box(w * 0.5, y, 0.43, w, 0.78, 1.4, limestone);
-}
-
 function rogers(f, p) {
   const { w, h } = f,
     { box, glass, column, sign } = p,
     c = w / 2;
-  if (!f.front || w < 78 || w > 84 || h < 76) return institute(f, p);
+  if (!f.front || w < 78 || w > 84 || h < 76) return bosworth(f, p);
   // The mapped wall is a solid slab. Set the grille just ahead of that slab
   // and move the shafts forward to suggest the depth of the recessed lobby.
-  stairs(p, c, w - 2, 9.8, 17, 18.1, 9.1);
-  box(c, 9.8, 0.22, w - 5, 45, 0.55, 0x242525);
+  stairs(p, c, w - 2, 10.6, 18, 18.5, 9.2);
+  box(c, 10.58, 0.22, w - 5, 44, 0.55, 0x302e28);
+  const verdigris = 0x35443e,
+    metalwork = 0x1f2828;
   for (const k of [-2, -1, 0, 1, 2]) {
-    const x = c + k * w * 0.184;
-    const side = Math.abs(k) === 2;
-    if (side) box(x, 9.8, 0.64, 12.66, 45, 0.41, sand);
-    // The recessed lobby reads in two registers behind the shafts.
-    glass(x, side ? 11 : 20, 0.93, side ? 7.5 : 12.9, side ? 27.3 : 27.8, side ? 4 : 1);
-    if (!side && f.fine) {
-      for (let j = -2; j < 2; j++)
-        for (let k = 0; k < 9; k++) {
-          const z = x + j * 2.5 + 1.25;
-          for (const d of [-1, 1]) {
-            box(z, 21.34 + 2.92 * k, 1.19, 1.08, 0.095, 0.09, 0x343b39, d * 0.77);
-          }
-        }
+    const x = c + k * w * 0.184,
+      side = Math.abs(k) === 2;
+    // The end lights have garland spandrels. Only the three deep
+    // middle bays contain double doors. Their grilles have diagonal stays.
+    if (side) {
+      box(x, 10.59, 0.67, 12.67, 44, 0.41, 0xd4c6b0);
+      box(x, 38.86, 0.97, 7.68, 0.35, 0.49, sand);
+      light(p, x, 44.12, 6.02, 6.1, 0.97, sand, 4);
       for (const edge of [-1, 1]) {
-        box(x + edge * 3.88, 9.82, 1.38, 0.41, 9.08, 0.46, 0xa49373);
-        box(x + edge * 1.83, 10, 1.41, 3.33, 0.48, 0.26, 0x866e54);
+        box(x + edge, 44.12, 1.23, 0.16, 6.1, 0.18, iron);
+        column(x + edge * 2.87, 40.82, 1.24, 0.44, 1.38, 0xab9a81);
       }
-      box(x, 18.64, 1.47, 8.46, 0.48, 0.64, 0x9a896b);
+      for (let i = -7; i <= 7; i++)
+        box(x + i * 0.36, 40.47 + 0.021 * i * i, 1.24, 0.43, 0.34, 0.35, 0xaa9981, 0.11 * i);
     }
-    for (let a = -2; a <= 2; a++)
-      box(x + a * (side ? 1.56 : 2.5), side ? 11 : 20, 1.05, 0.19, side ? 27.3 : 27.8, 0.22, iron);
-    for (let y = side ? 11 : 20; y <= (side ? 38.4 : 47.8); y += 2.92)
-      box(x, y, 1.05, side ? 7.55 : 12.98, 0.19, 0.19, iron);
-    if (side) light(p, x, 44.4, 5.9, 5.44, 0.97, sand, 4);
-    else {
-      light(p, x, 9.83, 7.23, 8.94, 1.05, 0x534636, 4);
-      box(x, 9.83, 1.3, 0.17, 8.94, 0.18, oak);
-      for (const dir of [-1, 1]) box(x + dir * 0.48, 13, 1.44, 0.13, 1.44, 0.12, 0xc09d61);
+    const bottom = side ? 10.74 : 18.81,
+      top = side ? 38.86 : 48.6,
+      width = side ? 7.98 : 13.57;
+    const cols = side ? 3 : 5,
+      rows = 10,
+      dx = width / cols,
+      dy = (top - bottom) / rows;
+    glass(x, bottom, 0.96, width, top - bottom, 4);
+    for (let j = 0; j <= cols; j++) box(x - width / 2 + j * dx, bottom, 1.08, 0.157, top - bottom, 0.27, metalwork);
+    for (let j = 0; j <= rows; j++) box(x, bottom + j * dy, 1.09, width, 0.163, 0.24, metalwork);
+    if (f.fine)
+      for (let j = 0; j < rows; j++)
+        for (let i = 0; i < cols; i++) {
+          const center = x - width / 2 + (i + 0.5) * dx,
+            y = bottom + (j + 0.5) * dy;
+          for (const d of [-1, 1])
+            box(center, y - 0.037, 1.135, Math.hypot(dx, dy), 0.074, 0.084, metalwork, d * Math.atan2(dy, dx));
+        }
+    if (side) continue;
+    box(x, 10.61, 1.14, 7.12, 8.42, 0.52, verdigris);
+    for (const off of [-1.55, 1.55]) {
+      const cx = x + off;
+      box(cx, 10.64, 1.46, 3.03, 7.44, 0.23, 0x372e27);
+      glass(cx, 11.96, 1.603, 2.52, 5.83, 4);
+      box(cx, 10.66, 1.61, 2.78, 0.46, 0.11, 0x827054);
+      box(cx - Math.sign(off) * 1.14, 13.39, 1.74, 0.108, 1.56, 0.21, 0xd2b373);
+      box(cx, 13.7, 1.71, 2.69, 0.085, 0.14, 0x8e775b);
     }
+    for (const edge of [-1, 1]) box(x + edge * 3.53, 10.61, 1.38, 0.42, 8.48, 0.51, verdigris);
+    box(x, 18.37, 1.39, 8.02, 0.77, 0.88, verdigris);
+    box(x, 19.14, 1.49, 8.31, 0.16, 1.12, 0x677063);
   }
   for (const dir of [-1, 1]) {
     box(c + dir * (w * 0.5 + 4.24), 0.2, -7.23, 8.72, h - 0.54, 4.75, sand);
     const x = c + dir * (w * 0.5 - 2.28);
-    box(x, 9.81, 3.28, 4.68, 44.94, 6.62, limestone);
+    box(x, 10.58, 3.28, 4.68, 44.16, 6.62, 0xfaf1dd);
+    box(x, 10.6, 3.6, 5.19, 0.79, 7.34, limestone);
+    for (const edge of [-1, 1]) box(x + edge * 2.03, 11.35, 6.64, 0.27, 41.38, 0.22, limestone);
     box(x, 52.59, 3.51, 5.48, 2.05, 7.68, sand);
-    box(x, 0, 13.61, 3.47, 10.71, 9.63, 0xcebeaa);
+    box(x + dir * 1.39, 0, 9.54, 3.12, 11.72, 18.96, 0xd6c9b6);
+    box(x + dir * 1.39, 11.72, 9.54, 3.31, 0.5, 19.12, limestone);
   }
   for (const k of [-1.5, -0.5, 0.5, 1.5]) {
     const x = c + k * w * 0.184;
-    column(x, 10.41, 5.1, 5.86, 42.88, limestone);
+    column(x, 10.65, 5.1, 5.65, 42.64, 0xfffae9);
     if (f.fine)
       for (let i = 0; i < 16; i++) {
         const a = (i * Math.PI) / 15;
-        column(x + 2.89 * Math.cos(a), 12.05, 5.1 + 2.89 * Math.sin(a), 0.18, 39.75, 0xd0c4b1);
+        column(x + 2.79 * Math.cos(a), 12.18, 5.1 + 2.79 * Math.sin(a), 0.23, 39.62, 0xfff6dc);
       }
     for (const [y, d, t] of [
-      [9.83, 7.82, 0.7],
-      [10.53, 7.12, 0.66],
-      [11.19, 6.47, 0.49],
+      [10.62, 7.82, 0.55],
+      [11.17, 7.12, 0.58],
+      [11.75, 6.47, 0.49],
       [51.8, 6.27, 0.52],
       [52.32, 6.95, 1.33],
     ])
       column(x, y, 5.1, d, t, sand);
     box(x, 53.41, 5.07, 7.41, 1.36, 7.61, limestone);
     for (const dir of [-1, 1])
-      for (let j = 0; j < 10; j++) {
-        const a = (j * Math.PI) / 5;
-        box(
-          x + dir * 2.92 + Math.cos(a) * 0.87,
-          52.54 + Math.sin(a) * 0.87,
-          8.29,
-          0.63,
-          0.4,
-          0.58,
-          limestone,
-          a + half,
-        );
+      for (let j = 0; j < 23; j++) {
+        const a = (dir * j * Math.PI) / 7;
+        const r = 1.04 - 0.041 * j;
+        box(x + dir * 2.75 + Math.cos(a) * r, 52.58 + Math.sin(a) * r, 8.29, 0.49, 0.23, 0.65, 0xfff6de, a + half);
       }
   }
-  box(c, 54.6, 4, w, 10.75, 8.2, 0xcec1ae);
+  // Roof soffit and the two shallow-cut inscriptions share the stone color.
+  box(c, 53.95, 4.5, w, 1.04, 9.34, 0xf5ecd7);
+  box(c, 54.6, 4, w, 10.75, 8.2, limestone);
   for (const [y, depth] of [
     [54.6, 8.96],
     [56.1, 9.18],
@@ -309,7 +284,7 @@ function rogers(f, p) {
   box(c, 65.92, 2.73, w - 2, 12.75, 5.67, 0xd7cbb7);
   for (const y of [67.36, 74.02, 78.04]) box(c, y, 3.09, w - 1.55, 0.45, 5.92, limestone);
   const [instituteName, founder] = southCatalog[f.row][4].split("|");
-  sign(c, 68.46, 5.65, w - 5, 5.21, instituteName, 0xd0c5b2, 0x837868);
+  sign(c, 68.46, 5.65, w - 1.5, 5.21, instituteName, null, 0x5d5241);
   for (const dir of [-1, 1]) {
     // Carved roundels flank the founder inscription.
     for (let k = 0; k < 16; k++) {
@@ -326,7 +301,7 @@ function rogers(f, p) {
       );
     }
   }
-  sign(c, 57.04, 8.21, w - 7, 4.79, founder, 0xb7a994, 0x716757);
+  sign(c, 57.04, 8.21, w - 4, 4.79, founder, null, 0x705e49);
 }
 
 // Both wings are split away from the tower in the City mesh. In the tower
@@ -625,9 +600,12 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
   const [, kind, color, , text, floors] = study;
   const { w, h, front, row } = f,
     { box } = pen;
-  if (kind === "w11" || kind === "maseeh") riverBrick(f, pen, kind === "maseeh");
+  if (kind === "garage") return garage(f, pen, study);
+  if (kind === "w11") religiousCenter(f, pen);
+  else if (kind === "lee") leeBuilding(f, pen);
+  else if (kind === "maseeh") riverBrick(f, pen);
   else if (kind === "rogers") rogers(f, pen);
-  else if (kind === "institute" && h > 50) institute(f, pen);
+  else if (kind === "institute" && h > 50) bosworth(f, pen);
   else if (kind === "stratton" && front && w > 90 && h > 51) stratton(f, pen);
   else if (kind === "hall" && front && w > 26 && w < 29 && h > 120) hall(f, pen);
   else if (kind === "engine" && front && w > 54) firehouse(f, pen);

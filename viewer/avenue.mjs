@@ -1,3 +1,4 @@
+import { splitHarvard } from "./avenue-harvard.mjs";
 // Street-level details on real wall planes, with a hard boundary between
 // illustrations and City geometry. Nothing in this module edits a source row.
 import * as T from "three";
@@ -38,7 +39,7 @@ export function frontFrame(b, r, tris, lines) {
   // Pemberton's long, low shop wing and four deeper civic/retail fronts.
   // Keep the same footprint, facing and full triangle support checks.
   const row = studyFor(b) ? b[4] : 0;
-  if (w < (row === 3800 ? 4 : 10) || !Number.isFinite(w) || r.lo > 0.46 || r.cut < (row === 12992 ? 8.5 : 10))
+  if (w < (row === 3800 || row === 17065 || row === 17066 ? 4 : 10) || !Number.isFinite(w) || r.lo > 0.46 || r.cut < (row === 12992 ? 8.5 : 10))
     return;
   const [px, py] = tris[0][0][0];
   const d = r.nx * px + r.ny * py;
@@ -215,9 +216,10 @@ export function avenueLayer({ all, near, streets, x, y, ground, group, mats, sky
         if (!planes.has(face[2])) planes.set(face[2], []);
         planes.get(face[2]).push(face);
       }
-      // The two triangles at 13950 share a diagonal but fall into different
+      if (named && (b[4] === 6931 || b[4] === 12181)) splitHarvard(planes);
+      // At 13950 and 16838 the two triangles share a diagonal but fall into different
       // normal bins. Project onto a common basis before checking coverage.
-      if (named && b[4] === 13950) {
+      if (named && (b[4] === 13950 || b[4] === 16838)) {
         for (const [reg, tris] of planes) {
           if (tris.length !== 1) continue;
           const [points] = tris[0];

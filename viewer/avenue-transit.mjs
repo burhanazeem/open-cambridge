@@ -10,7 +10,7 @@ const dark = 0x243337,
 const up = new T.Vector3(0, 1, 0),
   axis = new T.Vector3(1, 0, 0);
 
-function frame(x, y, yaw, solid, screens, faces) {
+export function frame(x, y, yaw, solid, screens, faces) {
   const u = Math.cos(yaw),
     v = Math.sin(yaw);
   const location = (t, h, s) => new T.Vector3(x + t * u + s * v, 0.394 + h, -y - t * v + s * u);
@@ -25,7 +25,18 @@ function frame(x, y, yaw, solid, screens, faces) {
     const center = location(t, h, s);
     faces.push({ center, angle, w, b, art });
   }
-  return { place, face };
+  function beam(start, end, thickness, color) {
+    const a = location(...start),
+      b = location(...end);
+    const delta = b.clone().sub(a),
+      length = delta.length();
+    const r = new T.Quaternion().setFromUnitVectors(up, delta.normalize());
+    solid.push([
+      new T.Matrix4().compose(a.lerp(b, 0.5), r, new T.Vector3(thickness, length, thickness)),
+      color,
+    ]);
+  }
+  return { place, face, beam };
 }
 
 function shelter(plan, row, mobile) {
@@ -129,7 +140,63 @@ function pole(plan, routes) {
 
 // Locally drawn route plates and a schematic panel, with no destinations,
 // arrival predictions or geographic claims about the printed diagram.
+function roundel(c, x, y, r) {
+  c.save();
+  c.translate(x, y);
+  c.scale(r, r);
+  for (const [radius, color] of [
+    [1, "#101517"],
+    [0.895, "#eee9d8"],
+  ]) {
+    c.beginPath();
+    c.arc(0, 0, radius, 0, 2 * Math.PI);
+    c.fillStyle = color;
+    c.fill();
+  }
+  c.fillStyle = "#101517";
+  c.fillRect(-0.612, -0.545, 1.224, 0.285);
+  c.fillRect(-0.144, -0.27, 0.288, 0.89);
+  c.restore();
+}
 function artwork(c, key) {
+  if (key === "kiosk") {
+    c.save();
+    c.scale(0.5, 4);
+    c.fillStyle = "#252d2a";
+    c.fillRect(0, 0, 512, 128);
+    c.fillStyle = "#f3e4be";
+    c.font = "bold 47px Georgia";
+    c.textAlign = "center";
+    c.fillText("HARVARD SQUARE", 256, 82, 482);
+    c.restore();
+    return;
+  }
+  if (key === "T") {
+    c.save();
+    c.scale(1, 2);
+    roundel(c, 128, 128, 123);
+    c.restore();
+    return;
+  }
+  if (key.includes("|")) {
+    const [title, detail] = key.split("|");
+    c.save();
+    // Each painted wayfinding panel occupies one cell of the common atlas.
+    c.scale(0.5, 4);
+    c.fillStyle = title === "COMMUTER RAIL" ? "#774367" : "#b82432";
+    c.fillRect(0, 0, 512, 64);
+    c.fillStyle = "#e7e3d6";
+    c.fillRect(0, 64, 512, 64);
+    c.textAlign = "center";
+    c.font = "bold 55px Helvetica Neue, Arial";
+    c.fillStyle = "#fff8e8";
+    c.fillText(title, 256, 52, 478);
+    c.fillStyle = "#191c1f";
+    c.font = "bold 44px Helvetica Neue, Arial";
+    c.fillText(detail, 256, 112, 483);
+    c.restore();
+    return;
+  }
   c.fillStyle = "#fff9eb";
   if (key === "map") {
     c.fillRect(0, 0, 256, 512);
@@ -159,20 +226,13 @@ function artwork(c, key) {
   c.closePath();
   c.fillStyle = "#ffbd21";
   c.fill();
-  c.fillStyle = "#1c2529";
-  c.beginPath();
-  c.arc(128, 116, 83, 0, Math.PI * 2);
-  c.fill();
-  c.fillStyle = "#fff";
-  c.beginPath();
-  c.arc(128, 116, 70, 0, Math.PI * 2);
-  c.fill();
-  c.fillStyle = "#111";
-  c.fillRect(78, 74, 100, 24);
-  c.fillRect(116, 91, 24, 78);
-  c.font = "bold 39px Arial";
+  roundel(c, 128, 103, 83);
+  c.fillStyle = "#202629";
+  c.fillRect(8, 201, 240, 53);
+  c.fillStyle = "#fffbec";
+  c.font = "bold 37px Arial";
   c.textAlign = "center";
-  c.fillText("BUS STOP", 128, 247);
+  c.fillText("BUS STOP", 128, 241);
   const lines = key.split(" ");
   c.fillStyle = "#f6f7f5";
   c.fillRect(7, 263, 242, 216);
@@ -183,13 +243,15 @@ function artwork(c, key) {
   );
 }
 
-function signs(group, faces) {
+export function signs(group, faces, name = "Avenue bus signs") {
   if (!faces.length || typeof document === "undefined") return;
   const keys = [...new Set(faces.map((f) => f.art))];
   const canvas = document.createElement("canvas");
-  canvas.width = 256 * keys.length;
-  canvas.height = 512;
+  const landscape = keys.some((k) => k.includes("|"));
+  canvas.width = (landscape ? 512 : 256) * keys.length;
+  canvas.height = landscape ? 128 : 512;
   const ctx = canvas.getContext("2d");
+  if (landscape) ctx.scale(2, 0.25);
   for (const key of keys) {
     artwork(ctx, key);
     ctx.translate(256, 0);
@@ -218,12 +280,13 @@ function signs(group, faces) {
   geom.setIndex(idx);
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
+  map.anisotropy = 4;
   const mesh = new T.Mesh(geom, new T.MeshBasicMaterial({ map, alphaTest: 0.4 }));
-  mesh.name = "Avenue bus signs";
+  mesh.name = name;
   group.add(mesh);
 }
 
-function mount(group, list, glass) {
+export function mount(group, list, glass, name) {
   if (!list.length) return;
   const material = glass
     ? new T.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0.28 })
@@ -234,7 +297,7 @@ function mount(group, list, glass) {
     mesh.setMatrixAt(i, m);
     mesh.setColorAt(i, color.setHex(c));
   });
-  mesh.name = glass ? "Avenue shelter glass" : "Avenue shelter frames and bus poles";
+  mesh.name = name || (glass ? "Avenue shelter glass" : "Avenue shelter frames and bus poles");
   mesh.castShadow = mesh.receiveShadow = !glass;
   group.add(mesh);
 }

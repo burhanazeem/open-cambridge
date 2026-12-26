@@ -1,3 +1,4 @@
+import { station } from "./avenue-subway.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -95,4 +96,47 @@ test("station furniture batches reload, scale down for phones and dispose", () =
   const g = new T.Group();
   avenueTransit(g, {}, 2250, -4600, {}, false);
   assert.equal(g.children.length, 0);
+});
+
+test("mapped station details load locally and leave the building pick table unchanged", () => {
+  for (const [x, y, title, glazing] of [
+    [-1991, 3730, "Porter", true],
+    [-1850, -1420, "Harvard", true],
+    [2220, -4580, "Central", false],
+  ]) {
+    const snapshots = [];
+    for (const mobile of [false, true, false]) {
+      const group = new T.Group();
+      station(group, x, y, mobile);
+      const mesh = group.children.find((m) => m.name === "Red Line · station structures");
+      assert(mesh, title);
+      assert.equal(
+        group.children.some((m) => m.name.endsWith("glazing")),
+        glazing,
+      );
+      assert(group.children.length <= 3);
+      for (const m of group.children) {
+        assert(!m.userData.rows && !m.userData.instances);
+        assert(m.geometry.attributes.position.array.every(Number.isFinite));
+        assert(!m.instanceMatrix || m.instanceMatrix.array.every(Number.isFinite));
+        if (m.instanceMatrix) {
+          const matrix = new T.Matrix4();
+          for (let i = 0; i < m.count; i++) {
+            m.getMatrixAt(i, matrix);
+            assert(matrix.determinant() > 0, title);
+            assert(Math.hypot(matrix.elements[12] - x, matrix.elements[14] + y) < 550);
+          }
+        }
+      }
+      snapshots.push(digest(mesh.instanceMatrix.array));
+      let released = 0;
+      for (const m of group.children) m.material.addEventListener("dispose", () => released++);
+      dispose(group);
+      assert.equal(released, group.children.length);
+    }
+    assert.equal(snapshots[0], snapshots[2]);
+  }
+  const group = new T.Group();
+  station(group, 4979, -6887);
+  assert.equal(group.children.length, 0);
 });

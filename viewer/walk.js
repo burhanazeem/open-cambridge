@@ -1,3 +1,4 @@
+import { campusCanopy } from "./avenue-campus.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
@@ -388,7 +389,8 @@ async function loadBlock(force = false) {
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
   groundMats = detail ? surfaces.mats : mats;
-  drawGround(g, streets, water, x, y, groundMats);
+  const along = !state.plain && state.avenue && onAvenue(streets, x, y);
+  drawGround(g, streets, water, x, y, groundMats, along);
   if (detail) surfaces.bake(g, group, x, y);
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
@@ -406,7 +408,6 @@ async function loadBlock(force = false) {
   // Four of the pilot sites also have a street study. Choose a single
   // owner before either generator emits walls, and leave the pilot alone
   // if a building ID no longer identifies one and only one footprint.
-  const along = !state.plain && state.avenue && onAvenue(streets, x, y);
   const omit = along ? new Set(group.filter(b => studyFor(b) && byId.get(b[0]) === b).map(b => b[0])) : null;
   const pilot = state.plain ? new Set() : addPilot(h, x, y, 485, finishGlass, omit);
   const street = along
@@ -431,6 +432,7 @@ async function loadBlock(force = false) {
     // Keep the next blocks shaded. The far crowns share the same three
     // batches, colors and tree inventory as the full branch geometry.
     if (street) {
+      campusCanopy(flora,x,y,innerWidth < 700);
       const nearTrees = new Set(detailed);
       const compact = innerWidth < 700;
       const farTrees = streets.trees.filter(p => !nearTrees.has(p) &&

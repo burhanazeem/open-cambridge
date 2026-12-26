@@ -1,6 +1,8 @@
 // Cambridge snapshot 2026-12-23. See walk/AVENUE-NORTH.md for the photo
 // comparisons, the limits on shop locations and the illustrated roof heights.
 // On the odd side of this stretch the numbers generally fall from left to right.
+import { restaurant, wineBar, riceShops } from "./avenue-franks.mjs";
+
 export const northCatalog = {
   // Harvard Square, the Yard and the Law School
   16726: ["389-6", "shop", 0x9c5040, 0, "ZINNIA|J.P. LICKS|1316", 5],
@@ -71,8 +73,9 @@ export const northCatalog = {
   12928: ["56-7", "tile", 0x9f5640, 0, "2226|2230|2232|FOODLAND"],
   13096: ["54-19", "strip", 0xbc9779, 0, "CURIO SPICE CO.|URBAN HEARTH|2261|Nüssli 118|SPINDLER CONFECTIONS"],
   13145: ["53-10", "strip", 0xaa604a, 0, "2284|2286|2288"],
-  13202: ["53-5", "strip", 0xccc2a5, 0, "2298|2300|RASPBERRY BERET|MOMMA’S GROCERY + WINE"],
-  13270: ["43-11", "strip", 0x94503d, 0, "FRANK’S STEAK HOUSE"],
+  13202: ["53-5", "rice", 0xe9e5db, 0, "2298|2300|RASPBERRY BERET|MOMMA’S GROCERY + WINE"],
+  13270: ["43-11", "restaurant", 0x8c4737, 0, "FRANK’S STEAK HOUSE"],
+  16838: ["43-7", "winebar", 0x9a4d3d, 0, "Zusammen"],
   13361: ["39-21", "strip", 0xaf6a50, 0, "2335|2331|2329|2327|BIG DIG RECORDS|2323"],
   16840: ["40-4", "strip", 0x9f5e43, 16, "2360"],
   13435: ["40-3", "strip", 0xe1d0b2, 0, "GREEK CORNER"],
@@ -307,19 +310,35 @@ function henderson(f, pen, labels, helpers) {
 }
 
 function station(f, pen, label) {
-  const { box, glass, sign } = pen,
-    { w, h } = f;
-  const n = Math.max(3, Math.round(w / 5.4)),
-    bw = w / n;
+  // This is the older concrete envelope behind the plaza. The separate
+  // entrance pavilions and the public art are in avenue-subway.mjs.
+  const { box, glass, sign } = pen, { w, h } = f;
+  const n = Math.max(2, Math.round(w / 6.4)), bw = w / n;
+  const door = label && w > 23 && h > 13 ? Math.floor(n * 0.72) : -1;
   for (let j = 0; j < n; j++) {
     const x = (j + 0.5) * bw;
-    glass(x, 0.57, 0.25, bw - 0.31, h - 0.88, j === Math.floor(n / 2) ? 3 : 4);
-    box(j * bw, 0.43, 0.41, 0.31, h - 0.42, 0.69, grille);
+    box(x, 0.41, 0.18, bw - 0.08, h - 0.65, 0.31, j % 3 ? 0xb6b2a6 : 0xaaa79f);
+    for (let y = 8.4; y < h; y += 7.42)
+      box(x, y, 0.34, bw, 0.071, 0.05, 0x76766c);
+    if (j === door) {
+      box(x, 0.4, 0.48, bw, 9.11, 0.43, grille);
+      for (const side of [-1, 1]) {
+        const t = x + side * bw * 0.22;
+        box(t, 0.44, 0.72, bw * 0.43, 7.46, 0.21, 0x252829);
+        glass(t, 3.16, 0.85, bw * 0.28, 3.9, 4);
+      }
+      sign(x, 7.96, 0.77, bw * 0.96, 0.73, "PORTER", 0xb32329, 0xfff6ed);
+      sign(x, 7.21, 0.87, bw * 0.96, 0.73, "ELEVATOR", 0xeee7d8, 0x212126);
+    } else if (door > 0 && door - j > 0 && door - j < 4) {
+      glass(x, 3.61, 0.43, bw - 0.16, 2.56, 4);
+      for (const y of [3.48, 6.16]) box(x, y, 0.49, bw, 0.16, 0.29, grille);
+    }
+    if (f.fine)
+      for (let y = 10; y < h - 0.56; y += 7.42)
+        for (const side of [-1, 1])
+          box(x + side * bw * 0.38, y, 0.36, 0.09, 0.09, 0.06, grille);
   }
-  for (let y = 7.8; y < h; y += 6.8) box(w / 2, y, 0.48, w, 0.28, 0.72, grille);
-  for (const s of [1, w - 1]) box(s, 0.44, 0.62, 1.28, h - 0.26, 1.42, 0xb3aea1);
-  if (label)
-    sign(w / 2, Math.min(11, h - 2.44), 0.91, Math.min(17, w - 0.8), 2.42, label, 0xb91f2c, 0xffffff);
+  box(w / 2, h - 0.37, 0.31, w, 0.36, 0.64, 0x8e8a83);
 }
 
 function service(f, pen, label) {
@@ -382,7 +401,6 @@ function shopsNorth(f, pen, study, storefront) {
   const styles = {
     FOODLAND: [0xe5c640, 0x382416],
     "Pemberton Farms": [green, gold],
-    "FRANK’S STEAK HOUSE": [0x242323, gold],
     "GREEK CORNER": [0x224778, stone],
     WardMaps: [0xede4cd, 0x342f32],
     "NORTON LIQUOR": [crimson, stone],
@@ -414,12 +432,12 @@ function shopsNorth(f, pen, study, storefront) {
     if (farm || tile || transom || h - eave > 1.25)
       box(i * bw + 0.43, 0.41, 0.74, 1.04, h - 0.4, 1.04, farm ? stone : color);
     if (
-      /SPICE|CREAMERY|COFFEE|GIULIA|COMMON|RAMEN|BARCELONA|BAGELSAURUS|GREEK|FRANK|MARKET|TASTE/i.test(name)
+      /SPICE|CREAMERY|COFFEE|GIULIA|COMMON|RAMEN|BARCELONA|BAGELSAURUS|GREEK|MARKET|TASTE/i.test(name)
     ) {
-      const awning = /FRANK/.test(name) ? iron : /GREEK/.test(name) ? 0x264568 : i % 2 ? crimson : green;
+      const awning = /GREEK/.test(name) ? 0x264568 : i % 2 ? crimson : green;
       box(x, eave - 3.23, 1.7, bw - 1, 0.22, 2.61, awning);
       box(x, eave - 3.94, 2.96, bw - 1, 0.75, 0.15, awning);
-      box(x, eave - 4, 2.99, bw - 1, 0.11, 0.19, name.startsWith("FRANK") ? gold : stone);
+      box(x, eave - 4, 2.99, bw - 1, 0.11, 0.19, stone);
     }
   }
   if (farm || tile) {
@@ -485,8 +503,8 @@ function cambridgeBank(f, pen, label, helpers) {
   const { w, h } = f,
     { box, glass, sign } = pen;
   const bw = w / 5,
-    base = h * 0.302,
-    step = h * 0.178;
+    base = h * 0.29,
+    step = h * 0.208;
   box(w / 2, 0.39, 0.15, w, base, 0.41, 0xbda991);
   for (let i = 0; i < 5; i++) {
     const x = bw * (i + 0.5);
@@ -520,14 +538,32 @@ function cambridgeBank(f, pen, label, helpers) {
       -s * Math.atan2(3, run),
     );
   helpers.arch(box, w / 2, top - 0.99, bw * 0.58, 1.5, 0.64, 0.83, stone);
-  // The upper lettering sits within the parapet in the illustration.
-  sign(w / 2, h - 4.48, 1, Math.min(w * 0.93, 56), 3.8, label, 0xd8cbbb, 0xa82b28);
+  // The City photograph shows open rails, bare red letters and a clock
+  // above the middle bay. Its fixed digits reproduce that pictured moment.
+  const width = w * 0.965;
+  for (let j = -4; j <= 4; j++) {
+    const x = w / 2 + (j * width) / 8;
+    box(x, h - 0.26, -0.91, 0.19, 8.67, 0.22, iron);
+    box(x, h - 0.13, -0.92, 0.68, 0.51, 0.83, stone);
+  }
+  for (const y of [h + 3.2, h + 7.41]) box(w / 2, y, -0.95, width, 0.18, 0.23, iron);
+  sign(w / 2, h + 0.62, -0.68, w * 1.08, 9.5, label, null, 0xb51f1e);
+  box(w / 2, h + 8.26, -1.05, 10.57, 4.87, 1.28, 0x181817);
+  sign(w / 2, h + 7.34, -0.37, 10.33, 6.33, "10:20", null, 0xff8d2d);
 }
 
 export function northDesign(f, pen, study, shops, helpers) {
   const kind = study[1],
     label = shops ? study[4] : "";
   if (!northCatalog[f.row]) return false;
+  if (kind === "rice" || kind === "winebar") {
+    if (f.front && shops && f.w > 50) (kind === "rice" ? riceShops : wineBar)(f, pen);
+    return true;
+  }
+  if (kind === "restaurant") {
+    restaurant(f, pen, shops);
+    return true;
+  }
   if (kind === "read" && f.h > 26) {
     readBlock(f, pen, shops ? label.split("|") : [], helpers.storefront);
     return true;

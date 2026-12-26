@@ -5,8 +5,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
 import { drawFurniture } from "./furniture.js";
 import avenue from "../walk/avenue-life.json" with { type: "json" };
-import stationSurvey from "../data/central-transit.json" with { type: "json" };
-const { headhouses } = stationSurvey;
+import { station } from "./avenue-subway.mjs";
 
 const actors = new Map();
 function portrait(kind, id) {
@@ -53,16 +52,16 @@ function snapshot(group, figures) {
     ["car", figures.cars],
   ]) {
     const walker = kind === "ped";
-    for (const { a, b, bearing, id } of items) {
+    for (const { a, b, bearing, id, step = 0.39 } of items) {
       const heading = bearing - Math.PI / 2;
       const body = portrait(kind, id).clone();
       body.rotateY(heading);
-      body.translate(a, walker ? 0.39 : 0, -b);
+      body.translate(a, walker ? step : 0, -b);
       bodies.push(body);
       const scale = walker ? new T.Vector3(2.9, 1, 4.2) : new T.Vector3(8.9, 1, 18.8);
       contacts.push(
         new T.Matrix4().compose(
-          new T.Vector3(a, walker ? 0.422 : 0.049, -b),
+          new T.Vector3(a, walker ? step + 0.032 : 0.049, -b),
           new T.Quaternion().setFromAxisAngle(up, heading),
           scale,
         ),
@@ -105,115 +104,6 @@ function snapshot(group, figures) {
   contacts.forEach((matrix, i) => shadows.setMatrixAt(i, matrix));
   shadows.name = "Mass Ave · contact shade";
   group.add(shadows);
-}
-
-// Width and length follow the City's stair outlines. Metalwork, opening
-// direction and station signs are interpretations, with no excavation or
-// inferred underground connection. Avoid the changed Carl Barron shelters.
-function station(group, x, y) {
-  const frames = [];
-  const dark = 0x323e42,
-    steel = 0x899794;
-  let map, disc;
-  const up = new T.Vector3(0, 1, 0);
-  for (const {
-    center: [a, b],
-    ring,
-    objectid,
-  } of headhouses) {
-    if (Math.hypot(x - a, y - b) > 370 || objectid === 8) continue;
-    let longest = 0,
-      angle = 0;
-    for (let i = 1; i < ring.length; i++) {
-      const dx = ring[i][0] - ring[i - 1][0],
-        dy = ring[i][1] - ring[i - 1][1];
-      const len = Math.hypot(dx, dy);
-      if (len > longest) {
-        longest = len;
-        angle = Math.atan2(dy, dx);
-      }
-    }
-    if (Math.cos(angle) < 0) angle += Math.PI;
-    const u = Math.cos(angle),
-      v = Math.sin(angle);
-    const extent = (dx, dy) => {
-      const proj = ring.map(([px, py]) => (px - a) * dx + (py - b) * dy);
-      return (Math.max(...proj) - Math.min(...proj)) / 2;
-    };
-    const w = extent(-v, u) - 0.2,
-      l = extent(u, v) - 0.2;
-    const location = (t, h, s) => new T.Vector3(a + t * u - s * v, 0.39 + h, -b - t * v - s * u);
-    const rotation = new T.Quaternion().setFromAxisAngle(up, angle);
-    const box = (t, h, s, length, height, depth, color) =>
-      frames.push([
-        new T.Matrix4().compose(location(t, h, s), rotation, new T.Vector3(length, height, depth)),
-        color,
-      ]);
-    box(0, 0.04, 0, 2 * l, 0.08, 2 * w, 0x1d2528);
-    for (const sign of [-1, 1]) {
-      for (const h of [0.5, 3.3]) box(0, h, sign * w, 2 * l, 0.16, 0.15, dark);
-      const n = Math.ceil((2 * l) / 0.66);
-      for (let i = 0; i <= n; i++) box(-l + (2 * l * i) / n, 1.72, sign * w, 0.062, 3.26, 0.062, steel);
-      box(l, 3.15, sign * w, 0.18, 6.3, 0.16, dark);
-    }
-    box(l, 5.55, 0, 0.14, 1.6, 2 * w, dark);
-    if (typeof document === "undefined") continue;
-    if (!map) {
-      const tile = document.createElement("canvas");
-      tile.width = 512;
-      tile.height = 128;
-      const c = tile.getContext("2d");
-      c.fillStyle = "#c82936";
-      c.fillRect(0, 0, 512, 128);
-      c.fillStyle = "#fff";
-      c.textAlign = "center";
-      c.font = "bold 85px Arial";
-      c.fillText("Central", 256, 92, 487);
-      const texture = new T.CanvasTexture(tile);
-      texture.colorSpace = T.SRGBColorSpace;
-      texture.anisotropy = 4;
-      map = new T.MeshLambertMaterial({ map: texture });
-      const roundel = document.createElement("canvas");
-      roundel.width = roundel.height = 192;
-      const ink = roundel.getContext("2d");
-      ink.fillStyle = "#161d1f";
-      ink.fillRect(0, 0, 192, 192);
-      ink.beginPath();
-      ink.arc(96, 96, 83, 0, 2 * Math.PI);
-      ink.fillStyle = "#fffefa";
-      ink.fill();
-      ink.fillStyle = "#161d1f";
-      ink.fillRect(43, 47, 106, 23);
-      ink.fillRect(84, 56, 24, 94);
-      const coat = new T.CanvasTexture(roundel);
-      coat.colorSpace = T.SRGBColorSpace;
-      disc = new T.MeshLambertMaterial({ map: coat, side: T.DoubleSide });
-    }
-    if (objectid === 9 || objectid === 6) {
-      box(l, 9.7, -w, 0.29, 7.8, 0.26, dark);
-      const marker = new T.Mesh(new T.CircleGeometry(1.67, 24), disc);
-      marker.position.copy(location(l + 0.16, 13.62, -w));
-      marker.rotation.y = angle + Math.PI / 2;
-      marker.name = "Central · illustrated T marker";
-      group.add(marker);
-    }
-    for (const sign of [-1, 1]) {
-      const label = new T.Mesh(new T.PlaneGeometry(2 * w - 0.19, 1.47), map);
-      label.position.copy(location(l + 0.09 * sign, 5.55, 0));
-      label.rotation.y = angle + (sign * Math.PI) / 2;
-      label.name = "Central · illustrative station sign";
-      group.add(label);
-    }
-  }
-  if (!frames.length) return;
-  const rails = new T.InstancedMesh(new T.BoxGeometry(), new T.MeshLambertMaterial(), frames.length);
-  frames.forEach(([m, col], i) => {
-    rails.setMatrixAt(i, m);
-    rails.setColorAt(i, new T.Color(col));
-  });
-  rails.castShadow = rails.receiveShadow = true;
-  rails.name = "Central · entrance interpretation";
-  group.add(rails);
 }
 
 // Short overhead spans in North Cambridge. Infer a run only between
@@ -274,11 +164,33 @@ export function avenueLife(group, streets, x, y, mats, mobile = false) {
   });
   if (!nearby.length) return;
   drawFurniture(group, nearby, x, y, mats, { avenue: true, mobile, main: "green", other: "red" });
-  snapshot(group, selectFigures(x, y, mobile));
+  const figures = selectFigures(x, y, mobile);
+  if (Math.hypot(x - 5062, y + 6849) < (mobile ? 236 : 360)) {
+    // Small illustrative groups on opposite sides of the center stair rail.
+    for (const [offset, stair, bearing, id] of [
+      [-23, 6, 1.9, 16],
+      [-20, 6, 4.9, 21],
+      [12, 12, 0.4, 7],
+      [17, 2, 3.51, 3],
+      [26, 17, 3.52, 8],
+      [-9, 0, 0.33, 9],
+    ]) {
+      const along = 40.375 + offset,
+        out = 9.2 + ((stair + 0.5) * 18.5) / 18;
+      figures.people.push({
+        a: 5059.35 + 0.414 * along - 0.91 * out,
+        b: -6807.56 - 0.91 * along - 0.414 * out,
+        step: 10.6 * (1 - stair / 18) + 0.02,
+        bearing,
+        id,
+      });
+    }
+  }
+  snapshot(group, figures);
   if (y > 4350)
     spans(
       group,
       nearby.filter(([k, a]) => k === "pole" && a < -29000),
     );
-  station(group, x, y);
+  station(group, x, y, mobile);
 }

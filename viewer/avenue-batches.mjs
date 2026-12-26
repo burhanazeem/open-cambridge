@@ -55,17 +55,20 @@ function signFace(ctx, idx, text, bg, fg, ratio) {
     Y = (idx >> 2) * 96;
   ctx.save();
   ctx.translate(X, Y);
-  ctx.fillStyle = tint(bg);
-  ctx.fillRect(0, 0, 512, 96);
-  ctx.lineWidth = 1.4;
-  ctx.strokeStyle = tint(fg) + "72";
-  ctx.strokeRect(8, 7, 496, 82);
+  if (bg !== null) {
+    ctx.fillStyle = tint(bg);
+    ctx.fillRect(0, 0, 512, 96);
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = tint(fg) + "72";
+    ctx.strokeRect(8, 7, 496, 82);
+  }
   ctx.fillStyle = tint(fg);
   const classic =
     /Leader|TAVERN|SAVINGS|Florist|HARDWARE|PHOENIX|Eastern|SEVEN STARS|CENTRAL SQUARE|HARVARD BOOK STORE|INSTITVTE|FOVNDER|THE COOP|CAMBRIDGE CITY HALL/i.test(
       text,
     );
   ctx.font = classic ? "bold 57px Georgia" : "800 60px Helvetica Neue,Arial,sans-serif";
+  if (/INSTITVTE|FOVNDER|^SCHOOL OF /.test(text)) ctx.font = "54px Georgia";
   ctx.translate(256, 50);
   const max = 448;
   const width = ctx.measureText(text).width;
@@ -119,7 +122,7 @@ export function facadeBatches(group, sky, field, mobile) {
       const id = seed ?? Math.abs(Math.sin(row * 34.7 + x * 1.427 + y * 0.17) * 137.54) % 1;
       panes.add(frame, x, y, z, w, h, [w, h, id, kind]);
     }
-    function sign(x, y, z, w, h, text, bg, fg) {
+    function sign(x, y, z, w, h, text, bg, fg, turn = 0) {
       const key = text + "/" + bg + "/" + fg;
       if (!labels.has(key)) {
         if (labels.size >= 64) return;
@@ -129,7 +132,16 @@ export function facadeBatches(group, sky, field, mobile) {
       const i = labels.get(key),
         l = (i % 4) * 512,
         t = (i >> 2) * 96;
-      type.add(frame, x, y, z, w, h, null, [
+      // A two-sided pole sign turns about its own center. Only its frame
+      // changes. Opposite sides use the same atlas cell and source row.
+      let face = frame;
+      if (turn) {
+        const a = Math.cos(turn),
+          b = Math.sin(turn);
+        face = { X: X + u * x + v * z, Y: Y + v * x - u * z, u: u * a - v * b, v: v * a + u * b, row };
+        x = z = 0;
+      }
+      type.add(face, x, y, z, w, h, null, [
         (l + 3) / 2048,
         1 - (t + 93) / 1536,
         (l + 509) / 2048,
@@ -160,7 +172,11 @@ export function facadeBatches(group, sky, field, mobile) {
       const map = new T.CanvasTexture(canvas);
       map.colorSpace = T.SRGBColorSpace;
       map.anisotropy = 4;
-      type.mount(group, new T.MeshBasicMaterial({ map }), "Avenue lettering");
+      type.mount(
+        group,
+        new T.MeshBasicMaterial({ map, transparent: true, alphaTest: 0.015, depthWrite: false }),
+        "Avenue lettering",
+      );
     }
   }
   return { writer, finish };

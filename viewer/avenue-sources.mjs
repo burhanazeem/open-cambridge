@@ -35,9 +35,53 @@ import straus from "../evidence/records/avenue-1341-straus.json" with { type: "j
 import savings from "../evidence/records/avenue-1378-bank.json" with { type: "json" };
 import read from "../evidence/records/avenue-1380-read.json" with { type: "json" };
 import readCorner from "../evidence/records/avenue-1380-corner.json" with { type: "json" };
+import view40W11 from "../evidence/records/avenue-40-w11.json" with { type: "json" };
+import view40Roof from "../evidence/records/avenue-40-roof.json" with { type: "json" };
+import view55Pratt from "../evidence/records/avenue-55-pratt.json" with { type: "json" };
+import view105Lee from "../evidence/records/avenue-105-lee.json" with { type: "json" };
+import view757Coffee from "../evidence/records/avenue-757-coffee.json" with { type: "json" };
+import view765Cafe from "../evidence/records/avenue-765-cafe.json" with { type: "json" };
+import view975Forecourt from "../evidence/records/avenue-975-forecourt.json" with { type: "json" };
+import view2310Franks from "../evidence/records/avenue-2310-franks.json" with { type: "json" };
+import view2310Corner from "../evidence/records/avenue-2310-corner.json" with { type: "json" };
+import view2302Beret from "../evidence/records/avenue-2302-beret.json" with { type: "json" };
+import view2304Mommas from "../evidence/records/avenue-2304-mommas.json" with { type: "json" };
+import view2322Unit from "../evidence/records/avenue-2322-unit.json" with { type: "json" };
+import view2322Name from "../evidence/records/avenue-2322-name.json" with { type: "json" };
+import view1270Bank from "../evidence/records/avenue-1270-bank.json" with { type: "json" };
+import view1290Fairfax from "../evidence/records/avenue-1290-fairfax.json" with { type: "json" };
+import view1972Glass from "../evidence/records/avenue-1972-glass.json" with { type: "json" };
+import view77Grille from "../evidence/records/avenue-77-grille.json" with { type: "json" };
+import view1845Park from "../evidence/records/avenue-1845-park.json" with { type: "json" };
 import { studyFor } from "./avenue-catalog.mjs";
 
 const details = {
+  3800: [
+    ["W11 exterior · undated", view40W11],
+    ["Roof and sidewalk · 2026", view40Roof],
+  ],
+  17065: [["Building 5 wing · undated", view55Pratt]],
+  17062: [["Building 9 · undated", view105Lee]],
+  14536: [
+    ["1369 Coffee House · undated", view757Coffee],
+    ["Life Alive · undated", view765Cafe],
+  ],
+  438: [["Pump island · 2026", view975Forecourt]],
+  13270: [
+    ["Frank’s main door · undated", view2310Franks],
+    ["Rice Street corner · undated", view2310Corner],
+  ],
+  13202: [
+    ["Raspberry Beret · 2022", view2302Beret],
+    ["Window colors · 2024", view2304Mommas],
+  ],
+  16838: [
+    ["Unit location · 2024", view2322Unit, 1],
+    ["Business name filing · 2025", view2322Name, 2],
+  ],
+  16721: [["Bank entrance · 2021 filing", view1270Bank, 36]],
+  6931: [["Storefronts · 2021 filing", view1290Fairfax, 33]],
+  12181: [["Beech Street glass · undated", view1972Glass, 1]],
   7623: [["Straus Hall · 2014", straus]],
   16981: [["Bank pediment · undated", savings]],
   16736: [
@@ -45,7 +89,10 @@ const details = {
     ["Corner photograph · 2015", readCorner],
   ],
   3741: [["Maseeh Hall · 2011", maseeh]],
-  17064: [["Portico and lettering · 2017", rogers]],
+  17064: [
+    ["Door grille and lamps · 2023", view77Grille],
+    ["Portico and lettering · 2017", rogers],
+  ],
   3922: [["Student Center · 2017", stratton]],
   4216: [["Laboratory windows · 2017", labs]],
   14103: [["Firehouse · 2017", firehouse]],
@@ -63,7 +110,10 @@ const details = {
   11802: [["Porter Exchange · 2017", exchange]],
   12501: [["Arches · 2017", arches]],
   12992: [["Pemberton Farms · undated", pemberton]],
-  11891: [["Porter Station · undated", station]],
+  11891: [
+    ["Park and headhouse · 2026", view1845Park],
+    ["Porter Station · undated", station],
+  ],
   16842: [["Storefronts · undated", signs]],
   12928: [["Shop signs · undated", front]],
   7110: [["Smith Center · 2025", smith]],

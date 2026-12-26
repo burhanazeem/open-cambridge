@@ -1,3 +1,4 @@
+import { harvard } from "./avenue-harvard.mjs";
 // Illustrative finishes and relief, in feet on a street-facing wall.
 // Local x runs to the right. All y values are lower edges, z projects out.
 import { northDesign } from "./avenue-north.mjs";
@@ -17,6 +18,7 @@ const bands = [
   [0xd7d2bd, 0x2b3437],
 ];
 function palette(label, i) {
+  if (label === "1369 COFFEE HOUSE") return [0xfff5da, 0x252427];
   if (/Leader|Jersey/.test(label)) return [0xeee7d8, 0x822523];
   if (/Eastern/.test(label)) return [0x163864, 0xedce86];
   if (/CVS/.test(label)) return [0x173a33, 0xff5552];
@@ -179,8 +181,7 @@ function tower(f, pen, labels) {
     box(w / 2, y + 0.66, 0.74, w, 0.61, 1.45, 0xd4ccbf);
   }
   box(w / 2, h - cap, 0.25, w, cap, 0.59, 0xd7d2c6);
-  for (let i = 0; i < groups; i++)
-    box(0.6 + pitch * (i + 0.5), h - cap + 1.14, 0.64, 1.47, 4.22, 0.28, 0x98968e);
+  for (let i = 0; i < groups; i++) box(0.6 + pitch * (i + 0.5), h - cap + 1.14, 0.64, 1.47, 4.22, 0.28, 0x98968e);
   box(w / 2, h - 0.52, 0.45, w + 0.48, 0.52, 1.2, 0xbeb8ab);
 }
 
@@ -194,8 +195,7 @@ function western(f, pen, labels) {
     for (let i = 0; i < 9; i++) {
       const lower = 16 + (i * (h - 19)) / 9;
       box(0.68 * w, lower, 0.44, 7.4, 5.1, 0.36, 0x252825);
-      if (fine)
-        for (let k = 0; k < 9; k++) box(0.68 * w, lower + 0.2 + k * 0.55, 0.73, 7.25, 0.17, 0.38, 0x464b48);
+      if (fine) for (let k = 0; k < 9; k++) box(0.68 * w, lower + 0.2 + k * 0.55, 0.73, 7.25, 0.17, 0.38, 0x464b48);
     }
     box(w - 0.66, 0.4, 0.43, 1.32, h - 0.4, 0.76, 0xd1c4ab);
     return;
@@ -278,9 +278,45 @@ function savings(f, pen) {
   sign(w / 2, 36.47, 0.65, Math.min(w * 0.62, 41), 2.52, "SAVINGS BANK BUILDING", 0xe1dbce, 0x877e72);
 }
 
+// 765 occupies the northwest opening of the same footprint as 757. Render
+// the rusticated arches on the actual corner planes, not over the coffee shop.
+function fanlights(f, { box, glass, sign }, height, label) {
+  const { w, fine } = f,
+    stone = 0xb37655,
+    leaf = 0x1c433b;
+  const n = Math.max(1, Math.round(w / 12)),
+    span = w / n;
+  for (let i = 0; i < n; i++) {
+    const x = (i + 0.5) * span,
+      width = span * 0.815,
+      rise = width * 0.41;
+    box(x, 0.42, 0.24, span, height - 0.42, 0.56, stone);
+    glass(x, 1.26, 0.62, width, 7.79, 2, 0.94);
+    box(x, 0.4, 0.72, width + 1.24, 0.96, 0.85, 0xb3a693);
+    box(x, 8.98, 0.68, width, 0.48, 0.42, leaf);
+    for (const d of [-1, 1]) {
+      box(x + (d * width) / 2, 1.35, 0.71, 0.24, 7.72, 0.27, 0x542e1c);
+      box(x + d * width * 0.25, 1.42, 0.7, 0.127, 7.67, 0.18, 0x75412a);
+    }
+    box(x, 4, 0.67, width, 0.13, 0.21, 0x77432e);
+    const slices = 16;
+    for (let j = 0; j < slices; j++) {
+      const a = ((j + 0.5) * Math.PI) / slices,
+        dx = width * 0.5 * Math.cos(a),
+        lift = rise * Math.sin(a);
+      box(x + dx, 9.27, 0.61, (Math.sin(a) * Math.PI * width) / 2 / slices + 0.04, lift, 0.26, leaf);
+      box(x + dx, 9 + lift, 0.76, (Math.PI * width * 0.51) / slices, 0.65, 0.72, 0x96553c, Math.PI / 2 - a);
+      if (fine && j > 0 && j < slices - 1)
+        box(x + dx * 0.69, 9.29 + lift * 0.69, 0.806, width * 0.154, 0.068, 0.061, 0xc4af82, a);
+    }
+    if (label && !i) sign(x, 6.36, 0.89, width * 0.91, 1.74, label, null, 0xfdf1d5);
+  }
+}
+
 const tools = { storefront, arch };
 
 export function design(f, pen, study, shops) {
+  if ([16721, 6931, 12181].includes(f.row) && harvard(f, pen, study, shops)) return;
   if (northDesign(f, pen, study, shops, tools) || southDesign(f, pen, study, shops, tools)) return;
   const { w, h, fine, front } = f,
     { box, glass } = pen;
@@ -289,9 +325,21 @@ export function design(f, pen, study, shops) {
   if (kind === "leader" && h > 150 && w > 60) return tower(f, pen, labels);
   if (kind === "western" && h > 90 && w > 32) return western(f, pen, labels);
   if (kind === "savings" && front && w > 70) return savings(f, pen);
-  const commercial = shops && front;
+  const cafe = f.row === 14536 && front && w > 22 && w < 28;
+  const commercial = cafe || (shops && front);
   const base = commercial ? Math.min(14.16, h - 0.33) : 0.65;
-  if (commercial) storefront(f, pen, base, labels, kind);
+  if (cafe && f.X < 1805) fanlights(f, pen, base, "LIFE ALIVE");
+  else if (cafe) {
+    storefront(f, pen, base, ["1369 COFFEE HOUSE"], kind);
+    for (const edge of [-1, 1]) {
+      const x = w / 2 + edge * (w / 2 - 1.03);
+      box(x, 1.81, 0.81, 1.83, 9.5, 0.77, 0xc28c4f);
+      for (const y of [2.45, 9.21]) box(x, y, 1.17, 1.48, y > 8 ? 1.76 : 6.23, 0.21, 0xdda664);
+      box(x, 0.43, 0.71, 2.02, 1.52, 1.18, stone);
+      pen.column(w / 2 + edge * 8.45, 0.42, 2, 1.97, 1.67, 0x876149);
+      pen.column(w / 2 + edge * 8.45, 2, 2, 2.06, 1.34, 0x516330);
+    }
+  } else if (commercial) storefront(f, pen, base, labels, kind);
   if (h - base < 5) return;
   if (kind === "frieze" && front) {
     box(w / 2, base, 0.11, w, h - base, 0.3, 0xe5d5bb);

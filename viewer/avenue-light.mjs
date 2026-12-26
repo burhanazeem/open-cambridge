@@ -76,6 +76,15 @@ const pavement = `
   vec2 st = mat2(-.782,.623,-.623,-.782) * ave;
   float along = (1.-smoothstep(56.,91.,abs(st.y))) *
      smoothstep(-1110.,-920.,st.x)*(1.-smoothstep(510.,590.,st.x));
+  // Thin clay bands beside the MIT sidewalks, clipped to the actual walk
+  // polygons. The walk across the width of Lobby 7 remains light concrete.
+  vec2 mit = pAve.xz - vec2(5008.,6873.);
+  vec2 campus = mat2(.41,.912,.912,-.41) * mit;
+  if (abs(campus.x)<255. && abs(campus.y)<62.) {
+    float border = abs(abs(campus.y)-35.8);
+    along = (1.-smoothstep(2.7,3.1,border)) * smoothstep(22.,25.,abs(campus.x));
+    st = campus;
+  }
   vec2 joint = st * vec2(1.5,3.);
   joint.x += floor(joint.y)*.5;
   vec2 edgeAve = min(fract(joint),1.-fract(joint));
@@ -99,14 +108,19 @@ float aveGrain(vec2 p){
 `;
 const masonry = `
   vec3 pointFt = cameraPosition - vViewPosition * mat3(viewMatrix);
-  vec2 coords = vec2(pointFt.x-pointFt.z,pointFt.y);
+  // Project along the wall. World x minus z collapses brick lengths on
+  // diagonal streets. The varying holds the view-space normal before lighting.
+  vec3 worldNormal = vNormal * mat3(viewMatrix);
+  vec2 alongWall = vec2(-worldNormal.z,worldNormal.x);
+  alongWall /= max(.0001,length(alongWall));
+  vec2 coords = abs(worldNormal.y)>.83 ? pointFt.xz : vec2(dot(pointFt.xz,alongWall),pointFt.y);
   float pixelFt = length(fwidth(coords));
   float fade = 1.-smoothstep(.04,.34,pixelFt);
   float fleck = aveGrain(floor(coords * 19.))-.5;
   diffuseColor.rgb *= 1.+fleck*.219*(1.-smoothstep(.042,.16,pixelFt));
   // Stagger stretchers on brick faces only. The other finishes keep the
   // underlying palette and get a finer aggregate with muted runoff.
-  if(diffuseColor.r>diffuseColor.g*1.78 && diffuseColor.r>.17) {
+  if(diffuseColor.r>diffuseColor.g*1.78 && diffuseColor.r>.17 && diffuseColor.r<.61 && diffuseColor.b>.018) {
     vec2 coursing = coords * vec2(1.08,4.52);
     coursing.x += .5*floor(coursing.y);
     float brick = aveGrain(floor(coursing));
@@ -135,7 +149,7 @@ const paint = `
 `;
 
 export function shaded(material, field, mobile, finish = "facade") {
-  material.customProgramCacheKey = () => "oc-avenue-3-" + +mobile + "-" + finish;
+  material.customProgramCacheKey = () => "oc-avenue-4-" + +mobile + "-" + finish;
   material.onBeforeCompile = (s) => {
     s.uniforms.bsRoof = { value: field.texture };
     s.uniforms.bsPlan = { value: new T.Vector3(field.center.x, field.center.y, 1 / field.span) };

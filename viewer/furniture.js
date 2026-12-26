@@ -85,7 +85,8 @@ export function drawFurniture(group, objects, x, y, mats, state = {}) {
         u = Math.cos(detail[3]);
         v = Math.sin(detail[3]);
         facing = !!detail[4];
-        name = facing ? detail[5] : "Mass Ave";
+        // 215 is the Lobby 7 pedestrian crossing, with no side street.
+        name = detail[0] === 215 ? "" : facing ? detail[5] : "Mass Ave";
       } else {
         const j = junctions[detail[0]];
         if (!j) continue;
