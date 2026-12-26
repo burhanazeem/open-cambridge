@@ -19,3 +19,18 @@ export function linkedBuilding(modes, byRow, lot) {
   const building = token && byRow.get(Number(token.slice(4)));
   return { token, building: lot >= 0 && onLot(building, lot) ? building : undefined };
 }
+
+// Back/Forward can change both the street and ?bike=1. A query change can
+// deliver only popstate, while a fragment change can deliver both events.
+export function watchWalkLinks(win, navigate) {
+  let popped;
+  const visit = () => navigate(new URLSearchParams(win.location.search).get("bike") === "1");
+  win.addEventListener("popstate", () => {
+    popped = win.location.href;
+    visit();
+  });
+  win.addEventListener("hashchange", (e) => {
+    if (popped !== e.newURL) visit();
+    popped = null;
+  });
+}

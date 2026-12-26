@@ -1,7 +1,7 @@
 // MBTA bus routes on the parcel map: each route's paths and stops from data/bus-routes.json,
 // and live buses where the MBTA reports them. No timetable. Live positions are requested from the
 // browser only while the layer is on, every 15 seconds, without a key (see viewer/rail.js).
-import { fetchLive, vehiclesUrl, distanceToLines, liveSession, staleReport } from "./rail.js";
+import { fetchLive, vehiclesUrl, distanceToLines, liveSession, staleReport, reportTime, liveCount } from "./rail.js";
 
 const LIVE_NEAR_FT = 400;
 const BUS_FT = [40, 8.5];   // length and width, as in the street view (walk-buses.js BUS)
@@ -56,7 +56,7 @@ export function placeOnRoute(route, vehicle, allPatterns = []) {
 export function busCard(route, v) {
   const p = route && variantFor(route, v);
   const lines = [[v.label && "Bus " + v.label, v.status && v.status.toLowerCase().replaceAll("_", " "),
-    v.measured && new Date(v.measured).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })].filter(Boolean).join(" · ")];
+    reportTime(v)].filter(Boolean).join(" · ")];
   if (p?.toward) lines.push("Toward " + p.toward);
   return { title: "Route " + (route?.name || v.route) + (route ? ": " + route.long_name : ""), lines,
     sources: ["https://www.mbta.com/developers/v3-api", "https://www.mbta.com/schedules/" + encodeURIComponent(v.route)] };
@@ -89,7 +89,7 @@ export async function busLayer() {
   function details() {
     const r = routes.get(state.route);
     const live = state.error ? "Live buses unavailable. Retrying." : !state.liveAt ? "Loading live buses…" :
-      state.live.filter(v => !state.route || v.route === state.route).length + " buses live";
+      liveCount(state.live.filter(v => !state.route || v.route === state.route), "bus", "buses");
     if (!r) return data.routes.length + " routes · " + data.stops.length + " stops · " + live;
     return "Route " + r.name + ": " + r.long_name + " · " + live;
   }
@@ -191,17 +191,22 @@ export async function busLayer() {
     if (!found) return null;
     if (found.stop) {
       const s = found.stop;
-      const card = { title: s.name, lines: ["Routes " + s.routes.map(id => routes.get(id)?.name || id).join(", ")],
+      const card = { title: s.name, lines: ["Stop " + s.id, "Routes " + s.routes.map(id => routes.get(id)?.name || id).join(", ")],
         sources: ["https://www.mbta.com/stops/" + encodeURIComponent(s.id)] };
       return { card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
     }
-    const card = busCard(routes.get(found.bus.route), found.bus);
-    const lines = card.lines;
-    return { card, text: card.title + ". " + lines.join(" "), sources: card.sources };
+    return vehicleHit(found.bus.id);
+  }
+
+  function vehicleHit(id) {
+    const v = state.live.find(v => v.id === id && (!state.route || v.route === state.route));
+    if (!v) return null;
+    const card = busCard(routes.get(v.route), v);
+    return { vehicleId: v.id, card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
   }
 
   return {
-    data, routes, state, details, draw, hit, routeSummary,
+    data, routes, state, details, draw, hit, vehicleHit, routeSummary,
     start() { feed.start(); },
     stop() {
       feed.stop();

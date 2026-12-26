@@ -110,16 +110,41 @@ test("The first valid response wins, with Open-Meteo only after KBOS failure", a
 });
 
 test("A stalled provider times out and cannot prevent the offline fallback", async t => {
-  const deadlines = [];
-  t.mock.method(AbortSignal, "timeout", ms => {
-    deadlines.push(ms);
-    return AbortSignal.abort();
-  });
-  const weather = await fetchWeather(new AbortController().signal, async (url, { signal }) => {
-    signal.throwIfAborted();
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const signals = [];
+  const weather = fetchWeather(undefined, (url, { signal }) => new Promise((_, reject) => {
+    signals.push(signal);
+    signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+  }));
+  for (const i of [0, 1]) {
+    t.mock.timers.tick(4999);
+    assert.equal(signals[i].aborted, false);
+    t.mock.timers.tick(1);
+    await flush();
+    assert.equal(signals[i].aborted, true);
+  }
+  assert.equal(await weather, null);
+});
+
+test("provider requests work without AbortSignal.any and successful calls clear their deadline", async t => {
+  t.mock.method(AbortSignal, "any", () => { throw Error("Unsupported"); });
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let active;
+  const weather = await fetchWeather(undefined, async (url, { signal }) => {
+    active = signal;
     return json(observation("Clear"));
   });
-  assert.deepEqual(deadlines, [5000, 5000]);
+  assert.equal(weather?.source, "NWS KBOS");
+  t.mock.timers.tick(5000);
+  assert.equal(active.aborted, false);
+});
+
+test("cancellation while decoding the weather body suppresses even a late successful read", async () => {
+  const controller = new AbortController();
+  const weather = await fetchWeather(controller.signal, async () => ({ ok: true, json: async () => {
+    controller.abort();
+    return observation("Clear");
+  } }));
   assert.equal(weather, null);
 });
 
