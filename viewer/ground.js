@@ -286,7 +286,7 @@ function streetLight(batch, x, y, segments, close, avenue) {
   return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
-export function drawGround(group, streets, water, x, y, mats, avenue = false) {
+export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -335,12 +335,14 @@ export function drawGround(group, streets, water, x, y, mats, avenue = false) {
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
-    if (d2 < radius * radius)
+    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1))
       heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue));
   }
+  const fittings = study?.build(group, {grass, road, walk, solid});
   grass.mount(group, "Ground and verges");
   road.mount(group, "Roads, parking and driveways");
   walk.mount(group, "Sidewalks and footpaths");
   solid.mount(group, "Curbs, paint and water");
   hardware.mount(group, "Street lights", true);
+  return fittings;
 }

@@ -857,6 +857,14 @@
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
       #localName,#vicinity {padding:0 12px;font-weight:600}
       #openSpot {background:var(--warm)}
+      #riverControls {display:flex;gap:5px;align-items:center;padding:0 4px}
+      #riverControls select {font:inherit;font-weight:600;color:var(--ink);background:transparent;
+        border:none;padding:8px 2px;cursor:pointer;max-width:125px}
+      #riverControls a {font-size:13px;padding:7px;color:var(--pine)}
+      #riverCompare {background:var(--warm)}
+      #riverControls button {font-size:14px;padding:10px}
+      @media(max-width:660px){#riverControls select,#riverControls button{font-size:12px}
+        #riverControls {gap:2px} #riverControls a{font-size:12px;padding:6px}}
       [data-place] :is(#level,#lightPicker,#style,#photos,#citySettings,#bike,#bikeSpeed,#bikeRig),
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
@@ -1013,6 +1021,71 @@
       #detail .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
       #detail .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 </style>
+    <style>
+      #underStreet {background:var(--pine);color:white}
+      #underStreet[aria-pressed=true] {background:var(--ink)}
+      #utilityPanel,#pipeRecord{position:fixed;z-index:3;color:#ebf3f6;background:#102633f5;
+        border:1px solid #d4eeee33;box-shadow:0 7px 25px #071d3133;border-radius:15px;
+        font:500 14px/1.32 Instrument,system-ui,sans-serif;width:256px;padding:12px 13px;left:20px;top:86px;
+        max-height:calc(100dvh - 170px);overflow:auto;overscroll-behavior:contain}
+      #utilityPanel button,#pipeRecord button{border-radius:7px;font:600 13px/1.2 Instrument,system-ui,sans-serif;padding:7px 6px}
+      .cutHeading,.cutSlider{display:flex;align-items:center;justify-content:space-between}
+      #utilityPanel #cutFold {padding:1px;font:600 23px/1.1 Barlow,sans-serif}
+      #cutFold:after {display:inline-block;content:"";border:solid #a9c3cf;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);
+        width:6px;height:6px;position:relative;bottom:2px;margin-left:3px}
+      #cutFold[aria-expanded=true]:after{transform:rotate(225deg);bottom:-2px}
+      #utilityPanel #cutClose,#pipeRecord #pipeClose{padding:2px 6px;color:#cbdde3;font-size:20px}
+      #utilityPanel button:hover,#pipeRecord button:hover{background:#365564}
+      #cutTabs{display:grid;grid-template-columns:1fr 1fr 1.4fr;border-radius:9px;background:#061c28;padding:3px;margin-top:10px}
+      #cutTabs button[aria-pressed=true]{background:#ebf4ed;color:#13343c}
+      #lineButtons {display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:9px 0}
+      #lineButtons button {justify-content:flex-start;background:#29424e;color:#fff;border:1px solid #ffffff0f}
+      #utilityPanel #showNetworks{font-size:12px;color:#bce6e1;margin-left:auto;margin-right:5px}
+      #lineButtons [data-line]:last-child:nth-child(odd){grid-column:1/-1}
+      #lineButtons button{gap:5px;white-space:nowrap}
+      #utilityPanel #lineButtons button:hover{background:#385a68}
+      @media(max-height:690px){body[data-subsurface=underground]:has(#cutFold[aria-expanded=true]) #map{display:none}}
+      @media(max-height:770px){body[data-subsurface=below]:has(#cutFold[aria-expanded=true]) #map{display:none}}
+      #lineButtons button:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hue)}
+      #lineButtons button[aria-pressed=false]{background:transparent;color:#a8bcc3;text-decoration:line-through}
+      #lineButtons button[aria-pressed=false]:before{background:transparent;box-shadow:inset 0 0 0 1px var(--hue)}
+      .cutSlider{flex-wrap:wrap;font-size:13px;gap:3px;margin-top:7px}
+      .cutSlider input{width:100%;margin:2px 0;accent-color:#77dccb;cursor:pointer}
+      .cutSlider output{color:#bce6e1;font-variant-numeric:tabular-nums}
+      #utilityPanel p,#pipeRecord p {color:#c5d4da;margin:10px 0 0;font-size:12.5px}
+      #pipeRecord{top:auto;bottom:86px;left:auto;right:20px;width:min(324px,93vw);border-top:3px solid var(--hue)}
+      #pipeRecord button{float:right}
+      #pipeRecord strong {display:block;color:var(--hue);font-size:16px;margin:3px 0}
+      #pipeRecord a{color:#f6ebc7;font-size:13px;padding:10px 0 0;white-space:normal;text-decoration:underline}
+      #pipeRecord a+a{margin-left:8px}
+      #stationLabels span {position:fixed;transform:translate(-50%,-50%);color:#ecf8f7;font-size:13px;
+        text-shadow:0 1px 5px #06111b,0 0 7px #06111b;pointer-events:none;font-weight:600}
+      .strolling #utilityPanel{top:16px}
+      body[data-subsurface=block] #stationLabels span{border-radius:4px;padding:2px 5px;background:#0f2635da}
+      body[data-subsurface=block] :is(#mini,#map,#junction),body:has(#detail:not([hidden])) #pipeRecord,
+      body:has(#views[open],#placeSettings[open],#light[aria-expanded=true],#results:not(:empty),#turns:not([hidden])) :is(#utilityPanel,#pipeRecord){display:none}
+      @media(max-width:1040px){
+        #utilityPanel{top:145px;left:12px}
+        #pipeRecord{bottom:129px;right:11px}
+      }
+      @media(max-width:760px){
+        #riverControls {max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+        #riverControls button,#riverControls a {padding:9px 5px;font-size:11.5px}
+        #riverControls select {max-width:94px;font-size:12px}
+        #utilityPanel{top:164px;padding:8px 10px;max-height:calc(100dvh - 298px);width:232px;left:10px}
+        #utilityPanel #cutFold{font-size:19px}
+        #cutTabs{margin-top:5px}
+        #utilityPanel button {padding:6px 5px;font-size:12px}
+        #lineButtons {margin:8px 0;gap:5px}
+        #utilityPanel p{margin-top:5px;font-size:11.5px}
+        #pipeRecord {right:10px;max-height:35dvh;bottom:126px}
+        body:has(#pipeRecord:not([hidden])) #utilityFields{display:none}
+        body:has(#liveWeather:not([hidden])) #utilityPanel{top:207px}
+        #stationLabels span {font-size:11px}
+      }
+      @media(max-height:590px){#utilityPanel{top:79px;max-height:calc(100dvh - 146px)}#pipeRecord{bottom:65px;max-height:55dvh}}
+      @media(max-width:365px){#riverControls a{display:none}}
+    </style>
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1127,7 +1200,50 @@
 
     <div id="placeBar" class="card" hidden>
       <span id="vicinity"></span><button id="openSpot">View potential →</button>
+      <div id="riverControls" hidden>
+        <select id="riverStop" aria-label="Walk from a River Street crossing">
+          <option value="">River Street</option><option value="kinnaird">Kinnaird St</option>
+          <option value="cottage">Cottage St</option><option value="pleasant">Pleasant St</option>
+          <option value="william">William St</option>
+        </select>
+        <button id="riverCompare" aria-label="Toggle 2022 design and City GIS"></button>
+        <button id="underStreet" aria-pressed="false" aria-controls="utilityPanel">Underground</button>
+        <a href="examples/river-pleasant/" target="_blank" rel="noopener">Sources ↗</a>
+      </div>
     </div>
+    <aside id="utilityPanel" hidden aria-label="Underground utilities">
+      <div class="cutHeading">
+        <button id="cutFold" aria-expanded="true" aria-controls="utilityFields">Underground</button>
+        <button id="showNetworks" aria-controls="lineButtons">Hide all</button>
+        <button id="cutClose" aria-label="Exit underground view">×</button>
+      </div>
+      <div id="cutTabs" aria-label="Utility viewpoint">
+        <button data-cut="underground">Walk</button>
+        <button data-cut="below">Below</button>
+        <button data-cut="block">Full block</button>
+      </div>
+      <div id="utilityFields">
+        <div id="lineButtons" role="group" aria-label="Visible networks"></div>
+        <label class="cutSlider" for="paving">Street opacity <output id="pavingValue">23%</output>
+          <input id="paving" type="range" min="0" max="100" value="23" step="1">
+        </label>
+        <label class="cutSlider" id="depthRow" for="belowDepth" hidden>Camera depth <output id="depthValue">6.8 ft</output>
+          <input id="belowDepth" type="range" min="1" max="17" value="6.8" step=".2">
+        </label>
+        <p>Earlier records and design plans. Locations and depths are approximate. Select a line for its source.</p>
+      </div>
+    </aside>
+    <div id="stationLabels" hidden aria-hidden="true">
+      <span data-station="143">Kinnaird</span><span data-station="305">Cottage</span>
+      <span data-station="401">Pleasant</span><span data-station="555">William</span>
+    </div>
+    <aside id="pipeRecord" hidden aria-live="polite">
+      <button id="pipeClose" aria-label="Close utility record">×</button>
+      <strong id="pipeTitle"></strong><span id="pipeMeasure"></span>
+      <p id="pipeDescription"></p><p id="pipeBasis"></p>
+      <a id="pipeSource" target="_blank" rel="noopener"></a>
+      <a id="pipeRelated" target="_blank" rel="noopener" hidden></a>
+    </aside>
     <div id="localBar" class="card" hidden>
       <strong id="localName"></strong>
       <button class="pine" id="alternate" hidden></button>

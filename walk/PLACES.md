@@ -4,13 +4,16 @@ Pick a place in [Walk](https://burhanazeem.github.io/open-cambridge/walk.html), 
 
 | Place | What opens | Nearby street |
 | --- | --- | --- |
+| [River & Pleasant](../walk.html#place=river) | Reconstructed crossings, signs and bus and bike markings from the [2022 design study](../examples/river-pleasant/README.md). Use the gold button to compare City GIS. | River Street in Cambridgeport |
 | [Central Square](https://burhanazeem.github.io/open-cambridge/walk.html#place=central) | The modern intersection, with a switch to an interpretation of 1916 | Massachusetts Avenue at Prospect Street |
 | [Harvard Square](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard) | The kiosk facing the Coop, looking toward Harvard Yard | Massachusetts Avenue |
 | [MIT](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) | The Stata Center terrace | Vassar Street |
 | [Hampshire Street](https://burhanazeem.github.io/open-cambridge/walk.html#place=hampshire) | A protected bike lane near Oleana | Hampshire Street |
 | [Alewife](https://burhanazeem.github.io/open-cambridge/walk.html#place=alewife) | The present street view. Choose **View potential** for a park over the tracks, then **Add station** for a possible Fitchburg Line stop | Fawcett Street |
 
-The detailed views follow short illustrated paths. City streets, Turn or moving beyond an end of the path returns you to the nearby mapped street. This transition skips the space between the two views. The [Harvard tunnel](https://burhanazeem.github.io/open-cambridge/tour/?scene=empty) and the [MIT student](https://burhanazeem.github.io/open-cambridge/tour/?scene=study) remain separate camera studies.
+On River Street, open [Underground](../walk.html#place=river~underground) to fade the street, [Below](../walk.html#place=river~below) to set camera depth, or [Full block](../walk.html#place=river~block) for the corridor. Toggle power, lighting, fiber and cable TV, fire alarm, water, sanitary sewer, storm drainage, gas, irrigation and control wire. The Tubman Square gas proposal has its own switch. Selecting a line opens its drawing and depth notes. The [source guide](../examples/river-pleasant/README.md#walk-below-grade) explains the mixed dates and schematic depths.
+
+On River Street, select **Kinnaird St** and press **Walk** to follow the north sidewalk toward William. Drag to look around. WASD takes you off the guided route. Choose a crossing to rejoin. The other detailed views follow short illustrated paths. City streets, Turn or moving beyond an end of the path returns you to the nearby mapped street. This transition skips the space between the two views. The [Harvard tunnel](https://burhanazeem.github.io/open-cambridge/tour/?scene=empty) and the [MIT student](https://burhanazeem.github.io/open-cambridge/tour/?scene=study) remain separate camera studies.
 
 ## On the city street network
 
