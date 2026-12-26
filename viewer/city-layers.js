@@ -205,7 +205,7 @@ export function networkViewer(scene,redraw,switchMode,lights){
   const filters=new Map();
   const inferred=$("networkInferred");
   inferred.onchange=()=>switchMode(mode);
-  let subset="",aerial,wires,wireKey;
+  let subset="",aerial,wires,wireKey,wireTerrain;
   const wireBox=$("networkWire"), display=$("showWires");
   const choices=Array.from(document.querySelectorAll("[data-plan]"));
   for(const btn of choices)btn.onclick=()=>{subset=btn.dataset.plan;switchMode(mode);};
@@ -226,7 +226,7 @@ export function networkViewer(scene,redraw,switchMode,lights){
     if(block){dispose(block);block=null;stamp=null;clear();}
     redraw();
   }).catch(()=>{$("wireStatus").textContent="Wire surveys unavailable";});
-  function syncOverhead(s,enabled,street){
+  function syncOverhead(s,enabled,street,terrain){
     const show=enabled && wireBox.checked && (!mode || mode==="fixtures" || !off.has("street"));
     if(wires)wires.visible=!!show;
     if(!aerial)return;
@@ -236,9 +236,12 @@ export function networkViewer(scene,redraw,switchMode,lights){
       wireStatus();
       dispose(wires);wires=null;
     }
-    if(!show || (wires && wires.userData.street===street))return;
+    // Utility sections use level ground. The terrain object itself survives toggles.
+    const surface=!mode && terrain?.enabled ? terrain : null;
+    if(!show || (wires && wires.userData.street===street && wireTerrain===surface))return;
     dispose(wires);
-    wires=overheadGeometry(vicinity(aerial,i,j),street);
+    wires=overheadGeometry(vicinity(aerial,i,j),street,surface);
+    wireTerrain=surface;
     scene.add(wires);
   }
   const scopes=Array.from(document.querySelectorAll("[data-scope]"));

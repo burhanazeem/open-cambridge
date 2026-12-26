@@ -63,7 +63,8 @@ vec3 streetSkyDepth(vec3 dir,vec3 sunDir,vec3 high,vec3 low,vec3 halo,float mist
 
 // Live dome only. Reuse the daylight noise, with one moving field for both
 // coverage and shading. Keep the star coordinates fixed in world space.
-export const liveSkyGLSL = `
+// The building worker only needs geometry. Let esbuild omit this interpolated shader.
+export const liveSkyGLSL = /* @__PURE__ */ (() => `
 varying vec3 ray;
 uniform vec3 towardSun, towardMoon, high, low, halo, horizon;
 uniform float cloudBias, nightFactor, mist, dusk, veil;
@@ -125,4 +126,4 @@ void main(){
   // Break up wide gradient bands without a separate noise texture.
   gl_FragColor.rgb += (fract(dot(gl_FragCoord.xy,vec2(.75488,.56984))) - .5) / 255.;
 }
-`;
+`)();

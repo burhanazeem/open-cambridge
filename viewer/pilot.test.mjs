@@ -71,6 +71,19 @@ test("transferred pilot batches preserve site exclusions, draw order, attributes
   const ids = mountPilot(worker, batches, mat => { glass = mat; });
   assert.deepEqual([...ids], [...original]);
   assert.equal(worker.children.length, inline.children.length);
+  const walls = worker.children.filter(mesh => mesh.geometry.attributes.wallInfo);
+  assert.ok(walls.length);
+  for (const {geometry: {attributes: a}} of walls) {
+    assert.equal(a.wallInfo.count, a.position.count);
+    assert.ok(a.wallInfo.getX(0) > 0);
+  }
+  const glassPanes = worker.children.filter(mesh => mesh.userData.pilotGlass);
+  assert.ok(glassPanes.length);
+  for (const {geometry: {attributes: a}} of glassPanes) {
+    assert.equal(a.room.count, a.position.count);
+    assert.equal(a.pane.count, a.position.count);
+    assert.ok(a.room.array.every(Number.isFinite) && a.pane.array.every(Number.isFinite));
+  }
   for (const [i, mesh] of worker.children.entries()) {
     const before = inline.children[i];
     assert.equal(mesh.name, before.name);

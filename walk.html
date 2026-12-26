@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
-    <script defer src="walk/app.js?v=dc79c287f5" fetchpriority="high"></script>
+    <script defer src="walk/app.js?v=5fdfc923e0" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -900,6 +900,11 @@
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
+      #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
+      #squareBar[hidden] {display:none}
+      #squareBar button[aria-pressed="true"] {background:var(--pine);color:#fff}
+      #squareBar small {font-size:13px;padding:2px 10px 5px;line-height:1.35;flex-basis:100%;text-align:center}
+      #squareBar small a {display:inline;padding:0;font-size:inherit;text-decoration:underline}
       #localName,#vicinity {padding:0 12px;font-weight:600}
       #openSpot {background:var(--warm)}
       #riverControls {display:flex;gap:5px;align-items:center;padding:0 4px}
@@ -918,7 +923,7 @@
       body:not([data-place]) #sceneSettings,
       body:has(#detail:not([hidden])) #placeBar,
       body:has(#results:not(:empty)) :is(#placeBar,#localBar),
-      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar,#bikeRig) {display:none}
+      body:has(#turns:not([hidden])) #notice,.strolling :is(#localBar,#placeBar,#squareBar,#bikeRig) {display:none}
       #notice {top:auto;bottom:155px;pointer-events:none}
       #nav,#junction,#map {bottom:20px}
       @media(min-width:1200px){
@@ -959,6 +964,7 @@
         #map,#junction {bottom:83px}
         #nav {bottom:14px}
         #notice {bottom:200px}
+        #squareBar {bottom:auto;top:164px}
         #detail {max-height:calc(100dvh - 202px)}
         #estimateNote {top:111px;left:10px;right:10px;padding:6px 9px;font-size:12px}
         #detail:has(.envelopeModes) {top:auto;bottom:calc(76px + env(safe-area-inset-bottom));max-height:34dvh;padding:9px 14px;width:calc(100% - 20px)}
@@ -1283,6 +1289,7 @@
               <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
               <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses hide simulated traffic."><input id="activity" type="checkbox" checked> Simulated street life</label>
               <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
@@ -1401,6 +1408,10 @@
       <strong id="localName"></strong>
       <button class="pine" id="alternate" hidden></button>
       <button id="backToCity">City streets →</button>
+    </div>
+    <div id="squareBar" class="card" role="group" aria-label="Harvard Square version" hidden>
+      <button data-square="today" aria-pressed="true">Today</button><button data-square="brattle" aria-pressed="false">Brattle block</button><button data-square="car-free" aria-pressed="false">Car-free</button>
+      <small id="squareNote" hidden>An idea, not a City plan. <span id="squareTrucks">Eastbound Route 2A uses this block, so trucks would need another path. </span><a href="baseline.html#place=harvard&amp;square=car-free">Where would cars go?</a></small>
     </div>
     <aside id="detail" class="card" hidden>
       <button id="close" aria-label="Close details">×</button>

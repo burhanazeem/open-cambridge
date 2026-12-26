@@ -17,10 +17,11 @@ function lot(row, x, height = 24) {
 function roundTrip({ houses, transfer }) {
   const output = buildShells(structuredClone(houses, { transfer }));
   assert.ok(transfer.every(buf => !buf.byteLength));
-  const reply = [output.vertices.buffer, output.surfaces.buffer];
+  const reply = [output.vertices.buffer, output.surfaces.buffer, output.eaves.buffer];
   const shells = structuredClone(output, { transfer: reply });
   assert.ok(reply.every(buf => !buf.byteLength));
   assert.equal(shells.vertices.length, shells.surfaces.length * 18);
+  assert.equal(shells.eaves.length, shells.surfaces.length);
   return shells;
 }
 
@@ -59,7 +60,10 @@ function compareMeshes(t, rows, shells, x = 0, y = 0) {
     assert.equal(mesh.receiveShadow, other.receiveShadow);
     assert.deepEqual(mesh.userData, other.userData);
     if (mesh.userData.rows) {
-      assert.equal(mesh.userData.rows.length * 3, mesh.geometry.attributes.position.count);
+      const {wallInfo, position} = mesh.geometry.attributes;
+      assert.equal(mesh.userData.rows.length * 3, position.count);
+      assert.equal(wallInfo.count, position.count);
+      assert.ok(wallInfo.array.every(Number.isFinite));
       for (const id of mesh.userData.rows) owners.add(id);
     }
     assert.deepEqual(mesh.instanceMatrix?.array, other.instanceMatrix?.array);
@@ -149,6 +153,25 @@ test("transferring two models from one City tile leaves the cached geometry inta
   for (const b of rows) assert.ok(heights.get(b[4]).drop > 0);
 });
 
+test("a gable clipped at the window line takes shade below its eave only", () => {
+  const model = {
+    floor: 100, vertices: [0,0,100, 20,0,100, 20,0,118, 10,0,128, 0,0,118],
+    index: [0,1,3, 1,2,3, 0,3,4],
+  };
+  const shells = roundTrip({ houses: [{ row: 1, building: true, model }], transfer: [] });
+  assert.deepEqual(new Set(shells.surfaces), new Set([WALL, BLANK]));
+  for (const [i, kind] of shells.surfaces.entries()) {
+    const y = [1,7,13].map(j => shells.vertices[i * 18 + j]);
+    if (kind === BLANK) {
+      assert.ok(Math.min(...y) >= 18);
+      assert.equal(shells.eaves[i], 0, "upper triangles are above the eave");
+    } else {
+      assert.ok(Math.max(...y) <= 18);
+      assert.equal(shells.eaves[i], 18);
+    }
+  }
+});
+
 test("the published worker builds both types of mesh without a document", async t => {
   const { selectPilot, buildPilot, pilotTransfers } = await import("./pilot.js");
   const sites = selectPilot(5855, -2447, 85).slice(0, 1);
@@ -167,7 +190,9 @@ test("the published worker builds both types of mesh without a document", async 
     else globalThis.self = previous;
   });
   globalThis.self = scope;
-  await import("../walk/building-worker.js");
+  const worker = new URL("../walk/building-worker.js", import.meta.url);
+  assert.doesNotMatch(readFileSync(worker, "utf8"), /ocRoom\(|streetSkyLite\(/, "no rendering programs in the worker");
+  await import(worker);
   scope.onmessage({ data: { id: 17, input: { houses, sites } } });
   assert.equal(reply.id, 17);
   assert.deepEqual(reply.output.shells, buildShells(houses));

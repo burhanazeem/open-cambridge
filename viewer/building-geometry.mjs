@@ -137,7 +137,9 @@ export function wallTriangles(faces, modern, plain, aux, emit) {
         ((x * reg.ny - y * reg.nx - reg.min) * count) / Math.max(w, 0.01),
         (z - 0.52) / reg.band,
       ]);
-      emit(tri, uv, noWindows, reg);
+      // A clipped gable has no horizontal overhang above the upper triangle.
+      // The window cutoff is an eave for the lower face only.
+      emit(tri, uv, noWindows, reg, noWindows && reg.cut < reg.hi ? 0 : reg.cut);
     }
     if (plain || blank || aux || reg.cut >= reg.hi) {
       paint(pts, blank);
@@ -167,8 +169,9 @@ export const roofUV = (pts) => pts.map((p) => [p[0] / 10, p[1] / 8]);
 // consecutive triangle ranges so the viewer can preserve the exact material
 // and picking order when interleaving these rows with nearby houses.
 export function buildShells(input) {
-  const rows = new Map(), vertices = [], surfaces = [];
-  function emit(tri, uv, surface, shade) {
+  const rows = new Map(), vertices = [], surfaces = [], eaves = [];
+  function emit(tri, uv, surface, shade, eave = 0) {
+    eaves.push(eave);
     surfaces.push(surface);
     for (let i = 0; i < 3; i++) {
       const [x, y, z] = tri[i];
@@ -176,7 +179,7 @@ export function buildShells(input) {
     }
   }
   const roof = (pts, shade) => emit(pts, roofUV(pts), ROOF, shade);
-  const wall = (pts, uv, blank) => emit(pts, uv, blank ? BLANK : WALL);
+  const wall = (pts, uv, blank, reg, eave) => emit(pts, uv, blank ? BLANK : WALL, undefined, eave);
   for (const { row, model, footprint, height, stories, estimate, modern, building } of input) {
     const shape = model ?? extrude(footprint, height);
     const size = dimensions(shape);
@@ -185,5 +188,5 @@ export function buildShells(input) {
     wallTriangles(faces, modern, false, !building || size.h < 7, wall);
     rows.set(row, { ...size, start, end: surfaces.length });
   }
-  return { rows, vertices: new Float32Array(vertices), surfaces: new Uint8Array(surfaces) };
+  return { rows, vertices: new Float32Array(vertices), surfaces: new Uint8Array(surfaces), eaves: new Float32Array(eaves) };
 }

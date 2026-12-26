@@ -4,6 +4,8 @@
 // Local Three.js frame in US survey feet [E - 761000, height above ground, 2963000 - N].
 // The four street frames are pre-rotated into this common frame in sites[].at.
 import * as T from 'three';
+import { shadeArchitecture } from './architecture.js';
+import { paneRooms } from './rooms.js';
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const pi=Math.PI,half=pi/2,cos=Math.cos,sin=Math.sin;
 let seed=7809;
@@ -97,7 +99,13 @@ export function selectPilot(x,y,radius=450,omit){
 }
 
 export function pilotTransfers(batches){
- return batches.flatMap(b=>[b.pos.buffer,b.col.buffer,b.uv.buffer,b.normal.buffer,b.ind.buffer])
+ const transfer=[];
+ for(const b of batches){
+   transfer.push(b.pos.buffer,b.col.buffer,b.uv.buffer,b.normal.buffer,b.ind.buffer);
+   if(b.wallInfo)transfer.push(b.wallInfo.buffer);
+   if(b.room)transfer.push(b.room.buffer,b.pane.buffer)
+ }
+ return transfer
 }
 
 function numberMaterial(n){
@@ -108,7 +116,7 @@ function numberMaterial(n){
  return new T.MeshLambertMaterial({map,side:T.DoubleSide,vertexColors:true})
 }
 
-export function mountPilot(scene,batches,finishGlass){
+export function mountPilot(scene,batches,finishGlass,anisotropy=4){
  const drawn=new Set();
  if(!batches.length)return drawn;
  const paints=typeof document==='undefined'?paintFinishes():(finishes??=paintFinishes());
@@ -116,10 +124,12 @@ export function mountPilot(scene,batches,finishGlass){
  for(const {key,map} of paints){
    const mat=new T.MeshLambertMaterial({map,vertexColors:true,side:T.DoubleSide});
    mat.userData.sharedMap=true;
+   if(key!=='glass')shadeArchitecture(mat);
+   if(map)map.anisotropy=anisotropy;
    mats[key]=mat;
  }
  finishGlass?.(mats.glass);
- for(const {id,key,pos,col,uv,normal,ind,sphere} of batches){
+ for(const {id,key,pos,col,uv,normal,ind,sphere,wallInfo,room,pane} of batches){
    // The typed arrays span their full buffers. Wrap them without copying.
    const g=new T.BufferGeometry();
    g.setAttribute('position',new T.Float32BufferAttribute(pos.buffer,3));
@@ -127,6 +137,11 @@ export function mountPilot(scene,batches,finishGlass){
    g.setAttribute('uv',new T.Float32BufferAttribute(uv.buffer,2));
    g.setAttribute('normal',new T.BufferAttribute(normal,3));
    g.attributes.normal.needsUpdate=true;
+   if(wallInfo)g.setAttribute('wallInfo',new T.BufferAttribute(wallInfo,2));
+   if(room){
+     g.setAttribute('room',new T.BufferAttribute(room,4));
+     g.setAttribute('pane',new T.BufferAttribute(pane,4))
+   }
    const Index=ind instanceof Uint32Array?T.Uint32BufferAttribute:T.Uint16BufferAttribute;
    g.setIndex(new Index(ind.buffer,1));
    g.boundingSphere=new T.Sphere(new T.Vector3().fromArray(sphere),sphere[3]);
@@ -187,15 +202,32 @@ export function buildPilot(selected){
    }
  }
  function flush(id){
+  // The pilot uses its highest cladding as the cornice. Porches have no eave.
+  const cladding=['boards','brick','tan'];
+  let eave=0;
+  for(const key of cladding){
+   const pos=bins.get(key)?.pos;
+   if(pos)for(let i=1;i<pos.length;i+=3)eave=Math.max(eave,pos[i]);
+  }
   for(const [key,b] of bins){
    const g=new T.BufferGeometry();
    g.setAttribute('position',new T.Float32BufferAttribute(b.pos,3));
    g.setIndex(b.ind);g.computeVertexNormals();g.computeBoundingSphere();
-   batches.push({
+   const batch={
      id,key,pos:g.attributes.position.array,col:new Float32Array(b.col),uv:new Float32Array(b.uv),
      normal:g.attributes.normal.array,ind:g.index.array,
      sphere:[...g.boundingSphere.center.toArray(),g.boundingSphere.radius],
-   });
+   };
+   if(cladding.includes(key)){
+     batch.wallInfo=new Float32Array(g.attributes.position.count*2);
+     for(let i=0;i<batch.wallInfo.length;i+=2)batch.wallInfo[i]=eave
+   }
+   if(key==='glass'){
+     const {room,pane}=paneRooms(g.attributes.position);
+     batch.room=room.array;
+     batch.pane=pane.array
+   }
+   batches.push(batch)
   }bins.clear()
  }
  function topSurface(rings,y,c,k='solid',sign=1){

@@ -2,6 +2,7 @@
 // Decorative siding and glazing are intentionally separate from the city geometry.
 import * as T from "three";
 import { facadeCanvas, FACADE_KINDS } from "./facades.js";
+import { shadeArchitecture } from "./architecture.js";
 import { relief, frontageStyle } from "./frontage.js";
 import { addEntry, planEntry } from "./entry.js";
 import {
@@ -57,6 +58,10 @@ export async function ensureTiles(x, y) {
 }
 export const hasModel = (row) => models.has(row);
 const cache = new Map();
+let sharpness = 4;
+export function setFacadeSharpness(n) {
+  sharpness = n;
+}
 function wallMaterial(key, variant, plain) {
   let id = key + variant + plain;
   if (cache.has(id)) return cache.get(id);
@@ -64,9 +69,10 @@ function wallMaterial(key, variant, plain) {
   const map = new T.CanvasTexture(c);
   map.colorSpace = T.SRGBColorSpace;
   map.wrapS = map.wrapT = T.RepeatWrapping;
-  map.anisotropy = 4;
+  map.anisotropy = sharpness;
   const mat = new T.MeshLambertMaterial({ map, side: T.DoubleSide, vertexColors: true });
   mat.userData.shared = true;
+  shadeArchitecture(mat, plain ? "wall" : "facade");
   cache.set(id, mat);
   return mat;
 }
@@ -77,8 +83,14 @@ class Batch {
     this.uv = [];
     this.cols = [];
     this.owners = [];
+    this.info = mat === neutral ? null : [];
   }
-  face(points, row, colors, uv) {
+  // One eave and room seed per face, including worker triangles and roofs.
+  endFace(row, eave, room) {
+    this.owners.push(row);
+    this.info?.push(eave, room, eave, room, eave, room);
+  }
+  face(points, row, colors, uv, eave = 0, room = 0) {
     for (let i = 0; i < 3; i++) {
       const [x, y, z] = points[i],
         c = colors[i];
@@ -86,9 +98,9 @@ class Batch {
       this.cols.push(c[0], c[1], c[2]);
       this.uv.push(uv[i][0], uv[i][1]);
     }
-    this.owners.push(row);
+    this.endFace(row, eave, room);
   }
-  append(vertices, triangle, row) {
+  append(vertices, triangle, row, eave, room) {
     let i = triangle * TRIANGLE_FLOATS;
     for (let j = 0; j < 3; j++, i += 6) {
       this.xyz.push(vertices[i], vertices[i + 1], vertices[i + 2]);
@@ -96,7 +108,7 @@ class Batch {
       const shade = vertices[i + 5];
       this.cols.push(shade, shade, shade);
     }
-    this.owners.push(row);
+    this.endFace(row, eave, room);
   }
   finish(group) {
     if (!this.xyz.length) return;
@@ -104,6 +116,7 @@ class Batch {
     g.setAttribute("position", new T.Float32BufferAttribute(this.xyz, 3));
     g.setAttribute("color", new T.Float32BufferAttribute(this.cols, 3));
     g.setAttribute("uv", new T.Float32BufferAttribute(this.uv, 2));
+    if (this.info) g.setAttribute("wallInfo", new T.Float32BufferAttribute(this.info, 2));
     g.computeVertexNormals();
     const m = new T.Mesh(g, this.mat);
     m.userData.rows = new Uint32Array(this.owners);
@@ -204,15 +217,16 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
       key !== "glass";
     const style = frontageStyle(b, key);
     b.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
-    const wall = plain ? neutral : wallMaterial(key, row % 4, aux);
+    const wall = plain ? neutral : wallMaterial(key, b[9]?.tone ?? row % 4, aux);
     const roof = plain ? neutral : mats.shingle.mat;
+    const interior = (b.residential ? 0 : 2) + ((row * 0.618) % 1) * 0.4;
     if (ready) {
       let blank;
       for (let i = ready.start; i < ready.end; i++) {
         const surface = shells.surfaces[i];
         const material = surface === ROOF ? roof : surface === BLANK
-          ? (blank ??= wallMaterial(key, row % 4, true)) : wall;
-        batch(material).append(shells.vertices, i, row);
+          ? (blank ??= wallMaterial(key, b[9]?.tone ?? row % 4, true)) : wall;
+        batch(material).append(shells.vertices, i, row, shells.eaves[i], surface === ROOF ? 0 : interior);
       }
       b.shop = null;
       b.windows = 0;
@@ -236,7 +250,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
       shape, size, rec?.[2], b[8]?.[2], replaceFront && study.omitVertex, drawRoof,
     );
     if (avenue?.draw(b, faces, distance)) b.detailed = false;
-    wallTriangles(faces, modern, plain, aux, (tri, uv, noWindows, reg) => {
+    wallTriangles(faces, modern, plain, aux, (tri, uv, noWindows, reg, eave) => {
       const material = reg.avenue?.material ?? (b.detailed
         ? body
         : plain
@@ -261,6 +275,8 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
             : rgb(l);
         }),
         uv,
+        eave,
+        interior,
       );
     });
     const site =

@@ -43,7 +43,7 @@ function nearby(items, kind, x, y, radius, draw) {
   }
 }
 
-class Batch {
+export class Batch {
   constructor(finish) {
     this.f = finish;
     this.pos = [];
@@ -114,7 +114,7 @@ class Batch {
 // bevels are illustrative. Clipped tile edges never become vertical walls.
 const curbTop = new T.Color(0xc3bdb2),
   curbSide = new T.Color(0x9d978e);
-function curb(batch, line) {
+export function curb(batch, line) {
   let ax = line[0] / 10,
     ay = line[1] / 10;
   let run = 0, vx = 0,
@@ -313,11 +313,11 @@ function streetLight(batch, x, y, segments, close, avenue) {
   return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
-export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false) {
+export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
-    solid = new Batch(mats.streetSolid || mats.solid),
+    solid = new Batch(mats.streetSolid ?? (avenue || circuit ? mats.solid : mats.curb ?? mats.solid)),
     hardware = new Batch(mats.solid);
   const paved = (avenue || river || circuit) && !!mats.pave.mat.isMeshStandardMaterial;
   if (paved) {
@@ -410,7 +410,7 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
-    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1))
+    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1) && !ownLamp(p * 0.1, q * 0.1))
       heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue));
   }
   const fittings = study?.build(group, {grass, road, walk, solid});

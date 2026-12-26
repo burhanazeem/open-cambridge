@@ -166,7 +166,7 @@ export function poleSpans(group, poles, name = "Mass Ave") {
   group.add(cables);
 }
 
-export function avenueLife(group, streets, x, y, mats, mobile = false) {
+export function avenueLife(group, streets, x, y, mats, mobile = false, square = false) {
   // The source features already include the avenue bearing and support
   // points. Skip allocations when looking at a different part of Cambridge.
   const nearby = avenue.fixtures.filter(([kind, a, b]) => {
@@ -200,5 +200,5 @@ export function avenueLife(group, streets, x, y, mats, mobile = false) {
     }
   }
   snapshot(group, figures, mobile);
-  station(group, x, y, mobile);
+  station(group, x, y, mobile, square);
 }

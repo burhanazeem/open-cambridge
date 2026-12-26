@@ -200,6 +200,18 @@
       #busKey #busDetail { color: var(--ink); font-weight: 550; }
       #busVariants { margin: 6px 0; padding-left: 16px; }
       #busKey #busPick:empty { display: none; }
+      #squareKey { width: 100%; margin: 10px 0 2px; background: #f7edd0; border-radius: 10px; padding: 11px 12px; }
+      #squareKey p, #squareKey a, #squareKey button { font-size: 12px; }
+      #squareKey button { padding: 5px 9px; }
+      #squareKey .line { flex-wrap: wrap; gap: 6px; }
+      #squareKey summary, #squareKey li { font-size: 12px; }
+      #squareKey ul { margin: 4px 0 8px; padding-left: 16px; }
+      #squareKey #squareBlock strong { font: inherit; font-weight: 700; }
+      #squareKey strong { font: 21px/1.1 Georgia, serif; }
+      #squareKey i { display: inline-block; width: 18px; height: 7px; border-radius: 3px; margin: 0 7px 1px 0; }
+      #squareKey p i + i, #squareKey p i:not(:first-child) { margin-left: 10px; }
+      #squareKey #squarePick { color: var(--ink); font-weight: 550; }
+      #squareKey #squarePick:empty { display: none; }
       #railTip {
         position: absolute; z-index: 5; max-width: 300px; pointer-events: none;
         background: #fffdf4f2; border: 1px solid #c9c2ad; border-radius: 9px; padding: 9px 11px;
@@ -779,6 +791,46 @@ dialog{background:#fcf4e5}
             <p id="transitDetail" aria-live="polite">Loading outlines…</p>
             <a href="data/central-transit.json" target="_blank" rel="noopener">Coordinates and sources ↗</a>
           </div>
+          <label><input type="checkbox" id="square" />Car-free Harvard Square</label>
+          <p id="squareError" role="alert" hidden>Car-free layer unavailable. Select it again to retry.</p>
+          <div id="squareKey" hidden>
+            <div class="line">
+              <strong>What if?</strong>
+              <div role="group" aria-label="Harvard Square version">
+                <button type="button" data-square="today" aria-pressed="false">Today</button>
+                <button type="button" data-square="brattle" aria-pressed="false">Brattle block</button>
+                <button type="button" data-square="car-free" aria-pressed="true">Car-free</button>
+              </div>
+            </div>
+            <p id="squareNow" hidden><i style="background:#52708a"></i>Wider lines carry more cars today.</p>
+            <div id="squareFlows">
+              <p><i style="background:#f5c542"></i>Closed to cars</p>
+              <p id="squareLanes"><i style="background:#2b2b30"></i>One slow lane each way for trucks, buses and emergency vehicles (draft)</p>
+              <p><i style="background:#c8402f"></i>More traffic <i style="background:#2f75b5"></i>Less traffic</p>
+              <p id="squareBuses"><i style="background:#1c2430"></i>Southbound buses, dashed in the tunnel</p>
+              <div id="squareBlock" hidden>
+                <p>Closes only the Brattle Street block by Felipe's. JFK Street becomes two-way, and its new southbound lane would carry about 755 vehicles an hour, close to all one lane can take.</p>
+                <p><strong>Trucks:</strong> eastbound Route 2A, a state route, runs along this block today. Trucks and southbound buses would need another path, such as JFK Street, and the state would have to agree to move the route.</p>
+              </div>
+            </div>
+            <p id="squarePick" aria-live="polite"></p>
+            <p>An idea to discuss, not a City plan. Traffic is a model estimate for a weekday morning peak hour, not a count.</p>
+            <details id="squareSources"><summary>Where the numbers come from</summary>
+              <p>City counts feed a traffic model. "About" figures are the model's estimates for a weekday morning peak hour, so they can differ from the count beside them. Pick a street to see its count, date and source.</p>
+              <ul>
+                <li><a href="https://data.cambridgema.gov/d/jwtp-n65u" target="_blank" rel="noopener">City traffic sensors</a>, September and October 2026</li>
+                <li><a href="https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/25430155001oxfordstkirklandst.pdf" target="_blank" rel="noopener">Oxford Street at Kirkland Street</a>, 2025</li>
+                <li><a href="https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/quincykirkland/Data/240365cambridgetmc.pdf" target="_blank" rel="noopener">Quincy and Kirkland Streets</a>, 2024</li>
+                <li><a href="https://www.cambridgema.gov/-/media/Files/Traffic/2025projects/Broadway/240156cambridgeatrsandtmcs.pdf" target="_blank" rel="noopener">Broadway at Trowbridge Street</a>, 2024</li>
+                <li><a href="https://www.cambridgema.gov/-/media/Files/Traffic/2022/gardenst/postinstallationdata/march2023/chauncygarden2023mar89.pdf" target="_blank" rel="noopener">Chauncy Street</a>, 2023</li>
+                <li><a href="https://www.cambridgema.gov/-/media/Files/Traffic/2019innermtauburnproject/mountauburnstreet_postimplementationanalysis.pdf" target="_blank" rel="noopener">Mount Auburn Street study</a>, 2022</li>
+                <li><a href="https://data.cambridgema.gov/d/v43b-kqeq" target="_blank" rel="noopener">City table of older counts</a>, 1998 to 2010</li>
+              </ul>
+              <p>Older counts were cut by 30% to 40.5% because traffic has fallen since. Several streets have no recent count, among them Hawthorn, Ash, Mason, Dunster and Plympton, so their estimates are the least certain. Corrected December 25, 2026. These figures replace the first version of the study.</p>
+            </details>
+            <a id="squareWalk" href="walk.html?square=car-free#street=harvard">Walk the car-free Square →</a> ·
+            <a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/car-free-harvard-square" target="_blank" rel="noopener">Read the study ↗</a>
+          </div>
           <label><input type="checkbox" id="rail" />Trains</label>
           <p id="railError" role="alert" hidden>Train layer unavailable. Select it again to retry.</p>
           <div id="railKey" hidden>
@@ -933,12 +985,13 @@ dialog{background:#fcf4e5}
         "imports": {
           "minisearch": "./viewer/minisearch.js",
           "./viewer/addresses.mjs": "./viewer/addresses.mjs?v=20261225-search",
+          "./viewer/car-free.js": "./viewer/car-free.js?v=20261226-square",
           "./viewer/bus.js": "./viewer/bus.js?v=20261225-live",
           "./viewer/rail.js": "./viewer/rail.js?v=20261225-live",
           "./viewer/storefronts.js": "./viewer/storefronts.js?v=20261225-live"
         }
       }
     </script>
-    <script src="viewer/baseline.js?v=20261225-lots" defer></script>
+    <script src="viewer/baseline.js?v=20261226-square-lots" defer></script>
   </body>
 </html>
