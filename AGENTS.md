@@ -33,6 +33,7 @@ The first command is the offline check and includes evidence validation. The vie
 | Atlas and walk | [Rebuild instructions](README.md#rebuild-the-snapshot), viewer source and the relevant builders. The atlas, walk bundles and data outputs are generated. |
 | Building index | `python3 verify/build.py` then `python3 verify/build.py --check`. Keep the row and snapshot linked. |
 | Historical scenes | [Journey notes](journey/README.md) and [Central Square](journey/central/README.md). For chapter data run `python3 journey/build.py` then `python3 journey/build.py --check`. |
+| Building models | [Workflow](building-models/WORKFLOW.md) for one building, [kit notes](building-models/README.md) for the scripts. Keep buildings and script changes in separate pull requests. |
 | Transit and exports | [Layers](layers/README.md), [scene exports](layers/SCENES.md) and [sample queries](BUILD.md). |
 
 Regenerate matching outputs from source. Never hand-merge bundled JavaScript or compiled geometry. For visual work, serve locally with `python3 -m http.server 8000 --bind 127.0.0.1`. Compare the same place and camera before and after on desktop and phone. Check the factual layer separately. Keep unrelated output churn out of the diff.
