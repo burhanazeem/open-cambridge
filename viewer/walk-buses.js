@@ -16,8 +16,10 @@ import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 //   Door locations, livery and roof equipment are illustrative.
 import { busGeometry, busSign, destinationBoard } from "./fleet-detail.mjs";
 import * as T from "three";
+import { reportedPattern } from "./bus.js";
+import { riding } from "./ride-camera.js";
 import { fetchLive, vehiclesUrl, distanceToLines, liveSession, staleReport } from "./rail.js";
-import { carGeometry, onRoad, yawFor } from "./walk-trains.js";
+import { carGeometry, onRoad, setDelayColor, yawFor } from "./walk-trains.js";
 
 export const BUS = { cars: 1, length: 40, width: 8.5, body: "#E4E6E3", stripe: "#FFC72C", tall: 1.12 };
 const RANGE = 2600, MAX = 160, STREET_FT = 60, LANE_FT = 6, NEAR_FT = 400, GLIDE_FT_S = 45, JUMP_FT = 800, BADGE_FT = 5, BADGE_Y = 16;
@@ -25,6 +27,13 @@ const RANGE = 2600, MAX = 160, STREET_FT = 60, LANE_FT = 6, NEAR_FT = 400, GLIDE
 // Heading in radians clockwise from north, from the MBTA's bearing in degrees; null if missing.
 // The text on a bus's badge: the route's public name (for example "1" or "SL5"), else its id.
 export const badgeText = (route, vehicle) => String(route?.name || vehicle.route || "");
+
+// A trip headsign can distinguish short turns on the same route and bearing.
+// Without a reported pattern, use the direction only when all branches agree.
+function destination(route, vehicle) {
+  const toward = vehicle.headsign || reportedPattern(route, vehicle)?.toward;
+  return toward ? (badgeText(route, vehicle) + "  " + toward).toUpperCase() : busSign(route, vehicle);
+}
 
 // Only show a stop name when the MBTA supplies an ID in our local stop list.
 export function stopStatus(status, stop) {
@@ -187,11 +196,14 @@ export async function walkBuses(scene, nav, terrain, environment) {
     const reports = new Map();
     for (const vehicle of next) {
       if (distanceToLines(vehicle.at, lines) > NEAR_FT) continue;
-      const old = buses.get(vehicle.id), prev = old?.info.vehicle;
+      const prior = buses.get(vehicle.id);
+      const old = prior?.info.vehicle.tripId === vehicle.tripId && prior?.info.vehicle.route === vehicle.route ? prior : null;
+      const prev = old?.info.vehicle;
       const same = prev && prev.at[0] === vehicle.at[0] && prev.at[1] === vehicle.at[1] &&
         prev.bearing === vehicle.bearing;
-      const bus = same ? old : { shown: old?.shown };
-      bus.info = { bus: true, vehicle, route: routes.get(vehicle.route) };
+      const bus = same ? old : { shown: old?.shown, pose: old?.pose };
+      const route = routes.get(vehicle.route);
+      bus.info = { bus: true, vehicle, route, title: destination(route, vehicle) };
       reports.set(vehicle.id, bus);
     }
     buses = reports;
@@ -200,9 +212,10 @@ export async function walkBuses(scene, nav, terrain, environment) {
   }, signal => fetchLive(signal, url));
 
   const m = new T.Matrix4(), q = new T.Quaternion(), turn = new T.Euler(), v = new T.Vector3(), one = new T.Vector3(1, 1, 1);
-  let last = performance.now();
+  let last = performance.now(), pose = null;
   // Place every reported bus near (x, y). Returns how many are in range.
-  function update(x, y) {
+  function update(x, y, targetRide, colorFor) {
+    pose = null;
     const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
     last = now;
     let n = 0, close = 0, distant = 0;
@@ -239,19 +252,21 @@ export async function walkBuses(scene, nav, terrain, environment) {
       const mesh = detailed ? near : far, slot = detailed ? close++ : distant++;
       const previous = mesh.userData.buses[slot];
       if (detailed && fleetNumber(mesh, slot, vehicle.label)) changed = true;
+      if (setDelayColor(mesh, slot, colorFor?.(vehicle))) changed = true;
       const badge = badgeAt(n++);
       const badgeMoved = badge.userData.bus !== vehicle.id || badge.userData.route !== vehicle.route;
       badge.userData.bus = vehicle.id;
       badge.userData.route = vehicle.route;
       badge.visible = !detailed;
-      if (badgeMoved || !previous || previous.vehicle.direction !== vehicle.direction || previous.vehicle.id !== vehicle.id || previous.vehicle.route !== vehicle.route ||
-          !samePose(shown, bus.shown)) {
+      if (badgeMoved || !previous || previous.vehicle.id !== vehicle.id || previous.vehicle.route !== vehicle.route ||
+          (detailed && previous.title !== bus.info.title) || !samePose(shown, bus.shown)) {
         const { at, heading } = bus.shown, road = onRoad(terrain, at, heading, BUS.length);
         q.setFromEuler(turn.set(-road.pitch, yawFor(heading), 0, "YXZ"));
         m.compose(v.set(at[0], road.y, -at[1]), q, one);
         mesh.setMatrixAt(slot, m);
+        bus.pose = { at, heading, lift: road.y };
         if (detailed) {
-          const title = busSign(route, vehicle);
+          const { title } = bus.info;
           boardAt(slot * 3, title, m);
           boardAt(slot * 3 + 1, title, m);
           boardAt(slot * 3 + 2, badgeText(route, vehicle), m);
@@ -259,6 +274,10 @@ export async function walkBuses(scene, nav, terrain, environment) {
         badge.material = badgeMaterial(badgeText(route, vehicle));
         badge.position.set(at[0], road.y + BADGE_Y, -at[1]);
         changed = true;
+      }
+      if (riding(targetRide, vehicle) && route && vehicle.measured <= nowMs + 30000) {
+        bus.onRoute ??= distanceToLines(vehicle.at, route.patterns.map(p => p.line)) <= NEAR_FT;
+        if (bus.onRoute) pose = bus.pose;
       }
       mesh.userData.buses[slot] = bus.info;
     }
@@ -311,6 +330,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
 
   return {
     group, update, pick, data, routes, stops, nearestReport,
+    get pose() { return pose; },
     get changed() { return changed; },
     get retrieved() { return retrieved; },
     get error() { return error; },
@@ -321,6 +341,7 @@ export async function walkBuses(scene, nav, terrain, environment) {
       else {
         feed.stop();
         buses.clear();
+        pose = null;
         retrieved = 0;
         contact.count = 0;
         error = null;

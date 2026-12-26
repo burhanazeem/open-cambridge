@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Group, Raycaster, Vector3 } from "three";
+import { Color, Group, Raycaster, Vector3 } from "three";
 import { local } from "./rail.js";
 import { BUS, badgeText, glide, headingFor, onStreet, stopStatus, walkBuses } from "./walk-buses.js";
 import { carGeometry } from "./walk-trains.js";
@@ -72,16 +72,18 @@ test("at a corner the bus keeps to the street that runs its way", () => {
   assert.ok(Math.abs(kept.at[0] - 6) < 1e-9);
 });
 
-async function liveBus(t) {
+async function liveBus(t, terrain) {
   const attributes = { longitude: -71.12, latitude: 42.37, bearing: 0, direction_id: 0, updated_at: new Date().toISOString() };
   const [x, y] = local(attributes.longitude, attributes.latitude);
   const line = [[x, y - 100], [x, y + 100]];
   const routes = [{ id: "1", patterns: [
     { direction: 0, toward: "Harvard Square", line }, { direction: 1, toward: "Nubian Station", line },
   ] }];
-  const vehicle = { id: "bus", attributes, relationships: { route: { data: { id: "1" } } } };
+  const trip = { type: "trip", id: "trip", attributes: {} };
+  const vehicle = { id: "bus", attributes, relationships: { route: { data: { id: "1" } }, trip: { data: { id: trip.id } } } };
+  const target = { route: "1", vehicleId: "bus", tripId: trip.id };
   t.mock.method(globalThis, "fetch", async url =>
-    Response.json(url === "data/bus-routes.json" ? { routes } : { data: [vehicle] }));
+    Response.json(url === "data/bus-routes.json" ? { routes } : { data: [vehicle], included: [trip] }));
   let poll;
   t.mock.method(globalThis, "setTimeout", fn => { poll = fn; });
   const noop = () => {};
@@ -94,12 +96,76 @@ async function liveBus(t) {
 
   const street = createNavigator([["Main", [x * 10, (y - 500) * 10, x * 10, (y + 500) * 10], 1, 1, 2]]);
   const nearest = t.mock.fn(street.nearest);
-  const buses = await walkBuses(new Group(), { ...street, nearest });
+  const buses = await walkBuses(new Group(), { ...street, nearest }, terrain);
   buses.visible = true;
   await new Promise(resolve => setImmediate(resolve));
   t.after(() => { buses.visible = false; });
-  return { x, y, buses, nearest, attributes, poll: () => poll() };
+  return { x, y, buses, nearest, attributes, trip, target, vehicle, poll: () => poll() };
 }
+
+test("a ride follows the snapped lane at the rendered height and stops if the report becomes invalid", async t => {
+  const terrain = { enabled: true, elevationAt: () => 36 };
+  const { x, y, buses, target, attributes, vehicle, poll } = await liveBus(t, terrain);
+  buses.update(x, y, target);
+  assert.ok(Math.abs(buses.pose.at[0] - x - 6) < 1e-6);
+  assert.equal(buses.pose.lift, 36);
+  terrain.enabled = false;
+  buses.update(x, y, target);
+  assert.equal(buses.pose.lift, 0);
+  buses.update(x + 3000, y, target);
+  assert.equal(buses.pose, null);
+  for (const age of [121000, -60000]) {
+    attributes.updated_at = new Date(Date.now() - age).toISOString();
+    await poll();
+    buses.update(x, y, target);
+    assert.equal(buses.pose, null);
+  }
+  attributes.updated_at = new Date().toISOString();
+  vehicle.relationships.trip.data.id = "next";
+  await poll();
+  buses.update(x, y, target);
+  assert.equal(buses.pose, null, "a reassigned bus cannot be followed on the previous trip");
+  const next = { ...target, tripId: "next" };
+  buses.update(x, y, next);
+  assert.ok(buses.pose);
+  attributes.longitude += .0005;
+  await poll();
+  buses.update(x, y, next);
+  assert.equal(buses.pose, null, "no ride position off the mapped street");
+});
+
+test("delay changes redraw a parked bus and reset both near and distant models", async t => {
+  const { x, y, buses } = await liveBus(t);
+  const [near, far] = buses.group.children.filter(m => m.userData.buses);
+  const color = new Color();
+  buses.update(x, y);
+  for (const [offset, mesh, shade] of [[0, near, "#e4513d"], [500, far, "#ffb02e"], [0, near], [500, far]]) {
+    const draw = () => buses.update(x + offset, y, null, () => shade);
+    draw();
+    assert.equal(buses.changed, true);
+    mesh.getColorAt(0, color);
+    assert.equal(color.getHexString(), shade?.slice(1) || "ffffff");
+    const version = mesh.instanceColor.version;
+    draw();
+    assert.equal(buses.changed, false);
+    assert.equal(mesh.instanceColor.version, version);
+  }
+});
+
+test("a changed trip headsign takes priority over the usual terminus without resnapping the bus", async t => {
+  const { x, y, buses, nearest, trip, poll } = await liveBus(t);
+  buses.update(x, y);
+  const snaps = nearest.mock.callCount();
+  for (const [headsign, expected] of [[" Central Sq ", "CENTRAL SQ"], ["", "HARVARD SQUARE"]]) {
+    trip.attributes.headsign = headsign;
+    await poll();
+    buses.update(x, y);
+    assert.equal(buses.changed, true);
+    const signs = buses.group.children.filter(m => m.isMesh && !m.isInstancedMesh && m.visible);
+    assert.deepEqual(signs.map(m => m.material.map.image.text).sort(), ["1", "1  " + expected, "1  " + expected]);
+    assert.equal(nearest.mock.callCount(), snaps);
+  }
+});
 
 test("live buses reuse snaps, refresh picking data and redraw only visible changes", async (t) => {
   const { x, y, buses, nearest, attributes, poll } = await liveBus(t);

@@ -4,7 +4,7 @@ Start with a place and a date. A resident looking at Harvard Square should be ab
 
 - **Published** entries point to current files. The [source register](../data/source-dates.csv) and [model dates](../data/building-dates.csv) describe their evidence. Dates vary within the 2026 map.
 - **Probe** marks an experimental layer. Most use pinned files. The live vehicle view requests current positions while it is on.
-- **Planned** entries are design notes. They include surveyed tracks and tunnels, timetables and vehicle playback.
+- **Planned** entries are design notes. They include surveyed tracks and tunnels, full timetables and archived vehicle playback.
 
 ## Where to make a change
 
@@ -64,16 +64,28 @@ python3 layers/mbta.py /path/to/MBTA_GTFS.zip --graph
 
 The checked ZIP had SHA-256 `bee8924689aa0f81f77815fd9b16ffbd524f3a926d42748fa6d3310929fffa28`. The current URL changes. Compare the digest and the feed version before comparing counts. The reader uses the MBTA municipality tag and includes related station records. It retains separate boundary connections. This selection can miss untagged standalone stops. For cross-city service, keep complete trips across the municipal boundary and clip only the displayed view.
 
+## Departures and ride along
+
+[Start at Central Square on the map](../baseline.html#departures=place-cntsq&bikes=1&air=0) or [open Walk with bike share](../walk.html?departures=place-cntsq&bikes=1). Choose **Display → Departures & ride along** in Walk. The board covers six stations and 247 bus stops. A station includes bus stops within 600 feet in a straight line. Check the boarding point under each destination. The board lists the first upcoming departure per trip, in Eastern time.
+
+1. Pick a departure to see its remaining stops. Select a stop for connections.
+2. **Ride along** marks a recent vehicle report near the route. Choose **Ride in 3D** on the map, or select the trip in Walk. If bike share is on when you switch to 3D, it stays on. Drag to orbit and scroll to zoom. Red Line rides temporarily enable the underground view. Stopping the ride restores the previous layer settings.
+3. **Color by delay** compares a vehicle’s next predicted Cambridge departure with the matching scheduled departure, rounded to minutes. Green includes early departures and delays under two minutes. Amber means two to four minutes, red means five or more, and gray means no match. Each row uses its own stop, so its delay can differ. A terminal arrival uses the scheduled arrival.
+
+The browser requests [MBTA V3 predictions](https://api-v3.mbta.com/docs/swagger/index.html) every 15 seconds while the board is open. The optional color layer requests departures across the mapped stops every 45 seconds. Closing the board cancels these requests. No key or live response is stored here. Predictions can change. Canceled trips and skipped stops are omitted. A feed failure displays an availability message and triggers a retry.
+
+The camera follows the rendered bus or lead car between reports. It needs a matching trip, route and vehicle with a position no more than two minutes old, on a mapped street or track. A trip can continue beyond the local view. The itinerary remains available when the camera cannot follow. Shared ride links expire as service changes.
+
 ## Trains on the map
 
-Trains have two views. They never mix, and neither uses a timetable.
+Trains have separate historical and live views. The departure board temporarily switches the map to live service.
 
 | View | What it shows | What it cannot show |
 | --- | --- | --- |
 | [Live](../baseline.html#place=city&rail=live&air=0) | Positions the MBTA reports for Red, Green D and E, Fitchburg and Lowell trains near Cambridge. The parcel map draws each report where it was made; reports older than two minutes are hollow. | Where on the track a train is. Selecting Live makes the browser ask `api-v3.mbta.com` every 15 seconds, without a key, until another view is chosen. |
 | [History](../baseline.html#place=city&rail=history&ry=1912&air=0) | Lines and stations open in a chosen year, and that year's events, from [dated records](rail_history_records.json). The slider includes event years, both endpoints and the exact year in a shared link. | Older alignments. Today's service shapes stand in for them. Estimated stations are dashed. |
 
-Hover over a train or station, or select it, for its card. A live train's card names its fleet class when the reported car number falls in a class's range in the [fleet records](../data/train-fleet.json): builder, years, length, power and sources. These records come from the Railwayback fleet data. Some cite an unofficial enthusiast roster and say so.
+Hover over a train or station for its card. Select a live station for departures or a current train for its trip. A live train's card names its fleet class when the reported car number falls in a class's range in the [fleet records](../data/train-fleet.json): builder, years, length, power and sources. These records come from the Railwayback fleet data. Some cite an unofficial enthusiast roster and say so.
 
 ### In 3D and underground
 
@@ -117,7 +129,7 @@ The default service date is the first Wednesday in the feed. Pass `--date YYYY-M
 
 The **Buses** layer on the [parcel map](../baseline.html#place=city&bus=all&air=0) shows the 26 MBTA bus routes with at least one stop in Cambridge: 70 route variants and 247 stops in the checked feed. The MBTA calls each variant of a route in one direction a route pattern, and its typicality says whether it is the usual service, a regular deviation or atypical. Usual service is drawn solid; deviations and atypical variants are dashed. Choose a route, such as [route 1](../baseline.html#place=city&bus=1&air=0), to see each of its variants: where it heads, the days of the week it runs and how many of its stops fall in Cambridge. Stops show when zoomed in. Hover over a stop for its MBTA stop ID and routes.
 
-Live buses are the points the MBTA reports for these routes, within 400 feet of a route path. The browser asks `api-v3.mbta.com` every 15 seconds, without a key, only while the layer is on. Each bus is drawn at twice its real size (a 40 by 8.5 foot bus, drawn 80 by 17), so it grows as you zoom in, and is labeled with its route once it is large enough to read; reports older than two minutes are hollow. A bus within 150 feet of one of its route's paths is moved onto the nearest, preferring variants in its reported direction, and turned along it in its direction of travel, so it never lies across its street. A bus farther from its own route, such as one deadheading or on a detour, goes on the nearest path of any route, turned the way its bearing points. A bus's card gives its reported time, bus number and status, and the variant it is most likely running. That variant is inferred from the reported direction and the nearest path: the MBTA reports a point, not a variant.
+Live buses are the points the MBTA reports for these routes, within 400 feet of a route path. The browser asks `api-v3.mbta.com` every 15 seconds, without a key, only while the layer is on. Each bus is drawn at twice its real size (a 40 by 8.5 foot bus, drawn 80 by 17), so it grows as you zoom in, and is labeled with its route once it is large enough to read; reports older than two minutes are hollow. A bus within 150 feet of one of its route's paths is moved onto the nearest, preferring variants in its reported direction, and turned along it in its direction of travel, so it never lies across its street. A bus farther from its own route, such as one deadheading or on a detour, goes on the nearest path of any route, turned the way its bearing points. A bus card gives its measurement time, bus number, status and destination. The V3 request includes the related trip. Its headsign can distinguish Route 70 to Market Place Drive from Route 70 to Waltham Center even on the same street. The map prefers the trip’s route pattern when it matches the route and direction and is within 150 feet. Missing headsigns fall back to the pattern’s general destination or a labeled estimate from the nearest path.
 
 In the [street view](../walk.html?buses=1), **Live buses** under **Display** draws nearby buses with a [detailed 40-foot model](../walk/CENTRAL-HARVARD.md). Use **Find Route 1** or **Nearest bus** to visit a fresh report. Route and direction drive the signs. Farther away the simpler model has a yellow route badge. It glides toward each new report. Reports older than two minutes are left out, as for trains. Each bus is moved from its reported point to the nearest City street centerline, the streets the walk follows, and offset 6 feet into the right-hand lane for its reported direction. At a corner it keeps to the street that runs the way the bus is heading, and it always points along the street it is drawn on. It stays on a street while it glides, so it never cuts a corner through a building. A bus reported more than 60 feet from any street, such as in a garage or a busway inside a station, is not drawn. The lane is an assumption, not a report. Individual body styles, trim and equipment are approximate.
 
@@ -127,6 +139,24 @@ The [bus record](../data/bus-routes.json) keeps no trips or times. Days come fro
 python3 -m layers.bus /path/to/MBTA_GTFS.zip /path/to/BOUNDARY_CityBoundary.geojson --write data/bus-routes.json
 python3 -m unittest layers.test_bus
 node --test viewer/bus.test.mjs viewer/walk-buses.test.mjs
+```
+
+## Bike share stations
+
+The [parcel map](../baseline.html#place=city&bikes=1&air=0) shows Cambridge stations as rings filled in proportion to available bikes and open docks. Zoom in for counts. Hover over a station or select it for available bikes, electric bikes, open docks and the report time. Stations outside the Cambridge region are excluded.
+
+The browser checks [station information](https://gbfs.lyft.com/gbfs/2.3/bos/en/station_information.json) hourly and [availability](https://gbfs.lyft.com/gbfs/2.3/bos/en/station_status.json) every minute while the layer is on. The public Bluebikes GBFS feed provides the data. See the [data terms](https://bluebikes.com/data-license-agreement). No copy is kept here. Open Cambridge is independent of Bluebikes. A missing count, failed refresh or report older than an hour shows a dashed gray ring on the map and a question mark in Walk. Zero indicates a current report of zero bikes.
+
+In [Walk near Raymond Park](../walk.html?bikes=1#point=-4251,3381), select **Display → Bike share stations** to toggle the layer. This is independent of riding a bike yourself. Select a bike, dock or badge for the station card. Gray bikes are out of service. The feed supplies a single point per station. Row direction, 2.5-foot spacing and individual dock occupancy are illustrative. The row follows nearby streets and terrain. It may turn or slide up to 45 feet along the row, with a maximum total offset of 60 feet to clear mapped roads and buildings. A marker replaces a row that cannot fit. The card reports the offset.
+
+### Check the combined transit views
+
+Use Node 24 for the tests. The optional browser checks use local Chrome, playwright-core and a running local server. Both use simulated live reports.
+
+```sh
+node --test viewer/bikes.test.mjs viewer/walk-bikes.test.mjs viewer/trip-data.test.mjs viewer/ride-camera.test.mjs
+node viewer/check-map-transit.cjs http://127.0.0.1:8000/
+node viewer/check-walk-transit.cjs http://127.0.0.1:8000/
 ```
 
 ## A car-free Harvard Square

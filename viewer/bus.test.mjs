@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { variantFor, busCard, routeSummary, placeOnRoute } from "./bus.js";
+import { variantFor, busCard, routeSummary, placeOnRoute, busLayer } from "./bus.js";
 
 const route = { id: "1", name: "1", long_name: "Harvard - Nubian", patterns: [
   { name: "Main", direction: 0, typicality: "typical", toward: "Harvard", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
@@ -17,14 +17,46 @@ test("a live bus is matched by direction, then nearest path", () => {
   assert.equal(variantFor(route, { at: [500, 0], direction: 2 }), null);
 });
 
+test("the trip identifies the branch even on shared streets, while a detour still follows nearby geometry", () => {
+  const branch = { ...route.patterns[1], id: "1-side", toward: "Harvard or Watertown", line: [[0, 50], [1000, 50]] };
+  const r = { ...route, patterns: [{ ...route.patterns[0], id: "1-main" }, branch] };
+  const v = { route: "1", patternId: "1-side", direction: 0, at: [500, 2], headsign: "Watertown" };
+  assert.equal(variantFor(r, v), branch);
+  assert.deepEqual(placeOnRoute(r, v).at, [500, 50]);
+  assert.equal(busCard(r, v).lines[1], "Toward Watertown");
+  assert.equal(busCard(r, { ...v, headsign: "" }).lines[1], "Toward Harvard or Watertown (route pattern)");
+  assert.equal(variantFor(r, { ...v, patternId: "unknown" }).name, "Main");
+  assert.equal(variantFor(r, { ...v, direction: 1 }), null);
+  assert.deepEqual(placeOnRoute(r, { ...v, at: [500, -120] }).at, [500, 0]);
+});
+
 test("the bus card is short: bus, status, time and where it is heading", () => {
-  const card = busCard(route, { route: "1", at: [500, 0], direction: 0, label: "1234", status: "IN_TRANSIT_TO",
+  const card = busCard(route, { route: "1", at: [500, 0], direction: 0, label: "1234", status: "IN_TRANSIT_TO", stopId: "102",
     measured: Date.now(), retrieved: Date.now() });
   assert.equal(card.title, "Route 1: Harvard - Nubian");
-  assert.match(card.lines[0], /^Bus 1234 · in transit to · /);
-  assert.equal(card.lines[1], "Toward Harvard");
+  assert.match(card.lines[0], /^Bus 1234 · in transit to stop 102 · /);
+  assert.equal(card.lines[1], "Toward Harvard (estimated)");
   assert.ok(card.sources.includes("https://www.mbta.com/schedules/1"));
   assert.equal(busCard(null, { route: "77", retrieved: Date.now() }).title, "Route 77");
+});
+
+test("bus markers expose a vehicle or a stop, and optional colors apply only to fresh vehicles", async t => {
+  const stop = { id: "a", name: "Main Street", point: [0, 0], routes: ["1"] };
+  t.mock.method(globalThis, "fetch", async () => Response.json({ routes: [route], stops: [stop] }));
+  const layer = await busLayer(), colors = [];
+  const ctx = new Proxy({ fill() { colors.push(this.fillStyle); } }, { get: (o, k) => o[k] ?? (() => {}) });
+  const v = { id: "bus", route: "1", at: [500, 0], direction: 0, measured: Date.now() };
+  layer.state.live = [v];
+  layer.state.vehicleColor = () => "#12a";
+  layer.draw(ctx, 200, 200, 0, 0, 0.15);
+  assert.equal(layer.hit(100, 100).stopId, "a");
+  assert.equal(layer.hit(175, 100).vehicle, v);
+  assert.equal(colors.at(-1), "#12a");
+  v.measured = 1;
+  layer.draw(ctx, 200, 200, 0, 0, 0.15);
+  assert.equal(colors.at(-1), "#fffefa");
+  layer.stop();
+  assert.equal(layer.hit(175, 100), null);
 });
 
 test("route summaries list days and stops", () => {
