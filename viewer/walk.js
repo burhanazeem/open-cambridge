@@ -1234,16 +1234,24 @@ function changeView(roof) {
   }
   dirty = true;
 }
+// A street can have many segments. Keep source order for equal-distance matches.
+let pathsByName;
 function targetPos(x, y, name) {
   const defaultPos = nav.nearest(x, y);
   if (!name) return defaultPos;
   const n = norm(name.replace(/^[0-9.]+[a-zA-Z]?(?:-[0-9]+[a-zA-Z]?)?\s+/, ""));
   if (!n || n === norm(streets.paths[defaultPos.i][0])) return defaultPos;
+  if (!pathsByName) {
+    pathsByName = new Map();
+    streets.paths.forEach(([label], i) => {
+      const key = norm(label);
+      if (!pathsByName.has(key)) pathsByName.set(key, []);
+      pathsByName.get(key).push(i);
+    });
+  }
   let winner = null;
-  for (let i = 0; i < streets.paths.length; i++) {
-    const r = streets.paths[i];
-    if (norm(r[0]) !== n) continue;
-    const a = r[1];
+  for (const i of pathsByName.get(n) || []) {
+    const a = streets.paths[i][1];
     let d = 0;
     for (let j = 2; j < a.length; j += 2) {
       let u = a[j - 2] / 10,
@@ -1682,7 +1690,7 @@ function controls(locate) {
     if(nearby)goPlace(nearby.id==="alewife"?placeFor("deck"):nearby).catch(error);
   };
   $("backToCity").onclick=()=>{setWalk(false);releasePlace()};
-  let search = createSearch(P), found = [];
+  let search, found = [];
   // Search works from parcel labels alone until the City's fuller list arrives, or if it cannot load.
   dataFile("walk/addresses.json.gz?v=@@ADDRESSES@@").then((addresses) => {
     search = createSearch(P, addresses);
@@ -1710,7 +1718,11 @@ function controls(locate) {
         .map((s) => P.findIndex((p) => p[0] === s || p[0].endsWith(" " + s)))
         .filter((i) => i !== -1)
         .map((i) => ({ lot: i, label: P[i][0] }));
-    } else hits = search(q.value);
+    } else {
+      // Only build a temporary parcel index if someone searches before the address list arrives.
+      search ??= createSearch(P);
+      hits = search(q.value);
+    }
     if (query.length >= 3 && ["thefoundry", "foundry101", "cambridgefoundry"].some(name => name.startsWith(query))) {
       const b = byRow.get(foundryRow);
       if (isFoundry(b)) {
@@ -2313,6 +2325,12 @@ function error(e) {
 }
 let home;
 async function start() {
+  // Start the opening block's mesh requests alongside city data, for any parcel link.
+  // A parcel id is its point in state-plane feet, F_<x + 761000>_<y + 2963000> in
+  // walk coordinates (median offset exactly that across all 12,920 parcels). loadBlock
+  // shares the in-flight tile promises and retries any failed requests.
+  const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
+  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000);
   setup();
   utilities=utilityViewer({
     scene:city, redraw:()=>{dirty=true}, stopWalk:()=>setWalk(false),
@@ -2322,12 +2340,6 @@ async function start() {
       setUnderground(mode);
     }
   });
-  // Start the opening block's mesh requests alongside city data, for any parcel link.
-  // A parcel id is its point in state-plane feet, F_<x + 761000>_<y + 2963000> in
-  // walk coordinates (median offset exactly that across all 12,920 parcels). loadBlock
-  // shares the in-flight tile promises and retries any failed requests.
-  const opening = /^F_(\d{6})_(\d{7})$/.exec(location.hash.slice(1).split("~")[0] || "F_766939_2960510");
-  if (opening) void ensureTiles(+opening[1] - 761000, +opening[2] - 2963000);
   ({ P, B, water, streets } = await readCity());
   // Pilot meshes carry an ID only. A reused ID cannot identify a single
   // footprint. The city meshes use their exact source row instead.

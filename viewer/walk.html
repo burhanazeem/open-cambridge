@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
+    <script defer src="@@APP@@" fetchpriority="high"></script>
+    <!-- Start the four readCity requests while the viewer downloads. -->
+    <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
+    <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=@@SITES@@" />
+    <link rel="preload" as="fetch" crossorigin href="walk/porches.json.gz" />
+    <link rel="preload" as="fetch" crossorigin href="walk/ancillaries.json.gz" />
     <style>
       * {
         box-sizing: border-box;
@@ -1378,6 +1384,5 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="@@APP@@"></script>
   </body>
 </html>

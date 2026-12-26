@@ -62,3 +62,23 @@ test("returning to a plain Walk link resets the lighting, finishes, speed and cy
     bike: false, light: "springAfterRain", pace: 1, avenue: true, textured: true, grade: true, textures: true,
   });
 });
+
+test("Walk preloads exactly the city files the bundle fetches, with the same cache keys", async (t) => {
+  const { readCity } = await import("./context.js");
+  const { createHash } = await import("node:crypto");
+  const bytes = name => readFileSync(new URL("../" + name, import.meta.url));
+  const version = createHash("sha256").update(bytes("walk/sites.dat")).digest("hex").slice(0, 12);
+  const requested = [];
+  t.mock.method(globalThis, "fetch", async url => {
+    requested.push(url.replace("@@SITES@@", version));
+    return Response.json({ paths: [], P: [], B: [] });
+  });
+  await readCity();
+  const html = bytes("walk.html").toString();
+  const hints = html.match(/<link\b[^>]*rel="preload"[^>]*as="fetch"[^>]*>/g) || [];
+  for (const hint of hints) assert.match(hint, /\bcrossorigin\b/);
+  const preloads = hints.map(hint => hint.match(/href="([^"]+)"/)[1]);
+  assert.deepEqual(preloads.sort(), requested.sort());
+  const bundle = bytes("walk/app.js");
+  for (const url of preloads) assert.ok(bundle.includes(url), url);
+});
