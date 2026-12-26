@@ -1,0 +1,11 @@
+{
+  "place": "Religious Activities Center, MIT W11, 40 Massachusetts Avenue (cambridge-2026-12-23, row 3800, building 708-1, primary parcel F_766031_2955850)",
+  "period": "2026 aerial",
+  "claim": "Four long dark roof structures align in two groups. A strip of small objects runs beside the sidewalk along Massachusetts Avenue.",
+  "source": "https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=765890,2955695,766210,2956015&bboxSR=2249&imageSR=2249&size=800,800&format=jpg&f=image",
+  "credit": "City of Cambridge GIS, 2026 orthophotography",
+  "source_date": "2026",
+  "locator": "Look at the flat roof facing the crosswalk north of Maseeh Hall. The roof structures lie to either side of the central equipment.",
+  "checked": "2026-12-25",
+  "limits": "The aerial gives the position of the roof structures. The drawing interprets the dark strip as cycle parking. Count, height and exact placement are approximate."
+}
