@@ -1,0 +1,849 @@
+{
+ "address": "32 Tufts St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 3664,
+ "lot": "99-24",
+ "building_id": "730-12",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761028.6769017598,
+   2955515.032006288
+  ],
+  "x_axis_deg": -126.43157307567044,
+  "z0_navd88_ft": 14.370049999999987
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0137/IMG_3812_137675.JPG",
+    "taken": "2020-07-27",
+    "server_date": "Tue, 28 Jul 2020 02:41:22 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_5627_20252.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/5627",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "SLATE-CLAY"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3,456"
+     ],
+     [
+      "Year Built",
+      "1925"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      1381.0
+     ],
+     [
+      "FOP",
+      "Porch, Open",
+      25.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      2075.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      1381.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3b4a4829c967b9e2b42243aa50eb6ae582b66093",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1712,
+   "covered": 1.0,
+   "median_ft": 0.24,
+   "bias_ft": 0.08,
+   "within_1ft": 0.907,
+   "over_3ft": 0.043
+  },
+  "walk_today": {
+   "returns": 1712,
+   "covered": 0.97,
+   "median_ft": 2.34,
+   "bias_ft": 2.34,
+   "within_1ft": 0.036,
+   "over_3ft": 0.324
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1562,
+   "assessor_sqft": 1381,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 59,
+   "guess": 72
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7057648409822913,
+    -1.4633375190521285,
+    1.8218283527097008,
+    -56.51534749680826,
+    33.2291141159366,
+    4.268846366898949,
+    517.7990399928123
+   ],
+   "size": [
+    640,
+    480
+   ],
+   "median_px": 4.099476635329935,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "32 Tufts St",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The fire escape on the left side is not modeled.",
+   "The rear wing's left side is mostly hidden, so it has no windows in the model."
+  ],
+  "corners": {
+   "A.fl": [
+    -32.2,
+    7.0,
+    28.6
+   ],
+   "A.fr": [
+    -32.2,
+    -11.1,
+    28.6
+   ],
+   "A.bl": [
+    -23.4,
+    7.0,
+    32.4
+   ],
+   "A.br": [
+    -23.4,
+    -11.1,
+    32.4
+   ],
+   "A.r0": [
+    -25.0,
+    -11.1,
+    33.3
+   ],
+   "A.r1": [
+    -25.0,
+    7.0,
+    33.3
+   ],
+   "B.fl": [
+    -23.4,
+    7.0,
+    33.3
+   ],
+   "B.fr": [
+    -23.4,
+    -11.1,
+    29.5
+   ],
+   "B.bl": [
+    -3.1,
+    7.0,
+    33.3
+   ],
+   "B.br": [
+    -3.1,
+    -11.1,
+    29.5
+   ],
+   "B.r0": [
+    -17.8,
+    2.2,
+    36.0
+   ],
+   "B.r1": [
+    -8.7,
+    2.2,
+    36.0
+   ],
+   "C.fl": [
+    -3.1,
+    7.0,
+    22.4
+   ],
+   "C.fr": [
+    -3.1,
+    -11.1,
+    22.4
+   ],
+   "C.bl": [
+    31.8,
+    7.0,
+    22.4
+   ],
+   "C.br": [
+    31.8,
+    -11.1,
+    22.4
+   ],
+   "D.fl": [
+    31.8,
+    7.0,
+    22.2
+   ],
+   "D.fr": [
+    31.8,
+    -11.1,
+    22.2
+   ],
+   "D.bl": [
+    40.5,
+    7.0,
+    22.2
+   ],
+   "D.br": [
+    40.5,
+    -11.1,
+    22.2
+   ],
+   "E.fl": [
+    -32.2,
+    15.2,
+    28.5
+   ],
+   "E.fr": [
+    -32.2,
+    7.0,
+    28.7
+   ],
+   "E.bl": [
+    3.9,
+    15.2,
+    28.5
+   ],
+   "E.br": [
+    3.9,
+    7.0,
+    28.7
+   ],
+   "E.r0": [
+    -25.8,
+    8.9,
+    33.3
+   ],
+   "E.r1": [
+    -2.4,
+    8.9,
+    33.3
+   ],
+   "d1.fl": [
+    -3.3,
+    6.5,
+    33.6
+   ],
+   "d1.fr": [
+    -3.3,
+    -10.4,
+    32.6
+   ],
+   "d1.bl": [
+    3.0,
+    6.5,
+    29.9
+   ],
+   "d1.br": [
+    3.0,
+    -10.4,
+    28.8
+   ],
+   "d1.r0": [
+    -3.3,
+    2.7,
+    33.4
+   ],
+   "d1.r1": [
+    -3.1,
+    6.5,
+    33.5
+   ],
+   "c2.fl": [
+    -15.5,
+    7.9,
+    37.4
+   ],
+   "c2.fr": [
+    -15.5,
+    5.0,
+    37.4
+   ],
+   "c2.bl": [
+    -10.2,
+    7.9,
+    37.4
+   ],
+   "c2.br": [
+    -10.2,
+    5.0,
+    37.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      295,
+      52,
+      -32,
+      15.6,
+      23.5
+     ],
+     [
+      121,
+      191,
+      4,
+      15.6,
+      23.5
+     ],
+     [
+      534,
+      150,
+      -32,
+      -11.2,
+      23.5
+     ]
+    ],
+    "edges": [
+     [
+      301,
+      74,
+      304,
+      406,
+      -31,
+      14.8
+     ],
+     [
+      510,
+      162,
+      519,
+      295,
+      -31,
+      -10.4
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      3.1,
+      8.2
+     ],
+     [
+      3.1,
+      6.3
+     ],
+     [
+      33.0,
+      6.3
+     ],
+     [
+      33.0,
+      -11.2
+     ],
+     [
+      -4.3,
+      -11.2
+     ],
+     [
+      -4.3,
+      8.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.066,
+       23.13
+      ],
+      [
+       0.0,
+       -0.066,
+       22.88
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "slate",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.63 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "D",
+    "area": [
+     [
+      39.7,
+      -10.3
+     ],
+     [
+      30.5,
+      -10.4
+     ],
+     [
+      30.6,
+      6.3
+     ],
+     [
+      39.7,
+      6.3
+     ]
+    ],
+    "top": 22.19,
+    "material": "wood",
+    "roof": "slate",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.08 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     -15.5,
+     -10.2,
+     5.0,
+     7.9
+    ],
+    "z": [
+     29.1,
+     37.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 1",
+    "area": [
+     [
+      -13.7,
+      -10.0
+     ],
+     [
+      5.1,
+      -10.0
+     ],
+     [
+      5.1,
+      -11.1
+     ],
+     [
+      3.0,
+      -11.1
+     ],
+     [
+      3.0,
+      -14.9
+     ],
+     [
+      -11.6,
+      -14.9
+     ],
+     [
+      -11.6,
+      -10.7
+     ],
+     [
+      -13.7,
+      -10.7
+     ]
+    ],
+    "top": 22.2,
+    "material": "wood",
+    "roof": "slate",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 2",
+    "area": [
+     [
+      -31.1,
+      0.3
+     ],
+     [
+      -31.1,
+      -10.2
+     ],
+     [
+      -31.8,
+      -10.2
+     ],
+     [
+      -31.7,
+      -8.1
+     ],
+     [
+      -36.5,
+      -8.1
+     ],
+     [
+      -36.5,
+      -1.8
+     ],
+     [
+      -31.8,
+      -1.8
+     ],
+     [
+      -31.8,
+      0.3
+     ]
+    ],
+    "top": 10.6,
+    "material": "wood",
+    "roof": "slate",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "bay 3",
+    "area": [
+     [
+      3.2,
+      14.1
+     ],
+     [
+      -13.2,
+      14.1
+     ],
+     [
+      -12.5,
+      15.1
+     ],
+     [
+      -10.0,
+      15.1
+     ],
+     [
+      -8.6,
+      17.3
+     ],
+     [
+      -3.1,
+      17.3
+     ],
+     [
+      -0.7,
+      15.0
+     ],
+     [
+      2.3,
+      15.0
+     ]
+    ],
+    "top": 12.7,
+    "material": "wood",
+    "roof": "slate",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "M",
+    "area": [
+     -31,
+     3.2,
+     -10.4,
+     14.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5,
+       96.5
+      ],
+      [
+       0,
+       5,
+       74.5
+      ],
+      [
+       5,
+       0,
+       178.5
+      ],
+      [
+       -5,
+       0,
+       39.5
+      ],
+      [
+       0,
+       -0.42,
+       36.3
+      ],
+      [
+       0,
+       0.45,
+       35.3
+      ],
+      [
+       0.45,
+       0,
+       44.3
+      ],
+      [
+       -0.45,
+       0,
+       31.8
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "slate",
+    "overhang": 0.8,
+    "from": "laser"
+   }
+  ],
+  "colors": {
+   "wood": "#cdb9ad",
+   "trim": "#dad5d2",
+   "slate": "#6d7570"
+  },
+  "openings": [
+   {
+    "on": "front M",
+    "px": [
+     [
+      336,
+      129,
+      370,
+      207
+     ],
+     [
+      413,
+      157,
+      442,
+      221
+     ],
+     [
+      473,
+      178,
+      497,
+      241
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left M",
+    "px": [
+     [
+      227,
+      154,
+      254,
+      219
+     ],
+     [
+      154,
+      201,
+      167,
+      256
+     ],
+     [
+      225,
+      279,
+      250,
+      359
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left bay 3",
+    "px": [
+     [
+      143,
+      301,
+      155,
+      361
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "bay 2": {
+    "top": 11,
+    "levels": [
+     1.5
+    ],
+    "rail": false
+   }
+  },
+  "bays": [
+   {
+    "on": "front M",
+    "px": [
+     347,
+     236,
+     455,
+     409
+    ],
+    "depth": 2.5
+   }
+  ],
+  "dormers": [
+   {
+    "on": "front M",
+    "px": [
+     370,
+     37,
+     411,
+     94
+    ]
+   },
+   {
+    "on": "front M",
+    "px": [
+     463,
+     81,
+     492,
+     133
+    ]
+   },
+   {
+    "on": "left M",
+    "px": [
+     236,
+     37,
+     271,
+     94
+    ]
+   },
+   {
+    "on": "left M",
+    "px": [
+     157,
+     118,
+     182,
+     158
+    ]
+   }
+  ],
+  "paint": [
+   {
+    "on": "M",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#7f4a40"
+   },
+   {
+    "on": "bay 3",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#7f4a40"
+   },
+   {
+    "on": "bay p1",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#7f4a40"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#7f4a40"
+   },
+   {
+    "on": "bay 1",
+    "z": [
+     -5,
+     1.1
+    ],
+    "color": "#7f4a40"
+   }
+  ],
+  "blank": [
+   "left C"
+  ],
+  "fill": true
+ }
+}
