@@ -46,14 +46,16 @@ def main():
     data=dict(P=parcels,B=atlas['b'],water=atlas['w'])
     (output/'sites.dat').write_bytes(gzip.compress(json.dumps(data,separators=(',',':'),ensure_ascii=False).encode(),compresslevel=6,mtime=0))
     subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'walk.js','--minify','--bundle','--platform=browser','--outfile=../walk/app.js'],cwd=viewer,check=True)
+    sites_version = hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12]
     bundle=output/'app.js'
-    bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12].encode())
+    bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode()))
     v=hashlib.sha256((output/'app.js').read_bytes()).hexdigest()[:10]
-    (root/'walk.html').write_text((viewer/'walk.html').read_text().replace('@@APP@@','walk/app.js?v='+v))
+    page = (viewer/'walk.html').read_text().replace('@@APP@@', 'walk/app.js?v=' + v)
+    (root/'walk.html').write_text(page.replace('@@SITES@@', sites_version))
     subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'traffic.js','--minify','--bundle','--platform=browser','--outfile=../walk/traffic.js'],cwd=viewer,check=True)
     bundle=output/'traffic.js'
-    bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12].encode()))
+    bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode()))
     v=hashlib.sha256((output/'traffic.js').read_bytes()).hexdigest()[:10]
     for page in ('streets.html', 'central-traffic.html'):
         (root/page).write_text((viewer/page).read_text().replace('@@TRAFFIC@@','walk/traffic.js?v='+v))
