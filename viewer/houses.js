@@ -5,7 +5,7 @@ import { facadeCanvas, FACADE_KINDS } from "./facades.js";
 import { relief, frontageStyle } from "./frontage.js";
 import { addEntry, planEntry } from "./entry.js";
 import earcut from "earcut";
-import manifest from "../walk/tiles/index.json";
+import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map();
 const limit = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -67,7 +67,8 @@ function wallMaterial(key, variant, plain) {
   cache.set(id, mat);
   return mat;
 }
-function fallback(b) {
+export function fallback(b, illustratedHeight) {
+  const h = illustratedHeight || b[1] || 0.35;
   const v = [],
     idx = [];
   for (let poly of b[3]) {
@@ -81,15 +82,14 @@ function fallback(b) {
         let x = r[i] / 10,
           y = r[i + 1] / 10,
           X = r[j] / 10,
-          Y = r[j + 1] / 10,
-          h = b[1] || 0.35;
+          Y = r[j + 1] / 10;
         pts.push(x, y);
         v.push(x, y, 0, X, Y, 0, X, Y, h, x, y, h);
         idx.push(o, o + 1, o + 2, o + 2, o + 3, o);
       }
     }
     const o = v.length / 3;
-    for (let i = 0; i < pts.length; i += 2) v.push(pts[i], pts[i + 1], b[1] || 0.35);
+    for (let i = 0; i < pts.length; i += 2) v.push(pts[i], pts[i + 1], h);
     for (const n of earcut(pts, holes)) idx.push(n + o);
   }
   return { vertices: v, index: idx, floor: 0 };
@@ -128,7 +128,7 @@ class Batch {
 const neutral = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
 neutral.userData.shared = true;
 const rgb = (v, t = 1) => [v * t, v * t, v * t];
-export function houses(group, near, skip, mats, plain, streets, x, y, study) {
+export function houses(group, near, skip, mats, plain, streets, x, y, study, avenue) {
   const groups = new Map();
   // Keep display adjustments on this block, separate from the source records.
   const heightAdjustments = (group.userData.heightAdjustments = new Map());
@@ -142,7 +142,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study) {
     const row = b[4],
       official = models.get(row);
     if (skip.has(b[0])) continue;
-    const { vertices: v, index: f, floor } = official || fallback(b);
+    const { vertices: v, index: f, floor } = official || fallback(b, avenue?.height(b));
     let max = -Infinity,
       min = Infinity;
     for (let n = 2; n < v.length; n += 3) {
@@ -279,18 +279,19 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study) {
       r.band = limit(wallHeight / n, 6, 15);
       r.cut = finish;
     }
+    if (avenue?.draw(b, faces, distance)) b.detailed = false;
     for (const [pts, s, reg] of faces) {
       const w = reg.max - reg.min,
         count = Math.max(1, Math.round(w / (modern ? 6.4 : 8.3)));
       const blank = w < 4.5 || reg.hi - reg.lo < 6 || reg.lo > 4;
       function paint(tri, noWindows) {
-        const material = b.detailed
+        const material = reg.avenue?.material ?? (b.detailed
           ? body
           : plain
             ? neutral
             : noWindows
               ? wallMaterial(key, row % 4, true)
-              : wall;
+              : wall);
         const uv = tri.map(([x, y, z]) => [
           ((x * reg.ny - y * reg.nx - reg.min) * count) / Math.max(w, 0.01),
           (z - 0.52) / reg.band,
@@ -300,6 +301,10 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study) {
           row,
           tri.map((p) => {
             const l = 0.78 + limit(p[2] / 15, 0, 1) * 0.22;
+            if (reg.avenue) {
+              const {r,g,b:blue} = reg.avenue.color;
+              return [r*l,g*l,blue*l];
+            }
             if (b.detailed) return [baseTint.r * l, baseTint.g * l, baseTint.b * l];
             return plain
               ? official

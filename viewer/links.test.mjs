@@ -55,11 +55,11 @@ test("Walk restores cycling mode and loads the destination once per history entr
 
 test("returning to a plain Walk link resets the lighting, finishes, speed and cycling", () => {
   const settings = (search) => walkSettings(new URLSearchParams(search));
-  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&surfaces=basic&grade=off&textures=0"), {
-    bike: true, light: "golden", pace: "stroll", textured: false, grade: false, textures: false,
+  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&avenue=0&surfaces=basic&grade=off&textures=0"), {
+    bike: true, light: "golden", pace: "stroll", avenue: false, textured: false, grade: false, textures: false,
   });
   assert.deepEqual(settings(""), {
-    bike: false, light: "springAfterRain", pace: 1, textured: true, grade: true, textures: true,
+    bike: false, light: "springAfterRain", pace: 1, avenue: true, textured: true, grade: true, textures: true,
   });
 });
 

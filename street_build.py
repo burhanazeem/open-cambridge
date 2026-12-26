@@ -48,6 +48,9 @@ def main():
     subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'walk.js','--minify','--bundle','--platform=browser','--outfile=../walk/app.js'],cwd=viewer,check=True)
     sites_version = hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12]
     bundle=output/'app.js'
+    # Retain Boston Drive's MIT notice in the distributed Walk bundle.
+    license_text=(viewer/'BOSTON-DRIVE-LICENSE').read_text().strip()
+    bundle.write_bytes(('/*! '+license_text+' */\n').encode()+bundle.read_bytes())
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode()))
     v=hashlib.sha256((output/'app.js').read_bytes()).hexdigest()[:10]

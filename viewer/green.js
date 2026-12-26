@@ -238,7 +238,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
   }
   // Axes are intentionally oblique so crown texture remains visible from below.
   // Signed position within the tree, independent of sprite orientation.
-  const crownVectors = [];
+  const crownVectors = [], autumnColors = [];
   let crown;
   function card(c, w, h, az, tilt, roll, tone, variant, palette) {
     const a = pt(Math.cos(az), 0, -Math.sin(az));
@@ -258,6 +258,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
         p.addScaledVector(side.clone().cross(up).normalize(), w * (0.14 + 0.05 * Math.cos(az)));
       if (crown) crownVectors.push((p.x-crown.x)/crown.r, (p.y-crown.y)/crown.r, (p.z-crown.z)/crown.r);
       else crownVectors.push(0,0,0);
+      autumnColors.push(crown?.tone ?? 1);
       const l = tone * (0.68 + v * 0.54);
       return vert(
         leaves,
@@ -313,7 +314,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       last = start;
     }
   }
-  function tree(x, z, dbh = 14) {
+  function tree(x, z, dbh = 14, distant = false) {
     const d = clamp(Number(dbh) || 14, 4, 40);
     const r = random((Math.round(x * 131 + z * 32277) ^ Math.round(919 * d)) | 0);
     const radius = d / 28;
@@ -322,7 +323,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
     const center = bottom + size * 0.94;
     const sx = (r() - 0.5) * 2.6,
       sz = (r() - 0.5) * 2.6;
-    crown = {x:x+sx, y:center, z:z+sz, r:size};
+    crown = {x:x+sx, y:center, z:z+sz, r:size, tone:random(Math.round(x*1573-z*991))()};
     const p0 = pt(x, 0, z);
     const palette = [
       [1.12, 1, 0.81],
@@ -330,6 +331,17 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       [1.21, 1.09, 0.81],
       [0.83, 0.88, 0.77],
     ][Math.floor(r() * 4)];
+    if (distant) {
+      limb([p0, pt(x+sx, center, z+sz)], [radius, radius*.55], 5, r);
+      for (let n=0;n<11;n++) {
+        const angle = n * 2.4;
+        const shell = n < 8 ? .46*size : .21*size;
+        const c = pt(x+sx+Math.sin(angle)*shell, center+size*(n/11-.42), z+sz+Math.cos(angle)*shell);
+        card(c, size*1.57, size*1.43, angle, 1.02+.5*r(), r()-.5, .65+.046*n, n%4, palette);
+      }
+      crown=null;
+      return;
+    }
     const trunk = [],
       widths = [];
     const heights = [
@@ -544,13 +556,27 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       m.userData.sharedMap = true;
       if (b === leaves) {
         g.setAttribute("crownOffset", new T.Float32BufferAttribute(crownVectors, 3));
+        g.setAttribute("leafTone", new T.Float32BufferAttribute(autumnColors, 1));
         const light = new T.Vector3(205,150,90).normalize();
+        const autumn = m.userData.autumn = {value: false};
         m.userData.crownSun = light;
         m.onBeforeCompile = (shader) => {
           shader.uniforms.crownSun = {value:light};
-          shader.vertexShader = "attribute vec3 crownOffset; uniform vec3 crownSun;\n" +
+          shader.uniforms.autumn = autumn;
+          shader.fragmentShader = "uniform bool autumn; varying float season;\n" +
+            shader.fragmentShader.replace("#include <color_fragment>", `
+              #include <color_fragment>
+              if (autumn && season < .87) {
+                float l = dot(diffuseColor.rgb,vec3(.27,.64,.09));
+                vec3 rust = mix(vec3(2.35,.255,.04), vec3(1.96,.105,.038), min(1.,season * 3.));
+                vec3 gold = mix(vec3(2.49,.79,.054),vec3(1.9,1.27,.083),season);
+                vec3 amber = mix(rust,gold,smoothstep(.18,.38,season));
+                diffuseColor.rgb = mix(l*amber, diffuseColor.rgb*.72,smoothstep(.68,.87,season));
+              }`);
+          shader.vertexShader = "attribute float leafTone; varying float season; attribute vec3 crownOffset; uniform vec3 crownSun;\n" +
             shader.vertexShader.replace("#include <color_vertex>", `
               #include <color_vertex>
+              season = leafTone;
               float radius = length(crownOffset);
               if (radius > .001) {
                 vec3 outward = crownOffset / radius;

@@ -17,6 +17,8 @@ On River Street, select **Kinnaird St** and press **Walk** to follow the north s
 
 ## On the city street network
 
+Choose **Views → Walk Mass Ave** for the [illustrated street at Prospect](MASS-AVE.md). The [photo guide](AVENUE-REFERENCES.md) explains which details the sources support.
+
 [The Foundry at 101 Rogers Street](FOUNDRY.md) opens directly on Rogers Street. Search for **The Foundry**, click the gold entrance for its history, or choose **Geometry** to see the 2018 model.
 
 ## Adding a place
