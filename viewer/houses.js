@@ -108,7 +108,7 @@ class Batch {
         c = colors[i];
       this.xyz.push(x, z, -y);
       this.cols.push(c[0], c[1], c[2]);
-      this.uv.push(...uv[i]);
+      this.uv.push(uv[i][0], uv[i][1]);
     }
     this.owners.push(row);
   }
@@ -249,18 +249,15 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study) {
         nx = -nx;
         ny = -ny;
       }
-      const plane = [
-        Math.round(Math.atan2(ny, nx) * 500),
-        Math.round((nx * p[0] + ny * p[1]) * 3),
-      ].join("/");
+      const plane = Math.round(Math.atan2(ny, nx) * 500) + "/" + Math.round((nx * p[0] + ny * p[1]) * 3);
       if (!normals.has(plane))
         normals.set(plane, { min: Infinity, max: -Infinity, hi: 0, lo: Infinity, nx, ny });
       const reg = normals.get(plane);
-      const s = pts.map((t) => t[0] * reg.ny - t[1] * reg.nx);
-      reg.min = Math.min(reg.min, ...s);
-      reg.max = Math.max(reg.max, ...s);
-      reg.hi = Math.max(reg.hi, ...pts.map((t) => t[2]));
-      reg.lo = Math.min(reg.lo, ...pts.map((t) => t[2]));
+      const s = [p[0] * reg.ny - p[1] * reg.nx, q[0] * reg.ny - q[1] * reg.nx, r[0] * reg.ny - r[1] * reg.nx];
+      reg.min = Math.min(reg.min, s[0], s[1], s[2]);
+      reg.max = Math.max(reg.max, s[0], s[1], s[2]);
+      reg.hi = Math.max(reg.hi, p[2], q[2], r[2]);
+      reg.lo = Math.min(reg.lo, p[2], q[2], r[2]);
       faces.push([pts, s, reg]);
     }
     // Find the eaves at either end of each plane. Clip the decorative
