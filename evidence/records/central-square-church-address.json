@@ -1,0 +1,11 @@
+{
+  "place": "5 Magazine St, Cambridge, MA (cambridge-2026-12-23, row 14265, building 604-5, primary lot 105-66)",
+  "period": "Checked December 2026",
+  "claim": "The city lists 5 Magazine St on lot 105-66 with building ID 604-5.",
+  "source": "https://data.cambridgema.gov/resource/vup6-kpwv.json?address_id=25926&$select=full_addr,maplot,building_id",
+  "credit": "City of Cambridge, GIS",
+  "source_date": "unknown",
+  "locator": "Master address list, address_id 25926. Compare data/addresses.csv with data/building-parcel-overlaps.csv, row 14265 (100% on 105-66).",
+  "checked": "2026-12-25",
+  "limits": "The FY2027 parcel label is 7 Magazine St. Address 255 Franklin St also shares this building ID and lot. The match does not explain the numbering or establish an entrance location."
+}

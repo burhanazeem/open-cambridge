@@ -1,0 +1,11 @@
+{
+  "place": "137 Allston St, Cambridge, MA (cambridge-2026-12-23, row 3819, building 713-33, primary lot 97-59)",
+  "period": "Checked December 2026",
+  "claim": "The city lists 137 Allston St on lot 97-59 with building ID 713-33.",
+  "source": "https://data.cambridgema.gov/resource/vup6-kpwv.json?address_id=538&$select=full_addr,maplot,building_id",
+  "credit": "City of Cambridge, GIS",
+  "source_date": "unknown",
+  "locator": "Master address list, address_id 538. Compare data/addresses.csv with data/building-parcel-overlaps.csv, row 3819 (100% on 97-59).",
+  "checked": "2026-12-25",
+  "limits": "The FY2027 parcel label is 129 Allston St. The match does not explain the numbering or establish an entrance location."
+}
