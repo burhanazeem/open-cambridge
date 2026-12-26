@@ -145,6 +145,12 @@
       "time": "Vehicle measurement and browser retrieval times are separate.",
       "scope": "The browser requests live reports while the layer is active. Only the feed values are observations."
     },
+    "bike-share": {
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": [], "files": ["viewer/bikes.js", "viewer/walk-bikes.js"],
+      "time": "Each station's report time. Counts older than one hour are hidden.",
+      "scope": "Cambridge stations, available bikes and open docks from the public GBFS feed. Requested only while shown and never archived here. Dock positions and occupancy are illustrative. A marker replaces the row where a clear placement is unavailable."
+    },
     "vehicle-display": {
       "kind": "presentation", "status": "probe", "optional": true,
       "depends": ["vehicle-positions", "bus-routes", "service-shapes", "rail-depth"],
@@ -154,6 +160,13 @@
     "storefront-display": {
       "kind": "presentation", "status": "probe", "optional": true, "depends": ["storefronts"],
       "files": ["viewer/storefronts.js", "viewer/walk-storefronts.js"]
+    },
+    "live-departures": {
+      "kind": "presentation", "status": "probe", "optional": true,
+      "depends": ["vehicle-display"],
+      "files": ["viewer/trip-data.js", "viewer/trips.js", "viewer/trips.css", "viewer/ride-camera.js"],
+      "time": "Predicted and scheduled times from MBTA V3. Positions expire after two minutes.",
+      "scope": "Stop boards and trip itineraries, schedule comparisons and a camera following the displayed vehicle. The browser only requests predictions while the board is open."
     },
     "vehicle-playback": {
       "kind": "presentation", "status": "planned", "optional": true,

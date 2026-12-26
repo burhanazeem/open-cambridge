@@ -1280,6 +1280,7 @@
       body:has(#networkPanel:not([hidden])) #underStreet{display:none}
       @media(max-height:960px),(max-width:740px){body:has(#networkPanel:not([hidden]) #networkFold[aria-expanded=true]) #map{display:none}}
       </style>
+    <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1392,6 +1393,7 @@
                 <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <div>
@@ -1402,6 +1404,7 @@
                   <button id="nearestBus" type="button" title="View the nearest bus on any Cambridge route">Nearest bus</button>
                 </div>
               </div>
+              <label title="Live bike and dock counts, updated every minute."><input id="bikes" type="checkbox"> Bike share stations</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>

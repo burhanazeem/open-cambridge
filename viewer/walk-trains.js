@@ -20,6 +20,7 @@ import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 //   as fleet illustrations, with simplified distant cars. Cars follow the service shape, which is a
 //   drawing aid rather than a surveyed track.
 import { railGeometry } from "./fleet-detail.mjs";
+import { riding } from "./ride-camera.js";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { classForLabel, measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
@@ -38,6 +39,19 @@ export const CONSISTS = {
     lead: { length: 21.64 * FT, body: "#80276C", stripe: "#FFD100", tall: 1.36 } },
 };
 const GAP = 3, RANGE = 2600, MAX = 220;
+
+// Colors belong to a slot in a particular mesh, not to a vehicle. A change
+// in distance or consist order can give that same slot to another vehicle.
+const tint = new T.Color();
+export function setDelayColor(mesh, slot, color) {
+  if (!color && !mesh.instanceColor) return false;
+  const colors = mesh.userData.delayColors ??= [], value = color || "#ffffff";
+  if (colors[slot] === value) return false;
+  colors[slot] = value;
+  mesh.setColorAt(slot, tint.set(value));
+  mesh.instanceColor.needsUpdate = true;
+  return true;
+}
 
 export function inWater(e, n, water) {
   const x = e * 10, y = n * 10;
@@ -286,6 +300,7 @@ export async function walkTrains(scene, water, terrain, environment) {
   const box = new T.BoxGeometry(1, 1, 1);
   const stems = new T.InstancedMesh(box, new T.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.6,
     depthWrite: false }), MAX);
+  stems.count = 0;
   stems.instanceMatrix.setUsage(T.DynamicDrawUsage);
   stems.frustumCulled = false;
   group.add(stems);
@@ -404,9 +419,10 @@ export async function walkTrains(scene, water, terrain, environment) {
     if (error) drawn.clear();
     else retrieved = Date.now();
   });
-  let last = performance.now();
+  let last = performance.now(), pose = null;
   // Place every reported train near (x, y). Returns how many are in range.
-  function update(x, y) {
+  function update(x, y, target, colorFor) {
+    pose = null;
     const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
     last = now;
     count = ghostCount = 0;
@@ -422,10 +438,13 @@ export async function walkTrains(scene, water, terrain, environment) {
       if (!match) continue;
       const shape = shapes[match.index];
       let shown = drawn.get(vehicle.id);
-      if (!shown || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500) shown = { index: match.index, d: match.d };
+      if (!shown || shown.tripId !== vehicle.tripId || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500)
+        shown = { tripId: vehicle.tripId, index: match.index, d: match.d };
       shown.d += Math.sign(match.d - shown.d) * Math.min(Math.abs(match.d - shown.d), 90 * dt);
       drawn.set(vehicle.id, shown);
       const cars = carsAt(shape.line, shape.cum, shown.d, spec), final = spec.cars + (spec.lead ? 1 : 0) - 1;
+      const tracking = riding(target, vehicle) && vehicle.measured <= nowMs + 30000;
+      const color = colorFor?.(vehicle);
       cars.forEach((car, i) => {
         const underground = undergroundAt(match.index, car.mid);
         if (underground == null) return;
@@ -437,6 +456,8 @@ export async function walkTrains(scene, water, terrain, environment) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
           const street = ground(...car.center);
+          setDelayColor(k.ghost, k.g, color);
+          if (tracking && !i) pose = { at: car.center, heading: car.heading, lift: street - z, depth: z };
           place(stems, ghostCount++, car.center, yawFor(car.heading), street - z / 2 + 0.5, [0.7, z, 0.7]);
           place(k.ghost, k.g++, car.center, yawFor(car.heading), street - z);
           k.ghost.userData.cars.push({ ...info, depth: z });
@@ -451,8 +472,11 @@ export async function walkTrains(scene, water, terrain, environment) {
         const pitch = road.pitch + (lift > 1 ? Math.atan2(rise, span * 2) : 0);
         if (close) fleetNumber(k.solid, k.n, info.label);
         const level = road.y + runningSurface(lift);
+        if (tracking && !i) pose = { at: center, heading: car.heading, lift: level };
+        setDelayColor(k.solid, k.n, color);
         if (hinge) k.ends.forEach((mesh, j) => {
           fleetNumber(mesh, k.n, info.label);
+          setDelayColor(mesh, k.n, color);
           place(mesh, k.n, center, yawFor(hinge.headings[j]), level, undefined, pitch);
         });
         place(k.solid, k.n++, center, yawFor(car.heading), level, undefined, pitch);
@@ -487,6 +511,7 @@ export async function walkTrains(scene, water, terrain, environment) {
 
   return {
     group, update, pick, data, fleet, depth: depthData, layTrack,
+    get pose() { return pose; },
     get retrieved() { return retrieved; },
     get error() { return error; },
     set visible(on) {
@@ -496,6 +521,10 @@ export async function walkTrains(scene, water, terrain, environment) {
       else {
         feed.stop();
         vehicles = [];
+        // Drop every rendered slot so reopening cannot briefly show or pick
+        // the previous trip before the first poll of the new session.
+        update(0, 0);
+        retrieved = 0;
         error = null;
         drawn.clear();
       }

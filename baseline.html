@@ -200,6 +200,11 @@
       #busKey #busDetail { color: var(--ink); font-weight: 550; }
       #busVariants { margin: 6px 0; padding-left: 16px; }
       #busKey #busPick:empty { display: none; }
+      #bikesKey { width: 100%; margin: 10px 0 2px; background: #e9f0f5; border-radius: 10px; padding: 11px 12px; }
+      #bikesKey p, #bikesKey a { font-size: 12px; }
+      #bikesKey strong { font: 21px/1.1 Georgia, serif; }
+      #bikesKey #bikesDetail { color: var(--ink); font-weight: 550; }
+      #bikesKey #bikesPick:empty { display: none; }
       #squareKey { width: 100%; margin: 10px 0 2px; background: #f7edd0; border-radius: 10px; padding: 11px 12px; }
       #squareKey p, #squareKey a, #squareKey button { font-size: 12px; }
       #squareKey button { padding: 5px 9px; }
@@ -704,6 +709,7 @@ dialog{background:#fcf4e5}
 #shopCard .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 @media(max-width:730px){#shopCard{top:auto;left:8px;right:8px;bottom:28px;width:auto;max-height:68%;min-height:0}}
 </style>
+    <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
   </head>
   <body>
     <header>
@@ -759,6 +765,7 @@ dialog{background:#fcf4e5}
           </div>
         </section>
         <section id="layers">
+          <button type="button" id="departures" aria-controls="tripPanel" disabled>Live departures <span>Ride along →</span></button>
           <label><input type="checkbox" id="lots" checked />FY2027 parcels</label>
           <label><input type="checkbox" id="age" />3D model dates</label>
           <label><input type="checkbox" id="air" checked />City imagery</label>
@@ -866,6 +873,16 @@ dialog{background:#fcf4e5}
             <p id="busPick" aria-live="polite"></p>
             <a href="data/bus-routes.json" target="_blank" rel="noopener">Routes, variants and stops ↗</a> ·
             <a href="layers/README.md#buses-on-the-map" target="_blank" rel="noopener">How this works ↗</a>
+          </div>
+          <label><input type="checkbox" id="bikes" />Bike share</label>
+          <p id="bikesError" role="alert" hidden>Bike share layer unavailable. Select it again to retry.</p>
+          <div id="bikesKey" hidden>
+            <strong>Bike share</strong>
+            <p>Cambridge stations update every minute. A fuller blue ring means more bikes. Zoom in for counts or select a station for available bikes and docks.</p>
+            <p id="bikesDetail" aria-live="polite">Loading…</p>
+            <p id="bikesPick" aria-live="polite"></p>
+            <a href="https://bluebikes.com/system-data" target="_blank" rel="noopener">Data from Bluebikes ↗</a> ·
+            <a href="layers/README.md#bike-share-stations" target="_blank" rel="noopener">How this works ↗</a>
           </div>
           <label><input type="checkbox" id="shops" />Local places</label>
           <p id="shopError" role="alert" hidden>Local places unavailable. Select it again to retry.</p>
@@ -987,13 +1004,16 @@ dialog{background:#fcf4e5}
           "minisearch": "./viewer/minisearch.js",
           "./viewer/addresses.mjs": "./viewer/addresses.mjs?v=20261225-search",
           "./viewer/car-free.js": "./viewer/car-free.js?v=20261226-square",
-          "./viewer/bus.js": "./viewer/bus.js?v=20261225-live",
-          "./viewer/rail.js": "./viewer/rail.js?v=20261225-live",
+          "./viewer/bus.js": "./viewer/bus.js?v=20261226-transit",
+          "./viewer/rail.js": "./viewer/rail.js?v=20261226-transit",
+          "./viewer/bikes.js": "./viewer/bikes.js?v=20261226-transit",
+          "./viewer/trip-data.js": "./viewer/trip-data.js?v=20261226-transit",
+          "./viewer/trips.js": "./viewer/trips.js?v=20261226-transit",
           "./viewer/storefronts.js": "./viewer/storefronts.js?v=20261225-live"
         }
       }
     </script>
-    <script src="viewer/baseline.js?v=20261226-square-lots" defer></script>
+    <script type="module" src="viewer/baseline.js?v=20261226-transit"></script>
     <script defer src="audio/music.js"></script>
   </body>
 </html>

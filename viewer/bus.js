@@ -1,13 +1,23 @@
 // MBTA bus routes on the parcel map: each route's paths and stops from data/bus-routes.json,
 // and live buses where the MBTA reports them. No timetable. Live positions are requested from the
 // browser only while the layer is on, every 15 seconds, without a key (see viewer/rail.js).
-import { fetchLive, vehiclesUrl, distanceToLines, mapFeed, staleReport, reportTime, liveCount } from "./rail.js";
+import { fetchLive, vehiclesUrl, distanceToLines, mapFeed, staleReport, reportTime, liveCount, vehicleStatus } from "./rail.js";
 
 const LIVE_NEAR_FT = 400;
 const BUS_FT = [40, 8.5];   // length and width, as in the street view (walk-buses.js BUS)
 
-// The variant a live bus is most likely running: same route and direction, nearest path.
+// Several branches can share a street. Prefer the trip's exact pattern when it
+// agrees with this snapshot's route and the vehicle's reported direction.
+export function reportedPattern(route, vehicle) {
+  if (!vehicle.patternId || (vehicle.route && route?.id !== vehicle.route)) return null;
+  return route?.patterns.find(p => p.id === vehicle.patternId &&
+    (vehicle.direction == null || p.direction === vehicle.direction));
+}
+
 export function variantFor(route, vehicle) {
+  const reported = reportedPattern(route, vehicle);
+  if (reported) return reported;
+  if (!vehicle.at) return null;
   let best = null;
   for (const p of route.patterns) {
     if (vehicle.direction != null && p.direction !== vehicle.direction) continue;
@@ -41,6 +51,11 @@ function nearestOn(patterns, vehicle, own) {
   return best;
 }
 export function placeOnRoute(route, vehicle, allPatterns = []) {
+  const reported = reportedPattern(route, vehicle);
+  if (reported) {
+    const match = nearestOn([reported], vehicle, true);
+    if (match && match.gap <= ON_PATH_FT) return { at: match.at, heading: match.heading, onPath: true };
+  }
   const own = nearestOn(route?.patterns || [], vehicle, true);
   if (own && own.gap <= ON_PATH_FT) return { at: own.at, heading: own.heading, onPath: true };
   const any = nearestOn(allPatterns, vehicle, false);
@@ -54,11 +69,11 @@ export function placeOnRoute(route, vehicle, allPatterns = []) {
 
 // The card for a live bus, shared by the map and the street view.
 export function busCard(route, v) {
-  const p = route && variantFor(route, v);
-  const lines = [[v.label && "Bus " + v.label, v.status && v.status.toLowerCase().replaceAll("_", " "),
-    reportTime(v)].filter(Boolean).join(" · ")];
-  if (p?.toward) lines.push("Toward " + p.toward);
-  return { title: "Route " + (route?.name || v.route) + (route ? ": " + route.long_name : ""), lines,
+  const p = !v.headsign && route && variantFor(route, v);
+  const lines = [[v.label && "Bus " + v.label, vehicleStatus(v.status, v.stopId), reportTime(v)].filter(Boolean).join(" · ")];
+  if (v.headsign) lines.push("Toward " + v.headsign);
+  else if (p?.toward) lines.push("Toward " + p.toward + (p.id && p.id === v.patternId ? " (route pattern)" : " (estimated)"));
+  return { title: "Route " + (route?.name || v.route) + (route ? ": " + route.long_name : ""), lines, vehicle: v,
     sources: ["https://www.mbta.com/developers/v3-api", "https://www.mbta.com/schedules/" + encodeURIComponent(v.route)] };
 }
 
@@ -140,7 +155,7 @@ export async function busLayer() {
       if (pick && v.route !== pick) continue;
       const place = placeOnRoute(routes.get(v.route), v, allPatterns);
       const [a, b] = screen(place.at), stale = staleReport(v), name = routes.get(v.route)?.name || v.route;
-      const turn = place.heading ?? 0;
+      const turn = place.heading ?? 0, color = stale ? "#fffefa" : state.vehicleColor?.(v) || "#ffc72c";
       ctx.save();
       ctx.translate(a, b);
       ctx.rotate(turn);   // bearing clockwise from north; the canvas turns clockwise with y down
@@ -149,7 +164,7 @@ export async function busLayer() {
       ctx.lineWidth = 4;
       ctx.strokeStyle = "#fffefa";
       ctx.stroke();
-      ctx.fillStyle = stale ? "#fffefa" : "#ffc72c";
+      ctx.fillStyle = color;
       ctx.fill();
       ctx.lineWidth = stale ? 2 : 1.6;
       ctx.strokeStyle = stale ? "#a07800" : "#7a5a00";
@@ -164,7 +179,7 @@ export async function busLayer() {
         // Too small to label: hover for the card.
       } else if (inside) {
         ctx.lineWidth = 3;
-        ctx.strokeStyle = stale ? "#fffefa" : "#ffc72c";
+        ctx.strokeStyle = color === "#ffc72c" ? color : "#fffefa";
         ctx.strokeText(name, a, b + 1);
         ctx.fillStyle = stale ? "#7a5a00" : "#2b2100";
         ctx.fillText(name, a, b + 1);
@@ -190,9 +205,9 @@ export async function busLayer() {
     if (!found) return null;
     if (found.stop) {
       const s = found.stop;
-      const card = { title: s.name, lines: ["Stop " + s.id, "Routes " + s.routes.map(id => routes.get(id)?.name || id).join(", ")],
+      const card = { title: s.name, stopId: s.id, lines: ["Stop " + s.id, "Routes " + s.routes.map(id => routes.get(id)?.name || id).join(", ")],
         sources: ["https://www.mbta.com/stops/" + encodeURIComponent(s.id)] };
-      return { card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
+      return { card, stopId: s.id, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
     }
     return vehicleHit(found.bus.id);
   }
@@ -201,7 +216,7 @@ export async function busLayer() {
     const v = state.live.find(v => v.id === id && (!state.route || v.route === state.route));
     if (!v) return null;
     const card = busCard(routes.get(v.route), v);
-    return { vehicleId: v.id, card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
+    return { vehicleId: v.id, vehicle: v, card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
   }
 
   return {

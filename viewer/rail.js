@@ -36,22 +36,38 @@ export function along(line, cum, d) {
 export const openIn = (periods, year) => periods.some(([a, b]) => year >= a && (b == null || year < b));
 export const nameIn = (names, year) => (names.filter(([y]) => y <= year).at(-1) || names[0])[1];
 
-// MBTA V3 vehicles response to plain records. Raw positions are kept as reported.
+// Join by the vehicle's trip relationship, never by route alone. A trip may be
+// absent or inconsistent during a change of service. Keep the position either way.
+function relatedId(record, key) {
+  const id = record?.relationships?.[key]?.data?.id;
+  return typeof id === "string" && id ? id : null;
+}
+
 export function parseVehicles(json, retrieved) {
+  const trips = new Map((json.included || []).filter(t => t.type === "trip" && t.id).map(t => [t.id, t]));
   return (json.data || []).map(v => {
     const a = v.attributes || {};
+    const route = relatedId(v, "route"), tripId = relatedId(v, "trip");
+    const trip = trips.get(tripId), tripRoute = relatedId(trip, "route"), direction = trip?.attributes?.direction_id;
+    const conflict = (tripRoute && route && tripRoute !== route) ||
+      (direction != null && a.direction_id != null && direction !== a.direction_id);
+    const headsign = trip?.attributes?.headsign, stopId = relatedId(v, "stop");
     return {
-      id: v.id, route: v.relationships?.route?.data?.id, label: a.label, direction: a.direction_id,
-      lon: a.longitude, lat: a.latitude, bearing: a.bearing, status: a.current_status,
-      stop: v.relationships?.stop?.data?.id,
+      id: v.id, route, label: a.label, direction: a.direction_id,
+      tripId: conflict ? null : tripId, stopId, stop: stopId,
       carriages: Array.isArray(a.carriages) ? a.carriages.map(c => c?.label ?? null) : [],
+      patternId: conflict ? null : relatedId(trip, "route_pattern"),
+      headsign: !conflict && typeof headsign === "string" ? headsign.trim() : "",
+      lon: a.longitude, lat: a.latitude, bearing: a.bearing, status: a.current_status,
       measured: a.updated_at ? Date.parse(a.updated_at) : null, retrieved,
     };
   }).filter(v => Number.isFinite(v.lon) && Number.isFinite(v.lat));
 }
 
-export const LIVE_URL = "https://api-v3.mbta.com/vehicles?filter[route]=Red,Green-D,Green-E,CR-Fitchburg,CR-Lowell" +
-  "&fields[vehicle]=label,latitude,longitude,bearing,current_status,direction_id,updated_at,carriages";
+export const vehiclesUrl = (routes, cars = false) => "https://api-v3.mbta.com/vehicles?filter[route]=" + routes.join(",") +
+  "&fields[vehicle]=label,latitude,longitude,bearing,current_status,direction_id,updated_at" + (cars ? ",carriages" : "") +
+  "&include=trip&fields[trip]=headsign,direction_id,route,route_pattern";
+export const LIVE_URL = vehiclesUrl(["Red", "Green-D", "Green-E", "CR-Fitchburg", "CR-Lowell"], true);
 export const LIVE_STALE_MS = 120000;
 export const LIVE_NEAR_FT = 600;
 export const LIVE_EVERY_MS = 15000;
@@ -63,13 +79,11 @@ export async function fetchLive(signal, url = LIVE_URL) {
   if (!r.ok) throw Error("MBTA returned " + r.status);
   return parseVehicles(await r.json(), retrieved).map(v => ({ ...v, at: local(v.lon, v.lat) }));
 }
-// The same request for any list of routes (buses use it).
-export const vehiclesUrl = routes => "https://api-v3.mbta.com/vehicles?filter[route]=" + routes.join(",") +
-  "&fields[vehicle]=label,latitude,longitude,bearing,current_status,direction_id,updated_at";
 
 // One polling session per viewer. Invalidate previous responses even if a request
 // completes after the user switches layers or reopens Live.
-export function liveSession(receive, request = fetchLive) {
+// Accept either a fixed poll interval or a wait(error) callback for adaptive feeds.
+export function liveSession(receive, request = fetchLive, wait = LIVE_EVERY_MS) {
   let current, timer;
   function stop() {
     clearTimeout(timer);
@@ -88,7 +102,7 @@ export function liveSession(receive, request = fetchLive) {
       clearTimeout(timeout);
     }
     if (controller !== current) return;
-    timer = setTimeout(poll, LIVE_EVERY_MS);
+    timer = setTimeout(poll, typeof wait === "function" ? wait(error) : wait);
     receive(vehicles, error);
   }
   return { stop, start() { stop(); return poll(); } };
@@ -116,6 +130,15 @@ export function mapFeed(state, receive, request) {
     refresh();
   }, request);
   return { start: feed.start, stop() { clearTimeout(expiry); feed.stop(); } };
+}
+
+// The trip destination on the next line may differ from the current stop.
+export function vehicleStatus(status, stopId) {
+  if (status === "STOPPED_AT") return stopId ? "stopped at #" + stopId : "stopped at the stop";
+  const next = stopId ? "stop " + stopId : "next stop";
+  if (status === "INCOMING_AT") return "approaching " + next;
+  if (status === "IN_TRANSIT_TO") return "in transit to " + next;
+  return typeof status === "string" ? status.toLowerCase().replaceAll("_", " ") : "";
 }
 
 // Distance in feet from a point to the nearest of several lines.
@@ -183,8 +206,9 @@ export function liveCount(vehicles, singular, plural) {
 export function trainCard({ fleet, vehicle, routeName, where = "", car = null }) {
   const v = car ? { ...vehicle, label: car.label || (car.car === 0 ? vehicle.label : null) } : vehicle;
   const lines = [], sources = ["https://www.mbta.com/developers/v3-api"];
-  lines.push([v.label && "Car " + v.label, v.status && v.status.toLowerCase().replaceAll("_", " "), reportTime(v)]
+  lines.push([v.label && "Car " + v.label, vehicleStatus(v.status, v.stopId), reportTime(v)]
     .filter(Boolean).join(" · "));
+  if (v.headsign) lines.push("Toward " + v.headsign);
   const match = classForLabel(fleet, v.route, v.label);
   if (match) {
     lines.push([match.name, match.builder && "built by " + match.builder, match.builtYears && "built " + match.builtYears,
@@ -195,7 +219,7 @@ export function trainCard({ fleet, vehicle, routeName, where = "", car = null })
   }
   if (car) lines.push("Car " + (car.car + 1) + " of " + car.of + (car.lead ? ", the locomotive" : ""));
   if (where) lines.push(where.trim());
-  return { title: routeName, lines, sources: [...new Set(sources.filter(u => /^https?:\/\//.test(u)))] };
+  return { title: routeName, lines, vehicle, sources: [...new Set(sources.filter(u => /^https?:\/\//.test(u)))] };
 }
 
 export async function railLayer() {
@@ -302,12 +326,17 @@ export async function railLayer() {
         stroke(colorOf(s.route) + "aa", 2.2);
       }
       for (const st of service.stations) {
-        dot(screen(st.point), r * 0.75, "#fffefa", "#173a3c");
+        const [a, b] = screen(st.point);
+        dot([a, b], r * 0.75, "#fffefa", "#173a3c");
         label(st.point, st.name);
+        // Keep the station name selectable when a train covers the marker.
+        targets.push({ station: st, a, b, radius: Math.max(10, r + 2),
+          labelWidth: z >= 0.09 ? ctx.measureText(st.name).width + 9 : 0 });
       }
       for (const v of state.live) {
         const p = screen(v.at), stale = staleReport(v);
-        dot(p, r, colorOf(v.route), "#fffefa", stale);
+        const color = stale ? colorOf(v.route) : state.vehicleColor?.(v) || colorOf(v.route);
+        dot(p, r, color, "#fffefa", stale);
         targets.push({ vehicle: v, a: p[0], b: p[1], radius: Math.max(11, r + 3) });
       }
     }
@@ -315,11 +344,19 @@ export async function railLayer() {
   }
 
   function hit(a, b) {
-    const found = targets.find(t => Math.hypot(t.a - a, t.b - b) <= t.radius);
+    // Pick the topmost marker when a train is over its station.
+    const found = targets.findLast(t => Math.hypot(t.a - a, t.b - b) <= t.radius) ||
+      targets.find(t => t.labelWidth && a >= t.a && a <= t.a + t.labelWidth && Math.abs(t.b - b) <= 8);
     if (!found) return null;
     if (found.rec) {
       const rec = found.rec, span = rec.periods.map(([o, c]) => o + "–" + (c ?? "today")).join(", ");
       return { text: nameIn(rec.names, state.year) + " · " + span, sources: rec.sources };
+    }
+    if (found.station) {
+      const s = found.station;
+      const lines = [s.routes.map(id => routes.find(r => r.id === id)?.name || id).join(", ")];
+      const card = { title: s.name, lines, stopId: s.id, sources: ["https://www.mbta.com/stops/" + encodeURIComponent(s.id)] };
+      return { card, stopId: s.id, text: card.title + ". " + lines[0], sources: card.sources };
     }
     return vehicleHit(found.vehicle.id);
   }
@@ -329,7 +366,7 @@ export async function railLayer() {
     if (!v) return null;
     const card = trainCard({ fleet, vehicle: v, routeName: routes.find(r => r.id === v.route)?.name || v.route, where: whereAt(v) });
     if (depth && card.lines.some(l => l.startsWith("Underground") || l.startsWith("Elevated"))) card.sources.push(depth.sources.massgis.url);
-    return { vehicleId: v.id, card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
+    return { vehicleId: v.id, vehicle: v, card, text: card.title + ". " + card.lines.join(" "), sources: card.sources };
   }
 
   return { state, setMode, details, draw, hit, vehicleHit, service, history, fleet,
