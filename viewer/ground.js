@@ -317,7 +317,7 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
-    solid = new Batch(mats.streetSolid || mats.solid),
+    solid = new Batch(mats.streetSolid ?? (avenue || circuit ? mats.solid : mats.curb ?? mats.solid)),
     hardware = new Batch(mats.solid);
   const paved = (avenue || river || circuit) && !!mats.pave.mat.isMeshStandardMaterial;
   if (paved) {

@@ -16,6 +16,8 @@ const W = 384,
   H = 512;
 let factory = null;
 const cache = new Map();
+// Clear glass drawn into the current tile, as [x, y, w, h]. See maskGlass.
+let openings = [];
 
 /** Optional: supply (w,h) => canvas, e.g. for workers or tests. Clears the cache. */
 export function setCanvasFactory(fn) {
@@ -34,11 +36,24 @@ export function facadeCanvas(kind, variant = 0, blank = false) {
   const ctx = c.getContext("2d");
   const wallRng = rng(hash("wall:" + kind + v));
   const winRng = rng(hash("win:" + kind + v));
+  openings = [];
   KINDS[kind](ctx, wallRng, winRng, v, !!blank);
+  if (openings.length) maskGlass(ctx);
   cache.set(key, c);
   return c;
 }
 
+// Store the glass at half alpha. Opaque materials ignore it, while architecture.js reads it as
+// the place to show the room behind the painted window. Frames and muntins stay at full alpha.
+function maskGlass(ctx) {
+  for (const [x, y, w, h] of openings) {
+    const x0 = Math.ceil(x), y0 = Math.ceil(y), x1 = Math.floor(x + w), y1 = Math.floor(y + h);
+    if (x1 <= x0 || y1 <= y0) continue;
+    const img = ctx.getImageData(x0, y0, x1 - x0, y1 - y0);
+    for (let i = 3; i < img.data.length; i += 4) img.data[i] = 128;
+    ctx.putImageData(img, x0, y0);
+  }
+}
 function makeCanvas() {
   if (factory) return factory(W, H);
   if (typeof document !== "undefined") {
@@ -358,6 +373,7 @@ function sashWindow(ctx, r, x, y, w, h, o) {
         panes.push([gx + c * (pw + mb), gy + k * (ph + mb), pw, ph]);
       }
   });
+  openings.push(...panes);
   panes.forEach((p) => paneShade(ctx, p[0], p[1], p[2], p[3], 0.9));
   sashes.forEach(([sy, sh], si) => {
     const sc = si ? mul(fc, 1.02) : fc;
@@ -818,6 +834,7 @@ function stuccoWindow(ctx, r, v) {
       gw = w - 36,
       gh = h - 18;
     glass(ctx, r, gx, gy, gw, gh, { sky: [176, 196, 212], mirror: 0.45 });
+    openings.push([gx + 6, gy + 6, gw - 12, 50], [gx + 6, gy + 62, gw / 2 - 9, gh - 68], [gx + gw / 2 + 3, gy + 62, gw / 2 - 9, gh - 68]);
     paneShade(ctx, gx, gy, gw, gh, 1.2);
     bar(ctx, gx, gy, gw, 6, P.frame);
     bar(ctx, gx, gy + gh - 6, gw, 6, P.frame);
@@ -1138,12 +1155,23 @@ function metalWindow(ctx, r, v) {
     for (let c = 0; c < cols; c++)
       for (let k = 0; k < rows; k++)
         paneShade(ctx, x + (c * w) / cols, y + (k * h) / rows, w / cols, h / rows, 0.8);
+    for (let c = 0; c < cols; c++)
+      for (let k = 0; k < rows; k++) {
+        if (k === 2 && (c === 1 || c === 2)) continue; // the hopper vent keeps its painted glass
+        const l = x + (c ? (c * w) / cols + 2 : 8), r1 = x + (c < cols - 1 ? ((c + 1) * w) / cols - 2 : w - 8);
+        const t = y + (k ? (k * h) / rows + 2 : 8), b1 = y + (k < rows - 1 ? ((k + 1) * h) / rows - 2 : h - 8);
+        const vt = (c === 1 || c === 2) && k === 3 ? 2 : 0, vb = (c === 1 || c === 2) && k === 1 ? 2 : 0;
+        openings.push([l, t + vt, r1 - l, b1 - t - vt - vb]);
+      }
     for (let c = 1; c < cols; c++) bar(ctx, x + (c * w) / cols - mb / 2, y, mb, h, fc);
     for (let k = 1; k < rows; k++) bar(ctx, x, y + (k * h) / rows - mb / 2, w, mb, fc);
     bar(ctx, x + w / 4 - 3, y + (2 * h) / 5 - 3, w / 2 + 6, h / 5 + 6, mul(fc, 1.1));
     rect(ctx, x + w / 4 + 3, y + (2 * h) / 5 + 3, w / 2 - 6, 4, "rgba(0,0,0,0.3)");
   } else {
     paneShade(ctx, x, y, w, h, 1.1);
+    for (const l of [x + 8, x + w / 2 + 4])
+      for (const [t, b1] of v !== 0 ? [[y + 8, y + 62], [y + 70, y + h - 8]] : [[y + 8, y + h - 8]])
+        openings.push([l, t, w / 2 - 12, b1 - t]);
     bar(ctx, x + w / 2 - 4, y, 8, h, fc);
     if (v !== 0) bar(ctx, x, y + 62, w, 8, fc);
   }
@@ -1335,6 +1363,7 @@ function glassWall(ctx, r, wr, v, blank) {
       [1, rgb(mul(P.mull, 0.68))],
     ]),
   );
+  if (!blank) openings.push([mw / 2, mw, 192 - mw, span0 - mw * 1.5], [192 + mw / 2, mw, 192 - mw, span0 - mw * 1.5]);
   mull(192 - mw / 2);
   mull(-mw / 2);
   mull(W - mw / 2);

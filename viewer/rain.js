@@ -214,6 +214,8 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
   }
   for (const mesh of buildings.children) {
     if (mesh.name !== "Glazing" && !mesh.userData.pilotGlass) continue;
+    // Panes with rooms behind them already light their own lamps.
+    if (mesh.material.userData.reflective) continue;
     if (!mesh.geometry.attributes.paneLevel) addPaneLevels(mesh);
     replace(mesh, windowMaterial);
   }

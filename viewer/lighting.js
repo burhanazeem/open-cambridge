@@ -3,6 +3,7 @@
 import { riverDaylight } from "./river-daylight.mjs";
 import { liveSkyGLSL, streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
+import { setMood } from "./architecture.js";
 
 const looks = {
   springAfterRain: {
@@ -291,6 +292,7 @@ export function createLighting(sun, fill, dome, fog, background) {
         sun.intensity *= 1 - .86 * night;
         fill.intensity = T.MathUtils.lerp(fill.intensity, 1.05, night);
       }
+      setMood(preset, u, compact, night);
       selectDome();
       return sun.castShadow;
     },
@@ -306,6 +308,8 @@ export function createLighting(sun, fill, dome, fog, background) {
         if (autumn) autumn.value = look === looks.autumn;
         if (u.nightFactor.value) mesh.material.color.lerp(midnight.setHex(0x414576), u.nightFactor.value);
         mesh.material.userData?.crownSun?.fromArray(look.offset).normalize();
+        const dim = mesh.material.userData?.crownDim;
+        if (dim) dim.value = Math.max(u.nightFactor.value, 0.6 * u.dusk.value);
       }
     },
     aim(x, y) {

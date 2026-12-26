@@ -52,7 +52,8 @@ import {
 import { drawGround } from "./ground.js";
 import { buildingSite, createTerrain, drapeGeometry, drapeGround, drapeDetails, drapeSquareDetails, drapeProps, drapeTrees, seatBuildings } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { houses, ensureTiles, hasModel, shellInputs } from "./houses.js";
+import { houses, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
+import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { generateTrees, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
@@ -142,7 +143,8 @@ let bike = createBikeState(),
   bikeMouseYaw = 0,
   lastMph = -1,
   bellTimer;
-let anchor = [Infinity, Infinity],
+let sharpness = 4,
+  anchor = [Infinity, Infinity],
   stamp = 0,
   building = false,
   dirty = true,
@@ -412,6 +414,10 @@ function setup() {
   sun.shadow.normalBias = 0.08;
   sun.shadow.bias = -0.00046;
   mats = materials();
+  // Oblique views down a street are the common case here. Eight samples keep slabs and siding crisp.
+  sharpness = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  setFacadeSharpness(sharpness);
+  for (const { mat } of Object.values(mats)) if (mat.map) mat.map.anisotropy = sharpness;
   for (const v of Object.values(mats)) v.mat.userData.shared = true;
   function size() {
     renderer.setSize(innerWidth, innerHeight, false);
@@ -443,6 +449,17 @@ let shadowCenter = [Infinity, Infinity];
 function blockCenter(s) {
   return state.roof && focusB ? focusB : [s.x, s.y];
 }
+// Trees and trim hide the glass, glass hides the walls and buildings hide the ground. Drawing in
+// that order skips shading for anything already covered. The picture is the same.
+function nearestFirst(ground, buildings) {
+  for (const mesh of buildings.children) {
+    if (mesh.renderOrder) continue;
+    if (mesh.name === "Glazing" || mesh.userData.pilotGlass) mesh.renderOrder = 1;
+    else if (mesh.geometry?.attributes.wallInfo) mesh.renderOrder = 2;
+  }
+  for (const mesh of ground.children)
+    if (mesh.isMesh && !mesh.renderOrder && !mesh.material.transparent) mesh.renderOrder = 3;
+}
 const requestTrees = geometryJobs(
   () => new Worker("walk/tree-worker.js?v=@@WORKER@@"),
   (output) => output.wood && output.leaves,
@@ -453,6 +470,7 @@ const requestBuildings = geometryJobs(
     shells.rows instanceof Map && shells.rows.size === input.houses.length &&
     shells.vertices instanceof Float32Array && shells.surfaces instanceof Uint8Array &&
     shells.vertices.length === shells.surfaces.length * TRIANGLE_FLOATS &&
+    shells.eaves instanceof Float32Array && shells.eaves.length === shells.surfaces.length &&
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
@@ -511,7 +529,7 @@ async function buildBlock(seq, x, y, force) {
   const keep = (b) => cleared < 0 || b[5][0]?.[0] !== cleared;
   const group = B.filter((b) => near(b.box, x, y, 760) && keep(b));
   const detail = !state.plain && state.textured;
-  if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024);
+  if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
   const along = !state.plain && state.avenue && onAvenue(streets, x, y);
   const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront : surfaces.mats;
   if (bank) riverStreets ??= localStreets(streets);
@@ -554,7 +572,7 @@ async function buildBlock(seq, x, y, force) {
   const surfaceCount = g.children.length;
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, mats, (...run) => (foundry && oldFence(...run)) || oldPlaza(...run));
+  if (!state.plain) streetscape(g, streets, x, y, nextMats, (...run) => (foundry && oldFence(...run)) || oldPlaza(...run));
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -573,7 +591,7 @@ async function buildBlock(seq, x, y, force) {
     dispose(h);
     return;
   }
-  const pilot = mountPilot(h, prepared?.pilot ?? buildPilot(sites), finishGlass);
+  const pilot = mountPilot(h, prepared?.pilot ?? buildPilot(sites), finishGlass, sharpness);
   const ordinary = addLandmarks(h, group, state.plain);
   // Reserve named Avenue facades before houses() draws them. The Avenue's
   // affected map is populated during that draw, too late to decide ownership.
@@ -641,6 +659,8 @@ async function buildBlock(seq, x, y, force) {
     lighting.tintTrees(t);
     if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
+  art.on.value = detail ? 1 : 0;
+  if (detail) nearestFirst(g, h);
   evening?.dispose();
   evening = null;
   avenue?.field.texture.dispose();
