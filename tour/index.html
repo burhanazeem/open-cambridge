@@ -56,10 +56,12 @@ details p{margin:7px 0}
 .capture #stage{border-radius:0}
 .capture canvas{width:100vw;height:100vh}
 .capture :is(header,h1,fieldset,footer,details,#notice){display:none}
+oc-music:not(:defined){display:none}
 </style>
 <main>
 <header>
 <a href="../walk.html">← Walk Cambridge</a>
+<oc-music mix="walk" style="margin-left:auto"></oc-music>
 <select id="clips" aria-label="Choose a clip"><option value="" disabled selected>Choose a clip</option></select>
 </header>
 <h1 id="title">Central Square today</h1>
@@ -102,4 +104,11 @@ details p{margin:7px 0}
 </main>
 <script>if(new URLSearchParams(location.search).has('capture'))document.body.className='capture'</script>
 <script src="./player.js"></script>
+<script>
+if (location.protocol.startsWith("http")) {
+  const music = document.createElement("script");
+  music.src = "../audio/music.js";
+  document.head.append(music);
+}
+</script>
 </html>

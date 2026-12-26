@@ -7,7 +7,7 @@
 #slide{position:absolute;left:calc(18% - 22px);top:calc(var(--handle-y) - 23px);margin:0;width:calc(64% + 44px);height:46px;opacity:0;pointer-events:none;touch-action:none;-webkit-appearance:none;appearance:none;background:none}#slide::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:46px;pointer-events:auto;cursor:ew-resize}#slide::-moz-range-thumb{width:44px;height:46px;border:0;pointer-events:auto;cursor:ew-resize}
 #divide:focus-within label{outline:3px solid gold}
 .clean #divide label,.clean #slide{display:none}
-@media(max-width:365px){#home{min-width:44px;padding:0 8px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:420px){#home{min-width:44px;padding:0 8px}#home span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
 @font-face{font-family:Instrument;src:url(../../home/fonts/InstrumentSans-Medium.ttf);font-weight:500;font-display:swap}
 @font-face{font-family:Instrument;src:url(../../home/fonts/InstrumentSansCaption-SemiBold.ttf);font-weight:600 900;font-display:swap}
@@ -38,7 +38,8 @@ canvas:focus-visible{outline:3px solid ivory;outline-offset:-4px}
 #status:empty{padding:0}
 </style>
 <canvas aria-describedby="keys" aria-label="Central Square, drag to look around" tabindex=0></canvas><p hidden id=keys>Focus the view to use arrow keys to look around, WASD to walk, T to change era and R to reset. Tab moves to the controls.</p><div role=status aria-live=polite id=status></div><div id=divide hidden><label for=slide>1916 ↔ Now</label><input id=slide type=range min=18 max=82 value=50 aria-label="Portion showing 1916" aria-valuemin=18 aria-valuemax=82 aria-valuenow=50 aria-valuetext="50% 1916, 50% now"></div>
-<header><section><a id=home href="../../"><img src="../../home/block.svg" alt="" width=28 height=28><span>Open Cambridge</span></a><div><h1>Central Square</h1><p>3D illustration</p></div></section><nav><div id=era role=group aria-label="View"><button id=then>1916</button><button id=now>Now</button><button id=split aria-pressed=false>Split</button></div><a id="photo" href="https://historycambridge.org/Central-Square/Central%20Square%208.html" target=_blank rel=noopener aria-label="Real photo: postcard, about 1910, looking north from River Street. Bearings are approximate. Opens History Cambridge in a new tab.">Real photo ↗</a><button id=share>Share</button></nav></header>
+<header><section><a id=home href="../../"><img src="../../home/block.svg" alt="" width=28 height=28><span>Open Cambridge</span></a><div><h1>Central Square</h1><p>3D illustration</p></div><oc-music mix="history"></oc-music></section><nav><div id=era role=group aria-label="View"><button id=then>1916</button><button id=now>Now</button><button id=split aria-pressed=false>Split</button></div><a id="photo" href="https://historycambridge.org/Central-Square/Central%20Square%208.html" target=_blank rel=noopener aria-label="Real photo: postcard, about 1910, looking north from River Street. Bearings are approximate. Opens History Cambridge in a new tab.">Real photo ↗</a><button id=share>Share</button></nav></header>
 <footer>
 <nav><div id=walk role=group aria-label="Walk"><button id=left aria-label="Walk left">←</button><span aria-hidden=true>Walk</span><button id=right aria-label="Walk right">→</button></div><button id=tower>Church</button><button id=turn>360°</button><button id=reset>Reset</button><button id=clean aria-pressed=false>Hide</button></nav></footer>
-<script defer src="view.js"></script></html>
+<script defer src="view.js"></script>
+<script defer src="../../audio/music.js"></script></html>

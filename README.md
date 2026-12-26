@@ -4,6 +4,8 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 [**Take the 3D tour**](https://burhanazeem.github.io/open-cambridge/tour/) · [**Walk the city**](https://burhanazeem.github.io/open-cambridge/walk.html) · [**Compare Central Square in 1916 and today**](https://burhanazeem.github.io/open-cambridge/journey/central/?split=50) · [**Explore the map**](https://burhanazeem.github.io/open-cambridge/baseline.html)
 
+The [Cambridge soundtrack](audio/README.md) changes with the ride, weather and era. Use the music note to choose a track, change volume or mute.
+
 Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, shops and stations.
 
 [Walk Mass Ave](walk/MASS-AVE.md) from the Arlington line through Porter, Harvard, Central and MIT to the Harvard Bridge. Other starting points include the [Stata Center](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) and the [Harvard Square kiosk](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard). [Choose a turn or add another place](walk/PLACES.md).

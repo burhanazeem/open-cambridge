@@ -141,6 +141,7 @@ function status(text) {
 function show(which) {
   mode = which;
   document.body.dataset.mode = mode;
+  $("music").toggleAttribute("paused", mode === "paused");
   const driving = mode === "running" || mode === "count";
   for (const id of ["back", "notes", "menu", "help"]) $(id).hidden = driving;
   for (const id of ["game", "pause", "camera", "pad"]) $(id).hidden = !driving;
@@ -179,6 +180,7 @@ function show(which) {
 let prev = 0;
 async function start(restart = false) {
   if (!world || starting) return;
+  $("music").begin?.();
   if (!restart && mode === "paused") {
     prev = performance.now();
     show(count > 0 ? "count" : "running");
@@ -222,7 +224,7 @@ $("sound").onclick = () => {
     motor ??= engine();
     sound = !sound;
     motor(false);
-    $("sound").textContent = sound ? "Sound on" : "Sound off";
+    $("sound").textContent = sound ? "Engine on" : "Engine off";
     $("sound").setAttribute("aria-pressed", String(sound));
   } catch {
     $("sound").textContent = "No audio";

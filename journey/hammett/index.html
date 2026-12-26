@@ -37,13 +37,14 @@ dialog h2{font-size:29px}dialog p{font-size:14px}dialog b{color:#91401c}dialog a
 @media(max-height:480px){footer{flex-direction:row;padding:9px 14px}header{padding:8px 14px}header p,footer span,#detail{display:none}nav button{padding:8px;font-size:11px}h1{font-size:20px}}
 </style>
 <script defer src="scene.js"></script>
+<script defer src="../../audio/music.js"></script>
 </head>
 <body>
 <main>
 <p id="notice" role="status">Building the 1916 street scene…</p>
 <canvas id="view" tabindex="0" aria-label="3D reconstruction of the Hammett factory. Drag or press left and right arrows to turn. Scroll, pinch, or use plus and minus to zoom."></canvas>
 <header>
-<div><b>Kendall Square · 1916</b><h1>J. L. Hammett factory</h1><p>264 Main Street · 3D reconstruction</p><button id="detail" data-view="detail" aria-pressed="false">Study a window ↗</button></div>
+<div><b>Kendall Square · 1916</b><h1>J. L. Hammett factory</h1><p>264 Main Street · 3D reconstruction</p><button id="detail" data-view="detail" aria-pressed="false">Study a window ↗</button> <oc-music mix="history"></oc-music></div>
 <a href="../../journey.html#kendall">← Street scenes</a>
 </header>
 <footer>
