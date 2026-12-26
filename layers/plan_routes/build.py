@@ -156,7 +156,14 @@ def controls(core):
     return trees
 
 
-def register(drawing, trees):
+WET_ALIASES = {
+    "water": {"V-DOMW","UTL-WLN","EWATER","EX-WATER PIPE","X-UT-WATER-L"},
+    "sewer": {"V-SSWR","UTL-SLN","ESEWER","EX-SEWER PIPE","X-UT-SEWER-L"},
+    "storm": {"V-STRM","UTL-DLN","EDRAIN","EX-DRAIN PIPE","X-UT-DRAIN-L"},
+}
+
+
+def register(drawing, trees, extended=False):
     """Check alignment against independent point symbols or wet network lines."""
     points, wet = {}, {}
     for r in drawing["arr"]:
@@ -173,9 +180,11 @@ def register(drawing, trees):
             pt, hits = geo.Point(p["x"],p["y"]), points
         else:
             layer = r["layer"]
-            if not re.fullmatch(r"VF_UTIL_WATR_UNDR|XUT[AB]_ALL[$]0[$]3106eut[$]0[$]E-(WATER|SEWER|DRAIN)(?:-PREFERRED)?|EX-UT-(WATERSYS|DRAIN|SEWER)-UGND|(?:V-)?UTL-(WATER|SEWER|DRAIN)-LINES|V-DOMW-PIPE|V-SSWR-PIPE-CNTR|UTIL-(WATER|SEWER|DRAIN)-LINE",layer):
+            alternate=next((k for k,names in WET_ALIASES.items() if layer in names),None) if extended else None
+            if not alternate and not re.fullmatch(r"VF_UTIL_WATR_UNDR|XUT[AB]_ALL[$]0[$]3106eut[$]0[$]E-(WATER|SEWER|DRAIN)(?:-PREFERRED)?|EX-UT-(WATERSYS|DRAIN|SEWER)-UGND|(?:V-)?UTL-(WATER|SEWER|DRAIN)-LINES|V-DOMW-PIPE|V-SSWR-PIPE-CNTR|UTIL-(WATER|SEWER|DRAIN)-LINE",layer):
                 continue
             kind = "storm" if "DRAIN" in layer else "sewer" if "SEWER" in layer or "SSWR" in layer else "water"
+            kind=alternate or kind
             g = line(r)
             if g is None or g.length<20:
                 continue
@@ -230,12 +239,12 @@ ANNOTATIONS = {
 }
 
 
-def drawing_runs(folder, trees):
-    for stem, label in DRAWINGS.items():
+def drawing_runs(folder, trees, selection=DRAWINGS, classifier=classify):
+    for stem, label in selection.items():
         archive = read(folder/(stem[:3]+".json"))
         member = next(f for f in archive["files"] if f["stem"]==stem)
         data = read(folder/(stem+".gz"))
-        n,gap,method = register(data,trees)
+        n,gap,method = register(data,trees,selection is not DRAWINGS)
         if n<6 or gap>2:
             print("Insufficient registration checks",stem,n,gap)
             continue
@@ -254,7 +263,7 @@ def drawing_runs(folder, trees):
             style=layers[layer]
             if (r.get("lineType") or style)!=style:
                 continue
-            result=classify(stem,layer,style)
+            result=classifier(stem,layer,style)
             if stem=="200-1":
                 if r["handle"]!="104226" or layer!="prop_rev":
                     continue
@@ -406,7 +415,7 @@ def audit(grid,pack,folder,roads):
     checked=Counter()
     attempted=Counter()
     cad=[]
-    by_source=Counter(r[1] for r in pack["rows"])
+    by_source=Counter(r[1] if r[1].startswith("dwg") else "dwg"+r[9].get("stem","") for r in pack["rows"])
     for path in sorted(folder.glob("*.json")):
         meta=read(path)
         keys={k for oid in meta["ids"] for k in lookup[oid]}
@@ -435,36 +444,50 @@ def audit(grid,pack,folder,roads):
     for k in grid.keys:
         refs=[records["rows"][i] for i in records["cells"].get(k,[]) if records["rows"][i][0]=="drawing"]
         ref_count=sum(any(r[9].get(tag) for tag in CODES) for r in refs)
-        rows=[pack["rows"][i] for i in pack["cells"].get(k,[])]
+        allrows=[pack["rows"][i] for i in pack["cells"].get(k,[])]
+        rows=[r for r in allrows if not r[9].get("archive")]
+        ducts=[r for r in rows if r[9].get("conduit")]
+        archive=[r for r in allrows if r[9].get("archive")]
         counts=Counter(r[0] for r in rows)
         anchor,street,field=viewpoint(grid,k,rows,roads)
         keys=sorted({r[1] for r in rows})
         proposed=sum(r[9]["status"]=="proposed" for r in rows)
         coverage[k]=dict(counts=counts,anchor=anchor,field=field,street=street,refs=ref_count,checked=checked[k],
                          attempted=attempted[k],proposed=proposed)
-        definite=[r for r in rows if r[9]["basis"]!="separate overhead layer"]
-        if len(definite)!=len(rows):
-            a,st,pt=viewpoint(grid,k,definite,roads)
-            coverage[k]["direct"]=dict(counts=Counter(r[0] for r in definite),anchor=a,street=st,field=pt)
+        definite=[r for r in rows if not r[9].get("inferred")]
+        for name,subset in [("direct",definite),("ducts",ducts),("archive",archive)]:
+            if name=="direct" and len(rows)==len(subset):
+                continue
+            a,st,pt=viewpoint(grid,k,subset,roads)
+            coverage[k][name]=dict(counts=Counter(r[0] for r in subset),anchor=a,street=st,field=pt)
         audit_rows.append([k,street or ("Off street" if field else ""),ref_count,*[sum(bool(r[9].get(tag)) for r in refs) for tag in CODES],
-                           attempted[k],checked[k],*[counts[v] for v in KINDS],proposed,len(rows)-len(definite),
-                           " | ".join(dict.fromkeys(pack["sources"][s]["url"] for s in keys))])
+                           attempted[k],checked[k],*[counts[v] for v in KINDS],proposed,len(rows)-len(definite),len(ducts),len(archive),
+                           " | ".join(dict.fromkeys(pack["sources"][s]["url"] for s in keys+sorted({r[1] for r in archive})))])
     csv_file(grid.out/"route-coverage.csv",["cell","entryStreet","indexRows",*["refs"+c for c in CODES],
-         "archivesAttempted","archivesParsed",*KINDS,"ofWhichProposed","ofWhichBurialInferred","sources"],audit_rows)
+         "archivesAttempted","archivesParsed",*KINDS,"ofWhichProposed","ofWhichBurialInferred","ofWhichConduits","additionalArchive","sources"],audit_rows)
 
 
 def build(folder,boundary,out):
     grid=Grid(boundary,out)
     roads=Roads()
-    trees=controls(read(ROOT/"grid/core.json.gz"))
+    core=read(ROOT/"grid/core.json.gz")
+    trees=controls(core)
     pack=grid.packs["core"]
     sources=pack["sources"]={}
     manual(grid,sources)
     add_drawings(grid,sources,folder,trees,roads)
+    from layers.plan_routes.survey import supplements, gap_audit, trace_ledger
+    from layers.plan_routes.wires import build_wires
+    surface=read(ROOT/"grid/surface.json.gz")
+    supplements(grid,pack,folder,roads,trees,surface)
     audit(grid,pack,folder,roads)
     write(out/"routes.json.gz",pack)
     print(len(pack["rows"]),"traces in",len(pack["cells"]),"cells from",len(sources),"sheets / DWGs")
     print(dict(grid.totals))
+    wires=build_wires(grid,folder,roads,core,surface)
+    gap_audit(grid,pack,wires)
+    trace_ledger(grid,pack,wires)
+    print("Overhead",dict(Counter(r[0] for r in wires["rows"])))
 
 
 if __name__=="__main__":

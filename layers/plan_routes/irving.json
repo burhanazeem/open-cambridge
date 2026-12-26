@@ -1,0 +1,293 @@
+[
+  {
+    "kind": "electric",
+    "label": "Kirkland Street · electric duct bank",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E2E1",
+    "note": "EX-UTIL line E2E1 with inline label E2E2 (6X3.5\" E). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        337.335,
+        -199.747
+      ],
+      [
+        461.612,
+        -164.699
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Kirkland Street · telephone ducts",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E2EF",
+    "note": "EX-UTIL line E2EF with inline label E2F0 (2X4\"PVC T). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        375.752,
+        -201.974
+      ],
+      [
+        481.193,
+        -171.158
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Kirkland Street · 16-inch gas main",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E368",
+    "note": "EX-UTIL line E368 with inline label E33A (16\"CI LP G). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        465.388,
+        -197.263
+      ],
+      [
+        322.417,
+        -238.304
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Irving Street · 4-inch gas main",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E4B6",
+    "note": "EX-UTIL line E4B6 with inline label E365 (4\"CI LP G). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        335.552,
+        71.09
+      ],
+      [
+        331.66,
+        97.77
+      ],
+      [
+        328.722,
+        116.845
+      ],
+      [
+        322.849,
+        155.878
+      ],
+      [
+        318.449,
+        184.007
+      ],
+      [
+        314.19,
+        206.308
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Irving Street · 4-inch gas main",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E4FD",
+    "note": "EX-UTIL line E4FD with inline label E366 (4\"CI LP G). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        311.197,
+        221.977
+      ],
+      [
+        310.018,
+        228.145
+      ],
+      [
+        302.104,
+        270.187
+      ],
+      [
+        291.896,
+        323.625
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Scott Street · telephone duct bank",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E57E",
+    "note": "EX-UTIL line E57E with inline label E319 (18-M.T.D. (T)). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        497.26,
+        327.294
+      ],
+      [
+        460.699,
+        261.312
+      ],
+      [
+        429.65,
+        198.463
+      ],
+      [
+        415.604,
+        163.302
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Scott Street · telephone duct bank",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E624",
+    "note": "EX-UTIL line E624 with inline label E31A (18-M.T.D. (T)). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        608.458,
+        487.173
+      ],
+      [
+        602.82,
+        480.34
+      ],
+      [
+        560.013,
+        424.515
+      ],
+      [
+        508.31,
+        346.105
+      ]
+    ]
+  },
+  {
+    "kind": "telecom",
+    "label": "Scott Street · telephone duct bank",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E300",
+    "note": "EX-UTIL line E300 with inline label E31B (18-M.T.D. (T)). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        776.899,
+        669.62
+      ],
+      [
+        715.564,
+        607.962
+      ],
+      [
+        713.548,
+        605.876
+      ],
+      [
+        665.122,
+        554.286
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Scott Street · 4-inch gas main",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E7DE",
+    "note": "EX-UTIL line E7DE with inline label E394 (4\"CI LP G). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        585.044,
+        472.361
+      ],
+      [
+        559.917,
+        441.821
+      ],
+      [
+        551.666,
+        425.174
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Scott Street · 4-inch gas main",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E588",
+    "note": "EX-UTIL line E588 with inline label E395 (4\"CI LP G). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        631.512,
+        532.516
+      ],
+      [
+        629.499,
+        530.355
+      ],
+      [
+        631.564,
+        528.902
+      ],
+      [
+        595.179,
+        484.679
+      ]
+    ]
+  },
+  {
+    "kind": "gas",
+    "label": "Scott Street · 4-inch gas main",
+    "source": "https://www.cambridgema.gov/TheWorks/documents/ScottIrvingSurveyBase2012.zip",
+    "sheet": "IrvingSt_SurvBase2012.dwg",
+    "status": "historical",
+    "date": "2012",
+    "stem": "028-1",
+    "handle": "E374",
+    "note": "EX-UTIL line E374 with inline label E396 (4\"CI LP G). Survey base dated by filename. Present status and depth unknown.",
+    "points": [
+      [
+        680.325,
+        584.924
+      ],
+      [
+        726.421,
+        630.734
+      ]
+    ]
+  }
+]

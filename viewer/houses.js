@@ -217,7 +217,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
       key !== "glass";
     const style = frontageStyle(b, key);
     b.entryHint = { trim: style.trim, door: style.accent, ...b[9] };
-    const wall = plain ? neutral : wallMaterial(key, row % 4, aux);
+    const wall = plain ? neutral : wallMaterial(key, b[9]?.tone ?? row % 4, aux);
     const roof = plain ? neutral : mats.shingle.mat;
     const interior = (b.residential ? 0 : 2) + ((row * 0.618) % 1) * 0.4;
     if (ready) {
@@ -225,7 +225,7 @@ export function houses(group, near, skip, mats, plain, streets, x, y, study, ave
       for (let i = ready.start; i < ready.end; i++) {
         const surface = shells.surfaces[i];
         const material = surface === ROOF ? roof : surface === BLANK
-          ? (blank ??= wallMaterial(key, row % 4, true)) : wall;
+          ? (blank ??= wallMaterial(key, b[9]?.tone ?? row % 4, true)) : wall;
         batch(material).append(shells.vertices, i, row, shells.eaves[i], surface === ROOF ? 0 : interior);
       }
       b.shop = null;

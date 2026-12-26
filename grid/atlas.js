@@ -28,28 +28,55 @@ const sets={
     ["Comcast","#45e8e7","comcast"],["Verizon","#d599ff","verizon"],
     ["Telecom","#97da86","telecom"]
   ],
+  wires:[
+    ["Wire spans","#ffcf69","wire"],["City poles","#ceb2ef","pole"],["Survey poles","#6ae5d2","surveyPole"]
+  ],
   refs:[["Street references","#ffbd75","drawing"]],
   plans:[["Project segments","#ffab73","project"]]
 };
-const colors={},order={},off=new Set(["retired","pending","plannedBike","unknownPole","fence","wall","stairs","junction","pedestrian","tree","marker","billboard"]);
-for(const group of Object.values(sets))group.forEach(([,color,list],i)=>{
-  for(const t of list.split(" ")){colors[t]=color;order[t]=i;}
+const colors={},order={},baseOff=new Set(["retired","pending","plannedBike","unknownPole","fence","wall","stairs","junction","pedestrian","tree","marker","billboard"]);
+for(const [key,group] of Object.entries(sets))group.forEach(([,color,list],i)=>{
+  order[key]??={};
+  for(const t of list.split(" ")){colors[t]=color;order[key][t]=i;}
 });
 const refNames=["All","Electric","Comcast","Verizon","Data","LAN","HistoricGas","Water","Sewer"];
 const neighborhoods=[["Alewife",-8265,6316],["Porter",-1906,3793],["Harvard",-1881,-1674],
   ["Central",2374,-4533],["Kendall",6974,-5568],["Inman",3252,-1431],["East Cambridge",8796,-2498],
   ["Cambridgeport",335,-7750],["North Cambridge",-4352,7280],["West Cambridge",-9450,-405]];
 let info,cells,keys,core,drawings,surface,loading,roads,side,w,h,fit,zoom=1,cx,cy,focus,tab="mains",ref="All",picks=[],chosen,street,frame;
-let routes,routeLoading,routeError,mapped=[];
-let directOnly=location.hash.split("~").includes("direct");
-function routeCoverage(k){
-  const c=routes?.coverage[k];
-  return directOnly&&c?.direct?{...c,...c.direct}:c;
+const packs={
+  routes:{file:"routes.json.gz",label:"Traced routes",off:new Set()},
+  wires:{file:"overhead.json.gz",label:"Overhead wires",off:new Set()}
+};
+let mapped=[],routeMode="",directOnly=false;
+const subset=()=>routeMode||(directOnly?"direct":"");
+function coverageFor(k){
+  const c=packs[tab]?.data?.coverage[k];
+  if(tab!=="routes"||!c||!subset())return c;
+  // A missing direct entry means the burial filter changes nothing.
+  const selected=c[subset()]||(subset()==="direct"?c:{counts:{},anchor:null,field:null,street:null});
+  return {...c,...selected};
 }
-const traceVisible=r=>!directOnly || r[9]?.basis!=="separate overhead layer";
-const routeCount=k=>Object.values(routeCoverage(k)?.counts||{}).reduce((n,v)=>n+v,0);
-const routeOverview=()=>number(mapped.length)+" of "+keys.length+" cells have traced routes"+(directOnly?" with this filter":"")+". "+
-  number(keys.length-mapped.length)+" have no traces.";
+function traceVisible(r){
+  if(tab!=="routes")return true;
+  const extra=r[9];
+  if(extra?.archive)return routeMode==="archive";
+  if(routeMode)return routeMode==="ducts"&&!!extra?.conduit;
+  return !directOnly||!extra?.inferred;
+}
+const recordCount=k=>Object.values(coverageFor(k)?.counts||{}).reduce((n,v)=>n+v,0);
+function updateMapped(){
+  mapped=packs[tab]?.data?keys.filter(k=>tab==="wires"?coverageFor(k).counts.wire:recordCount(k)):[];
+}
+function coverageSummary(){
+  const count=number(mapped.length)+" of "+keys.length+" cells";
+  if(tab==="wires"){
+    const poles=keys.filter(k=>!coverageFor(k).counts.wire&&recordCount(k)).length;
+    return count+" have documented spans. "+number(poles)+" have poles only.";
+  }
+  const what=routeMode==="archive"?"archive traces":routeMode==="ducts"?"conduit traces":"plan traces";
+  return count+" have "+what+(subset()==="direct"?" with this filter":"")+". "+number(keys.length-mapped.length)+" have none.";
+}
 const X=x=>w/2+(x-cx)*zoom,Y=y=>h/2-(y-cy)*zoom;
 const world=(x,y)=>[cx+(x-w/2)/zoom,cy-(y-h/2)/zoom];
 const coord=(x,y)=>[Math.round(x/side),Math.round(-y/side)].join(",");
@@ -124,23 +151,26 @@ function draw(){
   ctx.clearRect(0,0,w,h);
   ctx.lineCap=ctx.lineJoin="round";ctx.globalAlpha=1;
   const px=side*zoom,detail=px>116,overview=px<60;
+  const pack=packs[tab],off=pack?.off||baseOff;
   const groups=sets[tab], shown=new Set(groups.flatMap(g=>g[2].split(" ")).filter(k=>!off.has(k)));
   const isRoute=tab==="routes";
   const count=k=>{
     if(tab==="refs" && ref!=="All")return cells[k].records[ref]||0;
-    const counts=isRoute?routeCoverage(k)?.counts:cells[k].counts;
+    const counts=pack?coverageFor(k)?.counts:cells[k].counts;
     return Array.from(shown).reduce((n,t)=>n+(counts?.[t]||0),0);
   };
   const legend=$("legend");legend.replaceChildren();
-  for(const [name,color] of groups.filter(g=>!off.has(g[2].split(" ")[0])).slice(0,isRoute?5:4)){
-    const item=regular(legend,"span");regular(item,"i").style.setProperty("--color",color);
+  for(const [name,color,list] of groups.filter(g=>!off.has(g[2].split(" ")[0])).slice(0,isRoute?5:4)){
+    const item=regular(legend,"span");regular(item,"i",null,list==="wire"?"spanMark":"").style.setProperty("--color",color);
     item.append(tab==="refs"?(ref==="All"?"Drawing index":ref+" references"):name.split(" &")[0]);
   }
   legend.hidden=!legend.childElementCount;
   const size=[1,2,5,10,20,50,100,200,500,1000].filter(n=>n*zoom*3.280833<=78).pop()||1;
   $("scale").style.width=size*zoom*3.280833+"px";$("scale").textContent=size+" m";
-  $("guide").textContent=isRoute?(!routes?(routeError?"Route data unavailable":"Loading traced routes…"):
-    !shown.size?"All routes hidden · Choose a network":detail?"Select a trace to see its source":"Traced routes · Select a square"):
+  const title=routeMode==="archive"?"Archive only":routeMode==="ducts"?"Conduits":"Plan traces";
+  $("guide").textContent=pack?(!pack.data?(pack.error?pack.label+" unavailable":"Loading "+pack.label.toLowerCase()+"…"):
+    !shown.size?"All layers hidden · Choose a layer":(isRoute?title:"Overhead wires")+
+      (detail?" · Select a feature for its source":" · Select a square")):
     tab==="street" && !surface && loading?"Loading street detail…":overview?
     "256 m grid  ·  Select a square to explore":tab==="refs"?"Street index only  ·  Select a line for drawings":"Select a feature for its source  ·  Drag to pan";
   ctx.save();
@@ -159,19 +189,20 @@ function draw(){
   for(const r of nearRoads)paint(r,"#a0b5bf",detail?Math.max(2,zoom*15):1,detail?.21:.44,false);
   if(detail&&tab!=="street")for(const r of nearRoads)paint(r,"#c0c8cb",.8,.28,false);
   let rows;
-  if(isRoute)rows=routes?onScreen(routes).filter(traceVisible):[];
+  if(pack)rows=pack.data?onScreen(pack.data).filter(traceVisible):[];
   else if(tab==="refs"||tab==="plans")rows=onScreen(drawings);
   else if(tab==="street" && !detail)rows=core.rows.filter(r=>["sign","signal","shelter","overheadSign"].includes(r[0]));
   else if(tab==="mains"&&!detail)rows=core.rows.filter(r=>["water","storm","sewer","combined","retired","culvert","trench"].includes(r[0]));
   else rows=[...onScreen(core),...(tab==="street"&&surface?onScreen(surface):[])];
   rows=rows.filter(r=>shown.has(r[0]) && (r[0]!=="drawing" || drawingMatch(r)));
-  rows.sort((a,b)=>order[a[0]]-order[b[0]]);
+  rows.sort((a,b)=>order[tab][a[0]]-order[tab][b[0]]);
   for(const row of rows){
     const k=row[0],point=row[8][0].length===2;
     const refLine=k==="project"||k==="drawing";
     const width=point?(detail?Math.min(4,1.7+zoom):1.55):refLine?(detail?4:1.5):
       tab==="street"?(k==="paint"?1.1:.9):detail?Math.min(5,1.4+zoom*1.9):overview?.7:1.15;
-    paint(row,colors[k],isRoute?Math.max(width,detail?2.4:1.75):width,isRoute?.97:detail?.91:refLine?.89:.69,detail);
+    if(tab==="wires"&&point)paint(row,colors[k],detail?Math.max(3.2,width):1.05,detail?.98:.48,detail);
+    else paint(row,colors[k],pack?Math.max(width,detail?2.4:1.75):width,pack?.97:detail?.91:refLine?.89:.69,detail);
   }
   if(tab==="plans"){
     for(const r of nearRoads)if(r[9]?.length)paint(r,"#74ecd3",detail?2.5:1.5,.94,detail);
@@ -255,16 +286,17 @@ function references(parent,r){
 }
 function routeSource(parent,source){
   const {label,url,date,note}=source;
-  const format=/\.(zip|pdf)(?:[?#]|$)/i.exec(url)?.[1].toUpperCase();
+  const format=/\.(zip|pdf|jpe?g|png|tiff?)(?:[?#]|$)/i.exec(url)?.[1].toUpperCase();
   link(parent,[label,format].filter(Boolean).join(" · ")+" ↗",url);
+  if(source.zip)link(parent,"City shapefile · ZIP ↗",source.zip);
   if(date)regular(parent,"small",String(date));
   if(note)regular(parent,"p",note,"small");
 }
 function routeInventory(parent){
-  const files=new Map();
-  for(const i of routes.cells[focus]||[]){
-    if(!traceVisible(routes.rows[i]))continue;
-    const [kind,src]=routes.rows[i];
+  const files=new Map(),data=packs[tab].data;
+  for(const i of data.cells[focus]||[]){
+    if(!traceVisible(data.rows[i]))continue;
+    const [kind,src]=data.rows[i];
     if(!files.has(src))files.set(src,new Set());
     files.get(src).add(kind);
   }
@@ -272,50 +304,53 @@ function routeInventory(parent){
   regular(parent,"h3","Sources in this cell · "+files.size);
   for(const [src,networks] of files){
     const item=regular(parent,"div",null,"routeSource");
-    const names=sets.routes.filter(g=>networks.has(g[2])).map(g=>g[0]);
+    const names=sets[tab].filter(g=>networks.has(g[2])).map(g=>g[0]);
     regular(item,"small",names.join(" · "));
-    routeSource(item,routes.sources[src]);
+    routeSource(item,data.sources[src]);
   }
 }
-function routeCatalog(){
-  const box=$("routeCredits");
+function packCatalog(name){
+  const box=$(name+"Credits"),pack=packs[name];
   box.replaceChildren();
-  if(!routes){
-    if(routeError)button(box,"Retry route sources",loadRoutes,"item");
-    else regular(box,"small","Loading route sources…");
+  if(!pack.data){
+    if(pack.error)button(box,"Retry "+pack.label.toLowerCase(),()=>loadPack(name),"item");
+    else regular(box,"small","Loading "+pack.label.toLowerCase()+"…");
     return;
   }
-  const sources=Object.values(routes.sources);
-  const d=details(box,"Traced route sources",number(sources.length));
-  regular(d,"p",routeOverview()+" The Telecom category has no named provider. Trace depth is schematic.");
+  const sources=Object.values(pack.data.sources);
+  const d=details(box,pack.label+" · sources",number(sources.length));
+  regular(d,"p",name==="routes"?
+    "The Archive view separates early utility maps and bridge crossings of unknown elevation. Telecom includes other and unidentified carriers. Depth is schematic.":
+    "Pole inventories and wire drawings have different dates. Only documented spans are drawn.");
   for(const m of sources)routeSource(regular(d,"div",null,"routeSource"),m);
 }
-function loadRoutes(){
-  if(routes||routeLoading)return;
-  routeError=false;
-  routeLoading=get("routes.json.gz").then(data=>{
+function loadPack(name){
+  const pack=packs[name];
+  if(pack.data||pack.loading)return;
+  pack.error=false;
+  pack.loading=get(pack.file).then(data=>{
     if(!data.rows||!data.cells||!data.sources||!keys.every(k=>data.coverage?.[k]))
-      throw Error("Incomplete route coverage");
-    routes=data;
-    mapped=keys.filter(k=>routeCount(k)>0);
-  }).catch(e=>{routeError=true;console.warn("Route sources unavailable",e);}).finally(()=>{
-    routeLoading=null;routeCatalog();
-    if(tab==="routes"){panel();repaint();}
+      throw Error("Incomplete coverage for "+name);
+    pack.data=data;
+  }).catch(e=>{pack.error=true;console.warn(pack.label+" unavailable",e);}).finally(()=>{
+    pack.loading=null;packCatalog(name);
+    if(tab===name){updateMapped();panel();repaint();}
   });
-  routeCatalog();
+  packCatalog(name);
 }
 function inspect(row){
   const p=$("record");p.replaceChildren();p.hidden=!row;chosen=row;
   if(row){
     const [kind,src,id,name,note,diam,a,b,paths,extra]=row;
-    const source=tab==="routes"?routes.sources[src]:info.sources[src];
+    const source=(packs[tab]?.data||info).sources[src];
     button(p,"×",()=>inspect(null)).setAttribute("aria-label","Close feature");
     regular(p,"strong",name||source.label);
     if(note)regular(p,"p",note);
     if(a||b)regular(p,"p","Center depth · "+[a,b].map(n=>n?n.toFixed(1)+" ft":"unknown").join(" → "));
     if(diam)regular(p,"p","Nominal diameter · "+diam+" in");
-    if(tab==="routes"){
-      regular(p,"small",[extra?.status,extra?.layer,id].filter(Boolean).join(" · "));
+    if(packs[tab]){
+      if(extra?.archive)regular(p,"p","Archive only. Present location and use are unknown.","small");
+      regular(p,"small",[extra?.status,extra?.layer,extra?.basis,id].filter(Boolean).join(" · "));
       routeSource(p,source);
     }else link(p,source.label+" · "+id+" ↗",source.url);
     if(kind==="drawing")references(p,row);
@@ -329,17 +364,16 @@ function navigate(direction){
   const start=keys.indexOf(focus);
   for(let i=1;i<=keys.length;i++){
     const k=keys[(start+i*direction+keys.length)%keys.length];
-    if(tab!=="routes"||!mapped.length||routeCount(k)){select(k);return;}
+    if(!mapped.length||mapped.includes(k)){select(k);return;}
   }
 }
 function pager(){
-  const routesOnly=tab==="routes"&&mapped.length>0;
-  const offset=mapped.indexOf(focus);
-  $("locate").textContent=routesOnly?
-    (offset<0?"Browse "+mapped.length+" mapped cells":"Mapped "+(offset+1)+" of "+mapped.length)+" · Zoom in":
+  const wires=tab==="wires",offset=mapped.indexOf(focus);
+  $("locate").textContent=mapped.length?
+    (offset<0?"Browse "+mapped.length+(wires?" wire cells":" mapped cells"):(wires?"Wires ":"Mapped ")+(offset+1)+" of "+mapped.length)+" · Zoom in":
     "Cell "+(keys.indexOf(focus)+1)+" of "+keys.length+"  ·  Zoom in";
   for(const [key,text] of [["prev","Previous"],["next","Next"]]){
-    const label=text+(routesOnly?" mapped cell":" cell");
+    const label=text+(mapped.length?(wires?" cell with wire spans":" mapped cell"):" cell");
     $(key).setAttribute("aria-label",label);$(key).title=label;
   }
 }
@@ -365,43 +399,74 @@ function jumpPoint(c,name){
   }
   return candidate||c.anchor;
 }
+function routePicker(parent){
+  const picker=regular(parent,"div",null,"routePicker");
+  picker.setAttribute("role","group");
+  picker.setAttribute("aria-label","Route records");
+  for(const [mode,label] of [["","Plans"],["ducts","Conduits"],["archive","Archive"]]){
+    const option=button(picker,label,()=>{
+      if(routeMode===mode)return;
+      routeMode=mode;updateMapped();select(focus,false,street);
+    });
+    option.setAttribute("aria-pressed",String(routeMode===mode));
+  }
+}
+const routeDownloads=[["Trace sources","trace-sources.csv"],["Route coverage","route-coverage.csv"],["Gap review","gap-review.csv"],["Drawing review","drawing-review.csv"],["Hearing leads","hearing-leads.csv"]];
+const wireDownloads=[["Wire coverage","wire-coverage.csv"]];
+function downloads(parent,files){
+  const menu=regular(parent,"div",null,"downloads");
+  for(const [title,url] of files)link(menu,title+" · CSV",url).download=url;
+}
 function panel(){
   const c=cells[focus],place=$("place"),walk=$("walk"),box=$("layers"),plans=$("plans");
   for(const el of [place,walk,box,plans])el.replaceChildren();
   pager();
-  const isRoute=tab==="routes",coverage=routeCoverage(focus);
+  const isRoute=tab==="routes",isWire=tab==="wires",pack=packs[tab],coverage=coverageFor(focus);
+  const off=pack?.off||baseOff;
   walk.classList.toggle("routeWalk",isRoute);
+  walk.classList.toggle("wireWalk",isWire);
+  walk.hidden=false;
   regular(place,"div","Grid "+focus+"   /   "+number(Math.round(c.area))+" m²","tag");
-  regular(place,"h2",(isRoute&&coverage?.street)||street||c.streets[0]||"No named street");
-  if(isRoute){
+  regular(place,"h2",coverage?.street||street||c.streets[0]||"No named street");
+  if(isRoute)routePicker(place);
+  if(pack){
     if(!coverage){
-      regular(box,"p",routeError?"The route file could not load.":"Loading traced routes…");
-      if(routeError)button(box,"Retry routes",loadRoutes,"item");
+      regular(box,"p",pack.error?pack.label+" could not load.":"Loading "+pack.label.toLowerCase()+"…");
+      if(pack.error)button(box,"Retry",()=>{loadPack(tab);panel();repaint();},"item");
       return;
     }
-    regular(place,"p",routeOverview(),"small");
-    if(!routeCount(focus))regular(place,"p","No traced routes here."+(mapped.length?" Use the arrows to visit mapped cells.":""),"routeGap");
-    else if(coverage.field)regular(place,"p","Off-street entry near the cell boundary.","small");
-    else if(!coverage.anchor)regular(place,"p","Plan view only. No nearby road entry.","routeGap");
+    regular(place,"p",coverageSummary(),"small");
+    if(isRoute&&routeMode==="archive")
+      regular(place,"p","Circa 1920 maps and 2013 bridge crossings. Elevation is unknown. These records stay separate from Plans and Conduits.","archiveNote");
+    if(!mapped.includes(focus)){
+      const missing=isWire?(recordCount(focus)?"Poles only. No documented spans.":"No wire or pole records here."):
+        routeMode==="archive"?"No archive traces here.":routeMode==="ducts"?"No conduit traces here.":"No traced routes here.";
+      const gap=regular(place,"div",missing,"routeGap");
+      if(mapped.length)button(gap,isWire?"Next cell with wires →":"Next mapped cell →",()=>navigate(1));
+    }
+    if(coverage.field)regular(place,"p","Off-street entry near the mapped features.","small");
+    else if(recordCount(focus)&&!coverage.anchor)regular(place,"p","Plan view only. No nearby road entry.","routeGap");
   }else if(c.streets.length>1){
     const d=details(place,c.streets.length+" streets in this cell");
     for(const st of c.streets)button(d,st,()=>select(focus,true,st));
   }
-  const anchor=isRoute?(coverage.anchor||coverage.field):jumpPoint(c,street);
+  const anchor=pack?(coverage.anchor||coverage.field):jumpPoint(c,street);
   if(anchor){
-    const url="../walk.html#point="+anchor.map(Math.round).join(",")+(isRoute&&coverage.field?"~field~":"~")+
-      (isRoute&&directOnly?"direct~":"");
+    const url="../walk.html#point="+anchor.map(Math.round).join(",")+(coverage?.field?"~field~":"~");
     if(isRoute){
-      link(walk,"3D routes",url+"routes");
-      link(walk,"Below routes",url+"routes~beneath");
+      const target=url+"routes"+(subset()?"~"+subset():"");
+      link(walk,routeMode==="archive"?"3D archive":routeMode==="ducts"?"3D conduits":"3D routes",target);
+      link(walk,"Below routes",target+"~beneath");
     }
-    for(const [mode,label] of [["fixtures","Walk 3D"],["utilities","X-ray"],["beneath","Below"]])link(walk,label,url+mode);
-  }else if(!isRoute&&c.field){
+    if(isWire)link(walk,"Walk 3D · Overhead wires",url+"fixtures~wires");
+    else for(const [mode,label] of [["fixtures","Walk 3D"],["utilities","X-ray"],["beneath","Below"]])
+      link(walk,label,url+(isRoute&&subset()==="direct"?"direct~":"")+mode);
+  }else if(!pack&&c.field){
     regular(place,"p","Off-street GIS viewpoint. Walk shows the nearest street name. Use WASD to explore.","small");
     const url="../walk.html#point="+c.field.join(",")+"~field~";
     link(walk,"Off-street X-ray",url+"utilities");link(walk,"Below",url+"beneath");
-  }else if(!isRoute)regular(walk,"small","No named street entry here. Inspect any mapped features in plan view.");
-  walk.hidden=isRoute&&!anchor;
+  }else if(!pack)regular(walk,"small","No named street entry here. Inspect any mapped features in plan view.");
+  walk.hidden=!!pack&&!anchor;
   if(focus==="1,6")link(place,"River & Pleasant · detailed pilot ↗","../walk.html#place=river~underground");
   const records=(drawings.cells[focus]||[]).map(i=>drawings.rows[i]);
   const refs=records.filter(r=>r[0]==="drawing"&&drawingMatch(r)), projects=records.filter(r=>r[0]==="project");
@@ -430,7 +495,7 @@ function panel(){
       d.ontoggle=()=>{if(d.open){chosen=r;repaint();}};
     }
   }else{
-    regular(box,"h3",isRoute?"Traces in this cell · "+number(routeCount(focus)):
+    regular(box,"h3",pack?(isWire?"Overhead records":"Traces")+" in this cell · "+number(recordCount(focus)):
       tab==="mains"?"Utility records in this cell":"Street records in this cell");
     for(const [label,color,list] of sets[tab]){
       const types=list.split(" ");
@@ -440,22 +505,29 @@ function panel(){
         item.setAttribute("aria-pressed",String(!off.has(types[0])));repaint();
       },"item");
       item.setAttribute("aria-pressed",String(!off.has(types[0])));
-      regular(item,"i").style.setProperty("--color",color);item.append(label);
-      regular(item,"b",number(total(isRoute?coverage.counts:c.counts,list)));
+      regular(item,"i",null,list==="wire"?"spanMark":"").style.setProperty("--color",color);item.append(label);
+      regular(item,"b",number(total(pack?coverage.counts:c.counts,list)));
     }
-    if(isRoute){
-      const include=button(box,"Include inferred burial",()=>{
-        directOnly=!directOnly;
-        mapped=keys.filter(k=>routeCount(k)>0);
-        select(focus,false,street);routeCatalog();
-      },"item");
-      include.setAttribute("aria-pressed",String(!directOnly));
-      regular(include,"b",directOnly?"Off":"On");
-      regular(box,"p","Some drawings separate overhead wires without explicitly marking burial. Turn this off to exclude those routes.","small");
-      regular(box,"p","Solid lines show historical records. Dashed lines show proposals. Depths are illustrative. Current locations are unverified. Telecom has no named provider.","small");
+    if(isWire){
+      regular(box,"p","Each span follows a survey line with a pole match at both ends. Arrows jump to cells with spans. A missing line can mean a gap in the records.","small");
+      regular(box,"p","City pole records and older survey poles may describe different dates. Heights and sag in Walk are illustrative. Check each source before comparing locations.","small");
+      downloads(box,wireDownloads);
+      routeInventory(box);
+    }else if(isRoute){
+      if(!routeMode){
+        const include=button(box,"Include inferred burial",()=>{
+          directOnly=!directOnly;updateMapped();select(focus,false,street);
+        },"item");
+        include.setAttribute("aria-pressed",String(!directOnly));
+        regular(include,"b",directOnly?"Off":"On");
+        regular(box,"p","Turn this off to hide lines classified from a separate overhead layer or a gas line without a burial label.","small");
+      }else if(routeMode==="ducts"){
+        regular(box,"p","Only routes identified as conduits in the source review. A duct can hold several cables. Contents and occupancy may be unknown.","small");
+      }
+      regular(box,"p",(routeMode==="archive"?"":"Solid lines show historical records. Dashed lines show proposals. ")+"Depths are illustrative. Current locations are unverified. Telecom includes other and unidentified carriers.","small");
       regular(box,"p",number(coverage.checked)+" of "+number(coverage.attempted)+" linked archives parsed · "+number(coverage.refs)+
         " street references for electric, historical gas, Comcast or Verizon. Drawing codes alone do not locate a route.","small");
-      link(box,"Download route coverage · CSV","route-coverage.csv").download="route-coverage.csv";
+      downloads(box,routeDownloads);
       button(box,"Browse drawing references →",()=>{ref="All";setTab("refs");},"item");
       routeInventory(box);
     }else{
@@ -487,12 +559,13 @@ function catalog(){
   regular(box,"p","City of Cambridge, Massachusetts · "+info.date);
   regular(box,"p",keys.length+" cells of 256 × 256 m clipped to the City boundary, including water. "+keys.filter(k=>cells[k].anchor).length+" have a named street entry. Each row retains its source and record number.");
   const menus=regular(box,"div",null,"links");
-  for(const [title,url] of [["Coverage CSV","coverage.csv"],["Route coverage CSV","route-coverage.csv"],["CAD archive review","route-cad.csv"],["By source CSV","audit.csv"],["Source links CSV","sources.csv"]])link(menus,title,url).download=url;
+  for(const [title,url] of [["Coverage CSV","coverage.csv"],["CAD archive review","route-cad.csv"],["By source CSV","audit.csv"],["Source links CSV","sources.csv"]])link(menus,title,url).download=url;
+  downloads(box,[...routeDownloads,...wireDownloads]);
   regular(box,"h3","Reading the records");
   regular(box,"p","City GIS records and design plans vary in date, status and accuracy. The street model uses a flat local ground plane. Only matched gravity pipe ends have depth estimates. Other depths, symbol dimensions and some orientations are illustrative. Never use these layers for excavation.");
   regular(box,"p","The drawing index is a street locator. Electric, cable, communications, data and historical gas codes are references. Private service lines are excluded. The River & Pleasant study is separate.");
   link(box,"Explore River & Pleasant ↗","../walk.html#place=river~underground");
-  regular(box,"div").id="routeCredits";
+  for(const name of Object.keys(packs))regular(box,"div").id=name+"Credits";
   regular(box,"h3",Object.keys(info.sources).length+" source layers");
   regular(box,"p","Dates are source dates where provided or retrieval dates for live services. Counts below show input records before filtering. Terms vary by source. Public access alone does not establish redistribution rights.","small");
   for(const [key,m] of Object.entries(info.sources).sort((a,b)=>a[1].label.localeCompare(b[1].label))){
@@ -515,19 +588,20 @@ function select(key,move=true,name=""){
     cx=cells[key].i*side;cy=-cells[key].j*side;
     zoom=Math.max(.17,Math.min((w-52)/side,(h-104)/side)*.89);
   }
-  history.replaceState(null,"","#"+focus+"~"+tab+(tab==="routes"&&directOnly?"~direct":""));
+  history.replaceState(null,"","#"+focus+"~"+tab+(tab==="routes"&&subset()?"~"+subset():""));
   $("sheet").scrollTop=0;inspect(null);panel();repaint();
 }
-function setTab(name){
+function setTab(name,move=false){
   tab=name;
   for(const b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-pressed",String(b.dataset.tab===tab));
-  if(tab==="routes")loadRoutes();
+  if(packs[tab])loadPack(tab);
+  updateMapped();
   if(tab==="street"&&!surface&&!loading){
     loading=get("surface.json.gz").then(data=>{surface=data;repaint();}).catch(e=>{
       loading=null;$("guide").textContent="Detail unavailable. Try Streets again. "+e.message;
     });
   }
-  select(focus,zoom===fit&&tab==="street",street);
+  select(focus,move||zoom===fit&&tab==="street",street);
 }
 function events(){
   $("plus").onclick=()=>magnify(1.7);
@@ -536,7 +610,7 @@ function events(){
   $("prev").onclick=()=>navigate(-1);
   $("next").onclick=()=>navigate(1);
   $("locate").onclick=()=>select(focus,true,street);
-  $("catalog").onclick=()=>{loadRoutes();$("sources").showModal();};
+  $("catalog").onclick=()=>{for(const name of Object.keys(packs))loadPack(name);$("sources").showModal();};
   $("closeSources").onclick=()=>$("sources").close();
   for(const b of document.querySelectorAll("[data-tab]"))b.onclick=()=>setTab(b.dataset.tab);
   const term=$("term"),results=$("results");
@@ -553,7 +627,7 @@ function events(){
         results.hidden=true;term.value="";
         const mapped=c.streets.includes(n);
         select(k,true,mapped?n:"");
-        if(n&&!mapped&&tab!=="routes")setTab("refs");
+        if(n&&!mapped&&!packs[tab])setTab("refs");
       });
     }
     if(cells[code])add("",code);
@@ -600,15 +674,23 @@ function events(){
     if(e.key==="Escape")reset();
   };
   window.addEventListener("resize",resize);
+  window.addEventListener("hashchange",openLocation);
+}
+function openLocation(){
+  const [key,mode,...flags]=location.hash.slice(1).split("~");
+  if(mode==="routes"){
+    routeMode=flags.includes("archive")?"archive":flags.includes("ducts")?"ducts":"";
+    directOnly=flags.includes("direct");
+  }
+  focus=cells[key]?key:"1,6";
+  street="";
+  if(!cells[key])reset();
+  setTab(Object.hasOwn(sets,mode)?mode:"mains",!!cells[key]);
 }
 async function init(){
   [info,core,drawings]=await Promise.all([get("index.json"),get("core.json.gz"),get("records.json.gz")]);
   cells=info.cells;side=info.width;keys=Object.keys(cells);
   roads=core.rows.filter(r=>r[0]==="street");
-  const [key,mode]=location.hash.slice(1).split("~");
-  focus=cells[key]?key:"1,6";
-  resize();reset();catalog();events();
-  if(cells[key])select(key);
-  setTab(Object.hasOwn(sets,mode)?mode:"mains");
+  resize();catalog();events();openLocation();
 }
 init().catch(e=>{$("guide").textContent="Could not load this grid. "+e.message;console.error(e);});

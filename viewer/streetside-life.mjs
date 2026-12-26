@@ -219,7 +219,7 @@ function batch(group, mobile) {
     coverage.array.fill(point.fade, vertices, vertices + g.attributes.position.count);
     for (let i = 0; i < pos.length; i += 3, j += 3) {
       p[j] = x + (u * pos[i] + v * pos[i + 2]) * r;
-      p[j + 1] = h + 0.008 + pos[i + 1] * r;
+      p[j + 1] = point.ground + h + 0.008 + pos[i + 1] * r;
       p[j + 2] = -y + (u * pos[i + 2] - v * pos[i]) * r;
       n[j] = u * nor[i] + v * nor[i + 2];
       n[j + 1] = nor[i + 1];
@@ -230,7 +230,7 @@ function batch(group, mobile) {
     vertices += pos.length / 3;
     // The worn shoulder sits just below the asphalt. A projected shadow
     // cast across the seam must still reach the raised path.
-    const shadowHeight = h === 0.359 ? 0.516 : h + 0.035;
+    const shadowHeight = point.ground + (h === 0.359 ? 0.516 : h + 0.035);
     matrix.makeRotationY(yaw).scale(scale.setScalar(r)).setPosition(x, shadowHeight, -y);
     const bike = role === "bike";
     feet.setXYZW(
@@ -282,7 +282,8 @@ export function streetsideLife(scene, mobile = false) {
     function include(p, id, list, limit) {
       const d2 = (p.x - a) ** 2 + (p.y - b) ** 2;
       if (d2 > limit || d2 < 3.6) return;
-      sphere.center.set(p.x, p.h + 2.8, -p.y);
+      p.ground = layers.terrain?.elevationAt(p.x, p.y) ?? 0;
+      sphere.center.set(p.x, p.ground + p.h + 2.8, -p.y);
       sphere.radius = p.role === "bike" ? 4.51 : 3.61;
       if (!frustum.intersectsSphere(sphere)) return;
       const d = Math.sqrt(d2);

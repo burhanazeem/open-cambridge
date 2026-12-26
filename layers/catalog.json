@@ -7,7 +7,7 @@
     "unit": "US survey foot",
     "origin_east_north": [761000, 2963000],
     "scene_axes": ["east", "up", "south"],
-    "ground": "The walk uses a level plane. Its surface has no measured elevation."
+    "ground": "The walk rests on the optional terrain layer, or on a level plane when it is off or missing. Exports use a level plane."
   },
   "layers": {
     "lots": {
@@ -69,6 +69,11 @@
       "kind": "scenario", "status": "published", "depends": ["streets", "counts"],
       "files": ["viewer/scenario.mjs", "walk/STREETS-PILOT.md", "streets.html"]
     },
+    "car-free-harvard-square": {
+      "kind": "scenario", "status": "probe", "optional": true, "depends": ["streets"],
+      "files": ["data/car-free-harvard-square.json", "viewer/car-free.js", "viewer/walk-car-free.js", "examples/car-free-harvard-square/README.md"],
+      "scope": "Two hypothetical closures at Harvard Square, the Brattle Street block alone and the whole Square, with modeled weekday morning peak traffic. Estimates, not counts. Paving and furniture in the street view are illustrations. Off by default and separate from the mapped streets."
+    },
     "zoning-envelopes": {
       "kind": "scenario", "status": "published", "depends": ["lots", "streets"],
       "files": ["data/zoning-rules.csv", "walk/envelopes.json.gz", "envelopes.py", "viewer/envelope.mjs", "ZONING.md"],
@@ -86,8 +91,11 @@
       "files": ["viewer/lighting.js", "viewer/rain.js", "viewer/surfaces.js", "viewer/grain.js", "viewer/oc-materials.js", "viewer/walk.html"]
     },
     "terrain": {
-      "kind": "geometry", "status": "planned", "optional": true, "depends": [], "files": [],
-      "vertical": "Ground surface with a source, acquisition date, units and named vertical datum"
+      "kind": "geometry", "status": "published", "optional": true, "depends": [],
+      "files": ["data/terrain.json", "layers/terrain.py", "viewer/terrain.js"],
+      "coordinates": "Grid of points every 125 US survey feet, local easting and northing",
+      "vertical": "Bare earth in NAVD88 US survey feet, stored in tenths. Lidar flown March 20 to April 24, 2021.",
+      "scope": "All of Cambridge and the ground seen past its edges. Averages about 90 ft around each point. For display, not for drainage, flood or survey work."
     },
     "central-transit": {
       "kind": "geometry", "status": "published", "optional": true, "depends": [],
