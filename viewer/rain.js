@@ -48,8 +48,9 @@ function wetMaterial(source, target, size, street, pavement) {
     material.roughness = pavement ? 0.77 : 0.61;
     material.normalScale.setScalar(pavement ? 0.82 : 0.63);
   }
-  material.customProgramCacheKey = () => "wet-" + pavement;
-  material.onBeforeCompile = (shader) => {
+  material.customProgramCacheKey = () => "wet-" + pavement + "-" + source.customProgramCacheKey();
+  material.onBeforeCompile = (shader, renderer) => {
+    source.onBeforeCompile(shader, renderer);
     shader.uniforms.reflection = { value: target.texture };
     shader.uniforms.resolution = { value: size };
     shader.uniforms.street = street;

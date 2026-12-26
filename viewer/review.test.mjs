@@ -177,3 +177,91 @@ test("review.js only fetches the local building index", () => {
   assert.doesNotMatch(reviewSource, /api\.github\.com/);
   assert.match(reviewSource, /Find related issues/);
 });
+
+function rowsOnPage(ids) {
+  return ids.results.children.map((card) => {
+    const match = textOf(card).match(/#(\d+) · ID /);
+    return match ? Number(match[1]) : null;
+  });
+}
+
+function matchCount(ids) {
+  const match = ids.count.textContent.match(/of ([\d,]+) footprints/);
+  return match ? Number(match[1].replace(/,/g, "")) : 0;
+}
+
+test("a house number matches whole, including a lot's City address", async () => {
+  const longer = await openIndex("?q=" + encodeURIComponent("245 Cambridge St"));
+  assert.equal(rowsOnPage(longer.ids).includes(7434), false);
+  assert.equal(rowsOnPage(longer.ids).includes(16659), true);
+  assert.equal(matchCount(longer.ids), 1);
+
+  const exact = await openIndex("?q=" + encodeURIComponent("1245 Cambridge St"));
+  assert.deepEqual(rowsOnPage(exact.ids), [7434]);
+
+  const parcel = await openIndex("?q=" + encodeURIComponent("815 Massachusetts Ave"));
+  assert.equal(rowsOnPage(parcel.ids).includes(5030), true);
+  assert.equal(rowsOnPage(parcel.ids).includes(11802), false);
+});
+
+test("City Master Addresses find the assessing lot", async () => {
+  for (const [query, row, lot] of [
+    ["795 Massachusetts Ave", 5030, "118-33"],
+    ["795 Mass Ave", 5030, "118-33"],
+    ["20 Hubbard Ave", 11919, "202-56"],
+  ]) {
+    const { ids } = await openIndex("?q=" + encodeURIComponent(query));
+    assert.equal(rowsOnPage(ids).includes(row), true, query);
+    assert.match(textOf(ids.results.children[0]), new RegExp("Lot " + lot));
+  }
+});
+
+test("search still finds buildings by ID, map-lot, street and parcel address", async () => {
+  const byId = await openIndex("?q=" + encodeURIComponent("517-38"));
+  assert.equal(rowsOnPage(byId.ids).includes(5030), true);
+
+  const byLot = await openIndex("?q=" + encodeURIComponent("118-33"));
+  assert.deepEqual(rowsOnPage(byLot.ids), [5030]);
+
+  const byStreet = await openIndex("?q=" + encodeURIComponent("Hubbard Ave"));
+  assert.equal(rowsOnPage(byStreet.ids).includes(11919), true);
+  assert.ok(matchCount(byStreet.ids) >= 1);
+
+  const byParcel = await openIndex("?q=" + encodeURIComponent("16 Hubbard Ave"));
+  assert.equal(rowsOnPage(byParcel.ids).includes(11919), true);
+
+  const assessing = await openIndex("?q=" + encodeURIComponent("815 Massachusetts Ave"));
+  assert.equal(rowsOnPage(assessing.ids).includes(5030), true);
+});
+
+test("material search finds wall records and keeps descriptions separate from wall evidence", async () => {
+  const { ids } = await openIndex("?q=MeTaL&filter=unreviewed");
+  // 43 Smith Pl has a metal wall record and no individual notes.
+  assert.ok(rowsOnPage(ids).includes(2702));
+  assert.ok(!rowsOnPage(ids).includes(17973));
+
+  // 290 Binney St mentions a metal lattice but has no assessed wall material.
+  ids.filter.value = "no_wall";
+  ids.filter.onchange();
+  assert.ok(!rowsOnPage(ids).includes(2702));
+  assert.ok(rowsOnPage(ids).includes(17973));
+});
+
+test("notes cannot turn a longer house number into a matching address", async () => {
+  const { ids } = await openIndex("");
+  for (const [text, row] of [
+    ["124 Massachusetts Ave", 5941],
+    ["161 Mass Ave", 18015],
+    ["22 Jacobs St", 17875],
+  ]) {
+    ids.q.value = text;
+    ids.q.oninput();
+    assert.ok(!rowsOnPage(ids).includes(row), text);
+  }
+  ids.q.value = "222 Jacobs Street";
+  ids.q.oninput();
+  assert.ok(rowsOnPage(ids).includes(17875));
+  ids.q.value = "North American headquarters";
+  ids.q.oninput();
+  assert.ok(rowsOnPage(ids).includes(17875));
+});

@@ -94,7 +94,15 @@ function levelWater(z, cols, rows, west, north, water) {
 
 export function createTerrain(data, water = []) {
   const g = data.grid, fine = g.step / LATTICE;
-  if (!Number.isInteger(fine)) throw Error("The terrain step must be a multiple of " + LATTICE + " ft");
+  if (data.schema_version !== 1 || data.layer !== "terrain" || data.crs !== "EPSG:2249" ||
+      data.vertical_datum !== "NAVD88" || data.vertical_unit !== "US survey foot" ||
+      data.value_unit !== "tenths of a foot" || g.origin_east_north?.[0] !== 761000 || g.origin_east_north[1] !== 2963000)
+    throw Error("Unrecognized Walk terrain coordinates or units");
+  if (![g.west, g.north, g.step].every(Number.isFinite) || !Number.isInteger(fine) || fine < 1 ||
+      !Number.isInteger(g.cols) || !Number.isInteger(g.rows) || Math.min(g.cols, g.rows) < 2 ||
+      g.cols * g.rows * fine * fine > 4e6 || !Array.isArray(data.values) || data.values.length !== g.rows ||
+      data.values.some(row => !Array.isArray(row) || row.length !== g.cols || !row.every(Number.isFinite)))
+    throw Error("Invalid terrain grid");
   const cols = (g.cols - 1) * fine + 1, rows = (g.rows - 1) * fine + 1, { west, north } = g;
   const z = new Float32Array(cols * rows);
   for (let j = 0; j < rows; j++)
@@ -292,13 +300,55 @@ function liftVertices(mesh, terrain) {
 export function drapeGround(group, terrain, x, y) {
   if (!terrain.enabled) return;
   for (const mesh of group.children)
-    if (mesh.name === "Street lights") liftVertices(mesh, terrain);
+    if (mesh.isInstancedMesh) drapeDetails(mesh, terrain);
+    else if (mesh.name === "Street lights") liftVertices(mesh, terrain);
     else mesh.geometry = drapeGeometry(mesh.geometry, terrain, [x, y]);
   for (const head of group.userData.lampHeads || []) head.y += terrain.elevationAt(head.x, -head.z);
 }
 
 export function drapeTrees(group, terrain) {
   if (terrain.enabled) for (const mesh of group.children) liftVertices(mesh, terrain);
+}
+
+// Static street studies and waterfront scenery contain nested batches,
+// including LOD groups whose local origins differ from the city origin.
+// World coordinates locate the ground. Keep shared instanced models intact.
+export function drapeDetails(group, terrain) {
+  if (!terrain.enabled) return;
+  group.updateWorldMatrix(true, true);
+  const pt = new T.Vector3(), up = new T.Vector3(), inverse = new T.Matrix4();
+  group.traverse(mesh => {
+    if (!mesh.geometry) return;
+    const matrix = mesh.matrixWorld;
+    inverse.copy(matrix).invert();
+    up.set(0, 1, 0).applyMatrix3(new T.Matrix3().setFromMatrix4(inverse));
+    if (mesh.isInstancedMesh) {
+      const m = mesh.instanceMatrix.array;
+      for (let i = 0; i < mesh.count; i++) {
+        const k = 16 * i + 12;
+        pt.fromArray(m, k).applyMatrix4(matrix);
+        const height = terrain.elevationAt(pt.x, -pt.z);
+        m[k] += up.x * height;
+        m[k + 1] += up.y * height;
+        m[k + 2] += up.z * height;
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.boundingBox = mesh.boundingSphere = null;
+      return;
+    }
+    if (mesh.isMesh && /paint|symbols/i.test(mesh.name) && matrix.equals(new T.Matrix4())) {
+      mesh.geometry = drapeGeometry(mesh.geometry, terrain);
+      return;
+    }
+    const p = mesh.geometry.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      pt.fromBufferAttribute(p, i).applyMatrix4(matrix);
+      const h = terrain.elevationAt(pt.x, -pt.z);
+      p.setXYZ(i, p.getX(i) + h * up.x, p.getY(i) + h * up.y, p.getZ(i) + h * up.z);
+    }
+    p.needsUpdate = true;
+    mesh.geometry.boundingBox = mesh.geometry.boundingSphere = null;
+  });
 }
 
 // Shift one instance by the ground under its center, and lean each of its axes with the slope.
@@ -460,7 +510,8 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
             const j = (i + 2) % ring.length;
             skirt(b, ring[i] / 10, -ring[i + 1] / 10, ring[j] / 10, -ring[j + 1] / 10, 0.3);
           }
-    } else if (d.instances) seatInstances(root, d.instances);
+    } else if (!root.isMesh) continue; // Street detail has its own ground pass.
+    else if (d.instances) seatInstances(root, d.instances);
     else if (d.bldgID) {
       const b = byId(d.bldgID);
       if (b) seatShell(root, () => b);
@@ -477,7 +528,9 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
       if (mesh.name !== "Glazing" || !mesh.userData.instances) continue;
       const m = mesh.instanceMatrix.array;
       mesh.userData.instances.forEach((row, i) => {
-        const { base, high } = site(find(row)), k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
+        const b = find(row);
+        if (!b) return;
+        const { base, high } = site(b), k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
         if (high - base < BURY + 0.2) return;
         if (terrain.elevationAt(m[k + 12], -m[k + 14]) < base + y - half + 0.5) return;
         if (!found.has(row)) found.set(row, []);
@@ -531,13 +584,27 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
   // foundation, so its bricks keep their size however deep it goes.
   function seatInstances(mesh, rows) {
     const m = mesh.instanceMatrix.array, color = new T.Color();
+    const bases = mesh.material.userData.architecture && new Float32Array(mesh.count);
+    if (bases) mesh.geometry.setAttribute("wallBase", new T.InstancedBufferAttribute(bases, 1));
     for (let i = 0; i < mesh.count; i++) {
-      const { base, bottom } = site(find(rows[i])), k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
+      const b = find(rows[i]), k = 16 * i, half = m[k + 5] / 2, y = m[k + 13];
+      // Street furniture can share a batch with a building, without a source row.
+      if (!b) {
+        const h = terrain.elevationAt(m[k + 12], -m[k + 14]);
+        if (bases) bases[i] = h;
+        m[k + 13] += h;
+        continue;
+      }
+      const { base, bottom } = site(b);
+      if (bases) bases[i] = base;
       m[k + 13] += base;
+      // Mass Ave columns, doorways and display panels keep their full dimensions.
+      if (mesh.name !== "Architectural trim" && mesh.name !== "Glazing") continue;
       if (y - half > 0.03) {
         if (besideSunk(rows[i], m[k + 12], y, m[k + 14])) m.fill(0, k, k + 12);
         continue;
       }
+      if (!mesh.instanceColor || mesh.name === "Glazing") continue;
       mesh.getColorAt(i, color);
       const batch = mesh.material.map && !plain ? brick : stone;
       if (!course.has(rows[i])) course.set(rows[i], [batch, color.clone()]);
@@ -558,25 +625,45 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
     const faces = (index ? index.length : p.count) / 3, moved = index && new Uint8Array(p.count);
     // A stoop's own boxes start just below ground. Deepen those instead of adding a wall.
     const solid = mesh.name === "Illustrated entry";
+    const bases = mesh.material.userData.architecture && new Float32Array(p.count);
+    if (bases) mesh.geometry.setAttribute("wallBase", new T.BufferAttribute(bases, 1));
+    // Killian Court is a single rotated assembly. Its wings share a base,
+    // but its courtyard surfaces have no building row and follow the ground.
+    const court = mesh.name === "MIT · Killian Court";
+    const world = new T.Vector3();
+    if (court) mesh.updateWorldMatrix(true, false);
+    const level = (i) => {
+      world.fromBufferAttribute(p, i);
+      if (court) world.applyMatrix4(mesh.matrixWorld);
+      return terrain.elevationAt(world.x, -world.z);
+    };
     const { uv, color } = mesh.geometry.attributes, blank = { pos: [], uv: [], color: [], rows: [] };
     const windows = !plain && !index && !solid && uv && color && mesh.material.map;
+    const extend = index && !mesh.name.startsWith("Avenue ");
     for (let f = 0; f < faces; f++) {
-      const b = owner(f), { base, bottom } = site(b), v = [0, 1, 2].map((c) => (index ? index[3 * f + c] : 3 * f + c));
-      const at = v.map((i) => [p.getX(i), moved?.[i] ? NaN : p.getY(i), p.getZ(i)]);
-      if (!solid && !index)
+      const b = owner(f), siteAt = b && site(court ? find(17173) : b);
+      const first = 3 * f;
+      // Most faces in a detailed block are indexed, or lie wholly above
+      // the foundation. Only allocate corner coordinates for possible skirts.
+      if (b && !solid && !index && (p.getY(first) < 0.6 || p.getY(first + 1) < 0.6 || p.getY(first + 2) < 0.6)) {
+        const at = [first, first + 1, first + 2].map(i => [p.getX(i), p.getY(i), p.getZ(i)]);
         for (let c = 0; c < 3; c++) {
           const a = at[c], e = at[(c + 1) % 3], o = at[(c + 2) % 3];
           if (a[1] >= 0.6 || e[1] >= 0.6 || !upright(a, e, o)) continue;
           skirt(b, a[0], a[2], e[0], e[2], Math.min(a[1], e[1]));
-          if (windows && !b.detailed) blankWall(b, blank, p, uv, color, [v[c], v[(c + 1) % 3], v[(c + 2) % 3]]);
+          if (windows && !b.detailed)
+            blankWall(b, blank, p, uv, color, [first + c, first + (c + 1) % 3, first + (c + 2) % 3]);
         }
+      }
       for (let c = 0; c < 3; c++) {
-        const i = v[c];
+        const i = index ? index[first + c] : first + c;
         if (moved?.[i]) continue;
         if (moved) moved[i] = 1;
-        const h = at[c][1];
-        p.setY(i, solid ? (h < -0.2 ? bottom : base + h)
-          : index && h < 0.06 ? Math.min(base + h, terrain.elevationAt(at[c][0], -at[c][2]) - MARGIN) : base + h);
+        const base = b ? siteAt.base : level(i), h = p.getY(i);
+        if (bases) bases[i] = base;
+        const y = !b ? base + h : solid && h < -0.2 ? siteAt.bottom
+          : extend && h < 0.06 ? Math.min(base + h, level(i) - MARGIN) : base + h;
+        p.setY(i, y);
       }
     }
     p.needsUpdate = true;

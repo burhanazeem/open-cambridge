@@ -20,6 +20,23 @@ test("Unrecognized lighting links open in daylight", () => {
   }
 });
 
+test("Every sky draws at far depth after opaque buildings and before transparent weather", () => {
+  const { dome, lighting } = setup();
+  const live = { name: "rain", offset: [120, 90, 50], cloudBias: 0.3, nightFactor: 0.2 };
+  for (const name of ["day", "morning", "golden", "autumn", "springAfterRain", "blueHourEmber", "rain", "live", "day"]) {
+    lighting.set(name, false, false, live);
+    const material = dome.material;
+    assert.ok(dome.visible && dome.renderOrder > 0 && dome.renderOrder < 20);
+    assert.equal(material.transparent, false);
+    assert.equal(material.depthTest, true);
+    assert.equal(material.depthFunc, T.LessEqualDepth);
+    assert.equal(material.depthWrite, false);
+    const shader = { vertexShader: material.vertexShader ?? T.ShaderLib.basic.vertexShader };
+    material.onBeforeCompile(shader);
+    assert.match(shader.vertexShader, /gl_Position\s*=.*\.xyww;/, name);
+  }
+});
+
 test("The sky follows the sun when the scene moves between blocks", () => {
   const { sun, lighting, dome } = setup();
   for (const name of ["morning", "golden", "springAfterRain", "blueHourEmber"]) {

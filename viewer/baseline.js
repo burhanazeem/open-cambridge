@@ -21,14 +21,6 @@ const bands = [
   ["#9b9d96", "No 3D match"],
   ["#f03758", "Review date"],
 ];
-const norm = (s) =>
-  String(s || "")
-    .toLowerCase()
-    .replace(/street\b/g, "st")
-    .replace(/avenue\b/g, "ave")
-    .replace(/massachusetts\b/g, "mass")
-    .replace(/road\b/g, "rd")
-    .replace(/[^a-z0-9]/g, "");
 const box = (polys) => {
   let l = Infinity,
     r = -Infinity,
@@ -65,6 +57,25 @@ let W,
   zoomReady = false;
 let conflicts = [],
   reviewIndex = -1;
+let mapSearch = () => [],
+  doors = new Map(),
+  found = [],
+  addressUi = null;
+const escapeHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+async function unpack(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw Error("Missing " + url);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  if (bytes[0] !== 31) return JSON.parse(new TextDecoder().decode(bytes));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+}
+function showLotAddresses(p) {
+  const el = $("lotAddresses");
+  el.replaceChildren();
+  if (!p || !addressUi) return;
+  el.innerHTML = addressUi.addressList(doors.get(p[2]), p[0], escapeHtml);
+}
 const layers = {},
   flight = Object.create(null),
   params = new URLSearchParams(location.hash.slice(1));
@@ -133,6 +144,34 @@ function placeRaster(asset) {
 let transitLayer, transitLoading, transitKey;
 let railLayer, railLoading;
 let busLayer, busLoading, busWanted = "";   // the route from the link, until the route list loads
+// Keep the selected vehicle by MBTA ID. Stops and historical stations are static.
+function setTransitPick(pick, found) {
+  // Updating a vehicle's text must not remove a source link under keyboard focus.
+  if (found?.vehicleId && found.vehicleId === pick.dataset.vehicle &&
+      found.sources.length === pick.children.length &&
+      found.sources.every((source, i) => pick.children[i].href === new URL(source.url || source).href)) {
+    pick.firstChild.textContent = found.text + " ";
+    return;
+  }
+  delete pick.dataset.vehicle;
+  if (!found) return void (pick.textContent = "");
+  if (found.vehicleId) pick.dataset.vehicle = found.vehicleId;
+  pick.textContent = found.text + " ";
+  for (const source of found.sources) {
+    const url = source.url || source;
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = new URL(url).hostname + " ↗";
+    pick.append(link, " ");
+  }
+}
+function refreshTransitPick(pick, layer) {
+  if (pick.dataset.vehicle) setTransitPick(pick, layer.vehicleHit(pick.dataset.vehicle));
+  const tip = $("railTip");
+  if (tip.dataset.live === pick.id) tip.hidden = true;
+}
 function busText() {
   if (!busLayer) return;
   $("busDetail").textContent = busLayer.details();
@@ -208,11 +247,13 @@ async function enableShops() {
     if (request !== shopRequest || !$("shops").checked) return;
     [shopModule, shopLayer] = loaded;
   } catch {
-    if (request !== shopRequest) return;
+    // A failed load must be retried even if the layer was switched off while waiting.
     shopLoading = undefined;
+    if (request !== shopRequest) return;
     $("shops").checked = false;
     $("shopKey").hidden = true;
     $("shopError").hidden = false;
+    share();
     return;
   }
   $("shopError").hidden = true;
@@ -234,7 +275,7 @@ async function enableBus(route) {
   $("busKey").hidden = !$("bus").checked;
   if (!$("bus").checked) {
     busLayer?.stop();
-    $("busPick").textContent = "";
+    setTransitPick($("busPick"), null);
     $("railTip").hidden = true;
     return paint();
   }
@@ -244,11 +285,12 @@ async function enableBus(route) {
     if (request !== busRequest || !$("bus").checked) return;
     busLayer = loaded;
   } catch {
-    if (request !== busRequest) return;
     busLoading = undefined;
+    if (request !== busRequest) return;
     $("bus").checked = false;
     $("busKey").hidden = true;
     $("busError").hidden = false;
+    share();
     return;
   }
   $("busError").hidden = true;
@@ -259,10 +301,7 @@ async function enableBus(route) {
   busWanted = "";
   busLayer.state.route = $("busRoute").value;
   busLayer.state.onchange = () => {
-    if (busLayer.state.error) {
-      $("busPick").textContent = "";
-      $("railTip").hidden = true;
-    }
+    refreshTransitPick($("busPick"), busLayer);
     busText();
     paint();
   };
@@ -320,7 +359,7 @@ async function enableRail(mode) {
   $("railKey").hidden = !$("rail").checked;
   if (!$("rail").checked) {
     railLayer?.stop();
-    $("railPick").textContent = "";
+    setTransitPick($("railPick"), null);
     $("railTip").hidden = true;
     return paint();
   }
@@ -331,19 +370,17 @@ async function enableRail(mode) {
     if (request !== railRequest || !$("rail").checked) return;
     railLayer = loaded;
   } catch {
-    if (request !== railRequest) return;
     railLoading = undefined;
+    if (request !== railRequest) return;
     $("rail").checked = false;
     $("railKey").hidden = true;
     $("railError").hidden = false;
+    share();
     return;
   }
   $("railError").hidden = true;
   railLayer.state.onchange = () => {
-    if (railLayer.state.liveError) {
-      $("railTip").hidden = true;
-      $("railPick").textContent = "";
-    }
+    refreshTransitPick($("railPick"), railLayer);
     railText();
     paint();
   };
@@ -364,9 +401,11 @@ function shopHover(a, b) {
 function railHover(e) {
   const tip = $("railTip");
   if (compare && e.offsetX < W * split) return void (tip.hidden = true);
-  const found = e.pointerType === "mouse" && (($("rail").checked && railLayer?.hit(e.offsetX, e.offsetY)) ||
+  const train = e.pointerType === "mouse" && $("rail").checked && railLayer?.hit(e.offsetX, e.offsetY);
+  const found = e.pointerType === "mouse" && (train ||
     ($("bus").checked && busLayer?.hit(e.offsetX, e.offsetY)) || shopHover(e.offsetX, e.offsetY));
   if (!found) return void (tip.hidden = true);
+  tip.dataset.live = found.vehicleId ? (train ? "railPick" : "busPick") : "";
   const card = found.card || { title: found.text.split(". ")[0], lines: [found.text.split(". ").slice(1).join(". ")] };
   tip.replaceChildren();
   const title = document.createElement("strong");
@@ -383,13 +422,15 @@ function railHover(e) {
 }
 function setRailMode(mode, apply = true) {
   document.querySelectorAll("#railKey [data-rail]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rail === mode)));
-  $("railPick").textContent = "";
+  setTransitPick($("railPick"), null);
+  $("railTip").hidden = true;
   if (apply && railLayer) {
     railLayer.setMode(mode);
     railText();
     paint();
-    share();
   }
+  // A mode can be chosen before the route data has finished loading.
+  if (apply) share();
 }
 function inspectTransit(key, moveCamera = true) {
   const f = transitLayer.byKey(key);
@@ -563,6 +604,7 @@ async function refresh(n) {
   paint();
 }
 function changed(delay = 290) {
+  $("railTip").hidden = true;
   x = bound(x, -13600, 12700);
   y = bound(y, -9350, 9580);
   z = bound(z, Math.min(W / 27000, H / 19600), 4.3);
@@ -845,6 +887,7 @@ function select(i, b) {
   if (!p && !b) {
     $("sub").textContent = "City inventory";
     $("parcel").textContent = "12,920 parcel polygons";
+    showLotAddresses(null);
     row("Footprint features", format(B.length));
     row("Matched 3D records", "13,567");
     row("From 2010", "11,706");
@@ -854,6 +897,7 @@ function select(i, b) {
   }
   $("sub").textContent = p ? "Map–lot · " + p[1] : "No parcel match";
   $("parcel").textContent = p?.[0] || b?.[9]?.name || p?.[2] || "Unlabeled footprint";
+  showLotAddresses(p);
   if (p) {
     row("Mapped area", format(p.area) + " ft²");
     row("City land area", p[5] ? format(p[5]) + " ft²" : "Unknown");
@@ -877,6 +921,7 @@ function select(i, b) {
         "Layer dates describe revisions. Actual survey dates may differ. Parcel areas use the mapped polygon and the city land use record.";
   if (p) {
     link("3D parcel →", "Cambridge.html#" + p[2]);
+    link("Check zoning →", "lots/#" + p[2]);
     const exact = b?.[2] === "BLDG" && b[5][0]?.[0] === i;
     link("Street view →", "walk.html#" + p[2] + (exact ? "~row-" + b[4] : ""));
   }
@@ -892,6 +937,23 @@ function focus(i, b) {
   $("search").value = "";
   $("suggest").hidden = true;
 }
+function openHit(hit) {
+  if (!hit) return;
+  if (hit.point) {
+    select(-1, null);
+    $("where").value = "custom";
+    $("parcel").textContent = hit.label;
+    $("sub").textContent = "Map location";
+    $("explain").textContent = "This City address has no linked parcel. The map is centered on the City's point.";
+    move(hit.point[0], hit.point[1], 380);
+    $("search").value = "";
+    $("suggest").hidden = true;
+    return;
+  }
+  const p = P[hit.lot];
+  const building = hit.building && B.find((b) => b[0] === hit.building && b[5][0]?.[0] === hit.lot);
+  focus(hit.lot, hit.landmark || building || addressUi?.matchingLandmark(p, $("search").value));
+}
 function pick(a, b) {
   if (compare && a < W * split) {
     note("Select a lot on the 2026 side.");
@@ -902,16 +964,7 @@ function pick(a, b) {
     const found = trainHit || ($("bus").checked && busLayer?.hit(a, b));
     if (found) {
       const pick = $(trainHit ? "railPick" : "busPick");
-      pick.textContent = found.text + " ";
-      for (const source of found.sources) {
-        const url = source.url || source;
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = new URL(url).hostname + " ↗";
-        pick.append(link, " ");
-      }
+      setTransitPick(pick, found);
       if (innerWidth <= 730) $(pick.id === "busPick" ? "busKey" : "railKey").scrollIntoView({ block: "nearest" });
       return;
     }
@@ -1024,7 +1077,8 @@ function bind() {
   $("rail").onchange = () => { enableRail(); share(); };
   $("bus").onchange = () => { enableBus(); share(); };
   $("busRoute").onchange = () => {
-    $("busPick").textContent = "";
+    setTransitPick($("busPick"), null);
+    $("railTip").hidden = true;
     if (busLayer) busLayer.state.route = $("busRoute").value;
     busText();
     paint();
@@ -1032,6 +1086,8 @@ function bind() {
   };
   document.querySelectorAll("#railKey [data-rail]").forEach(b => (b.onclick = () => setRailMode(b.dataset.rail)));
   $("railYearIn").oninput = () => {
+    setTransitPick($("railPick"), null);
+    $("railTip").hidden = true;
     if (railLayer) railLayer.state.year = railYear();
     railText();
     paint();
@@ -1084,6 +1140,7 @@ function bind() {
   };
   const points = new Map();
   let drag;
+  canvas.onpointerleave = () => { $("railTip").hidden = true; };
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId);
     points.set(e.pointerId, e);
@@ -1127,36 +1184,41 @@ function bind() {
     list = $("suggest");
   q.oninput = () => {
     list.replaceChildren();
-    const s = norm(q.value);
-    if (!s) {
+    found = [];
+    if (!q.value.trim()) {
       list.hidden = true;
       return;
     }
-    const rank = [];
-    P.forEach((p, i) => {
-      const a = p.terms;
-      if (a.some((t) => t.includes(s)))
-        rank.push([a.includes(s) ? 0 : a.some((t) => t.startsWith(s)) ? 1 : 2, i]);
-    });
-    rank.sort((a, b) => a[0] - b[0]);
-    for (const [, i] of rank.slice(0, 10)) {
-      const p = P[i],
+    found = mapSearch(q.value, 10);
+    for (const [n, hit] of found.entries()) {
+      const p = P[hit.lot],
         b = document.createElement("button");
-      b.textContent = (p[0] || p[2]) + " · " + p[1];
-      const landmark = p.landmarks?.find((t) =>
-        [t[9].name, t[9].address].some((v) => norm(v).includes(s)),
-      );
-      if (landmark) b.textContent = landmark[9].name + " · " + (landmark[9].address || p[0]);
-      b.onclick = () => focus(i, landmark);
+      b.dataset.hit = n;
+      const landmark = hit.landmark || addressUi?.matchingLandmark(p, q.value);
+      b.textContent = landmark
+        ? landmark[9].name + " · " + (landmark[9].address || p[0])
+        : (hit.label || p?.[0] || p?.[2] || "") + " · " + (hit.point ? "Map location" : p[1]);
+      b.onclick = () => openHit(hit);
       list.append(b);
     }
-    if (!rank.length) list.textContent = "No matching parcel";
+    if (!found.length) list.textContent = "No matching parcel";
     list.hidden = false;
   };
   q.onkeydown = (e) => {
-    if (e.key === "Enter") list.querySelector("button")?.click();
-    if (e.key === "Escape") list.hidden = true;
+    if (!list.hidden && !e.isComposing && e.key === "Enter") {
+      const btn = list.querySelector("button");
+      if (!found[btn?.dataset.hit]?.elsewhere) btn?.click();
+    }
   };
+  // Classic script: load the shared helper without turning this file into a module.
+  import("./search-keys.mjs").then(({ bindSearchKeys }) => {
+    bindSearchKeys(q, list, {
+      close: () => {
+        list.hidden = true;
+      },
+      open: () => !list.hidden,
+    });
+  });
   document.addEventListener("pointerdown", (e) => {
     if (!e.target.closest("#searchBox")) list.hidden = true;
   });
@@ -1178,18 +1240,13 @@ async function init() {
   for (const poly of water) poly.box = box([poly]);
   for (const p of P) {
     p.box = box(p[8]);
-    p.terms = [p[0], p[1], p[2]].map(norm);
     p.area = p[9];
   }
   for (const b of B) {
     b.box = box(b[3]);
     const p = P[b[5][0]?.[0]];
     if (!p) continue;
-    if (b[9]?.name) {
-      p.terms.push(norm(b[9].name));
-      if (b[9]?.address) p.terms.push(norm(b[9].address));
-      (p.landmarks ??= []).push(b);
-    }
+    if (b[9]?.name) (p.landmarks ??= []).push(b);
     const score = (b[2] === "BLDG" ? 1e8 : 0) + (b.box[2] - b.box[0]) * (b.box[3] - b.box[1]);
     if (!p.main || score > p.score) {
       p.main = b;
@@ -1199,6 +1256,15 @@ async function init() {
   conflicts = B.filter((b) => band(b) === 5 && b[5]?.length).sort(
     (a, b) => (b[9]?.completed || 0) - (a[9]?.completed || 0) || a[4] - b[4],
   );
+  addressUi = await import("./baseline-search.mjs");
+  mapSearch = addressUi.createMapSearch(P, B);
+  addressUi.placeAddressTip();
+  unpack("walk/addresses.json.gz").then((addresses) => {
+    mapSearch = addressUi.createMapSearch(P, B, addresses);
+    doors = addressUi.addressesByLot(addresses);
+    showLotAddresses(P[selected]);
+    if (document.activeElement === $("search") && $("search").value) $("search").oninput();
+  }).catch((e) => console.warn("Address list unavailable", e));
   resize();
   bind();
   zoomReady = true;

@@ -25,7 +25,7 @@ for (const [name, digest] of Object.entries(index.inputs_sha256)) {
 }
 const sites = JSON.parse(gunzipSync(await readFile(new URL("walk/sites.dat", root))));
 const source = new Map(sites.B.map(b => [b[4], b]));
-const lots = new Set(), seen = new Set();
+const lots = new Map(), seen = new Set(), exported = new Map();
 let solids = 0, holes = 0, links = 0;
 for (const tile of index.tiles) {
   const data = await readFile(new URL(tile.json.file, base));
@@ -40,14 +40,37 @@ for (const tile of index.tiles) {
   assert.equal(info.buildings.length, tile.footprints);
   assert.deepEqual(info.offset_m, tile.offset_m);
   assert.deepEqual(doc.scenes[0].extras.offset_m, tile.offset_m);
-  for (const p of Object.values(info.lots)) lots.add(p.loc_id);
+  const [low, high] = tile.bounds_m;
+  const inside = (axis, value) => {
+    const world = value + tile.offset_m[axis];
+    return low[axis] <= world && world <= high[axis];
+  };
+  for (const mesh of doc.meshes) {
+    for (const primitive of mesh.primitives) {
+      const position = doc.accessors[primitive.attributes.POSITION];
+      for (const axis of [0, 1, 2])
+        assert.ok(inside(axis, position.min[axis]) && inside(axis, position.max[axis]),
+          "Mesh outside tile bounds: " + mesh.name);
+    }
+  }
+  for (const [key, p] of Object.entries(info.lots)) {
+    if (lots.has(key)) assert.equal(lots.get(key), p.loc_id);
+    lots.set(key, p.loc_id);
+  }
   for (const b of info.buildings) {
     const [id, ft, kind, shape, row, overlaps] = source.get(b.source_row);
     assert.ok(!seen.has(row), "Duplicate building owner " + row);
     seen.add(row);
     assert.deepEqual([b.building_id, b.peak_ft, b.kind], [id, ft, kind]);
     assert.deepEqual(b.parts.map(p => p.length), shape.map(p => p.length));
+    // Some outlines overhang the cell but have no corresponding GLB, e.g. row 17913.
+    if (!b.mesh) {
+      for (const [x, z] of b.parts.flat(2))
+        assert.ok(inside(0, x) && inside(2, z), "Footprint outside tile bounds: " + row);
+    }
+    assert.equal(b.height_m, ft ? ft * (1200 / 3937) : null, "Source height on row " + row);
     assert.equal(b.overlaps.length, overlaps.length);
+    exported.set(row, b.overlaps);
     links += b.overlaps.length;
     holes += b.parts.reduce((s, p) => s + p.length - 1, 0);
     assert.equal(Boolean(b.mesh), Boolean(ft && ["BLDG", "OUTBLDG", "MOBILE"].includes(kind)));
@@ -59,7 +82,17 @@ for (const tile of index.tiles) {
   }
 }
 assert.equal(seen.size, sites.B.length);
-assert.deepEqual(lots, new Set(sites.P.map(p => p[2])));
+assert.deepEqual(new Set(lots.values()), new Set(sites.P.map(p => p[2])));
+// A building may reference a parcel clipped into a different tile. Compare
+// only once all fragments are known. The atlas rounds shares to four decimals.
+for (const [row, links] of exported) {
+  const expected = source.get(row)[5];
+  for (const [i, [guid, pct]] of links.entries()) {
+    const [lot, share] = expected[i];
+    assert.equal(lots.get(guid), sites.P[lot][2], "Parcel on row " + row);
+    assert.ok(Math.abs(pct - share) <= .000051, "Parcel share on row " + row);
+  }
+}
 console.log({ tiles: index.tiles.length, lots: lots.size, footprints: seen.size, solids, holes, links });
 
 // 125 sample positions with a 125 m window and 100 m of prefetch to the east.

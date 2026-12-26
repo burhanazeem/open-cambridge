@@ -186,3 +186,6 @@ export async function traffic(T,scene,options={}){
   })
   return t=>{for(const update of cars)update(t)}
 }
+
+// Shared with the Memorial Drive fastback.
+export { finish, roadLight, registration }

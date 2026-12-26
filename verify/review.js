@@ -23,6 +23,17 @@ function matches(r,key){
   if(key==="demo")return !!r.demo;
   return r.flags.includes(key);
 }
+const fold=s=>String(s||"").toLowerCase().replace(/street\b/g,"st").replace(/avenue\b/g,"ave").replace(/road\b/g,"rd").replace(/massachusetts\b/g,"mass").replace(/\s+/g," ").trim();
+// Check the digits at the actual match, including matches inside historical notes.
+// A different occurrence of the same number elsewhere in a note is irrelevant.
+function matchesText(text,query){
+  for(let at=text.indexOf(query);at!==-1;at=text.indexOf(query,at+1)){
+    if(/^\d/.test(query)&&/\d/.test(text.charAt(at-1)))continue;
+    if(/\d$/.test(query)&&/\d/.test(text.charAt(at+query.length)))continue;
+    return true;
+  }
+  return false;
+}
 function url(r){return "https://burhanazeem.github.io/open-cambridge/baseline.html#lot="+encodeURIComponent(r.parcel)+"&row="+r.row+"&dates=1";}
 // Opening an issue draft is a separate, explicit action from local research.
 function correction(r){
@@ -67,8 +78,8 @@ function link(title,href){
   const a=make("a",title);a.href=href;a.target="_blank";a.rel="noopener noreferrer";return a;
 }
 function paint(){
-  const filter=$("filter").value,q=$("q").value.trim().toLowerCase(),needle=q.replace(/\s+/g," ");
-  selected=rows.filter(r=>matches(r,filter)&&(q.startsWith("#")?String(r.row)===q.slice(1):r.terms.includes(needle)));
+  const filter=$("filter").value,q=$("q").value.trim().toLowerCase(),needle=fold(q);
+  selected=rows.filter(r=>matches(r,filter)&&(q.startsWith("#")?String(r.row)===q.slice(1):!needle||r.terms.some(text=>matchesText(text,needle))));
   const offset=page*size;
   $("count").textContent=selected.length?(offset+1)+"–"+Math.min(offset+size,selected.length)+" of "+selected.length.toLocaleString("en-US")+" footprints":"No matching buildings. Try a street name or clear the filter.";
   $("prev").disabled=!page;$("next").disabled=offset+size>=selected.length;
@@ -106,10 +117,13 @@ async function start(){
   const res=await fetch("buildings.json");
   if(!res.ok)throw Error("Review index missing");
   const data=await res.json();digest=data.inputs["data/building-dates.csv"];
+  const city=data.addresses||{};
   rows=data.rows.map(vals=>{
     const r=Object.fromEntries(data.columns.map((c,i)=>[c,vals[i]]));
     r.notes=data.notes?.[r.row]||[];
-    r.terms=[r.address,r.street,r.parcel,r.building,r.map_lot,...r.notes.map(e=>e.description)].join(" ").toLowerCase();return r;
+    r.terms=[...new Set([r.street,r.parcel,r.building,r.map_lot,r.address,r.wall,
+      ...(city[r.parcel]||[]),...r.notes.map(e=>e.description)].filter(Boolean).flatMap(value=>[value.toLowerCase(),fold(value)]))];
+    return r;
   });
   rows.sort((a,b)=>Number(b.flags.includes("later_date"))-Number(a.flags.includes("later_date"))||
     Number(!a.address)-Number(!b.address)||a.street.localeCompare(b.street)||parseInt(a.address)-parseInt(b.address)||a.row-b.row);

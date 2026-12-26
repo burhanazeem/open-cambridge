@@ -1,5 +1,6 @@
 // Art direction for Illustrated mode. Offsets use local feet (east, up, south).
 // The static presets are visual comparisons. Live Cambridge supplies its own offset.
+import { riverDaylight } from "./river-daylight.mjs";
 import { liveSkyGLSL, streetSkyGLSL } from "./street-sky.js";
 import * as T from "three";
 
@@ -49,6 +50,21 @@ const looks = {
     low: 0x8f87a0,
     halo: 0x542821,
   },
+  autumn: {
+    offset: [101, 148, 222],
+    sun: 0xffe8c8,
+    strength: 3.0,
+    sky: 0xc6defa,
+    ground: 0xd1bdaf,
+    fill: 1.44,
+    haze: 0xbccbd8,
+    density: .00148,
+    foliage: 0xfff2db,
+    high: 0x1365a3,
+    low: 0xc6d9e6,
+    halo: 0xffdeac,
+    mobile: { background: 0xabcbe5, strength: 1.85, fill: 1.62 },
+  },
   morning: {
     offset: [251, 120, 78],
     sun: 0xffdea9,
@@ -97,6 +113,7 @@ export function lightName(value) {
 function skyMaterial(texture) {
   return new T.ShaderMaterial({
     uniforms: {
+      autumn: { value: false },
       clouds: { value: texture },
       cloudBias: { value: 0 },
       cloudShift: { value: new T.Vector2() },
@@ -117,16 +134,45 @@ function skyMaterial(texture) {
       void main(){
         ray = position;
         cloudUV = vec2(uv.x, uv.y * 2.0 - .85);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+        gl_Position = (projectionMatrix * modelViewMatrix * vec4(position, 1.)).xyww;
       }`,
     fragmentShader: `
       varying vec3 ray;
       varying vec2 cloudUV;
       uniform sampler2D clouds;
       uniform float dusk, mist;
-      uniform bool lite;
+      uniform bool lite, autumn;
       ${streetSkyGLSL}
       uniform vec3 towardSun, high, low, halo;
+      // Autumn cloud banks adapted from Boston Drive atmosphere.js (MIT,
+      // BOSTON-DRIVE-LICENSE). Keep the shared street noise and sun vector.
+      float cloudBank(vec2 uv) {
+        const mat2 roll = mat2(1.63,1.19,-1.19,1.63);
+        float cloud = .55 * oc_noise(uv);
+        uv = roll * uv; cloud += .245 * oc_noise(uv);
+        uv = roll * uv; cloud += .128 * oc_noise(uv);
+        uv = roll * uv; cloud += .065 * oc_noise(uv);
+        if(lite) return cloud;
+        uv = roll * uv; cloud += .035 * oc_noise(uv);
+        return cloud + .019 * oc_noise(roll * uv);
+      }
+      vec3 autumnSky(vec3 dir, float h, float g) {
+        vec3 blue = mix(high,low,exp(-5.7*h));
+        vec2 st = dir.xz / (.077+h);
+        vec3 silk = vec3(.72,.82,.98);
+        if(!lite) {
+          float cloud = cloudBank(st*vec2(1.3,5.5)+vec2(.04,3.9));
+          blue = mix(blue,silk,.39*smoothstep(.57,.77,cloud));
+        }
+        vec2 p = st * 1.63 + vec2(22.,9.);
+        float n = cloudBank(p);
+        float shade = lite ? .6 : cloudBank(p + towardSun.xz*.18);
+        float lit = clamp(.68 + 2.23*(n-shade) - 1.04*(n-.575),0.,1.);
+        vec3 clouds = mix(vec3(.405,.5,.625),vec3(1.18,1.16,1.08),lit);
+        float cover = smoothstep(.54,.655,n)*smoothstep(.012,.135,h);
+        blue += halo*(.125*pow(g,4.) + .87*pow(g,109.));
+        return mix(blue,clouds,cover*.96);
+      }
       void main(){
         vec3 dir = normalize(ray);
         float h = max(dir.y, 0.);
@@ -135,11 +181,13 @@ function skyMaterial(texture) {
         vec3 cloud = texture2D(clouds, cloudUV).rgb;
         float wisps = smoothstep(.22, .95, cloud.r) * smoothstep(.10, .48, h);
         sky = mix(sky, mix(low, vec3(1.), .38), wisps * mix(.85,.085,dusk));
-        if (dusk < .5) {
+        if (autumn) {
+          sky = autumnSky(dir,h,proximity);
+        } else if (dusk < .5) {
           vec3 layers = streetSkyDepth(dir,towardSun,high,low,halo,mist,lite);
           sky = mix(sky, layers, .84);
         }
-        sky += halo * (.64 * pow(proximity, 4.) + 1.2 * pow(proximity, 90.));
+        if (!autumn) sky += halo * (.64 * pow(proximity, 4.) + 1.2 * pow(proximity, 90.));
         sky += (1.-dusk)*vec3(1., .9, .63) * smoothstep(.99990, .99997, proximity);
         gl_FragColor = vec4(sky, 1.);
         #include <colorspace_fragment>
@@ -150,6 +198,16 @@ function skyMaterial(texture) {
 export function createLighting(sun, fill, dome, fog, background) {
   const defaultBackground = background?.clone();
   const daylight = dome.material;
+  // Draw after opaque scenery, before transparent weather and overlays.
+  // Keep the original UVs and force far depth even beyond the dome's radius.
+  dome.renderOrder = 10;
+  daylight.depthWrite = false;
+  daylight.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace(
+      "#include <project_vertex>",
+      "#include <project_vertex>\n gl_Position = gl_Position.xyww;",
+    );
+  };
   const tinted = skyMaterial(daylight.map);
   const u = tinted.uniforms;
   const towardMoon = new T.Vector3();
@@ -161,8 +219,25 @@ export function createLighting(sun, fill, dome, fog, background) {
   });
   const midnight = new T.Color();
   let look = looks.day;
+  let corridor = false, skyLayer, selected = daylight, lightKey = "day";
+  // Wait until the first illustrated block. Preserve Walk's original sky,
+  // weather feed and window lookup when leaving the two corridors.
+  function selectDome() {
+    if (corridor && dome.visible && selected !== liveDome) {
+      skyLayer ??= riverDaylight(u.towardSun.value);
+      if (skyLayer.set(lightKey, u.lite.value)) {
+        dome.material = skyLayer.material;
+        return;
+      }
+    }
+    dome.material = selected;
+  }
   return {
     windowSky: u,
+    corridor(on) {
+      corridor = on;
+      selectDome();
+    },
     drift(wind, dt) {
       // Project wind in metres per second onto an illustrated 800 m cloud deck.
       if (dome.material !== liveDome || u.cloudBias.value === -0.5 || !(wind[0] || wind[1])) return false;
@@ -188,7 +263,9 @@ export function createLighting(sun, fill, dome, fog, background) {
       fill.intensity = mobile?.fill ?? look.fill;
       fog.color.setHex(look.haze);
       dome.visible = !plain;
-      dome.material = current ? liveDome : look === looks.day ? daylight : tinted;
+      selected = current ? liveDome : look === looks.day ? daylight : tinted;
+      lightKey = preset;
+      u.autumn.value = look === looks.autumn;
       u.cloudBias.value = current?.cloudBias ?? 0;
       u.nightFactor.value = current?.nightFactor ?? 0;
       if (current) {
@@ -214,6 +291,7 @@ export function createLighting(sun, fill, dome, fog, background) {
         sun.intensity *= 1 - .86 * night;
         fill.intensity = T.MathUtils.lerp(fill.intensity, 1.05, night);
       }
+      selectDome();
       return sun.castShadow;
     },
     setFog(plain, roof) {
@@ -224,6 +302,8 @@ export function createLighting(sun, fill, dome, fog, background) {
       // The canopy cards carry their own shading in the vertex colors.
       for (const mesh of group.children) {
         mesh.material.color.setHex(look.foliage);
+        const autumn = mesh.material.userData?.autumn;
+        if (autumn) autumn.value = look === looks.autumn;
         if (u.nightFactor.value) mesh.material.color.lerp(midnight.setHex(0x414576), u.nightFactor.value);
         mesh.material.userData?.crownSun?.fromArray(look.offset).normalize();
       }

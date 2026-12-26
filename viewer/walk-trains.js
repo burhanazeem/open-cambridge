@@ -154,6 +154,29 @@ export function seriesAt(values, cum, d) {
   return a + (b - a) * (d - cum[k - 1]) / (cum[k] - cum[k - 1] || 1);
 }
 
+// For drawing cars and tracks only. Interpolate by distance between matching
+// subway or elevated grades. Leave other gaps undrawn and the source untouched.
+function displayProfile(source, cum) {
+  if (!source?.grade?.includes(null)) return source;
+  const grade = source.grade.slice();
+  const depth = source.depth_ft?.slice(), height = source.height_ft?.slice();
+  for (let k = 0; k < grade.length; k++) {
+    if (grade[k] != null) continue;
+    const left = k - 1;
+    while (k < grade.length && grade[k] == null) k++;
+    if (left < 0 || k === grade.length || grade[left] !== grade[k]) continue;
+    const values = grade[k] === 7 ? depth : grade[k] === 4 ? height : null;
+    if (values?.[left] == null || values[k] == null) continue;
+    const span = cum[k] - cum[left];
+    if (!(span > 0)) continue;
+    for (let j = left + 1; j < k; j++) {
+      grade[j] = grade[k];
+      values[j] = values[left] + (values[k] - values[left]) * (cum[j] - cum[left]) / span;
+    }
+  }
+  return { grade, depth_ft: depth, height_ft: height };
+}
+
 export async function walkTrains(scene, water, terrain) {
   const ground = (e, n) => (terrain ? terrain.elevationAt(e, n) : 0);
   const [response, depthResponse, fleetResponse] = await Promise.all([fetch("data/service-shapes.json"),
@@ -163,19 +186,22 @@ export async function walkTrains(scene, water, terrain) {
   const depthData = depthResponse?.ok ? await depthResponse.json() : null;
   const fleet = fleetResponse?.ok ? await fleetResponse.json() : null;
   const byId = new Map((depthData?.shapes || []).map(s => [s.id, s]));
-  const shapes = data.shapes.map(s => ({ route: s.route, direction: s.direction, line: s.line, cum: measure(s.line),
-    depth: byId.get(s.id) }));
+  const shapes = data.shapes.map(s => {
+    const cum = measure(s.line);
+    return { route: s.route, direction: s.direction, line: s.line, cum, depth: displayProfile(byId.get(s.id), cum) };
+  });
   // Underground stretches: MassGIS grade 7 where known; otherwise Red Line away from mapped water.
   const under = data.shapes.map((s, i) => {
     const known = shapes[i].depth?.grade;
-    if (known) return known.map(g => g === 7);
+    if (known) return known.map(g => g == null ? null : g === 7);
     return s.line.map(([e, n]) => s.route === "Red" && !inWater(e, n, water));
   });
   const undergroundAt = (i, d) => {
     const { cum } = shapes[i];
     let k = cum.findIndex(c => c >= d);
     if (k < 0) k = cum.length - 1;
-    return under[i][k] || under[i][Math.max(0, k - 1)];
+    const a = under[i][Math.max(0, k - 1)], b = under[i][k];
+    return a == null || b == null ? null : a || b;
   };
   const heightAt = (i, d) => {
     const h = shapes[i].depth?.height_ft;
@@ -220,8 +246,7 @@ export async function walkTrains(scene, water, terrain) {
   stems.frustumCulled = false;
   group.add(stems);
   // Tunnel lines at the estimated depth, shown with X-ray only.
-  const tunnelGeometry = new T.BufferGeometry();
-  const tunnels = new T.LineSegments(tunnelGeometry, new T.LineBasicMaterial({ color: "#da291c", transparent: true,
+  const tunnels = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: "#da291c", transparent: true,
     opacity: 0.6, depthWrite: false }));
   tunnels.visible = false;
   group.add(tunnels);
@@ -235,8 +260,7 @@ export async function walkTrains(scene, water, terrain) {
   // Along the stretches open to view: a ballast strip at street level, and on elevated stretches
   // (MassGIS grade 4) a plain deck on posts at the estimated height. Schematic: neither the bridge nor
   // the viaduct is modeled, only where the rails run and roughly how high.
-  const ballast = new T.BufferGeometry();
-  const bed = new T.Mesh(ballast, new T.MeshLambertMaterial({ color: "#6f675d", side: T.DoubleSide }));
+  const bed = new T.Mesh(new T.BufferGeometry(), new T.MeshLambertMaterial({ color: "#6f675d", side: T.DoubleSide }));
   bed.renderOrder = -1;
   const deck = new T.Mesh(new T.BufferGeometry(), new T.MeshLambertMaterial({ color: "#9a9890" }));
   deck.name = "Schematic elevated deck";
@@ -248,6 +272,9 @@ export async function walkTrains(scene, water, terrain) {
   }
   // Built once, and again when the terrain is turned on or off.
   function layTrack() {
+    // The toggle changes the vertex counts. Rebuild normals and release
+    // uploaded attributes together instead of resizing an in-use buffer.
+    const ballast = new T.BufferGeometry(), tunnelGeometry = new T.BufferGeometry();
     const strip = [], deckParts = [], tunnelPoints = [];
     data.shapes.forEach((s, i) => {
       const z = shapes[i].depth?.depth_ft;
@@ -263,7 +290,7 @@ export async function walkTrains(scene, water, terrain) {
       const h = shapes[i].depth?.height_ft;
       let sincePost = 0;
       for (let k = 1; k < s.line.length; k++) {
-        if (under[i][k] || under[i][k - 1]) continue;
+        if (under[i][k] !== false || under[i][k - 1] !== false) continue;
         const lift = h ? ((h[k - 1] || 0) + (h[k] || 0)) / 2 : 0;
         for (const [[a, b], [c, d]] of pieces(s.line[k - 1], s.line[k])) {
           const len = Math.hypot(c - a, d - b) || 1, low = ground(a, b), high = ground(c, d);
@@ -290,6 +317,10 @@ export async function walkTrains(scene, water, terrain) {
     ballast.setAttribute("position", new T.Float32BufferAttribute(strip, 3));
     ballast.computeVertexNormals();
     for (const g of [ballast, tunnelGeometry]) g.computeBoundingSphere();
+    bed.geometry.dispose();
+    bed.geometry = ballast;
+    tunnels.geometry.dispose();
+    tunnels.geometry = tunnelGeometry;
     deck.geometry.dispose();
     deck.geometry = deckParts.length ? mergeGeometries(deckParts) : new T.BufferGeometry();
     deck.visible = deckParts.length > 0;
@@ -336,9 +367,11 @@ export async function walkTrains(scene, water, terrain) {
       drawn.set(vehicle.id, shown);
       const cars = carsAt(shape.line, shape.cum, shown.d, spec), final = spec.cars + (spec.lead ? 1 : 0) - 1;
       cars.forEach((car, i) => {
+        const underground = undergroundAt(match.index, car.mid);
+        if (underground == null) return;
         const variant = car.lead ? "loco" : final === 0 ? "single" : i === 0 ? "head" : i === final ? "tail" : "car";
         const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
-        if (undergroundAt(match.index, car.mid)) {
+        if (underground) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
           const street = ground(...car.center);
@@ -358,6 +391,8 @@ export async function walkTrains(scene, water, terrain) {
     for (const k of kinds.values()) {
       k.solid.count = k.n;
       k.ghost.count = k.g;
+      // Three.js caches the raycast bounds, but each update can move or replace every car.
+      k.solid.boundingSphere = k.ghost.boundingSphere = null;
       k.solid.instanceMatrix.needsUpdate = k.ghost.instanceMatrix.needsUpdate = true;
     }
     stems.count = ghostCount;

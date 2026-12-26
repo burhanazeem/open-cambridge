@@ -2,10 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import * as T from "three";
-import { BURY, LIFT, MARGIN, buildingSite, createTerrain, drapeGeometry, drapeGround, drapeProps, drapeTrees,
+import { BURY, LIFT, MARGIN, buildingSite, createTerrain, drapeDetails, drapeGeometry, drapeGround, drapeProps, drapeTrees,
   sampleGrid, seatBuildings } from "./terrain.js";
 import { clipBelowStreet, precipitation, reflectCamera } from "./rain.js";
-import { onRoad } from "./walk-trains.js";
+import { onRoad, walkTrains } from "./walk-trains.js";
 import { walkBuses } from "./walk-buses.js";
 import { walkStorefronts } from "./walk-storefronts.js";
 import { local } from "./rail.js";
@@ -25,7 +25,7 @@ function slope(east = 0.1, north = 0.04) {
   const g = { west: -1000, north: 1000, step: 125, cols: 17, rows: 17 };
   const values = Array.from({ length: g.rows }, (_, j) =>
     Array.from({ length: g.cols }, (_, i) => 10 * (100 + east * (g.west + i * g.step) + north * (g.north - j * g.step))));
-  return createTerrain({ grid: g, values });
+  return createTerrain({ ...data, grid: { ...data.grid, ...g }, values });
 }
 const box = (x, y, w = 40, d = 30) => ({
   4: 7, 3: [[[x, y, x + w, y, x + w, y + d, x, y + d].map((n) => n * 10)]], box: [x, y, x + w, y + d],
@@ -352,4 +352,108 @@ test("A parked bus moves to the hill and back when the terrain is switched", asy
   close(height(), ground, 0.5, "Bus");
   height();
   assert.equal(buses.changed, false, "A settled bus is not drawn again");
+});
+
+test("Reject invalid coordinate systems, units and malformed terrain before allocating a surface", () => {
+  for (const patch of [
+    { crs: "EPSG:4326" }, { vertical_unit: "metre" }, { vertical_datum: "NGVD29" },
+    { value_unit: "feet" }, { grid: { ...data.grid, step: 0 } }, { grid: { ...data.grid, step: 1e6 } },
+    { grid: { ...data.grid, origin_east_north: [0, 0] } }, { values: data.values.slice(1) },
+    { values: data.values.with(0, data.values[0].with(12, null)) },
+  ]) assert.throws(() => createTerrain({ ...data, ...patch }), /terrain/);
+});
+
+test("Street scenery uses world coordinates for nested batches without reshaping shared instances", () => {
+  const terrain = slope(), group = new T.Group(), detail = new T.Group();
+  detail.position.set(110, 3, -120);
+  detail.rotation.y = Math.PI / 2;
+  group.add(detail);
+  const geometry = new T.BoxGeometry();
+  const model = geometry.attributes.position.array.slice();
+  const trees = new T.InstancedMesh(geometry, new T.MeshBasicMaterial(), 1);
+  trees.setMatrixAt(0, new T.Matrix4().makeTranslation(20, 5, 10));
+  const path = new T.Mesh(new T.PlaneGeometry().rotateX(-Math.PI / 2));
+  detail.add(trees, path);
+  drapeDetails(group, terrain);
+  assert.deepEqual(geometry.attributes.position.array, model);
+  close(trees.instanceMatrix.array[13], terrain.elevationAt(120, 140) + 5, 1e-4);
+  const point = new T.Vector3().fromBufferAttribute(path.geometry.attributes.position, 0).applyMatrix4(path.matrixWorld);
+  close(point.y, terrain.elevationAt(point.x, -point.z) + 3, 1e-4);
+});
+
+test("Mass Ave columns and panels stay at their building's base with picking rows and offsets intact", () => {
+  const terrain = slope(), b = box(200, 100), group = new T.Group();
+  const { base } = buildingSite(b, terrain);
+  const material = new T.MeshBasicMaterial();
+  material.userData.architecture = true;
+  const column = new T.InstancedMesh(new T.CylinderGeometry(), material, 1);
+  column.name = "Savings Bank columns";
+  column.userData.instances = new Uint32Array([7]);
+  column.setMatrixAt(0, new T.Matrix4().makeScale(2, 12, 2).setPosition(210, 6, -100));
+  column.setColorAt(0, new T.Color(0xabcdef));
+  const panel = new T.Mesh(new T.PlaneGeometry(10, 12).translate(210, 6, -100), material);
+  panel.name = "Avenue glass";
+  panel.userData.rows = new Uint32Array([7, 7]);
+  group.add(column, panel);
+  const finish = { mat: material, w: 4, h: 4 };
+  seatBuildings(group, terrain, { find: row => row === 7 && b, mats: { brick: finish, solid: finish } });
+  assert.equal(column.instanceMatrix.array[5], 12);
+  close(column.instanceMatrix.array[13], base + 6, 1e-4);
+  assert.ok(column.geometry.attributes.wallBase.isInstancedBufferAttribute);
+  close(column.geometry.attributes.wallBase.getX(0), base, 1e-4);
+  for (let i = 0; i < 4; i++) {
+    close(panel.geometry.attributes.position.getY(i), base + (i < 2 ? 12 : 0), 1e-4);
+    close(panel.geometry.attributes.wallBase.getX(i), base, 1e-4);
+  }
+  assert.deepEqual([...panel.userData.rows], [7, 7]);
+  assert.deepEqual([...column.userData.instances], [7]);
+});
+
+test("Toggling terrain renews train buffers without turning unknown grades into surface track", async t => {
+  const terrain = slope();
+  const line = [0, 100, 200, 300, 400].map(x => [x, 0]);
+  const shapes = { shapes: [{ id: "segment", line, route: "Red" }] };
+  const depths = { shapes: [{ id: "segment", grade: [0, 0, null, 7, 7], depth_ft: [null, null, null, 20, 22] }] };
+  t.mock.method(globalThis, "fetch", async url =>
+    Response.json(url.includes("shapes") ? shapes : url.includes("depth") ? depths : {}));
+  terrain.enabled = false;
+  const trains = await walkTrains(new T.Scene(), [], terrain);
+  const bed = trains.group.children.find(m => m.renderOrder === -1);
+  const tunnels = trains.group.children.find(m => m.isLineSegments);
+  for (const on of [true, false, true]) {
+    const old = [bed.geometry, tunnels.geometry];
+    let disposed = 0;
+    for (const geometry of old) geometry.addEventListener("dispose", () => disposed++);
+    terrain.enabled = on;
+    trains.layTrack();
+    assert.equal(disposed, 2);
+    const { position, normal } = bed.geometry.attributes;
+    assert.equal(position.count, on ? 24 : 6);
+    assert.equal(normal.count, position.count);
+    for (let i = 0; i < position.count; i++) {
+      assert.ok(position.getX(i) <= 100);
+      close(position.getY(i), terrain.elevationAt(position.getX(i), -position.getZ(i)) + 0.95, 1e-4);
+    }
+    const tunnel = tunnels.geometry.attributes.position;
+    assert.equal(tunnel.count, on ? 8 : 2);
+    close(tunnel.getY(0), terrain.elevationAt(300, 0) - 20, 1e-4);
+    assert.deepEqual(trains.depth, depths);
+  }
+});
+
+test("Scenery with no building row uses local ground and retains its instance scale", () => {
+  const terrain = slope(), group = new T.Group(), mat = new T.MeshBasicMaterial();
+  const lamp = new T.InstancedMesh(new T.BoxGeometry(), mat, 1);
+  lamp.setMatrixAt(0, new T.Matrix4().makeTranslation(20, 4, -35));
+  group.add(lamp);
+  drapeGround(group, terrain, 0, 0);
+  close(lamp.instanceMatrix.array[13], terrain.elevationAt(20, 35) + 4, 1e-4);
+  const trim = new T.InstancedMesh(new T.BoxGeometry(), mat, 1);
+  trim.userData.instances = new Uint32Array([0]);
+  trim.setMatrixAt(0, new T.Matrix4().makeScale(2, 6, 2).setPosition(120, 3, -125));
+  const props = new T.Group(), finish = { mat, w: 1, h: 1 };
+  props.add(trim);
+  seatBuildings(props, terrain, { find: () => undefined, mats: { brick: finish, solid: finish } });
+  close(trim.instanceMatrix.array[13], terrain.elevationAt(120, 125) + 3, 1e-4);
+  assert.equal(trim.instanceMatrix.array[5], 6);
 });

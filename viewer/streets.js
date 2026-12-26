@@ -1,12 +1,9 @@
 import * as T from "three";
 import { proposedMarkings } from "./rollplan.js";
-import { readCity } from "./context.js";
-import { drawGround } from "./ground.js";
-import { materials, sky, clamp } from "./finishes.js";
-import { houses, ensureTiles } from "./houses.js";
-import { greenery } from "./green.js";
-import { streetscape, atH } from "./intersection.js";
-import { createActor, poseActor, disposeActor } from "./vehicles.js";
+import { buildIntersection } from "./intersection-scene.js";
+import { clamp } from "./finishes.js";
+import { atH } from "./intersection.js";
+import { createActor, poseActor } from "./vehicles.js";
 import { createPlayback, southboundLeftPath } from "./playback.mjs";
 import { compare, peopleRows } from "./scenario.mjs";
 import counts from "../walk/counts.json";
@@ -39,13 +36,12 @@ let design,
   blocks,
   lot,
   proposal,
-  sun,
+  displayAgents,
+  clearAgents,
   P,
   byRow,
   pausedForDialog = false;
-const fleet = new Map(),
-  pool = [],
-  fmt = (v) => Math.round(v).toLocaleString("en-US"),
+const fmt = (v) => Math.round(v).toLocaleString("en-US"),
   portable = () => innerWidth <= 780;
 function update() {
   const [start, len] = $("range").value.split(",");
@@ -90,8 +86,7 @@ function update() {
   simulation = createPlayback(scenario, { speed: +$("speed").value });
   // Keep a meaningful, populated view at the start of each comparison.
   simulation.advance(6 / Number($("speed").value));
-  for (const actor of fleet.values()) disposeActor(actor);
-  fleet.clear();
+  clearAgents();
   frameTime = performance.now();
   const u = new URLSearchParams({
     at: $("range").value,
@@ -271,35 +266,6 @@ function position() {
   }
   skybox.position.copy(camera.position);
 }
-// One soft contact patch per moving object. The sun map is cached for stationary geometry.
-const patchMatrix = new T.Matrix4();
-let patches;
-function contactShadows(limit) {
-  const surface = document.createElement("canvas");
-  surface.width = surface.height = 96;
-  const brush = surface.getContext("2d"),
-    gradient = brush.createRadialGradient(48, 48, 4, 48, 48, 48);
-  gradient.addColorStop(0, "rgba(0,0,0,.85)");
-  gradient.addColorStop(0.58, "rgba(0,0,0,.66)");
-  gradient.addColorStop(1, "rgba(0,0,0,0)");
-  brush.fillStyle = gradient;
-  brush.fillRect(0, 0, 96, 96);
-  const mesh = new T.InstancedMesh(
-    new T.PlaneGeometry(1, 1),
-    new T.MeshBasicMaterial({
-      map: new T.CanvasTexture(surface),
-      transparent: true,
-      depthWrite: false,
-      opacity: 0.49,
-      side: T.DoubleSide,
-    }),
-    limit,
-  );
-  mesh.frustumCulled = false;
-  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
-  city.add(mesh);
-  return mesh;
-}
 function display(frame) {
   const { agents, phase, remaining } = frame;
   const aspect = remaining < 3.5 ? "yellow" : "green";
@@ -310,68 +276,7 @@ function display(frame) {
     Math.ceil(remaining) +
     " s";
   if ($("phase").textContent !== label) $("phase").textContent = label;
-  if (!patches) patches = contactShadows(256);
-  if (agents.length > patches.instanceMatrix.count) {
-    const prev = patches;
-    patches = contactShadows(agents.length * 2);
-    city.remove(prev);
-    prev.geometry.dispose();
-    prev.material.map.dispose();
-    prev.material.dispose();
-    prev.dispose();
-  }
-  patches.count = 0;
-  const keep = new Set();
-  for (const a of agents) {
-    const w = a.width * 1.8,
-      l = a.length * 1.38;
-    patchMatrix.set(
-      a.dy * w,
-      a.dx * l,
-      0,
-      a.x,
-      0,
-      0,
-      1,
-      0.085,
-      a.dx * w,
-      -a.dy * l,
-      0,
-      -a.y,
-      0,
-      0,
-      0,
-      1,
-    );
-    patches.setMatrixAt(patches.count++, patchMatrix);
-    let actor = fleet.get(a.id);
-    if (!actor) {
-      const idx = pool.findIndex((o) => o.userData.kind === a.kind);
-      actor = idx >= 0 ? pool.splice(idx, 1)[0] : createActor(a.kind, a.id);
-      actor.traverse((o) => {
-        o.castShadow = false;
-      });
-      actor.visible = true;
-      actor.userData.cycle = 0;
-      actor.userData.last = null;
-      city.add(actor);
-      fleet.set(a.id, actor);
-    }
-    const last = actor.userData.last;
-    if (last)
-      actor.userData.cycle += Math.hypot(a.x - last.x, a.y - last.y) / (a.kind === "ped" ? 5.3 : 16);
-    actor.userData.last = { x: a.x, y: a.y };
-    poseActor(actor, a, actor.userData.cycle);
-    keep.add(a.id);
-  }
-  patches.instanceMatrix.needsUpdate = true;
-  for (const [k, o] of fleet)
-    if (!keep.has(k)) {
-      o.visible = false;
-      fleet.delete(k);
-      if (pool.length < 60) pool.push(o);
-      else disposeActor(o);
-    }
+  displayAgents(agents);
 }
 function draw(t) {
   const dt = Math.min(0.2, Math.max(0, (t - frameTime) / 1000));
@@ -515,55 +420,11 @@ function controls() {
   setParking(params.get("park") === "1", params.get("park") === "1" && mode === "aerial");
 }
 async function start() {
-  renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.45));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  renderer.shadowMap.autoUpdate = false;
-  renderer.shadowMap.needsUpdate = true;
-  city.background = new T.Color("#daebf2");
-  city.fog = new T.FogExp2(0xe7e8dc, 0.00195);
-  skybox = sky(city);
-  skybox.scale.setScalar(1.34);
-  sun = new T.DirectionalLight(0xfff0db, 2.6);
-  sun.position.set(x + 125, 293, -y + 113);
-  sun.target.position.set(x, 8, -y);
-  city.add(sun, sun.target, new T.HemisphereLight(0xf6fbff, 0xeadac8, 1.66));
-  sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(2048);
-  Object.assign(sun.shadow.camera, {
-    left: -244,
-    right: 244,
-    bottom: -220,
-    top: 220,
-    near: 1,
-    far: 680,
-  });
-  sun.shadow.camera.updateProjectionMatrix();
-  sun.shadow.bias = -0.00049;
-  sun.shadow.normalBias = 0.09;
-  const mats = materials();
-  const [{ B, P: parcels, streets, water }, missing] = await Promise.all([
-    readCity(),
-    ensureTiles(x, y),
-  ]);
-  P = parcels;
-  byRow = new Map(B.map((b) => [b[4], b]));
-  const scene = new T.Group();
-  blocks = new T.Group();
-  trees = new T.Group();
+  let missing;
+  ({ renderer, skybox, trees, blocks, lights, missing, P, byRow, displayAgents, clearAgents } =
+    await buildIntersection(canvas, city, x, y));
   lot = new T.Group();
-  city.add(scene, blocks, trees, lot);
-  drawGround(scene, streets, water, x, y, mats);
-  lights = streetscape(scene, streets, x, y, mats);
-  const near = B.filter(
-    (b) => x > b.box[0] - 690 && x < b.box[2] + 690 && y > b.box[1] - 690 && y < b.box[3] + 690,
-  );
-  houses(blocks, near, new Set(), mats, false, streets, x, y);
-  const flora = greenery(T, trees, 0);
-  for (const p of streets.trees)
-    if (Math.hypot(p[0] / 10 - x, p[1] / 10 - y) < 295) flora.tree(p[0] / 10, -p[1] / 10, p[2] || 11);
-  flora.finish();
+  city.add(lot);
   for (const s of [-201, -181]) {
     const o = createActor("car", Math.abs(s) + 72);
     lot.add(o);

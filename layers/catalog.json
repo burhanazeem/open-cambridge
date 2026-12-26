@@ -41,6 +41,17 @@
         "ENVIRONMENTAL_StreetTrees", "INFRA_StreetLights"],
       "coordinates": "Local easting and northing in tenths of a US survey foot"
     },
+    "building-notes": {
+      "kind": "observation", "status": "published", "depends": ["overlaps"],
+      "files": ["data/exterior-observations.json", "data/site-history.json", "data/assessment-notes.json",
+                "walk/tiles/facades.json", "walk/tiles/facade-evidence.json"],
+      "key": "Snapshot, footprint row, building ID and primary parcel for individually checked notes"
+    },
+    "building-review": {
+      "kind": "presentation", "status": "published", "depends": ["building-notes", "buildings", "streets"],
+      "files": ["verify/build.py", "verify/buildings.json", "verify/review.js", "verify/index.html"],
+      "scope": "Search index with review flags and links to applications. Only individually checked notes contribute citations."
+    },
     "scene-export": {
       "kind": "presentation", "status": "published", "optional": true,
       "depends": ["overlaps", "streets"],
@@ -58,9 +69,17 @@
       "kind": "scenario", "status": "published", "depends": ["streets", "counts"],
       "files": ["viewer/scenario.mjs", "walk/STREETS-PILOT.md", "streets.html"]
     },
+    "zoning-envelopes": {
+      "kind": "scenario", "status": "published", "depends": ["lots", "streets"],
+      "files": ["data/zoning-rules.csv", "walk/envelopes.json.gz", "envelopes.py", "viewer/envelope.mjs", "ZONING.md"],
+      "sources": ["Base zoning districts", "Zoning overlay districts", "TRANS_Centerlines"],
+      "key": "loc_id within the parcel snapshot",
+      "time": "Ordinances adopted through September 14, 2026. data/zoning-rules.csv names the ordinance and date for each district.",
+      "scope": "Estimated housing height and yards per assessing parcel. Not a zoning lot determination."
+    },
     "walk": {
-      "kind": "presentation", "status": "published", "depends": ["overlaps", "buildings", "streets"],
-      "files": ["walk.html", "viewer/walk.js", "walk/FACADES.md"]
+      "kind": "presentation", "status": "published", "depends": ["overlaps", "buildings", "streets", "building-notes"],
+      "files": ["walk.html", "viewer/walk.js", "viewer/landmark-styles.json", "walk/tiles/observations.json", "walk/FACADES.md"]
     },
     "atmosphere": {
       "kind": "presentation", "status": "published", "depends": ["walk"],
@@ -105,21 +124,31 @@
     },
     "bus-routes": {
       "kind": "geometry", "status": "probe", "optional": true,
-      "depends": [], "files": ["layers/bus.py", "data/bus-routes.json", "viewer/bus.js"],
+      "depends": [], "files": ["layers/bus.py", "data/bus-routes.json"],
       "scope": "MBTA bus routes with a stop in Cambridge, by route pattern and direction: typicality, days of the week, stops in order inside the City boundary and the service shape clipped to the boundary plus 800 ft. No trips or times. Detours and rail replacement shuttles are left out.",
       "vertical": "None. A service shape is a drawing aid, not a surveyed lane."
     },
     "storefronts": {
       "kind": "observation", "status": "probe", "optional": true,
-      "depends": [], "files": ["layers/storefronts.py", "data/storefronts.json", "viewer/storefronts.js", "viewer/walk-storefronts.js"],
+      "depends": [], "files": ["layers/storefronts.py", "data/storefronts.json"],
       "scope": "City food establishment and food truck permits issued in the 15 months before the check date, with a parcel and footprint where City records agree, and OpenStreetMap opening_hours and website where one listing clearly matches. Shops, bookstores and arts venues without a food permit come from OpenStreetMap alone and are kept apart in listings.",
       "time": "Permit issue date, date the sources were read and, where OpenStreetMap records it, the date the hours were checked"
     },
     "vehicle-positions": {
       "kind": "observation", "status": "probe", "optional": true,
-      "depends": [], "files": ["viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json", "viewer/walk-buses.js"],
-      "time": "Vehicle measurement time, feed generation time and retrieval time kept separately",
-      "scope": "Requested from the browser only while live trains or buses are shown. The map draws reported points; the street view lays train cars along the nearest service shape in the reported direction and draws each bus at its reported point and bearing."
+      "depends": [], "files": ["viewer/rail.js"],
+      "time": "Vehicle measurement and browser retrieval times are separate.",
+      "scope": "The browser requests live reports while the layer is active. Only the feed values are observations."
+    },
+    "vehicle-display": {
+      "kind": "presentation", "status": "probe", "optional": true,
+      "depends": ["vehicle-positions", "bus-routes", "service-shapes", "rail-depth"],
+      "files": ["viewer/bus.js", "viewer/rail.js", "viewer/walk-trains.js", "data/train-fleet.json", "viewer/walk-buses.js"],
+      "scope": "Displayed positions may be adjusted to a route. Train car placement and bus lane offsets are illustrative."
+    },
+    "storefront-display": {
+      "kind": "presentation", "status": "probe", "optional": true, "depends": ["storefronts"],
+      "files": ["viewer/storefronts.js", "viewer/walk-storefronts.js"]
     },
     "vehicle-playback": {
       "kind": "presentation", "status": "planned", "optional": true,
@@ -137,7 +166,7 @@
       "kind": "geometry", "status": "probe", "optional": true,
       "depends": ["mbta-stations"],
       "files": ["layers/underground.py", "data/rail-depth.json"],
-      "vertical": "MassGIS grade per shape vertex. Track depth ESTIMATED from MBTA pathway stair counts at platforms, interpolated between stations and zero at portals. Not a survey or datum."
+      "vertical": "MassGIS grade per shape vertex. Track depth is estimated from MBTA pathway stair counts, interpolated between stations and zero at portals. Missing grades keep null depth and height."
     }
   }
 }
