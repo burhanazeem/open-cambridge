@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { local, measure, along, openIn, nameIn, parseVehicles, distanceToLines, matchTrack, classForLabel, trainCard } from "./rail.js";
+import { local, measure, along, openIn, nameIn, parseVehicles, distanceToLines, matchTrack, classForLabel,
+  trainCard, railLayer, vehiclesUrl, LIVE_URL } from "./rail.js";
 
 test("projection matches the City's Massachusetts Avenue vertex", () => {
   const [e, n] = local(-71.1025674134706, 42.3647190761437);
@@ -36,6 +37,57 @@ test("live records keep measurement and retrieval times apart", () => {
   assert.equal(v.retrieved, 1000);
 });
 
+test("bus and rail feeds request and join trips by ID, preserving the stop and reported position", () => {
+  for (const url of [LIVE_URL, vehiclesUrl(["1", "70"])]) {
+    const params = new URL(url).searchParams;
+    assert.equal(params.get("include"), "trip");
+    assert.ok(params.get("fields[trip]").includes("headsign"));
+    assert.ok(params.get("fields[trip]").includes("route_pattern"));
+    assert.equal(params.get("fields[vehicle]").includes("carriages"), url === LIVE_URL);
+  }
+  const link = id => ({ data: { id } });
+  const vehicle = { id: "r", attributes: { latitude: 42, longitude: -71, direction_id: 1,
+    carriages: [{ label: "1910" }, null, {}, { label: "1913" }] },
+    relationships: { route: link("Red"), trip: link("t"), stop: link("70070") } };
+  const trip = { type: "trip", id: "t", attributes: { headsign: " Alewife ", direction_id: 1 },
+    relationships: { route: link("Red"), route_pattern: link("Red-1-1") } };
+  const parse = included => parseVehicles({ data: [vehicle], included }, 1)[0];
+  const v = parse([{ ...trip, id: "other" }, trip, { type: "stop", id: "t" }]);
+  assert.deepEqual([v.id, v.tripId, v.stopId, v.patternId, v.headsign], ["r", "t", "70070", "Red-1-1", "Alewife"]);
+  assert.equal(v.stop, v.stopId);
+  assert.deepEqual(v.carriages, ["1910", null, null, "1913"]);
+  assert.ok(trainCard({ vehicle: v, routeName: "Red" }).lines.includes("Toward Alewife"));
+  assert.equal(parse([]).tripId, "t");
+  for (const included of [undefined, [{ ...trip, id: "other" }],
+    [{ ...trip, attributes: { headsign: "Reverse", direction_id: 0 } }],
+    [{ ...trip, relationships: { ...trip.relationships, route: link("Green-E") } }]]) {
+    const missing = parse(included);
+    assert.deepEqual([missing.patternId, missing.headsign, missing.stopId, missing.lon], [null, "", "70070", -71]);
+  }
+});
+
+test("live station clicks expose the stop, trains take priority and history stays separate", async t => {
+  const station = { id: "place-cntsq", name: "Central", point: [0, 0], routes: ["Red"] };
+  const service = { stations: [station], routes: [{ id: "Red", name: "Red Line", color: "#f00" }], shapes: [] };
+  t.mock.method(globalThis, "fetch", async url => Response.json(url.includes("service-shapes") ? service : { records: [] }));
+  const layer = await railLayer(), colors = [];
+  const ctx = new Proxy({ fill() { colors.push(this.fillStyle); }, measureText: () => ({ width: 40 }) },
+    { get: (o, k) => o[k] ?? (() => {}) });
+  const draw = () => layer.draw(ctx, 200, 200, 0, 0, 0.1);
+  draw();
+  assert.equal(layer.hit(100, 100).stopId, "place-cntsq");
+  const v = { id: "r", route: "Red", at: [0, 0], measured: Date.now() };
+  layer.state.live = [v];
+  layer.state.vehicleColor = () => "#ab0";
+  draw();
+  assert.equal(layer.hit(100, 100).vehicle, v);
+  assert.equal(layer.hit(130, 100).stopId, "place-cntsq");
+  assert.equal(colors.at(-1), "#ab0");
+  layer.setMode("history");
+  draw();
+  assert.equal(layer.hit(100, 100), null);
+});
+
 test("a reported train is matched to the shape running its way", () => {
   const east = { route: "Red", direction: 0, line: [[0, 0], [1000, 0]] }, west = { route: "Red", direction: 1, line: [[1000, 20], [0, 20]] };
   for (const s of [east, west]) s.cum = measure(s.line);
@@ -63,6 +115,27 @@ test("distance to the nearest line", () => {
 });
 
 import { liveSession, staleReport, LIVE_STALE_MS } from "./rail.js";
+
+test("polling supports fixed and adaptive delays, restoring the usual cadence on recovery", async t => {
+  const timers = [];
+  t.mock.method(globalThis, "setTimeout", (fn, ms) => { timers.push({ fn, ms }); });
+  const fixed = liveSession(() => {}, async () => [], 45000);
+  await fixed.start();
+  assert.equal(timers.at(-1).ms, 45000);
+  fixed.stop();
+
+  let offline = true;
+  const adaptive = liveSession(() => {}, async () => {
+    if (offline) throw Error("offline");
+    return [];
+  }, error => error === "offline" ? 60000 : 12000);
+  await adaptive.start();
+  assert.equal(timers.at(-1).ms, 60000);
+  offline = false;
+  await timers.at(-1).fn();
+  assert.equal(timers.at(-1).ms, 12000);
+  adaptive.stop();
+});
 
 test("stopping a live request aborts it and ignores a late reply after restarting", async () => {
   const received = [], requests = [];

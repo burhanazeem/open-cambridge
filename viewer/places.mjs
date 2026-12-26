@@ -76,5 +76,14 @@ export function promenade(site) {
     return {...toGrid(site,eye),eye,yaw:Math.atan2(dx,-dz)-site.yaw,
       tilt:Math.atan2(dy,Math.hypot(dx,dz)),name:site.title};
   }
-  return {length,sample};
+  // A local endpoint can be hundreds of feet from the connected street.
+  // Consume the whole stride here, including a reversal or a large ± step.
+  function advance(from, delta) {
+    const d = Math.min(length, Math.max(0, from + delta));
+    const end = delta > 0 ? d === length : delta < 0 && d === 0;
+    const a = sample(from), b = sample(d);
+    const turn = b.yaw - a.yaw;
+    return {d, end, yaw: Math.atan2(Math.sin(turn), Math.cos(turn)), tilt: b.tilt - a.tilt};
+  }
+  return {length,sample,advance};
 }

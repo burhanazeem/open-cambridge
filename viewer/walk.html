@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
+    <script defer src="audio/music.js"></script>
     <script defer src="@@APP@@" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
@@ -860,7 +861,7 @@
       #walkEvidence strong,.caution {color:var(--ink)}
       .caution {border-color:var(--pine)}
       header {justify-content:flex-start;align-items:center;gap:10px}
-      #searchbox {width:clamp(215px,24vw,340px)}
+      #searchbox {width:clamp(215px,24vw,340px);min-width:190px}
       #search::placeholder {color:#526678;opacity:1}
       #level {position:static;transform:none;margin-left:auto}
       #toolbar {margin-left:0}
@@ -900,6 +901,9 @@
       #placeOptions select {font:inherit;color:inherit;padding:6px;border-radius:6px;background:var(--paper)}
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
       #stopSignNote {display:block;margin:3px 0 0 25px;font-size:12px;line-height:1.35;color:#475566}
+      #busJump {margin:6px 0 0 25px}
+      #busJump small {display:block;color:#475566;margin-bottom:6px;line-height:1.3}
+      #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
@@ -938,7 +942,7 @@
         header button,#style button,#level button,summary {font-size:13px;padding-inline:9px}
         #light {width:139px;padding:0 11px 0 8px;font-size:13px}
       }
-      @media(min-width:791px) and (max-width:1000px){
+      @media(min-width:791px) and (max-width:1080px){
         #style {position:absolute;right:0;top:60px}
         #junction {bottom:88px}
       }
@@ -1115,15 +1119,20 @@
         #liveWeather {font-size:11.5px}
         body:has(#liveWeather:not([hidden])) #placeBar {top:158px}
         body:has(#detail:not([hidden])) #liveWeather {display:none}
-        header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+        header {display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px}
         #searchbox,[data-place] #searchbox {width:100%;grid-column:1;grid-row:1}
         #views {grid-column:2;grid-row:1}
-        #placeSettings {grid-column:3;grid-row:1}
+        #music {grid-column:3;grid-row:1}
+        #placeSettings {grid-column:4;grid-row:1}
         #level {grid-column:1/3;grid-row:2;justify-self:start}
-        #lightPicker {grid-column:2/4;grid-row:2;justify-self:end}
+        #lightPicker {grid-column:2/5;grid-row:2;justify-self:end}
         #localBar,#placeBar {width:max-content;max-width:calc(100% - 20px)}
         #localBar button,#placeBar button {flex-shrink:0}
         #searchbox:has(#results:not(:empty)) {position:fixed;left:10px;right:10px;top:10px;width:auto;z-index:10}
+      }
+      @media(max-width:420px){
+        #searchbox #atlas {font-size:0;padding-inline:7px}
+        #atlas:before {content:"←";font-size:16px}
       }
       @media(max-width:370px){
         #searchbox a{padding-inline:3px;font-size:12px}
@@ -1132,9 +1141,9 @@
         #search:not(:focus)::-webkit-search-cancel-button {display:none}
         #level button {padding-inline:6px}
       }
-          #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
-      #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
-      #trainTip p {margin:3px 0 0;color:#4d5a5b}
+          :is(#trainTip,#treeTip) {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
+      :is(#trainTip,#treeTip) strong {display:block;font-size:13px;margin-bottom:3px}
+      :is(#trainTip,#treeTip) p {margin:3px 0 0;color:#4d5a5b}
       .storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
       .storeIcon{flex:none;display:block}
       #detail .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -1238,6 +1247,8 @@
       #quickRace {display:inline-flex;align-items:center;gap:6px;padding:10px 13px;background:var(--warm);color:var(--ink);
         border-radius:10px;text-decoration:none;box-shadow:var(--shade);font-weight:700;pointer-events:auto}
       #quickRace:hover { background:var(--paper) }
+      #music {align-self:center}
+      .strolling #music {visibility:visible}
       @media(max-width:1210px){#quickRace {display:none}}
           #networkPanel a,#networkRecord a{display:block;margin-top:9px;color:#a8e8df;font-size:13px}
       #networkPanel #networkTabs{grid-template-columns:1fr 1fr 1fr}
@@ -1269,6 +1280,7 @@
       body:has(#networkPanel:not([hidden])) #underStreet{display:none}
       @media(max-height:960px),(max-width:740px){body:has(#networkPanel:not([hidden]) #networkFold[aria-expanded=true]) #map{display:none}}
       </style>
+    <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1291,9 +1303,10 @@
     <canvas
       id="scene"
       tabindex="0"
-      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a building to inspect its sources."
+      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a tree or building to inspect its sources."
     ></canvas>
     <div id="crosshair" aria-hidden="true" hidden></div>
+    <div id="treeTip" role="status" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
     <p id="estimateNote" role="status" hidden><strong>Housing estimate using height and setbacks.</strong>
@@ -1359,6 +1372,7 @@
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
+        <oc-music id="music" mix="walk"></oc-music>
         <details id="placeSettings">
           <summary>Display</summary>
           <div id="placeOptions" class="card">
@@ -1379,9 +1393,18 @@
                 <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
-              <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+              <div>
+                <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+                <div id="busJump" hidden>
+                  <small id="busStatus" role="status"></small>
+                  <button id="routeOne" type="button" title="View the nearest Route 1 bus with a fresh report">Find Route 1</button>
+                  <button id="nearestBus" type="button" title="View the nearest bus on any Cambridge route">Nearest bus</button>
+                </div>
+              </div>
+              <label title="Live bike and dock counts, updated every minute."><input id="bikes" type="checkbox"> Bike share stations</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>

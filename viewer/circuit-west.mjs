@@ -184,6 +184,28 @@ export function circuitWest(group, x, y, mobile = false, along = false) {
   b.finish();
 }
 
+// The west leg draws these street walls separately (walk/CIRCUIT-WEST.md).
+// Only suppress automatic shop and house trim on the circuit's own copy.
+// Match the snapshot row and building ID so a reused row keeps its styling.
+const westFronts = new Map([
+  [10877, "168-1"], [11578, "133-6"], [8758, "290-3"], [16996, "345-16"], [16653, "439-6"],
+  [10841, "169-17"], [10795, "191-1"], [17016, "191-8"], [10541, "189-1"], [16803, "209-23"],
+  [10288, "216-1"], [16991, "345-13"], [16990, "345-12"], [7213, "376-1"], [16980, "376-8"],
+  [7093, "357-9"], [6705, "405-9"], [6626, "389-10"], [6312, "438-4"],
+]);
+
+export function fitWestBuilding(b, height = westHeight(b)) {
+  const front = westFronts.has(b[4]) && westFronts.get(b[4]) === b[0];
+  if (!height && !front) return b;
+  const copy = Object.assign(b.slice(), b);
+  if (height) copy[1] = height;
+  if (front) {
+    copy.business = undefined;
+    copy.housing = false;
+  }
+  return copy;
+}
+
 // Retail wing at Cardullo’s has three floors in the façade photographs.
 // Never override a detailed mesh or a different snapshot using the same row.
 export function westHeight(b) {

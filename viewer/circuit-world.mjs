@@ -4,6 +4,7 @@ import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 import * as T from "three";
 import { drawGround } from "./ground.js";
 import { streetscape } from "./intersection.js";
+import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { materials, sky } from "./finishes.js";
 import { streetMaterials } from "./surfaces.js";
 import { greenery } from "./green.js";
@@ -17,7 +18,7 @@ import { reflectSky } from "./window-sky.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { createLighting } from "./lighting.js";
 import { plaza, plazaHeight } from "./circuit-plaza.mjs";
-import { circuitWest, westHeight, westCanopy } from "./circuit-west.mjs";
+import { circuitWest, westHeight, westCanopy, fitWestBuilding } from "./circuit-west.mjs";
 import { riverPark, bankFinish, localStreets, illustrateBank, nearMemorial, memorialRecords } from "./memorial-layer.mjs";
 import { readCity } from "./context.js";
 import { roofField, streetShade } from "./avenue-light.mjs";
@@ -136,7 +137,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
           sky: light.windowSky,
           mobile,
           textured: true,
-          displayHeight: districtHeight,
+          displayHeight: (b) => districtHeight(b, frontages),
         })
       : null;
     // Continue the Walk asphalt and shadow passes on the connectors,
@@ -151,13 +152,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     if (!street) streetShade(ground, surface.mats, field, mobile);
     if (!initial) await frame();
     const rest = illustrated ? sites.filter((b) => !illustrated.has(b[4])) : sites;
-    // Only replace an estimated height on the private display copy.
-    const fitted = west
-      ? rest.map((b) => {
-          const height = plazaHeight(b) ?? westHeight(b);
-          return height ? Object.assign(b.slice(), b, { 1: height }) : b;
-        })
-      : rest;
+    const fitted = west ? rest.map((b) => fitWestBuilding(b, plazaHeight(b) ?? westHeight(b))) : rest;
     const district = districtLayer({
       sites: frontages, group: walls, near: area, streets: src, x, y, ground, walk: surface.mats.walk,
       sky: light.windowSky, field, mobile,
@@ -171,6 +166,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     const near = allTrees[+bank].filter((p) => distance(p) < 775 ** 2).sort((a, b) => distance(a) - distance(b));
     near.slice(0, mobile ? 110 : 235).forEach(([a, b, r], i) => flora.tree(a, -b, r, i >= (mobile ? 32 : 66)));
     if (west) westCanopy(flora, x, y, mobile);
+    courtPlantings(frontages, flora, x, y, mobile);
     if (ave) campusCanopy(flora, x, y, mobile);
     flora.finish();
     canopyLight(trees);

@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Open Cambridge · Explore Cambridge in 3D</title>
-<meta name="description" content="Walk around Cambridge, explore the city in 3D and help recreate a block you know.">
+<meta name="description" content="Explore Cambridge in 3D, from street trees and power lines to traffic counts, zoning and shadows.">
 <meta name="theme-color" content="#fff6da">
 <meta property="og:title" content="Open Cambridge">
-<meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/walk/layers-rain.jpg">
-<meta property="og:description" content="Walk Cambridge and help us recreate it.">
+<meta property="og:image" content="https://burhanazeem.github.io/open-cambridge/home/reveal.jpg">
+<meta property="og:description" content="Explore the city records behind the 3D map, from street trees to overhead wires.">
 <link rel="icon" href="home/block.svg">
-<link rel="stylesheet" href="home/style.css?v=mobile-github">
-<script defer src="home/home.js?v=rail1"></script>
+<link rel="stylesheet" href="home/style.css?v=credits-2">
+<script defer src="home/home.js?v=city-records-1"></script>
 </head>
 <body>
 <header class="wrap">
 <a class="brand" href="./"><img width="58" height="58" src="home/block.svg" alt="">Open Cambridge</a>
-<nav><a href="#build">Help build it</a><a class="github" href="https://github.com/burhanazeem/open-cambridge"><span>Project on </span>GitHub ↗</a><a class="discord" href="https://discord.gg/WgdGwAdEnG"><span>Join&nbsp;</span>Discord ↗</a></nav>
+<nav><a href="#build">What’s mapped</a><a class="detour-link" href="#explore">Explore</a><a class="github" href="https://github.com/burhanazeem/open-cambridge"><span>Project on </span>GitHub ↗</a><a class="discord" href="https://discord.gg/WgdGwAdEnG"><span>Join&nbsp;</span>Discord ↗</a></nav>
 </header>
 <main>
 <section class="opening" aria-labelledby="title">
 <div class="titlecard">
 <div class="hand">Introducing</div>
 <h1 id="title">Open Cambridge</h1>
-<p>We’re recreating Cambridge in ridiculous detail,<br> right down to the <span class="marked">power lines</span>.<a href="#build" aria-label="Help us build it">*</a></p>
-<a class="hand help" href="#build">* With your help.</a>
+<p>We’re recreating Cambridge in ridiculous detail,<br> right down to the <span class="marked">power lines</span>.<a href="#help" aria-label="Help us build the map">*</a></p>
+<a class="hand help" href="#help">* With your help.</a>
 <div class="actions">
 <a class="go" href="Cambridge.html">Explore the 3D atlas →</a>
 <a id="play" href="film/open-cambridge-v18.mp4?mix=full" aria-controls="film"><i aria-hidden="true"></i>Watch the film <small>1:24</small></a>
@@ -33,11 +33,64 @@
 <a class="skyline" href="Cambridge.html"><img width="2688" height="1512" fetchpriority="high" src="home/reveal.jpg" alt="The whole city of Cambridge in 3D, from Fresh Pond to the Charles River"><strong>Explore Cambridge in 3D ↗</strong></a>
 </section>
 
+<section class="foundation" id="build" aria-labelledby="built">
+<div class="wrap">
+<h2 id="built">Cambridge, block by block.</h2>
+<p>Pick a layer to see the City records, surveys and drawings behind the map.</p>
+<div class="records">
+<div><h3><a href="grid/#4,4~street">Streets →</a></h3>
+<strong>91,030</strong> pavement markings
+<p>The street atlas also includes 16,429 sidewalk shapes, 8,982 curb lines and 4,594 pedestrian ramps.</p></div>
+<div><h3><a href="trees/">Street trees →</a></h3>
+<strong>31,432</strong> tree records
+<p>Walk uses the City’s tree records. The tree finder shows the 31,355 inside Cambridge, including 3,841 with a note about overhead wires.</p></div>
+<div><h3><a href="grid/#-10,-1~wires">Overhead wires →</a></h3>
+<strong>420</strong> surveyed spans
+<p>Surveys show where wires run between poles. We draw one cable per span and estimate its height and sag.</p></div>
+<div><h3><a href="grid/#4,4~mains">Under the street →</a></h3>
+<strong>14,526</strong> water main records
+<p>Follow storm drains and sewers, or check 3,820 routes traced from electric, gas and telecom plans. Some are proposals.</p></div>
+<div><h3><a href="verify/">Buildings →</a></h3>
+<strong>12,523</strong> City model matches
+<p>Of 14,206 building footprints, 88% have a matching City 3D model. We draw the rest from their outlines. Paint colors are estimates.</p></div>
+<div><h3><a href="walk.html?light=day#district=sever">Landmarks →</a></h3>
+<strong>47</strong> architecture stops
+<p>Look for <a href="campus/?site=harvard">Widener Library</a> and the <a href="campus/?site=mit">Stata Center</a>. We illustrated façades for 230 buildings and four overhead walkways.</p></div>
+</div>
+<details id="sources"><summary>See the street inventory and sources</summary>
+<p>The December 25, 2026 street atlas contains 333,051 records across its street, utility and reference files. We count each row once, even if it crosses several blocks. Several records can describe one object.</p>
+<div class="inventory">
+<div><h3>On the street</h3>
+<p>2,615 street centerlines, 1,791 intersections, 738 signals, 683 speed signs, 538 bike facility records and 6,109 streetlights.</p>
+<a href="grid/sources.csv">Download the source list ↗</a></div>
+<div><h3>Pipes and drains</h3>
+<p>5,497 storm mains, 4,159 sanitary mains and 1,765 combined mains. Many depths are estimates. Never use this map to locate utilities for digging.</p>
+<a href="https://github.com/burhanazeem/open-cambridge/blob/main/grid/README.md">See how we mapped pipes ↗</a></div>
+<div><h3>Wires and plans</h3>
+<p>The overhead layer shows 1,689 City pole records and 353 more pole symbols from drawings. The route layer includes 1,333 electric and 959 telecom traces.</p>
+<a href="grid/trace-sources.csv">Download the drawing references ↗</a></div>
+</div>
+<div class="links"><a href="https://github.com/burhanazeem/open-cambridge/blob/main/trees/README.md">Tree inventory ↗</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/MESHES.md">3D model dates ↗</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/walk/DISTRICTS.md">Landmark sources ↗</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/grid/README.md">Street atlas methods ↗</a></div>
+</details>
+</div></section>
 <section class="hero wrap">
 <div class="intro">
 <h2>Walk Cambridge</h2>
 <p>Take a stroll around Cambridge. Start in <a href="walk.html#place=central">Central Square</a> or <a href="walk.html#place=harvard">Harvard Square</a>, or find your favorite block.</p>
-<div class="links"><a href="lots/">Check zoning on your lot →</a><a href="tour/">Watch selected walks →</a><a href="memorial.html">Race along Memorial Drive →</a></div>
+<div class="links"><a href="walk.html?light=time&amp;sky=2026-06-21T19:00:00Z#street=central">Change the date and time →</a><a href="tour/">Watch selected walks →</a><a href="walk.html?light=autumn#massave=station">Walk Mass Ave in autumn →</a></div>
+<details id="contributors">
+<summary>Who built the map and Walk?</summary>
+<ul>
+<li><a href="https://github.com/burhanazeem/open-cambridge/commit/e836eb70f182a2512a0646f3c6a8f9a58b6bc6c1">Burhan Azeem</a> built the original atlas and Walk for Open Cambridge.</li>
+<li><a href="https://github.com/burhanazeem/open-cambridge/pull/40">Patrick Cleary</a> added City address search. <a href="https://github.com/burhanazeem/open-cambridge/pull/76">Roger Hunt</a> improved search and keyboard navigation.</li>
+<li><a href="https://github.com/burhanazeem/open-cambridge/pull/39">Max Bridgland</a> added camera-relative movement and mouse controls.</li>
+<li><a href="https://github.com/burhanazeem/open-cambridge/pull/70">Kani (prettierweb)</a> added cycling, <a href="https://github.com/burhanazeem/open-cambridge/pull/69">local businesses</a>, <a href="https://github.com/burhanazeem/open-cambridge/pull/68">weather</a>, <a href="https://github.com/burhanazeem/open-cambridge/pull/79">terrain</a> and <a href="https://github.com/burhanazeem/open-cambridge/pull/81">lit interiors</a>.</li>
+<li><a href="https://github.com/burhanazeem/open-cambridge/pull/118">Nick (nickprimai)</a> built the time controls and added <a href="https://github.com/burhanazeem/open-cambridge/pull/126">building details</a>.</li>
+<li><a href="https://github.com/burhanazeem/open-cambridge/pull/58">Michael McLean</a> added 3D zoning envelopes and <a href="https://github.com/burhanazeem/open-cambridge/pull/107">site comparisons</a> in Walk.</li>
+<li><a href="https://github.com/burhanazeem/open-cambridge/pull/52">Austin S. Lin</a> documented building reuse and <a href="https://github.com/burhanazeem/open-cambridge/pull/119">church restorations</a>. <a href="https://github.com/burhanazeem/open-cambridge/pull/50">Mike Annable</a> contributed the Berkshire engineering example.</li>
+</ul>
+<a href="https://github.com/burhanazeem/open-cambridge/graphs/contributors">All project contributors ↗</a>
+</details>
 </div>
 <div id="layers">
 <div class="tabs" role="group" aria-label="Explore Cambridge">
@@ -46,124 +99,166 @@
 <button data-view="lots" aria-pressed="false">Lot map</button>
 </div>
 <div class="scene" id="scene">
-<img id="base" width="1296" height="810" src="walk/layers-day.jpg" alt="A Cambridge street lined with bay windows and trees">
+<img id="base" width="1296" height="810" loading="lazy" src="home/previews/day.webp" alt="Mass Ave in Central Square, looking across the crosswalk in daylight">
 <div id="light">
-<img id="evening" width="1296" height="810" src="walk/layers-rain.jpg" alt="">
+<img id="evening" width="1296" height="810" loading="lazy" src="home/previews/rain.webp" alt="">
 <span class="time start">Day</span><span class="time end">Dusk</span>
 <div class="divider"><span>↔</span></div>
 <input type="range" id="reveal" min="0" max="100" value="48" aria-label="Drag to compare daylight and dusk">
 </div>
 </div>
 <div class="caption">
-<p id="note" aria-live="polite">Drag to see the street at dusk. We’re still adding details across the city.</p>
-<a class="go" id="jump" href="walk.html">Walk Cambridge →</a>
+<p id="note" aria-live="polite">Drag across Mass Ave to see Central Square at dusk.</p>
+<a class="go" id="jump" href="walk.html#street=central">Walk Cambridge →</a>
 </div>
 <noscript><a href="Cambridge.html">3D atlas</a> · <a href="baseline.html">2026 lot map</a></noscript>
 </div>
 </section>
-<section class="foundation" id="build">
-<div class="wrap">
-<div><h2>Help us build Cambridge, block by block.</h2>
-<h3>What we’ve mapped so far</h3>
-<ul>
-<li><b>Buildings in 3D.</b> We’ve matched 88% of buildings to City models. The colors are a first guess.</li>
-<li><b>Even the trees.</b> We’ve mapped 31,432 street trees. Can you find yours?</li>
-<li><b>Streets.</b> See the sidewalks, bike lanes and traffic at Hampshire and Prospect.</li>
-<li><b>Landmarks.</b> <a href="campus/?site=harvard">Widener Library</a>, MIT’s <a href="campus/?site=mit">Stata Center</a> and the <a href="tour/?scene=harvard">Harvard Square kiosk</a>.</li>
-<li><b>Then and now.</b> Historic maps, street scenes and the <a href="journey/hammett/">Kendall Square factory</a>.</li>
-</ul>
-<a class="go" href="https://discord.gg/WgdGwAdEnG">Join Discord and help build it ↗</a></div>
-<div><h3>Where we need your help</h3>
-<ul>
-<li><b>Check a building.</b> Does the height look right? Are the windows and doors in the right places?</li>
-<li><b>Get the colors right.</b> Share a dated photo of the siding, brickwork or storefront.</li>
-<li><b>Check a street.</b> Spot a missing tree, bike lane or crosswalk? Tell us where.</li>
-<li><b>Power, water and sewers.</b> We haven’t mapped these networks yet. Help us find public records.</li>
-</ul>
-<div class="links"><a class="go" href="verify/">Check a building →</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/evidence/README.md">Share a photo ↗</a></div>
-<details id="full"><summary>Draft a correction with an AI assistant</summary>
-<p>Copy this prompt and add the address and your source. Review the draft before sharing it.</p>
-<textarea id="prompt" aria-label="Correction prompt" readonly>Help me write a short correction for Open Cambridge. Ask which address I checked, what the model shows and what I saw instead. Ask for a dated photo or public record. Then draft a note with the address, the proposed change and the source. Flag anything we still need to check. Don’t guess or submit it for me.</textarea>
-<button class="go" id="copy">Copy prompt</button><p role="status" id="status"></p></details>
-</div>
-</div>
-</section>
-<div class="movie" id="movie">
-<a href="film/open-cambridge-v18.mp4?mix=full" id="poster" aria-label="Play the Open Cambridge film">
-<img src="home/block-film.jpg" width="1920" height="1080" loading="lazy" alt="A Cambridge block in cutaway, from the power lines above the roofs to the water and sewer mains below the street.">
-</a>
-<video id="film" controls playsinline preload="none" hidden aria-label="Open Cambridge with Burhan Azeem" src="film/open-cambridge-v18.mp4?mix=full"><track kind="captions" src="film/open-cambridge-v18.vtt" srclang="en" label="English"></video>
-<a class="film-credit" href="https://github.com/burhanazeem/open-cambridge/tree/main/film">Film credits ↗</a>
-</div>
-<div class="projects wrap">
-<section id="trains" class="contribution" aria-labelledby="rail-title">
-<video controls playsinline preload="none" width="800" height="800" poster="home/trains.jpg?v=20s" src="home/trains.mp4?v=20s" aria-describedby="plympton-update" aria-label="20-second silent video of the Green and Red Lines, train models, Central’s depth, subway history, and corrections to Plympton Street traffic and the tree count"></video>
-<div>
-<p class="byline">Built by <a href="https://github.com/burhanazeem/open-cambridge/pull/46">Saketh Sundar</a> of <a href="https://railwayback.com/">Railwayback</a></p>
-<h2 id="rail-title">Where’s the T right now?</h2>
-<p>Follow a Green Line train into Lechmere or look under Mass Ave for the Red Line. Then turn the clock back to 1912, when the subway first reached Harvard Square.</p>
-<div class="links"><a class="go" href="baseline.html#x=800&amp;y=-260&amp;w=26400&amp;rail=live">See live trains →</a><a href="walk.html?trains=1&amp;xray=1#street=central">X-ray Central Square</a><a href="baseline.html#x=3300&amp;y=-3350&amp;w=16100&amp;rail=history&amp;ry=1912">Explore rail history</a></div>
-<p class="limits">Live views check the MBTA every 15 seconds. The clip replays recorded positions. Car placement and tunnel depth are estimates.</p>
-<p class="limits" id="plympton-update">The clip ends with <a href="https://github.com/burhanazeem/open-cambridge/pull/44">Hersh Gupta’s corrections</a>. The <a href="#harvard-square">revised model</a> now puts northbound Plympton Street at 265 vehicles in the morning peak hour and 270 in the evening, both below the estimated limit of 600.</p>
-</div>
-</section>
-<section id="harvard-square" class="contribution" aria-labelledby="square-title">
-<video controls playsinline preload="none" width="800" height="800" poster="home/harvard.jpg" src="home/harvard.mp4" aria-describedby="traffic-update" aria-label="Silent tour of a proposed car-free center, with projected traffic on Mason Street and at the Garden Street turnaround"></video>
-<div>
-<p class="byline">Modeled by <a href="https://github.com/burhanazeem/open-cambridge/pull/42">sacohen11</a></p>
-<h2 id="square-title">A car-free Harvard Square?</h2>
-<p>If the center closed to cars and southbound buses used the tunnel, where would traffic go?</p>
-<p class="limits" id="traffic-update">The video shows the original estimates. The comparison below uses the <a href="https://github.com/burhanazeem/open-cambridge/pull/77">December 25 revision</a> with updated counts.</p>
+<div class="projects wrap" id="explore">
+<nav class="index" aria-label="Explore by topic"><a href="#records">City records</a><a href="#studies">Estimates &amp; scenarios</a><a href="#places">Then &amp; now</a><a href="#detours">Just for fun</a></nav>
+<section class="collection" id="records" aria-labelledby="records-title">
+<h2 id="records-title">Explore the records</h2>
+<div class="catalog">
+<article id="street-atlas">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/grid.webp" src="home/previews/grid.mp4" aria-label="Silent preview of surveyed wires on Grozier Road and plans, pipes and markings on Broadway"></video>
+<div><h3>Above and below Broadway</h3>
+<p class="byline">By <a href="https://github.com/burhanazeem/open-cambridge/pull/93">Open Cambridge</a> · <a href="https://github.com/burhanazeem/open-cambridge/pull/97">Wire surveys and plans</a></p>
+<p>Pick a block. Switch from crosswalk paint to water mains, then select a line to see the drawing behind it.</p>
+<div class="links"><a href="grid/#4,4~street">Open the street atlas →</a><a href="grid/#4,4~routes">Cable routes</a><a href="grid/#-10,-1~wires">Overhead wires</a></div></div>
+</article>
+<article id="trees">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/trees.webp?full=1" src="home/previews/trees.mp4" aria-label="Silent preview of the ginkgo map and individual maple records near Garden Street"></video>
+<div><h3>Find a tree</h3>
+<p class="byline">By <a href="https://github.com/burhanazeem/open-cambridge/pull/125">Open Cambridge</a> · Tree count correction by <a href="https://github.com/burhanazeem/open-cambridge/pull/44">Hersh Gupta</a></p>
+<p>Find all 455 ginkgo records or follow the maples along Garden Street. Select a dot to see the City’s original label.</p>
+<div class="links"><a href="trees/">Find a tree →</a><a href="trees/#label=Ginkgo">Ginkgos</a><a href="trees/#street=Garden+St&amp;label=Maple">Garden Street maples</a></div></div>
+</article>
+<article id="traffic">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/traffic.webp" src="home/previews/traffic.mp4" aria-label="Silent preview of traffic counts at Mass Ave and Prospect from three angles"></video>
+<div><h3>A day at 19 intersections</h3>
+<p class="byline">Replay by <a href="https://github.com/burhanazeem/open-cambridge/pull/88">Open Cambridge</a> · Counts from the <a href="https://data.cambridgema.gov/d/jwtp-n65u">City of Cambridge</a></p>
+<p>Pick a 15-minute interval to see how many cars, bikes and trucks passed through. The counts come from the City. The moving vehicles are simulated.</p>
+<div class="links"><a href="central-traffic.html">Replay the counts →</a><a href="streets.html">Hampshire &amp; Prospect</a><a href="streets.html#view=plan&amp;design=1&amp;noLeft=1">Try the 2026 design</a></div></div>
+</article>
+<article id="trains">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/trains.webp" src="home/previews/trains.mp4" aria-label="Silent preview of the rail map changing from 1900 to 2026"></video>
+<div><h3>Where’s the T right now?</h3>
+<p class="byline">Trains and <a href="https://github.com/burhanazeem/open-cambridge/pull/54">buses</a> by <a href="https://github.com/burhanazeem/open-cambridge/pull/46">Saketh Sundar</a> of <a href="https://railwayback.com/">Railwayback</a> · Bike share by <a href="https://github.com/burhanazeem/open-cambridge/pull/63">Patrick Cleary</a> · 3D rides by <a href="https://github.com/burhanazeem/open-cambridge/pull/85">Open Cambridge</a></p>
+<p>Follow a train, find a Bluebike or check departures at Central. The preview shows how the rail network grew. Live views use MBTA reports and estimate car positions.</p>
+<div class="links"><a href="baseline.html#x=800&amp;y=-260&amp;w=26400&amp;rail=live">Live trains →</a><a href="baseline.html#departures=place-cntsq&amp;air=0">Departures &amp; rides</a><a href="baseline.html#place=central&amp;bikes=1&amp;air=0">Bikes</a><a href="walk.html?trains=1&amp;xray=1#street=central">X-ray Central</a><a href="baseline.html#x=3300&amp;y=-3350&amp;w=16100&amp;rail=history&amp;ry=1912">Rail history</a></div></div>
+</article>
+</div></section>
+<section class="collection" id="studies" aria-labelledby="studies-title">
+<h2 id="studies-title">Estimates &amp; scenarios</h2>
+<p class="study-note">These estimates depend on each contributor’s assumptions. Use them to explore what might happen. They aren’t official City findings.</p>
+<div class="catalog">
+<article id="nonconformity">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/lots.webp" src="home/previews/lots.mp4" aria-label="Silent preview of yard measurements at 8 Rockingham Street and possible mismatches citywide"></video>
+<div><h3>Zoning nonconformity tracker</h3>
+<p class="byline">Zoning estimates by <a href="https://github.com/burhanazeem/open-cambridge/pull/104">Open Cambridge</a></p>
+<p>Would the building fit under today’s rules? Every Lot checks 12,920 parcels and flags 2,340 possible mismatches. Another 9,806 need review. A flag alone can’t establish a violation.</p>
+<div class="links"><a href="lots/">Check a lot →</a><a href="lots/#F_761436_2955031">Try 8 Rockingham St</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/lots/README.md">How the checks work ↗</a></div></div>
+</article>
+<article id="parking">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/parking.webp" src="home/previews/parking.mp4" aria-label="Silent preview of parking estimates on Hampshire Street"></video>
+<div><h3>How much curb parking fits?</h3>
+<p class="byline">Original model by <a href="https://github.com/burhanazeem/open-cambridge/pull/112">Jason Furman</a> · Curb measurements and revisions by <a href="https://github.com/burhanazeem/open-cambridge/pull/122">Open Cambridge</a></p>
+<p>Compare both sides of a street. The citywide estimate ranges from 21,755 to 28,781 spaces depending on car lengths and corner clearances.</p>
+<div class="links"><a href="parking/">Find a block →</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/parking/README.md">Compare assumptions ↗</a></div></div>
+</article>
+<article id="shadow">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/shadow.webp" src="home/previews/shadow.mp4" aria-label="Silent preview of winter shadows crossing Market Street Park at two hypothetical heights"></video>
+<div><h3>Where would the shadow fall?</h3>
+<p class="byline">Shadow simulation by <a href="https://github.com/burhanazeem/open-cambridge/pull/102">Open Cambridge</a></p>
+<p>Move the clock through a winter day at Market Street Park. Compare a 95-foot building with a 140-foot one across the street. Both heights are hypothetical.</p>
+<div class="links"><a href="shadow/">Run a shadow study →</a><a href="shadow/market-street-park.pdf">Example study ↗</a></div></div>
+</article>
+<article id="harvard-square">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/harvard.webp" src="home/previews/harvard.mp4" aria-label="Silent preview of the proposed bus tunnel route and traffic changes around Harvard Square"></video>
+<div><h3>A car-free Harvard Square?</h3>
+<p class="byline">Scenario and <a href="https://github.com/burhanazeem/open-cambridge/pull/77">revised estimates</a> by <a href="https://github.com/burhanazeem/open-cambridge/pull/42">Sam Cohen</a> · Plympton Street correction by <a href="https://github.com/burhanazeem/open-cambridge/pull/44">Hersh Gupta</a></p>
+<p>If the center closed to cars and southbound buses used the tunnel, where would traffic go? The model assumes every driver still makes the trip and leaves out signals and queues.</p>
 <div id="flows" hidden>
 <label for="road">Choose a street</label>
 <select id="road"></select>
 <div aria-live="polite" aria-atomic="true">
 <table>
 <caption id="units"></caption>
-<thead><tr><th scope="col">Peak</th><th scope="col">Today</th><th scope="col">Car-free</th><th scope="col">Change</th></tr></thead>
+<thead><tr><th scope="col">Peak</th><th scope="col">Baseline</th><th scope="col">Car-free</th><th scope="col">Change</th></tr></thead>
 <tbody id="estimates"></tbody>
 </table>
 </div>
 </div>
-<p class="limits">A preliminary community study. The model assumes every driver still makes the trip and leaves out signals and queues.</p>
-<div class="links"><a class="go" href="examples/car-free-harvard-square/scenario.jpg">Open the map →</a><a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/car-free-harvard-square">Read the study ↗</a><a href="examples/car-free-harvard-square/flows.csv" download>Get the data</a></div>
+<div class="links"><a href="examples/car-free-harvard-square/scenario.jpg">Open the map →</a><a href="https://github.com/burhanazeem/open-cambridge/tree/main/examples/car-free-harvard-square">Read the study ↗</a><a href="examples/car-free-harvard-square/flows.csv">Data ↓</a></div>
+<p class="byline">Roads from <a href="https://overturemaps.org/">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p></div>
+</article>
+</div></section>
+<section class="collection" id="places" aria-labelledby="places-title">
+<h2 id="places-title">Cambridge, then and now</h2>
+<div class="catalog">
+<article id="comparisons">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/maps.webp" src="home/previews/maps.mp4" aria-label="Silent preview of the 1916 atlas sliding over a 2026 aerial photograph of Kendall Square"></video>
+<div><h3>Before the clock tower</h3>
+<p class="byline">By <a href="https://github.com/burhanazeem/open-cambridge/commit/18f1c6c2a463d36483971dc0406c56be3fc0b453">Open Cambridge</a> · Maps from Cambridge GIS</p>
+<p>Slide the 1916 map over a 2026 aerial photo. Find the site of Kendall’s clock tower, then follow Brattle Street into Harvard Square.</p>
+<div class="links"><a href="comparisons.html#kendall">Compare the maps →</a><a href="journey/hammett/">Kendall Square factory</a></div></div>
+</article>
+<article id="central-square">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/central.webp" src="home/previews/central.mp4" aria-label="Silent preview of a streetcar and the same corner in modern Central Square"></video>
+<div><h3>Central Square in 1916</h3>
+<p class="byline">Scene by <a href="https://github.com/burhanazeem/open-cambridge/commit/a0a002fdc1bdd8270923f69f581b68e6c0d0535e">Open Cambridge</a> · Lighting and controls by <a href="https://github.com/burhanazeem/open-cambridge/pull/72">Cem Ilhan</a> · Accessibility by <a href="https://github.com/burhanazeem/open-cambridge/pull/57">Roger Hunt</a></p>
+<p>Follow the streetcar tracks down Mass Ave. Drag across the illustrated street to compare the same corner 110 years apart.</p>
+<div class="links"><a href="journey/central/?split=50">Compare the two views →</a><a href="journey.html">More street scenes</a></div></div>
+</article>
+<article id="campus">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/campus.webp" src="home/previews/campus.mp4" aria-label="Silent preview of the Stata Center courtyard and the steps of Widener Library"></video>
+<div><h3>Harvard Yard &amp; MIT</h3>
+<p class="byline">By <a href="https://github.com/burhanazeem/open-cambridge/commit/884f2af72b34e33c82e4d4d28ab3fc04065f3ab4">Open Cambridge</a></p>
+<p>Circle the Stata Center, climb the steps of Widener Library or peek inside an illustrated stretch of MIT’s tunnels.</p>
+<div class="links"><a href="campus/?site=harvard">Harvard Yard →</a><a href="campus/?site=mit">Stata Center</a><a href="campus/?site=mit&amp;view=tunnels">MIT tunnels</a></div></div>
+</article>
+<article id="squares">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/walk.webp" src="home/previews/walk.mp4" aria-label="Silent preview of Central Square and the Harvard Square kiosk"></video>
+<div><h3>A walk through the squares</h3>
+<p class="byline">By <a href="https://github.com/burhanazeem/open-cambridge/pull/30">Open Cambridge</a> · Harvard Square details by <a href="https://github.com/burhanazeem/open-cambridge/pull/78">Sam Cohen</a></p>
+<p>Start at the crossing in Central or step under the Harvard Square kiosk. Look for the signs, windows and shopfronts that make each block recognizable.</p>
+<div class="links"><a href="walk.html#place=central">Central Square →</a><a href="walk.html#place=harvard">Harvard Square</a><a href="tour/?scene=harvard">Guided walk</a></div></div>
+</article>
+</div></section>
 </div>
-</section>
-<section>
-<img src="tour/compare.jpg" loading="lazy" alt="Central Square in 1916 and today, side by side">
-<div><h2>Central Square, then and now</h2>
-<p>Slide between 1916 and today. Follow the streetcar tracks and see what’s changed along Mass Ave.</p>
-<div class="links"><a class="go" href="journey/central/?split=50">Compare the two views →</a><a href="journey.html">1916 street scenes</a><a href="journey/hammett/">Kendall Square factory</a></div></div>
-</section>
-<section>
-<img src="home/kendall.jpg" loading="lazy" alt="Kendall Square with the 1916 street map on the left and 2026 aerial photo on the right">
-<div><h2>Guided comparisons</h2>
-<p>Slide 1916 over 2026. Find the site of Kendall’s clock tower, then follow Brattle Street into Harvard Square.</p>
-<a class="go" href="comparisons.html">Compare the maps →</a></div>
-</section>
-<section>
-<img src="campus/court.jpg" loading="lazy" alt="The Stata Center courtyard at MIT">
-<div><h2>Harvard Yard &amp; MIT</h2>
-<p>Climb the steps of Widener Library, circle the Stata Center or peek inside MIT’s tunnels.</p>
-<div class="links"><a class="go" href="campus/?site=harvard">Explore Harvard Yard →</a><a href="campus/?site=mit">Stata Center</a><a href="campus/?site=mit&amp;view=tunnels">MIT tunnels</a></div></div>
-</section>
-<section>
-<img src="tour/poster-hampshire.jpg" loading="lazy" alt="The bike lane on Hampshire Street">
-<div><h2>Replay traffic at 19 intersections</h2>
-<p>Compare a day of vehicle and bike counts across Cambridge, or try a different street design at Hampshire and Prospect.</p>
-<div class="links"><a class="go" href="central-traffic.html">Choose an intersection →</a><a href="streets.html">Try Hampshire Street</a><a href="streets.html#view=plan&amp;design=1&amp;noLeft=1">See the 2026 design</a></div></div>
-</section>
-<section>
-<img src="home/lots.svg" loading="lazy" alt="A block of Cambridge lots, sidewalks and buildings">
-<div><h2>Could you build it today?</h2>
-<p>Look up any Cambridge lot. See how the building fits today’s zoning, measure the yards and check which exceptions might apply.</p>
-<div class="links"><a class="go" href="lots/">Check a lot →</a><a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare">Compare the December proposal on four streets ↗</a><a href="shadow/">Study a building’s shadow →</a></div></div>
-</section>
+<div class="movie" id="movie">
+<a href="film/open-cambridge-v18.mp4?mix=full" id="poster" aria-label="Play the Open Cambridge film">
+<img src="home/block-film.jpg" width="1920" height="1080" loading="lazy" alt="A Cambridge block in cutaway, from the power lines above the roofs to the water and sewer mains below the street.">
+</a>
+<video id="film" controls playsinline preload="none" hidden aria-label="Open Cambridge with Burhan Azeem" src="film/open-cambridge-v18.mp4?mix=full"><track kind="captions" src="film/open-cambridge-v18.vtt" srclang="en" label="English"></video>
+<a class="film-credit" href="https://github.com/burhanazeem/open-cambridge/tree/main/film">Film credits ↗</a> · <a class="film-credit" href="https://github.com/burhanazeem/open-cambridge/blob/main/home/community-clips.md">Preview sources ↗</a>
 </div>
-<section class="next"><div class="wrap">
+<section class="collection wrap" id="detours" aria-labelledby="detours-title">
+<h2 id="detours-title">Take a detour</h2>
+<div class="catalog outings">
+<article id="circuit">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/race.webp" src="home/previews/race.mp4" aria-label="Silent preview of the start of a race on Mass Ave"></video>
+<div><h3>Charles Circuit</h3>
+<p class="byline">By <a href="https://github.com/burhanazeem/open-cambridge/pull/92">Open Cambridge</a></p>
+<p>Race a fictional 7.87-mile loop from Mass Ave to Memorial Drive and back through Harvard Square.</p>
+<div class="links"><a href="circuit.html">Start a race →</a><a href="memorial.html">Memorial Drive</a></div></div>
+</article>
+<article id="postcards">
+<video class="demo" controls muted playsinline preload="none" width="1120" height="760" poster="home/previews/postcards.webp" src="home/previews/postcards.mp4" aria-label="Silent preview of Harvard and Inman squares changing from summer to blue hour"></video>
+<div><h3>Make a postcard</h3>
+<p class="byline">By <a href="https://github.com/burhanazeem/open-cambridge/pull/125">Open Cambridge</a></p>
+<p>Choose a block, turn the light down to blue hour and make a print. Flip it over for a story from nearby.</p>
+<div class="links"><a href="postcards/">Make a postcard →</a></div></div>
+</article>
+</div></section>
+<section class="next" id="help"><div class="wrap">
 <h2>What would <span>you add?</span></h2>
-<p>We’re recreating Cambridge one building and street at a time. Every detail should lead back to a dated source or be marked as an illustration. Help trace Harvard’s history, map a bus route or check the zoning on your block.</p>
-<div class="links"><a href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Astarter">Find a starter task ↗</a><a href="examples/berkshire/">Build with a sample block →</a><a href="https://github.com/burhanazeem/open-cambridge/discussions">Discuss ideas ↗</a><a href="https://discord.gg/WgdGwAdEnG">Join Discord ↗</a></div>
+<p>Does a storefront look different? Is a tree missing? Send the address and a dated photo or public record so a neighbor can check it.</p>
+<div class="links"><a href="verify/">Check a building →</a><a href="https://github.com/burhanazeem/open-cambridge/blob/main/evidence/README.md">Share a photo ↗</a><a href="https://github.com/burhanazeem/open-cambridge/issues?q=is%3Aissue+is%3Aopen+label%3Astarter">Starter tasks ↗</a><a href="examples/berkshire/">Build with a sample block →</a><a href="https://github.com/burhanazeem/open-cambridge/discussions">Discuss ideas ↗</a><a href="https://discord.gg/WgdGwAdEnG">Join Discord ↗</a></div>
+<details id="full"><summary>Draft a correction with an AI assistant</summary>
+<p>Copy this prompt and add the address and your source. Review the draft before sharing it.</p>
+<textarea id="prompt" aria-label="Correction prompt" readonly>Help me write a short correction for Open Cambridge. Ask which address I checked, what the model shows and what I saw instead. Ask for a dated photo or public record. Then draft a note with the address, the proposed change and the source. Flag anything we still need to check. Don’t guess or submit it for me.</textarea>
+<button class="go" id="copy">Copy prompt</button><p role="status" id="status"></p></details>
 </div></section>
 </main>
 <footer class="wrap">Cambridge Vice Mayor Burhan Azeem</footer>

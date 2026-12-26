@@ -6,7 +6,7 @@ Start from [Walk](../walk.html?light=autumn#street=central) with **Race**, or ch
 
 Choose a one-lap sprint or three laps. Hold ↑ or W for gas. Steer with ← and → or A and D to pass, take a tighter line or counter outward drift. The course guides your heading. Crossing the race boundary costs speed. The arrows change from mint to yellow and red on the approach to slower corners. Brake with ↓ or S before the turn. Hold Space for a burst of speed. Braking and drafting behind another car recharge the boost meter. On touchscreens hold Go and tap the steering, brake and boost controls with a second finger.
 
-C switches between chase, driver's view and a clean chase view. Escape or P pauses and resumes. R restarts. Sound is optional. Best elapsed times for the two events are saved separately in the browser when storage is available.
+C switches between chase, driver's view and a clean chase view. Escape or P pauses and resumes. R restarts. Use the note for [music](../audio/README.md) and the Engine button for motor and tire sounds. On narrow screens, pause to access the engine switch. Best elapsed times for the two events are saved separately in the browser when storage is available.
 
 ## Course and limits
 
@@ -22,7 +22,7 @@ The generator fits turns against the road polygons, refuge islands and [City 202
 * [Mass Ave studies](AVENUE-REFERENCES.md) supply the storefronts, MIT, street materials, station details and architecture. The asphalt and ambient shading adaptations retain [Boston Drive’s MIT license](../viewer/BOSTON-DRIVE-LICENSE).
 * The circuit uses the [Memorial Drive study](MEMORIAL.md) for its park, paths, waterfront, trees, architectural finishes, boats and landmarks. It uses the shared flat Walk interface. The other project’s separate vehicle game, ramps and gates are not part of this circuit.
 * [West Cambridge](CIRCUIT-WEST.md) documents the return, including the parkway, the Armory, the Sheraton Commander, Cardullo’s and the Saint Paul’s complex. [Brattle Square](CIRCUIT-PLAZA.md) covers the elevator, stairs and finish decisions. Rendered signs, planting, surfaces and selected fallback heights are interpretations. No City records are altered.
-* The original four rally cars use curved panels, rotating wheels and brake lights. Sound uses in-browser synthesis. This game has no live traffic, telemetry or external audio.
+* The original four rally cars use curved panels, rotating wheels and brake lights. The engine and tires use in-browser synthesis. Music files ship with the game. This game has no live traffic or telemetry.
 
 ## Rebuild
 

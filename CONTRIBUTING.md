@@ -30,6 +30,8 @@ Use [Discord](https://discord.gg/WgdGwAdEnG) to find teammates. Keep work notes,
 
 ## Submit or review a change
 
+Working on trees, masonry or pavement? Read [when to use MapSynth](walk/MATERIALS.md) for a working bark example, the offline recipe and how to check a new finish at street level.
+
 Use a branch in your fork. Link the issue and open a pull request for one change. Include a reproducible check or matching before and after views. Edit sources first and rebuild their outputs. Coordinate the order of overlapping changes and regenerate shared bundles instead of reconciling them by hand.
 
 Anyone can review. Open the source, check the place and date, and explain what it establishes. Keep dated observations separate from estimates. Preserve conflicting evidence and original municipal data. A second person should verify factual changes. **Only the repository owner, [@burhanazeem](https://github.com/burhanazeem), merges into main.**

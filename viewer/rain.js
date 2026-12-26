@@ -273,14 +273,21 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
         for (const mesh of surfaces) mesh.visible = true;
       }
     },
-    dispose() {
+    dispose(deferred) {
+      // Retain shader programs through the next draw when crossing a
+      // block in the rain. The pavement maps belong to the dry materials.
+      const release = m => {
+        if (!deferred) return m.dispose();
+        m.userData.sharedMap = true;
+        deferred.add(m);
+      };
       for (const [mesh, base] of originals) {
         mesh.material = base;
       }
-      for (const m of materials.values()) m.dispose();
+      for (const m of materials.values()) release(m);
       city.remove(glow, ...lights);
       glow.geometry.dispose();
-      glow.material.dispose();
+      release(glow.material);
       target?.dispose();
     },
   };

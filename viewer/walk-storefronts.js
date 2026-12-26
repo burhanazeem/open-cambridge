@@ -7,6 +7,7 @@
 // walking range and only with a clear line past the footprints, so the skyline stays open.
 // level(point, building) gives the ground elevation that the sign's height counts from.
 import * as T from "three";
+import { labelMaterials } from "./label-materials.mjs";
 import { cambridgeTime, COLORS, DAY_NAMES, drawIcon, loadStorefronts, mapItems, stateOf } from "./storefronts.js";
 
 export const RANGE = 240;
@@ -147,11 +148,10 @@ export async function walkStorefronts(scene, { byRow, buildings, streetPoint, in
   group.visible = false;
   scene.add(group);
   const pool = [];
-  const materials = new Map();
+  const materials = labelMaterials(2 * MAX, paint);
   function material(text) {
     const key = [text.name, text.category, text.more, text.state, text.status].join("|");
-    if (!materials.has(key)) materials.set(key, paint(text));
-    return materials.get(key);
+    return materials.get(key, text);
   }
   let last = null, shown = 0;
   // Redraw for a viewer at (x, y). Returns true when something on screen changed.
@@ -189,6 +189,7 @@ export async function walkStorefronts(scene, { byRow, buildings, streetPoint, in
       n++;
     }
     for (let i = n; i < pool.length; i++) pool[i].visible = false;
+    materials.trim(pool);
     shown = n;
     return true;
   }
@@ -203,7 +204,12 @@ export async function walkStorefronts(scene, { byRow, buildings, streetPoint, in
     get count() { return shown; },
     set visible(on) {
       group.visible = on;
-      if (!on) last = null;
+      if (!on && last) {
+        last = null;
+        for (let i = 0; i < shown; i++) pool[i].visible = false;
+        shown = 0;
+        materials.clear();
+      }
     },
     get visible() { return group.visible; },
   };

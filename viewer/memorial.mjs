@@ -99,6 +99,11 @@ function resetCamera(i) {
 }
 function showHUD() {
   const active = mode === "race" || mode === "cruise";
+  const music = $("music");
+  const controls = $(active ? "top" : "welcome").querySelector(".controls");
+  if (music.parentElement !== controls) controls.prepend(music);
+  music.setAttribute("mix", vehicle === "bike" ? "ride" : mode === "race" ? "race" : "city");
+  music.toggleAttribute("paused", paused);
   $("welcome").hidden = $("menu").hidden = active || hide;
   $("intro").hidden = mode === "finish";
   $("summary").hidden = mode !== "finish";
@@ -145,6 +150,7 @@ function start(next, d = 0) {
   view.preview = false;
   ready = next === "race";
   showHUD();
+  $("music").begin?.();
   updateHUD();
   last = 0;
   if (ready) {
@@ -314,7 +320,7 @@ window.addEventListener("keydown", (e) => {
     return;
   }
   if (e.repeat) return;
-  if (e.code === "KeyB" && vehicle === "bike") ringBell();
+  if (e.code === "KeyB" && vehicle === "bike" && ringBell()) $("music").duck?.();
   if (e.code === "KeyC") cycle();
   if (e.code === "KeyR" && mode !== "home") start(lastRide);
   if (e.code === "KeyH") {

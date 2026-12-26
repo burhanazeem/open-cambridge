@@ -6,7 +6,7 @@ import * as T from "three";
 import { drawGround } from "./ground.js";
 import { blockFinish, crossingView } from "./walk-paving.mjs";
 import { pointViewLink } from "./links.mjs";
-import { rampGrades } from "./ramp-grades.mjs";
+import { rampGrades, rampGradeSteps } from "./ramp-grades.mjs";
 import { drawTactile } from "./tactile.mjs";
 import { createTerrain, drapeGround } from "./terrain.js";
 import { signGeometry, stopTransforms } from "./approach-signs.mjs";
@@ -53,6 +53,33 @@ test("Pinned sidewalk pieces, including otherwise unknown types, retain their so
     r[0]==="manhole" && r[4].startsWith("In service.")).map(r=>[r[2],r[8][0]]));
   assert.equal(data.lids.length,6585);
   for (const [x,y,id] of data.lids) assert.deepEqual(grid.get(id),[x,y]);
+});
+
+test("a dense sidewalk can pause before replacing the mesh and resume with the same ramp", () => {
+  const geo = new T.PlaneGeometry(60,60,32,32).rotateX(-Math.PI/2).translate(0,.39,0);
+  geo.setAttribute("color", new T.Float32BufferAttribute(new Float32Array(geo.attributes.position.count*3).fill(1),3));
+  const panel = [[1,0,0,0], [2,46,0,0]];
+  const group = new T.Group();
+  const mesh = new T.Mesh(geo,material);
+  mesh.name = sidewalk;
+  group.add(mesh);
+  const original = geo.index;
+  const interrupted = rampGradeSteps(group,0,0,panel);
+  assert.equal(interrupted.next().done,false);
+  interrupted.return();
+  assert.equal(geo.index,original);
+  const reference = group.clone();
+  reference.children[0].geometry = geo.clone();
+  rampGrades(reference,0,0,panel);
+  const pauses = [...rampGradeSteps(group,0,0,panel)];
+  assert.ok(pauses.length > 3);
+  assert.notEqual(geo.index,original);
+  const expected = reference.children[0].geometry;
+  assert.deepEqual(geo.index.array,expected.index.array);
+  for (const k of ["position","color","normal","uv"])
+    assert.deepEqual(geo.attributes[k].array,expected.attributes[k].array);
+  geo.dispose();
+  expected.dispose();
 });
 
 test("A ramp cuts across long triangles without daylight, overlaps or moving the road", () => {

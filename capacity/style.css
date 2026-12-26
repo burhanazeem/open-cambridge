@@ -52,6 +52,8 @@ input{accent-color:var(--pine)}
 #map.drag{cursor:grabbing}
 #zoom{position:absolute;top:12px;right:12px;display:grid;gap:4px}
 #zoom button{padding:0;font-size:22px;width:40px;height:40px;box-shadow:0 1px 4px #1233}
+oc-music:not(:defined){display:none}
+#zoom oc-music{justify-self:center}
 #scale,#north,#hover{position:absolute;background:#fffc;pointer-events:none;text-align:center;font-weight:700;font-size:12px}
 #scale{left:14px;bottom:12px;white-space:nowrap;border:solid var(--ink);border-width:0 1px 2px}
 #north{top:14px;left:14px;line-height:1.1;padding:6px;border-radius:5px}

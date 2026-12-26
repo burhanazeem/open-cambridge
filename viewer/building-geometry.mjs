@@ -36,7 +36,7 @@ function extrude(polygons, height) {
   }
   return { vertices: v, index: idx, floor: 0 };
 }
-export function dimensions({ vertices: v, floor }) {
+export function dimensions({ vertices: v, floor }, keepSurveyFloor = false) {
   let max = -Infinity,
     min = Infinity;
   for (let n = 2; n < v.length; n += 3) {
@@ -44,9 +44,79 @@ export function dimensions({ vertices: v, floor }) {
     max = Math.max(max, v[n]);
   }
   // The ground plane is level. Some OBJ walls extend far below their catalog base.
-  const base = min > floor + 0.5 ? min : floor,
+  // Only an identified elevated walkway keeps its surveyed clearance.
+  // Its lowest vertex is the deck underside rather than a foundation.
+  const base = !keepSurveyFloor && min > floor + 0.5 ? min : floor,
     h = max - base;
   return { base, h, drop: base - floor };
+}
+
+// Test the actual corners in a plane local to this building. Rounding an
+// angle and a distance from the world origin can split a quad on its diagonal
+// or collapse two parallel walls at a setback into one unusable surface.
+const planeTolerance = 0.038;
+function sameWall(w, nx, ny, p, q, r) {
+  return Math.abs(nx * w.nx + ny * w.ny) > 0.99999 &&
+    Math.abs(w.nx * p[0] + w.ny * p[1] - w.d) < planeTolerance &&
+    Math.abs(w.nx * q[0] + w.ny * q[1] - w.d) < planeTolerance &&
+    Math.abs(w.nx * r[0] + w.ny * r[1] - w.d) < planeTolerance;
+}
+
+// One plane may have wings separated by a gap. Sort references, never the
+// original face list: a bridging triangle can arrive after both wings.
+function wallRuns({ nx, ny, triangles }, runs) {
+  if (triangles.length > 2) triangles.sort((a, b) => a[2] - b[2]);
+  const active = [];
+  let merged = false;
+  for (const face of triangles) {
+    const [p, s, left] = face;
+    const right = Math.max(s[0], s[1], s[2]);
+    const lo = Math.min(p[0][2], p[1][2], p[2][2]);
+    const hi = Math.max(p[0][2], p[1][2], p[2][2]);
+    let wall;
+    // An upper panel can start and end before the next ground-floor face.
+    // Keep every run that can still meet the sweep, regardless of height.
+    for (let i = active.length - 1; i >= 0; i--) {
+      const other = active[i];
+      if (left > other.max + planeTolerance) {
+        runs.push(other);
+      } else {
+        // A gable can touch along its full eave, but a single shared corner
+        // must not attach a neighbouring upper wall to the ground floor.
+        const overlap = Math.min(right, other.max) - Math.max(left, other.min);
+        const height = Math.min(hi, other.hi) - Math.max(lo, other.lo);
+        if (overlap < -planeTolerance || height < -planeTolerance ||
+            (overlap <= planeTolerance && height <= planeTolerance)) continue;
+        if (!wall) {
+          wall = other;
+          continue;
+        }
+        // A vertical connector may join two previously separate runs.
+        wall.min = Math.min(wall.min, other.min);
+        wall.max = Math.max(wall.max, other.max);
+        wall.hi = Math.max(wall.hi, other.hi);
+        wall.lo = Math.min(wall.lo, other.lo);
+        other.parent = wall;
+        merged = true;
+      }
+      active[i] = active[active.length - 1];
+      active.pop();
+    }
+    if (!wall) {
+      wall = { min: left, max: right, hi, lo, nx, ny };
+      active.push(wall);
+    } else {
+      wall.min = Math.min(wall.min, left);
+      wall.max = Math.max(wall.max, right);
+      wall.hi = Math.max(wall.hi, hi);
+      wall.lo = Math.min(wall.lo, lo);
+    }
+    face[2] = wall;
+  }
+  for (const wall of active) runs.push(wall);
+  if (merged) for (const face of triangles) {
+    while (face[2].parent) face[2] = face[2].parent;
+  }
 }
 
 // The street studies and entrances rely on all faces in one plane sharing
@@ -59,7 +129,11 @@ export function wallPlanes({ vertices: v, index: f }, { base, h }, stories, esti
     stories && stories > 0
       ? Math.max(1, Math.floor(stories))
       : estimate || Math.max(1, Math.round((h - (h < 50 ? 5 : 0)) / (h > 52 ? 12 : 10)));
-  const normals = new Map(),
+  // Index only large meshes. The neighbouring bins overlap the angular
+  // tolerance, including across the half-turn, so quantization never
+  // determines membership. Small models are faster with a direct scan.
+  const bins = f.length > 1500 ? [] : null;
+  const planes = [],
     faces = [];
   for (let i = 0; i < f.length; i += 3) {
     const p = verts[f[i]],
@@ -94,17 +168,37 @@ export function wallPlanes({ vertices: v, index: f }, { base, h }, stories, esti
       nx = -nx;
       ny = -ny;
     }
-    const plane = Math.round(Math.atan2(ny, nx) * 500) + "/" + Math.round((nx * p[0] + ny * p[1]) * 3);
-    if (!normals.has(plane))
-      normals.set(plane, { min: Infinity, max: -Infinity, hi: 0, lo: Infinity, nx, ny });
-    const reg = normals.get(plane);
-    const s = [p[0] * reg.ny - p[1] * reg.nx, q[0] * reg.ny - q[1] * reg.nx, r[0] * reg.ny - r[1] * reg.nx];
-    reg.min = Math.min(reg.min, s[0], s[1], s[2]);
-    reg.max = Math.max(reg.max, s[0], s[1], s[2]);
-    reg.hi = Math.max(reg.hi, p[2], q[2], r[2]);
-    reg.lo = Math.min(reg.lo, p[2], q[2], r[2]);
-    faces.push([pts, s, reg]);
+    let plane;
+    // Adjacent triangles usually belong to the most recent wall.
+    const bin = bins ? Math.floor(Math.atan2(ny, nx) * 256 / Math.PI) & 255 : 0;
+    const pool = bins ? (bins[bin] ??= []) : planes;
+    for (let j = pool.length - 1; j >= 0; j--) {
+      if (!sameWall(pool[j], nx, ny, p, q, r)) continue;
+      plane = pool[j];
+      break;
+    }
+    if (!plane) {
+      const offset = nx * p[0] + ny * p[1];
+      // A tilted face cannot seed a vertical wall.
+      const vertical = Math.abs(nx * q[0] + ny * q[1] - offset) < planeTolerance &&
+        Math.abs(nx * r[0] + ny * r[1] - offset) < planeTolerance;
+      plane = { nx, ny, d: vertical ? offset : Infinity, triangles: [] };
+      planes.push(plane);
+      if (bins && vertical) {
+        for (let j = bin - 1; j <= bin + 1; j++) (bins[j & 255] ??= []).push(plane);
+      }
+    }
+    const s = [
+      p[0] * plane.ny - p[1] * plane.nx,
+      q[0] * plane.ny - q[1] * plane.nx,
+      r[0] * plane.ny - r[1] * plane.nx,
+    ];
+    const face = [pts, s, Math.min(s[0], s[1], s[2])];
+    faces.push(face);
+    plane.triangles.push(face);
   }
+  const normals = [];
+  for (const plane of planes) wallRuns(plane, normals);
   // Find the eaves at either end of each plane. Clip the decorative
   // window pattern where a wall narrows to a gable. Geometry stays intact.
   for (const [pts, s, r] of faces)
@@ -112,7 +206,7 @@ export function wallPlanes({ vertices: v, index: f }, { base, h }, stories, esti
       if (s[i] - r.min < 0.3) r.left = Math.max(r.left || 0, pts[i][2]);
       if (r.max - s[i] < 0.3) r.right = Math.max(r.right || 0, pts[i][2]);
     }
-  for (const r of normals.values()) {
+  for (const r of normals) {
     const eave = Math.min(r.left || 0, r.right || 0);
     const finish = eave > 7 && r.hi - eave > 1.4 ? eave : r.hi;
     const wallHeight = finish - Math.max(0, r.lo) - 0.6;

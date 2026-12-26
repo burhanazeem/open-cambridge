@@ -30,7 +30,7 @@
 <div id="frame">
 <canvas id="map" tabindex="0" aria-label="Map of block faces colored by estimated spaces. Use arrow keys to pan and plus or minus to zoom. Search by street for the same information as text."></canvas>
 <form id="search" role="search" autocomplete="off"><input id="query" type="search" aria-controls="matches" aria-label="Find a street" placeholder="Find a street…"><div id="matches" aria-label="Street suggestions" role="group" hidden></div></form>
-<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show the whole city">⤢</button></div>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show the whole city">⤢</button><oc-music mix="city" manual></oc-music></div>
 <div id="tip" hidden></div>
 </div>
 <div id="legend" aria-label="Estimated spaces per side of a block"></div>
@@ -61,5 +61,6 @@
 </main>
 <footer>City of Cambridge open data, Traffic Regulations, parking tickets and MBTA bus stops. Data checked December 25, 2026. Independent estimate. The City has not reviewed it. Read the signs before you park.</footer>
 <script type="module" src="app.js"></script>
+<script defer src="../audio/music.js"></script>
 </body>
 </html>

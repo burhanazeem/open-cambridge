@@ -540,3 +540,38 @@ test("district piers reach the downhill curb without moving their tops or upper 
     close(m[i+5], before[i+5], .001);
   }
 });
+
+test("a lowered doorway seats its jambs while its rail and handle keep their dimensions", () => {
+  const terrain = slope(), b = box(0, 0), group = new T.Group();
+  const finish = { mat: new T.MeshBasicMaterial(), w: 1, h: 1 };
+  const trim = new T.InstancedMesh(new T.BoxGeometry(), finish.mat, 4);
+  trim.userData.instances = new Uint32Array([7, 7, 7, 7]);
+  trim.userData.seatTrim = true;
+  trim.userData.trimGrades = new Float32Array([-.75, -.75, -.75, 0]);
+  // The last support sits at the original ground floor on a second wall.
+  const parts = [[-.75,8],[-.37,.285],[-.26,1.4],[0,8]];
+  for (const [i,[bottom,h]] of parts.entries())
+    trim.setMatrixAt(i, new T.Matrix4().makeScale(.27,h,.21).setPosition(-23,bottom+h/2,1));
+  group.add(trim);
+  const sites = seatBuildings(group, terrain, { find: () => b, streets: null, mats: { brick: finish, solid: finish } });
+  const {base} = sites.get(b), m = trim.instanceMatrix.array;
+  for (const [i,[bottom,h]] of parts.entries()) {
+    const height = m[i*16+5], center = m[i*16+13];
+    close(center+height/2,base+bottom+h,.001);
+    if (i===0 || i===3) assert.ok(height>h);
+    else close(height,h,.001);
+  }
+});
+
+test("packed paving retains its linear colors across the terrain grid", () => {
+  const g = new T.PlaneGeometry(94, 81).rotateX(-Math.PI / 2).translate(-4100,0,-1500);
+  const rgb = Array.from({length:g.attributes.position.count},()=>[64,128,170]).flat();
+  g.setAttribute("color", new T.Uint8BufferAttribute(rgb,3,true));
+  const color = drapeGeometry(g,city).attributes.color;
+  assert.ok(color.count > 4);
+  for (let i=0;i<color.count;i++) {
+    close(color.getX(i),64/255,1e-6);
+    close(color.getY(i),128/255,1e-6);
+    close(color.getZ(i),170/255,1e-6);
+  }
+});

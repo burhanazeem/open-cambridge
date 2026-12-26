@@ -36,7 +36,7 @@
 </div>
 </section>
 <aside>
-<div class="row"><span class="tag">Hypothetical study</span><small>Cambridge, MA · 2026</small></div>
+<div class="row"><span class="tag">Hypothetical study</span><small>Cambridge, MA · 2026</small><oc-music mix="city" manual></oc-music></div>
 <h2 id="project"></h2>
 <div id="sub"></div>
 <div class="eyebrow">Test height above ground</div>
@@ -92,4 +92,11 @@
 <script src="map.js"></script>
 <script src="sheets.js"></script>
 <script src="app.js"></script>
+<script>
+if (location.protocol.startsWith("http")) {
+  const music = document.createElement("script");
+  music.src = "../audio/music.js";
+  document.head.append(music);
+}
+</script>
 </body></html>

@@ -9,8 +9,18 @@ walk/memorial-park.json linguist-generated=true
 walk/memorial-fences.json linguist-generated=true
 walk/memorial-paths.json linguist-generated=true
 walk/memorial-waterfront.json linguist-generated=true
+data/building-detail.csv linguist-generated=true
+data/street-coverage.csv linguist-generated=true
+viewer/commercial.json linguist-generated=true
+viewer/bark-relief.mjs linguist-generated=true
+viewer/commercial-roofs.json linguist-generated=true
+viewer/neighborhoods/decks.json linguist-generated=true
+viewer/neighborhoods/deck-views.json linguist-generated=true
+viewer/neighborhoods/selection.csv linguist-generated=true
 walk/app.js linguist-generated=true -diff
 walk/tree-worker.js linguist-generated=true -diff
+walk/stata-worker.js linguist-generated=true -diff
+walk/finish-worker.js linguist-generated=true -diff
 walk/building-worker.js linguist-generated=true -diff
 walk/tiles/* linguist-generated=true
 walk/sites.dat binary
@@ -44,3 +54,7 @@ tour/photos/*.webp binary
 
 # Website film, separate from downloadable software archives.
 film/*.mp4 binary export-ignore
+
+# Postcard drawing utilities and the compact street tree map.
+postcards/library.mjs linguist-generated=true -diff
+trees/map.json.gz binary linguist-generated=true

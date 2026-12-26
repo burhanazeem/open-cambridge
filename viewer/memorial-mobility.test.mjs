@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { startRide, advance, travel, routePoint } from "./memorial-mobility.mjs";
 import { end, segments, sector } from "./memorial-course.mjs";
-import { nearMemorial, localStreets, illustrateBank } from "./memorial-layer.mjs";
+import { nearMemorial, localStreets, illustrateBank, illustrateBankSteps } from "./memorial-layer.mjs";
+import { atlasBytes } from "./memorial-buildings-finish.mjs";
 import { Box3, Group } from "three";
 import { studyFor } from "./avenue-catalog.mjs";
 import data from "../walk/memorial-buildings.json" with { type: "json" };
@@ -96,4 +97,51 @@ test("Mass Ave keeps its named studies and Building 1 while the rest of Killian 
     assert.ok(position.getX(v) > -250);
     if (position.getX(v) < -165) assert.ok(position.getZ(v) < 470);
   }
+});
+
+test("Walk uploads the waterfront wall array once, after a real match and before publishing", async t => {
+  const prior = globalThis.OffscreenCanvas;
+  globalThis.OffscreenCanvas = class {};
+  t.after(() => {
+    if (prior === undefined) delete globalThis.OffscreenCanvas;
+    else globalThis.OffscreenCanvas = prior;
+  });
+  const records = new Map(data.filter(d => [18211, 18213].includes(d[0])).map(d => [d[0], d]));
+  const nearby = [...records.values()].map(d => [d[7], 0, "BLDG", [], d[0]]);
+  const byRow = new Map(nearby.map(b => [b[4], b]));
+  let worker, uploads = 0, launches = 0, terminated = 0;
+  const pixels = new Uint8Array(atlasBytes);
+  const renderer = {
+    initTexture(map) {
+      assert.equal(map.image.data, pixels);
+      assert.equal(map.image.depth * map.image.width * map.image.height * 4, atlasBytes);
+      uploads++;
+    },
+  };
+  function draw(group, rows = nearby) {
+    return illustrateBankSteps(group, rows, byRow, records, new Set(), new Set(), renderer, () => {
+      launches++;
+      worker = { terminate() { terminated++; } };
+      return worker;
+    });
+  }
+  assert(draw(new Group(), []).next().done);
+  assert.equal(launches, 0);
+  const first = new Group(), second = new Group();
+  const stale = draw(first), active = draw(second);
+  const job = stale.next().value;
+  assert.equal(active.next().value, job);
+  stale.return();
+  worker.onmessage({ data: pixels });
+  assert.equal(active.next(await job).done, false);
+  assert.equal(uploads, 1);
+  assert.equal(terminated, 1);
+  assert.equal(first.children.length + second.children.length, 0);
+  assert.deepEqual(active.next().value, new Set([18211, 18213]));
+  assert(second.children.length > 0);
+  const next = new Group();
+  assert(draw(next).next().done);
+  assert.equal(next.children[0].material, second.children[0].material);
+  assert.equal(launches, 1);
+  assert.equal(uploads, 1);
 });

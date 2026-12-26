@@ -13,6 +13,8 @@ h3{font-size:20px;margin:30px 0 4px}
 p,ul{max-width:760px;margin:0 0 14px}.lede{font-size:20px}
 header{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 a{color:var(--blue);text-underline-offset:.16em}
+header nav{display:flex;align-items:center;gap:10px}
+@media print{oc-music{display:none!important}}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 section{border-top:1px solid var(--line);padding-top:30px;margin-top:36px}
 .note,figcaption span,.samples span{color:var(--muted);font-size:15px}
@@ -66,6 +68,15 @@ li{margin-bottom:9px}
   #sizes{font-size:14px}
   #sizes th:first-child{width:35%}
   #sizes td{padding-right:27px}
+}
+@media(max-width:410px){
+  header{padding-inline:12px;gap:6px}
+  header nav{font-size:13px;gap:6px}
+  .brand{font-size:14px;gap:6px}
+  .brand img{width:28px;height:28px}
+}
+@media(max-width:350px){
+  header nav a{max-width:64px;line-height:1.2}
 }
 @media(max-width:380px){
   .samples{grid-template-columns:1fr}

@@ -2,6 +2,7 @@
 // local feet, east / up / negative north. Cache bounds and tessellations on
 // the source arrays so moving the camera only requires new nearby geometry.
 import * as T from "three";
+import { finishNow } from "./slices.mjs";
 import earcut from "earcut";
 import { reidCurbs, reidDeck, reidFinish, reidMarkings } from "./paving-reid.mjs";
 import { coverFan, roadCovers, slabAxis } from "./paving-stone.mjs";
@@ -316,7 +317,11 @@ function streetLight(batch, x, y, segments, close, avenue) {
   return new T.Vector3(x + u * 6.3, 22.82, -y - v * 6.3);
 }
 
-export function drawGround(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null) {
+export function drawGround(...args) {
+  return finishNow(drawGroundSteps(...args));
+}
+
+export function* drawGroundSteps(group, streets, water, x, y, mats, study = null, avenue = false, river = false, circuit = false, ownLamp = () => false, finish = null) {
   const grass = new Batch(mats.grass),
     road = new Batch(mats.pave);
   const walk = new Batch(mats.walk),
@@ -369,10 +374,12 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
     });
     wet.mount(group, "Charles River");
   } else surface(water, solid, river ? -4.5 : -0.13, blue);
+  yield;
   surface(streets.roads, road, 0);
   surface(streets.drives, road, 0.33);
   surface(streets.parking, road, 0.34);
   surface(streets.footpaths, walk, 0.365);
+  yield;
   // Separate survey polygons can leave fractions of an inch between
   // adjoining sidewalk edges. A recessed dark bedding strip keeps the
   // lawn from shining through. Do not move the original surface vertices.
@@ -401,6 +408,7 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
     }
     walk.kind = 0;
   } else surface(streets.walks, walk, 0.39);
+  yield;
   const deck = (circuit || river) && paved && reidDeck(streets, x, y);
   if (deck) reidFinish(deck, walk, solid);
   surface(streets.islands, walk, 0.4);
@@ -414,14 +422,19 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
   });
   finish?.paint?.(solid);
   solid.paint = false;
+  yield;
   const localCurbs = (group.userData.localCurbs = []);
   nearby(streets.curbs, "line", x, y, radius, (line) => {
     for (const l of deck ? reidCurbs(line) : [line]) {
-      curb(solid, l);
       localCurbs.push(l);
     }
   });
+  for (let i = 0; i < localCurbs.length; i++) {
+    if (i && i % 32 === 0) yield;
+    curb(solid, localCurbs[i]);
+  }
 
+  yield;
   const segments = [];
   nearby(streets.paths, "road", x, y, radius + 120, (row) => {
     const p = row[1];
@@ -436,14 +449,22 @@ export function drawGround(group, streets, water, x, y, mats, study = null, aven
     const dx = p * 0.1 - x,
       dy = q * 0.1 - y,
       d2 = dx * dx + dy * dy;
-    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1) && !ownLamp(p * 0.1, q * 0.1))
+    if (d2 < radius * radius && !study?.replaceLamp(p * .1, q * .1) && !ownLamp(p * 0.1, q * 0.1)) {
+      if (heads.length && heads.length % 16 === 0) yield;
       heads.push(streetLight(hardware, p * 0.1, q * 0.1, segments, d2 < 220 * 220, avenue));
+    }
   }
+  yield;
   const fittings = study?.build(group, {grass, road, walk, solid});
   grass.mount(group, "Ground and verges");
+  yield;
   road.mount(group, "Roads, parking and driveways");
+  yield;
   walk.mount(group, "Sidewalks and footpaths");
+  yield;
   solid.mount(group, "Curbs, paint and water");
+  yield;
   hardware.mount(group, "Street lights", true);
+  yield;
   return fittings;
 }

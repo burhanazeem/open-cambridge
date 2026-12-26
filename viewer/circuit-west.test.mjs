@@ -5,11 +5,34 @@ import { gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
 import * as T from "three";
 import { dispose } from "./dispose.js";
-import { circuitWest, westHeight, westCanopy } from "./circuit-west.mjs";
+import { circuitWest, westHeight, westCanopy, fitWestBuilding } from "./circuit-west.mjs";
 import data from "../walk/circuit-west.json" with { type: "json" };
 import course from "../walk/circuit-route.json" with { type: "json" };
 
 const unpack = (name) => gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url)));
+
+test("west shop fronts keep their own trim without changing the Walk building", () => {
+  const rows = JSON.parse(unpack("sites.dat")).B;
+  for (const row of [10877, 8758, 16996, 10795, 6312]) {
+    const b = rows.find((r) => r[4] === row);
+    const height = b[1];
+    b.business = { kind: "retail" };
+    b.housing = true;
+    const drawn = fitWestBuilding(b);
+    assert.notEqual(drawn, b);
+    assert.equal(drawn.business, undefined);
+    assert.equal(drawn.housing, false);
+    assert.equal(drawn[1], row === 16996 ? 43 : height);
+    assert.equal(b.business.kind, "retail");
+    assert.equal(b.housing, true);
+    assert.equal(b[1], height);
+    const changed = Object.assign(b.slice(), b, {0: "new ID"});
+    assert.equal(fitWestBuilding(changed), changed);
+  }
+  const ordinary = rows.find((r) => r[4] === 4213);
+  assert.equal(fitWestBuilding(ordinary), ordinary);
+  assert.equal(fitWestBuilding(ordinary, 0.44)[1], 0.44);
+});
 
 test("private height estimates apply to the pinned fallback shapes only", () => {
   const rows = JSON.parse(unpack("sites.dat")).B;
