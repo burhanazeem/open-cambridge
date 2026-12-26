@@ -1,0 +1,299 @@
+{
+ "description": "Rough estimates of Grand Junction benefits: downtown subway relief, travel time value, climate. All figures are estimates; every assumption is listed.",
+ "study_core_ridership_2040_15min": {
+  "low": 6563,
+  "high": 11144
+ },
+ "intra_cambridge_riders_2040": 2350,
+ "A_downtown_subway_relief": {
+  "question": "How many daily trips would the Grand Junction take off the downtown subway (Green/Orange to Red from North Station, Red from South Station)?",
+  "inputs": {
+   "study_2040_shift_from_transit": {
+    "north_station": [
+     2644,
+     5287
+    ],
+    "worcester_line": [
+     1057,
+     2114
+    ]
+   },
+   "study_2022_base_market": {
+    "north_station": [
+     2426,
+     4851
+    ],
+    "worcester_line": [
+     919,
+     1838
+    ]
+   },
+   "lehd_2023_jobs_near_lines": {
+    "lowell_haverhill_newburyport_station_areas": 6804,
+    "worcester_line_station_areas": 2008,
+    "fitchburg_line_station_areas_excluded": 2502
+   }
+  },
+  "assumptions": [
+   "Study figures are daily one-way trips (the study compares them with commuter rail daily boardings).",
+   "North Station market riders today ride the Green or Orange Line to Park Street or Downtown Crossing and the Red Line across the Longfellow Bridge; Worcester Line riders ride the Red Line from South Station through Downtown Crossing and Park Street. Both legs leave the subway if they switch.",
+   "Allston-Brighton riders are left out: the study does not say how many use the downtown route, and today's fastest option for them is bus 64 plus the Red Line from Central.",
+   "Fitchburg Line commuters are left out of the cross-check (the study leaves them out too; they can transfer at Porter).",
+   "LEHD cross-check: one-way transit trips = jobs x transit share of workdays x 2. Low share 20% is the 2024 Cambridge TDM survey average (remote days counted). High share 42% is the 2022 PTDM transit share for Quincy, the study's analog for a one-seat rail ride to Kendall. Low takes half switching (study lower bound), high takes all (study upper bound).",
+   "LODES counts jobs, not people; the LEHD work area is blocks within half a mile of the proposed stops, not the study's eastern Cambridge."
+  ],
+  "results": {
+   "study_based_2040_daily_trips": {
+    "low": 3701,
+    "high": 7401
+   },
+   "study_based_2022_daily_trips": {
+    "low": 3345,
+    "high": 6689
+   },
+   "lehd_crosscheck_transit_trips_in_pool": {
+    "low": 3525,
+    "high": 7402
+   },
+   "lehd_crosscheck_daily_trips_switching": {
+    "low": 1762,
+    "high": 7402
+   },
+   "context_gated_entries_oct_2022": "Study Tables 10 and 11 (MBTA gated entries, average weekday, October 2022): Kendall/MIT Red Line 8,544 daily boardings, South Station Red Line 7,847, Park Street Green Line 5,037. Gated counts leave out in-station transfers such as Green to Red at Park Street, which is the move North Station riders make today."
+  },
+  "sources": [
+   "2024 Grand Junction Transit Study (WSP for Cambridge Redevelopment Authority, Oct 2024), Table 27, Table 29, Table 31, section 4.5",
+   "LEHD LODES8 2023 OD: https://lehd.ces.census.gov/data/lodes/LODES8/ma/od/",
+   "Cambridge 2024 TDM Program Report, Figure 1: https://www.cambridgema.gov/-/media/Files/CDD/Transportation/PTDM/2024tdmprogramreportfinal.pdf",
+   "MBTA GTFS winter 2026-27 (station lists by line)"
+  ]
+ },
+ "B_travel_time_value": {
+  "question": "What is the travel time the Grand Junction saves worth each year, against its annualized cost?",
+  "inputs": {
+   "minutes_saved_per_trip": {
+    "north_station": {
+     "actual_min": 1.7,
+     "perceived_min": 6.7,
+     "study_actual_min": -0.7,
+     "study_perceived_min": 3.6
+    },
+    "worcester_line": {
+     "actual_min": 16.2,
+     "perceived_min": 10.9,
+     "study_actual_min": 16.0,
+     "study_perceived_min": 11.1
+    },
+    "allston_brighton": {
+     "actual_min": 15.7,
+     "perceived_min": 27.4,
+     "study_actual_min": 15.5,
+     "study_perceived_min": 15.1
+    }
+   },
+   "riders_2040_15min": {
+    "north_station": {
+     "table": "Table 29",
+     "low": {
+      "shift": 2644,
+      "new": 22
+     },
+     "high": {
+      "shift": 5287,
+      "new": 138
+     }
+    },
+    "worcester_line": {
+     "table": "Table 31",
+     "low": {
+      "shift": 1057,
+      "new": 18
+     },
+     "high": {
+      "shift": 2114,
+      "new": 139
+     }
+    },
+    "allston_brighton": {
+     "table": "Table 33",
+     "low": {
+      "shift": 435,
+      "new": 37
+     },
+     "high": {
+      "shift": 869,
+      "new": 247
+     }
+    }
+   },
+   "value_of_time_usd_per_hour_2023": 19.4,
+   "weekdays_per_year": 255,
+   "capital_2024_usd": {
+    "low": 331260000.0,
+    "high": 667260000.0
+   },
+   "operating_cost_inputs": {
+    "usd_per_car_mile": 22.6,
+    "usd_per_car_hour": 637.64,
+    "service_hours_per_day": 18,
+    "days_per_year": 365,
+    "annual_car_miles": 473040.0,
+    "annual_car_hours": 52560
+   }
+  },
+  "assumptions": [
+   "Low case: study lower-bound riders x actual minutes saved against today's fastest option, recomputed from current MBTA schedules (trip_times.json). High case: study upper-bound riders x perceived minutes saved (study weights: walk 1.6, first wait 1.1, transfer wait 2.45, 8-minute transfer penalty), which stands in for USDOT's practice of valuing walking and waiting above in-vehicle time.",
+   "Grand Junction times are the study's 15-minute-headway figures (Tables 28, 30, 32).",
+   "With the study's own 2016-era headways, the North Station market saves no actual minutes (19.8 today vs 20.5); with current schedules it saves 1.7 minutes, and 3.6 to 6.7 perceived minutes from skipping a transfer.",
+   "Riders switching from other transit get the full saving; new riders get half (rule of half).",
+   "The 2,350 intra-Cambridge riders get no time value: the study computes no saving for them.",
+   "255 weekdays a year; weekend riders not counted. Study counts treated as one-way trips; if they are commuters making two trips a day, benefits double.",
+   "Value of time $19.40 per person-hour (USDOT personal travel, 2023 dollars), not inflated to 2024 dollars.",
+   "Capital annualized with a capital recovery factor at 7% (USDOT May 2025 guidance, following the reinstated 1992 OMB Circular A-94) and 3.1% (USDOT 2024 guidance) over 30 and 40 years; no residual value.",
+   "Operating cost: the study gives none. Low uses NTD 2024 MBTA commuter rail cost per car-mile ($22.60) x 1,296 car-miles a day; high uses cost per car-hour ($637.64) x 4 trains x 2 cars x 18 hours. Both assume 18 service hours, 365 days. MBTA commuter rail unit costs reflect long diesel trains; a short electric shuttle could cost less per car."
+  ],
+  "results": {
+   "daily_minutes_saved": {
+    "low": 28903,
+    "high": 86880
+   },
+   "annual_travel_time_value_usd": {
+    "low": 2383023,
+    "high": 7163244
+   },
+   "annual_travel_time_value_if_round_trips_usd": {
+    "low": 4766047,
+    "high": 14326487
+   },
+   "annualized_capital_usd": {
+    "0.070_30y": {
+     "low": 26695052,
+     "high": 53772084
+    },
+    "0.070_40y": {
+     "low": 24847527,
+     "high": 50050598
+    },
+    "0.031_30y": {
+     "low": 17119833,
+     "high": 34484633
+    },
+    "0.031_40y": {
+     "low": 14563677,
+     "high": 29335745
+    }
+   },
+   "annual_operating_cost_usd": {
+    "low": 10690704,
+    "high": 33514358
+   },
+   "benefit_cost_travel_time_only": {
+    "0.070_30y": {
+     "annual_cost_low": 37385756,
+     "annual_cost_high": 87286442,
+     "ratio_low": 0.027,
+     "ratio_high": 0.192
+    },
+    "0.070_40y": {
+     "annual_cost_low": 35538231,
+     "annual_cost_high": 83564956,
+     "ratio_low": 0.029,
+     "ratio_high": 0.202
+    },
+    "0.031_30y": {
+     "annual_cost_low": 27810537,
+     "annual_cost_high": 67998991,
+     "ratio_low": 0.035,
+     "ratio_high": 0.258
+    },
+    "0.031_40y": {
+     "annual_cost_low": 25254381,
+     "annual_cost_high": 62850104,
+     "ratio_low": 0.038,
+     "ratio_high": 0.284
+    }
+   },
+   "note": "Travel time only. Leaves out crowding relief on the Red and Green Lines, reliability and Red Line shutdown backup, intra-Cambridge riders, weekend and event trips, emissions, safety, land value and development, and residual asset value."
+  },
+  "sources": [
+   "2024 Grand Junction Transit Study (WSP for Cambridge Redevelopment Authority, Oct 2024), Tables 28 to 33, 38, 53, 55; section 4.3.1, 5.3",
+   "USDOT Benefit-Cost Analysis Guidance for Discretionary Grant Programs, May 2025 Update II (values as reproduced in NCDOT BCA Technical Memorandum, Exhibit 1): https://www.transportation.gov/sites/dot.gov/files/2025-05/Benefit%20Cost%20Analysis%20Guidance%202025%20Update%20II%20%28Final%29.pdf ; a December 2025 (2026 update) version restates values in 2024 dollars: https://www.transportation.gov/sites/dot.gov/files/2025-12/Benefit%20Cost%20Analysis%20Guidance%202026%20Update%20(Final).pdf",
+   "USDOT Revised Departmental Guidance on Valuation of Travel Time in Economic Analysis: https://www.transportation.gov/office-policy/transportation-policy/revised-departmental-guidance-valuation-travel-time-economic",
+   "USDOT BCA Guidance 2024 Update (3.1% discount rate): https://www.transportation.gov/sites/dot.gov/files/2023-12/Benefit%20Cost%20Analysis%20Guidance%202024%20Update.pdf",
+   "FTA National Transit Database 2024 agency profile, MBTA (NTD ID 10003), commuter rail: https://www.transit.dot.gov/sites/fta.dot.gov/files/transit_agency_profile_doc/2024/10003.pdf (unit costs read from a search extract; the PDF itself refused automated download)",
+   "trip_times.json (MBTA GTFS winter 2026-27)"
+  ]
+ },
+ "C_climate": {
+  "question": "How many car commutes could the line replace, and how much CO2 would that avoid?",
+  "inputs": {
+   "lehd_home_groups_and_distances_to_kendall_stop": {
+    "lowell_haverhill_newburyport": {
+     "jobs": 6804,
+     "mean_straight_mi": 9.4,
+     "median_straight_mi": 6.6
+    },
+    "worcester_line": {
+     "jobs": 2008,
+     "mean_straight_mi": 12.4,
+     "median_straight_mi": 9.4
+    },
+    "fitchburg": {
+     "jobs": 2502,
+     "mean_straight_mi": 9.2,
+     "median_straight_mi": 6.5
+    },
+    "allston_brighton": {
+     "jobs": 1809,
+     "mean_straight_mi": 3.1,
+     "median_straight_mi": 3.0
+    }
+   },
+   "epa_g_co2_per_mile": 400.0,
+   "cambridge_2024_transportation_t_co2e": 127616,
+   "cambridge_2024_total_t_co2e": 1470775,
+   "cambridge_2024_sov_share_of_workdays": 0.3
+  },
+  "assumptions": [
+   "Study-based: the study's 'new transit users' (Tables 29, 31, 33) are the only riders it attributes to mode shift; each is treated as one car trip avoided (no carpool, no ride-hail deadheading).",
+   "Stated-share scenario: Kendall-area jobs held by people living near Lowell, Haverhill, Newburyport/Rockport and Worcester Line stations and in Allston-Brighton (LEHD 2023) x 30% drive-alone share of workdays (2024 Cambridge TDM survey) x 5% to 15% switching (our assumption) x 2 trips a day.",
+   "Trip length: job-weighted mean straight-line distance from home block group to the Kendall Square stop, times 1.2 (low) or 1.4 (high) for road circuity. The whole drive is counted; drivers who would drive to a station are not netted out.",
+   "Intra-Cambridge riders are assumed not to come from cars.",
+   "Electricity for the trains is omitted: the study gives no energy per car-mile. Battery-electric trains charged from the grid would offset part of the avoided CO2.",
+   "Cambridge's inventory counts trips by Cambridge-registered vehicles (resident activity method), so most avoided miles, driven by suburban commuters, would not show up in the city's own inventory; the comparison is for scale only."
+  ],
+  "results": {
+   "low": {
+    "study_new_transit_trips_per_day": 77,
+    "study_vmt_per_year": 166678,
+    "study_t_co2_per_year": 67,
+    "scenario_car_trips_per_day": 319,
+    "scenario_vmt_per_year": 867186,
+    "scenario_t_co2_per_year": 347,
+    "scenario_share_of_cambridge_2024_transport_emissions": 0.0027
+   },
+   "high": {
+    "study_new_transit_trips_per_day": 524,
+    "study_vmt_per_year": 1351780,
+    "study_t_co2_per_year": 541,
+    "scenario_car_trips_per_day": 956,
+    "scenario_vmt_per_year": 3035151,
+    "scenario_t_co2_per_year": 1214,
+    "scenario_share_of_cambridge_2024_transport_emissions": 0.0095
+   }
+  },
+  "context": {
+   "cambridge_goal": "Net zero greenhouse gas emissions by 2050; the Zero Emissions Transportation Plan (2025) aims to eliminate emissions from private on-road vehicles, which it says are 94% of city transportation emissions, and lists reducing car trips as one of six action areas.",
+   "cambridge_2024_inventory": "Transportation 127,616 t CO2e in 2024 (8.7% of 1,470,775 t total); on-road 126,438 t; down from 162,938 t in 2012."
+  },
+  "sources": [
+   "2024 Grand Junction Transit Study (WSP for Cambridge Redevelopment Authority, Oct 2024), Tables 29, 31, 33",
+   "EPA, Greenhouse Gas Emissions from a Typical Passenger Vehicle (about 400 g CO2 per mile, 22.2 mpg; updated June 3, 2026): https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle",
+   "City of Cambridge, Community-wide Greenhouse Gas Inventory, Methodology for 2020-2024 Inventories (May 2026), Tables 36 and 37: https://www.cambridgema.gov/-/media/Files/officeofsustainability/sustainablecambridge/ghginventory/coc_methodologyreport_final_v21.pdf",
+   "City of Cambridge greenhouse gas inventory page: https://www.cambridgema.gov/sustainable/greenhousegasinventory",
+   "Cambridge Zero Emissions Transportation Plan, 2025 summary: https://www.cambridgema.gov/-/media/Files/Traffic/zetpreport/Translations/englishzeroemissionstpsummary.pdf",
+   "Cambridge 2024 TDM Program Report, Figure 1: https://www.cambridgema.gov/-/media/Files/CDD/Transportation/PTDM/2024tdmprogramreportfinal.pdf",
+   "LEHD LODES8 2023 OD files"
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "half_mile_ft": 2640.0,
+ "corridor_in_cambridge": {
+  "jobs_2023": 82752,
+  "residents_2024acs": 37254
+ },
+ "cambridge_population_acs2020_2024": 118796,
+ "stops": {
+  "Cambridgeport": {
+   "jobs_2023": 9630,
+   "residents_2024acs": 13636
+  },
+  "Mass. Ave": {
+   "jobs_2023": 47473,
+   "residents_2024acs": 11215
+  },
+  "Kendall Square": {
+   "jobs_2023": 66351,
+   "residents_2024acs": 14916
+  },
+  "Eastern Cambridge": {
+   "jobs_2023": 16808,
+   "residents_2024acs": 14655
+  }
+ },
+ "all_four_stops_union": {
+  "jobs_2023": 88268,
+  "residents_2024acs": 37869
+ },
+ "blocks_considered": 1268,
+ "sources": {
+  "jobs": "https://lehd.ces.census.gov/data/lodes/LODES8/ma/wac/ma_wac_S000_JT00_2023.csv.gz",
+  "blocks": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10",
+  "residents": "https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B01003&geo_ids=150|05000US25017"
+ },
+ "notes": "Counts by block internal point. Corridor counts are limited to Cambridge; stop counts include any block within half a mile, in Cambridge or not. Residents are ACS 2020-2024 block-group totals spread to blocks by 2020 population share; they are estimates.",
+ "corridor_share_of_cambridge_residents": 0.314
+}

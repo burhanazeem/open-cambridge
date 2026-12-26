@@ -1,0 +1,542 @@
+{
+ "question": "How much could Cambridge raise toward the Grand Junction rail project through value capture near the four proposed stops?",
+ "label": "Estimates. Assessed values, not market values. Not a fiscal analysis by the city.",
+ "area": "Union of 2,640 ft circles around the four proposed stops in stations.json (Cambridgeport, Mass. Ave, Kendall Square, Eastern Cambridge); a parcel counts once even if near two stops. Distance measured to the parcel's loc_id point.",
+ "location_method": {
+  "2017": {
+   "parcel_file_loc_id": 27351,
+   "unlocated": 38,
+   "database_lat_lon": 337
+  },
+  "2027": {
+   "parcel_file_loc_id": 28912,
+   "unlocated": 22
+  }
+ },
+ "unlocated_value": {
+  "FY2017": 156671800,
+  "FY2027": 232401300
+ },
+ "tax_rates_per_1000": {
+  "2027": {
+   "residential": 6.95,
+   "commercial": 16.99,
+   "source": "City of Cambridge Finance Dept., Property Tax Information, 'FY2027 Tax Rates (per $1,000)' https://www.cambridgema.gov/Departments/Finance/propertytaxinformation (checked 2026-12-25)"
+  },
+  "2017": {
+   "residential": 6.49,
+   "commercial": 16.12,
+   "source": "City of Cambridge, FY18 'Understanding Your Taxes' newsletter (Sept 2017), FY17 rate tables https://cambridgema.gov/Departments/Finance/publications/2017/09/fy18understandingyourtaxesnewsletter"
+  }
+ },
+ "residential_exemption": {
+  "fy2027_estimate": 523439,
+  "fy2017_estimate": 318512,
+  "fy2017_published": 315191,
+  "method": "30 percent of the mean assessed value of residential parcels (city formula), applied to parcels flagged residentialexemption=True."
+ },
+ "results": {
+  "by_year": {
+   "FY2017": {
+    "half_mile_union": {
+     "commercial_building": 6092709200,
+     "commercial_land": 1941366735,
+     "commercial_parcels": 415,
+     "commercial_tax": 129509304,
+     "commercial_value": 8034075935,
+     "exempt_building": 3302388200,
+     "exempt_land": 2107311000,
+     "exempt_parcels": 284,
+     "exempt_value": 5409699200,
+     "residential_building": 3370069970,
+     "residential_land": 1528023251,
+     "residential_parcels": 5507,
+     "residential_tax": 26204227,
+     "residential_value": 4898093221,
+     "taxable_value": 12932169156,
+     "total_tax": 155713532
+    },
+    "citywide": {
+     "commercial_building": 9418286690,
+     "commercial_land": 4187126635,
+     "commercial_parcels": 1373,
+     "commercial_tax": 219319263,
+     "commercial_value": 13605413325,
+     "exempt_building": 8757797824,
+     "exempt_land": 6253943926,
+     "exempt_parcels": 911,
+     "exempt_value": 15011741750,
+     "residential_building": 16890777571,
+     "residential_land": 7747181021,
+     "residential_parcels": 25442,
+     "residential_tax": 132244449,
+     "residential_value": 24637958592,
+     "taxable_value": 38243371917,
+     "total_tax": 351563712
+    },
+    "half_mile_union_at_fy2027_rates": {
+     "commercial_building": 6092709200,
+     "commercial_land": 1941366735,
+     "commercial_parcels": 415,
+     "commercial_tax": 136498950,
+     "commercial_value": 8034075935,
+     "exempt_building": 3302388200,
+     "exempt_land": 2107311000,
+     "exempt_parcels": 284,
+     "exempt_value": 5409699200,
+     "residential_building": 3370069970,
+     "residential_land": 1528023251,
+     "residential_parcels": 5507,
+     "residential_tax": 24728720,
+     "residential_value": 4898093221,
+     "taxable_value": 12932169156,
+     "total_tax": 161227671
+    }
+   },
+   "FY2027": {
+    "half_mile_union": {
+     "commercial_building": 12731287959,
+     "commercial_land": 3232490325,
+     "commercial_parcels": 378,
+     "commercial_tax": 271224593,
+     "commercial_value": 15963778284,
+     "exempt_building": 6315339500,
+     "exempt_land": 2422902410,
+     "exempt_parcels": 253,
+     "exempt_value": 8738241910,
+     "residential_building": 6431851772,
+     "residential_land": 2547759371,
+     "residential_parcels": 5924,
+     "residential_tax": 53576165,
+     "residential_value": 8979611143,
+     "taxable_value": 24943389427,
+     "total_tax": 324800758
+    },
+    "citywide": {
+     "commercial_building": 19713947858,
+     "commercial_land": 5959520400,
+     "commercial_parcels": 1284,
+     "commercial_tax": 436192226,
+     "commercial_value": 25673468258,
+     "exempt_building": 14736960851,
+     "exempt_land": 6896003119,
+     "exempt_parcels": 841,
+     "exempt_value": 21632963970,
+     "residential_building": 30848739765,
+     "residential_land": 11324779512,
+     "residential_parcels": 26809,
+     "residential_tax": 248452868,
+     "residential_value": 42173519277,
+     "taxable_value": 67846987535,
+     "total_tax": 684645094
+    },
+    "half_mile_union_at_fy2027_rates": {
+     "commercial_building": 12731287959,
+     "commercial_land": 3232490325,
+     "commercial_parcels": 378,
+     "commercial_tax": 271224593,
+     "commercial_value": 15963778284,
+     "exempt_building": 6315339500,
+     "exempt_land": 2422902410,
+     "exempt_parcels": 253,
+     "exempt_value": 8738241910,
+     "residential_building": 6431851772,
+     "residential_land": 2547759371,
+     "residential_parcels": 5924,
+     "residential_tax": 53576165,
+     "residential_value": 8979611143,
+     "taxable_value": 24943389427,
+     "total_tax": 324800758
+    }
+   }
+  },
+  "by_stop_fy2027": {
+   "Cambridgeport": {
+    "commercial_building": 2651194000,
+    "commercial_land": 526689100,
+    "commercial_parcels": 84,
+    "commercial_tax": 53992234,
+    "commercial_value": 3177883100,
+    "exempt_building": 1514785800,
+    "exempt_land": 1146123210,
+    "exempt_parcels": 104,
+    "exempt_value": 2660909010,
+    "residential_building": 2065455875,
+    "residential_land": 759333100,
+    "residential_parcels": 1993,
+    "residential_tax": 16260426,
+    "residential_value": 2824788975,
+    "taxable_value": 6002672075,
+    "total_tax": 70252660
+   },
+   "Mass. Ave": {
+    "commercial_building": 6837285909,
+    "commercial_land": 1573045545,
+    "commercial_parcels": 157,
+    "commercial_tax": 142891531,
+    "commercial_value": 8410331454,
+    "exempt_building": 4923066000,
+    "exempt_land": 1424470500,
+    "exempt_parcels": 120,
+    "exempt_value": 6347536500,
+    "residential_building": 1410721601,
+    "residential_land": 597028871,
+    "residential_parcels": 863,
+    "residential_tax": 12749828,
+    "residential_value": 2007750472,
+    "taxable_value": 10418081926,
+    "total_tax": 155641359
+   },
+   "Kendall Square": {
+    "commercial_building": 9844217079,
+    "commercial_land": 2533453935,
+    "commercial_parcels": 177,
+    "commercial_tax": 210296631,
+    "commercial_value": 12377671014,
+    "exempt_building": 4669784400,
+    "exempt_land": 1330368900,
+    "exempt_parcels": 93,
+    "exempt_value": 6000153300,
+    "residential_building": 3092002997,
+    "residential_land": 1167641971,
+    "residential_parcels": 2603,
+    "residential_tax": 26013855,
+    "residential_value": 4259644968,
+    "taxable_value": 16637315982,
+    "total_tax": 236310486
+   },
+   "Eastern Cambridge": {
+    "commercial_building": 2342247550,
+    "commercial_land": 629641780,
+    "commercial_parcels": 151,
+    "commercial_tax": 50492400,
+    "commercial_value": 2971889330,
+    "exempt_building": 568045400,
+    "exempt_land": 181412500,
+    "exempt_parcels": 72,
+    "exempt_value": 749457900,
+    "residential_building": 2305223996,
+    "residential_land": 1089750200,
+    "residential_parcels": 2873,
+    "residential_tax": 19316242,
+    "residential_value": 3394974196,
+    "taxable_value": 6366863526,
+    "total_tax": 69808641
+   }
+  }
+ },
+ "growth_since_fy2017": {
+  "taxable_value_change": 12011220271,
+  "taxable_value_pct": 92.9,
+  "commercial_value_pct": 98.7,
+  "residential_value_pct": 83.3,
+  "citywide_taxable_value_pct": 77.4,
+  "zone_share_of_city_taxable_value_fy2017_pct": 33.8,
+  "zone_share_of_city_taxable_value_fy2027_pct": 36.8,
+  "zone_share_of_city_real_estate_tax_fy2027_pct": 47.4,
+  "zone_share_of_city_commercial_value_fy2027_pct": 62.2,
+  "zone_share_of_growth_in_city_taxable_value_pct": 40.6,
+  "annual_tax_fy2027": 324800758,
+  "annual_tax_fy2017_actual_rates": 155713532,
+  "annual_tax_change_actual_rates": 169087226,
+  "increment_at_fy2027_rates": 163573087,
+  "increment_at_fy2027_rates_note": "What a DIF drawn in 2016 with an FY2017 base would be capturing today at 100 percent: FY2027 tax on FY2027 values minus FY2027 tax on FY2017 values. Includes appreciation of existing buildings as well as new construction.",
+  "commercial_value_change_on_parcels_with_major_new_construction_proxy": 5881417044,
+  "commercial_value_change_total": 7929702349
+ },
+ "dif_assumptions": {
+  "base_year": "FY2027 (a new district; the FY2017-to-FY2027 growth is already in the general fund and is not counted)",
+  "base_taxable_value": 24943389427,
+  "commercial_share_of_base": 0.64,
+  "rates": "FY2027 rates held constant in real terms",
+  "real_growth_cases": [
+   0.02,
+   0.03
+  ],
+  "inflation": 0.025,
+  "bond_rate": 0.045,
+  "coverage_ratio": 1.25,
+  "horizon_years": 30,
+  "bonding_capacity": "present value of the captured stream at the bond rate, divided by the coverage ratio",
+  "pipeline": {
+   "source": "Cambridge Development Log Current Edition, projects (Socrata wjwg-93qh) and per-use floor area (5nqm-2ns2), cached in work-dev/",
+   "statuses_and_entry_year": {
+    "Building Permit Granted": 3,
+    "Zoning Permit Granted or As of Right": 6,
+    "Approved PUD/Master Plan Development Remaining": 10
+   },
+   "uses": [
+    "Hotel",
+    "Lab/R&D",
+    "Office/R&D",
+    "Retail"
+   ],
+   "gfa_sf_by_status": {
+    "Approved PUD/Master Plan Development Remaining": 998529,
+    "Zoning Permit Granted or As of Right": 518659,
+    "Building Permit Granted": 1268846
+   },
+   "projects": [
+    {
+     "name": "Kendall Common - Development Remaining",
+     "status": "Approved PUD/Master Plan Development Remaining",
+     "commercial_gfa_sf": 998529.0
+    },
+    {
+     "name": "544-550 Massachusetts Avenue",
+     "status": "Zoning Permit Granted or As of Right",
+     "commercial_gfa_sf": 2181.0
+    },
+    {
+     "name": "MXD Infill - 119-123 Broadway",
+     "status": "Building Permit Granted",
+     "commercial_gfa_sf": 700.0
+    },
+    {
+     "name": "MIT Kendall Square - Building 2",
+     "status": "Building Permit Granted",
+     "commercial_gfa_sf": 323280.0
+    },
+    {
+     "name": "Kendall Common - Building C1",
+     "status": "Zoning Permit Granted or As of Right",
+     "commercial_gfa_sf": 376935.0
+    },
+    {
+     "name": "Cambridge Research Park - 320-330 Third Street",
+     "status": "Building Permit Granted",
+     "commercial_gfa_sf": 470000.0
+    },
+    {
+     "name": "350 Massachusetts Ave",
+     "status": "Zoning Permit Granted or As of Right",
+     "commercial_gfa_sf": 112600.0
+    },
+    {
+     "name": "Somerbridge Hotel",
+     "status": "Zoning Permit Granted or As of Right",
+     "commercial_gfa_sf": 23205.0
+    },
+    {
+     "name": "723-731 Cambridge Street",
+     "status": "Zoning Permit Granted or As of Right",
+     "commercial_gfa_sf": 3738.0
+    },
+    {
+     "name": "Kendall Common - Building C3",
+     "status": "Building Permit Granted",
+     "commercial_gfa_sf": 474866.0
+    }
+   ],
+   "left_out": [
+    {
+     "name": "MXD Infill - 105 Broadway (Building E)",
+     "gfa_sf": 302400.0,
+     "reason": "replaces an existing building"
+    },
+    {
+     "name": "MXD Infill - 250 Binney Street (Building D)",
+     "gfa_sf": 450576.0,
+     "reason": "replaces an existing building"
+    }
+   ],
+   "assessed_value_per_sf": 770,
+   "value_per_sf_method": "FY2027 commercial/industrial assessed value within a half mile of the Kendall stop divided by BEUDO 2025 commercial floor area in the same circle (kendall_growth.json). BEUDO covers buildings of 25,000 sf or more, so this average leans high; new lab buildings are often assessed above the average."
+  }
+ },
+ "dif_scenarios": [
+  {
+   "growth_case": "real_growth_2pct",
+   "capture_share": 0.1,
+   "captured_year_10_fy2027_dollars": 7306374,
+   "captured_year_30_fy2027_dollars": 27069691,
+   "captured_30yr_total_fy2027_dollars": 379655572,
+   "captured_30yr_total_nominal": 644766562,
+   "present_value_at_bond_rate": 256100363,
+   "bonding_capacity_estimate": 204880290,
+   "share_of_cost_low_pct": 62.0,
+   "share_of_cost_high_pct": 31.0
+  },
+  {
+   "growth_case": "real_growth_2pct",
+   "capture_share": 0.25,
+   "captured_year_10_fy2027_dollars": 18265935,
+   "captured_year_30_fy2027_dollars": 67674228,
+   "captured_30yr_total_fy2027_dollars": 949138931,
+   "captured_30yr_total_nominal": 1611916405,
+   "present_value_at_bond_rate": 640250906,
+   "bonding_capacity_estimate": 512200725,
+   "share_of_cost_low_pct": 155.0,
+   "share_of_cost_high_pct": 77.0
+  },
+  {
+   "growth_case": "real_growth_2pct",
+   "capture_share": 0.5,
+   "captured_year_10_fy2027_dollars": 36531871,
+   "captured_year_30_fy2027_dollars": 135348455,
+   "captured_30yr_total_fy2027_dollars": 1898277861,
+   "captured_30yr_total_nominal": 3223832810,
+   "present_value_at_bond_rate": 1280501813,
+   "bonding_capacity_estimate": 1024401450,
+   "share_of_cost_low_pct": 309.0,
+   "share_of_cost_high_pct": 154.0
+  },
+  {
+   "growth_case": "real_growth_3pct",
+   "capture_share": 0.1,
+   "captured_year_10_fy2027_dollars": 11474182,
+   "captured_year_30_fy2027_dollars": 47618170,
+   "captured_30yr_total_fy2027_dollars": 633991845,
+   "captured_30yr_total_nominal": 1083588503,
+   "present_value_at_bond_rate": 425315482,
+   "bonding_capacity_estimate": 340252386,
+   "share_of_cost_low_pct": 103.0,
+   "share_of_cost_high_pct": 51.0
+  },
+  {
+   "growth_case": "real_growth_3pct",
+   "capture_share": 0.25,
+   "captured_year_10_fy2027_dollars": 28685454,
+   "captured_year_30_fy2027_dollars": 119045426,
+   "captured_30yr_total_fy2027_dollars": 1584979612,
+   "captured_30yr_total_nominal": 2708971259,
+   "present_value_at_bond_rate": 1063288705,
+   "bonding_capacity_estimate": 850630964,
+   "share_of_cost_low_pct": 257.0,
+   "share_of_cost_high_pct": 127.0
+  },
+  {
+   "growth_case": "real_growth_3pct",
+   "capture_share": 0.5,
+   "captured_year_10_fy2027_dollars": 57370908,
+   "captured_year_30_fy2027_dollars": 238090852,
+   "captured_30yr_total_fy2027_dollars": 3169959224,
+   "captured_30yr_total_nominal": 5417942517,
+   "present_value_at_bond_rate": 2126577410,
+   "bonding_capacity_estimate": 1701261928,
+   "share_of_cost_low_pct": 514.0,
+   "share_of_cost_high_pct": 255.0
+  },
+  {
+   "growth_case": "pipeline_only_no_other_growth",
+   "capture_share": 0.1,
+   "captured_year_10_fy2027_dollars": 3644950,
+   "captured_year_30_fy2027_dollars": 3644950,
+   "captured_30yr_total_fy2027_dollars": 90878348,
+   "captured_30yr_total_nominal": 143592887,
+   "present_value_at_bond_rate": 65068188,
+   "bonding_capacity_estimate": 52054550,
+   "share_of_cost_low_pct": 16.0,
+   "share_of_cost_high_pct": 8.0
+  },
+  {
+   "growth_case": "pipeline_only_no_other_growth",
+   "capture_share": 0.25,
+   "captured_year_10_fy2027_dollars": 9112376,
+   "captured_year_30_fy2027_dollars": 9112376,
+   "captured_30yr_total_fy2027_dollars": 227195871,
+   "captured_30yr_total_nominal": 358982217,
+   "present_value_at_bond_rate": 162670469,
+   "bonding_capacity_estimate": 130136375,
+   "share_of_cost_low_pct": 39.0,
+   "share_of_cost_high_pct": 20.0
+  },
+  {
+   "growth_case": "pipeline_only_no_other_growth",
+   "capture_share": 0.5,
+   "captured_year_10_fy2027_dollars": 18224751,
+   "captured_year_30_fy2027_dollars": 18224751,
+   "captured_30yr_total_fy2027_dollars": 454391742,
+   "captured_30yr_total_nominal": 717964433,
+   "present_value_at_bond_rate": 325340938,
+   "bonding_capacity_estimate": 260272751,
+   "share_of_cost_low_pct": 79.0,
+   "share_of_cost_high_pct": 39.0
+  },
+  {
+   "growth_case": "pipeline_plus_1pct_real_growth",
+   "capture_share": 0.1,
+   "captured_year_10_fy2027_dollars": 7135488,
+   "captured_year_30_fy2027_dollars": 15250334,
+   "captured_30yr_total_fy2027_dollars": 262123452,
+   "captured_30yr_total_nominal": 432602818,
+   "present_value_at_bond_rate": 181207577,
+   "bonding_capacity_estimate": 144966061,
+   "share_of_cost_low_pct": 44.0,
+   "share_of_cost_high_pct": 22.0
+  },
+  {
+   "growth_case": "pipeline_plus_1pct_real_growth",
+   "capture_share": 0.25,
+   "captured_year_10_fy2027_dollars": 17838721,
+   "captured_year_30_fy2027_dollars": 38125835,
+   "captured_30yr_total_fy2027_dollars": 655308629,
+   "captured_30yr_total_nominal": 1081507046,
+   "present_value_at_bond_rate": 453018942,
+   "bonding_capacity_estimate": 362415153,
+   "share_of_cost_low_pct": 109.0,
+   "share_of_cost_high_pct": 54.0
+  },
+  {
+   "growth_case": "pipeline_plus_1pct_real_growth",
+   "capture_share": 0.5,
+   "captured_year_10_fy2027_dollars": 35677442,
+   "captured_year_30_fy2027_dollars": 76251671,
+   "captured_30yr_total_fy2027_dollars": 1310617258,
+   "captured_30yr_total_nominal": 2163014092,
+   "present_value_at_bond_rate": 906037883,
+   "bonding_capacity_estimate": 724830307,
+   "share_of_cost_low_pct": 219.0,
+   "share_of_cost_high_pct": 109.0
+  }
+ ],
+ "cost_2024_study": {
+  "low": 331260000.0,
+  "high": 667260000.0,
+  "source": "Grand Junction Transit Study (Oct 2024), Table 55: Alternative #1 battery-electric, $331.26M (2-car) to $667.26M (4-car)"
+ },
+ "precedents": [
+  {
+   "item": "BXP (Boston Properties) paid for the 2024 Grand Junction Transit Study as mitigation for expanded development rights in the Kendall Square Urban Redevelopment Project (KSURP).",
+   "source": "Grand Junction Transit Study (Oct 2024), CRA cover letter by Tom Evans, Executive Director",
+   "verified": true
+  },
+  {
+   "item": "The CRA letter says East Cambridge development already supports a commuter bus (EZRide, run by the Charles River TMA, over 5,300 weekday boardings in 2020) and that innovative ways to fund the rail service are worth exploring.",
+   "source": "Grand Junction Transit Study (Oct 2024), CRA cover letter and sec. on EZRide",
+   "verified": true
+  },
+  {
+   "item": "KSURP Amendment No. 10 (2015, CRA and Boston Properties) set up a Kendall Square Enhanced Transit Fund; a 2015 CRA presentation to the city's Transit Committee listed Grand Junction transit among candidate projects.",
+   "source": "https://www.cambridgema.gov/-/media/Files/CDD/Transportation/transitcommittee/2015/10oct/transit_cmte_CRAPresentation_20151007.pdf ; https://www.cambridgeredevelopment.org/s/KSURP-Plan-Amendments-1-10.pdf",
+   "verified": false,
+   "note": "Seen in search summaries of these documents; not read in full."
+  },
+  {
+   "item": "MXD Infill Development Concept Plan Amendment 2 (2022): a reported $1.1 million joint contribution toward the Kendall Square Transit Enhancement Program (KSTEP) for 800,000 sf of added development.",
+   "source": "City of Cambridge special permit PB #315 Amendment 2 documents (cambridgema.gov, sp315)",
+   "verified": false,
+   "note": "From a search summary; the memo URL returned 404 when checked 2026-12-25."
+  },
+  {
+   "item": "Volpe (Kendall Common, MIT) zoning, approved Oct 2017: a $25.5 million commitment for on-site community space; contributions to transit programs, the Affordable Housing Trust and a nonprofit fund; a community path on MIT land in the Grand Junction corridor; and an MIT estimate of about $23 million a year in new taxes on land that was federal and tax-exempt.",
+   "source": "https://news.mit.edu/2017/cambridge-city-council-approves-mit-volpe-zoning-petition-1023",
+   "verified": true
+  },
+  {
+   "item": "A later MIT update reportedly lists about $8.5 million for transit improvements and $8.5 million for a nonprofit community fund at Volpe.",
+   "source": "https://news.mit.edu/2021/volpe-project-prepares-design-1007",
+   "verified": false,
+   "note": "From a search summary; not read in full."
+  }
+ ],
+ "caveats": [
+  "Assessed value is the city's mass-appraisal estimate of full and fair cash value as of January 1 before the fiscal year; it is not a sale price.",
+  "Proposition 2 1/2 caps the total levy. Rising values on existing property do not by themselves raise more money citywide; they lower rates or shift the burden. Only new growth (new construction and improvements) adds levy capacity. A DIF dedicates a share of increment to the district, so in practice it redirects money the general fund would otherwise get, mostly from new construction.",
+  "Commercial and residential rates are set each year through classification, so a parcel's tax can change with the shift even if its value does not.",
+  "Personal property tax, PILOT payments from MIT and Harvard, and the residential exemption's exact amount are not modeled exactly; exempt institutional land is left out.",
+  "Mixed-use parcels are assigned to their primary use.",
+  "c. 40Q lets a city designate a development district, adopt a development program and an invested revenue plan by council vote, and dedicate a share of tax increment to public works in the district, including transit facilities, or to pay debt on them. The 2016 Municipal Modernization Act removed the earlier state approval step (to be confirmed with counsel). Bonds count against the city's debt limits unless issued as revenue bonds. An MBTA-run service would also need the state as partner, and operating costs are separate.",
+  "Commercial values in this area rose fast through FY2027 (lab demand); lab vacancy rose sharply from 2023, so future growth could be slower than past growth."
+ ]
+}

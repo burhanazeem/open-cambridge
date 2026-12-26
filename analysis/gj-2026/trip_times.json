@@ -1,0 +1,899 @@
+{
+ "description": "2024 Grand Junction Transit Study existing-transit trip times to 10 Cambridge Center, recomputed from the current MBTA GTFS feed using the study's components.",
+ "method": "Recompute 2024 Grand Junction Transit Study \"existing\" transit trip times to\nKendall Square (10 Cambridge Center) from the current MBTA GTFS feed.\n\nReplicates Tables 28, 30 and 32 of the 2024 study (WSP for the Cambridge\nRedevelopment Authority). Study rules (section 4.3.1):\n  * walk/access: Google Maps distances at 175 ft/min. We have no Google Maps\n    routing here, so the study's own walk minutes are kept for every route the\n    study priced. Only routes the study did not price get a walk estimate.\n  * first wait: half the AM peak headway; for commuter rail with headways over\n    20 min the rule is 12.25 + (headway - 30)/8, capped at 15. The study's\n    Table 32 actually shows 13 min for a ~26 min headway (plain half headway),\n    so both are reported and the half-headway value is the primary one.\n  * transfer wait: half the AM peak headway.\n  * in-vehicle: scheduled AM peak run times.\nTotals = first wait + transfer wait + walk + in-vehicle (transfer penalty and\nperceived time are not part of the study's \"total time\").\n\nAM peak here = departures from the boarding stop between 7:30 and 9:00 am on\nTuesday 12 January 2027. Headway = mean gap between those departures.\nIn-vehicle = median scheduled run time over those departures.\n\nUsage: python3 trip_times.py [path/to/MBTA_GTFS.zip]\nWrites trip_times.json next to this script.",
+ "service": {
+  "gtfs_feed": "Winter 2027, 2026-12-24T17:22:21+00:00, version D",
+  "service_date": "2027-01-12 (Tuesday)",
+  "window": "departures from each boarding stop 07:30-09:00"
+ },
+ "trips": [
+  {
+   "trip": "Allston to Kendall (study Table 32, residents not transferring from the Worcester Line)",
+   "study_today_min": 53.5,
+   "study_today_route": "Via South Station and Red Line",
+   "study_components": {
+    "first_wait": 13,
+    "transfer_wait": 2.5,
+    "walk": 13,
+    "in_vehicle": 25
+   },
+   "study_bus64_min": 39.0,
+   "study_bus64_components": {
+    "first_wait": 10,
+    "walk": 7,
+    "in_vehicle": 22
+   },
+   "study_grand_junction_15min_min": 23.5,
+   "our_today_min": 53.5,
+   "study_matched_route": {
+    "route": "Commuter rail Boston Landing to South Station, Red Line to Kendall/MIT, walk",
+    "first_wait": 12.8,
+    "first_wait_formula_variant": 11.7,
+    "transfer_wait": 2.2,
+    "walk": 13.0,
+    "in_vehicle": 25.5,
+    "total": 53.5,
+    "total_with_formula_first_wait": 52.4,
+    "legs": [
+     {
+      "routes": [
+       "CR-Worcester"
+      ],
+      "from": "place-WML-0035",
+      "to": "place-sstat",
+      "departures_in_window": 4,
+      "departure_times": [
+       "07:37",
+       "08:03",
+       "08:16",
+       "08:54"
+      ],
+      "mean_headway_min": 25.67,
+      "max_headway_min": 38.0,
+      "median_run_min": 17.5,
+      "run_min_range": [
+       17.0,
+       20.0
+      ]
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-sstat",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:33",
+       "07:37",
+       "07:42",
+       "07:46",
+       "07:50",
+       "07:55",
+       "08:00",
+       "08:04",
+       "08:09",
+       "08:13",
+       "08:18",
+       "08:22",
+       "08:27",
+       "08:31",
+       "08:35",
+       "08:39",
+       "08:44",
+       "08:48",
+       "08:53",
+       "08:57"
+      ],
+      "mean_headway_min": 4.42,
+      "max_headway_min": 5.0,
+      "median_run_min": 8.0,
+      "run_min_range": [
+       8.0,
+       8.0
+      ]
+     }
+    ]
+   },
+   "fastest_current_option": {
+    "route": "Bus 64 to Carl Barron Plaza - Central Square, Red Line Central to Kendall/MIT, walk",
+    "first_wait": 9.4,
+    "transfer_wait": 2.2,
+    "walk": 8.6,
+    "in_vehicle": 19.0,
+    "total": 39.2,
+    "legs": [
+     {
+      "routes": [
+       "64"
+      ],
+      "from": "11071",
+      "to": "1059",
+      "departures_in_window": 5,
+      "departure_times": [
+       "07:37",
+       "07:55",
+       "08:14",
+       "08:33",
+       "08:52"
+      ],
+      "mean_headway_min": 18.75,
+      "max_headway_min": 19.0,
+      "median_run_min": 17.0,
+      "run_min_range": [
+       17.0,
+       17.0
+      ],
+      "to_name": "Carl Barron Plaza - Central Square"
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-cntsq",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:31",
+       "07:36",
+       "07:40",
+       "07:44",
+       "07:48",
+       "07:53",
+       "07:57",
+       "08:02",
+       "08:06",
+       "08:11",
+       "08:15",
+       "08:20",
+       "08:24",
+       "08:28",
+       "08:33",
+       "08:38",
+       "08:42",
+       "08:47",
+       "08:51",
+       "08:56"
+      ],
+      "mean_headway_min": 4.47,
+      "max_headway_min": 5.0,
+      "median_run_min": 2.0,
+      "run_min_range": [
+       2.0,
+       2.0
+      ]
+     }
+    ],
+    "note": "Walk is the study's bus walk plus an estimated 1.6 min transfer walk at Central (straight line x 1.3 at 175 ft/min)."
+   },
+   "bus64_current": {
+    "route": "MBTA bus 64 from Guest St @ Arthur St - Stop & Shop to Main St @ Kendall Station - Red Line, walk",
+    "first_wait": 9.4,
+    "transfer_wait": 0,
+    "walk": 7.0,
+    "in_vehicle": 33.0,
+    "total": 49.4,
+    "legs": [
+     {
+      "routes": [
+       "64"
+      ],
+      "from": "11071",
+      "to": "2231",
+      "departures_in_window": 5,
+      "departure_times": [
+       "07:37",
+       "07:55",
+       "08:14",
+       "08:33",
+       "08:52"
+      ],
+      "mean_headway_min": 18.75,
+      "max_headway_min": 19.0,
+      "median_run_min": 33.0,
+      "run_min_range": [
+       33.0,
+       33.0
+      ],
+      "from_name": "Guest St @ Arthur St - Stop & Shop",
+      "to_name": "Main St @ Kendall Station - Red Line",
+      "board_ft_from_boston_landing": 483,
+      "alight_ft_from_10_cambridge_center": 650
+     }
+    ]
+   },
+   "bus64_to_central_then_red": {
+    "route": "Bus 64 to Carl Barron Plaza - Central Square, Red Line Central to Kendall/MIT, walk",
+    "first_wait": 9.4,
+    "transfer_wait": 2.2,
+    "walk": 8.6,
+    "in_vehicle": 19.0,
+    "total": 39.2,
+    "legs": [
+     {
+      "routes": [
+       "64"
+      ],
+      "from": "11071",
+      "to": "1059",
+      "departures_in_window": 5,
+      "departure_times": [
+       "07:37",
+       "07:55",
+       "08:14",
+       "08:33",
+       "08:52"
+      ],
+      "mean_headway_min": 18.75,
+      "max_headway_min": 19.0,
+      "median_run_min": 17.0,
+      "run_min_range": [
+       17.0,
+       17.0
+      ],
+      "to_name": "Carl Barron Plaza - Central Square"
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-cntsq",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:31",
+       "07:36",
+       "07:40",
+       "07:44",
+       "07:48",
+       "07:53",
+       "07:57",
+       "08:02",
+       "08:06",
+       "08:11",
+       "08:15",
+       "08:20",
+       "08:24",
+       "08:28",
+       "08:33",
+       "08:38",
+       "08:42",
+       "08:47",
+       "08:51",
+       "08:56"
+      ],
+      "mean_headway_min": 4.47,
+      "max_headway_min": 5.0,
+      "median_run_min": 2.0,
+      "run_min_range": [
+       2.0,
+       2.0
+      ]
+     }
+    ],
+    "note": "Walk is the study's bus walk plus an estimated 1.6 min transfer walk at Central (straight line x 1.3 at 175 ft/min)."
+   },
+   "notes": [
+    "Walk minutes are the study's (13 for rail, 7 for bus 64); no new walk routing was done.",
+    "Study Table 32 itself lists bus 64 at 39 min, faster than the 53.5 min rail route; on today's schedule bus 64 takes 33 min in-vehicle (study: 22), so its total is 49.4.",
+    "West Station does not exist; Boston Landing is the proxy origin, as in the study."
+   ]
+  },
+  {
+   "trip": "Worcester Line to Kendall (study Table 30, riders transferring at Boston Landing)",
+   "study_today_min": 35.5,
+   "study_today_route": "Via Red Line (stay on to South Station)",
+   "study_components": {
+    "transfer_wait": 2.5,
+    "walk": 8,
+    "in_vehicle": 25
+   },
+   "study_bus64_min": 41.0,
+   "study_grand_junction_15min_min": 19.5,
+   "our_today_min": 35.7,
+   "study_matched_route": {
+    "route": "Stay on Worcester Line train to South Station, Red Line to Kendall/MIT, walk",
+    "first_wait": 0,
+    "transfer_wait": 2.2,
+    "walk": 8.0,
+    "in_vehicle": 25.5,
+    "total": 35.7,
+    "legs": [
+     {
+      "routes": [
+       "CR-Worcester"
+      ],
+      "from": "place-WML-0035",
+      "to": "place-sstat",
+      "departures_in_window": 4,
+      "departure_times": [
+       "07:37",
+       "08:03",
+       "08:16",
+       "08:54"
+      ],
+      "mean_headway_min": 25.67,
+      "max_headway_min": 38.0,
+      "median_run_min": 17.5,
+      "run_min_range": [
+       17.0,
+       20.0
+      ]
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-sstat",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:33",
+       "07:37",
+       "07:42",
+       "07:46",
+       "07:50",
+       "07:55",
+       "08:00",
+       "08:04",
+       "08:09",
+       "08:13",
+       "08:18",
+       "08:22",
+       "08:27",
+       "08:31",
+       "08:35",
+       "08:39",
+       "08:44",
+       "08:48",
+       "08:53",
+       "08:57"
+      ],
+      "mean_headway_min": 4.42,
+      "max_headway_min": 5.0,
+      "median_run_min": 8.0,
+      "run_min_range": [
+       8.0,
+       8.0
+      ]
+     }
+    ]
+   },
+   "fastest_current_option": {
+    "route": "Stay on Worcester Line train to South Station, Red Line to Kendall/MIT, walk",
+    "first_wait": 0,
+    "transfer_wait": 2.2,
+    "walk": 8.0,
+    "in_vehicle": 25.5,
+    "total": 35.7,
+    "legs": [
+     {
+      "routes": [
+       "CR-Worcester"
+      ],
+      "from": "place-WML-0035",
+      "to": "place-sstat",
+      "departures_in_window": 4,
+      "departure_times": [
+       "07:37",
+       "08:03",
+       "08:16",
+       "08:54"
+      ],
+      "mean_headway_min": 25.67,
+      "max_headway_min": 38.0,
+      "median_run_min": 17.5,
+      "run_min_range": [
+       17.0,
+       20.0
+      ]
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-sstat",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:33",
+       "07:37",
+       "07:42",
+       "07:46",
+       "07:50",
+       "07:55",
+       "08:00",
+       "08:04",
+       "08:09",
+       "08:13",
+       "08:18",
+       "08:22",
+       "08:27",
+       "08:31",
+       "08:35",
+       "08:39",
+       "08:44",
+       "08:48",
+       "08:53",
+       "08:57"
+      ],
+      "mean_headway_min": 4.42,
+      "max_headway_min": 5.0,
+      "median_run_min": 8.0,
+      "run_min_range": [
+       8.0,
+       8.0
+      ]
+     }
+    ]
+   },
+   "bus64_current": {
+    "route": "Get off at Boston Landing, bus 64 to Kendall, walk",
+    "first_wait": 0,
+    "transfer_wait": 9.4,
+    "walk": 9.0,
+    "in_vehicle": 33.0,
+    "total": 51.4,
+    "legs": [
+     {
+      "routes": [
+       "64"
+      ],
+      "from": "11071",
+      "to": "2231",
+      "departures_in_window": 5,
+      "departure_times": [
+       "07:37",
+       "07:55",
+       "08:14",
+       "08:33",
+       "08:52"
+      ],
+      "mean_headway_min": 18.75,
+      "max_headway_min": 19.0,
+      "median_run_min": 33.0,
+      "run_min_range": [
+       33.0,
+       33.0
+      ],
+      "from_name": "Guest St @ Arthur St - Stop & Shop",
+      "to_name": "Main St @ Kendall Station - Red Line",
+      "board_ft_from_boston_landing": 483,
+      "alight_ft_from_10_cambridge_center": 650
+     }
+    ]
+   },
+   "bus64_to_central_then_red": {
+    "route": "Bus 64 to Carl Barron Plaza - Central Square, Red Line Central to Kendall/MIT, walk",
+    "first_wait": 0,
+    "transfer_wait": 11.6,
+    "walk": 10.6,
+    "in_vehicle": 19.0,
+    "total": 41.2,
+    "legs": [
+     {
+      "routes": [
+       "64"
+      ],
+      "from": "11071",
+      "to": "1059",
+      "departures_in_window": 5,
+      "departure_times": [
+       "07:37",
+       "07:55",
+       "08:14",
+       "08:33",
+       "08:52"
+      ],
+      "mean_headway_min": 18.75,
+      "max_headway_min": 19.0,
+      "median_run_min": 17.0,
+      "run_min_range": [
+       17.0,
+       17.0
+      ],
+      "to_name": "Carl Barron Plaza - Central Square"
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-cntsq",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:31",
+       "07:36",
+       "07:40",
+       "07:44",
+       "07:48",
+       "07:53",
+       "07:57",
+       "08:02",
+       "08:06",
+       "08:11",
+       "08:15",
+       "08:20",
+       "08:24",
+       "08:28",
+       "08:33",
+       "08:38",
+       "08:42",
+       "08:47",
+       "08:51",
+       "08:56"
+      ],
+      "mean_headway_min": 4.47,
+      "max_headway_min": 5.0,
+      "median_run_min": 2.0,
+      "run_min_range": [
+       2.0,
+       2.0
+      ]
+     }
+    ],
+    "note": "Walk is the study's bus walk plus an estimated 1.6 min transfer walk at Central (straight line x 1.3 at 175 ft/min)."
+   },
+   "notes": [
+    "Measured from the train at Boston Landing, so in-vehicle includes the Boston Landing to South Station ride, as in the study (25 min in-vehicle).",
+    "Riders boarding west of Boston Landing on trains that skip it would also count the Grand Junction transfer differently; not modeled."
+   ]
+  },
+  {
+   "trip": "North Station to Kendall (study Table 28, North Side commuter rail riders)",
+   "study_today_min": 19.8,
+   "study_today_route": "Via Red and Green Lines",
+   "study_components": {
+    "transfer_wait": 3.8,
+    "walk": 7,
+    "in_vehicle": 9
+   },
+   "study_red_orange_min": 24.0,
+   "study_grand_junction_15min_min": 20.5,
+   "our_today_min": 22.2,
+   "study_matched_route": {
+    "route": "Green Line (D or E) North Station to Park Street, Red Line to Kendall/MIT, walk",
+    "first_wait": 0,
+    "transfer_wait": 4.2,
+    "walk": 7.0,
+    "in_vehicle": 11.0,
+    "total": 22.2,
+    "legs": [
+     {
+      "routes": [
+       "Green-D",
+       "Green-E"
+      ],
+      "from": "place-north",
+      "to": "place-pktrm",
+      "departures_in_window": 22,
+      "departure_times": [
+       "07:33",
+       "07:37",
+       "07:41",
+       "07:45",
+       "07:48",
+       "07:53",
+       "07:55",
+       "08:01",
+       "08:03",
+       "08:09",
+       "08:10",
+       "08:17",
+       "08:18",
+       "08:24",
+       "08:26",
+       "08:32",
+       "08:35",
+       "08:39",
+       "08:43",
+       "08:47",
+       "08:52",
+       "08:54"
+      ],
+      "mean_headway_min": 3.86,
+      "max_headway_min": 7.0,
+      "median_run_min": 7.0,
+      "run_min_range": [
+       7.0,
+       7.0
+      ]
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-pktrm",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:32",
+       "07:37",
+       "07:41",
+       "07:46",
+       "07:50",
+       "07:54",
+       "07:59",
+       "08:04",
+       "08:08",
+       "08:13",
+       "08:17",
+       "08:22",
+       "08:26",
+       "08:31",
+       "08:35",
+       "08:39",
+       "08:43",
+       "08:48",
+       "08:52",
+       "08:57"
+      ],
+      "mean_headway_min": 4.47,
+      "max_headway_min": 5.0,
+      "median_run_min": 4.0,
+      "run_min_range": [
+       4.0,
+       4.0
+      ]
+     }
+    ]
+   },
+   "red_orange_current": {
+    "route": "Orange Line North Station to Downtown Crossing, Red Line to Kendall/MIT, walk",
+    "first_wait": 0,
+    "transfer_wait": 4.5,
+    "walk": 8.0,
+    "in_vehicle": 11.0,
+    "total": 23.5,
+    "legs": [
+     {
+      "routes": [
+       "Orange"
+      ],
+      "from": "place-north",
+      "to": "place-dwnxg",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:32",
+       "07:36",
+       "07:41",
+       "07:45",
+       "07:50",
+       "07:54",
+       "07:59",
+       "08:03",
+       "08:08",
+       "08:12",
+       "08:17",
+       "08:21",
+       "08:26",
+       "08:30",
+       "08:35",
+       "08:40",
+       "08:44",
+       "08:49",
+       "08:53",
+       "08:58"
+      ],
+      "mean_headway_min": 4.53,
+      "max_headway_min": 5.0,
+      "median_run_min": 5.0,
+      "run_min_range": [
+       4.0,
+       5.0
+      ]
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-dwnxg",
+      "to": "place-knncl",
+      "departures_in_window": 21,
+      "departure_times": [
+       "07:30",
+       "07:35",
+       "07:39",
+       "07:44",
+       "07:48",
+       "07:52",
+       "07:57",
+       "08:02",
+       "08:06",
+       "08:11",
+       "08:15",
+       "08:20",
+       "08:24",
+       "08:29",
+       "08:33",
+       "08:37",
+       "08:41",
+       "08:46",
+       "08:50",
+       "08:55",
+       "08:59"
+      ],
+      "mean_headway_min": 4.45,
+      "max_headway_min": 5.0,
+      "median_run_min": 6.0,
+      "run_min_range": [
+       6.0,
+       6.0
+      ]
+     }
+    ]
+   },
+   "fastest_current_option": {
+    "route": "Green Line (D or E) North Station to Park Street, Red Line to Kendall/MIT, walk",
+    "first_wait": 0,
+    "transfer_wait": 4.2,
+    "walk": 7.0,
+    "in_vehicle": 11.0,
+    "total": 22.2,
+    "legs": [
+     {
+      "routes": [
+       "Green-D",
+       "Green-E"
+      ],
+      "from": "place-north",
+      "to": "place-pktrm",
+      "departures_in_window": 22,
+      "departure_times": [
+       "07:33",
+       "07:37",
+       "07:41",
+       "07:45",
+       "07:48",
+       "07:53",
+       "07:55",
+       "08:01",
+       "08:03",
+       "08:09",
+       "08:10",
+       "08:17",
+       "08:18",
+       "08:24",
+       "08:26",
+       "08:32",
+       "08:35",
+       "08:39",
+       "08:43",
+       "08:47",
+       "08:52",
+       "08:54"
+      ],
+      "mean_headway_min": 3.86,
+      "max_headway_min": 7.0,
+      "median_run_min": 7.0,
+      "run_min_range": [
+       7.0,
+       7.0
+      ]
+     },
+     {
+      "routes": [
+       "Red"
+      ],
+      "from": "place-pktrm",
+      "to": "place-knncl",
+      "departures_in_window": 20,
+      "departure_times": [
+       "07:32",
+       "07:37",
+       "07:41",
+       "07:46",
+       "07:50",
+       "07:54",
+       "07:59",
+       "08:04",
+       "08:08",
+       "08:13",
+       "08:17",
+       "08:22",
+       "08:26",
+       "08:31",
+       "08:35",
+       "08:39",
+       "08:43",
+       "08:48",
+       "08:52",
+       "08:57"
+      ],
+      "mean_headway_min": 4.47,
+      "max_headway_min": 5.0,
+      "median_run_min": 4.0,
+      "run_min_range": [
+       4.0,
+       4.0
+      ]
+     }
+    ]
+   },
+   "notes": [
+    "Study assumed 5 min headways on each Green branch (combined ~2.5 min). Today only the D and E branches serve North Station.",
+    "EZRide shuttle (study: 28.9 min) is not in the MBTA feed; not recomputed.",
+    "Walk minutes are the study's (7 for Green/Red, 8 for Orange/Red)."
+   ]
+  }
+ ],
+ "red_line_profiles": {
+  "South Station to Kendall/MIT": {
+   "06:00-08:00": {
+    "median_run_min": 8.0,
+    "mean_headway_min": 4.42
+   },
+   "08:00-10:00": {
+    "median_run_min": 8.0,
+    "mean_headway_min": 4.46
+   },
+   "10:00-12:00": {
+    "median_run_min": 7.0,
+    "mean_headway_min": 4.83
+   },
+   "12:00-14:00": {
+    "median_run_min": 8.0,
+    "mean_headway_min": 5.0
+   },
+   "14:00-16:00": {
+    "median_run_min": 8.0,
+    "mean_headway_min": 4.52
+   },
+   "16:00-18:00": {
+    "median_run_min": 8.0,
+    "mean_headway_min": 4.6
+   },
+   "18:00-20:00": {
+    "median_run_min": 7.0,
+    "mean_headway_min": 4.64
+   },
+   "20:00-22:00": {
+    "median_run_min": 7.0,
+    "mean_headway_min": 5.36
+   }
+  },
+  "Park Street to Kendall/MIT": {
+   "06:00-08:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 4.46
+   },
+   "08:00-10:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 4.42
+   },
+   "10:00-12:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 4.83
+   },
+   "12:00-14:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 5.04
+   },
+   "14:00-16:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 4.54
+   },
+   "16:00-18:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 4.6
+   },
+   "18:00-20:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 4.64
+   },
+   "20:00-22:00": {
+    "median_run_min": 4.0,
+    "mean_headway_min": 5.33
+   }
+  }
+ },
+ "worcester_inbound_skipping_boston_landing_0730_0930_arrivals": [
+  "08:45"
+ ],
+ "cannot_determine": [
+  "Exact walk times (no Google Maps routing); the study's walk minutes are reused.",
+  "EZRide shuttle times (not in the MBTA feed).",
+  "Reliability or real-world delays; GTFS gives scheduled times only.",
+  "The 2018 and 2016 schedules the study used are not on hand, so leg-by-leg change is inferred from the study's totals."
+ ]
+}

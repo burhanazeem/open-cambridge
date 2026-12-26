@@ -1,0 +1,138 @@
+{
+ "half_mile_ft": 2640.0,
+ "stops": {
+  "Cambridgeport": {
+   "nearest_existing_rapid_transit": "Boston University East",
+   "nearest_existing_rapid_transit_ft": 2475,
+   "half_mile_area": {
+    "residents_2024acs": 13636,
+    "jobs_2023": 9630,
+    "households": 4094,
+    "households_no_vehicle": 1483,
+    "share_no_vehicle": 0.362,
+    "households_renter": 2707,
+    "share_renter": 0.661
+   },
+   "newly_served": {
+    "residents_2024acs": 2995,
+    "jobs_2023": 3056,
+    "households": 752,
+    "households_no_vehicle": 236,
+    "share_no_vehicle": 0.314,
+    "households_renter": 446,
+    "share_renter": 0.593
+   }
+  },
+  "Mass. Ave": {
+   "nearest_existing_rapid_transit": "Kendall/MIT",
+   "nearest_existing_rapid_transit_ft": 2437,
+   "half_mile_area": {
+    "residents_2024acs": 11215,
+    "jobs_2023": 47473,
+    "households": 3424,
+    "households_no_vehicle": 1872,
+    "share_no_vehicle": 0.547,
+    "households_renter": 2976,
+    "share_renter": 0.869
+   },
+   "newly_served": {
+    "residents_2024acs": 1654,
+    "jobs_2023": 1701,
+    "households": 135,
+    "households_no_vehicle": 45,
+    "share_no_vehicle": 0.336,
+    "households_renter": 105,
+    "share_renter": 0.781
+   }
+  },
+  "Kendall Square": {
+   "nearest_existing_rapid_transit": "Kendall/MIT",
+   "nearest_existing_rapid_transit_ft": 1404,
+   "half_mile_area": {
+    "residents_2024acs": 14916,
+    "jobs_2023": 66351,
+    "households": 6532,
+    "households_no_vehicle": 2797,
+    "share_no_vehicle": 0.428,
+    "households_renter": 5277,
+    "share_renter": 0.808
+   },
+   "newly_served": {
+    "residents_2024acs": 2553,
+    "jobs_2023": 136,
+    "households": 1159,
+    "households_no_vehicle": 407,
+    "share_no_vehicle": 0.352,
+    "households_renter": 856,
+    "share_renter": 0.738
+   }
+  },
+  "Eastern Cambridge": {
+   "nearest_existing_rapid_transit": "East Somerville",
+   "nearest_existing_rapid_transit_ft": 2344,
+   "half_mile_area": {
+    "residents_2024acs": 14655,
+    "jobs_2023": 16808,
+    "households": 7050,
+    "households_no_vehicle": 2434,
+    "share_no_vehicle": 0.345,
+    "households_renter": 5104,
+    "share_renter": 0.724
+   },
+   "newly_served": {
+    "residents_2024acs": 2388,
+    "jobs_2023": 124,
+    "households": 1090,
+    "households_no_vehicle": 379,
+    "share_no_vehicle": 0.348,
+    "households_renter": 797,
+    "share_renter": 0.731
+   }
+  }
+ },
+ "all_four_stops_union": {
+  "half_mile_area": {
+   "residents_2024acs": 37869,
+   "jobs_2023": 88268,
+   "households": 15151,
+   "households_no_vehicle": 6034,
+   "share_no_vehicle": 0.398,
+   "households_renter": 11284,
+   "share_renter": 0.745
+  },
+  "newly_served": {
+   "residents_2024acs": 5548,
+   "jobs_2023": 3192,
+   "households": 1911,
+   "households_no_vehicle": 643,
+   "share_no_vehicle": 0.337,
+   "households_renter": 1302,
+   "share_renter": 0.681
+  }
+ },
+ "cambridge_citywide": {
+  "households": 49444.0,
+  "share_no_vehicle_B25044": 0.332,
+  "share_no_vehicle_B08201": 0.332,
+  "share_renter_B25003": 0.665
+ },
+ "rapid_transit_stations_used": 124,
+ "sources": {
+  "stops": "stations.json (2024 Grand Junction study stop locations)",
+  "rapid_transit": "MBTA GTFS (routes with route_type 0 or 1; parent stations of stops served by their trips)",
+  "blocks": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10 (Middlesex County blocks, cached in work-jobs/blocks2020.json)",
+  "residents": "https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B01003&geo_ids=150|05000US25017",
+  "households": "https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B25044,B25003&geo_ids=150|05000US25017",
+  "citywide": "https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B25044,B25003,B08201&geo_ids=16000US2511000",
+  "jobs": "https://lehd.ces.census.gov/data/lodes/LODES8/ma/wac/ma_wac_S000_JT00_2023.csv.gz"
+ },
+ "notes": [
+  "Estimates. Blocks are counted by internal point; half a mile is straight-line distance, not walking distance, so walk sheds are smaller in practice.",
+  "Block-group ACS values (population, households, vehicles, tenure) are spread to blocks by 2020 population share. Small-area ACS figures carry wide margins of error.",
+  "Only Middlesex County blocks are included, so the parts of the half-mile circles across the Charles in Boston are not counted. Those areas sit near Green Line B branch stations, so the newly served counts are little affected; the half-mile area totals undercount.",
+  "Newly served means more than half a mile, straight line, from every existing Red, Orange, Blue, Mattapan or Green Line station, including the Green Line Extension.",
+  "Residents include people in group quarters such as MIT dormitories, who are not households; this is why the Mass. Ave newly served area has many residents but few households.",
+  "Stop areas overlap, so per-stop counts do not add up to the four-stop union.",
+  "No-vehicle share uses B25044 because B08201 is not published for block groups; citywide, both tables are given for comparison."
+ ]
+}

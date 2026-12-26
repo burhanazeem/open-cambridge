@@ -1,0 +1,751 @@
+{
+ "schema_version": 1,
+ "checked": "2026-12-25",
+ "proposals": [
+  {
+   "id": "today",
+   "label": "Today: one track, equipment moves",
+   "tracks": 1,
+   "path": false,
+   "stations": [],
+   "services": [
+    {
+     "name": "Equipment move",
+     "kind": "freight",
+     "through": true,
+     "mph": 10,
+     "headway": 1440,
+     "offset": 90,
+     "cars": 4,
+     "sbOffset": 110
+    }
+   ],
+   "gateApproachSec": 30,
+   "description": "The MBTA and Amtrak move equipment between yards on a single track with no signals and a 10 mph speed limit. The 2024 study reported at most two trains a day and no CSX freight traffic.",
+   "source": "CRA 2024 p. 5-8; CTPS 2012 p. 18.",
+   "riders": "0",
+   "ridersNote": "No passenger service.",
+   "trip": "None",
+   "cost": "None"
+  },
+  {
+   "id": "ctps-low",
+   "label": "2012 study, lower bound: 6 Worcester trains, no stop",
+   "tracks": 1,
+   "path": false,
+   "stations": [],
+   "services": [
+    {
+     "name": "Worcester Line to North Station",
+     "kind": "cr",
+     "through": true,
+     "mph": 15,
+     "headway": 240,
+     "offset": 420,
+     "cars": 5,
+     "hours": [
+      7,
+      19
+     ]
+    }
+   ],
+   "description": "Six Worcester Line diesel trains a day would take the Grand Junction to North Station at 15 mph, passing through Cambridge without stopping.",
+   "source": "CTPS 2012 pp. 47-48 (Table 4-1), p. 56 (Table 5-1).",
+   "riders": "+300 a day",
+   "ridersNote": "New Worcester Line riders in 2035; 2,700 boardings on the North Station trains.",
+   "trip": "Worcester to North Station 1:28-1:35 (today 1:37)",
+   "cost": "$21 million (2012 estimate)"
+  },
+  {
+   "id": "ctps-high",
+   "label": "2012 study, upper bound: 12 trains, Kendall stop",
+   "tracks": 1,
+   "path": false,
+   "stations": [
+    {
+     "name": "Kendall (2012 plan)",
+     "single": true,
+     "northbound": [
+      8650.0,
+      8950.0
+     ],
+     "southbound": [
+      8650.0,
+      8950.0
+     ]
+    }
+   ],
+   "services": [
+    {
+     "name": "Worcester Line to North Station",
+     "kind": "cr",
+     "mph": 30,
+     "outsideMph": 30,
+     "headway": 120,
+     "offset": 420,
+     "cars": 5,
+     "hours": [
+      7,
+      19
+     ],
+     "timetable": {
+      "northbound": [
+       [
+        "Kendall (2012 plan)",
+        3.5,
+        4.5
+       ]
+      ],
+      "southbound": [
+       [
+        "Kendall (2012 plan)",
+        3.0,
+        4.0
+       ]
+      ]
+     }
+    }
+   ],
+   "description": "Twelve diesel trains a day would run at 30 mph on a single track. The study placed the Kendall Square platform between Massachusetts Avenue and Main Street. Its length in the simulation is approximate.",
+   "source": "CTPS 2012 p. 50, p. 56 (Table 5-1), p. 72.",
+   "riders": "500 a day at Kendall",
+   "ridersNote": "Plus 600 new Worcester Line riders in 2035.",
+   "trip": "Worcester to Kendall 1:18-1:20 (today 1:44)",
+   "cost": "$30 million (2012 estimate)"
+  },
+  {
+   "id": "cra-core",
+   "label": "2024 study: urban rail every 15 minutes",
+   "tracks": 2,
+   "path": true,
+   "stations": "cra2024",
+   "services": [
+    {
+     "name": "West Station to North Station",
+     "kind": "emu",
+     "headway": 15,
+     "offset": 0,
+     "cars": 2,
+     "hours": [
+      5,
+      25
+     ],
+     "timetable": {
+      "northbound": [
+       [
+        "Cambridgeport",
+        4.5,
+        5.0
+       ],
+       [
+        "Mass. Ave",
+        6.2,
+        6.7
+       ],
+       [
+        "Kendall Square",
+        8.0,
+        8.5
+       ],
+       [
+        "Eastern Cambridge",
+        9.8,
+        10.3
+       ]
+      ],
+      "southbound": [
+       [
+        "Eastern Cambridge",
+        7.2,
+        7.7
+       ],
+       [
+        "Kendall Square",
+        9.0,
+        9.5
+       ],
+       [
+        "Mass. Ave",
+        10.8,
+        11.3
+       ],
+       [
+        "Cambridgeport",
+        12.5,
+        13.0
+       ]
+      ]
+     }
+    }
+   ],
+   "description": "Electric trains would run every 15 minutes in each direction between West Station and North Station, stopping four times in Cambridge. The city’s path would run alongside the two tracks.",
+   "source": "CRA 2024 pp. 5-13 to 5-15, 5-31 to 5-32.",
+   "riders": "6,563 to 11,144 a day",
+   "ridersNote": "Daily boardings, 2040 forecast, low and high bounds.",
+   "trip": "West Station to North Station 17.5 min",
+   "cost": "$331 to $667 million with trains (2024 dollars)"
+  },
+  {
+   "id": "cra-ext",
+   "label": "2024 study: core plus Lynn trains every 30 minutes",
+   "tracks": 2,
+   "path": true,
+   "stations": "cra2024",
+   "services": [
+    {
+     "name": "West Station to North Station",
+     "kind": "emu",
+     "headway": 15,
+     "offset": 0,
+     "cars": 2,
+     "hours": [
+      5,
+      25
+     ],
+     "timetable": {
+      "northbound": [
+       [
+        "Cambridgeport",
+        4.5,
+        5.0
+       ],
+       [
+        "Mass. Ave",
+        6.2,
+        6.7
+       ],
+       [
+        "Kendall Square",
+        8.0,
+        8.5
+       ],
+       [
+        "Eastern Cambridge",
+        9.8,
+        10.3
+       ]
+      ],
+      "southbound": [
+       [
+        "Eastern Cambridge",
+        7.2,
+        7.7
+       ],
+       [
+        "Kendall Square",
+        9.0,
+        9.5
+       ],
+       [
+        "Mass. Ave",
+        10.8,
+        11.3
+       ],
+       [
+        "Cambridgeport",
+        12.5,
+        13.0
+       ]
+      ]
+     }
+    },
+    {
+     "name": "West Station to Lynn",
+     "kind": "emu",
+     "headway": 30,
+     "offset": 5,
+     "cars": 2,
+     "hours": [
+      5,
+      25
+     ],
+     "timetable": {
+      "northbound": [
+       [
+        "Cambridgeport",
+        4.5,
+        5.0
+       ],
+       [
+        "Mass. Ave",
+        6.2,
+        6.7
+       ],
+       [
+        "Kendall Square",
+        8.0,
+        8.5
+       ],
+       [
+        "Eastern Cambridge",
+        9.8,
+        10.3
+       ]
+      ],
+      "southbound": [
+       [
+        "Eastern Cambridge",
+        7.2,
+        7.7
+       ],
+       [
+        "Kendall Square",
+        9.0,
+        9.5
+       ],
+       [
+        "Mass. Ave",
+        10.8,
+        11.3
+       ],
+       [
+        "Cambridgeport",
+        12.5,
+        13.0
+       ]
+      ]
+     }
+    }
+   ],
+   "description": "A train to Lynn would leave West Station every half-hour in addition to the trains to North Station. Together, the two services would bring a train through Cambridge about every 10 to 12 minutes. The study found that trains to Lynn would have more trouble keeping to the schedule. The simulation uses the same travel times through Cambridge for both routes.",
+   "source": "CRA 2024 p. 5-13, p. 5-17, p. 4-16 (Table 39).",
+   "riders": "6,946 to 13,210 a day",
+   "ridersNote": "Daily boardings, 2040 forecast, both services.",
+   "trip": "West Station to North Station 17.5 min",
+   "cost": "$516 million to $1.25 billion with trains (2024 dollars)"
+  }
+ ],
+ "views": {
+  "overview": {
+   "at": 9300,
+   "dist": 1100,
+   "side": 0.45,
+   "pitch": 0.75
+  },
+  "today": {
+   "at": 9532,
+   "dist": 420,
+   "side": 0.5,
+   "pitch": 0.6
+  },
+  "crossing": {
+   "at": 8036,
+   "dist": 520,
+   "side": -0.6,
+   "pitch": 0.65
+  },
+  "ctps": {
+   "at": 8800,
+   "dist": 800,
+   "side": 0.5,
+   "pitch": 0.68
+  },
+  "cra": {
+   "at": 9700,
+   "dist": 950,
+   "side": -0.5,
+   "pitch": 0.72
+  },
+  "train": {
+   "station": "Kendall Square",
+   "dist": 300,
+   "side": 1.0,
+   "pitch": 0.42
+  },
+  "gates": {
+   "at": 10385,
+   "dist": 420,
+   "side": 0.7,
+   "pitch": 0.6
+  },
+  "sim": {
+   "at": 9900,
+   "dist": 850,
+   "side": 0.6,
+   "pitch": 0.62
+  },
+  "walkshed": {
+   "at": 9800,
+   "dist": 1400,
+   "side": 0.45,
+   "pitch": 0.8
+  }
+ },
+ "charts": {
+  "riders": {
+   "unit": "",
+   "series": [
+    {
+     "name": "Low estimate",
+     "rows": [
+      {
+       "label": "2024: core + Lynn",
+       "note": "Daily boardings, 2040 (CRA Table 39)",
+       "value": 6946
+      },
+      {
+       "label": "2024: core, every 15 min",
+       "note": "Daily boardings, 2040 (CRA Table 38)",
+       "value": 6563
+      },
+      {
+       "label": "2019 Rail Vision shuttle",
+       "note": "Daily trips, as cited by CRA p. 1-6",
+       "value": 3100,
+       "color": "#8a6f9e"
+      },
+      {
+       "label": "2012: Kendall station",
+       "note": "Daily boardings, 2035 (CTPS Table 5-1)",
+       "value": 500,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "2012: new riders",
+       "note": "Added Worcester Line riders, 2035",
+       "value": 300,
+       "color": "#7a7f86"
+      }
+     ]
+    },
+    {
+     "name": "High estimate",
+     "rows": [
+      {
+       "label": "2024: core + Lynn",
+       "note": "Daily boardings, 2040 (CRA Table 39)",
+       "value": 13210
+      },
+      {
+       "label": "2024: core, every 15 min",
+       "note": "Daily boardings, 2040 (CRA Table 38)",
+       "value": 11144
+      },
+      {
+       "label": "2019 Rail Vision shuttle",
+       "note": "Daily trips, as cited by CRA p. 1-6",
+       "value": 4500,
+       "color": "#8a6f9e"
+      },
+      {
+       "label": "2012: Kendall station",
+       "note": "Daily boardings, 2035 (CTPS Table 5-1)",
+       "value": 500,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "2012: new riders",
+       "note": "Added Worcester Line riders, 2035",
+       "value": 600,
+       "color": "#7a7f86"
+      }
+     ]
+    }
+   ],
+   "max": 14000
+  },
+  "minutes": {
+   "unit": " min",
+   "series": [
+    {
+     "name": "Actual minutes",
+     "rows": [
+      {
+       "label": "Allston to Kendall, today",
+       "note": "Via South Station and the Red Line",
+       "value": 53.5,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "Allston to Kendall, Grand Junction",
+       "note": "CRA Table 32",
+       "value": 23.5
+      },
+      {
+       "label": "Worcester Line to Kendall, today",
+       "note": "From West Station area, via the Red Line",
+       "value": 35.5,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "Worcester Line to Kendall, Grand Junction",
+       "note": "CRA Table 30",
+       "value": 19.5
+      },
+      {
+       "label": "North Station to Kendall, today",
+       "note": "Red and Green Lines",
+       "value": 19.8,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "North Station to Kendall, Grand Junction",
+       "note": "CRA Table 28",
+       "value": 20.5
+      }
+     ]
+    },
+    {
+     "name": "Perceived minutes",
+     "rows": [
+      {
+       "label": "Allston to Kendall, today",
+       "note": "Waiting and transfers weighted (CRA Table 32)",
+       "value": 72.9,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "Allston to Kendall, Grand Junction",
+       "note": "CRA Table 32",
+       "value": 29.1
+      },
+      {
+       "label": "Worcester Line to Kendall, today",
+       "note": "CRA Table 30",
+       "value": 43.9,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "Worcester Line to Kendall, Grand Junction",
+       "note": "CRA Table 30",
+       "value": 32.8
+      },
+      {
+       "label": "North Station to Kendall, today",
+       "note": "CRA Table 28",
+       "value": 37.4,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "North Station to Kendall, Grand Junction",
+       "note": "CRA Table 28",
+       "value": 33.8
+      }
+     ]
+    }
+   ],
+   "max": 80
+  },
+  "cost": {
+   "unit": "M",
+   "series": [
+    {
+     "name": "Low estimate",
+     "rows": [
+      {
+       "label": "2012: Worcester trains via GJ",
+       "note": "CTPS p. 72, 2012 estimate",
+       "value": 21,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "2024: core, track and stations",
+       "note": "Battery trains' version, CRA Table 48",
+       "value": 187
+      },
+      {
+       "label": "2024: core, with trains",
+       "note": "CRA Table 55",
+       "value": 331
+      },
+      {
+       "label": "2024: core + Lynn, with trains",
+       "note": "CRA p. 5-30",
+       "value": 516
+      }
+     ]
+    },
+    {
+     "name": "High estimate",
+     "rows": [
+      {
+       "label": "2012: Worcester trains via GJ",
+       "note": "CTPS p. 72, with a Kendall stop",
+       "value": 30,
+       "color": "#7a7f86"
+      },
+      {
+       "label": "2024: core, track and stations",
+       "note": "Overhead-wire version, CRA Table 48",
+       "value": 282
+      },
+      {
+       "label": "2024: core, with trains",
+       "note": "CRA Table 55",
+       "value": 667
+      },
+      {
+       "label": "2024: core + Lynn, with trains",
+       "note": "CRA p. 5-30",
+       "value": 1254
+      }
+     ]
+    }
+   ],
+   "max": 1350
+  },
+  "crossings": {
+   "unit": "",
+   "series": [
+    {
+     "name": "Vehicles",
+     "rows": [
+      {
+       "label": "Massachusetts Ave",
+       "note": "AM peak hour, spring 2011",
+       "value": 1550
+      },
+      {
+       "label": "Broadway",
+       "note": "AM peak hour",
+       "value": 1525
+      },
+      {
+       "label": "Cambridge St",
+       "note": "AM peak hour",
+       "value": 990
+      },
+      {
+       "label": "Main St",
+       "note": "AM peak hour",
+       "value": 910
+      },
+      {
+       "label": "Gore St",
+       "note": "AM peak hour",
+       "value": 830
+      },
+      {
+       "label": "Binney St",
+       "note": "AM peak hour",
+       "value": 290
+      }
+     ]
+    },
+    {
+     "name": "People on foot and bike",
+     "rows": [
+      {
+       "label": "Massachusetts Ave",
+       "note": "PM peak hour, spring 2011",
+       "value": 1192
+      },
+      {
+       "label": "Broadway",
+       "note": "PM peak hour",
+       "value": 1141
+      },
+      {
+       "label": "Main St",
+       "note": "PM peak hour",
+       "value": 912
+      },
+      {
+       "label": "Cambridge St",
+       "note": "PM peak hour",
+       "value": 374
+      },
+      {
+       "label": "Binney St",
+       "note": "PM peak hour",
+       "value": 167
+      },
+      {
+       "label": "Gore St",
+       "note": "PM peak hour",
+       "value": 141
+      }
+     ]
+    }
+   ],
+   "max": 1700
+  },
+  "access": {
+   "unit": "",
+   "series": [
+    {
+     "name": "Jobs added",
+     "rows": [
+      {
+       "label": "East Cambridge",
+       "note": "Eastern Cambridge stop, 18% more",
+       "value": 55210
+      },
+      {
+       "label": "Allston",
+       "note": "Future West Station, 18% more",
+       "value": 29572
+      },
+      {
+       "label": "Cambridgeport",
+       "note": "Cambridgeport stop, 6% more",
+       "value": 28462
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "timeline": [
+  {
+   "year": "1855",
+   "text": "The Grand Junction opens as a freight link between the railroads south and north of Boston.",
+   "src": "CTPS 2012, p. 17"
+  },
+  {
+   "year": "2006",
+   "text": "A Cambridge study counts four to six trains a day on a single track without signals. It sketches out a path beside the track and a route for Urban Ring buses down the middle of the corridor.",
+   "src": "City of Cambridge 2006, pp. vi, 2-2"
+  },
+  {
+   "year": "2010",
+   "text": "The state buys the line from CSX and begins $1.6 million in repairs.",
+   "src": "Cambridge Day, Dec. 8, 2011"
+  },
+  {
+   "year": "2011",
+   "text": "MassDOT drops the idea of running Worcester trains to North Station over the line, citing about 300 added daily riders.",
+   "src": "Cambridge Day, Dec. 8, 2011; CTPS 2012"
+  },
+  {
+   "year": "2012",
+   "text": "An MIT thesis concludes that the line could handle five trains an hour and that self-propelled diesel cars might cost less to run than conventional commuter trains.",
+   "src": "Iglesias Cuervo, MIT, 2012"
+  },
+  {
+   "year": "2016",
+   "text": "The Cambridge Redevelopment Authority opens the first stretch of the path in Grand Junction Park.",
+   "src": "CRA 2024, p. 2-9"
+  },
+  {
+   "year": "2017",
+   "text": "The Kendall Square Mobility Task Force finds that 42 percent of Cambridge jobs are within half a mile of the tracks. The city and state panel calls for plans for a second track and trains every 8 to 15 minutes.",
+   "src": "KSMTF 2017, pp. 2-1, 2-5"
+  },
+  {
+   "year": "2019",
+   "text": "Five of the MBTA’s six Rail Vision proposals include a shuttle through Kendall Square between West Station and North Station.",
+   "src": "Rail Vision Alt. 5 fact sheet, p. 2; MAPC 2022, p. 23"
+  },
+  {
+   "year": "2022",
+   "text": "A regional planning study urges the state to design West Station so Worcester Line riders could transfer to a Grand Junction train.",
+   "src": "MAPC 2022, p. 8"
+  },
+  {
+   "year": "2024",
+   "text": "The Cambridge Redevelopment Authority’s study finds room for two tracks and a path. That same month, the MBTA and Amtrak warn that work on the Allston highway project could sever the rail link across the Charles, the only one connecting the northern and southern rail networks within 40 miles of Boston.",
+   "src": "CRA 2024; StreetsblogMASS, Oct. 10, 2024"
+  },
+  {
+   "year": "2025",
+   "text": "The Allston project loses most of its $335 million federal grant. In November, the redevelopment authority tells Cambridge’s Transit Advisory Committee that it plans to address safety at the crossings and consult with the state.",
+   "src": "StreetsblogMASS, July 10, 2025; TAC notes, Nov. 6, 2025"
+  },
+  {
+   "year": "2026",
+   "text": "The Worcester Regional Research Bureau reports that Grand Junction service is “not currently in the plans.”",
+   "src": "WRRB Report 26-03, p. 18"
+  }
+ ]
+}

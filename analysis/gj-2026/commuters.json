@@ -1,0 +1,64 @@
+{
+ "jobs_in_work_area_2023": 88268,
+ "work_blocks": 346,
+ "groups": {
+  "elsewhere": {
+   "jobs": 57503,
+   "share": 0.651
+  },
+  "North Station lines, outside Boston, Cambridge, Somerville": {
+   "jobs": 9306,
+   "share": 0.105
+  },
+  "Red Line, outside Cambridge": {
+   "jobs": 8661,
+   "share": 0.098
+  },
+  "Cambridge": {
+   "jobs": 8426,
+   "share": 0.095
+  },
+  "Worcester Line, Boston Landing and west": {
+   "jobs": 2008,
+   "share": 0.023
+  },
+  "Allston-Brighton": {
+   "jobs": 1809,
+   "share": 0.02
+  },
+  "no location": {
+   "jobs": 555,
+   "share": 0.006
+  }
+ },
+ "top_worcester_stations": {
+  "Newtonville": 402,
+  "West Newton": 313,
+  "West Natick": 205,
+  "Wellesley Square": 173,
+  "Framingham": 140,
+  "Boston Landing": 140,
+  "Auburndale": 129,
+  "Worcester": 128,
+  "Natick Center": 100,
+  "Wellesley Farms": 91
+ },
+ "top_north_stations": {
+  "West Medford": 906,
+  "Chelsea": 754,
+  "Malden Center": 725,
+  "Waverley": 667,
+  "Belmont": 582,
+  "Waltham": 531,
+  "Oak Grove": 352,
+  "Winchester Center": 329,
+  "Wyoming Hill": 299,
+  "Lynn Interim": 273
+ },
+ "sources": {
+  "od": "https://lehd.ces.census.gov/data/lodes/LODES8/ma/od/ (ma_od_main_JT00_2023.csv.gz, ma_od_aux_JT00_2023.csv.gz)",
+  "block_groups": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_ACS2023/MapServer/10",
+  "gtfs": "MBTA GTFS winter 2026-27 (feed version 2026-12-24)"
+ },
+ "notes": "Jobs, not people: one person with two jobs counts twice. Homes placed at block-group internal points; 'within a mile' is straight-line. Groups are exclusive, in the order listed. LODES assigns some employers' jobs to a single headquarters location."
+}

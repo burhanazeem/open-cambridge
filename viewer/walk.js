@@ -9,7 +9,7 @@ import { setWallFinish, trialTextures } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
 import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
-import { watchLiveWeather } from "./live-weather.js";
+import { watchLiveWeather, resolveLiveLook } from "./live-weather.js";
 import { streetscape } from "./intersection.js";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
@@ -42,6 +42,7 @@ import { streetViewURL, gridHeading } from "./streetlinks.mjs";
 import { walkTrains } from "./walk-trains.js";
 import { trainCard } from "./rail.js";
 import { walkBuses } from "./walk-buses.js";
+import { walkGrandJunction } from "./walk-gj.js";
 import { busCard } from "./bus.js";
 import { walkStorefronts } from "./walk-storefronts.js";
 import { fromCambridge, placeLinks, refreshPlaces, showPlaces } from "./storefronts.js";
@@ -136,6 +137,9 @@ let trains = null,
   trainsLoading = null,
   trainWait = 0,
   trainCount = 0;
+// Proposed Grand Junction rail (viewer/walk-gj.js): a what-could-be scene, loaded on first use.
+let gj = null,
+  gjLoading = null;
 // Live buses (viewer/walk-buses.js), loaded the same way.
 let buses = null,
   busesLoading = null,
@@ -275,6 +279,26 @@ async function showBuses(on) {
     busFailure = false;
     $("trainTip").hidden = true;
   }
+  dirty = true;
+}
+async function showGrandJunction(on) {
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("gj", "1");
+  else url.searchParams.delete("gj");
+  history.replaceState(null, "", url);
+  if (on) {
+    gjLoading ??= walkGrandJunction(city, water);
+    try {
+      gj = await gjLoading;
+    } catch (err) {
+      gjLoading = null;
+      throw err;
+    }
+    if (!$("gj").checked) return;
+    gj.update();
+    notice("Proposed: passenger rail on the Grand Junction, from the 2024 Grand Junction Transit Study. Not planned or funded.", 6000);
+  }
+  if (gj) gj.visible = on;
   dirty = true;
 }
 async function showTrains(on) {
@@ -417,6 +441,7 @@ async function loadBlock(force = false) {
   ids = pilot;
   city.add(g, h, t);
   if (trains?.visible && trains.xray) xrayGround(true, g);
+  if (embedGhost) ghostBuildings(true);
   anchor = [x, y];
   building = false;
   shadowAt(x, y);
@@ -738,6 +763,15 @@ function draw() {
       -pivot[1] + dy * hor,
     );
     cam.lookAt(pivot[0], 15, -pivot[1]);
+    // An eye camera on or beside the story's train replaces the orbit view.
+    if (embedFollow && embedEye && gj?.visible) {
+      const at = (q) => q && gj.heroPoint(q[0] === "len" ? -gj.heroLength + (q[3] || 0) : q[0], q[1], q[2]);
+      const from = at(embedEye.from), to = at(embedEye.to);
+      if (from && to) {
+        cam.position.set(...from);
+        cam.lookAt(...to);
+      }
+    }
   } else {
     const riding = bikeActive();
     const eyeY = riding ? BIKE_EYE_HEIGHT + bike.bob : WALK_EYE_HEIGHT;
@@ -749,13 +783,15 @@ function draw() {
     if (roll) cam.rotateZ(roll);
   }
   lighting.setFog(state.plain, state.roof);
+  // The story page frames wider rooftop views, so its embedded view uses thinner haze.
+  if (state.roof && document.body.classList.contains("embed")) city.fog.density *= 0.45;
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
   if (Math.hypot(cx - shadowCenter[0], cy - shadowCenter[1]) > 86) {
     shadowAt(cx, cy);
     shadowCenter = [cx, cy];
   }
-  const glow = wet || liveLook?.nightFactor > 0;
+  const glow = wet || (embedNight || liveLook)?.nightFactor > 0;
   if (evening && (!glow || evening.wet !== wet)) {
     evening.dispose();
     evening = null;
@@ -955,8 +991,211 @@ function animateWeather(dt) {
   weatherElapsed = dirty ? 0 : weatherElapsed % interval;
   return true;
 }
+// Embedded in another Open Cambridge page (?embed=1), such as the Grand Junction story: the menus are
+// hidden and the page steers the rooftop camera and the Grand Junction layer with window messages
+// from the same origin: {gj: "view", x, y, yaw, range, angle, ms}, {gj: "plan", id},
+// {gj: "clock", minute, rate, play}, {gj: "ride", on}. A status message goes back every half second.
+let embedTween = null, embedRide = false, embedFollow = null, embedChase = null, embedGhost = false, embedEye = null, embedNight = null, embedPass = null;
+// See-through buildings for the story page, so a train behind them stays in view. Each building mesh
+// swaps its material for a faint copy, cached per material, and swaps back when turned off.
+const ghostMats = new Map();
+function ghostBuildings(on) {
+  solids?.traverse((o) => {
+    if (!o.isMesh) return;
+    if (on) {
+      o.userData.solidMat ??= o.material;
+      const list = Array.isArray(o.userData.solidMat) ? o.userData.solidMat : [o.userData.solidMat];
+      const ghosts = list.map((m) => {
+        if (!ghostMats.has(m)) {
+          const g = m.clone();
+          Object.assign(g, { transparent: true, opacity: 0.16, depthWrite: false });
+          ghostMats.set(m, g);
+        }
+        return ghostMats.get(m);
+      });
+      o.material = Array.isArray(o.userData.solidMat) ? ghosts : ghosts[0];
+      o.castShadow = false;
+    } else if (o.userData.solidMat) {
+      o.material = o.userData.solidMat;
+      o.castShadow = true;
+    }
+  });
+  renderer.shadowMap.needsUpdate = true;
+  dirty = true;
+}
+function embedMode() {
+  document.body.classList.add("embed");
+  $("gj").checked = true;
+  const ready = showGrandJunction(true);
+  addEventListener("message", async (e) => {
+    if (e.origin !== location.origin || !e.data || typeof e.data.gj !== "string") return;
+    const m = e.data;
+    await ready;
+    if (m.gj === "view") {
+      if (!state.roof) changeView(true);
+      const to = { x: +m.x, y: +m.y, yaw: +m.yaw, range: +m.range, angle: +m.angle };
+      const from = { x: (focusB || [at().x, at().y])[0], y: (focusB || [at().x, at().y])[1], yaw: state.yaw, range: state.range, angle: state.angle };
+      // Load the city around the destination while the camera travels.
+      const keep = focusB;
+      focusB = [to.x, to.y];
+      loadBlock(true).catch(error);
+      focusB = keep || [from.x, from.y];
+      embedTween = { from, to, t0: performance.now(), ms: Math.max(1, +m.ms || 1600) };
+      embedRide = false;
+      embedFollow = embedChase = embedPass = null;
+      gj?.setHero(null);
+    } else if (m.gj === "plan") gj?.setProposal(m.id);
+    else if (m.gj === "clock") gj?.setClock({ minute: m.minute, rate: m.rate, play: m.play });
+    else if (m.gj === "ride") embedRide = !!m.on;
+    else if (m.gj === "xray") {
+      // {gj: "xray", on}: see-through buildings.
+      if (embedGhost !== !!m.on) {
+        embedGhost = !!m.on;
+        ghostBuildings(embedGhost);
+      }
+    } else if (m.gj === "passAt") {
+      if (embedPass) embedPass.k = Math.min(1, Math.max(0, +m.k || 0));
+    } else if (m.gj === "night") {
+      // {gj: "night", on}: a clear night, about two hours after sunset, with lit windows and street lamps.
+      const night = m.on ? resolveLiveLook({ elevation: -24, azimuth: 300 }, null) : null;
+      gj?.setNight(!!night);
+      if (!!night !== !!embedNight) {
+        embedNight = night;
+        applyLighting();
+      }
+    } else if (m.gj === "pass") {
+      // {gj: "pass", from, to, ms, kind, cars}: run one train past a fixed camera, over and over;
+      // {gj: "pass", off: true} stops.
+      // scrub: true holds the train still until {gj: "passAt", k} places it k of the way from `from` to `to`.
+      embedPass = m.off ? null : { from: +m.from, to: +m.to, ms: Math.max(1000, +m.ms || 12000), kind: m.kind || "freight", cars: m.cars, t0: performance.now(), scrub: !!m.scrub, k: Math.min(1, Math.max(0, +m.k || 0)) };
+      if (!embedPass) gj?.setHero(null);
+      // cam: {side, range, angle} keeps the camera beside the passing train instead of fixed.
+      // With cam.at, the camera is set once, as it would be beside a train at that distance, and stays put.
+      else if (m.cam) {
+        if (!state.roof) changeView(true);
+        embedFollow = { side: +m.cam.side || 0.9, range: +m.cam.range || 360, angle: +m.cam.angle || 0.5, shift: +m.cam.shift || 0, up: +m.cam.up || 0, cab: false, snap: true };
+        embedTween = null;
+        if (m.cam.at != null) {
+          gj?.setHero(+m.cam.at, embedPass.kind, embedPass.cars);
+          embedStep();
+          const keep = focusB;
+          focusB = keep;
+          loadBlock(true).catch(error);
+          embedFollow = null;
+        }
+      }
+    } else if (m.gj === "landmark") {
+      // {gj: "landmark", x, y, r, h, top, label}: ring and label a building; {gj: "landmark"} clears it.
+      gj?.setLandmark(m.label ? { x: +m.x, y: +m.y, r: +m.r || 180, h: +m.h || 120, top: +m.top || 260, label: String(m.label) } : null);
+    } else if (m.gj === "walkshed") {
+      // {gj: "walkshed", on}: the half-mile band around the tracks, seen from high enough to take it in.
+      gj?.setWalkshed(!!m.on);
+      cam.far = m.on ? 14000 : 1450;
+      cam.updateProjectionMatrix();
+      lighting.setFog(state.plain, state.roof);
+      if (state.roof) city.fog.density *= m.on ? 0 : 0.45;
+    }
+    else if (m.gj === "chase") {
+      // {gj: "chase", side, range, angle}: keep the camera beside whichever timetable train is
+      // nearest the middle of Cambridge; {gj: "chase", off: true} stops.
+      embedChase = m.off ? null : { side: +m.side || 1.1, range: +m.range || 300, angle: +m.angle || 0.34, shift: +m.shift || 0 };
+      if (embedChase) embedPass = null;
+      if (embedChase) {
+        if (!state.roof) changeView(true);
+        embedFollow = null;
+        gj?.setHero(null);
+        embedTween = null;
+      }
+    } else if (m.gj === "follow") {
+      // {gj: "follow", at, side, range, angle}: place the story's train and keep the camera on it;
+      // {gj: "follow", off: true} hands the train back to the timetable.
+      if (m.off) {
+        embedFollow = null;
+        embedEye = null;
+        gj?.setHero(null);
+      } else {
+        if (!state.roof) changeView(true);
+        embedPass = null;
+        gj?.setHero(+m.at, m.kind, m.cars, !!m.inside);
+        // cab: look down the track from just behind the front of the train.
+        embedFollow = { side: +m.side || 0, range: +m.range || 260, angle: +m.angle || 0.32, shift: +m.shift || 0, lead: +m.lead || 0, toward: Array.isArray(m.toward) ? m.toward.map(Number) : null, cab: !!m.cab, snap: !!m.snap };
+        // eye: {from: [off, lat, h], to: [off, lat, h]} puts the camera at a point on or beside the train
+        // (inside a car, at the track) looking at another, in feet relative to the train's front.
+        embedEye = m.eye || null;
+        embedTween = null;
+        embedRide = false;
+      }
+    }
+    dirty = true;
+  });
+  setInterval(() => {
+    if (gj && parent !== window) parent.postMessage({ gj: "status", ...gj.status() }, location.origin);
+  }, 500);
+}
+function embedStep() {
+  if ((embedFollow || embedChase) && !embedTween && gj?.visible) {
+    // Ease toward a view beside the train, so the train stays centered as it moves.
+    const cfg = embedFollow || embedChase, v = embedFollow ? gj.heroView() : gj.trainView();
+    if (v) {
+      const k = cfg.snap ? 1 : cfg.cab ? 0.35 : 0.12;
+      let point = cfg.cab && v.ahead ? v.ahead : v.mid;
+      // toward: [x, y, k] pulls the pivot part of the way to a landmark, so the train and it share the frame.
+      if (cfg.toward) point = [point[0] + (cfg.toward[0] - point[0]) * cfg.toward[2], point[1] + (cfg.toward[1] - point[1]) * cfg.toward[2]];
+      const yaw = v.heading + cfg.side, shift = cfg.shift || 0, lead = cfg.lead || 0, up = cfg.up || 0;
+      // shift (feet) moves the camera's pivot to screen-left, so the train sits right of center;
+      // lead (feet) moves it up the line ahead of the train, to bring a landmark into the frame.
+      const target = {
+        // up (feet) pulls the pivot back toward the camera, which raises the train in the frame.
+        x: point[0] - Math.cos(yaw) * shift + Math.sin(v.heading) * lead - Math.sin(yaw) * up,
+        y: point[1] + Math.sin(yaw) * shift + Math.cos(v.heading) * lead - Math.cos(yaw) * up,
+        yaw,
+      };
+      if (!focusB) focusB = [target.x, target.y];
+      focusB = [focusB[0] + (target.x - focusB[0]) * k, focusB[1] + (target.y - focusB[1]) * k];
+      let dyaw = target.yaw - state.yaw;
+      dyaw = ((dyaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+      state.yaw += dyaw * k;
+      state.range += (cfg.range - state.range) * k;
+      state.angle += (cfg.angle - state.angle) * k;
+      if (Math.hypot(focusB[0] - anchor[0], focusB[1] - anchor[1]) > 260 && !building) loadBlock(true).catch(error);
+      dirty = true;
+    }
+    return;
+  }
+  if (embedTween) {
+    const { from, to, t0, ms } = embedTween, k = Math.min(1, (performance.now() - t0) / ms);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    let dyaw = to.yaw - from.yaw;
+    dyaw = ((dyaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    focusB = [from.x + (to.x - from.x) * e, from.y + (to.y - from.y) * e];
+    state.yaw = from.yaw + dyaw * e;
+    state.range = from.range + (to.range - from.range) * e;
+    state.angle = from.angle + (to.angle - from.angle) * e;
+    if (k >= 1) {
+      embedTween = null;
+      loadBlock(true).catch(error);
+    }
+    dirty = true;
+  } else if (embedRide && gj?.visible) {
+    const lead = gj.lead();
+    if (lead) {
+      focusB = lead.ahead;
+      state.yaw = Math.atan2(lead.ahead[0] - lead.at[0], lead.ahead[1] - lead.at[1]);
+      state.range = 175;
+      state.angle = 0.1;
+      if (Math.hypot(focusB[0] - anchor[0], focusB[1] - anchor[1]) > 300 && !building) loadBlock(true).catch(error);
+      dirty = true;
+    }
+  }
+}
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
+  if (embedPass && gj?.visible) {
+    const p = embedPass, k = p.scrub ? p.k : ((performance.now() - p.t0) % (p.ms + 2500)) / p.ms;
+    gj.setHero(k <= 1 ? p.from + (p.to - p.from) * k : p.to, p.kind, p.cars, k > 1);
+    dirty = true;
+  }
+  if (embedTween || embedRide || embedFollow || embedChase) embedStep();
   if(placeBusy){requestAnimationFrame(frame);return}
   if(localView?.animate(dt))dirty=true;
   if (bikeActive()) {
@@ -1025,6 +1264,10 @@ function frame() {
       if (!$("detail").hidden) refreshPlaces($("parcel"), shopDate());
       dirty = true;
     }
+  }
+  if (gj?.visible && !localView) {
+    gj.update();
+    dirty = true;
   }
   if (buses?.visible && !localView) {
     const s = at(), n = buses.update(s.x, s.y);
@@ -1113,7 +1356,9 @@ function syncPrecipitation(kind) {
   }
 }
 function applyLighting() {
-  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
+  renderer.shadowMap.enabled = embedNight
+    ? lighting.set("live", false, innerWidth < 700, embedNight)
+    : lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
   if (trees) {
     lighting.tintTrees(trees);
     lighting.aim(...shadowCenter);
@@ -1931,6 +2176,14 @@ function controls() {
       notice("Live buses could not load.");
     });
   if ($("buses").checked) $("buses").onchange({ target: $("buses") });
+  $("gj").checked = new URLSearchParams(location.search).get("gj") === "1";
+  $("gj").onchange = (e) =>
+    showGrandJunction(e.target.checked).catch((err) => {
+      console.error(err);
+      e.target.checked = false;
+      notice("The Grand Junction proposal could not load.");
+    });
+  if ($("gj").checked) $("gj").onchange({ target: $("gj") });
   $("shops").checked = new URLSearchParams(location.search).get("shops") === "1";
   $("shops").onchange = (e) =>
     showShops(e.target.checked).catch((err) => {
@@ -2090,6 +2343,7 @@ async function start() {
   if(!localView)renderer.compile(city, cam);
   clock.start();
   frame();
+  if (new URLSearchParams(location.search).get("embed") === "1") embedMode();
   $("cover").hidden = true;
 }
 start().catch(error);

@@ -1,0 +1,1585 @@
+{
+ "title": "Job access by transit and walking, today versus with a Grand Junction rail line (estimate)",
+ "method": "Job access by transit and walking, today versus with a Grand Junction rail line.\n\nEstimates, from public data, how many jobs a person can reach within 30 and 45\nminutes of a weekday morning departure, from three origin areas:\n  * Cambridgeport (within 0.5 mile of the proposed Cambridgeport stop)\n  * East Cambridge (within 0.5 mile of the proposed Eastern Cambridge stop)\n  * Allston (within 0.5 mile of the planned West Station site)\nfor two networks:\n  * today: the MBTA GTFS feed (Winter 2027, version D), Tuesday 12 January 2027\n  * with the line: the same feed plus a synthetic Grand Junction route\n    West Station - Cambridgeport - Mass. Ave - Kendall Square -\n    Eastern Cambridge - North Station, every 15 minutes each way, using the\n    stop-to-stop times of the 2024 Grand Junction Transit Study (WSP for the\n    Cambridge Redevelopment Authority), Tables 43 and 44, p. 5-15.\n\nMeasure: cumulative opportunities (jobs in blocks reachable within the time\nbudget), averaged over departures every minute from 7:30 to 8:30 a.m.\nEach origin area is represented by population-weighted points built from the\n2020 census blocks with residents inside the 0.5 mile circle, and the area\nresult is the population-weighted mean over those points.\n\nRouter: connection scan (earliest arrival) written here, with\n  * walking at 3 mph along a path 1.3 times the straight-line distance\n  * access and egress walks up to 0.5 mile straight-line (0.65 mile walked,\n    about 13 minutes)\n  * transfers between different stops up to 0.25 mile straight-line, with a\n    1 minute minimum; staying at the same stop needs no extra time\n  * walking only (no transit) counts for destinations within 0.5 mile\n  * pickup_type/drop_off_type = 1 respected\nNo fares, no transfer penalty, no reliability padding; scheduled times only.\n\nData:\n  * MBTA GTFS: /private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip\n  * LEHD LODES 8.x WAC 2023, Massachusetts, all jobs (S000, JT00), 2020 blocks:\n    work-jobs/ma_wac_S000_JT00_2023.csv.gz\n  * 2020 census block internal points and population (TIGERweb), within about\n    12 miles of Kendall: work-access/blocks2020_12mi.json (fetch_blocks.py)\n\nUsage: python3 access.py [GTFS zip]   (writes access.json next to this file)\n",
+ "service": {
+  "gtfs_feed": "Winter 2027, 2026-12-24T17:22:21+00:00, version D",
+  "service_date": "2027-01-12 (Tuesday)",
+  "service_ids_active": 20,
+  "departures": "every minute 07:30 to 08:30 (61 departures), results averaged"
+ },
+ "grand_junction_scenario": {
+  "route": "West Station - Cambridgeport - Mass. Ave - Kendall Square - Eastern Cambridge - North Station",
+  "headway_min": 15,
+  "service_span": "terminal departures 05:00 to 10:00 each way, on :00, :15, :30, :45 from both ends (phase is an assumption)",
+  "northbound_min_from_west_station": {
+   "GJ-West": {
+    "arr": 0.0,
+    "dep": 0.0
+   },
+   "GJ-Cport": {
+    "arr": 4.5,
+    "dep": 5.0
+   },
+   "GJ-MassAve": {
+    "arr": 6.2,
+    "dep": 6.7
+   },
+   "GJ-Kendall": {
+    "arr": 8.0,
+    "dep": 8.5
+   },
+   "GJ-EastCam": {
+    "arr": 9.8,
+    "dep": 10.3
+   },
+   "GJ-North": {
+    "arr": 17.5,
+    "dep": 17.5
+   }
+  },
+  "southbound_min_from_north_station": {
+   "GJ-North": {
+    "arr": 0.0,
+    "dep": 0.0
+   },
+   "GJ-EastCam": {
+    "arr": 7.2,
+    "dep": 7.7
+   },
+   "GJ-Kendall": {
+    "arr": 9.0,
+    "dep": 9.5
+   },
+   "GJ-MassAve": {
+    "arr": 10.8,
+    "dep": 11.3
+   },
+   "GJ-Cport": {
+    "arr": 12.5,
+    "dep": 13.0
+   },
+   "GJ-West": {
+    "arr": 17.5,
+    "dep": 17.5
+   }
+  },
+  "source": "2024 Grand Junction Transit Study (WSP for the Cambridge Redevelopment Authority), Tables 43 and 44, p. 5-15: 17.5 min end to end, 30 s dwell, no pad",
+  "stops": {
+   "GJ-West": {
+    "name": "West Station (planned, approximate)",
+    "lat": 42.357,
+    "lon": -71.124
+   },
+   "GJ-Cport": {
+    "name": "Cambridgeport (proposed)",
+    "lat": 42.356514,
+    "lon": -71.103323
+   },
+   "GJ-MassAve": {
+    "name": "Mass. Ave (proposed)",
+    "lat": 42.360699,
+    "lon": -71.094864
+   },
+   "GJ-Kendall": {
+    "name": "Kendall Square (proposed)",
+    "lat": 42.365359,
+    "lon": -71.089645
+   },
+   "GJ-EastCam": {
+    "name": "Eastern Cambridge (proposed)",
+    "lat": 42.373073,
+    "lon": -71.087555
+   },
+   "GJ-North": {
+    "name": "North Station (Grand Junction platform)",
+    "lat": 42.365577,
+    "lon": -71.06129
+   }
+  }
+ },
+ "origins": [
+  {
+   "origin": "Cambridgeport",
+   "description": "Residents within 0.5 mile of the proposed Cambridgeport stop",
+   "center": {
+    "lat": 42.356514,
+    "lon": -71.103323
+   },
+   "residents_2020": 15823,
+   "residential_blocks": 82,
+   "origin_points": 23,
+   "today": {
+    "jobs_30min": 462848,
+    "jobs_45min": 879964
+   },
+   "with_grand_junction": {
+    "jobs_30min": 491310,
+    "jobs_45min": 892701
+   },
+   "gain": {
+    "jobs_30min_added": 28462,
+    "jobs_30min_pct_gain": 6.1,
+    "jobs_45min_added": 12737,
+    "jobs_45min_pct_gain": 1.4
+   },
+   "destinations": [
+    {
+     "destination": "Kendall Square (Kendall/MIT station)",
+     "today_median_min": 18.8,
+     "today_share_of_departures_within_30min": 0.97,
+     "with_gj_median_min": 17.8,
+     "with_gj_share_of_departures_within_30min": 0.99,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "10 Cambridge Center (the 2024 study's Kendall reference point, approximate)",
+     "today_median_min": 19.6,
+     "today_share_of_departures_within_30min": 0.95,
+     "with_gj_median_min": 17.6,
+     "with_gj_share_of_departures_within_30min": 0.99,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "MIT main entrance, 77 Massachusetts Ave",
+     "today_median_min": 16.5,
+     "today_share_of_departures_within_30min": 0.97,
+     "with_gj_median_min": 14.5,
+     "with_gj_share_of_departures_within_30min": 1.0,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "North Station / TD Garden",
+     "today_median_min": 31.5,
+     "today_share_of_departures_within_30min": 0.41,
+     "with_gj_median_min": 26.5,
+     "with_gj_share_of_departures_within_30min": 0.86,
+     "newly_within_30min": true
+    },
+    {
+     "destination": "Harvard Science and Engineering Complex, Allston (150 Western Ave)",
+     "today_median_min": 24.8,
+     "today_share_of_departures_within_30min": 0.74,
+     "with_gj_median_min": 24.1,
+     "with_gj_share_of_departures_within_30min": 0.84,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Harvard Enterprise Research Campus (Western Ave at N. Harvard St area)",
+     "today_median_min": 27.3,
+     "today_share_of_departures_within_30min": 0.69,
+     "with_gj_median_min": 25.6,
+     "with_gj_share_of_departures_within_30min": 0.82,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Allston Yards (60 Everett St area)",
+     "today_median_min": 30.6,
+     "today_share_of_departures_within_30min": 0.44,
+     "with_gj_median_min": 30.1,
+     "with_gj_share_of_departures_within_30min": 0.49,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Boston Landing (commuter rail station)",
+     "today_median_min": 29.4,
+     "today_share_of_departures_within_30min": 0.52,
+     "with_gj_median_min": 29.0,
+     "with_gj_share_of_departures_within_30min": 0.58,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "BU West Campus (Agganis Arena area, 925 Commonwealth Ave)",
+     "today_median_min": 21.1,
+     "today_share_of_departures_within_30min": 0.87,
+     "with_gj_median_min": 21.1,
+     "with_gj_share_of_departures_within_30min": 0.9,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Lechmere station (Green Line Extension)",
+     "today_median_min": 35.2,
+     "today_share_of_departures_within_30min": 0.11,
+     "with_gj_median_min": 32.2,
+     "with_gj_share_of_departures_within_30min": 0.29,
+     "newly_within_30min": false
+    }
+   ],
+   "newly_within_30min": [
+    "North Station / TD Garden"
+   ],
+   "by_point": {
+    "today": [
+     {
+      "lat": 42.34968,
+      "lon": -71.10582,
+      "pop": 267,
+      "jobs_30min": 452384,
+      "jobs_45min": 870267
+     },
+     {
+      "lat": 42.35046,
+      "lon": -71.10184,
+      "pop": 1104,
+      "jobs_30min": 479105,
+      "jobs_45min": 874766
+     },
+     {
+      "lat": 42.35012,
+      "lon": -71.09925,
+      "pop": 674,
+      "jobs_30min": 544138,
+      "jobs_45min": 897082
+     },
+     {
+      "lat": 42.35348,
+      "lon": -71.10991,
+      "pop": 7,
+      "jobs_30min": 309095,
+      "jobs_45min": 802043
+     },
+     {
+      "lat": 42.35619,
+      "lon": -71.11125,
+      "pop": 93,
+      "jobs_30min": 274298,
+      "jobs_45min": 794048
+     },
+     {
+      "lat": 42.35564,
+      "lon": -71.10852,
+      "pop": 410,
+      "jobs_30min": 298574,
+      "jobs_45min": 791562
+     },
+     {
+      "lat": 42.35536,
+      "lon": -71.10458,
+      "pop": 419,
+      "jobs_30min": 340232,
+      "jobs_45min": 822514
+     },
+     {
+      "lat": 42.35484,
+      "lon": -71.10139,
+      "pop": 1769,
+      "jobs_30min": 358877,
+      "jobs_45min": 829805
+     },
+     {
+      "lat": 42.356,
+      "lon": -71.09789,
+      "pop": 549,
+      "jobs_30min": 378260,
+      "jobs_45min": 848753
+     },
+     {
+      "lat": 42.35777,
+      "lon": -71.11185,
+      "pop": 623,
+      "jobs_30min": 261258,
+      "jobs_45min": 795994
+     },
+     {
+      "lat": 42.35782,
+      "lon": -71.10883,
+      "pop": 1115,
+      "jobs_30min": 316333,
+      "jobs_45min": 819511
+     },
+     {
+      "lat": 42.35739,
+      "lon": -71.10609,
+      "pop": 432,
+      "jobs_30min": 303350,
+      "jobs_45min": 828471
+     },
+     {
+      "lat": 42.3579,
+      "lon": -71.1018,
+      "pop": 1168,
+      "jobs_30min": 383773,
+      "jobs_45min": 859575
+     },
+     {
+      "lat": 42.35744,
+      "lon": -71.09799,
+      "pop": 13,
+      "jobs_30min": 435770,
+      "jobs_45min": 873665
+     },
+     {
+      "lat": 42.35718,
+      "lon": -71.0946,
+      "pop": 1164,
+      "jobs_30min": 448068,
+      "jobs_45min": 877399
+     },
+     {
+      "lat": 42.36034,
+      "lon": -71.11098,
+      "pop": 250,
+      "jobs_30min": 357256,
+      "jobs_45min": 847257
+     },
+     {
+      "lat": 42.36069,
+      "lon": -71.1088,
+      "pop": 1258,
+      "jobs_30min": 534490,
+      "jobs_45min": 907278
+     },
+     {
+      "lat": 42.36081,
+      "lon": -71.1057,
+      "pop": 1081,
+      "jobs_30min": 597895,
+      "jobs_45min": 933688
+     },
+     {
+      "lat": 42.36013,
+      "lon": -71.10188,
+      "pop": 1252,
+      "jobs_30min": 572747,
+      "jobs_45min": 923071
+     },
+     {
+      "lat": 42.3607,
+      "lon": -71.09878,
+      "pop": 355,
+      "jobs_30min": 586204,
+      "jobs_45min": 927760
+     },
+     {
+      "lat": 42.36249,
+      "lon": -71.10867,
+      "pop": 180,
+      "jobs_30min": 594226,
+      "jobs_45min": 941587
+     },
+     {
+      "lat": 42.36274,
+      "lon": -71.10491,
+      "pop": 684,
+      "jobs_30min": 684977,
+      "jobs_45min": 986254
+     },
+     {
+      "lat": 42.3628,
+      "lon": -71.10198,
+      "pop": 956,
+      "jobs_30min": 670844,
+      "jobs_45min": 985994
+     }
+    ],
+    "with_grand_junction": [
+     {
+      "lat": 42.34968,
+      "lon": -71.10582,
+      "pop": 267,
+      "jobs_30min": 468963,
+      "jobs_45min": 873250
+     },
+     {
+      "lat": 42.35046,
+      "lon": -71.10184,
+      "pop": 1104,
+      "jobs_30min": 498001,
+      "jobs_45min": 878186
+     },
+     {
+      "lat": 42.35012,
+      "lon": -71.09925,
+      "pop": 674,
+      "jobs_30min": 558973,
+      "jobs_45min": 899040
+     },
+     {
+      "lat": 42.35348,
+      "lon": -71.10991,
+      "pop": 7,
+      "jobs_30min": 336960,
+      "jobs_45min": 816958
+     },
+     {
+      "lat": 42.35619,
+      "lon": -71.11125,
+      "pop": 93,
+      "jobs_30min": 299370,
+      "jobs_45min": 811734
+     },
+     {
+      "lat": 42.35564,
+      "lon": -71.10852,
+      "pop": 410,
+      "jobs_30min": 338848,
+      "jobs_45min": 819165
+     },
+     {
+      "lat": 42.35536,
+      "lon": -71.10458,
+      "pop": 419,
+      "jobs_30min": 422179,
+      "jobs_45min": 865339
+     },
+     {
+      "lat": 42.35484,
+      "lon": -71.10139,
+      "pop": 1769,
+      "jobs_30min": 422215,
+      "jobs_45min": 861056
+     },
+     {
+      "lat": 42.356,
+      "lon": -71.09789,
+      "pop": 549,
+      "jobs_30min": 401100,
+      "jobs_45min": 862144
+     },
+     {
+      "lat": 42.35777,
+      "lon": -71.11185,
+      "pop": 623,
+      "jobs_30min": 278462,
+      "jobs_45min": 809264
+     },
+     {
+      "lat": 42.35782,
+      "lon": -71.10883,
+      "pop": 1115,
+      "jobs_30min": 347405,
+      "jobs_45min": 842654
+     },
+     {
+      "lat": 42.35739,
+      "lon": -71.10609,
+      "pop": 432,
+      "jobs_30min": 385701,
+      "jobs_45min": 868009
+     },
+     {
+      "lat": 42.3579,
+      "lon": -71.1018,
+      "pop": 1168,
+      "jobs_30min": 434896,
+      "jobs_45min": 881626
+     },
+     {
+      "lat": 42.35744,
+      "lon": -71.09799,
+      "pop": 13,
+      "jobs_30min": 471562,
+      "jobs_45min": 886604
+     },
+     {
+      "lat": 42.35718,
+      "lon": -71.0946,
+      "pop": 1164,
+      "jobs_30min": 487117,
+      "jobs_45min": 891460
+     },
+     {
+      "lat": 42.36034,
+      "lon": -71.11098,
+      "pop": 250,
+      "jobs_30min": 366004,
+      "jobs_45min": 849939
+     },
+     {
+      "lat": 42.36069,
+      "lon": -71.1088,
+      "pop": 1258,
+      "jobs_30min": 541003,
+      "jobs_45min": 907843
+     },
+     {
+      "lat": 42.36081,
+      "lon": -71.1057,
+      "pop": 1081,
+      "jobs_30min": 605384,
+      "jobs_45min": 934409
+     },
+     {
+      "lat": 42.36013,
+      "lon": -71.10188,
+      "pop": 1252,
+      "jobs_30min": 585975,
+      "jobs_45min": 925468
+     },
+     {
+      "lat": 42.3607,
+      "lon": -71.09878,
+      "pop": 355,
+      "jobs_30min": 606721,
+      "jobs_45min": 936248
+     },
+     {
+      "lat": 42.36249,
+      "lon": -71.10867,
+      "pop": 180,
+      "jobs_30min": 598795,
+      "jobs_45min": 941616
+     },
+     {
+      "lat": 42.36274,
+      "lon": -71.10491,
+      "pop": 684,
+      "jobs_30min": 686994,
+      "jobs_45min": 986267
+     },
+     {
+      "lat": 42.3628,
+      "lon": -71.10198,
+      "pop": 956,
+      "jobs_30min": 677142,
+      "jobs_45min": 986376
+     }
+    ]
+   }
+  },
+  {
+   "origin": "East Cambridge",
+   "description": "Residents within 0.5 mile of the proposed Eastern Cambridge stop",
+   "center": {
+    "lat": 42.373073,
+    "lon": -71.087555
+   },
+   "residents_2020": 13959,
+   "residential_blocks": 118,
+   "origin_points": 25,
+   "today": {
+    "jobs_30min": 314227,
+    "jobs_45min": 789149
+   },
+   "with_grand_junction": {
+    "jobs_30min": 369437,
+    "jobs_45min": 830551
+   },
+   "gain": {
+    "jobs_30min_added": 55210,
+    "jobs_30min_pct_gain": 17.6,
+    "jobs_45min_added": 41402,
+    "jobs_45min_pct_gain": 5.2
+   },
+   "destinations": [
+    {
+     "destination": "Kendall Square (Kendall/MIT station)",
+     "today_median_min": 20.8,
+     "today_share_of_departures_within_30min": 0.91,
+     "with_gj_median_min": 18.8,
+     "with_gj_share_of_departures_within_30min": 1.0,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "10 Cambridge Center (the 2024 study's Kendall reference point, approximate)",
+     "today_median_min": 20.5,
+     "today_share_of_departures_within_30min": 0.9,
+     "with_gj_median_min": 16.3,
+     "with_gj_share_of_departures_within_30min": 1.0,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "MIT main entrance, 77 Massachusetts Ave",
+     "today_median_min": 25.5,
+     "today_share_of_departures_within_30min": 0.75,
+     "with_gj_median_min": 20.5,
+     "with_gj_share_of_departures_within_30min": 0.98,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "North Station / TD Garden",
+     "today_median_min": 23.5,
+     "today_share_of_departures_within_30min": 0.88,
+     "with_gj_median_min": 19.5,
+     "with_gj_share_of_departures_within_30min": 0.98,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Harvard Science and Engineering Complex, Allston (150 Western Ave)",
+     "today_median_min": 34.8,
+     "today_share_of_departures_within_30min": 0.28,
+     "with_gj_median_min": 31.9,
+     "with_gj_share_of_departures_within_30min": 0.38,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Harvard Enterprise Research Campus (Western Ave at N. Harvard St area)",
+     "today_median_min": 37.0,
+     "today_share_of_departures_within_30min": 0.18,
+     "with_gj_median_min": 32.6,
+     "with_gj_share_of_departures_within_30min": 0.32,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Allston Yards (60 Everett St area)",
+     "today_median_min": 44.8,
+     "today_share_of_departures_within_30min": 0.03,
+     "with_gj_median_min": 41.8,
+     "with_gj_share_of_departures_within_30min": 0.04,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Boston Landing (commuter rail station)",
+     "today_median_min": 44.0,
+     "today_share_of_departures_within_30min": 0.06,
+     "with_gj_median_min": 41.2,
+     "with_gj_share_of_departures_within_30min": 0.08,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "BU West Campus (Agganis Arena area, 925 Commonwealth Ave)",
+     "today_median_min": 42.0,
+     "today_share_of_departures_within_30min": 0.0,
+     "with_gj_median_min": 35.3,
+     "with_gj_share_of_departures_within_30min": 0.13,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Lechmere station (Green Line Extension)",
+     "today_median_min": 13.4,
+     "today_share_of_departures_within_30min": 0.99,
+     "with_gj_median_min": 13.4,
+     "with_gj_share_of_departures_within_30min": 0.99,
+     "newly_within_30min": false
+    }
+   ],
+   "newly_within_30min": [],
+   "by_point": {
+    "today": [
+     {
+      "lat": 42.3673,
+      "lon": -71.09282,
+      "pop": 118,
+      "jobs_30min": 404821,
+      "jobs_45min": 877352
+     },
+     {
+      "lat": 42.36613,
+      "lon": -71.08902,
+      "pop": 21,
+      "jobs_30min": 551271,
+      "jobs_45min": 940079
+     },
+     {
+      "lat": 42.36667,
+      "lon": -71.08705,
+      "pop": 59,
+      "jobs_30min": 569181,
+      "jobs_45min": 951254
+     },
+     {
+      "lat": 42.36717,
+      "lon": -71.08287,
+      "pop": 206,
+      "jobs_30min": 535905,
+      "jobs_45min": 925200
+     },
+     {
+      "lat": 42.36895,
+      "lon": -71.0931,
+      "pop": 1364,
+      "jobs_30min": 301303,
+      "jobs_45min": 809805
+     },
+     {
+      "lat": 42.36934,
+      "lon": -71.08995,
+      "pop": 740,
+      "jobs_30min": 238714,
+      "jobs_45min": 763187
+     },
+     {
+      "lat": 42.36927,
+      "lon": -71.08506,
+      "pop": 854,
+      "jobs_30min": 455453,
+      "jobs_45min": 871278
+     },
+     {
+      "lat": 42.36915,
+      "lon": -71.08208,
+      "pop": 1159,
+      "jobs_30min": 398101,
+      "jobs_45min": 840044
+     },
+     {
+      "lat": 42.3688,
+      "lon": -71.07994,
+      "pop": 61,
+      "jobs_30min": 380430,
+      "jobs_45min": 806979
+     },
+     {
+      "lat": 42.37154,
+      "lon": -71.09593,
+      "pop": 1008,
+      "jobs_30min": 317445,
+      "jobs_45min": 820702
+     },
+     {
+      "lat": 42.37177,
+      "lon": -71.09345,
+      "pop": 677,
+      "jobs_30min": 308652,
+      "jobs_45min": 813136
+     },
+     {
+      "lat": 42.37165,
+      "lon": -71.08908,
+      "pop": 946,
+      "jobs_30min": 206898,
+      "jobs_45min": 720169
+     },
+     {
+      "lat": 42.37167,
+      "lon": -71.0857,
+      "pop": 1609,
+      "jobs_30min": 211366,
+      "jobs_45min": 691577
+     },
+     {
+      "lat": 42.37204,
+      "lon": -71.08204,
+      "pop": 1003,
+      "jobs_30min": 326431,
+      "jobs_45min": 776620
+     },
+     {
+      "lat": 42.37171,
+      "lon": -71.07905,
+      "pop": 76,
+      "jobs_30min": 440267,
+      "jobs_45min": 856045
+     },
+     {
+      "lat": 42.3744,
+      "lon": -71.09621,
+      "pop": 1029,
+      "jobs_30min": 326337,
+      "jobs_45min": 813423
+     },
+     {
+      "lat": 42.37357,
+      "lon": -71.09235,
+      "pop": 586,
+      "jobs_30min": 282201,
+      "jobs_45min": 777212
+     },
+     {
+      "lat": 42.37368,
+      "lon": -71.08961,
+      "pop": 544,
+      "jobs_30min": 230016,
+      "jobs_45min": 717790
+     },
+     {
+      "lat": 42.37387,
+      "lon": -71.08603,
+      "pop": 37,
+      "jobs_30min": 208901,
+      "jobs_45min": 671722
+     },
+     {
+      "lat": 42.3731,
+      "lon": -71.07962,
+      "pop": 624,
+      "jobs_30min": 377408,
+      "jobs_45min": 816063
+     },
+     {
+      "lat": 42.37719,
+      "lon": -71.09242,
+      "pop": 339,
+      "jobs_30min": 363994,
+      "jobs_45min": 806757
+     },
+     {
+      "lat": 42.37651,
+      "lon": -71.0892,
+      "pop": 237,
+      "jobs_30min": 293124,
+      "jobs_45min": 750994
+     },
+     {
+      "lat": 42.3774,
+      "lon": -71.08544,
+      "pop": 168,
+      "jobs_30min": 294282,
+      "jobs_45min": 751766
+     },
+     {
+      "lat": 42.37884,
+      "lon": -71.09174,
+      "pop": 183,
+      "jobs_30min": 366668,
+      "jobs_45min": 802770
+     },
+     {
+      "lat": 42.37875,
+      "lon": -71.09035,
+      "pop": 311,
+      "jobs_30min": 376918,
+      "jobs_45min": 810334
+     }
+    ],
+    "with_grand_junction": [
+     {
+      "lat": 42.3673,
+      "lon": -71.09282,
+      "pop": 118,
+      "jobs_30min": 444000,
+      "jobs_45min": 895574
+     },
+     {
+      "lat": 42.36613,
+      "lon": -71.08902,
+      "pop": 21,
+      "jobs_30min": 584227,
+      "jobs_45min": 953597
+     },
+     {
+      "lat": 42.36667,
+      "lon": -71.08705,
+      "pop": 59,
+      "jobs_30min": 587646,
+      "jobs_45min": 958452
+     },
+     {
+      "lat": 42.36717,
+      "lon": -71.08287,
+      "pop": 206,
+      "jobs_30min": 541740,
+      "jobs_45min": 927096
+     },
+     {
+      "lat": 42.36895,
+      "lon": -71.0931,
+      "pop": 1364,
+      "jobs_30min": 334003,
+      "jobs_45min": 833570
+     },
+     {
+      "lat": 42.36934,
+      "lon": -71.08995,
+      "pop": 740,
+      "jobs_30min": 299748,
+      "jobs_45min": 812018
+     },
+     {
+      "lat": 42.36927,
+      "lon": -71.08506,
+      "pop": 854,
+      "jobs_30min": 470086,
+      "jobs_45min": 882246
+     },
+     {
+      "lat": 42.36915,
+      "lon": -71.08208,
+      "pop": 1159,
+      "jobs_30min": 406376,
+      "jobs_45min": 846476
+     },
+     {
+      "lat": 42.3688,
+      "lon": -71.07994,
+      "pop": 61,
+      "jobs_30min": 410530,
+      "jobs_45min": 834127
+     },
+     {
+      "lat": 42.37154,
+      "lon": -71.09593,
+      "pop": 1008,
+      "jobs_30min": 323871,
+      "jobs_45min": 824861
+     },
+     {
+      "lat": 42.37177,
+      "lon": -71.09345,
+      "pop": 677,
+      "jobs_30min": 329695,
+      "jobs_45min": 827678
+     },
+     {
+      "lat": 42.37165,
+      "lon": -71.08908,
+      "pop": 946,
+      "jobs_30min": 364684,
+      "jobs_45min": 829720
+     },
+     {
+      "lat": 42.37167,
+      "lon": -71.0857,
+      "pop": 1609,
+      "jobs_30min": 351605,
+      "jobs_45min": 802829
+     },
+     {
+      "lat": 42.37204,
+      "lon": -71.08204,
+      "pop": 1003,
+      "jobs_30min": 384163,
+      "jobs_45min": 814832
+     },
+     {
+      "lat": 42.37171,
+      "lon": -71.07905,
+      "pop": 76,
+      "jobs_30min": 477007,
+      "jobs_45min": 879573
+     },
+     {
+      "lat": 42.3744,
+      "lon": -71.09621,
+      "pop": 1029,
+      "jobs_30min": 330746,
+      "jobs_45min": 821911
+     },
+     {
+      "lat": 42.37357,
+      "lon": -71.09235,
+      "pop": 586,
+      "jobs_30min": 332415,
+      "jobs_45min": 820623
+     },
+     {
+      "lat": 42.37368,
+      "lon": -71.08961,
+      "pop": 544,
+      "jobs_30min": 376688,
+      "jobs_45min": 822887
+     },
+     {
+      "lat": 42.37387,
+      "lon": -71.08603,
+      "pop": 37,
+      "jobs_30min": 382981,
+      "jobs_45min": 818080
+     },
+     {
+      "lat": 42.3731,
+      "lon": -71.07962,
+      "pop": 624,
+      "jobs_30min": 419771,
+      "jobs_45min": 843348
+     },
+     {
+      "lat": 42.37719,
+      "lon": -71.09242,
+      "pop": 339,
+      "jobs_30min": 386956,
+      "jobs_45min": 828020
+     },
+     {
+      "lat": 42.37651,
+      "lon": -71.0892,
+      "pop": 237,
+      "jobs_30min": 364648,
+      "jobs_45min": 805865
+     },
+     {
+      "lat": 42.3774,
+      "lon": -71.08544,
+      "pop": 168,
+      "jobs_30min": 354895,
+      "jobs_45min": 794745
+     },
+     {
+      "lat": 42.37884,
+      "lon": -71.09174,
+      "pop": 183,
+      "jobs_30min": 386784,
+      "jobs_45min": 821795
+     },
+     {
+      "lat": 42.37875,
+      "lon": -71.09035,
+      "pop": 311,
+      "jobs_30min": 402088,
+      "jobs_45min": 830150
+     }
+    ]
+   }
+  },
+  {
+   "origin": "Allston",
+   "description": "Residents within 0.5 mile of the planned West Station site (approximate location)",
+   "center": {
+    "lat": 42.357,
+    "lon": -71.124
+   },
+   "residents_2020": 12469,
+   "residential_blocks": 62,
+   "origin_points": 20,
+   "today": {
+    "jobs_30min": 166782,
+    "jobs_45min": 714444
+   },
+   "with_grand_junction": {
+    "jobs_30min": 196354,
+    "jobs_45min": 742926
+   },
+   "gain": {
+    "jobs_30min_added": 29572,
+    "jobs_30min_pct_gain": 17.7,
+    "jobs_45min_added": 28482,
+    "jobs_45min_pct_gain": 4.0
+   },
+   "destinations": [
+    {
+     "destination": "Kendall Square (Kendall/MIT station)",
+     "today_median_min": 31.8,
+     "today_share_of_departures_within_30min": 0.42,
+     "with_gj_median_min": 28.9,
+     "with_gj_share_of_departures_within_30min": 0.63,
+     "newly_within_30min": true
+    },
+    {
+     "destination": "10 Cambridge Center (the 2024 study's Kendall reference point, approximate)",
+     "today_median_min": 33.2,
+     "today_share_of_departures_within_30min": 0.26,
+     "with_gj_median_min": 27.6,
+     "with_gj_share_of_departures_within_30min": 0.67,
+     "newly_within_30min": true
+    },
+    {
+     "destination": "MIT main entrance, 77 Massachusetts Ave",
+     "today_median_min": 33.0,
+     "today_share_of_departures_within_30min": 0.24,
+     "with_gj_median_min": 25.4,
+     "with_gj_share_of_departures_within_30min": 0.82,
+     "newly_within_30min": true
+    },
+    {
+     "destination": "North Station / TD Garden",
+     "today_median_min": 40.5,
+     "today_share_of_departures_within_30min": 0.0,
+     "with_gj_median_min": 34.5,
+     "with_gj_share_of_departures_within_30min": 0.2,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Harvard Science and Engineering Complex, Allston (150 Western Ave)",
+     "today_median_min": 21.7,
+     "today_share_of_departures_within_30min": 0.95,
+     "with_gj_median_min": 21.7,
+     "with_gj_share_of_departures_within_30min": 0.95,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Harvard Enterprise Research Campus (Western Ave at N. Harvard St area)",
+     "today_median_min": 17.8,
+     "today_share_of_departures_within_30min": 0.99,
+     "with_gj_median_min": 17.8,
+     "with_gj_share_of_departures_within_30min": 0.99,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Allston Yards (60 Everett St area)",
+     "today_median_min": 17.2,
+     "today_share_of_departures_within_30min": 1.0,
+     "with_gj_median_min": 17.2,
+     "with_gj_share_of_departures_within_30min": 1.0,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Boston Landing (commuter rail station)",
+     "today_median_min": 17.4,
+     "today_share_of_departures_within_30min": 1.0,
+     "with_gj_median_min": 17.4,
+     "with_gj_share_of_departures_within_30min": 1.0,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "BU West Campus (Agganis Arena area, 925 Commonwealth Ave)",
+     "today_median_min": 10.0,
+     "today_share_of_departures_within_30min": 0.99,
+     "with_gj_median_min": 10.0,
+     "with_gj_share_of_departures_within_30min": 0.99,
+     "newly_within_30min": false
+    },
+    {
+     "destination": "Lechmere station (Green Line Extension)",
+     "today_median_min": 45.2,
+     "today_share_of_departures_within_30min": 0.0,
+     "with_gj_median_min": 42.2,
+     "with_gj_share_of_departures_within_30min": 0.01,
+     "newly_within_30min": false
+    }
+   ],
+   "newly_within_30min": [
+    "Kendall Square (Kendall/MIT station)",
+    "10 Cambridge Center (the 2024 study's Kendall reference point, approximate)",
+    "MIT main entrance, 77 Massachusetts Ave"
+   ],
+   "by_point": {
+    "today": [
+     {
+      "lat": 42.35047,
+      "lon": -71.12592,
+      "pop": 952,
+      "jobs_30min": 139496,
+      "jobs_45min": 673088
+     },
+     {
+      "lat": 42.35069,
+      "lon": -71.12239,
+      "pop": 274,
+      "jobs_30min": 173984,
+      "jobs_45min": 694239
+     },
+     {
+      "lat": 42.35103,
+      "lon": -71.11935,
+      "pop": 48,
+      "jobs_30min": 249800,
+      "jobs_45min": 763431
+     },
+     {
+      "lat": 42.35283,
+      "lon": -71.12958,
+      "pop": 1840,
+      "jobs_30min": 127323,
+      "jobs_45min": 677497
+     },
+     {
+      "lat": 42.35275,
+      "lon": -71.12607,
+      "pop": 2010,
+      "jobs_30min": 190815,
+      "jobs_45min": 737894
+     },
+     {
+      "lat": 42.35239,
+      "lon": -71.12203,
+      "pop": 1041,
+      "jobs_30min": 212488,
+      "jobs_45min": 743585
+     },
+     {
+      "lat": 42.35308,
+      "lon": -71.11821,
+      "pop": 2282,
+      "jobs_30min": 204781,
+      "jobs_45min": 733807
+     },
+     {
+      "lat": 42.35536,
+      "lon": -71.13264,
+      "pop": 239,
+      "jobs_30min": 172619,
+      "jobs_45min": 758343
+     },
+     {
+      "lat": 42.35501,
+      "lon": -71.12953,
+      "pop": 692,
+      "jobs_30min": 130129,
+      "jobs_45min": 692720
+     },
+     {
+      "lat": 42.35482,
+      "lon": -71.12606,
+      "pop": 203,
+      "jobs_30min": 152264,
+      "jobs_45min": 721775
+     },
+     {
+      "lat": 42.35835,
+      "lon": -71.13234,
+      "pop": 563,
+      "jobs_30min": 119250,
+      "jobs_45min": 692038
+     },
+     {
+      "lat": 42.35851,
+      "lon": -71.12938,
+      "pop": 976,
+      "jobs_30min": 139036,
+      "jobs_45min": 697692
+     },
+     {
+      "lat": 42.3586,
+      "lon": -71.1265,
+      "pop": 492,
+      "jobs_30min": 185873,
+      "jobs_45min": 760998
+     },
+     {
+      "lat": 42.35901,
+      "lon": -71.12296,
+      "pop": 56,
+      "jobs_30min": 190200,
+      "jobs_45min": 746956
+     },
+     {
+      "lat": 42.36067,
+      "lon": -71.13148,
+      "pop": 102,
+      "jobs_30min": 123261,
+      "jobs_45min": 707411
+     },
+     {
+      "lat": 42.36072,
+      "lon": -71.13016,
+      "pop": 394,
+      "jobs_30min": 131438,
+      "jobs_45min": 706242
+     },
+     {
+      "lat": 42.36127,
+      "lon": -71.12594,
+      "pop": 228,
+      "jobs_30min": 146843,
+      "jobs_45min": 703881
+     },
+     {
+      "lat": 42.36174,
+      "lon": -71.12213,
+      "pop": 53,
+      "jobs_30min": 202534,
+      "jobs_45min": 742890
+     },
+     {
+      "lat": 42.36247,
+      "lon": -71.11883,
+      "pop": 15,
+      "jobs_30min": 239174,
+      "jobs_45min": 768850
+     },
+     {
+      "lat": 42.36289,
+      "lon": -71.12933,
+      "pop": 9,
+      "jobs_30min": 167119,
+      "jobs_45min": 737511
+     }
+    ],
+    "with_grand_junction": [
+     {
+      "lat": 42.35047,
+      "lon": -71.12592,
+      "pop": 952,
+      "jobs_30min": 163600,
+      "jobs_45min": 704618
+     },
+     {
+      "lat": 42.35069,
+      "lon": -71.12239,
+      "pop": 274,
+      "jobs_30min": 195829,
+      "jobs_45min": 721404
+     },
+     {
+      "lat": 42.35103,
+      "lon": -71.11935,
+      "pop": 48,
+      "jobs_30min": 264856,
+      "jobs_45min": 775574
+     },
+     {
+      "lat": 42.35283,
+      "lon": -71.12958,
+      "pop": 1840,
+      "jobs_30min": 154418,
+      "jobs_45min": 710883
+     },
+     {
+      "lat": 42.35275,
+      "lon": -71.12607,
+      "pop": 2010,
+      "jobs_30min": 226081,
+      "jobs_45min": 759600
+     },
+     {
+      "lat": 42.35239,
+      "lon": -71.12203,
+      "pop": 1041,
+      "jobs_30min": 245820,
+      "jobs_45min": 763099
+     },
+     {
+      "lat": 42.35308,
+      "lon": -71.11821,
+      "pop": 2282,
+      "jobs_30min": 225070,
+      "jobs_45min": 748494
+     },
+     {
+      "lat": 42.35536,
+      "lon": -71.13264,
+      "pop": 239,
+      "jobs_30min": 190742,
+      "jobs_45min": 772788
+     },
+     {
+      "lat": 42.35501,
+      "lon": -71.12953,
+      "pop": 692,
+      "jobs_30min": 166136,
+      "jobs_45min": 734788
+     },
+     {
+      "lat": 42.35482,
+      "lon": -71.12606,
+      "pop": 203,
+      "jobs_30min": 209905,
+      "jobs_45min": 775713
+     },
+     {
+      "lat": 42.35835,
+      "lon": -71.13234,
+      "pop": 563,
+      "jobs_30min": 142450,
+      "jobs_45min": 716388
+     },
+     {
+      "lat": 42.35851,
+      "lon": -71.12938,
+      "pop": 976,
+      "jobs_30min": 177507,
+      "jobs_45min": 752799
+     },
+     {
+      "lat": 42.3586,
+      "lon": -71.1265,
+      "pop": 492,
+      "jobs_30min": 234769,
+      "jobs_45min": 807434
+     },
+     {
+      "lat": 42.35901,
+      "lon": -71.12296,
+      "pop": 56,
+      "jobs_30min": 242634,
+      "jobs_45min": 807029
+     },
+     {
+      "lat": 42.36067,
+      "lon": -71.13148,
+      "pop": 102,
+      "jobs_30min": 143683,
+      "jobs_45min": 721517
+     },
+     {
+      "lat": 42.36072,
+      "lon": -71.13016,
+      "pop": 394,
+      "jobs_30min": 155255,
+      "jobs_45min": 730447
+     },
+     {
+      "lat": 42.36127,
+      "lon": -71.12594,
+      "pop": 228,
+      "jobs_30min": 173889,
+      "jobs_45min": 742381
+     },
+     {
+      "lat": 42.36174,
+      "lon": -71.12213,
+      "pop": 53,
+      "jobs_30min": 219162,
+      "jobs_45min": 762386
+     },
+     {
+      "lat": 42.36247,
+      "lon": -71.11883,
+      "pop": 15,
+      "jobs_30min": 248393,
+      "jobs_45min": 777851
+     },
+     {
+      "lat": 42.36289,
+      "lon": -71.12933,
+      "pop": 9,
+      "jobs_30min": 182008,
+      "jobs_45min": 746061
+     }
+    ]
+   }
+  }
+ ],
+ "trip_times": [
+  {
+   "from": "North Station",
+   "to": "Kendall Square (Kendall/MIT station)",
+   "straight_line_miles": 1.29,
+   "walk_only_min": 33.4,
+   "today_median_min": 17.8,
+   "today_mean_min": 17.5,
+   "today_range_min": [
+    14.8,
+    19.8
+   ],
+   "with_gj_median_min": 16.9,
+   "with_gj_mean_min": 17.2,
+   "with_gj_range_min": [
+    14.8,
+    19.8
+   ],
+   "median_min_saved": 0.9
+  },
+  {
+   "from": "North Station",
+   "to": "10 Cambridge Center (study reference point, approximate)",
+   "straight_line_miles": 1.37,
+   "walk_only_min": 35.6,
+   "today_median_min": 20.6,
+   "today_mean_min": 20.3,
+   "today_range_min": [
+    17.6,
+    22.6
+   ],
+   "with_gj_median_min": 18.6,
+   "with_gj_mean_min": 18.2,
+   "with_gj_range_min": [
+    13.3,
+    22.6
+   ],
+   "median_min_saved": 2.0
+  },
+  {
+   "from": "North Station",
+   "to": "MIT main entrance, 77 Massachusetts Ave",
+   "straight_line_miles": 1.7,
+   "walk_only_min": 44.2,
+   "today_median_min": 28.0,
+   "today_mean_min": 27.9,
+   "today_range_min": [
+    24.9,
+    31.0
+   ],
+   "with_gj_median_min": 21.0,
+   "with_gj_mean_min": 20.8,
+   "with_gj_range_min": [
+    14.0,
+    27.4
+   ],
+   "median_min_saved": 7.0
+  },
+  {
+   "from": "Lechmere station",
+   "to": "Kendall Square (Kendall/MIT station)",
+   "straight_line_miles": 0.79,
+   "walk_only_min": 20.6,
+   "today_median_min": 24.8,
+   "today_mean_min": 24.6,
+   "today_range_min": [
+    20.8,
+    29.8
+   ],
+   "with_gj_median_min": 23.8,
+   "with_gj_mean_min": 23.7,
+   "with_gj_range_min": [
+    17.9,
+    27.9
+   ],
+   "median_min_saved": 1.0
+  },
+  {
+   "from": "Lechmere station",
+   "to": "Cambridgeport stop area",
+   "straight_line_miles": 1.71,
+   "walk_only_min": 44.5,
+   "today_median_min": 39.7,
+   "today_mean_min": 40.0,
+   "today_range_min": [
+    32.4,
+    46.7
+   ],
+   "with_gj_median_min": 24.5,
+   "with_gj_mean_min": 24.1,
+   "with_gj_range_min": [
+    14.5,
+    32.5
+   ],
+   "median_min_saved": 15.2
+  },
+  {
+   "from": "West Station area (approximate)",
+   "to": "Kendall Square (Kendall/MIT station)",
+   "straight_line_miles": 1.96,
+   "walk_only_min": 51.1,
+   "today_median_min": 26.8,
+   "today_mean_min": 26.1,
+   "today_range_min": [
+    16.8,
+    34.8
+   ],
+   "with_gj_median_min": 20.9,
+   "with_gj_mean_min": 21.1,
+   "with_gj_range_min": [
+    14.9,
+    28.9
+   ],
+   "median_min_saved": 5.9
+  },
+  {
+   "from": "West Station area (approximate)",
+   "to": "10 Cambridge Center (study reference point, approximate)",
+   "straight_line_miles": 1.88,
+   "walk_only_min": 49.0,
+   "today_median_min": 29.6,
+   "today_mean_min": 28.9,
+   "today_range_min": [
+    19.6,
+    37.6
+   ],
+   "with_gj_median_min": 19.3,
+   "with_gj_mean_min": 18.9,
+   "with_gj_range_min": [
+    12.3,
+    26.3
+   ],
+   "median_min_saved": 10.3
+  },
+  {
+   "from": "West Station area (approximate)",
+   "to": "MIT main entrance, 77 Massachusetts Ave",
+   "straight_line_miles": 1.56,
+   "walk_only_min": 40.6,
+   "today_median_min": 31.9,
+   "today_mean_min": 32.2,
+   "today_range_min": [
+    20.9,
+    44.0
+   ],
+   "with_gj_median_min": 16.4,
+   "with_gj_mean_min": 16.3,
+   "with_gj_range_min": [
+    9.4,
+    23.4
+   ],
+   "median_min_saved": 15.5
+  }
+ ],
+ "notes": {
+  "eastern_cambridge_stop_to_lechmere": {
+   "straight_line_ft": 3001,
+   "straight_line_miles": 0.57,
+   "est_walk_min": 14.8,
+   "within_transfer_limit_0.25mi": false
+  },
+  "gj_kendall_stop_to_kendall_mit_red_line_ft": 1400,
+  "west_station_site_to_boston_landing_ft": 4273,
+  "lechmere_to_kendall_note": "Lechmere to Kendall/MIT is 0.79 mile straight-line; walking (about 21 min at the study's assumptions) beats both transit options at the scheduled times."
+ },
+ "assumptions": [
+  "Walking 3 mph on a path 1.3 times the straight-line distance (about 203 ft of straight-line distance per minute).",
+  "Access and egress walks up to 0.5 mile straight-line; transfers up to 0.25 mile straight-line with a 1 minute minimum.",
+  "Scheduled times only: no delays, no crowding, no fares, no transfer penalty. The EZRide shuttle and private shuttles are not in the MBTA feed and are left out of both networks.",
+  "The Grand Junction line is added to today's network with nothing else changed (no bus changes, no new West Station commuter rail stop, no Worcester Line trains stopping at West Station).",
+  "West Station's location is approximate (the planned Beacon Park yard site, about 42.3570, -71.1240).",
+  "Jobs are 2023 LEHD counts by 2020 block; LEHD covers jobs in unemployment insurance records, so it undercounts self-employed and some federal jobs, and university jobs may be assigned to a central address.",
+  "Only blocks within about 12 miles of Kendall are counted; 45 minute trips from these origins rarely reach beyond that.",
+  "Origin results are population-weighted means over grid points built from 2020 census blocks with residents within 0.5 mile of each stop.",
+  "Named destination points are approximate; 'newly within 30 minutes' means the population-weighted median trip over 7:30 to 8:30 departures is over 30 minutes today and 30 or under with the line."
+ ],
+ "sources": [
+  "MBTA GTFS, Winter 2027, 2026-12-24T17:22:21+00:00, version D (https://cdn.mbta.com/MBTA_GTFS.zip)",
+  "U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES) 8, WAC 2023, Massachusetts, S000 JT00 (https://lehd.ces.census.gov/data/lodes/LODES8/ma/wac/)",
+  "U.S. Census Bureau TIGERweb, Census 2020 blocks layer, internal points and POP100",
+  "Grand Junction Transit Study, WSP for the Cambridge Redevelopment Authority, October 2024, Tables 43 and 44"
+ ],
+ "runtime_s": 88
+}

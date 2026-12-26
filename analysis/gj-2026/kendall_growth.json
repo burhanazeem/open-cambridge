@@ -1,0 +1,824 @@
+{
+ "question": "Is Kendall-area commercial growth since 2016 closer to the model's ~17% employment growth or the CRA's ~50% planned commercial increase (2024 GJ Transit Study sec. 4.9, p. 4-16)?",
+ "area_definitions": {
+  "half_mile": "Within 2,640 ft of proposed Kendall Square stop (42.365359, -71.089645).",
+  "east_cambridge_area2": "CDD neighborhoods 1 East Cambridge + 2 Area 2/MIT (official boundary file).",
+  "study_meaning": "The study says only 'the Kendall Square area' citing CRA data; it does not define the boundary. Neither area here is guaranteed to match it."
+ },
+ "method": {
+  "additions": "Development Log gross floor area for Office/R&D, Lab/R&D, Retail, Restaurant uses (per-use rows where available, else project total and primary use). Completed 2017-2026 count as growth over 2016; 2016 completions reported separately. 'Low' counts new construction and additions only; 'high' also counts alterations/changes of use, which may convert space that was already commercial.",
+  "base_2016": "BEUDO data year 2016, deduplicated by reporting_id, commercial property uses (Office, Laboratory, Medical Office, Other - Technology/Science, retail and restaurant uses) by self-reported GFA. Reports with no use breakdown filled from 2015 (or 2017 if built before 2016), else from total self-reported GFA when the BEUDO property type is Office, Technology/Science or Retail. College/University, hotel, parking, data center, residential and industrial uses excluded.",
+  "not_netted": "Development Log GFA is gross; demolished space is not subtracted."
+ },
+ "results": {
+  "half_mile": {
+   "sf_by_bucket_and_use": {
+    "completed_2016": {
+     "office_lab": 238264,
+     "retail": 0,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    },
+    "completed_2017_2025": {
+     "office_lab": 2400050,
+     "retail": 166457,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 463278
+    },
+    "completed_2026": {
+     "office_lab": 500000,
+     "retail": 3904,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    },
+    "building_permit_or_under_construction": {
+     "office_lab": 1250325,
+     "retail": 18521,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    },
+    "zoning_permit_granted": {
+     "office_lab": 819253,
+     "retail": 8258,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 3738
+    },
+    "approved_master_plan_remaining": {
+     "office_lab": 1217111,
+     "retail": 83818,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    },
+    "proposed_not_permitted": {
+     "office_lab": 0,
+     "retail": 13200,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    }
+   },
+   "base_2016_beudo_commercial_sf": {
+    "office_lab": 12428220,
+    "retail": 125741,
+    "total": 12553961
+   },
+   "beudo_2025_commercial_sf": {
+    "office_lab": 15871368,
+    "retail": 202749,
+    "total": 16074117,
+    "pct_change_vs_2016": 28.0
+   },
+   "cumulative_additions_vs_2016_base": {
+    "built_2017_2026": {
+     "sf_new_or_addition_only": 3070411,
+     "sf_incl_alterations_changes_of_use": 3533689,
+     "pct_of_2016_base_low": 24.5,
+     "pct_of_2016_base_high": 28.1
+    },
+    "plus_under_construction": {
+     "sf_new_or_addition_only": 4339257,
+     "sf_incl_alterations_changes_of_use": 4802535,
+     "pct_of_2016_base_low": 34.6,
+     "pct_of_2016_base_high": 38.3
+    },
+    "plus_zoning_permits": {
+     "sf_new_or_addition_only": 5166768,
+     "sf_incl_alterations_changes_of_use": 5633784,
+     "pct_of_2016_base_low": 41.2,
+     "pct_of_2016_base_high": 44.9
+    },
+    "plus_master_plan_remaining": {
+     "sf_new_or_addition_only": 6467697,
+     "sf_incl_alterations_changes_of_use": 6934713,
+     "pct_of_2016_base_low": 51.5,
+     "pct_of_2016_base_high": 55.2
+    }
+   },
+   "largest_projects": [
+    {
+     "name": "Kendall Common - Development Remaining",
+     "address": "",
+     "status": "Approved PUD/Master Plan Development Remaining",
+     "bucket": "approved_master_plan_remaining",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 998529,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - 290 Binney Street (Building C)",
+     "address": "290 Binney Street",
+     "status": "Complete",
+     "bucket": "completed_2026",
+     "year_complete": "2026",
+     "project_type": "New Construction",
+     "commercial_sf": 503904,
+     "new_or_addition": true
+    },
+    {
+     "name": "Kendall Common - Building C3",
+     "address": "75 Broadway",
+     "status": "Building Permit Granted",
+     "bucket": "building_permit_or_under_construction",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 474866,
+     "new_or_addition": true
+    },
+    {
+     "name": "Cambridge Research Park - 320-330 Third Street",
+     "address": "320-330 Third Street",
+     "status": "Building Permit Granted",
+     "bucket": "building_permit_or_under_construction",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 470000,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - Akamai Building",
+     "address": "145 Broadway",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2019,
+     "project_type": "New Construction",
+     "commercial_sf": 453768,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - 250 Binney Street (Building D)",
+     "address": "250 Binney Street",
+     "status": "Zoning Permit Granted or As of Right",
+     "bucket": "zoning_permit_granted",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 450576,
+     "new_or_addition": true
+    },
+    {
+     "name": "MIT Kendall Square - 18 Hayward St/Building 3",
+     "address": "238 Main Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2021,
+     "project_type": "New Construction",
+     "commercial_sf": 380201,
+     "new_or_addition": true
+    },
+    {
+     "name": "Kendall Common - Building C1",
+     "address": "25 Broadway",
+     "status": "Zoning Permit Granted or As of Right",
+     "bucket": "zoning_permit_granted",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 376935,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - Google Building",
+     "address": "325 Main Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2022,
+     "project_type": "New Construction",
+     "commercial_sf": 376123,
+     "new_or_addition": true
+    },
+    {
+     "name": "MIT Kendall Square - Building 5",
+     "address": "314 Main Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2020,
+     "project_type": "New Construction",
+     "commercial_sf": 372110,
+     "new_or_addition": true
+    },
+    {
+     "name": "Moderna Science Center",
+     "address": "325 Binney Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2023,
+     "project_type": "New Construction",
+     "commercial_sf": 366500,
+     "new_or_addition": true
+    },
+    {
+     "name": "Alexandria PUD - 100 Binney Street",
+     "address": "100 Binney Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2017,
+     "project_type": "New Construction",
+     "commercial_sf": 356941,
+     "new_or_addition": true
+    },
+    {
+     "name": "MIT Kendall Square - Building 2",
+     "address": "200 Main Street",
+     "status": "Building Permit Granted",
+     "bucket": "building_permit_or_under_construction",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 323280,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - 105 Broadway (Building E)",
+     "address": "105 Broadway",
+     "status": "Approved PUD/Master Plan Development Remaining",
+     "bucket": "approved_master_plan_remaining",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 302400,
+     "new_or_addition": true
+    },
+    {
+     "name": "Pfizer Phase 2/North Building",
+     "address": "610 Main Street",
+     "status": "Complete",
+     "bucket": "completed_2016",
+     "year_complete": 2016,
+     "project_type": "New Construction",
+     "commercial_sf": 238264,
+     "new_or_addition": true
+    }
+   ]
+  },
+  "east_cambridge_area2": {
+   "sf_by_bucket_and_use": {
+    "completed_2016": {
+     "office_lab": 0,
+     "retail": 0,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    },
+    "completed_2017_2025": {
+     "office_lab": 4115020,
+     "retail": 290347,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 1169417
+    },
+    "completed_2026": {
+     "office_lab": 500000,
+     "retail": 3904,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    },
+    "building_permit_or_under_construction": {
+     "office_lab": 1414119,
+     "retail": 20322,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 345087
+    },
+    "zoning_permit_granted": {
+     "office_lab": 819253,
+     "retail": 30182,
+     "hotel": 23205,
+     "alteration_or_change_of_use_commercial": 465000
+    },
+    "approved_master_plan_remaining": {
+     "office_lab": 1217111,
+     "retail": 108818,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    },
+    "proposed_not_permitted": {
+     "office_lab": 0,
+     "retail": 13200,
+     "hotel": 0,
+     "alteration_or_change_of_use_commercial": 0
+    }
+   },
+   "base_2016_beudo_commercial_sf": {
+    "office_lab": 9224741,
+    "retail": 1227847,
+    "total": 10452588
+   },
+   "beudo_2025_commercial_sf": {
+    "office_lab": 14874363,
+    "retail": 926881,
+    "total": 15801244,
+    "pct_change_vs_2016": 51.2
+   },
+   "cumulative_additions_vs_2016_base": {
+    "built_2017_2026": {
+     "sf_new_or_addition_only": 4909271,
+     "sf_incl_alterations_changes_of_use": 6078688,
+     "pct_of_2016_base_low": 47.0,
+     "pct_of_2016_base_high": 58.2
+    },
+    "plus_under_construction": {
+     "sf_new_or_addition_only": 6343712,
+     "sf_incl_alterations_changes_of_use": 7858216,
+     "pct_of_2016_base_low": 60.7,
+     "pct_of_2016_base_high": 75.2
+    },
+    "plus_zoning_permits": {
+     "sf_new_or_addition_only": 7193147,
+     "sf_incl_alterations_changes_of_use": 9172651,
+     "pct_of_2016_base_low": 68.8,
+     "pct_of_2016_base_high": 87.8
+    },
+    "plus_master_plan_remaining": {
+     "sf_new_or_addition_only": 8519076,
+     "sf_incl_alterations_changes_of_use": 10498580,
+     "pct_of_2016_base_low": 81.5,
+     "pct_of_2016_base_high": 100.4
+    }
+   },
+   "largest_projects": [
+    {
+     "name": "Kendall Common - Development Remaining",
+     "address": "",
+     "status": "Approved PUD/Master Plan Development Remaining",
+     "bucket": "approved_master_plan_remaining",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 998529,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - 290 Binney Street (Building C)",
+     "address": "290 Binney Street",
+     "status": "Complete",
+     "bucket": "completed_2026",
+     "year_complete": "2026",
+     "project_type": "New Construction",
+     "commercial_sf": 503904,
+     "new_or_addition": true
+    },
+    {
+     "name": "Kendall Common - Building C3",
+     "address": "75 Broadway",
+     "status": "Building Permit Granted",
+     "bucket": "building_permit_or_under_construction",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 474866,
+     "new_or_addition": true
+    },
+    {
+     "name": "Cambridge Research Park - 320-330 Third Street",
+     "address": "320-330 Third Street",
+     "status": "Building Permit Granted",
+     "bucket": "building_permit_or_under_construction",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 470000,
+     "new_or_addition": true
+    },
+    {
+     "name": "Alexandria PUD - 50/60 Binney Street",
+     "address": "50/60 Binney Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2017,
+     "project_type": "New Construction",
+     "commercial_sf": 467512,
+     "new_or_addition": true
+    },
+    {
+     "name": "Cambridgeside Redevelopment - 80 First Street",
+     "address": "80 First Street",
+     "status": "Zoning Permit Granted or As of Right",
+     "bucket": "zoning_permit_granted",
+     "year_complete": null,
+     "project_type": "Addition/Change of Use",
+     "commercial_sf": 455000,
+     "new_or_addition": false
+    },
+    {
+     "name": "MXD Infill - Akamai Building",
+     "address": "145 Broadway",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2019,
+     "project_type": "New Construction",
+     "commercial_sf": 453768,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - 250 Binney Street (Building D)",
+     "address": "250 Binney Street",
+     "status": "Zoning Permit Granted or As of Right",
+     "bucket": "zoning_permit_granted",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 450576,
+     "new_or_addition": true
+    },
+    {
+     "name": "Sullivan Courthouse Redevelopment",
+     "address": "40 Thorndike Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2024,
+     "project_type": "Addition/Alteration",
+     "commercial_sf": 449593,
+     "new_or_addition": false
+    },
+    {
+     "name": "MIT Kendall Square - 18 Hayward St/Building 3",
+     "address": "238 Main Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2021,
+     "project_type": "New Construction",
+     "commercial_sf": 380201,
+     "new_or_addition": true
+    },
+    {
+     "name": "Kendall Common - Building C1",
+     "address": "25 Broadway",
+     "status": "Zoning Permit Granted or As of Right",
+     "bucket": "zoning_permit_granted",
+     "year_complete": null,
+     "project_type": "New Construction",
+     "commercial_sf": 376935,
+     "new_or_addition": true
+    },
+    {
+     "name": "MXD Infill - Google Building",
+     "address": "325 Main Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2022,
+     "project_type": "New Construction",
+     "commercial_sf": 376123,
+     "new_or_addition": true
+    },
+    {
+     "name": "MIT Kendall Square - Building 5",
+     "address": "314 Main Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2020,
+     "project_type": "New Construction",
+     "commercial_sf": 372110,
+     "new_or_addition": true
+    },
+    {
+     "name": "Cambridge Crossing (North Point) - Building J/K",
+     "address": "222 Jacobs Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2019,
+     "project_type": "New Construction",
+     "commercial_sf": 371828,
+     "new_or_addition": true
+    },
+    {
+     "name": "Moderna Science Center",
+     "address": "325 Binney Street",
+     "status": "Complete",
+     "bucket": "completed_2017_2025",
+     "year_complete": 2023,
+     "project_type": "New Construction",
+     "commercial_sf": 366500,
+     "new_or_addition": true
+    }
+   ]
+  }
+ },
+ "base_2016_reports_filled_from_other_year": [
+  {
+   "reporting_id": "B1872",
+   "address": "264 Main St",
+   "from": "self-reported GFA, BEUDO type Office",
+   "sf": 42126.0
+  },
+  {
+   "reporting_id": "B1875",
+   "address": "41 Albany St",
+   "from": "self-reported GFA, BEUDO type Office",
+   "sf": 54000.0
+  },
+  {
+   "reporting_id": "B1879",
+   "address": "11 Cambridge Ctr",
+   "from": "self-reported GFA, BEUDO type Office",
+   "sf": 79616.0
+  }
+ ],
+ "base_2016_reports_without_use_data_in_area": [
+  {
+   "reporting_id": "B1839",
+   "address": "159 Thorndike St",
+   "owner": "ROMAN CATHOLIC ARCHBISHOP OF BOSTON",
+   "beudo_property_type": "House of Worship",
+   "parcel_living_area": "39666",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1788",
+   "address": "130 Vassar Street",
+   "owner": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+   "beudo_property_type": "College/University",
+   "parcel_living_area": "420079",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1842",
+   "address": "325 Binney Street",
+   "owner": "ARE-MA REGION NO. 61, LLC",
+   "beudo_property_type": "Manufacturing/Industrial",
+   "parcel_living_area": "443018",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1779",
+   "address": "42 Otis Street",
+   "owner": "MIDDLESEX, COUNTY OF",
+   "beudo_property_type": "Office",
+   "parcel_living_area": "90115",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1782",
+   "address": "217 Thorndike Place",
+   "owner": "Roberts, Lilian",
+   "beudo_property_type": "Residential",
+   "parcel_living_area": "47203",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1128",
+   "address": "155 Gore St",
+   "owner": "MASSACHUSETTS COMMONWEALTH OF",
+   "beudo_property_type": "Other",
+   "parcel_living_area": "32775",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1811",
+   "address": "59 Vassar Street",
+   "owner": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+   "beudo_property_type": "College/University",
+   "parcel_living_area": "98802",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1853",
+   "address": "121 Third Street",
+   "owner": "MIDDLESEX COUNTY OF",
+   "beudo_property_type": "Other",
+   "parcel_living_area": "40648",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1846",
+   "address": "105 Windsor Street",
+   "owner": "CAMBRIDGE CITY OF",
+   "beudo_property_type": "Municipal",
+   "parcel_living_area": "13104",
+   "areas": [
+    "half_mile"
+   ]
+  },
+  {
+   "reporting_id": "B1786",
+   "address": "60 Vassar Street",
+   "owner": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+   "beudo_property_type": "College/University",
+   "parcel_living_area": "3691096",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1887",
+   "address": "255 Bent St",
+   "owner": "Lohnes, Paul R., Trustee Of",
+   "beudo_property_type": "Education",
+   "parcel_living_area": "16407",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1867",
+   "address": "22R Charlestown Ave",
+   "owner": "CJUF III Northpoint LLC,",
+   "beudo_property_type": "Residential",
+   "parcel_living_area": null,
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1854",
+   "address": "208 Cambridge Street",
+   "owner": "MIDDLESEX COUNTY OF",
+   "beudo_property_type": "Other",
+   "parcel_living_area": "146598",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1848",
+   "address": "55 Broadway",
+   "owner": "UNITED STATES OF AMERICA",
+   "beudo_property_type": "Other",
+   "parcel_living_area": "302453",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1780",
+   "address": "47 Thorndike Street",
+   "owner": "MIDDLESEX, COUNTY OF",
+   "beudo_property_type": "Office",
+   "parcel_living_area": "90115",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1855",
+   "address": "40 Thorndike Street",
+   "owner": "LMP GP HOLDINGS LLC",
+   "beudo_property_type": "Office",
+   "parcel_living_area": "458304",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1864",
+   "address": "107 First St",
+   "owner": "US Parcel B, Limited Partneship",
+   "beudo_property_type": "Office",
+   "parcel_living_area": "26600",
+   "areas": [
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1849",
+   "address": "101 Rogers Street",
+   "owner": "CITY OF CAMBRIDGE",
+   "beudo_property_type": "Municipal",
+   "parcel_living_area": "53027",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1781",
+   "address": "217 Thorndike Place",
+   "owner": "Roberts, Lilian",
+   "beudo_property_type": "Residential",
+   "parcel_living_area": "47203",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1840",
+   "address": "39 Sixth Street",
+   "owner": "ROMAN CATHOLIC ARCHBISHOP OF BOSTON",
+   "beudo_property_type": "House of Worship",
+   "parcel_living_area": "27981",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1810",
+   "address": "57 Vassar Street",
+   "owner": "MASSACHUSETTS INSTITUTE OF TECHNOLOGY",
+   "beudo_property_type": "College/University",
+   "parcel_living_area": "98802",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1850",
+   "address": "135 Fulkerson Street",
+   "owner": "NSTAR ELECTRIC CO. D/B/A",
+   "beudo_property_type": "Manufacturing/Industrial",
+   "parcel_living_area": "37324",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  },
+  {
+   "reporting_id": "B1886",
+   "address": "255 Bent St",
+   "owner": "Lohnes, Paul R., Trustee Of",
+   "beudo_property_type": "Education",
+   "parcel_living_area": "16704",
+   "areas": [
+    "half_mile",
+    "east_cambridge_area2"
+   ]
+  }
+ ],
+ "beudo_uses_seen_but_not_classified_citywide_sf": {
+  "College/University": 22199463,
+  "Multifamily Housing": 15073890,
+  "Parking": 12611904,
+  "Hotel": 3027311,
+  "Museum": 921110,
+  "K-12 School": 678675,
+  "Data Center": 603123,
+  "Self-Storage Facility": 444674,
+  "Manufacturing/Industrial Plant": 432408,
+  "Residence Hall/Dormitory": 389314,
+  "Police Station": 231586,
+  "Other - Public Services": 146601,
+  "Worship Facility": 142470,
+  "Other": 107626,
+  "Fitness Center/Health Club/Gym": 44458,
+  "Fire Station": 34186,
+  "Other - Recreation": 32264,
+  "Social/Meeting Hall": 29284,
+  "Movie Theater": 25800,
+  "Pre-school/Daycare": 7854,
+  "etc)": 1832,
+  "Swimming Pool": 0,
+  "Electric Vehicle Charging Station": 0
+ },
+ "public_2016_commercial_base_found": "No published 2016 commercial floor area for the Kendall area was found on cambridgema.gov or cambridgeredevelopment.org; the BEUDO sum is our own reconstruction.",
+ "sources": [
+  {
+   "name": "Development Log Current Edition 2026 Q3",
+   "url": "https://data.cambridgema.gov/d/wjwg-93qh",
+   "api": "https://data.cambridgema.gov/resource/wjwg-93qh.json",
+   "accessed": "2026-12-25"
+  },
+  {
+   "name": "Development Log Current Edition Project Use Data 2026 Q2",
+   "url": "https://data.cambridgema.gov/d/5nqm-2ns2",
+   "api": "https://data.cambridgema.gov/resource/5nqm-2ns2.json",
+   "accessed": "2026-12-25"
+  },
+  {
+   "name": "Development Log Historical Projects 1997 - 2025",
+   "url": "https://data.cambridgema.gov/d/a5ud-8kjv",
+   "api": "https://data.cambridgema.gov/resource/a5ud-8kjv.json",
+   "accessed": "2026-12-25"
+  },
+  {
+   "name": "Development Log Historical Projects Use Data 1997 - 2025",
+   "url": "https://data.cambridgema.gov/d/r5mv-isth",
+   "api": "https://data.cambridgema.gov/resource/r5mv-isth.json",
+   "accessed": "2026-12-25"
+  },
+  {
+   "name": "Development Log Historical Projects Additional Details 2011 - 2025",
+   "url": "https://data.cambridgema.gov/d/5432-hmix",
+   "api": "https://data.cambridgema.gov/resource/5432-hmix.json",
+   "accessed": "2026-12-25"
+  },
+  {
+   "name": "Cambridge Building Energy Use Disclosure Ordinance (BEUDO) Data 2015-2025",
+   "url": "https://data.cambridgema.gov/d/72g6-j7aq",
+   "api": "https://data.cambridgema.gov/resource/72g6-j7aq.json",
+   "accessed": "2026-12-25"
+  },
+  {
+   "name": "CDD neighborhood boundaries (City of Cambridge GIS)",
+   "url": "https://raw.githubusercontent.com/cambridgegis/cambridgegis_data/main/Boundary/CDD_Neighborhoods/BOUNDARY_CDDNeighborhoods.geojson",
+   "accessed": "2026-12-25"
+  },
+  {
+   "name": "2024 Grand Junction Transit Study, sec. 4.9 Caveats, p. 4-16",
+   "url": null,
+   "accessed": "2026-12-25"
+  }
+ ]
+}

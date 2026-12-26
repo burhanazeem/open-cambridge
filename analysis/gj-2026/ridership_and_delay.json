@@ -1,0 +1,614 @@
+{
+  "generated": "2026-12-25",
+  "label": "All figures below are estimates built from public data with stated assumptions.",
+  "part_a_work_from_home": {
+    "sources": {
+      "historical_csv_collection": "https://mbta-massdot.opendata.arcgis.com/datasets/7859894afb5641ce91a2bb03599fdf5b",
+      "historical_csv_download": "https://www.arcgis.com/sharing/rest/content/items/7859894afb5641ce91a2bb03599fdf5b/data",
+      "feature_service": "https://mbta-massdot.opendata.arcgis.com/datasets/001c177f07594e7c99f193dde32284c9",
+      "feature_service_query": "https://services1.arcgis.com/ceiitspzDAHrdGO1/arcgis/rest/services/GSE/FeatureServer/0/query",
+      "study_text": "2024 Grand Junction Transit Study, section 4.2 (PTDM, 30 percent WFH discount)"
+    },
+    "zip_members_fetched_by_range_request": {
+      "2019": {
+        "member": "GSE_by_year/GSE_2019.csv",
+        "compressed_bytes": 5531300
+      },
+      "2025": {
+        "member": "GSE_by_year/GSE_2025.csv",
+        "compressed_bytes": 7385886
+      }
+    },
+    "months_2026_used": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "results": {
+      "Kendall/MIT": {
+        "2019_full_year": {
+          "weekdays": 249,
+          "mean": 17109.0,
+          "median": 17585.0,
+          "first": "2019-01-02",
+          "last": "2019-12-31"
+        },
+        "2025_full_year": {
+          "weekdays": 246,
+          "mean": 9641.0,
+          "median": 9756.0,
+          "first": "2025-01-02",
+          "last": "2025-12-31"
+        },
+        "2025_full_year_feature_service_check": {
+          "weekdays": 246,
+          "mean": 9641.0,
+          "median": 9756.0,
+          "first": "2025-01-02",
+          "last": "2025-12-31"
+        },
+        "2019_same_months_as_2026": {
+          "weekdays": 210,
+          "mean": 17420.0,
+          "median": 17640.0,
+          "first": "2019-01-02",
+          "last": "2019-10-31"
+        },
+        "2026_available_months": {
+          "weekdays": 208,
+          "mean": 10378.0,
+          "median": 10946.0,
+          "first": "2026-01-02",
+          "last": "2026-10-30"
+        },
+        "2019_sep_oct": {
+          "weekdays": 42,
+          "mean": 17966.0,
+          "median": 17964.0,
+          "first": "2019-09-03",
+          "last": "2019-10-31"
+        },
+        "2025_sep_oct": {
+          "weekdays": 43,
+          "mean": 10735.0,
+          "median": 11106.0,
+          "first": "2025-09-02",
+          "last": "2025-10-31"
+        },
+        "2026_sep_oct": {
+          "weekdays": 42,
+          "mean": 11882.0,
+          "median": 12129.0,
+          "first": "2026-09-01",
+          "last": "2026-10-30"
+        },
+        "ratio_2025_full_year_vs_2019_full_year": 0.564,
+        "ratio_2026_available_months_vs_2019_same_months_as_2026": 0.596,
+        "ratio_2026_sep_oct_vs_2019_sep_oct": 0.661
+      },
+      "Central": {
+        "2019_full_year": {
+          "weekdays": 249,
+          "mean": 15180.0,
+          "median": 15475.0,
+          "first": "2019-01-02",
+          "last": "2019-12-31"
+        },
+        "2025_full_year": {
+          "weekdays": 248,
+          "mean": 8584.0,
+          "median": 8686.0,
+          "first": "2025-01-02",
+          "last": "2025-12-31"
+        },
+        "2025_full_year_feature_service_check": {
+          "weekdays": 248,
+          "mean": 8584.0,
+          "median": 8686.0,
+          "first": "2025-01-02",
+          "last": "2025-12-31"
+        },
+        "2019_same_months_as_2026": {
+          "weekdays": 210,
+          "mean": 15380.0,
+          "median": 15522.0,
+          "first": "2019-01-02",
+          "last": "2019-10-31"
+        },
+        "2026_available_months": {
+          "weekdays": 208,
+          "mean": 9191.0,
+          "median": 9630.0,
+          "first": "2026-01-02",
+          "last": "2026-10-30"
+        },
+        "2019_sep_oct": {
+          "weekdays": 42,
+          "mean": 15229.0,
+          "median": 15190.0,
+          "first": "2019-09-03",
+          "last": "2019-10-31"
+        },
+        "2025_sep_oct": {
+          "weekdays": 43,
+          "mean": 9387.0,
+          "median": 9497.0,
+          "first": "2025-09-02",
+          "last": "2025-10-31"
+        },
+        "2026_sep_oct": {
+          "weekdays": 42,
+          "mean": 10379.0,
+          "median": 10473.0,
+          "first": "2026-09-01",
+          "last": "2026-10-30"
+        },
+        "ratio_2025_full_year_vs_2019_full_year": 0.565,
+        "ratio_2026_available_months_vs_2019_same_months_as_2026": 0.598,
+        "ratio_2026_sep_oct_vs_2019_sep_oct": 0.682
+      },
+      "system_all_gated_stations": {
+        "2019_full_year": {
+          "weekdays": 249,
+          "mean": 482597.0,
+          "median": 489549.0,
+          "first": "2019-01-02",
+          "last": "2019-12-31"
+        },
+        "2025_full_year": {
+          "weekdays": 248,
+          "mean": 292075.0,
+          "median": 294384.0,
+          "first": "2025-01-02",
+          "last": "2025-12-31"
+        },
+        "ratio_2025_vs_2019": 0.605
+      }
+    },
+    "definitions": [
+      "Average weekday = Monday to Friday, excluding Massachusetts and federal holidays listed in the script.",
+      "Gated entries are faregate taps or ticket insertions by people entering the station, unscaled (fare evasion, children and held-open gates are missed; employee taps are included).",
+      "Exits are not counted. Kendall/MIT entries are mostly the evening trip home for people who work nearby, plus residents, students and visitors.",
+      "Entries count all trip purposes, so they are not the same as the study's measure, which was employer-reported commute trips to eastern Cambridge work sites (2019 vs 2022 PTDM) and the share of workers fully working from home.",
+      "The study's 30 percent figure is the share of eastern Cambridge workers reporting full-time work from home in 2022; it was applied to 2019 transit commuters as a 30 percent cut."
+    ]
+  },
+  "part_b_crossing_delay": {
+    "totals_sensitivity_broadway_916": {
+      "vehicles_stopped_per_hour": 366.5,
+      "vehicle_delay_minutes_per_hour": 122.1
+    },
+    "sources": {
+      "miovision": "https://data.cambridgema.gov/Transportation-Planning/Miovision-Traffic-Volume-Data-All-/jwtp-n65u",
+      "miovision_api": "https://data.cambridgema.gov/resource/jwtp-n65u.json",
+      "city_bike_counts": "https://data.cambridgema.gov/Transportation-Planning/Citywide-Bicycle-Counts/ijm6-q7em",
+      "massdot_road_inventory_2024": "https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/TrafficInventoryYearEnd/FeatureServer/1",
+      "study_tables": "2024 Grand Junction Transit Study, Table 6 (pedestrians, 2019) and Table 17 (vehicles, 2018 and 2019)",
+      "gtfs": "/private/tmp/claude-501/s/023871157357/scratchpad/gtfs/MBTA_GTFS.zip (MBTA, Winter 2027, 2026-12-24T17:22:21+00:00, version D (valid 20261217 to 20270403))",
+      "osm_leg_check": "OpenStreetMap ways near each counter, Overpass API (used once by hand to identify legs)"
+    },
+    "study_assumption": "15-minute service each way: 8 gate closures an hour, about 40 s each (30 s approach plus 10 s passage), 2024 study section 5.3",
+    "method": [
+      "Arrivals at rate r per hour; during each 40 s closure r*40/3600 arrive and wait on average 20 s (uniform arrivals, half the closure).",
+      "Delay per hour = 8 x (r/3600) x 40 x 20 seconds. Stopped per hour = 8 x (r/3600) x 40.",
+      "No queue-discharge time is added, so these are lower-bound estimates for vehicles; people arriving just after the gates rise while a queue clears are not counted.",
+      "Vehicles are vehicles, not people: no occupancy factor from a cited source was used. Bus trips are trips, not riders: no cited load data were used.",
+      "Miovision vehicles include all buses (MBTA, EZRide, private shuttles); GTFS bus trips are MBTA only and are a subset, so do not add them to vehicles.",
+      "Broadway caution: the Miovision leg count fell from about 700 vehicles in the 8 am hour in October 2022 to 2024 to about 400 in 2025 and 2026 (see october_8_to_9_am_trend); the study's 2019 count was 916. The cause (street changes, counter setup or a real drop) is not known; a sensitivity using 916 is in totals_sensitivity_broadway_916.",
+      "Pedestrian counts are from 2019 and are the only crossing-level pedestrian counts found.",
+      "All results are estimates."
+    ],
+    "gtfs_bus": {
+      "feed": "Winter 2027, 2026-12-24T17:22:21+00:00, version D (valid 20261217 to 20270403)",
+      "service_date": "20270113",
+      "window": "08:00:00 to 09:00:00 local, time interpolated between stops along the shape",
+      "match_rule": "bus shape intersects the track line within 100 feet of the crossing point",
+      "by_crossing": {
+        "X 5287.5": {},
+        "X 8036.3": {
+          "1": 15
+        },
+        "X 9531.9": {},
+        "X 10385.0": {
+          "85": 6,
+          "68": 2,
+          "64": 5
+        },
+        "X 11182.7": {},
+        "X 13035.5": {
+          "69": 8
+        }
+      }
+    },
+    "crossings": {
+      "Massachusetts Ave": {
+        "crossing_key": "X 8036.3",
+        "lat": 42.360443,
+        "lon": -71.095367,
+        "massdot_aadt": {
+          "St_Name": "MASSACHUSETTS AVENUE",
+          "AADT": 19584,
+          "AADT_Year": 2024,
+          "AADT_Deriv": 6,
+          "AADT_Deriv_text": "pulled back from HPMS network estimation"
+        },
+        "miovision_fall_2026": {
+          "intersection": "Massachusetts Avenue and Vassar Street",
+          "leg": "W",
+          "weekdays_averaged": 34,
+          "first_day": "2026-09-14",
+          "last_day": "2026-10-30",
+          "vehicles_per_hour": 969.5,
+          "of_which_buses_all_operators": 52.8,
+          "bicycles_per_hour": 119.5,
+          "leg_note": "Mass Ave is the heavy W-E pair; the W leg runs northwest toward Central and the crossing sits about 55 m up it.",
+          "october_8_to_9_am_trend": {
+            "2020": {
+              "weekdays": 22,
+              "vehicles_per_hour": 764.0
+            },
+            "2021": {
+              "weekdays": 21,
+              "vehicles_per_hour": 961.0
+            },
+            "2022": {
+              "weekdays": 21,
+              "vehicles_per_hour": 932.0
+            },
+            "2023": {
+              "weekdays": 22,
+              "vehicles_per_hour": 980.0
+            },
+            "2024": {
+              "weekdays": 23,
+              "vehicles_per_hour": 873.0
+            },
+            "2025": {
+              "weekdays": 23,
+              "vehicles_per_hour": 936.0
+            },
+            "2026": {
+              "weekdays": 22,
+              "vehicles_per_hour": 953.0
+            }
+          }
+        },
+        "study_table17_am_vehicles": [
+          null,
+          "AM not reported; PM 1,084 (2019)"
+        ],
+        "inputs_8_to_9_am": {
+          "vehicles_per_hour": 969.5,
+          "vehicles_source": "Miovision counter, weekdays 2026-09-14 to 2026-10-30, 8 to 9 am",
+          "bicycles_per_hour": 119.5,
+          "bicycles_source": "Miovision counter, weekdays 2026-09-14 to 2026-10-30, 8 to 9 am",
+          "pedestrians_per_hour": 321,
+          "pedestrians_source": "2019 Grand Junction Pathway Memo, via 2024 study Table 6 (AM peak)",
+          "mbta_bus_trips_per_hour": 15,
+          "mbta_bus_trips_by_route": {
+            "1": 15
+          }
+        },
+        "estimate_8_to_9_am": {
+          "vehicles": {
+            "stopped_per_hour": 86.2,
+            "delay_minutes_per_hour": 28.7
+          },
+          "bicycles": {
+            "stopped_per_hour": 10.6,
+            "delay_minutes_per_hour": 3.5
+          },
+          "pedestrians": {
+            "stopped_per_hour": 28.5,
+            "delay_minutes_per_hour": 9.5
+          },
+          "mbta_bus_trips": {
+            "stopped_per_hour": 1.3,
+            "delay_minutes_per_hour": 0.4
+          }
+        }
+      },
+      "Main St": {
+        "crossing_key": "X 9531.9",
+        "lat": 42.362758,
+        "lon": -71.090809,
+        "massdot_aadt": {
+          "St_Name": "MAIN STREET",
+          "AADT": 11543,
+          "AADT_Year": 2021,
+          "AADT_Deriv": 14,
+          "AADT_Deriv_text": "grown from prior year HPMS network"
+        },
+        "city_bike_count": {
+          "bicycles_per_hour_lower_bound": 107.0,
+          "dates": [
+            "2022-09-14"
+          ],
+          "source": "https://data.cambridgema.gov/Transportation-Planning/Citywide-Bicycle-Counts/ijm6-q7em",
+          "count_location": "Galilei Way & Main St & Vassar St (node 1874)"
+        },
+        "study_table17_am_vehicles": [
+          807,
+          "2019, Grand Junction Path Memo, via 2024 study Table 17"
+        ],
+        "inputs_8_to_9_am": {
+          "vehicles_per_hour": 807,
+          "vehicles_source": "2019, Grand Junction Path Memo, via 2024 study Table 17",
+          "bicycles_per_hour": 107.0,
+          "bicycles_source": "City bike count 2022-09-14, 8 to 9 am, lower bound",
+          "pedestrians_per_hour": 134,
+          "pedestrians_source": "2019 Grand Junction Pathway Memo, via 2024 study Table 6 (AM peak)",
+          "mbta_bus_trips_per_hour": 0,
+          "mbta_bus_trips_by_route": {}
+        },
+        "estimate_8_to_9_am": {
+          "vehicles": {
+            "stopped_per_hour": 71.7,
+            "delay_minutes_per_hour": 23.9
+          },
+          "bicycles": {
+            "stopped_per_hour": 9.5,
+            "delay_minutes_per_hour": 3.2
+          },
+          "pedestrians": {
+            "stopped_per_hour": 11.9,
+            "delay_minutes_per_hour": 4.0
+          },
+          "mbta_bus_trips": {
+            "stopped_per_hour": 0.0,
+            "delay_minutes_per_hour": 0.0
+          }
+        }
+      },
+      "Broadway": {
+        "crossing_key": "X 10385.0",
+        "lat": 42.364915,
+        "lon": -71.089759,
+        "massdot_aadt": {
+          "St_Name": "BROADWAY",
+          "AADT": 18085,
+          "AADT_Year": 2021,
+          "AADT_Deriv": 14,
+          "AADT_Deriv_text": "grown from prior year HPMS network"
+        },
+        "miovision_fall_2026": {
+          "intersection": "Galileo Galilei Way and Broadway",
+          "leg": "W",
+          "weekdays_averaged": 29,
+          "first_day": "2026-09-21",
+          "last_day": "2026-10-30",
+          "vehicles_per_hour": 404.7,
+          "of_which_buses_all_operators": 17.8,
+          "bicycles_per_hour": 65.2,
+          "leg_note": "Broadway W leg; the crossing is about 20 m west of the Galileo Galilei Way intersection. Broadway east of Galileo is one way eastbound.",
+          "october_8_to_9_am_trend": {
+            "2020": {
+              "weekdays": 22,
+              "vehicles_per_hour": 546.0
+            },
+            "2021": {
+              "weekdays": 5,
+              "vehicles_per_hour": 597.0
+            },
+            "2022": {
+              "weekdays": 21,
+              "vehicles_per_hour": 732.0
+            },
+            "2023": {
+              "weekdays": 22,
+              "vehicles_per_hour": 708.0
+            },
+            "2024": {
+              "weekdays": 23,
+              "vehicles_per_hour": 646.0
+            },
+            "2025": {
+              "weekdays": 23,
+              "vehicles_per_hour": 417.0
+            },
+            "2026": {
+              "weekdays": 22,
+              "vehicles_per_hour": 389.0
+            }
+          }
+        },
+        "study_table17_am_vehicles": [
+          916,
+          "2019, Grand Junction Path Memo, via 2024 study Table 17"
+        ],
+        "inputs_8_to_9_am": {
+          "vehicles_per_hour": 404.7,
+          "vehicles_source": "Miovision counter, weekdays 2026-09-21 to 2026-10-30, 8 to 9 am",
+          "bicycles_per_hour": 65.2,
+          "bicycles_source": "Miovision counter, weekdays 2026-09-21 to 2026-10-30, 8 to 9 am",
+          "pedestrians_per_hour": 432,
+          "pedestrians_source": "2019 Grand Junction Pathway Memo, via 2024 study Table 6 (AM peak)",
+          "mbta_bus_trips_per_hour": 13,
+          "mbta_bus_trips_by_route": {
+            "85": 6,
+            "68": 2,
+            "64": 5
+          }
+        },
+        "estimate_8_to_9_am": {
+          "vehicles": {
+            "stopped_per_hour": 36.0,
+            "delay_minutes_per_hour": 12.0
+          },
+          "bicycles": {
+            "stopped_per_hour": 5.8,
+            "delay_minutes_per_hour": 1.9
+          },
+          "pedestrians": {
+            "stopped_per_hour": 38.4,
+            "delay_minutes_per_hour": 12.8
+          },
+          "mbta_bus_trips": {
+            "stopped_per_hour": 1.2,
+            "delay_minutes_per_hour": 0.4
+          }
+        }
+      },
+      "Binney St": {
+        "crossing_key": "X 11182.7",
+        "lat": 42.367062,
+        "lon": -71.089197,
+        "massdot_aadt": {
+          "St_Name": "BINNEY STREET",
+          "AADT": 7876,
+          "AADT_Year": 2021,
+          "AADT_Deriv": 14,
+          "AADT_Deriv_text": "grown from prior year HPMS network"
+        },
+        "miovision_fall_2026": {
+          "intersection": "Binney Street and Fulkerson Street",
+          "leg": "NW",
+          "weekdays_averaged": 34,
+          "first_day": "2026-09-14",
+          "last_day": "2026-10-30",
+          "vehicles_per_hour": 356.4,
+          "of_which_buses_all_operators": 2.5,
+          "bicycles_per_hour": 9.1,
+          "leg_note": "Counter sits at Binney/Fulkerson/Galileo Galilei Way. NW leg is Binney St toward the tracks and Cardinal Medeiros Ave (W is Galileo Galilei Way). Crossing about 110 m up the NW leg.",
+          "october_8_to_9_am_trend": {
+            "2020": {
+              "weekdays": 22,
+              "vehicles_per_hour": 170.0
+            },
+            "2021": {
+              "weekdays": 21,
+              "vehicles_per_hour": 365.0
+            },
+            "2022": {
+              "weekdays": 21,
+              "vehicles_per_hour": 10.0
+            },
+            "2023": {
+              "weekdays": 22,
+              "vehicles_per_hour": 121.0
+            },
+            "2024": {
+              "weekdays": 7,
+              "vehicles_per_hour": 148.0
+            },
+            "2026": {
+              "weekdays": 22,
+              "vehicles_per_hour": 346.0
+            }
+          }
+        },
+        "study_table17_am_vehicles": [
+          388,
+          "2019, Grand Junction Path Memo, via 2024 study Table 17"
+        ],
+        "inputs_8_to_9_am": {
+          "vehicles_per_hour": 356.4,
+          "vehicles_source": "Miovision counter, weekdays 2026-09-14 to 2026-10-30, 8 to 9 am",
+          "bicycles_per_hour": 9.1,
+          "bicycles_source": "Miovision counter, weekdays 2026-09-14 to 2026-10-30, 8 to 9 am",
+          "pedestrians_per_hour": 40,
+          "pedestrians_source": "2019 Grand Junction Pathway Memo, via 2024 study Table 6 (AM peak)",
+          "mbta_bus_trips_per_hour": 0,
+          "mbta_bus_trips_by_route": {}
+        },
+        "estimate_8_to_9_am": {
+          "vehicles": {
+            "stopped_per_hour": 31.7,
+            "delay_minutes_per_hour": 10.6
+          },
+          "bicycles": {
+            "stopped_per_hour": 0.8,
+            "delay_minutes_per_hour": 0.3
+          },
+          "pedestrians": {
+            "stopped_per_hour": 3.6,
+            "delay_minutes_per_hour": 1.2
+          },
+          "mbta_bus_trips": {
+            "stopped_per_hour": 0.0,
+            "delay_minutes_per_hour": 0.0
+          }
+        }
+      },
+      "Cambridge St": {
+        "crossing_key": "X 13035.5",
+        "lat": 42.372041,
+        "lon": -71.087812,
+        "massdot_aadt": {
+          "St_Name": "CAMBRIDGE STREET",
+          "AADT": 12458,
+          "AADT_Year": 2021,
+          "AADT_Deriv": 14,
+          "AADT_Deriv_text": "grown from prior year HPMS network"
+        },
+        "study_table17_am_vehicles": [
+          1074,
+          "2018, 325 Binney Street special permit application, via 2024 study Table 17"
+        ],
+        "inputs_8_to_9_am": {
+          "vehicles_per_hour": 1074,
+          "vehicles_source": "2018, 325 Binney Street special permit application, via 2024 study Table 17",
+          "bicycles_per_hour": null,
+          "bicycles_source": "no count found",
+          "pedestrians_per_hour": 151,
+          "pedestrians_source": "2019 Grand Junction Pathway Memo, via 2024 study Table 6 (AM peak)",
+          "mbta_bus_trips_per_hour": 8,
+          "mbta_bus_trips_by_route": {
+            "69": 8
+          }
+        },
+        "estimate_8_to_9_am": {
+          "vehicles": {
+            "stopped_per_hour": 95.5,
+            "delay_minutes_per_hour": 31.8
+          },
+          "bicycles": null,
+          "pedestrians": {
+            "stopped_per_hour": 13.4,
+            "delay_minutes_per_hour": 4.5
+          },
+          "mbta_bus_trips": {
+            "stopped_per_hour": 0.7,
+            "delay_minutes_per_hour": 0.2
+          }
+        }
+      }
+    },
+    "totals_5_crossings_8_to_9_am": {
+      "vehicles": {
+        "stopped_per_hour": 321.1,
+        "delay_minutes_per_hour": 107.0,
+        "crossings_included": 5
+      },
+      "bicycles": {
+        "stopped_per_hour": 26.7,
+        "delay_minutes_per_hour": 8.9,
+        "crossings_included": 4
+      },
+      "pedestrians": {
+        "stopped_per_hour": 95.8,
+        "delay_minutes_per_hour": 32.0,
+        "crossings_included": 5
+      },
+      "mbta_bus_trips": {
+        "stopped_per_hour": 3.2,
+        "delay_minutes_per_hour": 1.0,
+        "crossings_included": 5
+      }
+    },
+    "not_found": [
+      "No current (post-2019) pedestrian counts by crossing leg. Miovision pedestrian data are daily intersection totals across all crosswalks (dataset 7zcp-kyfg).",
+      "No current turning counts at Main St or Cambridge St crossings; the study's 2019 and 2018 counts are used. MassDOT AADTs for those segments are 2021 values grown from the HPMS network, not new counts.",
+      "No bike count at Cambridge St near the tracks, or Binney St other than Miovision.",
+      "MassDOT TDMS (MS2) count pages need an interactive browser session; not queried.",
+      "The Fort Washington (X 5287.5, Martin Annis Crossing) crossing is a path with no motor traffic; only the study's 2019 pedestrian count exists (31 AM)."
+    ]
+  }
+}

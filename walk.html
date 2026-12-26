@@ -983,6 +983,11 @@
       #detail .storeLinks a{padding:0;font-size:13px;font-weight:600;color:#176e7b;text-decoration:underline;text-underline-offset:3px}
       #detail .storeMore small{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:#526763}
 </style>
+      <style>
+      body.embed #searchbox, body.embed #views, body.embed #level, body.embed #toolbar, body.embed #map,
+      body.embed #nav, body.embed #junction, body.embed #detail, body.embed #notice, body.embed #crosshair,
+      body.embed #bikeRig { display: none !important; }
+    </style>
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1064,6 +1069,7 @@
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
               <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+              <label title="What could be: two-track passenger rail every 15 minutes, from the 2024 Grand Junction Transit Study. Not planned or funded."><input id="gj" type="checkbox"> Proposed Grand Junction rail</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
@@ -1221,6 +1227,6 @@
         <a href="Cambridge.html">Back to the atlas</a>
       </section>
     </div>
-    <script defer src="walk/app.js?v=d15f9697f4"></script>
+    <script defer src="walk/app.js?v=1738389edd"></script>
   </body>
 </html>
