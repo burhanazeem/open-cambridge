@@ -1,0 +1,712 @@
+{
+ "address": "137 Spring St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 5509,
+ "lot": "25-137",
+ "building_id": "480-31",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   768400.4744450531,
+   2960018.633388647
+  ],
+  "x_axis_deg": 80.38670518667611,
+  "z0_navd88_ft": 15.354299999999837
+ },
+ "checked": "2026-12-26",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/00/06/64/48.jpg",
+    "taken": "",
+    "server_date": "Thu, 13 Sep 2018 20:06:17 GMT"
+   }
+  ],
+  "sketches": [
+   "https://www.cambridgema.gov/Assess/PropertyDatabase/Sketches/211_1373_19452.jpeg"
+  ],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1373",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      ">8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "FRAME-CLAPBD"
+     ],
+     [
+      "Roof Material",
+      "TAR-GRAVEL"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "6,660"
+     ],
+     [
+      "Year Built",
+      "1905"
+     ]
+    ],
+    "areas": [
+     [
+      "BAS",
+      "First Floor",
+      2220.0
+     ],
+     [
+      "FUS",
+      "Upper Story, Finished",
+      4440.0
+     ],
+     [
+      "P_3",
+      "Balcony 3 Story",
+      210.0
+     ],
+     [
+      "UBM",
+      "Basement",
+      2220.0
+     ]
+    ]
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3b4a4829c967b9e2b42243aa50eb6ae582b66093",
+   "local_edits": false,
+   "fingerprint": "928e8ba971ba"
+  },
+  "built": "2026-12-26",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "medium",
+   "date": "2026-12-26"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 2617,
+   "covered": 1.0,
+   "median_ft": 0.1,
+   "bias_ft": 0.0,
+   "within_1ft": 0.985,
+   "over_3ft": 0.011
+  },
+  "walk_today": {
+   "returns": 2617,
+   "covered": 0.993,
+   "median_ft": 1.26,
+   "bias_ft": -1.26,
+   "within_1ft": 0.081,
+   "over_3ft": 0.01
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2468,
+   "assessor_sqft": 2220,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "guess": 102,
+   "photo": 84
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.7481384014684453,
+    -1.4588031634029919,
+    1.7782668188617987,
+    -61.39383338159751,
+    29.244201008389435,
+    6.1795139349435955,
+    1164.5653740747675
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.9749690063682044,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "137 Spring St",
+  "notes": [],
+  "unresolved": [
+   "No photo of the back or the far side: windows there are guesses. A photo or a visit would settle them.",
+   "The City's photo has no date in its metadata."
+  ],
+  "corners": {
+   "A.fl": [
+    -38.3,
+    17.0,
+    31.9
+   ],
+   "A.fr": [
+    -38.3,
+    -12.6,
+    31.9
+   ],
+   "A.bl": [
+    39.5,
+    17.0,
+    31.9
+   ],
+   "A.br": [
+    39.5,
+    -12.6,
+    31.9
+   ],
+   "B.fl": [
+    -5.1,
+    -12.6,
+    31.6
+   ],
+   "B.fr": [
+    -5.1,
+    -17.8,
+    31.6
+   ],
+   "B.bl": [
+    30.2,
+    -12.6,
+    31.7
+   ],
+   "B.br": [
+    30.2,
+    -17.8,
+    31.7
+   ],
+   "C.fl": [
+    -38.3,
+    -12.6,
+    32.0
+   ],
+   "C.fr": [
+    -38.3,
+    -17.8,
+    32.0
+   ],
+   "C.bl": [
+    -9.8,
+    -12.6,
+    31.6
+   ],
+   "C.br": [
+    -9.8,
+    -17.8,
+    31.6
+   ],
+   "c1.fl": [
+    27.4,
+    3.3,
+    36.3
+   ],
+   "c1.fr": [
+    27.4,
+    0.7,
+    36.3
+   ],
+   "c1.bl": [
+    29.9,
+    3.3,
+    36.3
+   ],
+   "c1.br": [
+    29.9,
+    0.7,
+    36.3
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1391,
+      219,
+      "C.fr"
+     ],
+     [
+      185,
+      507,
+      "A.bl"
+     ],
+     [
+      646,
+      1099,
+      -37.5,
+      16.2,
+      0.5
+     ]
+    ],
+    "edges": [
+     [
+      677,
+      2,
+      652,
+      923,
+      "A.fl"
+     ],
+     [
+      1351,
+      234,
+      1422,
+      905,
+      "C.fr"
+     ],
+     [
+      185,
+      523,
+      172,
+      800,
+      "A.bl"
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -4.5,
+      -11.8
+     ],
+     [
+      -10.6,
+      -11.8
+     ],
+     [
+      -10.6,
+      -13.8
+     ],
+     [
+      -37.5,
+      -13.8
+     ],
+     [
+      -37.5,
+      16.2
+     ],
+     [
+      38.7,
+      16.2
+     ],
+     [
+      38.7,
+      -11.7
+     ],
+     [
+      29.6,
+      -11.7
+     ],
+     [
+      29.6,
+      -13.8
+     ],
+     [
+      -4.5,
+      -13.8
+     ]
+    ],
+    "top": 31.89,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "note": "flat roof, mean miss 0.18 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     [
+      29.6,
+      -11.4
+     ],
+     [
+      29.6,
+      -16.9
+     ],
+     [
+      -4.5,
+      -16.9
+     ],
+     [
+      -4.5,
+      -11.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.033,
+       0.0,
+       31.72
+      ],
+      [
+       -0.033,
+       0.0,
+       32.71
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.36 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "C",
+    "area": [
+     [
+      -10.6,
+      -11.4
+     ],
+     [
+      -10.6,
+      -17.9
+     ],
+     [
+      -37.5,
+      -17.9
+     ],
+     [
+      -37.5,
+      -11.4
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.027,
+       0.0,
+       32.99
+      ],
+      [
+       -0.027,
+       0.0,
+       31.37
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.8,
+    "note": "gable roof, mean miss 0.49 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     27.4,
+     29.9,
+     0.7,
+     3.3
+    ],
+    "z": [
+     28.9,
+     36.3
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps 1",
+    "wall": "right",
+    "at": -17.6,
+    "z": 2.6,
+    "span": [
+     -29.3,
+     -24.7
+    ],
+    "count": 4,
+    "run": 0.87,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 2",
+    "wall": "right",
+    "at": -17.7,
+    "z": 2.6,
+    "span": [
+     11.6,
+     14.9
+    ],
+    "count": 4,
+    "run": 0.83,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "steps 3",
+    "wall": "left",
+    "at": 17.0,
+    "z": 2.6,
+    "span": [
+     9.1,
+     15.7
+    ],
+    "count": 9,
+    "run": 0.91,
+    "back": 1.3000000000000007,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#d9c795",
+   "trim": "#e6e3da",
+   "door": "#a12a26"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      784,
+      22,
+      870,
+      201
+     ],
+     [
+      784,
+      299,
+      876,
+      490
+     ],
+     [
+      788,
+      618,
+      884,
+      812
+     ],
+     [
+      994,
+      182,
+      1061,
+      322
+     ],
+     [
+      788,
+      926,
+      876,
+      981
+     ],
+     [
+      1200,
+      919,
+      1253,
+      960
+     ]
+    ],
+    "door": [
+     [
+      1024,
+      800,
+      1108,
+      1028
+     ]
+    ]
+   },
+   {
+    "on": "front A",
+    "panes": 2,
+    "px": [
+     [
+      1120,
+      170,
+      1241,
+      332
+     ],
+     [
+      1145,
+      412,
+      1262,
+      566
+     ],
+     [
+      1161,
+      671,
+      1280,
+      825
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "panes": 2,
+    "px": [
+     [
+      418,
+      222,
+      474,
+      375
+     ],
+     [
+      406,
+      449,
+      462,
+      599
+     ],
+     [
+      396,
+      699,
+      449,
+      806
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      564,
+      55,
+      606,
+      234
+     ],
+     [
+      554,
+      322,
+      599,
+      507
+     ],
+     [
+      542,
+      646,
+      588,
+      815
+     ],
+     [
+      359,
+      330,
+      378,
+      439
+     ],
+     [
+      293,
+      394,
+      322,
+      505
+     ],
+     [
+      261,
+      453,
+      273,
+      532
+     ],
+     [
+      228,
+      492,
+      246,
+      566
+     ],
+     [
+      342,
+      529,
+      363,
+      636
+     ],
+     [
+      281,
+      566,
+      308,
+      668
+     ],
+     [
+      250,
+      606,
+      263,
+      689
+     ],
+     [
+      212,
+      628,
+      234,
+      711
+     ],
+     [
+      335,
+      735,
+      351,
+      839
+     ],
+     [
+      268,
+      751,
+      298,
+      849
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     3.7
+    ],
+    "color": "#4a3b35"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     3.7
+    ],
+    "color": "#4a3b35"
+   },
+   {
+    "on": "C",
+    "z": [
+     -5,
+     3.7
+    ],
+    "color": "#4a3b35"
+   }
+  ],
+  "blank": [
+   "front C"
+  ],
+  "fill": true
+ }
+}
