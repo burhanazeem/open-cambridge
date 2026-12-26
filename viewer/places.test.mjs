@@ -8,7 +8,7 @@ import { places, placeFor, placeKey, nearbyPlace, matchPlaces, streetEntry, toGr
 test("each place opens on a connected street and can be rediscovered from there", () => {
   const { paths } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/streets.json.gz", import.meta.url))));
   const nav = createNavigator(paths);
-  const names = {central:"Massachusetts Ave", harvard:"Massachusetts Ave", mit:"Vassar St",
+  const names = {river:"River St",central:"Massachusetts Ave", harvard:"Massachusetts Ave", mit:"Vassar St",
     hampshire:"Hampshire St", alewife:"Fawcett St"};
   for (const site of places) {
     const pos = streetEntry(nav, site);
