@@ -7,13 +7,21 @@ import existing from "../walk/furniture.json" with { type: "json" };
 
 export const modes = ["fixtures","utilities","beneath"];
 const $ = id => document.getElementById(id);
+// Display tiers and radii only. The drawings supply horizontal routes.
+export const planNetworks = {
+  electric:["Electric","#ffc247",3.65,.43], gas:["Gas","#fb7070",4.45,.32],
+  comcast:["Comcast","#45e8e7",2.1,.25], verizon:["Verizon","#d599ff",2.85,.32],
+  telecom:["Telecom","#97da86",3.25,.23],
+};
 const networks = {
+  ...planNetworks,
   water:["Water","#62ccff",5], storm:["Storm","#55e2bf",6.6],
   sewer:["Sanitary","#ffab72",10], combined:["Combined","#e6a2ff",8.5],
   access:["Access","#d3ddeb",6], fittings:["Fittings","#c8e874",5],
   retired:["Retired","#908783",12], street:["Fixtures","#ffcc61",0],
 };
 const categories = {
+  ...Object.fromEntries(Object.keys(planNetworks).map(k=>[k,k])),
   water:"water", storm:"storm", trench:"storm", culvert:"storm", outfall:"storm",
   combined:"combined", sewer:"sewer", retired:"retired", manhole:"access",
   inlet:"access", pump:"access", vault:"access", valve:"fittings", fitting:"fittings"
@@ -101,8 +109,9 @@ export function pipeGeometry(rows,baseLights=new Set(),street,park=false){
   function tube(row,category,a,b,radius,shade=1){
     const d=b.clone().sub(a), len=d.length();
     if(!len)return;
-    const key=category+"-"+shade;
-    if(!bins.has(key))bins.set(key,{category,shade,items:[],matrices:[]});
+    const inferred=row[9]?.basis==="separate overhead layer";
+    const key=category+"-"+shade+"-"+inferred;
+    if(!bins.has(key))bins.set(key,{category,shade,inferred,items:[],matrices:[]});
     const batch=bins.get(key);
     batch.items.push({row});
     batch.matrices.push(new T.Matrix4().compose(a.clone().lerp(b,.5),
@@ -119,7 +128,7 @@ export function pipeGeometry(rows,baseLights=new Set(),street,park=false){
       }
     }
     const category=categories[kind];
-    if(!category || row[4]?.startsWith("Proposed."))continue;
+    if(!category || (!planNetworks[kind] && row[4]?.startsWith("Proposed.")))continue;
     const depth=networks[category][2];
     for(const p of paths){
       const x=p[0]/10,z=-p[1]/10;
@@ -138,27 +147,35 @@ export function pipeGeometry(rows,baseLights=new Set(),street,park=false){
       // Known endpoints are estimates relative to local ground. With one
       // endpoint, continue level. Do not infer a surveyed gradient.
       const from=start??end??depth,to=end??start??depth;
-      const radius=kind==="vault"?.16:diam?Math.max(.12,diam/24):kind==="trench"?.35:.64;
-      const step=i=>Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]);
+      const radius=planNetworks[kind]?planNetworks[kind][3]:kind==="vault"?.16:diam?Math.max(.12,diam/24):kind==="trench"?.35:.64;
+      const step=i=>Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1])/10;
       let len=0,t=0;
       for(let i=2;i<p.length;i+=2)len+=step(i);
       let a=new T.Vector3(x,-from,z);
       for(let i=2;i<p.length;i+=2){
         t+=step(i);
         const b=new T.Vector3(p[i]/10,-T.MathUtils.lerp(from,to,t/(len||1)), -p[i+1]/10);
-        tube(row,category,a,b,radius);
-        if(kind!=="vault" && i===2 && a.distanceTo(b)>1)
+        if(planNetworks[kind] && row[9]?.status==="proposed"){
+          // Six feet on, three off. Keep dash phase across vertices.
+          const span=step(i), begin=t-span;
+          for(let d=begin-begin%9;d<t;d+=9){
+            const start=Math.max(d,begin), end=Math.min(d+6,t);
+            if(end>start)tube(row,category,a.clone().lerp(b,(start-begin)/span),
+              a.clone().lerp(b,(end-begin)/span),radius);
+          }
+        }else tube(row,category,a,b,radius);
+        if(!planNetworks[kind] && kind!=="vault" && i===2 && a.distanceTo(b)>1)
           tube(row,category,a,a.clone().lerp(b,.32/a.distanceTo(b)),radius*1.16,.73);
         a=b;
       }
     }
   }
-  for(const {category,shade,items,matrices} of bins.values()){
+  for(const {category,shade,inferred,items,matrices} of bins.values()){
     const color=new T.Color(networks[category][1]).multiplyScalar(shade);
     const mat=new T.MeshLambertMaterial({color,emissive:color,emissiveIntensity:.36,side:T.FrontSide});
     const mesh=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,12),mat,items.length);
     matrices.forEach((m,i)=>mesh.setMatrixAt(i,m));
-    mesh.userData={category,items};
+    mesh.userData={category,items,inferred};
     root.add(mesh);
   }
   root.userData.props=props;
@@ -176,7 +193,22 @@ async function load(path,compressed=false){
 }
 export function networkViewer(scene,redraw,switchMode,lights){
   let baseLights;
-  let mode="",pack,index,block,stamp,loading;
+  let mode="",scope="wet",pack,index,block,stamp,loading,routes;
+  const inScope=key=>key==="street" || scope==="all" || (scope==="dry")===Object.hasOwn(planNetworks,key);
+  const filters=new Map();
+  const inferred=$("networkInferred");
+  inferred.onchange=()=>switchMode(mode);
+  const scopes=Array.from(document.querySelectorAll("[data-scope]"));
+  for(const btn of scopes)btn.onclick=()=>switchMode(mode,true,btn.dataset.scope);
+  function status(){
+    const dest=$("networkStatus"), plans=scope!=="wet" && mode!=="fixtures";
+    if(!stamp)return;
+    const count=(routes?.cells[stamp]||[]).filter(i=>inferred.checked ||
+      routes.rows[i][9].basis!=="separate overhead layer").length;
+    dest.textContent=!index.cells[stamp]?"Beyond city grid":"Grid "+stamp+" · "+
+      (plans?(!routes?"Routes unavailable":count?count+" plan traces":"No traces here"):"sources")+" ↗";
+    dest.href="grid/#"+stamp+(plans?"~routes"+(inferred.checked?"":"~direct"):"");
+  }
   const off=new Set(["retired"]);
   const backdrop=new T.Group();
   const floor=new T.Mesh(new T.PlaneGeometry(3000,3000),new T.MeshBasicMaterial({color:0x102333,fog:false}));
@@ -190,7 +222,8 @@ export function networkViewer(scene,redraw,switchMode,lights){
     if(!block)return;
     for(const m of block.children){
       const key=m.userData.category;
-      m.visible=!off.has(key) && (mode!=="fixtures" || key==="street");
+      m.visible=inScope(key) && !off.has(key) && (mode!=="fixtures" || key==="street") &&
+        (!m.userData.inferred || inferred.checked);
     }
     redraw();
   };
@@ -204,6 +237,7 @@ export function networkViewer(scene,redraw,switchMode,lights){
       btn.setAttribute("aria-pressed",String(!off.has(key)));
       clear();visible();
     };
+    filters.set(key,btn);
     $("networkFilters").append(btn);
   }
   const tabs=Array.from(document.querySelectorAll("[data-network]"));
@@ -218,8 +252,12 @@ export function networkViewer(scene,redraw,switchMode,lights){
     $(id+"Value").textContent=$(id).value+(id==="cityOpacity"?"%":" ft");
     redraw();
   };
-  function setView(next){
-    mode=next; clear();
+  function setView(next,nextScope=scope){
+    mode=next; scope=nextScope; clear();
+    for(const [key,button] of filters)button.hidden=!inScope(key);
+    for(const btn of scopes)btn.setAttribute("aria-pressed",String(btn.dataset.scope===scope));
+    $("networkLegend").hidden=scope==="wet";
+    status();
     $("networkPanel").hidden=!mode;
     $("networkWet").hidden=mode==="fixtures";
     $("networkHeight").hidden=mode!=="beneath";
@@ -229,8 +267,11 @@ export function networkViewer(scene,redraw,switchMode,lights){
     }
     if(!loading){
       $("networkStatus").textContent="Opening City GIS…";
-      loading=Promise.all([load("index.json"),load("core.json.gz",true)]).then(data=>{
-        [index,pack]=data;redraw();
+      loading=Promise.all([load("index.json"),load("core.json.gz",true),
+        load("routes.json.gz",true).catch(()=>null)]).then(data=>{
+        [index,pack,routes]=data;
+        if(routes)Object.assign(index.sources,routes.sources);
+        redraw();
       }).catch(()=>{loading=null;$("networkStatus").textContent="GIS load failed. Reopen to retry.";});
     }
     if(mode!=="fixtures")scene.add(backdrop);else backdrop.removeFromParent();
@@ -243,11 +284,12 @@ export function networkViewer(scene,redraw,switchMode,lights){
       if(key!==stamp){
         dispose(block);clear();
         baseLights??=new Set(lights().map(([x,y])=>x+","+y));
-        block=pipeGeometry(vicinity(pack,i,j),baseLights,street,park);
+        const here=vicinity(pack,i,j);
+        if(routes)here.push(...vicinity(routes,i,j));
+        block=pipeGeometry(here,baseLights,street,park);
         scene.add(block);
         stamp=key;visible();
-        $("networkStatus").textContent=index.cells[key]?"Grid "+key+" · sources ↗":"Beyond city grid";
-        $("networkStatus").href="grid/#"+key;
+        status();
         backdrop.position.set(i*index.width,-55,j*index.width);
       }else if(block.userData.street!==street || block.userData.park!==park){
         syncStreetSymbols(block,street,park);
@@ -273,9 +315,12 @@ export function networkViewer(scene,redraw,switchMode,lights){
     selection.style.setProperty("--hue",networks[hit.object.userData.category][1]);
     $("networkTitle").textContent=title||meta.label;
     $("networkInfo").textContent=info || (fixtures.has(kind)?"Generic symbol at a mapped location.":"Depth and size may be schematic.");
+    if(planNetworks[kind]){
+      $("networkInfo").textContent+=" "+[meta.date,row[9].layer].filter(Boolean).join(" · ");
+    }
     $("networkSource").textContent=meta.label+" · "+id+" ↗";
     $("networkSource").href=meta.url;
     return true;
   }
-  return {get mode(){return mode;},get selected(){return !selection.hidden;},setView,render,pick,clear};
+  return {get mode(){return mode;},get scope(){return scope;},get selected(){return !selection.hidden;},setView,render,pick,clear};
 }

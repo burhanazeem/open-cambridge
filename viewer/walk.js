@@ -835,7 +835,7 @@ function localStep(feet){
   return true;
 }
 let riverDesign=false, riverRoute=null, utilities=null, network=null;
-function setNetwork(next,update=true){
+function setNetwork(next,update=true,scope){
   if(next){
     if(utilities.mode)setUnderground("");
     if(riverDesign || riverRoute){
@@ -851,13 +851,15 @@ function setNetwork(next,update=true){
   evening?.dispose();evening=null;
   transparentStreet(ground,null);
   xrayGround(false);
-  network.setView(next);
+  network.setView(next,scope);
   if(!next && trains?.visible && trains.xray)xrayGround(true);
   if(update){
     const s=at();
     const target="point="+Math.round(s.x)+","+Math.round(s.y)+(next&&foot?"~field":"");
+    const filter=(network.scope==="dry"?"~routes":network.scope==="all"?"~networks":"")+
+      ($("networkInferred").checked?"":"~direct");
     if(next || location.hash.startsWith("#point="))
-      history.replaceState(null,"",viewLink(target,state)+(next?"~"+next:""));
+      history.replaceState(null,"",viewLink(target,state)+(next?filter+"~"+next:""));
   }
   renderer.shadowMap.needsUpdate=true;
   dirty=true;
@@ -2555,7 +2557,8 @@ async function start() {
     if (loc === "riverbend") return goPoint(-3716.99, -1971.95, "Riverbend Park", null, true);
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
     if (point) {
-      const layer=modes.find(m=>gridModes.includes(m));
+      const scope=modes.includes("routes")?"dry":modes.includes("networks")?"all":"wet";
+      const layer=modes.find(m=>gridModes.includes(m)) || (scope!=="wet"?"utilities":"");
       await goPoint(+point[1],+point[2]);
       if(layer && focusB?.[0]===+point[1] && focusB[1]===+point[2]){
         pos=nav.nearest(+point[1],+point[2]);
@@ -2565,7 +2568,8 @@ async function start() {
           notice("Off-street view · nearest street shown · WASD to move",3800);
         }
         turnToPath();
-        setNetwork(layer);
+        $("networkInferred").checked=!modes.includes("direct");
+        setNetwork(layer,true,scope);
       }
       return;
     }
