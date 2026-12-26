@@ -1,3 +1,5 @@
+import { showChecks } from "./site-checks.mjs";
+import { scenarioPanel, wireProposal } from "./scenarios.mjs";
 import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { streetsideLife } from "./streetside-life.mjs";
@@ -754,6 +756,7 @@ function parcelOverlay() {
 }
 // "allowed" remains the URL key for existing links. Only the opaque estimate
 // hides mapped buildings, and only when a shape exists for this parcel.
+let siteMaps, baseOnly = false;
 let envelopes, envelopesLoading, envelope, envelopeHeight, envelopeShown = "", cleared = -1;
 function setEnvelopeMode(mode) {
   state.envelope = mode;
@@ -788,7 +791,7 @@ function fitEnvelope() {
   state.range = clamp(Math.max(Math.min(Math.max(e - w, n - s) * 2, 480), fit), 240, 950);
 }
 function envelopeOverlay(loc = "") {
-  const key = loc && loc + state.envelope;
+  const key = loc && loc + state.envelope + baseOnly;
   if (key === envelopeShown) return;
   dispose(envelope);
   if (cam.view?.enabled && !(loc && envelopeShown.startsWith(loc))) cam.clearViewOffset();
@@ -797,7 +800,7 @@ function envelopeOverlay(loc = "") {
   $("estimateNote").hidden = true;
   dirty = true;
   if (!loc) return;
-  envelope = envelopeMesh(envelopes.lots[loc][0], state.envelope === "compare");
+  envelope = envelopeMesh(envelopes.lots[loc][0], state.envelope === "compare", baseOnly);
   envelopeHeight = new T.Box3().setFromObject(envelope).max.y;
   city.add(envelope);
   envelopeShown = key;
@@ -853,11 +856,27 @@ async function showEnvelope() {
     render('<div class="envelopeModes" role="group" aria-label="Housing estimate">' +
       (drawn ? button("allowed", "Est. shape") + button("compare", "Compare") : '<span>No shape drawn</span>') +
       button("", "Hide") + "</div>" + (drawn ? key : "") + linksToLot +
+      '<details id="siteChecks"><summary>Checking site maps…</summary><div></div></details>' +
+      scenarioPanel(envelopes, loc, p[5], baseOnly) +
       notes.lines.map((line) => "<p>" + clean(line) + "</p>").join("") +
       (links.length ? "<small>City maps and ordinances through " + clean(envelopes.through) + ". § " +
         clean(sections.join(", ")) + " · " + links.map(([name, url]) => '<a href="' + clean(url) +
         '" target="_blank" rel="noopener">' + clean(name) + " ↗</a>").join(" ") +
         ' <a href="https://github.com/burhanazeem/open-cambridge/blob/main/ZONING.md" target="_blank" rel="noopener">Method ↗</a></small>' : ""));
+    const checks = el.querySelector("#siteChecks");
+    siteMaps ??= dataFile("walk/site-checks.json.gz?v=@@CHECKS@@").catch(() => {
+      siteMaps = null;
+      return null;
+    });
+    siteMaps.then(data => {
+      if (checks.isConnected) showChecks(checks, data, loc);
+    });
+    wireProposal(el, envelopes, loc);
+    const toggle = el.querySelector("#extraHeight");
+    if (toggle) toggle.onchange = () => {
+      baseOnly = !toggle.checked;
+      envelopeOverlay(loc);
+    };
   } catch (e) {
     envelopesLoading = null;
     if (!el.isConnected || $("detail").hidden || state.envelope !== mode) return;
