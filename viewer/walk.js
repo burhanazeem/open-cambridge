@@ -68,6 +68,7 @@ import { materials, sky, clamp } from "./finishes.js";
 import { houses, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
+import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import { generateTrees, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
@@ -222,8 +223,12 @@ function showTrainCard(info, x, y) {
       : info.height != null ? "Elevated, about " + Math.round(info.height) + " ft up" : "" });
   showCard(card, x, y);
 }
-function showCard(card, x, y) {
-  const tip = $("trainTip");
+function hideTreeCard() { $("treeTip").hidden = true; }
+function showTreeCard(card, x, y) {
+  showTrainCard(null);
+  showCard(card, x, y, $("treeTip"));
+}
+function showCard(card, x, y, tip = $("trainTip")) {
   tip.replaceChildren();
   const title = document.createElement("strong");
   title.textContent = card.title;
@@ -329,7 +334,7 @@ async function showBuses(on) {
   else url.searchParams.delete("buses");
   history.replaceState(null, "", url);
   if (on) {
-    busesLoading ??= walkBuses(city, nav, terrain);
+    busesLoading ??= walkBuses(city, nav, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
     try {
       const loaded = await busesLoading;
       if (request !== busRequest || !$("buses").checked) return;
@@ -377,7 +382,7 @@ async function showTrains(on) {
   else url.searchParams.delete("trains");
   history.replaceState(null, "", url);
   if (on) {
-    trainsLoading ??= walkTrains(city, water, terrain);
+    trainsLoading ??= walkTrains(city, water, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
     try {
       const loaded = await trainsLoading;
       if (request !== trainRequest || !$("trains").checked) return;
@@ -489,6 +494,7 @@ const requestBuildings = geometryJobs(
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
+let inventory, treeRecords;
 function blockTrees(x, y, along, local) {
   const ordered = [];
   const tree = (...point) => ordered.push(point);
@@ -499,7 +505,7 @@ function blockTrees(x, y, along, local) {
   const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
   points.sort((a, b) => distance(a) - distance(b));
   const detailed = points.slice(0, maxTrees);
-  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11);
+  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11, false, ...(treeRecords.get(p) || []));
   // Keep the next blocks shaded. The far crowns share the same three
   // batches, colors and tree inventory as the full branch geometry.
   if (along) {
@@ -510,7 +516,7 @@ function blockTrees(x, y, along, local) {
       distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
     farTrees.sort((a, b) => distance(a) - distance(b));
     for (const p of farTrees.slice(0, compact ? 70 : 175))
-      tree(p[0]/10, -p[1]/10, p[2] || 11, true);
+      tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...(treeRecords.get(p) || []));
   }
   return ordered;
 }
@@ -740,6 +746,7 @@ async function buildBlock(seq, x, y, force) {
   $("stopSigns").disabled = !illustratedStreet;
   $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
+  hideTreeCard();
   trees = t;
   trees.visible = !state.roof;
   ids = pilot;
@@ -2359,7 +2366,15 @@ function pick(x, y) {
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   if(network.pick(ray))return;
   const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
-  for (let hit of ray.intersectObject(solids, true)) {
+  const walls = ray.intersectObject(solids, true);
+  if (!state.roof && !network.mode && !utilities.mode && inventory) {
+    const record = treeHit(ray, trees, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
+    if (record !== undefined) {
+      showTreeCard(treeCard(inventory, record), x, y);
+      return;
+    }
+  }
+  for (let hit of walls) {
     if (hit.distance > wall) return;
     const d = hit.object.userData,
       b = d.bldgID
@@ -2632,6 +2647,9 @@ function controls(locate) {
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
+  document.addEventListener("pointerdown", hideTreeCard);
+  document.addEventListener("keydown", hideTreeCard);
+  canvas.addEventListener("wheel", hideTreeCard);
   canvas.onpointerdown = (e) => {
     if (captured()) {
       if (e.button === 0) {
@@ -2656,7 +2674,7 @@ function controls(locate) {
   let hoverWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
-      if (!utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
+      if ($("treeTip").hidden && !utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
         hoverWait = performance.now();
         showTrainCard(vehicleAt(e.clientX, e.clientY), e.clientX, e.clientY);
       }
@@ -3160,11 +3178,13 @@ async function start() {
     return null;
   });
   let cityData;
-  [cityData, sidewalkData, paintData] = await Promise.all([
+  [cityData, sidewalkData, inventory, paintData] = await Promise.all([
     readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
+    supplement("walk/tree-inventory.json.gz?v=20261130"),
     supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
   ]);
   ({ P, B, water, streets } = cityData);
+  treeRecords = treeIndex(streets.trees, inventory);
   const measured = await elevation;
   if (measured) {
     try {

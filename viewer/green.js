@@ -1,3 +1,4 @@
+import { shapeCrown } from "./tree-records.mjs";
 // Distances in feet. Tree caliper is the diameter at breast height, in inches.
 // Foliage, bark and shadows are generated locally. No image requests at runtime.
 const TAU = 2 * Math.PI;
@@ -314,7 +315,16 @@ function treeGeometry(T, curb, castShadows) {
       last = start;
     }
   }
-  function tree(x, z, dbh = 14, distant = false) {
+  function tree(x, z, dbh = 14, distant = false, form = "", record = -1) {
+    const stems = wood.pos.length, spraysStart = leaves.pos.length;
+    const firstWood = wood.ix.length / 3, firstLeaf = leaves.ix.length / 3;
+    function finishTree() {
+      if (record < 0) return;
+      shapeCrown(wood, stems, x, z, bottom, size, form, false);
+      shapeCrown(leaves, spraysStart, x, z, bottom, size, form, true);
+      (wood.ranges ??= []).push(firstWood, wood.ix.length / 3, record);
+      (leaves.ranges ??= []).push(firstLeaf, leaves.ix.length / 3, record);
+    }
     const d = clamp(Number(dbh) || 14, 4, 40);
     const r = random((Math.round(x * 131 + z * 32277) ^ Math.round(919 * d)) | 0);
     const radius = d / 28;
@@ -339,6 +349,7 @@ function treeGeometry(T, curb, castShadows) {
         const c = pt(x+sx+Math.sin(angle)*shell, center+size*(n/11-.42), z+sz+Math.cos(angle)*shell);
         card(c, size*1.57, size*1.43, angle, 1.02+.5*r(), r()-.5, .65+.046*n, n%4, palette);
       }
+      finishTree();
       crown=null;
       return;
     }
@@ -482,6 +493,7 @@ function treeGeometry(T, curb, castShadows) {
       );
     }
     crown = null;
+    finishTree();
     const reach = center * (0.3 + r() * 0.12);
     shadePatch(x - reach, z - reach * 0.59, size * 2.96, size * 2.74, 0.4);
     shadePatch(x - reach * 0.8, z - reach * 0.67, size * 2.2, size * 2.2, 0.16);
@@ -545,6 +557,10 @@ function treeGeometry(T, curb, castShadows) {
       uv: new Float32Array(b.uv),
       ix: new Index(b.ix),
     };
+    if (b.ranges?.length) {
+      data.ranges = new Uint32Array(b.ranges);
+      b.ranges.length = 0;
+    }
     if (b === shadows) {
       data.col = new Float32Array((b.col.length / 3) * 4).fill(1);
       for (let i = 0; i < b.col.length; i += 3) data.col[(i / 3) * 4 + 3] = b.col[i];
@@ -642,6 +658,7 @@ export function greenery(T, scene, curb = 0, { castShadows = false } = {}) {
       const mesh = new T.Mesh(g, m);
       mesh.castShadow = castShadows;
       mesh.name = name;
+      if (b.ranges) mesh.userData.treeRanges = b.ranges;
       scene.add(mesh);
     }
     if (wood) mount("Street trees • bark", wood, bark, {});

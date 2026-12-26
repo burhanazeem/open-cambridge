@@ -1,3 +1,4 @@
+import { fleetPaint } from "./fleet-glass.mjs";
 // Live trains in the street view. Positions come from the MBTA V3 API, requested from the browser
 // every 15 seconds only while trains are shown (rail.js fetchLive). The MBTA reports one point per
 // train; each train is drawn with its cars laid behind that point along the nearest service shape
@@ -15,8 +16,9 @@
 //   counts, on a plain schematic deck; the bridge and viaduct themselves are not modeled.
 //   Everywhere else trains sit on the ground.
 // - Car lengths, widths, heights and colors are rounded public figures for each fleet, built
-//   from boxes. No photographs, logos or numbers. Cars follow the service shape, which is a
+//   as fleet illustrations, with simplified distant cars. Cars follow the service shape, which is a
 //   drawing aid rather than a surveyed track.
+import { railGeometry } from "./fleet-detail.mjs";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
@@ -177,7 +179,7 @@ function displayProfile(source, cum) {
   return { grade, depth_ft: depth, height_ft: height };
 }
 
-export async function walkTrains(scene, water, terrain) {
+export async function walkTrains(scene, water, terrain, environment) {
   const ground = (e, n) => (terrain ? terrain.elevationAt(e, n) : 0);
   const [response, depthResponse, fleetResponse] = await Promise.all([fetch("data/service-shapes.json"),
     fetch("data/rail-depth.json").catch(() => null), fetch("data/train-fleet.json").catch(() => null)]);
@@ -213,8 +215,9 @@ export async function walkTrains(scene, water, terrain) {
   };
 
   const group = new T.Group();
-  group.name = "Scheduled trains";
+  group.name = "Live trains";
   const PER = 90;
+  const closeMaterial = fleetPaint(environment);
   const solidMaterial = new T.MeshLambertMaterial({ vertexColors: true });
   // Underground cars use the same solid material at their estimated depth. X-ray works as a cutaway:
   // the street view makes the ground see-through (walk.js xrayGround), so buildings still hide a train
@@ -222,11 +225,12 @@ export async function walkTrains(scene, water, terrain) {
   // A slight glow keeps them readable in the shadow and haze below the street.
   const ghostMaterial = new T.MeshLambertMaterial({ vertexColors: true, emissive: "#5a5f66", fog: false });
   const kinds = new Map();
-  function kind(route, variant) {
-    const key = route + ":" + variant;
+  function kind(route, variant, close) {
+    const key = route + ":" + variant + ":" + close;
     if (!kinds.has(key)) {
-      const geometry = carGeometry(CONSISTS[route], variant);
-      const solid = new T.InstancedMesh(geometry, solidMaterial, PER), ghost = new T.InstancedMesh(geometry, ghostMaterial, PER);
+      const geometry = (close ? railGeometry : carGeometry)(CONSISTS[route], variant, route);
+      const solid = new T.InstancedMesh(geometry, close ? closeMaterial : solidMaterial, PER), ghost = new T.InstancedMesh(geometry, ghostMaterial, PER);
+      solid.receiveShadow = true;
       for (const mesh of [solid, ghost]) {
         mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
         mesh.frustumCulled = false;
@@ -370,7 +374,9 @@ export async function walkTrains(scene, water, terrain) {
         const underground = undergroundAt(match.index, car.mid);
         if (underground == null) return;
         const variant = car.lead ? "loco" : final === 0 ? "single" : i === 0 ? "head" : i === final ? "tail" : "car";
-        const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
+        if (underground && !xray) return;
+        const close = Math.hypot(car.center[0] - x, car.center[1] - y) < 610;
+        const k = kind(vehicle.route, variant, close), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
         if (underground) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;

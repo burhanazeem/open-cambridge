@@ -1,3 +1,4 @@
+import { mcdonough } from "./midway-fronts.mjs";
 import { garage } from "./avenue-garage.mjs";
 import { religiousCenter, leeBuilding, bosworth } from "./avenue-campus.mjs";
 // Street studies from the river to Plympton Street. See walk/AVENUE-SOUTH.md.
@@ -557,7 +558,7 @@ function bookshop(f, p, shops, storefront) {
     box(w / 2, 0, 1, w - 6, 14.26, 0.61, iron);
     for (let i = -2; i <= 2; i++) {
       const x = w / 2 + (i * (w - 6)) / 5;
-      glass(x, i ? 0.85 : 0.32, 1.37, (w - 6) / 5 - 0.45, 12.72, i ? 2 : 3, 0.1);
+      glass(x, i ? 0.85 : 0.32, 1.37, (w - 6) / 5 - 0.45, 12.72, i ? 8 : 9, 0.1);
       if (i && f.fine) {
         for (let j = 0; j < 3; j++)
           for (let k = -2; k <= 2; k++) {
@@ -568,6 +569,19 @@ function bookshop(f, p, shops, storefront) {
             box(xx, y + 0.62, 1.52, 0.63, 0.12, 0.06, limestone);
           }
       }
+    }
+    if (f.fine) {
+      const step = (w - 6) / 5;
+      for (let i=-2; i<=2; i++) {
+        const x=w/2+i*step;
+        for (const s of [-1,1]) {
+          box(x+s*(step/2-.08),.31,1.48,.14,13.85,.28,iron);
+          if(!i)box(x+s*.32,3,1.64,.094,1.58,.22,0xbe9a62);
+        }
+        if(i)for(let j=0;j<3;j++)box(x,.96+j*.97,1.46,step-.24,.089,.31,oak);
+        box(x,11.91,1.46,step,.12,.26,iron);
+      }
+      box(w/2,14.25,1.31,w-4.5,.23,.82,0xb79152);
     }
     box(w / 2, 10.49, 1.42, w - 6, 0.36, 0.43, iron);
     sign(w / 2, 14.51, 1.39, w - 5, 2.61, "Harvard Book Store", 0x23272d, 0xe7c07d);
@@ -588,6 +602,15 @@ function masonry(f, p, base, floors) {
       const x = pitch * (i + 0.5),
         y = base + (j + 0.19) * step;
       light(p, x, y, Math.min(pitch * 0.54, 6.39), step * 0.61, 0.3, sand, 0);
+      if (f.fine && f.front && f.X>=-1860 && f.X<2340 && pitch>6.4 && step>7.3) {
+        const width=Math.min(pitch*.54,6.39);
+        box(x,y+.61*step+.4,.39,width+1.24,.18,1.28,limestone);
+        box(x,y-.52,.47,width+1.2,.19,1.09,oak);
+        for(const s of [-1,1]){
+          box(x+s*(width/2+.12),y,.52,.176,step*.61,.38,sand);
+          if(f.row%2===1)box(x+s*width*.173,y+.342*step,.565,.077,step*.268,.16,iron);
+        }
+      }
       if (f.fine) box(x, y + step * 0.61, 0.46, pitch * 0.56 + 0.63, 0.41, 0.89, 0xc09672);
     }
     if (j === 0 || j === count - 1) box(w / 2, base + (j + 1) * step, 0.47, w, 0.52, 0.99, sand);
@@ -623,6 +646,11 @@ export function southDesign(f, pen, study, shops, { storefront, arch }) {
       label = f.X > 3680 ? "ROXY’S ARCADE" : f.X > 3640 ? "VERVEINE" : f.X < 3590 ? "PAGU" : "";
     modern(f, pen, kind, floors, label);
   } else if (shops && kind === "corner") {
+    if (row === 5168 && w >= 55 && h >= 13) {
+      storefront(f, pen, h - 3.18, text.split("|"), "shop");
+      mcdonough(f, pen);
+      return true;
+    }
     storefront(f, pen, h - 2.4, text.split("|"), "shop");
     box(w / 2, h - 2.36, 0.47, w, 2.36, 1.35, color);
     for (let j = 0; j <= 6; j++) {

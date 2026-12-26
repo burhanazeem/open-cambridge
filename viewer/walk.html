@@ -1138,9 +1138,9 @@
         #search:not(:focus)::-webkit-search-cancel-button {display:none}
         #level button {padding-inline:6px}
       }
-          #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
-      #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
-      #trainTip p {margin:3px 0 0;color:#4d5a5b}
+          :is(#trainTip,#treeTip) {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
+      :is(#trainTip,#treeTip) strong {display:block;font-size:13px;margin-bottom:3px}
+      :is(#trainTip,#treeTip) p {margin:3px 0 0;color:#4d5a5b}
       .storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
       .storeIcon{flex:none;display:block}
       #detail .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -1299,9 +1299,10 @@
     <canvas
       id="scene"
       tabindex="0"
-      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a building to inspect its sources."
+      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a tree or building to inspect its sources."
     ></canvas>
     <div id="crosshair" aria-hidden="true" hidden></div>
+    <div id="treeTip" role="status" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
     <p id="estimateNote" role="status" hidden><strong>Housing estimate using height and setbacks.</strong>
