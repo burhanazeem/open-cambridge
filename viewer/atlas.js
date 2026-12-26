@@ -1,4 +1,5 @@
-import earcut from "earcut";
+// Preserve the shipped atlas triangulation independently of the Walk mesh builder.
+import earcut from "earcut-atlas";
 import { addressesByLot, addressList, createSearch, placeAddressTip } from "./addresses.mjs";
 import { bindSearchKeys } from "./search-keys.mjs";
 const $ = (id) => document.getElementById(id),
