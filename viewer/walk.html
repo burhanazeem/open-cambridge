@@ -1095,6 +1095,10 @@
       }
       @media(max-height:590px){:is(#utilityPanel,#networkPanel){top:79px;max-height:calc(100dvh - 146px)}:is(#pipeRecord,#networkRecord){bottom:65px;max-height:55dvh}}
       @media(max-width:365px){#riverControls a{display:none}}
+      #quickRace {display:inline-flex;align-items:center;gap:6px;padding:10px 13px;background:var(--warm);color:var(--ink);
+        border-radius:10px;text-decoration:none;box-shadow:var(--shade);font-weight:700;pointer-events:auto}
+      #quickRace:hover { background:var(--paper) }
+      @media(max-width:1210px){#quickRace {display:none}}
           #networkPanel a,#networkRecord a{display:block;margin-top:9px;color:#a8e8df;font-size:13px}
       #networkPanel #networkTabs{grid-template-columns:1fr 1fr 1fr}
       #networkPanel #networkFilters button{white-space:normal}
@@ -1151,6 +1155,7 @@
           <select id="avenueStops" aria-label="Jump to a stop on Mass Ave">
             <option value="" disabled selected>Mass Ave stops · 4.51 mi</option>
           </select>
+          <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
           <div id="places"></div>
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
@@ -1158,6 +1163,8 @@
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
         </nav>
       </details>
+      <a href="circuit.html" id="quickRace" title="Race the Charles Circuit from Mass Ave" aria-label="Race the Charles Circuit from Mass Ave">
+        <svg viewBox="0 0 21 20" width="19" height="19" aria-hidden="true" fill="currentColor"><path d="M2 2h2v16H2zM5 2h5v4H5zm5 4h5v4h-5zm5-4h5v4h-5zM5 10h5v4H5zm10 0h5v4h-5z"/></svg>Race</a>
       <div class="card" id="level">
         <button id="street" class="on">Street</button><button id="roof">Rooftops</button>
       </div>

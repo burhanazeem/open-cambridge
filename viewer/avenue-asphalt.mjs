@@ -4,8 +4,8 @@
 // The wheel paths and repairs are visual estimates, never lane markings.
 import { axisSegments } from "./avenue-catalog.mjs";
 
-function sections(paths, center, count) {
-  const lines = paths ? axisSegments(paths) : [];
+function sections(paths, center, count, alignment) {
+  const lines = alignment ?? (paths ? axisSegments(paths) : []);
   const near = lines
     .map(({ x, y, u, v, length }) => {
       const a = center.x - x,
@@ -112,10 +112,10 @@ const weathering = `
 }
 `;
 
-export function asphalt(shader, mobile, paths) {
+export function asphalt(shader, mobile, paths, alignment) {
   const n = mobile ? 4 : 7;
   const center = shader.uniforms.bsPlan?.value || { x: 2187.6, y: 4507 };
-  shader.uniforms.apSection = { value: sections(paths, center, n) };
+  shader.uniforms.apSection = { value: sections(paths, center, n, alignment) };
   const slot = "#include <roughnessmap_fragment>";
   shader.fragmentShader =
     "#define AP_COUNT " +

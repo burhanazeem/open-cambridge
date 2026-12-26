@@ -543,6 +543,9 @@ function southBank(parent, mobile, eye) {
         h = 44 + 254 * rand();
       box(t, s * (5000 + rand() * 440), h / 2, 173, 159, h, j % 2 ? 0x77848d : 0x87796f);
     }
+    // Only fill the Cambridge bank from out on the bridge. Close to MIT
+    // these proxies would cover the inventoried riverfront trees and ramp.
+    if (eye < 600) continue;
     for (let j = 0; j < 44; j++) {
       const d = s * (97 + 64 * j);
       trees.add(-106 + 32 * rand() - 0.067 * d, d, 24, 61, 73, 43 + rand() * 29, foliage[j % 5]);
