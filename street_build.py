@@ -57,7 +57,14 @@ def main():
     # Only numerical Three classes are needed to generate mesh buffers.
     buildings_version = bundle_worker('building-worker.js', ['THREE-LICENSE', 'EARCUT-LICENSE'],
                                       '--alias:three=three/src/Three.Core.js')
-    subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'walk.js','--minify','--bundle','--platform=browser','--outfile=../walk/app.js'],cwd=viewer,check=True)
+    # Reuse the two existing Carleton studies at the Kendall station without
+    # loading the whole river inventory inland or duplicating their heights.
+    carleton = [b for b in json.loads((output/'memorial-buildings.json').read_bytes())
+                if b[0] in (18211, 18213)]
+    subprocess.run([str(viewer/'node_modules/.bin/esbuild'), 'walk.js', '--minify',
+                    '--bundle', '--platform=browser', '--outfile=../walk/app.js',
+                    '--define:OC_CARLETON=' + json.dumps(carleton, separators=(',', ':'))],
+                   cwd=viewer, check=True)
     sites_version = hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12]
     bundle=output/'app.js'
     # Retain Boston Drive's MIT notice in the distributed Walk bundle.

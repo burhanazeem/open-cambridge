@@ -56,6 +56,9 @@ float bsAccess(vec3 eye,vec3 N){
   vec2 a=vec2(.869,.496);
   float visible=0.,weight=0.;
   float h=p.y+3.61;
+  #ifdef DISTRICT_WALL
+    h-=districtBase;
+  #endif
   for(int i=0;i<7;i++){
     float factor=mix(1.,max(.047,dot(a,aim)),facing);
     vec2 delta=a*bsPlan.z;
@@ -129,6 +132,18 @@ export function shaded(material, field, mobile, finish = "facade") {
     if (finish === "pave") asphalt(s, mobile, field.paths, field.alignment);
     else if (finish === "walk") sidewalkStone(s);
     else if (finish === "solid") streetStone(s);
+    else if (finish === "district") s.fragmentShader = grit + s.fragmentShader;
+    else if (finish === "trim") {
+      // Pigmented doors and rails should not acquire a mortar pattern
+      // from the brick colour heuristic on the Avenue's older masonry.
+      s.fragmentShader = grit + s.fragmentShader.replace("#include <color_fragment>", `
+        #include <color_fragment>
+        vec3 pt = cameraPosition - vViewPosition * mat3(viewMatrix);
+        vec2 st = vec2(pt.x + .63*pt.z, pt.y + .21*pt.z);
+        float nearTrim = 1.-smoothstep(.028,.15,length(fwidth(st)));
+        diffuseColor.rgb *= 1.+(aveGrain(floor(st*19.))-.5)*.138*nearTrim;
+      `);
+    }
     else {
       s.fragmentShader =
         grit + s.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n" + masonry);

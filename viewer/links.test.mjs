@@ -39,6 +39,8 @@ test("a point without a parcel keeps roof and geometry modes without a building 
   assert.equal(viewLink("point=-389,456", street), "#point=-389,456");
   assert.equal(pointViewLink("#point=-389,456~roof", street), "#point=-389,456");
   assert.equal(pointViewLink("#place=river", street), null);
+  assert.equal(pointViewLink("#district=one-kendall~geometry", street), "#district=one-kendall");
+  assert.equal(pointViewLink("#district=chapel", { roof: true, plain: true }), "#district=chapel~roof~geometry");
 });
 
 test("Riverbend preserves a cycling opt-out and both display modes across reload and history", () => {
@@ -79,11 +81,11 @@ test("Walk restores cycling mode and loads the destination once per history entr
 
 test("returning to a plain Walk link resets the lighting, finishes, speed and cycling", () => {
   const settings = (search) => walkSettings(new URLSearchParams(search));
-  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&memorial=0&avenue=0&surfaces=basic&grade=off&textures=0"), {
-    bike: true, light: "golden", pace: "stroll", memorial: false, avenue: false, textured: false, grade: false, textures: false,
+  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&memorial=0&avenue=0&districts=0&surfaces=basic&grade=off&textures=0"), {
+    bike: true, light: "golden", pace: "stroll", memorial: false, avenue: false, districts: false, textured: false, grade: false, textures: false,
   });
   assert.deepEqual(settings(""), {
-    bike: false, light: "springAfterRain", pace: 1, memorial: true, avenue: true, textured: true, grade: true, textures: true,
+    bike: false, light: "springAfterRain", pace: 1, memorial: true, avenue: true, districts: true, textured: true, grade: true, textures: true,
   });
 });
 
