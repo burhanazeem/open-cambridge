@@ -10,6 +10,13 @@
   "drawn": "2026-07-28",
   "url": "https://cambridgema.portal.opengov.com/records/1450428",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, July 28, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1450428": "2026-07-28"},
+   "version": 1
+  },
   "sheets": {
    "A010": "Lot shape and place on the lot",
    "A030": "Existing house and garage",

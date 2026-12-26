@@ -10,6 +10,13 @@
   "drawn": "2025-10-30",
   "url": "https://cambridgema.portal.opengov.com/records/1412829",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Issued for permit and construction, October 30, 2025. The survey and civil sheets say not for construction",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1412829": "2025-10-31"},
+   "version": 1
+  },
   "sheets": {"SP-100": "Place on the lot", "A-102": "Second floor outline", "A-103": "Third floor outline", "A-200": "Front elevation", "A-201": "Rear elevation", "A-202": "Side elevations"}
  },
  "notes": ["The drawings call this 4 Craigie Circle. The City lists the permit at 5 Craigie Circle, on the same lot.", "The three existing buildings on the lot stay.", "Lengths were read from the drawings at 1/4 inch to the foot.", "The bike shed, parking, roof hatch, rooftop equipment and the small brackets are left out. Brick, stone and siding colors are our best reading."],

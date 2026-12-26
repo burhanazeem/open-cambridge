@@ -6,10 +6,17 @@ import { parkwayTraffic } from "./parkway-traffic.mjs";
 import { streetsideLife } from "./streetside-life.mjs";
 import { streetContact } from "./street-contact.mjs";
 import { campusCanopy } from "./avenue-campus.mjs";
+import { addDecks } from "./neighborhoods/decks.mjs";
+import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
+import { projectSources } from "./commercial.mjs";
+import { districtStops, districtStop, districtFocus } from "./district-stops.mjs";
+import { gateOpenings, gates } from "./neighborhood-gates.mjs";
+import { stationWork, districtStudy, districtSites, districtLayer, districtHeight } from "./districts.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
 import { avenueStops, avenuePlace } from "./avenue-route.mjs";
 import { photoLinks } from "./avenue-sources.mjs";
-import { onAvenue, avenueLayer, isAvenueStudy } from "./avenue.mjs";
+import { stride, walkDetail, avenueRange, streetDensity, shadowTile, needsBlock, outsideOverlap } from "./walk-visibility.mjs";
+import { avenueDistance, onAvenue, avenueLayerSteps, skylineSteps, isAvenueStudy } from "./avenue.mjs";
 import { places, placeFor, placeKey, matchPlaces, nearbyPlace, streetEntry } from "./places.mjs";
 import { networkViewer, modes as gridModes } from "./city-layers.js";
 import { utilityViewer, transparentStreet } from "./river-cutaway.js";
@@ -18,18 +25,27 @@ import { bearing as riverYaw, grid as riverGrid, onBlock, sidewalk, stops } from
 import { placeView } from "./place-view.js";
 import { addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps, squareTrees, twinGlobe, yieldTraffic } from "./harvard-square.js";
 import { nearHarvard, squareBuilding } from "./harvard-square-data.mjs";
-import { addLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
+import { addLandmarks, prepareStata, publishLandmarks, landmarkFor, landmarks } from "./campus/landmarks.mjs";
 import { createFoundryFront, foundryDoor, foundryLot, foundryPhoto, foundryRow, oldFence,
   isFoundry, oldVestibule } from "./foundry.mjs";
 import { reflectSky } from "./window-sky.js";
 import { recordsFor } from "./walk-records.js";
 import { setWallFinish } from "./oc-materials.js";
 import { streetMaterials } from "./surfaces.js";
+import { blockFinish, crossingView, neighborhoodMaterials } from "./walk-paving.mjs";
+import { rampGrades } from "./ramp-grades.mjs";
+import { drawTactile } from "./tactile.mjs";
+import { drawApproachSigns } from "./approach-signs.mjs";
 import { afterRain, precipitation } from "./rain.js";
 import { createLighting, lightName } from "./lighting.js";
 import { watchLiveWeather } from "./live-weather.js";
 import { createSkyMenu } from "./sky-menu.mjs";
+import { createTimeMachine } from "./time-machine.mjs";
+import { createTimedSky } from "./timed-sky.mjs";
+import { createStarField } from "./sky-stars.mjs";
+import { skyURL, skyView } from "./sky-clock.mjs";
 import { streetscape } from "./intersection.js";
+import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, addressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
 import { bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
@@ -56,21 +72,27 @@ import {
   stepBike,
   treadPath,
 } from "./bike.mjs";
-import { drawGround } from "./ground.js";
-import { buildingSite, createTerrain, drapeGeometry, drapeGround, drapeDetails, drapeSquareDetails, drapeProps, drapeTrees, seatBuildings } from "./terrain.js";
+import { finishNow, runSlices } from "./slices.mjs";
+import { drawGroundSteps } from "./ground.js";
+import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeSquareDetails, drapeProps, drapeTrees, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
-import { houses, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
+import { housesSteps, ensureTiles, hasModel, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { dispose, disposeMaterials } from "./dispose.js";
+import { treeIndex, treeCard, treeHit } from "./tree-records.mjs";
 import { generateTrees, greenery } from "./green.js";
 import { TRIANGLE_FLOATS } from "./building-geometry.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
-import { riverPark, nearMemorial, memorialRecords, illustrateBank, localStreets } from "./memorial-layer.mjs";
+import { riverPark, nearMemorial, memorialDistance, memorialRecords, illustrateBankSteps, localStreets } from "./memorial-layer.mjs";
 import { selectPilot, buildPilot, mountPilot } from "./pilot.js";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
-import { walkTrains } from "./walk-trains.js";
+import { createTrips } from "./trips.js";
+import { frameRide, rideHeading } from "./ride-camera.js";
+import { walkBikes, roadway, buildingObstacles } from "./walk-bikes.js";
+import { bikeCard } from "./bikes.js";
+import { walkTrains, CONSISTS } from "./walk-trains.js";
 import { staleReport, trainCard } from "./rail.js";
-import { walkBuses } from "./walk-buses.js";
+import { walkBuses, stopStatus } from "./walk-buses.js";
 import { busCard } from "./bus.js";
 import { carFreeData, version, viewName } from "./car-free.js";
 import { furnishPlaza, nearSquare, pavePlaza, visiblePlaza } from "./walk-car-free.js";
@@ -97,7 +119,7 @@ const city = new T.Scene(),
   cam = new T.PerspectiveCamera(61, 1, STREET_NEAR, 1450),
   clock = new T.Clock(false),
   ray = new T.Raycaster();
-let avenue, river, riverStreets, bankRows;
+let district, avenue, skyline, river, riverStreets, bankRows;
 let contact, life, traffic;
 let streetMotion = false, streetTime = 0, streetWait = 0;
 const pocket = matchMedia("(max-width:760px), (pointer:coarse)");
@@ -112,6 +134,8 @@ let renderer,
   skybox,
   mats,
   surfaces,
+  sidewalkData,
+  paintData,
   groundMats,
   nav,
   streets,
@@ -154,6 +178,7 @@ let sharpness = 4,
   anchor = [Infinity, Infinity],
   stamp = 0,
   building = false,
+  pendingCenter = null,
   dirty = true,
   lastDraw = 0,
   held = new Set(),
@@ -166,8 +191,13 @@ let sharpness = 4,
   pendingHUD = null,
   shownMap;
 // Created with the other controls, after the opening view.
-let skyMenu;
+let skyMenu, timeMachine, timedSky, timedLook, updateStars;
+let trips, ride, vehicleColor, bikes, bikesFailure = false;
 const at = () => {
+  if (ride?.pose) {
+    const [x, y] = ride.pose.at;
+    return { x, y, name: ride.target.headsign || ride.target.route };
+  }
   const s = nav.sample(pos);
   return foot ? { ...s, x: foot[0], y: foot[1] } : s;
 };
@@ -193,8 +223,15 @@ function busAt(x, y) {
 // The Harvard Square what-ifs (viewer/walk-car-free.js). Null shows the streets as mapped.
 let square = null,
   squareRequest = 0;
-// A train car or a bus under the pointer, trains first.
-const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y);
+// Keep buildings in front of bike-share docks selectable.
+function stationAt(x, y) {
+  if (!bikes?.visible || localView) return null;
+  ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
+  const found = bikes.pick(ray);
+  if (!found || ray.intersectObject(solids, true)[0]?.distance < found.distance) return null;
+  return found;
+}
+const vehicleAt = (x, y) => trainAt(x, y) || busAt(x, y) || stationAt(x, y);
 // Only expire the visible card when its own feed changes or the report ages out.
 let transitTip;
 function expireTransitTip(layer, count) {
@@ -204,18 +241,34 @@ function expireTransitTip(layer, count) {
 }
 function showTrainCard(info, x, y) {
   const tip = $("trainTip");
+  if (info?.station) {
+    transitTip = { layer: bikes, id: info.station.id, x, y };
+    return showCard(bikeCard(info.station), x, y);
+  }
   const layer = info?.bus ? buses : trains;
   transitTip = info && { layer, retrieved: layer.retrieved, vehicle: info.vehicle };
   if (!info) return void (tip.hidden = true);
-  if (info.bus) return showCard(busCard(info.route, info.vehicle), x, y);
+  showCard(vehicleCard(info), x, y);
+}
+function vehicleCard(info) {
+  if (info.bus) {
+    const {vehicle} = info;
+    const card = busCard(info.route, {...vehicle, status: null});
+    const status = stopStatus(vehicle.status, buses.stops.get(vehicle.stop));
+    if (status) card.lines.splice(1, 0, status);
+    return card;
+  }
   const route = trains.data.routes.find((r) => r.id === info.route);
-  const card = trainCard({ fleet: trains.fleet, vehicle: info.vehicle, routeName: route?.name || info.route, car: info,
+  return trainCard({ fleet: trains.fleet, vehicle: info.vehicle, routeName: route?.name || info.route, car: info,
     where: info.depth != null ? "Underground, about " + Math.round(info.depth) + " ft down"
       : info.height != null ? "Elevated, about " + Math.round(info.height) + " ft up" : "" });
-  showCard(card, x, y);
 }
-function showCard(card, x, y) {
-  const tip = $("trainTip");
+function hideTreeCard() { $("treeTip").hidden = true; }
+function showTreeCard(card, x, y) {
+  showTrainCard(null);
+  showCard(card, x, y, $("treeTip"));
+}
+function showCard(card, x, y, tip = $("trainTip")) {
   tip.replaceChildren();
   const title = document.createElement("strong");
   title.textContent = card.title;
@@ -243,7 +296,14 @@ function xrayGround(on, g = ground) {
     if (!o.isMesh) return;
     if (on && !o.userData.solidMaterial) {
       o.userData.solidMaterial = o.material;
-      const see = (m) => Object.assign(m.clone(), { transparent: true, opacity: 0.16, depthWrite: false });
+      // River ripples write opaque alpha and own shared texture uniforms.
+      // A cutaway needs only a translucent water surface, never a second clock.
+      const see = (m) => {
+        const copy = m.isShaderMaterial && m.name === "Charles River ripples"
+          ? new T.MeshBasicMaterial({ color: 0x517983, side: m.side })
+          : m.clone();
+        return Object.assign(copy, { transparent: true, opacity: 0.16, depthWrite: false });
+      };
       o.material = Array.isArray(o.material) ? o.material.map(see) : see(o.material);
     } else if (!on && o.userData.solidMaterial) {
       for (const m of [o.material].flat()) m.dispose();
@@ -275,6 +335,7 @@ function shopAt(x, y) {
   return shops.pick(ray);
 }
 function showShopCard(items) {
+  trips?.close();
   closeDetails();
   setWalk(false);
   showTrainCard(null);
@@ -313,15 +374,68 @@ async function showShops(on) {
 }
 let trainRequest = 0, trainFailure = false;
 let busRequest = 0, busFailure = false;
-async function showBuses(on) {
+function busStatus() {
+  const ready = buses?.visible && buses.retrieved && !buses.error;
+  const text = buses?.error ? "MBTA unavailable · Retrying" : !ready ? "Checking the MBTA…" :
+    buses.count + (buses.count === 1 ? " bus" : " buses") + " within half a mile";
+  if ($("busStatus").textContent !== text) $("busStatus").textContent = text;
+  for (const id of ["routeOne", "nearestBus"]) if ($(id).disabled === !!ready) $(id).disabled = !ready;
+}
+
+async function visitBus(routeId) {
+  const here = at(), report = buses?.nearestReport(here.x, here.y, routeId);
+  if (!report) {
+    const text = routeId ? "No recent Route 1 report nearby." : "No recent bus reports nearby.";
+    $("busStatus").textContent = text;
+    $("placeSettings").open = false;
+    notice(text, 3200);
+    return;
+  }
+  $("placeSettings").open = false;
+  const { at: [x,y], heading, vehicle, route } = report;
+  const dx = Math.sin(heading), dy = Math.cos(heading);
+  // Try the curb side a short distance ahead of the bus. At a corner
+  // retreat to the road if a building would block the line of sight.
+  let eye;
+  const offsets = innerWidth < 650
+    ? [[49,14], [49,10], [48,-14], [42,6], [38,0]]
+    : [[37,19], [39,13], [37,-14], [34,6], [30,0]];
+  for (const [advance, side] of offsets) {
+    const e = x + advance*dx + side*dy, n = y + advance*dy - side*dx;
+    if ([.35,.65,.85,1].some(t => walls.inside(x+(e-x)*t,y+(n-y)*t))) continue;
+    eye = [e,n];
+    break;
+  }
+  if (!eye) { notice("No clear street view near this report.", 2700); return; }
+  // A successful finder action explicitly requests live buses, even if
+  // the ride had enabled them temporarily. Keep the chosen bus in view.
+  if (ride?.layer === "buses" && ride.borrowed) {
+    ride.borrowed = false;
+    const url = new URL(location.href);
+    url.searchParams.set("buses", "1");
+    history.replaceState(null, "", url);
+  }
+  if (utilities.mode) setUnderground("");
+  changeView(false);
+  const [e,n] = eye;
+  const target = { focus: [x,y], yaw: ang(x+6*dx-e,y+6*dy-n), tilt: .026 };
+  await goPoint(e, n, { stop: target });
+  if (focusB !== target.focus || !buses.visible) return;
+  history.replaceState(null, "", viewLink("point=" + Math.round(e) + "," + Math.round(n), state));
+  notice("Route " + (route?.name || vehicle.route) + " · MBTA report · Select bus for details", 3300);
+}
+
+async function showBuses(on, persist = true) {
   const request = ++busRequest;
+  $("busJump").hidden = !on;
+  if (on) busStatus();
   dirty = true; // Hide staged traffic even while the live layer is loading.
   const url = new URL(location.href);
   if (on) url.searchParams.set("buses", "1");
   else url.searchParams.delete("buses");
-  history.replaceState(null, "", url);
+  if (persist) history.replaceState(null, "", url);
   if (on) {
-    busesLoading ??= walkBuses(city, nav, terrain);
+    busesLoading ??= walkBuses(city, nav, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
     try {
       const loaded = await busesLoading;
       if (request !== busRequest || !$("buses").checked) return;
@@ -362,14 +476,28 @@ async function showSquare(view, move = false) {
   if (view === "brattle" && move && !state.plain && !state.roof && Math.hypot(at().x + 2160, at().y + 1695) > 140) return goPlace(brattleEnd(), true);
   await loadBlock(true);
 }
-async function showTrains(on) {
+function showBikes(on) {
+  const url = new URL(location.href);
+  if (on) url.searchParams.set("bikes", "1");
+  else url.searchParams.delete("bikes");
+  history.replaceState(null, "", url);
+  if (on) bikes ??= walkBikes(city, nav, buildingObstacles(B), roadway(streets.roads), terrain);
+  if (bikes) bikes.visible = on;
+  if (!on) {
+    bikesFailure = false;
+    if (transitTip?.layer === bikes) showTrainCard(null);
+  }
+  dirty = true;
+}
+
+async function showTrains(on, persist = true) {
   const request = ++trainRequest;
   const url = new URL(location.href);
   if (on) url.searchParams.set("trains", "1");
   else url.searchParams.delete("trains");
-  history.replaceState(null, "", url);
+  if (persist) history.replaceState(null, "", url);
   if (on) {
-    trainsLoading ??= walkTrains(city, water, terrain);
+    trainsLoading ??= walkTrains(city, water, terrain, { sky: lighting.windowSky, field: () => avenue?.field });
     try {
       const loaded = await trainsLoading;
       if (request !== trainRequest || !$("trains").checked) return;
@@ -392,6 +520,77 @@ async function showTrains(on) {
   }
   dirty = true;
 }
+// A ride borrows a live layer. Leave the pedestrian position, camera settings
+// and any layers enabled by the visitor intact when they get off.
+function leaveRide() {
+  if (!ride) return;
+  const { layer, borrowed, cutaway, pose } = ride;
+  ride = null;
+  delete document.body.dataset.riding;
+  if (cutaway) {
+    $("xray").checked = false;
+    if (trains) trains.xray = false;
+    xrayGround(false);
+  }
+  if (borrowed) {
+    $(layer).checked = false;
+    (layer === "trains" ? showTrains : showBuses)(false, false);
+  }
+  cam.clearViewOffset();
+  showTrainCard(null);
+  updateBikeUI();
+  if (pose) loadBlock().catch(error);
+  lastUI = 0;
+  dirty = true;
+}
+
+async function followRide(target) {
+  if (placeBusy || target.at?.length !== 2 || !target.at.every(Number.isFinite))
+    return trips.stopFollowing("3D view unavailable here.");
+  if (network.mode) setNetwork("");
+  if (utilities.mode) setUnderground("");
+  releasePlace();
+  if (document.pointerLockElement) document.exitPointerLock();
+  setWalk(false);
+  closeDetails();
+  hideTreeCard();
+  clearTurn();
+  showTrainCard(null);
+  const rail = Object.hasOwn(CONSISTS, target.route);
+  const layer = rail ? "trains" : "buses";
+  const cutaway = target.route === "Red" && !$("xray").checked;
+  const current = ride = { target, rail, layer, cutaway, borrowed: !$(layer).checked,
+    orbit: 0, elevation: 0, zoom: 1, started: Date.now() };
+  clearBike();
+  $(layer).checked = true;
+  if (cutaway) $("xray").checked = true;
+  try {
+    await (rail ? showTrains : showBuses)(true, false);
+    if (ride === current) current.ready = true;
+  } catch {
+    if (ride === current) trips.stopFollowing("The 3D vehicle layer could not load.");
+  }
+}
+
+// Match against the vehicle layer's own latest frame after it has applied the
+// age, service area, track and road checks. Never chase a raw GPS coordinate.
+function advanceRide(dt) {
+  if (!ride?.ready) return;
+  const layer = ride.rail ? trains : buses;
+  if (!layer?.visible || layer.error) return trips.stopFollowing("Live vehicle position unavailable.");
+  if (!layer.pose) {
+    if (!ride.pose && layer.retrieved < ride.started && Date.now() - ride.started < 30000) return;
+    return trips.stopFollowing("This trip no longer has a fresh position on a mapped street or track.");
+  }
+  const pose = layer.pose;
+  const yaw = rideHeading(ride.yaw, pose.heading, dt);
+  if (!ride.pose) lastUI = 0;
+  if (ride.pose !== pose || ride.yaw !== yaw) dirty = true;
+  ride.pose = pose;
+  ride.yaw = yaw;
+  if (needsBlock(pose.at, anchor, pendingCenter)) loadBlock().catch(error);
+}
+
 function setup() {
   renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.45 : 1.55));
@@ -437,6 +636,7 @@ function setup() {
   size();
   addEventListener("resize", size);
 }
+const tileNotice = "Some city models could not load. Showing footprint volumes here.";
 function notice(s, lasting = 3800) {
   clearTimeout(statusTimer);
   $("notice").textContent = s;
@@ -454,7 +654,7 @@ function shadowAt(x, y) {
 }
 let shadowCenter = [Infinity, Infinity];
 function blockCenter(s) {
-  return state.roof && focusB ? focusB : [s.x, s.y];
+  return !ride?.pose && state.roof && focusB ? focusB : [s.x, s.y];
 }
 // Trees and trim hide the glass, glass hides the walls and buildings hide the ground. Drawing in
 // that order skips shading for anything already covered. The picture is the same.
@@ -481,6 +681,7 @@ const requestBuildings = geometryJobs(
     Array.isArray(pilot) && !!pilot.length === !!input.sites.length,
 );
 const previousMaterials = new Set();
+let inventory, treeRecords;
 function blockTrees(x, y, along, local) {
   const ordered = [];
   const tree = (...point) => ordered.push(point);
@@ -491,50 +692,88 @@ function blockTrees(x, y, along, local) {
   const distance = (a) => (a[0] / 10 - x) ** 2 + (a[1] / 10 - y) ** 2;
   points.sort((a, b) => distance(a) - distance(b));
   const detailed = points.slice(0, maxTrees);
-  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11);
-  // Keep the next blocks shaded. The far crowns share the same three
-  // batches, colors and tree inventory as the full branch geometry.
+  for (const p of detailed) tree(p[0] / 10, -p[1] / 10, p[2] || 11, false, ...(treeRecords.get(p) || []));
+  // Retain a cheaper crown when a nearby tree drops out of the branch
+  // budget, including streets outside the illustrated Avenue.
+  const compact = innerWidth < 700;
+  const nearTrees = new Set(detailed);
+  const middle = local.trees.filter(p => !nearTrees.has(p) && distance(p) < 520 ** 2);
+  middle.sort((a, b) => distance(a) - distance(b));
+  for (const p of middle.slice(0, compact ? 150 : 300)) {
+    tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...(treeRecords.get(p) || []));
+    nearTrees.add(p);
+  }
   if (along) {
-    campusCanopy({ tree }, x, y, innerWidth < 700);
-    const nearTrees = new Set(detailed);
-    const compact = innerWidth < 700;
+    campusCanopy({ tree }, x, y, compact);
     const farTrees = local.trees.filter(p => !nearTrees.has(p) &&
       distance(p) < (compact ? 720 : 1140) ** 2 && onAvenue(streets, p[0]/10, p[1]/10, 106));
     farTrees.sort((a, b) => distance(a) - distance(b));
     for (const p of farTrees.slice(0, compact ? 70 : 175))
-      tree(p[0]/10, -p[1]/10, p[2] || 11, true);
+      tree(p[0]/10, -p[1]/10, p[2] || 11, true, ...(treeRecords.get(p) || []));
   }
   return ordered;
 }
 async function loadBlock(force = false) {
-  const s = at(),
-    [x, y] = blockCenter(s);
-  if (!force && (building || Math.hypot(x - anchor[0], y - anchor[1]) < 155)) return;
+  const center = blockCenter(at());
+  if (!force && !needsBlock(center, anchor, pendingCenter)) return;
+  pendingCenter = center;
+  const [x, y] = center;
   const seq = ++stamp;
   building = true;
+  canvas.setAttribute("aria-busy", "true");
   try {
     await buildBlock(seq, x, y, force);
   } finally {
-    if (seq === stamp) building = false;
+    if (seq === stamp) {
+      building = false;
+      pendingCenter = null;
+      canvas.removeAttribute("aria-busy");
+    }
   }
   // Movement or a view change may have shifted the center while waiting.
   if (seq === stamp && !localView) {
     const [cx, cy] = blockCenter(at());
-    if (Math.hypot(cx - x, cy - y) > 155) return loadBlock();
+    if (Math.hypot(cx - x, cy - y) > stride) return loadBlock();
   }
 }
+// The Carleton podium and tower are already modeled for Memorial Drive.
+// They have no base height in Walk. Let those same designs meet the
+// completed station on Main Street, respecting both visibility controls.
+const carleton = new Map((typeof OC_CARLETON === "undefined" ? [] : OC_CARLETON).map(b => [b[0], b]));
 async function buildBlock(seq, x, y, force) {
   const bank = !state.plain && state.memorial && nearMemorial(x, y);
-  const [missing, records] = await Promise.all([ensureTiles(x, y), bank ? memorialRecords() : null]);
+  const station = !bank && !state.plain && state.districts && state.memorial &&
+    byRow.has(17920) && near(byRow.get(17920).box, x, y, 750);
+  const [missing, records] = await Promise.all([
+    ensureTiles(x, y), bank ? memorialRecords() : station ? carleton : null,
+  ]);
   if (seq !== stamp) return;
-  const g = new T.Group(),
-    h = new T.Group(),
-    t = new T.Group();
-  // Approved buildings take the place of today's footprints. A lot cleared for a zoning
+  // Planned buildings take the place of today's footprints. A lot cleared for a zoning
   // estimate shows the estimate alone.
   const standing = (state.plain ? [] : await approvedNear(x, y)).filter((m) => cleared < 0 || m.lot !== cleared);
   if (seq !== stamp) return;
+  const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group() };
+  const steps = assembleBlockSteps(seq, x, y, force, bank, station, missing, records, stage, standing);
+  try {
+    if (force) finishNow(steps);
+    else await runSlices(steps, () => seq === stamp);
+  } finally {
+    if (stage.g !== ground) {
+      stage.district?.dispose();
+      stage.street?.field.texture.dispose();
+      dispose(stage.g);
+      dispose(stage.h);
+      dispose(stage.t);
+    }
+  }
+}
+
+// Build into private groups. Until the final swap we may be cancelled at
+// any yield by a newer camera, terrain change, or display-mode switch.
+function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, stage, standing) {
+  const { g, h, t } = stage;
   const gone = new Set(standing.flatMap((m) => m.replaces));
+  const planned = standing.filter(({ placement: { east, north } }) => near([east, north, east, north], x, y, 760));
   // Exclude the lot before dispatching shells or selecting the illustrated
   // facades. The Avenue skyline and Memorial's linked wings can also draw
   // buildings outside the local block.
@@ -542,15 +781,33 @@ async function buildBlock(seq, x, y, force) {
   const group = B.filter((b) => near(b.box, x, y, 760) && keep(b));
   const detail = !state.plain && state.textured;
   if (detail) surfaces ??= streetMaterials(mats, innerWidth < 650 ? 512 : 1024, sharpness);
-  const along = !state.plain && state.avenue && onAvenue(streets, x, y);
-  const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront : surfaces.mats;
+  const along = !state.plain && state.avenue && onAvenue(streets, x, y, avenueRange);
+  // Leave the plan studies and utility symbols with their own ground.
+  const plaza = visiblePlaza(square, state.plain, x, y);
+  g.userData.cutaway = !!(network?.mode || utilities?.mode);
+  const illustratedStreet = !state.plain && !g.userData.cutaway && !riverDesign && !plaza;
+  const finish = detail && illustratedStreet
+    ? blockFinish(streets, sidewalkData, paintData, x, y, along) : null;
+  const nextMats = !detail ? mats : bank && !along ? surfaces.waterfront
+    : finish && !along ? (surfaces.neighborhood ??= neighborhoodMaterials(surfaces.mats)) : surfaces.mats;
+  const fixtures = finish ? Object.assign(Object.create(nextMats), nextMats, { fittedStreet: true }) : nextMats;
   if (bank) riverStreets ??= localStreets(streets);
   const local = bank ? riverStreets : streets;
   const harvard = !state.plain && nearHarvard(x, y);
+  const distantSites = new Map();
+  const frontages = !state.plain && state.districts
+    ? districtSites(group, x, y, innerWidth < 700, hasModel, drawnHere, distantSites) : null;
+  yield;
   const points = state.plain ? [] : blockTrees(x, y, along, local);
+  courtPlantings(frontages, {
+    tree: (...point) => points.push(point),
+    shrub: (...point) => points.push(["shrub", ...point]),
+  }, x, y, innerWidth < 700);
   // Only movement can keep drawing the previous block. Opening the page,
   // jumping to a distant camera or changing modes must never wait on a worker.
   const pending = !force && points.length && requestTrees(seq, points);
+  const stata = !force && !state.plain && prepareStata(group, solids,
+    () => new Worker("walk/stata-worker.js?v=@@STATA@@"));
   // Four of the pilot sites also have a street study. Choose a single
   // owner before either generator emits walls, and leave the pilot alone
   // if a building ID no longer identifies one and only one footprint.
@@ -560,16 +817,28 @@ async function buildBlock(seq, x, y, force) {
     const b = byId.get(id);
     return !b || keep(b);
   });
+  // Nearby and distant views must agree about who draws each shell.
+  // Retain the waterfront studies for authored wings, towers and terraces.
+  const houseRows = new Set();
+  if (records) for (const b of group)
+    if (b.business?.peak || useHouseShell(b, records.get(b[4]), hasModel(b[4]))) houseRows.add(b[4]);
   let buildings;
   if (!force && !state.plain) {
     const ids = new Set(sites.map((site) => site.id));
     const { houses: far, transfer } = shellInputs(group, x, y, (b) =>
-      ids.has(b[0]) || records?.has(b[4]) || isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)));
+      ids.has(b[0]) || frontages?.has(b[4]) || (records?.has(b[4]) && !houseRows.has(b[4]) && !distantSites.has(b[4])) ||
+      isFoundry(b) || landmarkFor(b) || (along && isAvenueStudy(b)) || (harvard && drawnHere(b)), walkDetail);
     if (far.length || sites.length) buildings = requestBuildings(seq, { houses: far, sites }, transfer);
   }
+  yield;
   const riverWork = riverDesign && !state.plain ? riverPatch(x,y) : null;
-  const fittings = drawGround(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined);
-  const plaza = visiblePlaza(square, state.plain, x, y);
+  const fittings = yield* drawGroundSteps(g, local, water, x, y, nextMats, riverWork, along, bank, false, harvard ? twinGlobe : undefined, finish);
+  if (finish) {
+    drawTactile(g, x, y);
+    rampGrades(g, x, y);
+  }
+  yield;
+  if (illustratedStreet && state.stopSigns) drawApproachSigns(g, x, y);
   // Only the full version shows the plaza finished. The Brattle block leaves the rest as it is today.
   const finished = !!plaza?.service_lanes;
   if (harvard) {
@@ -584,7 +853,10 @@ async function buildBlock(seq, x, y, force) {
   const surfaceCount = g.children.length;
   const foundry = !state.plain && hasModel(foundryRow) && group.find(isFoundry);
   const study = foundry ? { building: foundry, omitVertex: oldVestibule } : null;
-  if (!state.plain) streetscape(g, streets, x, y, nextMats, (...run) => (foundry && oldFence(...run)) || oldPlaza(...run));
+  yield;
+  if (!state.plain) streetscape(g, streets, x, y, fixtures,
+    (...run) => (foundry && oldFence(...run)) || oldPlaza(...run) || stationWork(frontages, ...run),
+    gateOpenings(frontages, gates));
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
   if (finishGlass) {
@@ -597,62 +869,94 @@ async function buildBlock(seq, x, y, force) {
   }
   // Pilot meshes come before the landmark and street layers. On blocks
   // without a pilot, overlap those layers with the ordinary roof and wall job.
-  let prepared = sites.length && buildings ? await buildings : null;
-  if (seq !== stamp) {
-    dispose(g);
-    dispose(h);
-    return;
-  }
+  yield;
+  let prepared = sites.length && buildings ? yield buildings : null;
   const pilot = mountPilot(h, prepared?.pilot ?? buildPilot(sites), finishGlass, sharpness);
-  const ordinary = addLandmarks(h, group, state.plain);
+  yield;
+  const preparedStata = stata ? yield stata : null;
+  const ordinary = addLandmarks(h, group, state.plain, solids, preparedStata);
   // Reserve named Avenue facades before houses() draws them. The Avenue's
   // affected map is populated during that draw, too late to decide ownership.
   const reserved = new Set(studies.map(b => b[4]));
+  for (const row of houseRows) reserved.add(row);
+  for (const row of distantSites.keys()) reserved.add(row);
   if (records && (cleared >= 0 || gone.size)) for (const b of B) if (!keep(b)) reserved.add(b[4]);
-  const nextBankRows = records ? illustrateBank(h, ordinary, byRow, records, pilot, reserved) : null;
+  if (frontages) for (const row of frontages.keys()) reserved.add(row);
+  const nextBankRows = records ? yield* illustrateBankSteps(h,
+    station ? ordinary.filter(b => records.has(b[4])) : ordinary, byRow, records, pilot, reserved,
+    renderer, force ? null : () => new Worker("walk/finish-worker.js?v=@@FINISH@@")) : null;
   // Killian Court can span the edge of the loaded block. Keep its far wings
-  // out of the Avenue's background wall batch as well.
-  const loaded = along && nextBankRows ? new Set(group) : null;
+  // out of the background wall batch as well.
+  const loaded = nextBankRows ? new Set(group) : null;
   if (loaded) for (const row of nextBankRows) loaded.add(byRow.get(row));
-  const street = along
-    ? avenueLayer({
-        all: cleared < 0 && !gone.size ? B : B.filter(keep), near: loaded ? [...loaded] : group, streets, x, y, ground: g, group: h, mats: nextMats,
-        sky: lighting.windowSky, mobile: innerWidth < 700, textured: detail, square: harvard,
+  yield;
+  const context = {
+    all: cleared < 0 && !gone.size ? B : B.filter(keep), near: loaded ? [...loaded] : group, x, y, group: h,
+    mobile: innerWidth < 700, displayHeight: state.districts ? (b) => districtHeight(b, frontages) : undefined,
+  };
+  const street = stage.street = along
+    ? yield* avenueLayerSteps({
+        ...context, streets, ground: g, mats: fixtures,
+        sky: lighting.windowSky, fineRange: walkDetail.trim, textured: detail, square: harvard,
       })
     : null;
+  const nextSkyline = street ? street.skyline :
+    state.plain || !state.avenue ? null : yield* skylineSteps(context);
   // The bridge reads flat water and fence heights before the block moves onto terrain.
-  drapeGround(pavement, terrain, x, y);
+  yield* drapeGroundSteps(pavement, terrain, x, y);
+  yield;
   drapeProps(g, terrain, surfaceCount);
   if (fittings) drapeDetails(fittings, terrain);
   if (street) drapeDetails(street.life, terrain);
-  // Give the current view a frame during a move. Detailed pilot generation
-  // already yields to the camera unless it fell back to the renderer.
-  if (!force && !document.hidden && (along || (!prepared && points.length)))
-    await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
-  if (!sites.length && buildings) prepared = await buildings;
-  const buffers = pending ? await pending : null;
-  if (seq !== stamp) {
-    street?.field.texture.dispose();
-    dispose(g);
-    dispose(h);
-    return;
-  }
-  if (detail) surfaces.bake(pavement, group, x, y);
+  if (!sites.length && buildings) prepared = yield buildings;
+  const buffers = pending ? yield pending : null;
+  yield;
   const remaining = nextBankRows ? ordinary.filter(b => !nextBankRows.has(b[4])) : ordinary;
   // The Avenue draws its own named fronts, so the Square adds only the buildings it leaves out.
   const squareStart = h.children.length;
   const mine = harvard ? addHarvardSquare(h, remaining, x, y, nextMats, finished, along ? isAvenueStudy : null) : remaining;
   if (harvard) drapeSquareDetails(h, squareStart, terrain);
-  houses(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells);
+  yield;
+  const nextDistrict = stage.district = districtLayer({
+    sites: frontages, group: h, near: group, streets, x, y, ground: g, walk: nextMats.walk, terrain,
+    sky: lighting.windowSky, mobile: innerWidth < 700, fineRange: walkDetail.trim, field: street?.field,
+    riseAt: terrain.enabled ? (b, east, north) => {
+      if (!terrainSites.has(b)) terrainSites.set(b, buildingSite(b, terrain, streets));
+      return terrain.elevationAt(east, north) - terrainSites.get(b).base;
+    } : undefined,
+  });
+  yield;
+  const appearances = new Map();
+  yield* housesSteps(h, mine, pilot, nextMats, state.plain, streets, x, y, study, street, prepared?.shells, nextDistrict, walkDetail, appearances, distantSites);
+  yield;
+  if (!state.plain && (nextBankRows || pilot.size))
+    studyRoofs(h, byId, byRow, nextBankRows, records, x, y);
+  yield;
+  const aprons = nextDistrict?.finish();
+  if (aprons) aprons.geometry = yield* drapeGeometrySteps(aprons.geometry, terrain, [x, y]);
+  yield;
   street?.finish();
-  seatBuildings(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
-    streets, mats: nextMats, plain: state.plain, sites: terrainSites });
+  yield;
+  // The roof heights and painted signs are private to this block. Submit
+  // each texture while the previous block is still visible. Cancellation
+  // releases them through the same material and field cleanup as a swap.
+  if (!force) {
+    for (const map of [street?.field.texture ?? nextDistrict?.field.texture,
+      street?.lettering, nextDistrict?.lettering]) {
+      if (!map) continue;
+      renderer.initTexture(map);
+      yield;
+    }
+  }
+  yield* seatBuildingsSteps(h, terrain, { find: (row) => byRow.get(row), byId: (id) => byId.get(id),
+    streets, mats: nextMats, plain: state.plain, appearances, sites: terrainSites });
   // These seat themselves, so they join after the City's buildings have moved onto the ground.
-  for (const m of standing)
-    if (near([m.placement.east, m.placement.north, m.placement.east, m.placement.north], x, y, 760))
-      h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
-  groundMats = street?.mats ?? nextMats;
+  for (const m of planned)
+    h.add(m.shape ? massingModel(m.shape, m.lot, terrain) : permitModel(m, finishGlass, terrain));
+  yield;
   if (!state.plain) {
+    addDecks(h, ordinary, terrain, streets, x, y);
+    yield;
     const flora = greenery(T, t, 0, { castShadows: true });
     flora.finish(buffers ?? generateTrees(T, points, 0, true));
     if (plaza) {
@@ -664,21 +968,48 @@ async function buildBlock(seq, x, y, force) {
       added.finish();
     }
     drapeTrees(t, terrain);
+    canopyLight(t);
     if (along) {
-      canopyLight(t);
       g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
       if (g.userData.leaves) {
         drapeDetails(g.userData.leaves, terrain);
         g.add(g.userData.leaves);
       }
     }
+  }
+  yield;
+  // Three would otherwise scan every new vertex for culling during the
+  // first visible frame. Prepare those bounds in the same movement slices.
+  if (!force) {
+    const unbounded = [];
+    for (const group of [g, h, t]) group.traverse(mesh => {
+      if (!mesh.isMesh || !mesh.frustumCulled) return;
+      const target = mesh.isInstancedMesh ? mesh : mesh.geometry;
+      if (!target.boundingSphere) unbounded.push(target);
+    });
+    for (const target of unbounded) {
+      if (!target.boundingSphere) target.computeBoundingSphere();
+      yield;
+    }
+  }
+  // The AO canvas and the active materials are shared with the visible
+  // block. From here through publication never give up the main thread.
+  // Sky or weather can change while the geometry is being prepared.
+  if (!state.plain) {
     lighting.tintTrees(t);
     if (street?.brookTrees) lighting.tintTrees(street.brookTrees);
   }
+  if (detail) surfaces.bake(pavement, group, x, y);
+  for (const [b, appearance] of appearances) Object.assign(b, appearance);
+  groundMats = street?.mats ?? nextMats;
   art.on.value = detail ? 1 : 0;
   if (detail) nearestFirst(g, h);
-  evening?.dispose();
+  disposeMaterials(previousMaterials);
+  evening?.dispose(previousMaterials);
+  publishLandmarks(h);
   evening = null;
+  district?.dispose();
+  district = nextDistrict;
   avenue?.field.texture.dispose();
   // Publish the river, picking rows and block together after any pending
   // worker job. A newer camera can supersede this block while it waits.
@@ -687,34 +1018,40 @@ async function buildBlock(seq, x, y, force) {
     drapeDetails(river, terrain);
   }
   if (river) river.visible = bank;
-  lighting.corridor(bank || along);
+  lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
+  skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
   // Three releases a shader program when its last material is disposed.
   // Drop old geometry now, but let the next draw reuse matching programs.
   // A second swap before that draw still retains at most one block.
-  disposeMaterials(previousMaterials);
   dispose(ground, previousMaterials);
   dispose(solids, previousMaterials);
   dispose(trees, previousMaterials);
   ground = g;
+  // Keep the URL preference when a plan or Geometry hides estimates.
+  $("stopSigns").disabled = !illustratedStreet;
+  $("stopSigns").checked = illustratedStreet && state.stopSigns;
   solids = h;
+  hideTreeCard();
   trees = t;
   trees.visible = !state.roof;
   ids = pilot;
   city.add(g, h, t);
+  placed = new Set(planned.map((m) => m.id));
   if (trains?.visible && trains.xray) xrayGround(true, g);
   anchor = [x, y];
-  shadowAt(x, y);
-  shadowCenter = [x, y];
+  shadowCenter = shadowTile(...blockCenter(at()));
+  shadowAt(...shadowCenter);
   mapRoads = streets.paths.filter((r) => near(r.box, x, y, 555));
   mapShapes = group.filter((b) => near(b.box, x, y, 555));
   mapLots = P.filter((p) => near(p.box, x, y, 555));
   dirty = true;
   lastUI = 0;
-  if (missing) notice("Some city models could not load. Showing footprint volumes here.");
+  if (missing) notice(tileNotice);
+  else if ($("notice").textContent === tileNotice) $("notice").hidden = true;
   if (!$("detail").hidden && chosen) describe(chosen);
   else if (!$("detail").hidden) showPermits();
 }
@@ -755,7 +1092,7 @@ function updateMap(s) {
   ctx.restore();
   ctx.save();
   ctx.translate(center, center);
-  ctx.rotate(state.yaw);
+  ctx.rotate(ride?.pose ? ride.yaw + ride.orbit : state.yaw);
   ctx.fillStyle = "#e35527";
   ctx.strokeStyle = "#ffffff";
   ctx.lineWidth = 5;
@@ -879,7 +1216,7 @@ function parcelOverlay() {
       );
     }
   }
-  if(mark)mark.visible = state.roof;
+  if(mark)mark.visible = state.roof && !ride?.pose;
 }
 // New construction permits from permits.py. A permit with measured drawings can stand in for
 // today's buildings. Other 2026 permits can add a see-through massing. Neither records what was built.
@@ -889,8 +1226,10 @@ let permits = null,
   approved = null,
   approving = 0,
   sites = null, // Every lot with a 3D model, while "New construction" is on
-  switched = -1; // The lot whose card has shrunk to its Today and Approved switch
-const siteModels = new Map(), // Approved buildings already read, by permit
+  switched = -1, // The lot whose card has shrunk to its switch
+  placed = new Set(); // Planned buildings standing in the block on screen. The card reads this, not the request.
+const siteModels = new Map(), // Planned buildings already read, by permit
+  missed = new Set(), // Drawings that failed to load, until a retry works
   setBack = new Set(); // Sites switched back to today's buildings
 function loadPermits() {
   permitsLoading ??= dataFile("walk/permits.json.gz?v=@@PERMITS@@").then((data) => (permits = data)).catch((e) => {
@@ -906,11 +1245,18 @@ async function loadApproved(record) {
     const { shape } = massingFor(permit, P[lot][8]);
     return shape ? { id: record, lot, shape, replaces: [], placement: { east: shape.center[0], north: shape.center[1] } } : null;
   }
-  const res = await fetch("data/permit-models/" + permit.model + ".json");
-  if (!res.ok) throw Error("Missing permit drawing " + record);
-  return { ...(await res.json()), lot };
+  try {
+    const res = await fetch("data/permit-models/" + permit.model + ".json");
+    if (!res.ok) throw Error("Missing permit drawing " + record);
+    const model = await res.json();
+    missed.delete(permit.model);
+    return { ...model, lot };
+  } catch (e) {
+    missed.add(permit.model);
+    throw e;
+  }
 }
-// The approved buildings to draw around a point. One that can't load leaves today's building in place.
+// The planned buildings to draw around a point. One that can't load leaves today's building in place.
 async function approvedNear(x, y) {
   const close = (sites || []).filter((s) => !setBack.has(s.model) && Math.hypot(P[s.lot][3] - x, P[s.lot][4] - y) < 1100);
   const read = await Promise.all(close.map(({ model }) => {
@@ -929,10 +1275,14 @@ async function readSites() {
   return permitSites(all, P.map((p) => p[2])).filter((s) => s.model);
 }
 let siteTurn = 0;
-// Open the approved buildings that a link names, on first load and on Back or Forward.
+// Open the planned buildings that a link names, on first load and on Back or Forward.
 async function readPermitLink(params) {
   const turn = ++siteTurn, pick = ++approving, record = params.get("permit"), on = params.get("construction") === "1";
-  const next = on ? sites || await readSites().catch((e) => (console.warn("New construction unavailable", e), null)) : null;
+  const next = on ? sites || await readSites().catch((e) => {
+    console.warn("New construction unavailable", e);
+    notice("New construction could not load.");
+    return null;
+  }) : null;
   let single = null;
   if (record && !(next && permitNamed(permits, record)?.model))
     single = await loadApproved(record).catch((e) => (console.warn("Permit drawing unavailable", e), null));
@@ -983,15 +1333,17 @@ function showPermits() {
   // A permit offers its measured building, a simple massing, or neither.
   const views = list.map((r) => ({ r, id: r.model || r.record, massing: massingFor(r, p[8]) })).filter((v) => v.r.model || v.massing.shape);
   const first = views.find((v) => v.r.model) || views[0];
-  const current = state.plain ? null : n >= 0 ? (setBack.has(sites[n].model) ? null : first) : views.find((v) => v.id === approved?.id);
-  const compact = !!first && !state.envelope && (n >= 0 || !!current || switched === lot);
+  const current = state.plain ? null : views.find((v) => placed.has(v.id) && (n >= 0 ? !setBack.has(v.id) : v.id === approved?.id));
+  // Today's building stays when a drawing can't load. Say so instead of naming a view that isn't there.
+  const miss = !state.plain && !current && views.find((v) => missed.has(v.id) && !setBack.has(v.id));
+  const compact = !!first && !state.envelope && (n >= 0 || !!current || !!miss || switched === lot);
   if (current) switched = lot;
-  const name = first?.r.model ? "Approved" : "Massing";
   const choice = (record, on, label) => '<button data-permit="' + record + '" aria-pressed="' + on + '">' + label + "</button>";
   el.innerHTML = permitCard(list, {
     picture: first?.r.model && !compact ? "walk/permit-pictures/" + first.r.model + ".webp" : "",
     action: !first ? "" : compact
-      ? '<div class="permitSwitch" role="group" aria-label="Building shown">' + choice("", !current, "Today") + choice(first.r.record, !!current, name) + "</div>"
+      ? '<div class="permitSwitch" role="group" aria-label="Building shown">' + choice("", !current, "Today") + choice(first.r.record, !!current, "Planned") + "</div>" +
+        (miss ? '<p class="permitMiss" role="alert"><span>The 3D drawing didn’t load, so you’re seeing today’s site.</span><button data-permit="' + miss.r.record + '">Try again</button></p>' : "")
       : '<button class="permitAction" data-permit="' + first.r.record + '">' + (first.r.model ? "See it in 3D" : "See its size in 3D") + "</button>",
     steps: n >= 0 ? permitSteps(n, sites.length) : "",
     open: permitsOpen,
@@ -1003,7 +1355,7 @@ function showPermits() {
         (view && !r.model && views.length > 1 ? choice(shown ? "" : r.record, shown, (shown ? "Hide" : "Show") + " massing") : "") +
         (massing.reason ? "<p><small>" + clean(massing.reason) + "</small></p>" : "") +
         (shown && massing.shape ? massingNotes(massing.shape).map((n) => "<p><small>" + clean(n) + "</small></p>").join("") : "") +
-        (shown && r.model ? "<p><small>We measured this from the stamped permit drawings. It’s the approved design, and it may differ from what gets built. " +
+        (shown && r.model ? "<p><small>We measured this from the plans the City had when it issued the permit" + (r.change ? ", then updated it from the revised plans" : "") + ". The finished building may differ. " +
           "The panel joints and exact colors are our best reading.</small></p>" : "") +
         '<p><a href="' + permitURL(r) + '" target="_blank" rel="noopener">City permit record ↗</a></p></section>';
     }).join(""),
@@ -1021,7 +1373,9 @@ function showPermits() {
   for (const b of el.querySelectorAll("[data-permit]"))
     b.onclick = () => (n >= 0 ? switchSite(sites[n].model, !b.dataset.permit) : chooseApproved(b.dataset.permit)).catch((e) => {
       console.warn(e);
-      notice("That building could not load.");
+      if (!missed.size) return notice("That building could not load.");
+      showPermits();
+      $("permits")?.querySelector(".permitMiss button")?.focus({ preventScroll: true });
     });
   for (const b of el.querySelectorAll("[data-step]"))
     b.onclick = () => goSite((n + +b.dataset.step + sites.length) % sites.length, b.dataset.step).catch(error);
@@ -1039,7 +1393,7 @@ async function switchSite(model, today) {
   }
   await loadBlock(true);
   showPermits();
-  $("permits")?.querySelector('.permitSwitch [aria-pressed="true"]')?.focus({ preventScroll: true });
+  $("permits")?.querySelector('.permitMiss button, .permitSwitch [aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 async function goSite(n, step) {
   const { lot } = sites[n];
@@ -1052,6 +1406,7 @@ async function goSite(n, step) {
   if (selected === lot) $("permits")?.querySelector('[data-step="' + step + '"]')?.focus({ preventScroll: true });
 }
 async function chooseApproved(record) {
+  if (!record) missed.clear();
   const turn = ++approving, next = record ? await loadApproved(record) : null;
   if (turn !== approving) return;
   if (next && state.envelope) leaveLot();
@@ -1068,7 +1423,7 @@ async function chooseApproved(record) {
   updateLink();
   await loadBlock(true);
   showPermits();
-  $("permits")?.querySelector('.permitSwitch [aria-pressed="true"]')?.focus({ preventScroll: true });
+  $("permits")?.querySelector('.permitMiss button, .permitSwitch [aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 // "allowed" remains the URL key for existing links. Only the opaque estimate
 // hides mapped buildings, and only when a shape exists for this parcel.
@@ -1273,7 +1628,9 @@ function launchRide() {
   }, { once: true });
   dialog.replaceChildren(ride, back);
   dialog.showModal();
+  $("music").toggleAttribute("paused", true);
   dialog.onclose = () => {
+    $("music").toggleAttribute("paused", false);
     dialog.replaceChildren();
     canvas.focus({ preventScroll:true });
     clock.getDelta();
@@ -1327,6 +1684,7 @@ function restoreCity(){
 function releasePlace(update=true){
   if(!localView)return;
   const site=localView.place;
+  clearPathNotice();
   localView.dispose();
   localView=null;
   restoreCity();
@@ -1340,19 +1698,27 @@ function facePlace(){
   state.tilt=clamp(view.tilt,-.5,.62);
   dirty=true;
 }
-function localStep(feet){
+const pathEndNotice = "End of path. Use ↶ to turn back or choose City streets.";
+function clearPathNotice() {
+  if ($("notice").textContent === pathEndNotice) $("notice").hidden = true;
+}
+function localStep(feet, guided = true){
   if(!localView)return false;
-  const old=localView.sample();
-  localView.d+=localView.dir*feet;
-  if(localView.d<0||localView.d>localView.path.length){
-    releasePlace();
-    notice("Continuing on "+at().name,1700);
-    return false;
+  // Held keys already follow the camera. Only Walk and ± use the route direction.
+  const { path, d, dir } = localView;
+  const move = path.advance(d, guided ? dir * feet : feet);
+  if (move.d !== d) {
+    if (d === 0 || d === path.length) clearPathNotice();
+    localView.d = move.d;
+    state.yaw += move.yaw;
+    if (guided) state.tilt = clamp(state.tilt + move.tilt, -1.05, 1.32);
+    dirty = true;
   }
-  const next=localView.sample();
-  state.yaw+=Math.atan2(Math.sin(next.yaw-old.yaw),Math.cos(next.yaw-old.yaw));
-  state.tilt=clamp(state.tilt+next.tilt-old.tilt,-1.05,1.32);
-  dirty=true;
+  if (move.end) {
+    if (state.auto) setWalk(false);
+    if (guided || move.d !== d || $("notice").hidden) notice(pathEndNotice);
+  }
+  // Never let this step fall through and advance the city underneath.
   return true;
 }
 let riverDesign=false, riverRoute=null, utilities=null, network=null;
@@ -1364,7 +1730,12 @@ function syncTerrain(rebuild = false) {
   $("terrain").disabled = !terrain.data || cutaway;
   $("terrain").checked = enabled;
   $("terrain").title = !terrain.data ? "Elevation unavailable" : cutaway ? "Utility sections use level ground" : "";
-  if (terrain.enabled === enabled) return;
+  if (terrain.enabled === enabled) {
+    // Even with terrain disabled, switching into the utility view must
+    // retire the decorative street layer before showing surveyed fixtures.
+    if (rebuild && ground && (building || ground.userData.cutaway !== cutaway)) loadBlock(true).catch(error);
+    return;
+  }
   terrain.enabled = enabled;
   terrainSites.clear();
   marked = -1;
@@ -1379,6 +1750,7 @@ function syncTerrain(rebuild = false) {
   dirty = true;
 }
 function setNetwork(next,update=true,scope){
+  if (next) trips?.close();
   if(next){
     if(utilities.mode)setUnderground("");
     if(riverDesign || riverRoute){
@@ -1388,7 +1760,7 @@ function setNetwork(next,update=true,scope){
     if(state.roof)changeView(false);
     closeDetails();
     $("placeSettings").open=false;
-    $("trainTip").hidden=true;
+    showTrainCard(null);
     if(document.pointerLockElement)document.exitPointerLock();
   }
   evening?.dispose();evening=null;
@@ -1410,6 +1782,7 @@ function setNetwork(next,update=true,scope){
   dirty=true;
 }
 function setUnderground(next,update=true){
+  if (next) trips?.close();
   if(next && network?.mode)setNetwork("",false);
   if(!utilities)return;
   // Return borrowed materials before swapping display modes or rebuilding.
@@ -1418,7 +1791,7 @@ function setUnderground(next,update=true){
   xrayGround(false);
   utilities.setView(next);
   syncTerrain(true);
-  if (next) $("trainTip").hidden = true;
+  if (next) showTrainCard(null);
   if(!utilities.mode && trains?.visible && trains.xray) xrayGround(true);
   if(update && /^#(?:place|street)=river(?:~|$)/.test(location.hash)){
     const base=location.hash.replace(/~(underground|below|block)$/,"");
@@ -1449,7 +1822,7 @@ function stepRiver(feet) {
     notice("End of the sidewalk study. Reverse or use WASD to keep exploring.");
   }
   const s=at();
-  if (Math.hypot(s.x-anchor[0],s.y-anchor[1])>155) loadBlock().catch(error);
+  if (Math.hypot(s.x-anchor[0],s.y-anchor[1])>stride) loadBlock().catch(error);
   focusB=null;closeDetails();dirty=true;
 }
 async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
@@ -1465,6 +1838,8 @@ async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
   const river=place.id==="river"&&!onStreet;
   const cut=place.id==="river"?(view??utilities.mode):"";
   const hash=(onStreet?"#street="+place.id:placeHash(place)+(river&&stop!=="pleasant"?"~"+stop:""))+(cut?"~"+cut:"");
+  if(!initial&&location.hash!==hash) history.pushState(null,"",hash);
+  trips?.close();
   utilities.clear();
   setUnderground(cut,false);
   releasePlace(false);
@@ -1503,7 +1878,6 @@ async function goPlace(place,onStreet=false,initial=false,stop="pleasant",view){
     state.yaw=ang(place.origin[0]-s.x,place.origin[1]-s.y);
   }
   showMode();
-  if(!initial&&location.hash!==hash) history.pushState(null,"",hash);
   leaveLot();
   try{
     await loadBlock(true);
@@ -1567,15 +1941,30 @@ function draw() {
     dirty=false;
     return;
   }
+  // A ride, a trip change, or a return to the sidewalk can jump miles.
+  // Never render the new camera against the previous neighborhood.
+  if (pendingCenter && ground && outsideOverlap(blockCenter(at()), anchor)) return;
   if (utilities.mode&&!utilities.valid(at())) setUnderground("");
   const wet = !state.plain && (state.light === "rain" || liveLook?.precipitation === "rain");
   parcelOverlay();
-  fitEnvelope();
-  if (shops) shops.visible = $("shops").checked && !state.roof;
+  // Following a vehicle temporarily borrows the street camera without
+  // changing the visitor's rooftop setting when the trip ends.
+  const roof = state.roof && !ride?.pose;
+  if (trees.visible === roof) {
+    trees.visible = !roof;
+    renderer.shadowMap.needsUpdate = true;
+  }
+  if (!ride?.pose) fitEnvelope();
+  if (shops) shops.visible = $("shops").checked && !roof;
   const s = at(),
     dx = Math.sin(state.yaw),
     dy = Math.cos(state.yaw);
-  if (state.roof) {
+  if (ride?.pose) {
+    cam.near = STREET_NEAR;
+    cam.up.set(0, 1, 0);
+    if (!document.body.dataset.riding) document.body.dataset.riding = ride.rail ? "train" : "bus";
+    frameRide(cam, ride, $("tripPanel").getBoundingClientRect(), innerWidth, innerHeight);
+  } else if (roof) {
     // On a phone the shrunken card covers the top half, so step back and set the building below it.
     const covered = innerWidth < 650 && !$("detail").hidden && $("detail").classList.contains("compact");
     const pivot = focusB || [s.x, s.y],
@@ -1609,34 +1998,39 @@ function draw() {
     const roll = riding ? cameraRoll(bike.lean, wet) : 0;
     if (roll) cam.rotateZ(roll);
   }
-  yieldTraffic(state.roof ? null : s);
-  lighting.setFog(state.plain, state.roof);
-  if (avenue) {
-    avenue.life.visible = !state.roof;
-    if (avenue.skyline) avenue.skyline.visible = !state.roof;
-  }
-  const longView = (avenue || river?.visible) && !state.roof;
+  yieldTraffic(roof ? null : s, solids);
+  lighting.setFog(state.plain, roof);
+  if (avenue) avenue.life.visible = !roof;
+  if (skyline) skyline.visible = !roof;
+  const longView = (avenue || river?.visible) && !roof;
   if (river?.visible) {
     river.userData.autumn.value = state.light === "autumn";
     // The same clock holds the water still during reduced-motion redraws.
     riverStreets.riverWater().uniforms.time.value = streetTime;
   }
   const leaves = ground.userData.leaves;
-  if (leaves) leaves.visible = !!avenue && !state.roof && state.light === "autumn" &&
+  if (leaves) leaves.visible = !!avenue && !roof && state.light === "autumn" &&
     !state.plain && !utilities.mode && !network.mode;
-  if (longView && ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
-    city.fog.density = state.light === "springAfterRain" ? 0.00094 : 0.00056;
+  if (!state.plain && !roof &&
+      ["day", "morning", "golden", "springAfterRain", "autumn"].includes(state.light)) {
+    // A vehicle can enter the blend while the corridor model is still loading.
+    const distance = Math.min(state.avenue ? avenueDistance(streets, s.x, s.y) : Infinity,
+      state.memorial ? memorialDistance(s.x, s.y) : Infinity);
+    city.fog.density = streetDensity(city.fog.density, distance, state.light === "springAfterRain");
   }
-  const far = longView ? 2200 : 1450;
+  const far = state.plain || roof ? 1450 : 2200;
   if (cam.far !== far) {
     cam.far = far;
     cam.updateProjectionMatrix();
   }
   skybox.position.copy(cam.position);
   const [cx, cy] = blockCenter(s);
-  if (Math.hypot(cx - shadowCenter[0], cy - shadowCenter[1]) > 86) {
-    shadowAt(cx, cy);
-    shadowCenter = [cx, cy];
+  // Recalculate for a new viewpoint, even if the clock is paused.
+  if (timedLook && Math.hypot(cx - timedLook.x, cy - timedLook.y) > 30) applyLighting();
+  const tile = shadowTile(cx, cy);
+  if (tile[0] !== shadowCenter[0] || tile[1] !== shadowCenter[1]) {
+    shadowCenter = tile;
+    shadowAt(...tile);
   }
   const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
@@ -1654,10 +2048,11 @@ function draw() {
   if (!streetMotion && life) life.group.visible = false;
   if ((!streetMotion || $("buses").checked) && traffic) traffic.group.visible = false;
   // The pavement mirror and the main view must share the current wire layer.
-  network.syncOverhead(s, !localView && !state.roof && (!state.plain || network.mode) &&
+  network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life.userData, terrain);
-  const glow = wet || liveLook?.nightFactor > 0;
-  const reflective = wet && !utilities.mode && !network.mode;
+  const glow = wet || liveLook?.nightFactor > 0 || timedLook?.nightFactor > 0;
+  // The transparent X-ray copies have no mirror sampler.
+  const reflective = wet && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
   if (evening && (!glow || evening.wet !== reflective)) {
     evening.dispose();
     evening = null;
@@ -1668,17 +2063,25 @@ function draw() {
   }
   if(network.mode)network.render(renderer,cam,s,state,ground,skybox,avenue?.life.userData,river?.visible);
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
-  else contact.draw(city, cam, !state.roof && state.grade && !state.plain &&
-    (avenue || river?.visible) && !pocket.matches && !wet && state.light !== "live");
+  else contact.draw(city, cam, !roof && state.grade && !state.plain &&
+    !pocket.matches && !wet && state.light !== "live" && !timedLook);
   disposeMaterials(previousMaterials);
   refreshHUD(s);
   dirty = false;
 }
 function bikeActive() {
-  return state.bike && !state.roof && !localView;
+  return state.bike && !state.roof && !localView && !ride;
+}
+function syncMusic() {
+  const light = liveLook?.name ?? state.light;
+  const quiet = ["rain", "blueHourEmber"].includes(light);
+  const mix = bikeActive() ? "ride" : quiet ? "evening" : light === "morning" ? "morning" : "walk";
+  const music = $("music");
+  if (music.getAttribute("mix") !== mix) music.setAttribute("mix", mix);
 }
 function updateBikeUI() {
   const active = bikeActive();
+  if ($("bike").classList.contains("on") !== active) syncMusic();
   $("bike").classList.toggle("on", active);
   $("bike").setAttribute("aria-pressed", String(active));
   $("bikeRig").hidden = !active || !state.showBars;
@@ -1731,7 +2134,7 @@ function setBike(on, announce = true) {
 }
 function soundBell() {
   if (!bikeActive()) return;
-  ringBell();
+  if (ringBell()) $("music").duck?.();
   const bell = $("bikeBell");
   if (!bell) return;
   clearTimeout(bellTimer);
@@ -1805,7 +2208,7 @@ function step(feet) {
     state.yaw += Math.atan2(Math.sin(change), Math.cos(change));
   }
   closeDetails();
-  if (Math.hypot(next.x - anchor[0], next.y - anchor[1]) > 155) loadBlock().catch(error);
+  if (Math.hypot(next.x - anchor[0], next.y - anchor[1]) > stride) loadBlock().catch(error);
   dirty = true;
 }
 // Held keys and the wheel move relative to the camera, not the street.
@@ -1814,14 +2217,7 @@ function roam(dir, feet) {
   if (placeBusy) return;
   if (localView) {
     const way = alongPath(localView.path, localView.d, dir);
-    if (!way) return;
-    const { length } = localView.path,
-      d = localView.d + way * feet;
-    const oldYaw = localView.sample().yaw;
-    localView.d = clamp(d, 0, length);
-    state.yaw += localView.sample().yaw - oldYaw;
-    if (d !== localView.d) notice("End of this path. Choose City streets to keep exploring.", 1700);
-    dirty = true;
+    if (way) localStep(way * feet, false);
     return;
   }
   const s = at(),
@@ -1837,7 +2233,7 @@ function roam(dir, feet) {
   foot = next;
   focusB = null;
   closeDetails();
-  if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
+  if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > stride) loadBlock().catch(error);
   dirty = true;
 }
 let weatherElapsed = 0;
@@ -1861,6 +2257,7 @@ function animateWeather(dt) {
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.093);
   if(placeBusy || $("course").open){requestAnimationFrame(frame);return}
+  timeMachine.tick();
   if(localView?.animate(dt))dirty=true;
   if (bikeActive()) {
     // Pedal along the selected route until the junction. Steering takes over immediately.
@@ -1890,7 +2287,7 @@ function frame() {
         foot = next;
         focusB = null;
         closeDetails();
-        if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > 155) loadBlock().catch(error);
+        if (Math.hypot(next[0] - anchor[0], next[1] - anchor[1]) > stride) loadBlock().catch(error);
       } else {
         bike = { ...bike, speed: 0 };
       }
@@ -1899,7 +2296,7 @@ function frame() {
       dirty = true;
     }
     if (dirty || out.active) updateBikeUI();
-  } else {
+  } else if (!ride) {
     if (held.has("ArrowLeft")) {
       state.yaw -= 1.25 * dt;
       dirty = true;
@@ -1912,16 +2309,18 @@ function frame() {
     if (dir) roam(dir, dt * walkRate(state, 1));
     else if (state.auto) step(dt * walkRate(state, 0));
   }
-  if (trains?.visible && !localView && (trainWait += dt) > 0.1) {
+  if (trains?.visible && !localView && ((trainWait += dt) > (ride?.rail ? 1 / 30 : 0.1) || (ride?.rail && !ride.pose))) {
     trainWait = 0;
-    const s = at(), n = trains.update(s.x, s.y);
+    const s = at(), target = ride?.rail ? ride.target : null;
+    const [x, y] = target && !ride.pose ? target.at : [s.x, s.y];
+    const n = trains.update(x, y, target, vehicleColor);
     if (trains.error && !trainFailure) notice("Live trains unavailable. Retrying automatically.");
     trainFailure = !!trains.error;
     expireTransitTip(trains, trains.count);
     if (n || trainCount) dirty = true;
     trainCount = n;
   }
-  if (shops && $("shops").checked && !localView && !state.roof) {
+  if (shops && $("shops").checked && !localView && (!state.roof || ride?.pose)) {
     const s = at();
     shops.visible = true;
     if (shops.update(s.x, s.y)) {
@@ -1930,11 +2329,27 @@ function frame() {
     }
   }
   if (buses?.visible && !localView) {
-    const s = at(), n = buses.update(s.x, s.y);
+    const s = at(), target = ride && !ride.rail ? ride.target : null;
+    const [x, y] = target && !ride.pose ? target.at : [s.x, s.y];
+    const n = buses.update(x, y, target, vehicleColor);
     if (buses.error && !busFailure) notice("Live buses unavailable. Retrying automatically.");
     busFailure = !!buses.error;
+    if ($("placeSettings").open) busStatus();
     expireTransitTip(buses, n);
     if (buses.changed) dirty = true;
+  }
+  advanceRide(dt);
+  if (bikes?.visible && !localView) {
+    const s = at();
+    if (bikes.update(s.x, s.y)) {
+      dirty = true;
+      if (transitTip?.layer === bikes) {
+        const { id, x, y } = transitTip, station = bikes.station(id);
+        showTrainCard(station ? { station } : null, x, y);
+      }
+    }
+    if (bikes.error && !bikesFailure) notice("Live bike counts unavailable. Retrying automatically.");
+    bikesFailure = !!bikes.error;
   }
   // Keep idle views cheap. Resume with the same stride when returning from
   // a menu, a hidden tab or any of the analytical layers.
@@ -1974,6 +2389,7 @@ function updateLink() {
   }
 }
 function changeView(roof) {
+  if (ride) trips.stopFollowing();
   if(roof && network?.mode)setNetwork("");
   if (state.roof === roof) return;
   showTrainCard(null);
@@ -1988,7 +2404,7 @@ function changeView(roof) {
   trees.visible = !roof;
   renderer.shadowMap.needsUpdate = true;
   const [x, y] = blockCenter(at());
-  if (Math.hypot(x - anchor[0], y - anchor[1]) > 155) loadBlock(true).catch(error);
+  if (Math.hypot(x - anchor[0], y - anchor[1]) > stride) loadBlock(true).catch(error);
   updateLink();
   if (!roof && focusB) {
     const s = at();
@@ -2045,7 +2461,18 @@ function syncPrecipitation(kind) {
   }
 }
 function applyLighting() {
-  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, liveLook);
+  syncMusic();
+  if (timeMachine?.active) {
+    timedSky ??= createTimedSky(lighting);
+    timedLook = timedSky(timeMachine.instant, ...blockCenter(at()));
+    timeMachine.report(timedLook);
+  } else timedLook = null;
+  if (timedLook?.nightFactor > 0) {
+    updateStars ??= createStarField(skybox, () => dataFile("walk/sky-stars.json.gz"),
+      () => { dirty = true; }, () => notice("Stars unavailable. Reopen Time Machine to retry."));
+  }
+  updateStars?.(timedLook, renderer.getPixelRatio());
+  renderer.shadowMap.enabled = lighting.set(state.light, state.plain, innerWidth < 700, timedLook ?? liveLook);
   if (trees) {
     lighting.tintTrees(trees);
     if (avenue?.brookTrees) lighting.tintTrees(avenue.brookTrees);
@@ -2055,6 +2482,7 @@ function applyLighting() {
   dirty = true;
 }
 function syncLighting() {
+  timeMachine.show(state.light === "time" && !state.plain && !localView);
   const chip = $("liveWeather");
   chip.hidden = state.light !== "live" || state.plain || !!localView;
   if (chip.hidden) {
@@ -2073,6 +2501,24 @@ function syncLighting() {
     return;
   }
   if (!localView) applyLighting();
+}
+function chooseSky(value) {
+  lastUI = 0;
+  setWalk(false);
+  state.light = lightName(value);
+  skyMenu.show(state.light);
+  history.replaceState(null, "", skyURL(location.href, state.light, timeMachine.instant));
+  syncLighting();
+}
+function aimSky(which) {
+  if (!timedLook) return;
+  setWalk(false);
+  clearBike();
+  if (state.roof) changeView(false);
+  const { direction, altitude } = timedLook[which];
+  state.yaw = Math.atan2(direction.x, -direction.z);
+  state.tilt = Math.min(altitude * rad, 1.55);
+  dirty = true;
 }
 function showFinishes() {
   for (const name of ["textures", "grade"]) {
@@ -2095,6 +2541,8 @@ function showMode() {
   $("memorial").disabled = state.plain;
   $("avenue").checked = state.avenue;
   $("avenue").disabled = state.plain;
+  $("districts").checked = state.districts;
+  $("districts").disabled = state.plain;
   $("surfaces").checked = state.textured;
   $("surfaces").disabled = state.plain;
   $("activity").disabled = state.plain;
@@ -2111,7 +2559,13 @@ function approach(x, y, street) {
   if (nav.sample(pos2).name === q.name) pos = pos2;
 }
 // Some doors have no lot, such as a park or kiosk in the street. Show the City's point alone.
-async function goPoint(x, y, address = "", building, riverbend = false) {
+async function goPoint(x, y, { address = "", building, riverbend = false, stop, transitStop = false } = {}) {
+  if (!transitStop) trips?.close();
+  else {
+    riverRoute = null;
+    riverDesign = false;
+    $("riverStop").value = "";
+  }
   if(network?.mode)setNetwork("",false);
   releasePlace(false);
   setWalk(false);
@@ -2124,14 +2578,22 @@ async function goPoint(x, y, address = "", building, riverbend = false) {
   selected = -1;
   chosen = null;
   leaveLot();
-  const target = (focusB = [x, y]);
-  approach(x, y, splitAddress(address).street);
-  const s = at();
-  state.yaw = ang(x - s.x, y - s.y);
-  const height = (building && byId.get(building)?.[1]) || 0,
-    rise = terrain.elevationAt(x, y) - terrain.elevationAt(s.x, s.y);
-  state.tilt = clamp(Math.atan2(height * 0.42 - 5 + rise, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
-  state.range = 155;
+  const target = (focusB = stop ? stop.focus ?? districtFocus(stop, byRow.get(stop.row)) : [x, y]);
+  if (stop) {
+    state.yaw = stop.yaw;
+    state.tilt = stop.tilt;
+    state.range = 220;
+    pos = nav.nearest(x, y, { dx: Math.sin(stop.yaw), dy: Math.cos(stop.yaw) });
+    foot = walls.inside(x, y) ? null : [x, y];
+  } else {
+    approach(x, y, transitStop ? "" : splitAddress(address).street);
+    const s = at();
+    state.yaw = ang(x - s.x, y - s.y);
+    const height = (building && byId.get(building)?.[1]) || 0,
+      rise = terrain.elevationAt(x, y) - terrain.elevationAt(s.x, s.y);
+    state.tilt = clamp(Math.atan2(height * 0.42 - 5 + rise, Math.hypot(x - s.x, y - s.y)), 0.04, 0.42);
+    state.range = 155;
+  }
   const point = "point=" + Math.round(x) + "," + Math.round(y);
   $("atlas").href = atlasLink("#" + point);
   if (riverbend) {
@@ -2140,14 +2602,15 @@ async function goPoint(x, y, address = "", building, riverbend = false) {
     state.tilt = 0;
   }
   showMode();
-  if (!riverbend) history.replaceState(null, "", viewLink(point, state));
+  if (!riverbend && !stop) history.replaceState(null, "", viewLink(point, state));
   await loadBlock(true);
   if (focusB !== target || !trees) return;
   trees.visible = !state.roof;
-  if (!riverbend) notice((address || "Map location") + " · City map point, no lot", 2300);
+  if (!riverbend && !stop && !transitStop) notice((address || "Map location") + " · City map point, no lot", 2300);
   dirty = true;
 }
 async function jump(i, initial = false, targetRow, address) {
+  trips?.close();
   if(network?.mode)setNetwork("",false);
   releasePlace(false);
   setWalk(false);
@@ -2270,6 +2733,14 @@ async function reportEvidence(panel, b, p) {
     source.title = "Source checked " + e.checked;
   }
   if (unavailable.length) append("small", "Unavailable here · " + unavailable.join(" and "));
+  if (!state.plain && b.business?.peak) {
+    for (const [label,url] of projectSources(b[4])) {
+      const source = append("a", label + " ↗");
+      source.href = url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+    }
+  }
   const campus = !state.plain && landmarkFor(b);
   if (!state.plain && isFoundry(b) && hasModel(foundryRow)) {
     const photo = append("a", "Foundry facade · City photo ↗");
@@ -2304,6 +2775,7 @@ function showAddresses() {
   if (el && p) el.innerHTML = addressList(doors.get(p[2]), p[0], clean);
 }
 function describe(b) {
+  trips?.close();
   const changedBuilding = chosen !== b;
   if (changedBuilding) $("detail").classList.remove("arrival");
   chosen = b;
@@ -2319,7 +2791,17 @@ function describe(b) {
   const foundry = !state.plain && isFoundry(b) && matched;
   const redrawn = !state.plain && !avenue?.affected.has(b[4]) && squareBuilding(b);
   const facade = !state.plain && avenue?.affected.get(b[4]);
-  const notes = facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :
+  const exterior = !state.plain && district?.affected.get(b[4]);
+  const notes = exterior ? clean(exterior.name) + " · Illustrated façade. Windows, finishes and entrances are approximate. " +
+    (exterior.height ? "Illustrated height " + fmt(exterior.height) + " ft" +
+      (exterior.peak ? " at base, with an upper volume at " + fmt(exterior.peak) + " ft" : "") + ". " : "") +
+    (exterior.sourcePeak !== undefined && exterior.peak
+      ? "An illustrated upper volume reaches " + fmt(exterior.peak) +
+        " ft above grade. The City model shows an earlier construction stage. " : "") +
+    (exterior.supported ? "The deck keeps its clearance above the City model’s ground level. " : "") +
+    (exterior.soffit ? "Illustrated underside " + fmt(exterior.soffit) + " ft above grade. " : "") +
+    "Choose Geometry to see the source shape."
+    : facade ? (b[2] === "OUTBLDG" ? "The kiosk finish is illustrative. " :
     "Mass Ave illustration. Shop names span different dates. Signs, windows and interiors are approximate. ") +
     (facade.estimate ? "Illustrated height " + fmt(facade.estimate) + " ft. " : "") +
     "Choose Geometry to see the source shape."
@@ -2333,7 +2815,7 @@ function describe(b) {
       : "A registered city mesh is unavailable here.";
   let html =
     "<h2>" +
-    clean(foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
+    clean(!state.plain && b[4] === 17977 && b.business?.peak ? "585 Kendall Street" : foundry ? "The Foundry · " + site : landmark ? landmark.title : redrawn ? redrawn.name || site : site) +
     "</h2>" +
     (redrawn ? '<p class="campusLinks"><a href="' + clean(redrawn.source) + '" target="_blank" rel="noopener">See the drawings and photos ↗</a></p>' : "") +
     (landmark ? '<p class="campusLinks"><a href="' + landmark.url + '">Explore ' + landmark.place +
@@ -2344,7 +2826,7 @@ function describe(b) {
     (p ? '<div id="envelope"></div>' : "") +
     (b[2] === "BLDG" ? '<div id="walkEvidence" aria-live="polite"></div>' : "") +
     "<dl>" +
-    (landmark ? line("Parcel address",site) : "") +
+    (landmark || (!state.plain && b[4] === 17977 && b.business?.peak) ? line("Parcel address",site) : "") +
     line("Building ID", b[0] || "Unknown");
   if (p)
     html +=
@@ -2383,8 +2865,28 @@ function describe(b) {
   if (display?.drop)
     flags.push("The viewer lowers this model by " + fmt(display.drop) +
       " ft to sit on level ground. The displayed peak is " + fmt(display.peak) + " ft.");
+  else if (display?.commercial)
+    flags.push(b[4] === 17977
+      ? "The developer describes 585 Kendall as 250 ft tall. The illustrated setbacks are estimates."
+      : b[4] === 17973 ? "The 250 ft illustration uses the planned height and 16 reported floors."
+      : "The estimated 60 ft peak uses four reported floors at 15 ft per floor.");
+  else if (display?.housing)
+    flags.push("Height unknown. The illustration estimates " + fmt(display.peak) +
+      " ft from the recorded floor count.");
   else if (display)
     flags.push("Height unknown. The " + display.peak.toFixed(2) + " ft thickness only marks the footprint.");
+  const work = solids?.userData.commercialDetails?.get(b[4]);
+  if (work && !state.plain) {
+    flags.push("Commercial details are illustrative. FY2027 parcel use does not establish current tenants.");
+    if (work.equipment)
+      flags.push("Equipment follows 2018 City rooftop outlines. Heights and finishes are approximate.");
+  }
+  const joinery = solids?.userData.housingDetails?.get(b[4]);
+  if (joinery && !state.plain) {
+    if (joinery.pitch) flags.push("The illustrated " + joinery.pitch +
+      " roof follows the assessor category. Its slopes and orientation are estimates.");
+    flags.push("Windows, woodwork and exterior colors are illustrative. Parcel use may cover multiple buildings.");
+  }
   if (p && b[5][0][1] < 90)
     flags.push("Showing the largest parcel overlap (" + fmt(b[5][0][1]) + "%).");
   if (matched && b[1] && Math.abs(b[1] - model[4]) >= 5)
@@ -2433,6 +2935,7 @@ function describe(b) {
 }
 // A lot with no primary building can still be selected from the ground, and may have permits to read.
 function describeLot(i) {
+  trips?.close();
   const p = P[i];
   chosen = null;
   selected = i;
@@ -2470,7 +2973,15 @@ function pick(x, y) {
   ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), cam);
   if(network.pick(ray))return;
   const wall = envelope && state.envelope === "allowed" ? ray.intersectObject(envelope, true)[0]?.distance : undefined;
-  for (let hit of ray.intersectObject(solids, true)) {
+  const walls = ray.intersectObject(solids, true);
+  if (!state.roof && !network.mode && !utilities.mode && inventory) {
+    const record = treeHit(ray, trees, Math.min(wall ?? Infinity, walls[0]?.distance ?? Infinity));
+    if (record !== undefined) {
+      showTreeCard(treeCard(inventory, record), x, y);
+      return;
+    }
+  }
+  for (let hit of walls) {
     if (hit.distance > wall) return;
     const d = hit.object.userData;
     if (d.permitLot >= 0) return P[d.permitLot].main ? describe(P[d.permitLot].main) : describeLot(d.permitLot);
@@ -2490,6 +3001,33 @@ function pick(x, y) {
   closeDetails();
 }
 function controls(locate) {
+  const tripKeys = ["departures", "trip", "vehicle", "route", "tripColors"];
+  let restoring = false;
+  trips = createTrips({
+    mode: "walk", onFollow: followRide, onLeave: leaveRide,
+    onLocate(stop) {
+      if (!stop.point || placeBusy) return;
+      if (utilities.mode) setUnderground("");
+      goPoint(...stop.point, { transitStop: true }).catch(error);
+    },
+    onColors(fn) { vehicleColor = fn; dirty = true; },
+    onChange() {
+      if (restoring) return;
+      const url = new URL(location.href);
+      for (const key of tripKeys) url.searchParams.delete(key);
+      trips.writeParams(url.searchParams);
+      if (url.href !== location.href) history.replaceState(null, "", url);
+      dirty = true;
+    },
+  });
+  // Folding the panel can move the camera even when the vehicle is stationary.
+  new ResizeObserver(() => { if (ride) dirty = true; }).observe($("tripPanel"));
+  $("departures").onclick = () => {
+    $("placeSettings").open = false;
+    $("placeSettings").querySelector("summary").focus();
+    closeDetails();
+    trips.open();
+  };
   // Discrete actions should refresh on their first draw, even during motion.
   const immediate = () => { lastUI = 0; };
   addEventListener("click", immediate, true);
@@ -2497,6 +3035,32 @@ function controls(locate) {
   placeAddressTip();
   const q = $("search"),
     list = $("results");
+  // A saved sky angle belongs to the copied location. A new tour stop has
+  // its own camera, while Back should still restore the original sky view.
+  function visitStop(link) {
+    const url = new URL(location.href);
+    if (!trips.visible && !url.searchParams.has("skyView")) {
+      if (url.hash === link) locate().catch(error);
+      else location.hash = link;
+      return;
+    }
+    // Keep the whole board or ride in the previous entry for Back.
+    for (const key of tripKeys) url.searchParams.delete(key);
+    url.searchParams.delete("skyView");
+    url.hash = link;
+    history.pushState(null, "", url);
+    visit(url.searchParams);
+  }
+  const tour = $("districtStops");
+  for (const stop of districtStops) tour.add(new Option(stop.name, stop.id));
+  tour.onchange = () => {
+    const stop = districtStop(tour.value);
+    tour.value = "";
+    $("views").open = false;
+    $("views").querySelector("summary").focus();
+    if (!stop) return;
+    visitStop("#district=" + stop.id);
+  };
   const stops = $("avenueStops");
   for (const [id, title] of avenueStops) stops.add(new Option(title, id));
   stops.onchange = () => {
@@ -2504,8 +3068,7 @@ function controls(locate) {
     stops.value = "";
     $("views").open = false;
     $("views").querySelector("summary").focus();
-    if (location.hash === "#massave=" + id) goPlace(avenuePlace(nav, id), true, true).catch(error);
-    else location.hash = "massave=" + id;
+    visitStop("#massave=" + id);
   };
   for(const place of places){
     const button=document.createElement("button");
@@ -2663,7 +3226,7 @@ function controls(locate) {
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
         const { lot, label, building, point } = found[+btn.dataset.hit];
-        if (point) return void goPoint(...point, label, building).catch(error);
+        if (point) return void goPoint(...point, { address: label, building }).catch(error);
         jump(lot, false, searchedBuilding(B, { building, lot }), label).catch(error);
       }
     }
@@ -2721,12 +3284,29 @@ function controls(locate) {
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
     dirty = true;
   });
+  document.addEventListener("pointerdown", hideTreeCard, true);
+  document.addEventListener("keydown", hideTreeCard);
+  canvas.addEventListener("wheel", hideTreeCard);
+  function selectVehicle(car, x, y) {
+    if (!car) return false;
+    if (captured()) document.exitPointerLock();
+    if (car.station || !car.vehicle?.tripId || staleReport(car.vehicle)) {
+      showTrainCard(car, x, y);
+    } else {
+      showTrainCard(null);
+      closeDetails();
+      trips.select(car.vehicle, vehicleCard(car));
+    }
+    return true;
+  }
   canvas.onpointerdown = (e) => {
     if (captured()) {
       if (e.button === 0) {
         immediate();
         setWalk(false);
         pauseRide();
+        if (!utilities.mode && !network.mode &&
+            selectVehicle(vehicleAt(innerWidth / 2, innerHeight / 2), innerWidth / 2, innerHeight / 2)) return;
         const sign = !utilities.mode && !network.mode && shopAt(innerWidth / 2, innerHeight / 2);
         if (sign) showShopCard(sign);
         else pick(innerWidth / 2, innerHeight / 2);
@@ -2736,6 +3316,10 @@ function controls(locate) {
     }
     // Browsers reject pointer capture once a lock is pending, so take it first.
     canvas.setPointerCapture(e.pointerId);
+    if (ride) {
+      pointer = [e.clientX, e.clientY, ride.orbit, ride.elevation];
+      return;
+    }
     if (!utilities.mode && !network.mode && $("mouseLook").checked && e.pointerType === "mouse" && e.button === 0 && !state.roof) capture();
     pointer = [e.clientX, e.clientY, state.yaw, state.roof ? state.angle : state.tilt];
   };
@@ -2745,7 +3329,7 @@ function controls(locate) {
   let hoverWait = 0;
   canvas.onpointermove = (e) => {
     if (!pointer) {
-      if (!utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible) && performance.now() - hoverWait > 80) {
+      if ($("treeTip").hidden && !utilities.mode && !network.mode && e.pointerType === "mouse" && (trains?.visible || buses?.visible || bikes?.visible) && performance.now() - hoverWait > 80) {
         hoverWait = performance.now();
         showTrainCard(vehicleAt(e.clientX, e.clientY), e.clientX, e.clientY);
       }
@@ -2754,6 +3338,12 @@ function controls(locate) {
     if (utilities.mode === "block") return;
     const dx = e.clientX - pointer[0],
       dy = e.clientY - pointer[1];
+    if (ride) {
+      ride.orbit = pointer[2] - dx * 0.005;
+      ride.elevation = clamp(pointer[3] + dy * 0.004, -0.38, 0.92);
+      dirty = true;
+      return;
+    }
     const prevYaw = state.yaw;
     state.yaw = pointer[2] - dx * 0.005;
     if (bikeActive()) bikeMouseYaw += state.yaw - prevYaw;
@@ -2768,7 +3358,8 @@ function controls(locate) {
       pauseRide();
       const car = !utilities.mode && !network.mode && vehicleAt(e.clientX, e.clientY);
       const sign = !utilities.mode && !network.mode && !car && shopAt(e.clientX, e.clientY);
-      if (car) showTrainCard(car, e.clientX, e.clientY);
+      if (car) selectVehicle(car, e.clientX, e.clientY);
+      else if (ride) trips.stopFollowing();
       else if (sign) showShopCard(sign);
       else {
         showTrainCard(null);
@@ -2783,7 +3374,8 @@ function controls(locate) {
     (e) => {
       e.preventDefault();
       setWalk(false);
-      if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, envelope ? 950 : 480);
+      if (ride) ride.zoom = clamp(ride.zoom * Math.exp(e.deltaY * 0.002), 0.57, 3.2);
+      else if (state.roof) state.range = clamp(state.range * Math.exp(e.deltaY * 0.002), 80, envelope ? 950 : 480);
       else {
         const feet = clamp(-e.deltaY * 0.065, -24, 24);
         roam(bearing(new Set(["w"]), state.yaw), feet);
@@ -2792,8 +3384,13 @@ function controls(locate) {
     },
     { passive: false },
   );
+  $("timeMachine").addEventListener("focusin", () => {
+    setWalk(false);
+    clearBike();
+  });
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
+    if ($("timeMachine").contains(e.target)) return;
     if (e.key === "Escape") {
       if (skyMenu.isOpen) return skyMenu.close(true);
       for (const menu of [$("views"), $("placeSettings")]) {
@@ -2820,6 +3417,7 @@ function controls(locate) {
     )
       return;
     if (e.key === "Escape") {
+      if (trips.visible) return trips.close();
       if(network.selected){network.clear();return;}
       if(network.mode){setNetwork("");return;}
       if(utilities.selected){utilities.clear();dirty=true;return;}
@@ -2832,7 +3430,10 @@ function controls(locate) {
     if (e.key === "Shift" && !e.repeat) held.add("Shift");
     if (pressMovement(held, key(e), e.repeat)) {
       e.preventDefault();
-      if (!e.repeat) setWalk(false);
+      if (!e.repeat) {
+        if (ride) trips.stopFollowing();
+        setWalk(false);
+      }
     }
     if (bikeActive() && key(e) === "b" && !e.repeat) {
       e.preventDefault();
@@ -2877,12 +3478,16 @@ function controls(locate) {
   compact.addEventListener("change", fitDisplay);
   fitDisplay();
   $("walk").onclick = () => {
+    if (ride) trips.stopFollowing();
     if (state.roof) changeView(false);
     if (state.bike) setBike(false, false);
     if (!localView && !state.auto && Math.cos(ang(at().dx, at().dy) - state.yaw) < Math.cos(1.1)) turnToPath();
     setWalk(!state.auto);
   };
-  $("bike").onclick = () => setBike(!bikeActive());
+  $("bike").onclick = () => {
+    if (ride) trips.stopFollowing();
+    setBike(!bikeActive());
+  };
   for (const action of ["pedal", "brake"]) {
     const button = $(action);
     button.onpointerdown = (e) => {
@@ -2933,9 +3538,13 @@ function controls(locate) {
   $("reverse").onclick = () => {
     clearTurn();
     clearBike();
-    if(localView)localView.dir*=-1;
-    if(onRiverWalk())riverRoute.dir*=-1;
-    pos.dir *= -1;
+    if (localView) {
+      clearPathNotice();
+      localView.dir *= -1;
+    } else {
+      if (onRiverWalk()) riverRoute.dir *= -1;
+      pos.dir *= -1;
+    }
     turnToPath();
   };
   $("center").onclick = () => turnToPath();
@@ -2948,7 +3557,7 @@ function controls(locate) {
     showMode();
     setWalk(false);
     await loadBlock(true);
-    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen))) describe(chosen);
+    if (chosen && (landmarkFor(chosen) || isFoundry(chosen) || squareBuilding(chosen) || districtStudy(chosen))) describe(chosen);
     else if (!$("detail").hidden) showPermits();
     trees.visible = !state.roof;
   }
@@ -2980,6 +3589,13 @@ function controls(locate) {
   }
   showPace();
   $("faster").onclick = () => setPace(faster(state.pace));
+  for (const id of ["trains", "buses", "xray"]) {
+    $(id).addEventListener("change", () => {
+      if (ride && !$(id).checked && (id === ride.layer || (id === "xray" && ride.target.route === "Red")))
+        trips.stopFollowing();
+    });
+  }
+  $("bikes").onchange = (e) => showBikes(e.target.checked);
   $("trains").onchange = (e) =>
     showTrains(e.target.checked).catch((err) => {
       console.error(err);
@@ -3003,6 +3619,8 @@ function controls(locate) {
     xrayGround(e.target.checked && $("trains").checked);
     dirty = true;
   };
+  $("routeOne").onclick = () => visitBus("1").catch(error);
+  $("nearestBus").onclick = () => visitBus(null).catch(error);
   $("buses").onchange = (e) =>
     showBuses(e.target.checked).catch((err) => {
       console.error(err);
@@ -3010,7 +3628,6 @@ function controls(locate) {
       showBuses(false);
       notice("Live buses could not load.");
     });
-  if ($("buses").checked) $("buses").onchange({ target: $("buses") });
   $("construction").checked = !!sites;
   $("construction").onchange = (e) =>
     showSites(e.target.checked).catch((err) => {
@@ -3030,7 +3647,7 @@ function controls(locate) {
     // must not trigger the click handler that turns trains on.
     const xray = params.get("xray") === "1";
     $("xray").checked = xray;
-    for (const name of ["trains", "buses", "shops"]) {
+    for (const name of ["trains", "buses", "shops", "bikes"]) {
       const control = $(name), on = params.get(name) === "1";
       if (control.checked === on) continue;
       control.checked = on;
@@ -3068,12 +3685,30 @@ function controls(locate) {
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };
+  $("districts").onchange = (e) => {
+    state.districts = e.target.checked;
+    const url = new URL(location.href);
+    if (state.districts) url.searchParams.delete("districts");
+    else url.searchParams.set("districts", "0");
+    history.replaceState(null, "", url);
+    loadBlock(true).then(() => {
+      if (chosen && districtStudy(chosen)) describe(chosen);
+    }).catch(error);
+  };
   $("activity").onchange = () => { dirty = true; };
   $("surfaces").onchange = (e) => {
     state.textured = e.target.checked;
     const url = new URL(location.href);
     if (state.textured) url.searchParams.delete("surfaces");
     else url.searchParams.set("surfaces", "basic");
+    history.replaceState(null, "", url);
+    loadBlock(true).catch(error);
+  };
+  $("stopSigns").onchange = (e) => {
+    state.stopSigns = e.target.checked;
+    const url = new URL(location.href);
+    if (state.stopSigns) url.searchParams.set("stops", "1");
+    else url.searchParams.delete("stops");
     history.replaceState(null, "", url);
     loadBlock(true).catch(error);
   };
@@ -3094,32 +3729,34 @@ function controls(locate) {
       list.replaceChildren();
       $("views").open = $("placeSettings").open = false;
     },
-    onChange(value) {
-      immediate();
-      setWalk(false);
-      state.light = lightName(value);
-      const url = new URL(location.href);
-      if (state.light === "springAfterRain") url.searchParams.delete("light");
-      else url.searchParams.set("light", state.light);
-      history.replaceState(null, "", url);
-      syncLighting();
-    },
+    onChange: chooseSky,
   });
   skyMenu.show(state.light);
-  watchWalkLinks(window, function visit(params) {
+  let visitRequest = 0;
+  watchWalkLinks(window, visit);
+  function visit(params) {
     // A detailed scene owns the renderer until it has finished loading.
     if (placeBusy) {
       pendingVisit = () => visit(params);
       return;
     }
     skyMenu.close();
+    // Back and Forward may replace just the trip. Release borrowed layers
+    // without letting the old selection edit the incoming URL.
+    restoring = true;
+    trips.close();
+    restoring = false;
+    timeMachine.restore(params);
     Object.assign(state, walkSettings(params, location.hash));
     state.terrain = params.get("terrain") !== "0";
     syncTerrain();
     showPace();
     restoreLayers(params);
-    locate().catch(error);
-  });
+    const request = ++visitRequest;
+    locate().then(() => {
+      if (request === visitRequest && !trips.visible) return trips.startFromUrl(params);
+    }).catch(error);
+  }
   $("art").onclick = () => style(false).catch(error);
   $("raw").onclick = () => style(true).catch(error);
   $("nextTurn").onclick = () => {
@@ -3186,6 +3823,7 @@ function controls(locate) {
   };
   mini.onclick = (e) => {
     if (!shownMap) return;
+    trips.close();
     clearTurn();
     clearBike();
     const b = mini.getBoundingClientRect(),
@@ -3235,7 +3873,20 @@ async function start() {
       setUnderground(mode);
     }
   });
-  ({ P, B, water, streets } = await readCity());
+  // Both display caches are optional. A stale offline copy or missing
+  // supplement must not prevent the surveyed geometry from opening.
+  const supplement = (url) => dataFile(url).catch(e => {
+    console.warn("Street detail unavailable", e);
+    return null;
+  });
+  let cityData;
+  [cityData, sidewalkData, inventory, paintData] = await Promise.all([
+    readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
+    supplement("walk/tree-inventory.json.gz?v=@@TREE_INVENTORY@@"),
+    supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
+  ]);
+  ({ P, B, water, streets } = cityData);
+  treeRecords = treeIndex(streets.trees, inventory);
   const measured = await elevation;
   if (measured) {
     try {
@@ -3251,10 +3902,26 @@ async function start() {
   for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
   byRow = new Map(B.map((b) => [b[4], b]));
   nav = createNavigator(streets.paths);
+  timeMachine = createTimeMachine($("timeMachine"), {
+    change: applyLighting, aim: aimSky,
+    live: () => {
+      chooseSky("live");
+      $("light").focus();
+    },
+    view: () => state.roof ? null : [(state.yaw / rad) % 360, state.tilt / rad],
+  });
   walls = createWalls(B);
   home = P.findIndex((p) => p[2] === "F_766939_2960510");
   $("loading").textContent = "Matching roof geometry to building footprints…";
   async function locate() {
+    const view = skyView(new URLSearchParams(location.search));
+    await locateStreet();
+    if (view && timeMachine.active && !state.roof) {
+      Object.assign(state, view);
+      dirty = true;
+    }
+  }
+  async function locateStreet() {
     const requestedHash = location.hash;
     await readPermitLink(new URLSearchParams(location.search));
     if (location.hash !== requestedHash) return;
@@ -3271,7 +3938,11 @@ async function start() {
     riverRoute=null;riverDesign=false;$("riverStop").value="";
     state.plain = modes.includes("geometry");
     state.roof = modes.includes("roof");
-    if (loc === "riverbend") return goPoint(-3716.99, -1971.95, "Riverbend Park", null, true);
+    const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
+    if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
+    const view = loc.startsWith("district=") && districtStop(loc.slice(9));
+    if (view && byRow.has(view.row)) return goPoint(view.x, view.y, { stop: view });
+    if (loc === "riverbend") return goPoint(-3716.99, -1971.95, { riverbend: true });
     const point = /^point=(-?\d{1,5}),(-?\d{1,5})$/.exec(loc);
     if (point) {
       const scope=modes.includes("routes")?"dry":modes.includes("networks")?"all":"wet";
@@ -3310,5 +3981,6 @@ async function start() {
   clock.start();
   frame();
   $("cover").hidden = true;
+  await trips.startFromUrl();
 }
 start().catch(error);

@@ -7,8 +7,10 @@ const day = (iso) => {
 };
 const count = (n, digits = 0) => (n > 0 ? n.toLocaleString("en-US", { maximumFractionDigits: digits }) : "");
 
+const active = (r) => r.status === "Active";
+// Active permits come first, so a finished building never speaks for one still to come.
 export const permitsFor = (all, parcel) =>
-  (Object.hasOwn(all || {}, parcel) ? all[parcel] : []).filter((r) => /^\d+$/.test(r.record));
+  (Object.hasOwn(all || {}, parcel) ? all[parcel] : []).filter((r) => /^\d+$/.test(r.record)).sort((a, b) => active(b) - active(a));
 
 // Find a record named in a link, such as walk.html?permit=1406551.
 export function permitNamed(all, record) {
@@ -29,10 +31,11 @@ export function permitLines(r) {
 
 // One line for the card. Several permits can cover one project, so their homes are never added up.
 export function permitSummary(list) {
-  const year = (list[0].issued || "").slice(0, 4), now = list.filter((r) => (r.issued || "").slice(0, 4) === year);
+  const open = list.filter(active), lead = open.length ? open : list;
+  const year = (lead[0].issued || "").slice(0, 4), now = lead.filter((r) => (r.issued || "").slice(0, 4) === year);
   const homes = now[0].homes, known = homes > 0 && now.every((r) => r.homes === homes) && (now.length === 1 || homes > 1);
   // An active permit from an earlier year may already be a finished building.
-  const coming = year >= "2026" && now.some((r) => r.status === "Active");
+  const coming = year >= "2026" && open.length > 0;
   return {
     title: coming ? "New construction coming" : "New construction permit" + (list.length === 1 ? "" : "s"),
     line: [
@@ -48,7 +51,7 @@ export function permitSummary(list) {
 export function permitSites(all, parcels, finished = false) {
   return parcels.flatMap((parcel, lot) => {
     const list = permitsFor(all, parcel);
-    if (!list.length || !(finished || list.some((r) => r.status === "Active"))) return [];
+    if (!list.length || !(finished || list.some(active))) return [];
     const drawn = list.find((r) => r.model);
     return [{ lot, list, model: drawn?.model || "", address: (drawn || list[0]).address,
       homes: Math.max(...list.map((r) => r.homes || 0)), issued: list[0].issued || "" }];
@@ -66,12 +69,21 @@ export function groupPins(pins, gap) {
   return groups;
 }
 
+// What the plans call themselves, and any later change the City approved. The City doesn't mark a whole set
+// of plans as approved, so this doesn't either.
+export function planStatus({ plans, change, changed, disclaimer } = {}) {
+  return (plans ? '<p class="permitPlans"><span>' + plans + "</span>" + (change ? "<span>Revised</span>" : "") + "</p>" : "") +
+    (change ? '<p class="permitChange">The City approved ' + change + " on " + day(changed) + ".</p>" : "") +
+    (disclaimer ? '<p class="permitDisclaimer">' + disclaimer + "</p>" : "");
+}
+
 // The atlas and the walk share this card. Before the 3D view it leads with a picture of the building.
-// `action` is the 3D link or the Today and Approved switch, and `body` holds the details of each permit.
+// `action` is the 3D link or the switch between today's building and the drawings, and `body` holds the details of each permit.
 export function permitCard(list, { picture = "", action = "", steps = "", open = false, label = "Permit details", body = "" } = {}) {
   const { title, line } = permitSummary(list);
-  return (picture ? '<img class="permitPicture" width="480" height="256" alt="The approved building" src="' + picture + '">' : "") +
-    '<p class="permitNews"><strong>' + title + "</strong><span>" + line + "</span></p>" + action + steps +
+  return (picture ? '<img class="permitPicture" width="480" height="256" alt="3D model of the planned building" src="' + picture + '">' : "") +
+    '<p class="permitNews"><strong>' + title + "</strong><span>" + line + "</span></p>" + action +
+    planStatus(list.find((r) => r.model)) + steps +
     '<details id="permitDetails"' + (open ? " open" : "") + "><summary>" + label + "</summary>" + body +
     "<small>These are the City’s new construction permits since 2018. Renovations and demolitions aren’t included.</small></details>";
 }

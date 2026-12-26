@@ -10,6 +10,13 @@
   "drawn": "2026-04-30",
   "url": "https://cambridgema.portal.opengov.com/records/1388909",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Issued for permit December 21, 2025. The engineering sheets say preliminary pricing",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1388909": "2026-05-05"},
+   "version": 3
+  },
   "sheets": {"A101": "Street side and north", "A102": "First floor outline and place on the lot", "A201": "Front and right elevations", "A202": "Left and rear elevations"}
  },
  "notes": ["Lengths were read from the drawings at 1/4 inch to the foot.", "The elevations we read do not name colors, so the siding and trim colors are our choice.", "The corner blocks, window trim, solar panels, roof planting and the entry ramp are left out. The canopy posts are placed by eye."],

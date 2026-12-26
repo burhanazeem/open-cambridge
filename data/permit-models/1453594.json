@@ -11,6 +11,13 @@
   "drawn": "2026-04-22",
   "url": "https://cambridgema.portal.opengov.com/records/1453594",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Unlabeled",
+   "marking": "No issue label. Dated April 22, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1453594": "2026-05-18", "1453601": "2026-05-18"},
+   "version": 1
+  },
   "sheets": {
    "A002": "Place on the lot, the house that stays, listed height",
    "A101": "Basement windows",

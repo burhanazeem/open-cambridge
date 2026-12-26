@@ -93,9 +93,9 @@ function setup(value = "springAfterRain") {
 const state = (s) => [s.menu.isOpen, s.list.hidden, s.button.getAttribute("aria-expanded")];
 const OPEN = [true, false, "true"], SHUT = [false, true, "false"];
 
-test("the Walk menu lists the eight looks, each one a known light", () => {
+test("the Walk menu lists the nine looks, each one a known light", () => {
   assert.deepEqual(looks.map((l) => l.label),
-    ["Morning", "Spring mist", "Daylight", "Autumn sun", "Golden hour", "Blue hour", "After rain", "Live Cambridge"]);
+    ["Morning", "Spring mist", "Daylight", "Autumn sun", "Golden hour", "Blue hour", "After rain", "Time Machine", "Live Cambridge"]);
   for (const { value } of looks) assert.equal(lightName(value), value);
   assert.match(markup, /id="light" aria-haspopup="listbox" aria-expanded="false" aria-controls="lightMenu"/);
   assert.match(markup, /id="lightMenu" class="card" role="listbox" aria-label="[^"]+" hidden/);

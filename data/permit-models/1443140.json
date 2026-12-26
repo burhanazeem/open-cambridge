@@ -10,6 +10,13 @@
   "drawn": "2026-06-29",
   "url": "https://cambridgema.portal.opengov.com/records/1443140",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, April 1, 2026, with permit updates to June 29, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1443140": "2026-06-29"},
+   "version": 2
+  },
   "sheets": {"Z0.2": "Place on the lot and roof plan", "A1.1": "Garage floor and window sizes", "A1.3": "Third floor outline and windows", "A2.1": "All four elevations"}
  },
  "notes": ["Lengths were read from the drawings at 1/4 and 3/16 inch to the foot.", "The elevations do not name colors, so the brick, siding and panel colors are our choice.", "The four arched windows on the second floor are drawn with square tops.", "Planters, condensers and downspouts are left out."],

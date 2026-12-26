@@ -10,6 +10,13 @@
   "drawn": "2026-03-13",
   "url": "https://cambridgema.portal.opengov.com/records/1438023",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit documents, March 13, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1438023": "2026-03-16"},
+   "version": 1
+  },
   "sheets": {
    "A000": "Place on the lot",
    "A100": "Levels 1 and 2 outline and openings",

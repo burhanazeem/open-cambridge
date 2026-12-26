@@ -10,6 +10,14 @@
   "drawn": "2024-04-01",
   "url": "https://cambridgema.portal.opengov.com/records/1356042",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Construction documents",
+   "marking": "Construction documents, April 1, 2024. A “not for construction” note is still in the file on some sheets, but it’s covered and doesn’t show",
+   "seal": "None on the architectural sheets",
+   "uploaded": {"1356042": "2025-02-26"},
+   "version": 1,
+   "disclaimer": "These are the plans the City had when it issued the permit. They’re marked “construction documents”, but we didn’t find an architect’s seal, so the finished building may differ."
+  },
   "sheets": {
    "AS-101": "Existing house and lot lines",
    "AS-102": "Place of the house on the lot",

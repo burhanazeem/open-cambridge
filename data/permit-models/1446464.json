@@ -10,6 +10,13 @@
   "drawn": "2026-08-10",
   "url": "https://cambridgema.portal.opengov.com/records/1446464",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, July 8, 2026. Revision 1 is dated August 10, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1446464": "2026-08-10"},
+   "version": 2
+  },
   "sheets": {
    "Civil 1 of 5": "Place on the lot",
    "A-100": "Foundation outline and window wells",

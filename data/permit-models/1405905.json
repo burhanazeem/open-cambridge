@@ -10,6 +10,13 @@
   "drawn": "2025-09-18",
   "url": "https://cambridgema.portal.opengov.com/records/1405905",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Issued for permit September 18, 2025",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1405905": "2025-09-23"},
+   "version": 1
+  },
   "sheets": {
    "C-101": "Lot lines, the garage that comes down and the place of the new building",
    "A-101": "First and second floor plans",

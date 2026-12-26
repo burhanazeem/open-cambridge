@@ -68,17 +68,19 @@ def number(value):
 
 
 def maplot(value):
-    parts = re.findall(r"[0-9A-Za-z]+", value or "")[:2]
+    """Drop leading zeros and any unit. Map 267.3 and map 267 are different maps, so keep the decimal."""
+    parts = re.findall(r"[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*", value or "")[:2]
     return "-".join(p.lstrip("0") or "0" for p in parts) if len(parts) == 2 else ""
 
 
-def link(permits, parcels, addresses, models):
+def link(permits, parcels, addresses, models, drawings=None):
     """Place a permit only when its map-lot, or else its address, names exactly one parcel.
 
     When both name a parcel and they disagree, leave the permit out."""
-    count = Counter(p["ml"] for p in parcels)
+    # Count the simplified map-lots, so two parcels that look alike once simplified both stay out.
+    count = Counter(maplot(p["ml"]) for p in parcels)
     lots = {maplot(p["ml"]): p["loc_id"] for p in parcels
-            if count[p["ml"]] == 1 and "nonstandard_ml" not in p["flags"].split("|")}
+            if maplot(p["ml"]) and count[maplot(p["ml"])] == 1 and "nonstandard_ml" not in p["flags"].split("|")}
     doors = defaultdict(set)
     for a in addresses:
         if maplot(a["maplot"]) in lots:
@@ -96,7 +98,8 @@ def link(permits, parcels, addresses, models):
             "status": r["status"], "applied": r["applicant_submit_date"], "issued": r["issue_date"],
             "stories": number(r["stories_above_grade"]), "height": number(r["building_height"]),
             "homes": number(r["proposed_count_of_dwelling"]), "area": number(r["gross_square_footage"]),
-            "use": r["proposed_building_use"], "model": models.get(r["viewpoint_id"], False)})
+            "use": r["proposed_building_use"], "model": models.get(r["viewpoint_id"], False),
+            **(drawings or {}).get(models.get(r["viewpoint_id"]), {})})
     for group in placed.values():
         group.sort(key=lambda r: (r["issued"], r["record"]), reverse=True)
     return dict(sorted(placed.items())), left
@@ -106,6 +109,13 @@ def drawn():
     """Name the model file that shows each permit. One model can cover several permits on a lot."""
     return {record: p.stem for p in sorted(MODELS.glob("*.json"))
             for record in [p.stem, *json.loads(p.read_text()).get("records", [])]}
+
+
+def status():
+    """Collect what the card says about each set of plans: its own label, any approved change and any disclaimer."""
+    found = {p.stem: json.loads(p.read_text())["source"]["status"] for p in sorted(MODELS.glob("*.json"))}
+    return {model: {"plans": s["stage"], **({"change": s["revision"]["change"], "changed": s["revision"]["approved"]} if "revision" in s else {}),
+                    **({"disclaimer": s["disclaimer"]} if "disclaimer" in s else {})} for model, s in found.items()}
 
 
 def main():
@@ -126,7 +136,7 @@ def main():
         fetch(args.file)
     permits = rows(TABLE)
     models = drawn()
-    placed, left = link(permits, rows(PARCELS), rows(ADDRESSES), models)
+    placed, left = link(permits, rows(PARCELS), rows(ADDRESSES), models, status())
     current = OUTPUT.is_file() and json.loads(gzip.decompress(OUTPUT.read_bytes())) == placed
     if args.check and not current:
         raise SystemExit(f"Stale: {OUTPUT.name}. Run python3 permits.py, then atlas.py --ui-only and street_build.py")

@@ -10,6 +10,13 @@
   "drawn": "2025-12-22",
   "url": "https://cambridgema.portal.opengov.com/records/1434327",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, February 20, 2026. Sheets are dated December 22, 2025",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1434327": "2026-03-01"},
+   "version": 1
+  },
   "sheets": {
    "A-020": "Place on the lot and the building that stays",
    "A-100": "Foundation and grade heights",

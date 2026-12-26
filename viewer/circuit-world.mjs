@@ -4,10 +4,12 @@ import { canopyLight, autumnVerge } from "./avenue-verge.mjs";
 import * as T from "three";
 import { drawGround } from "./ground.js";
 import { streetscape } from "./intersection.js";
+import { courtPlantings } from "./neighborhood-gardens.mjs";
 import { materials, sky } from "./finishes.js";
 import { streetMaterials } from "./surfaces.js";
 import { greenery } from "./green.js";
-import { houses, ensureTiles } from "./houses.js";
+import { districtSites, districtLayer, districtHeight } from "./districts.mjs";
+import { houses, ensureTiles, hasModel } from "./houses.js";
 import { addLandmarks } from "./campus/landmarks.mjs";
 import { avenueLayer, onAvenue } from "./avenue.mjs";
 import { studyFor } from "./avenue-catalog.mjs";
@@ -16,7 +18,7 @@ import { reflectSky } from "./window-sky.js";
 import { dispose, disposeMaterials } from "./dispose.js";
 import { createLighting } from "./lighting.js";
 import { plaza, plazaHeight } from "./circuit-plaza.mjs";
-import { circuitWest, westHeight, westCanopy } from "./circuit-west.mjs";
+import { circuitWest, westHeight, westCanopy, fitWestBuilding } from "./circuit-west.mjs";
 import { riverPark, bankFinish, localStreets, illustrateBank, nearMemorial, memorialRecords } from "./memorial-layer.mjs";
 import { readCity } from "./context.js";
 import { roofField, streetShade } from "./avenue-light.mjs";
@@ -115,6 +117,8 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     // to Mass Ave, while the waterfront draws the other wings of Killian Court.
     const sites = addLandmarks(walls, area, false);
     const reserved = new Set(ave && bank ? area.filter(studyFor).map((b) => b[4]) : []);
+    const frontages = districtSites(sites, x, y, mobile, hasModel);
+    for (const row of frontages.keys()) reserved.add(row);
     const illustrated = bank && records ? illustrateBank(walls, sites, byRow, records, new Set(), reserved) : null;
     // The court can extend outside this block. Exclude the full study from
     // the distant silhouette pass as well as from the ordinary house pass.
@@ -133,11 +137,12 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
           sky: light.windowSky,
           mobile,
           textured: true,
+          displayHeight: (b) => districtHeight(b, frontages),
         })
       : null;
     // Continue the Walk asphalt and shadow passes on the connectors,
     // with wheel wear following the fitted circuit instead of the avenue.
-    const field = street?.field ?? roofField(area, x, y, mobile, (b) => westHeight(b) ?? b[1]);
+    const field = street?.field ?? roofField(area, x, y, mobile, (b) => westHeight(b) ?? frontages.get(b[4])?.height ?? b[1]);
     field.alignment = Array.from({ length: 13 }, (_, i) => {
       const a = course.sample(s + (i - 6) * 66),
         b = course.sample(s + (i - 5) * 66);
@@ -147,14 +152,13 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     if (!street) streetShade(ground, surface.mats, field, mobile);
     if (!initial) await frame();
     const rest = illustrated ? sites.filter((b) => !illustrated.has(b[4])) : sites;
-    // Only replace an estimated height on the private display copy.
-    const fitted = west
-      ? rest.map((b) => {
-          const height = plazaHeight(b) ?? westHeight(b);
-          return height ? Object.assign(b.slice(), b, { 1: height }) : b;
-        })
-      : rest;
-    houses(walls, fitted, new Set(), surface.mats, false, src, x, y, null, street);
+    const fitted = west ? rest.map((b) => fitWestBuilding(b, plazaHeight(b) ?? westHeight(b))) : rest;
+    const district = districtLayer({
+      sites: frontages, group: walls, near: area, streets: src, x, y, ground, walk: surface.mats.walk,
+      sky: light.windowSky, field, mobile,
+    });
+    houses(walls, fitted, new Set(), surface.mats, false, src, x, y, null, street, null, district);
+    district?.finish();
     street?.finish();
     if (!initial) await frame();
     const flora = greenery(T, trees, 0, { castShadows: true });
@@ -162,6 +166,7 @@ export async function createWorld(scene, renderer, course, mobile, progress) {
     const near = allTrees[+bank].filter((p) => distance(p) < 775 ** 2).sort((a, b) => distance(a) - distance(b));
     near.slice(0, mobile ? 110 : 235).forEach(([a, b, r], i) => flora.tree(a, -b, r, i >= (mobile ? 32 : 66)));
     if (west) westCanopy(flora, x, y, mobile);
+    courtPlantings(frontages, flora, x, y, mobile);
     if (ave) campusCanopy(flora, x, y, mobile);
     flora.finish();
     canopyLight(trees);

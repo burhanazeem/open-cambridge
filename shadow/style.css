@@ -245,6 +245,9 @@ header h1 {
   left: 14px;
   box-shadow: 0 3px 12px #213b4c1a;
 }
+oc-music:not(:defined) {
+  display: none;
+}
 #zoom {
   position: absolute;
   right: 15px;

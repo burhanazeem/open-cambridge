@@ -10,6 +10,13 @@
   "drawn": "2026-01-09",
   "url": "https://cambridgema.portal.opengov.com/records/1424181",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Unlabeled",
+   "marking": "No issue label. Dated January 9, 2025. Revision 3 is dated January 5, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1424181": "2026-01-12"},
+   "version": 1
+  },
   "sheets": {
    "A011": "Place on the lot, between the two houses that stay",
    "A100": "Floor outlines, window and door positions, roof deck",

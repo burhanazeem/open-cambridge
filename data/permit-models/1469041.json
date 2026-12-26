@@ -10,6 +10,13 @@
   "drawn": "2026-09-02",
   "url": "https://cambridgema.portal.opengov.com/records/1469041",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, September 2, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1469041": "2026-09-08"},
+   "version": 2
+  },
   "sheets": {
    "A-020": "Place on the lot",
    "A-101": "First floor outline and decks",

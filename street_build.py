@@ -54,10 +54,19 @@ def main():
         return hashlib.sha256(worker.read_bytes()).hexdigest()[:12]
 
     worker_version = bundle_worker('tree-worker.js', ['THREE-LICENSE'])
+    finish_version = bundle_worker('finish-worker.js', ['THREE-LICENSE'], '--alias:three=three/src/Three.Core.js')
+    stata_version = bundle_worker('stata-worker.js', ['THREE-LICENSE'], '--alias:three=three/src/Three.Core.js')
     # Only numerical Three classes are needed to generate mesh buffers.
     buildings_version = bundle_worker('building-worker.js', ['THREE-LICENSE', 'EARCUT-LICENSE'],
                                       '--alias:three=three/src/Three.Core.js')
-    subprocess.run([str(viewer/'node_modules/.bin/esbuild'),'walk.js','--minify','--bundle','--platform=browser','--outfile=../walk/app.js'],cwd=viewer,check=True)
+    # Reuse the two existing Carleton studies at the Kendall station without
+    # loading the whole river inventory inland or duplicating their heights.
+    carleton = [b for b in json.loads((output/'memorial-buildings.json').read_bytes())
+                if b[0] in (18211, 18213)]
+    subprocess.run([str(viewer/'node_modules/.bin/esbuild'), 'walk.js', '--minify',
+                    '--bundle', '--platform=browser', '--outfile=../walk/app.js',
+                    '--define:OC_CARLETON=' + json.dumps(carleton, separators=(',', ':'))],
+                   cwd=viewer, check=True)
     sites_version = hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12]
     bundle=output/'app.js'
     # Retain Boston Drive's MIT notice in the distributed Walk bundle.
@@ -65,9 +74,14 @@ def main():
     bundle.write_bytes(('/*! '+license_text+' */\n').encode()+bundle.read_bytes())
     bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode())
         .replace(b'@@WORKER@@',worker_version.encode())
+        .replace(b'@@FINISH@@',finish_version.encode())
+        .replace(b'@@STATA@@',stata_version.encode())
         .replace(b'@@MEMORIAL@@',hashlib.sha256((output/'memorial-buildings.json').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@BUILDINGS@@',buildings_version.encode())
         .replace(b'@@PERMITS@@',hashlib.sha256((output/'permits.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@TREE_INVENTORY@@',hashlib.sha256((output/'tree-inventory.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@SIDEWALKS@@',hashlib.sha256((output/'sidewalks.json.gz').read_bytes()).hexdigest()[:12].encode())
+        .replace(b'@@PAINT@@',hashlib.sha256((output/'neighborhood-paint.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@ADDRESSES@@',hashlib.sha256((output/'addresses.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@CHECKS@@',hashlib.sha256((output/'site-checks.json.gz').read_bytes()).hexdigest()[:12].encode())
         .replace(b'@@ENVELOPES@@',hashlib.sha256((output/'envelopes.json.gz').read_bytes()).hexdigest()[:12].encode()))

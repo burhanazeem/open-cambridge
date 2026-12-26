@@ -10,6 +10,13 @@
   "drawn": "2026-03-13",
   "url": "https://cambridgema.portal.opengov.com/records/1407423",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, October 14, 2025. Revision 5 is dated March 13, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1407423": "2026-03-16"},
+   "version": 2
+  },
   "sheets": {
    "A-020": "Place on the lot",
    "A-102": "First floor outline, parking columns, ramp and steps",

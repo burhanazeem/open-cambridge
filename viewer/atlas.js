@@ -686,7 +686,7 @@ function permitSection(p, walk, loc) {
   const back = on ? '<button class="back" data-go="-1">← All sites</button>' : "";
   if (!list.length) return back;
   const drawn = list.find((r) => r.model), seen = drawn || list.find((r) => massingFor(r, p[12]).shape);
-  // With every approved building switched on, the walk already knows which one stands here.
+  // With New construction switched on, the walk already knows which one stands here.
   const query = drawn && on ? "?construction=1" : "?" + (on ? "construction=1&" : "") + "permit=" + seen?.record;
   return '<section id="permitSection">' + back + "<h2>" + esc(permitAddress(list, p)) + "</h2>" + permitCard(list, {
     picture: drawn ? picture(drawn.model) : "",

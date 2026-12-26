@@ -2,6 +2,8 @@
 
 Start at [Riverbend Park](../walk.html#riverbend) in Walk Cambridge and choose **Ride & race**. The same experience is available from **Views → Ride Memorial Drive** and as a [standalone page](../memorial.html). The bike is the initial selection. Choose the car or the fictional Cambridge Public Works sweeper for the roadway course. **Back to city** returns to your previous position in Walk. The standalone file needs a current browser with WebGL 2, WebAssembly and gzip decompression.
 
+Select the music note in the online game to choose a [track](../audio/README.md), change volume or mute. Music follows the vehicle and pauses with the ride. The standalone HTML file works without the music library.
+
 ## Time trial
 
 See the [street-level notes](STREET-DETAILS.md) for the shared waterfront, bike path, simulated traffic and rider.

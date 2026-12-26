@@ -10,6 +10,13 @@
   "drawn": "2026-04-15",
   "url": "https://cambridgema.portal.opengov.com/records/1441890",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, April 15, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1441890": "2026-04-23"},
+   "version": 1
+  },
   "sheets": {
    "G000": "Rendering and colors",
    "A101": "Outline, place on the lot, entry and ramp",

@@ -1,4 +1,4 @@
-// Draw an approved building from its permit drawings. Illustrated view only.
+// Draw a planned building from its permit drawings. Illustrated view only.
 import * as T from "three";
 import { permitShape } from "./permit-shape.mjs";
 import { groundWalls, modelSite } from "./permit-ground.mjs";

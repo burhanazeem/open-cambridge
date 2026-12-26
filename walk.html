@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Walk Cambridge · Street view</title>
     <link rel="icon" href="data:," />
-    <script defer src="walk/app.js?v=74de22e4c7" fetchpriority="high"></script>
+    <script defer src="audio/music.js"></script>
+    <script defer src="walk/app.js?v=25b2f10640" fetchpriority="high"></script>
     <!-- Start the four readCity requests while the viewer downloads. -->
     <link rel="preload" as="fetch" crossorigin href="walk/streets.json.gz" />
     <link rel="preload" as="fetch" crossorigin href="walk/sites.dat?v=0d7957915d24" />
@@ -313,6 +314,12 @@
       .permitSwitch { display: flex; background: #e9e2cf; border-radius: 10px; padding: 3px; margin-top: 11px; }
       .permitSwitch button { flex: 1; border: 0; background: none; padding: 9px 8px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #263752; }
       .permitSwitch button[aria-pressed=true] { background: #263752; color: white; }
+      .permitPlans { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+      .permitPlans span { padding: 3px 10px; border: 1px solid #0000002e; border-radius: 99px; background: #fff9; font-size: 12px; line-height: 1.4; }
+      .permitChange { margin: 7px 0 0; font-size: 13px; line-height: 1.4; }
+      .permitDisclaimer { margin: 10px 0 0; padding: 8px 11px; border-radius: 9px; background: #fbe6c2; font-size: 13px; line-height: 1.4; }
+      .permitMiss { display: flex; gap: 10px; align-items: center; justify-content: space-between; margin: 10px 0 0; font-size: 13px; line-height: 1.4; }
+      .permitMiss button { flex: none; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 9px; background: none; font-size: 13px; font-weight: 600; }
       .permitSteps { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; }
       .permitSteps button { flex: 1; padding: 8px 6px; border: 1px solid var(--edge); border-radius: 9px; background: none; font-size: 13px; font-weight: 600; }
       .permitSteps small { white-space: nowrap; }
@@ -870,7 +877,7 @@
       }
       .strolling :is(header, #map, #detail) { visibility: hidden; }
       .strolling :is(#photos, #prev, #next, #center, #reverse) { display: none; }
-      .caution {
+      .disclaimer {
         color: #803b1c;
         font-size: 12px;
         border-left: 3px solid #e59652;
@@ -882,10 +889,10 @@
       body {font:500 14px/1.4 Instrument,Arial,sans-serif}
       #detail h2,#cover strong {font:600 30px/1.08 Barlow,Arial,sans-serif}
       #detail h2 {padding-right:26px}
-      #walkEvidence strong,.caution {color:var(--ink)}
-      .caution {border-color:var(--pine)}
+      #walkEvidence strong,.disclaimer {color:var(--ink)}
+      .disclaimer {border-color:var(--pine)}
       header {justify-content:flex-start;align-items:center;gap:10px}
-      #searchbox {width:clamp(215px,24vw,340px)}
+      #searchbox {width:clamp(215px,24vw,340px);min-width:190px}
       #search::placeholder {color:#526678;opacity:1}
       #level {position:static;transform:none;margin-left:auto}
       #toolbar {margin-left:0}
@@ -915,7 +922,7 @@
       #places button[aria-pressed=true] {background:#b4d3c8}
       #places button[aria-pressed=true]:after {content:"✓"}
       #destinations a {color:var(--pine);white-space:normal}
-      #avenueStops {width:100%;min-width:0;font:inherit;font-size:14px;color:var(--pine);
+      #avenueStops,#districtStops {width:100%;min-width:0;font:inherit;font-size:14px;color:var(--pine);
         border:1px solid var(--edge);border-radius:9px;background:var(--paper);padding:10px;margin:0 0 6px}
       #trafficGame {margin-top:6px;border-top:1px solid var(--edge);border-radius:0 0 9px 9px}
       #placeOptions {right:0;padding:16px}
@@ -924,6 +931,10 @@
       #placeOptions label {display:flex;align-items:center;gap:8px;cursor:pointer}
       #placeOptions select {font:inherit;color:inherit;padding:6px;border-radius:6px;background:var(--paper)}
       #placeOptions input {margin:0;accent-color:var(--pine);width:17px;height:17px}
+      #stopSignNote {display:block;margin:3px 0 0 25px;font-size:12px;line-height:1.35;color:#475566}
+      #busJump {margin:6px 0 0 25px}
+      #busJump small {display:block;color:#475566;margin-bottom:6px;line-height:1.3}
+      #busJump button {padding:6px 9px;background:#dfe9db;color:var(--pine);font-size:13px}
       #resetPlace {background:#dfe9db}
       #localBar,#placeBar {position:fixed;top:82px;left:50%;transform:translateX(-50%);z-index:2}
       #squareBar {position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;width:max-content;max-width:min(460px,calc(100% - 20px))}
@@ -962,7 +973,7 @@
         header button,#style button,#level button,summary {font-size:13px;padding-inline:9px}
         #light {width:139px;padding:0 11px 0 8px;font-size:13px}
       }
-      @media(min-width:791px) and (max-width:1000px){
+      @media(min-width:791px) and (max-width:1080px){
         #style {position:absolute;right:0;top:60px}
         #junction {bottom:88px}
       }
@@ -1031,6 +1042,84 @@
       }
       #scene.film { filter: url("#filmCurve"); }
       #lightPicker[data-value=live] #light {width:177px}
+      #lightPicker[data-value=time] #light {width:164px}
+      #timeMachine {
+        position:absolute;right:0;top:calc(100% + 12px);display:block;width:min(348px,100%);
+        font-size:13px;padding:10px 14px 12px;overflow:auto;overscroll-behavior:contain;
+        max-height:calc(100dvh - 172px);font-variant-numeric:tabular-nums
+      }
+      header:has(details[open],#light[aria-expanded=true],#results:not(:empty)) #timeMachine {display:none}
+      #timeMachine button {padding:6px 9px;font-size:13px;min-height:32px}
+      #timeMachine :is(.skyHead,.skyInputs,.skyActions,.skyBodies) {display:flex;align-items:center;gap:8px}
+      #timeMachine .skyHead {justify-content:space-between;margin:-2px -4px 0}
+      #timeMachine #skyFold {font-weight:700;padding-inline:5px}
+      #skyFold:before {content:"";width:6px;height:6px;border:solid currentColor;
+        border-width:0 2px 2px 0;transform:translateY(2px) rotate(225deg);margin-right:3px}
+      #skyFold[aria-expanded=false]:before {transform:translateY(-2px) rotate(45deg)}
+      #skyFold[aria-expanded=false] .skyTitle,#skyFold[aria-expanded=true] #skySummary {display:none}
+      #timeMachine:has(#skyFields[hidden]) {padding-block:6px;width:max-content;max-width:100%}
+      #skyFold #skySummary {white-space:normal}
+      #skyZone,#skyCopy,#skyRepeat,#skyLive {color:var(--pine)}
+      #timeMachine .skyInputs {margin:5px 0 6px}
+      #timeMachine :is(select,input:not([type=range])) {
+        color:var(--ink);font:inherit;font-weight:600;border:1px solid #26375232;border-radius:8px;
+        min-width:0;flex:1;padding:7px;background:#fffaf1;min-height:36px
+      }
+      #skyError {color:#9b362c;margin:4px 0}
+      #timeMachine input[aria-invalid=true] {border-color:#9b362c}
+      #timeMachine #skyRestore {text-decoration:underline;color:var(--pine)}
+      #timeMachine :is(#skyCopy,#skyPlay,#skyRail):disabled {cursor:default;opacity:.6}
+      #skyRail {width:100%;margin:0;height:28px;appearance:none;background:transparent;cursor:ew-resize;display:block}
+      #skyRail::-webkit-slider-runnable-track {height:9px;border-radius:8px;background:var(--rail)}
+      #skyRail::-moz-range-track {height:9px;border-radius:8px;background:var(--rail)}
+      #skyRail::-webkit-slider-thumb {appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-4px;
+        border:3px solid white;background:var(--pine);box-shadow:0 1px 5px #142c2180}
+      #skyRail::-moz-range-thumb {width:12px;height:12px;border-radius:50%;border:3px solid white;background:var(--pine)}
+      #timeMachine .skyActions {margin:5px 0 10px}
+      #timeMachine #skyPlay {min-width:78px;background:var(--pine);color:white;min-height:36px}
+      #timeMachine #skyPlay:hover {background:var(--ink)}
+      #timeMachine #skySpeed {max-width:110px}
+      #timeMachine #skyLive {margin-left:auto}
+      #timeMachine .skyBodies {border-top:1px solid #26375221;padding-top:7px;justify-content:space-between;gap:0}
+      #timeMachine .skyBodies button {font-size:12px;padding:5px;gap:5px;background:#ebe6d9}
+      #timeMachine .skyBodies button:not(:disabled):hover {background:#dceae3}
+      #timeMachine .skyBodies button:disabled {cursor:default;opacity:.68;background:none}
+      .skyBodies svg {width:16px;height:16px;flex:none}
+      #skyLit {border-left:1px solid #26375233;padding-left:5px;font-weight:500}
+      #timeMachine small {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+        font-size:11.5px;color:#516176;margin-top:5px}
+      #timeMachine #skyAbout,#skyNotes a {padding:0;min-height:0;font-size:inherit;color:var(--pine);text-decoration:underline}
+      #skyNotes {margin:6px 0 0;font-size:12px}
+      #skyNotes a {display:inline}
+      @media(min-width:791px) and (max-width:1000px) {
+        #timeMachine {top:118px;max-height:calc(100dvh - 215px)}
+      }
+      @media(max-width:1120px) {
+        #lightPicker[data-value=time] #light {width:150px}
+        body:has(#timeMachine:not([hidden])) #placeBar {left:12px;transform:none}
+      }
+      @media(max-width:790px) {
+        #timeMachine {top:calc(100% + 9px);max-height:calc(100dvh - 196px);padding-inline:11px}
+        body:has(#timeMachine:not([hidden])) #placeBar {top:166px;left:50%;transform:translateX(-50%)}
+        body:has(#detail:not([hidden]),#turns:not([hidden])) #timeMachine {display:none}
+      }
+      @media(max-width:790px) and (min-height:531px) {
+        /* Leave the upper half of the street open when scrubbing on a phone. */
+        #timeMachine:has(#skyFields:not([hidden])) {
+          position:fixed;top:auto;right:50%;transform:translateX(50%);bottom:84px;width:min(348px,100vw - 20px)
+        }
+        body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])) #placeBar {top:112px}
+        body:has(#timeMachine:not([hidden]) #skyFields:not([hidden])):not(:has(#detail:not([hidden]),#turns:not([hidden])))
+          :is(#map,#junction,#squareBar) {visibility:hidden}
+      }
+      @media(max-width:790px) and (max-height:530px) {
+        body:has(#timeMachine:not([hidden])) #placeBar {display:none}
+      }
+      @media(max-width:370px) {
+        #timeMachine .skyInputs,#timeMachine .skyActions {gap:4px}
+        #timeMachine :is(select,input:not([type=range])) {padding-inline:3px;font-size:12px}
+        #timeMachine .skyBodies button {font-size:11.5px;padding-inline:3px;gap:3px}
+      }
       #liveWeather {
         position:absolute;
         right:0;
@@ -1061,15 +1150,20 @@
         #liveWeather {font-size:11.5px}
         body:has(#liveWeather:not([hidden])) #placeBar {top:158px}
         body:has(#detail:not([hidden])) #liveWeather {display:none}
-        header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+        header {display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px}
         #searchbox,[data-place] #searchbox {width:100%;grid-column:1;grid-row:1}
         #views {grid-column:2;grid-row:1}
-        #placeSettings {grid-column:3;grid-row:1}
+        #music {grid-column:3;grid-row:1}
+        #placeSettings {grid-column:4;grid-row:1}
         #level {grid-column:1/3;grid-row:2;justify-self:start}
-        #lightPicker {grid-column:2/4;grid-row:2;justify-self:end}
+        #lightPicker {grid-column:2/5;grid-row:2;justify-self:end}
         #localBar,#placeBar {width:max-content;max-width:calc(100% - 20px)}
         #localBar button,#placeBar button {flex-shrink:0}
         #searchbox:has(#results:not(:empty)) {position:fixed;left:10px;right:10px;top:10px;width:auto;z-index:10}
+      }
+      @media(max-width:420px){
+        #searchbox #atlas {font-size:0;padding-inline:7px}
+        #atlas:before {content:"←";font-size:16px}
       }
       @media(max-width:370px){
         #searchbox a{padding-inline:3px;font-size:12px}
@@ -1078,9 +1172,9 @@
         #search:not(:focus)::-webkit-search-cancel-button {display:none}
         #level button {padding-inline:6px}
       }
-          #trainTip {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
-      #trainTip strong {display:block;font-size:13px;margin-bottom:3px}
-      #trainTip p {margin:3px 0 0;color:#4d5a5b}
+          :is(#trainTip,#treeTip) {position:fixed;z-index:30;max-width:320px;pointer-events:none;background:#fffdf4f2;border:1px solid #c9c2ad;border-radius:9px;padding:9px 11px;box-shadow:0 6px 22px #0003;font:12px/1.35 system-ui,sans-serif;color:#1f2b2c}
+      :is(#trainTip,#treeTip) strong {display:block;font-size:13px;margin-bottom:3px}
+      :is(#trainTip,#treeTip) p {margin:3px 0 0;color:#4d5a5b}
       .storeKind{display:flex;align-items:center;gap:9px;margin:0 30px 10px 0;font-size:13px;font-weight:600}
       .storeIcon{flex:none;display:block}
       #detail .storeStatus{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
@@ -1184,6 +1278,8 @@
       #quickRace {display:inline-flex;align-items:center;gap:6px;padding:10px 13px;background:var(--warm);color:var(--ink);
         border-radius:10px;text-decoration:none;box-shadow:var(--shade);font-weight:700;pointer-events:auto}
       #quickRace:hover { background:var(--paper) }
+      #music {align-self:center}
+      .strolling #music {visibility:visible}
       @media(max-width:1210px){#quickRace {display:none}}
           #networkPanel a,#networkRecord a{display:block;margin-top:9px;color:#a8e8df;font-size:13px}
       #networkPanel #networkTabs{grid-template-columns:1fr 1fr 1fr}
@@ -1215,6 +1311,7 @@
       body:has(#networkPanel:not([hidden])) #underStreet{display:none}
       @media(max-height:960px),(max-width:740px){body:has(#networkPanel:not([hidden]) #networkFold[aria-expanded=true]) #map{display:none}}
       </style>
+    <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1237,9 +1334,10 @@
     <canvas
       id="scene"
       tabindex="0"
-      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a building to inspect its sources."
+      aria-label="Three-dimensional Cambridge. Drag to look around, or enable mouse capture in Display and press Escape to release it. Use W, A, S and D to walk relative to the view, and the left and right arrow keys to turn. Click a tree or building to inspect its sources."
     ></canvas>
     <div id="crosshair" aria-hidden="true" hidden></div>
+    <div id="treeTip" role="status" hidden></div>
     <div id="trainTip" role="tooltip" hidden></div>
     <div id="backdrop"></div>
     <p id="estimateNote" role="status" hidden><strong>Housing estimate using height and setbacks.</strong>
@@ -1262,6 +1360,9 @@
           <a href="?light=autumn#street=central" id="massAve">Walk Mass Ave <span>→</span></a>
           <select id="avenueStops" aria-label="Jump to a stop on Mass Ave">
             <option value="" disabled selected>Mass Ave stops · 4.51 mi</option>
+          </select>
+          <select id="districtStops" aria-label="Tour squares and campuses">
+            <option value="" disabled selected>Architecture tour</option>
           </select>
           <a href="circuit.html" id="circuit">Race the Charles Circuit <span>→</span></a>
           <div id="places"></div>
@@ -1295,12 +1396,14 @@
             <button type="button" role="option" tabindex="-1" data-value="blueHourEmber" aria-selected="false"><i aria-hidden="true" style="--high:#1e3465;--low:#c68c74"></i>Blue hour</button>
             <button type="button" role="option" tabindex="-1" data-value="rain" aria-selected="false"><i aria-hidden="true" style="--high:#10254c;--low:#8f87a0"></i>After rain</button>
             <hr role="presentation" />
+            <button type="button" role="option" tabindex="-1" data-value="time" aria-selected="false"><i aria-hidden="true" style="--high:#273455;--low:#ef996a"></i>Time Machine</button>
             <button type="button" role="option" tabindex="-1" data-value="live" aria-selected="false"><i aria-hidden="true"></i>Live Cambridge</button>
           </div>
         </div>
         <div class="card" id="style">
           <button id="art" class="on">Illustrated</button><button id="raw" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
         </div>
+        <oc-music id="music" mix="walk"></oc-music>
         <details id="placeSettings">
           <summary>Display</summary>
           <div id="placeOptions" class="card">
@@ -1313,13 +1416,27 @@
               <label><input id="textures" type="checkbox" checked> Brick and clapboard detail</label>
               <label title="Illustrated buildings, waterfront and paths. Geometry retains the city records."><input id="memorial" type="checkbox" checked> Memorial Drive details</label>
               <label title="Interpreted storefronts, people and street fixtures. Switch to Geometry for the municipal shapes."><input id="avenue" type="checkbox" checked> Mass Ave street details</label>
+              <label title="Illustrated building details near squares and campuses. Choose Geometry to see the original shapes."><input id="districts" type="checkbox" checked> Square and campus façades</label>
               <label title="Simulated people and passing vehicles on Mass Ave and Memorial Drive. Live buses hide simulated traffic."><input id="activity" type="checkbox" checked> Simulated street life</label>
-              <label><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <label title="City paving and paint records with estimated finishes and ramps. Choose Geometry for the original street surfaces."><input id="surfaces" type="checkbox" checked> Detailed street surfaces</label>
+              <div>
+                <label><input id="stopSigns" type="checkbox" aria-describedby="stopSignNote" autocomplete="off"> STOP signs (approximate)</label>
+                <small id="stopSignNote">Estimated from 2014 City records and mapped stop lines. Current signs may differ.</small>
+              </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
+              <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
-              <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
-              <label title="Put every approved building with a 3D model on its lot."><input id="construction" type="checkbox"> New construction</label>
+              <div>
+                <label title="Live MBTA buses, updated every 15 seconds."><input id="buses" type="checkbox"> Live buses</label>
+                <div id="busJump" hidden>
+                  <small id="busStatus" role="status"></small>
+                  <button id="routeOne" type="button" title="View the nearest Route 1 bus with a fresh report">Find Route 1</button>
+                  <button id="nearestBus" type="button" title="View the nearest bus on any Cambridge route">Nearest bus</button>
+                </div>
+              </div>
+              <label title="Live bike and dock counts, updated every minute."><input id="bikes" type="checkbox"> Bike share stations</label>
+              <label title="Put every building with a 3D model from its permit plans on its lot."><input id="construction" type="checkbox"> New construction</label>
               <label title="Cafes, restaurants, shops, bookstores and markets near you. Click a sign for hours and sources."><input id="shops" type="checkbox"> Local places</label>
               <label><input id="showBars" type="checkbox" checked> Bike handlebar overlay</label>
             </div>
@@ -1338,6 +1455,61 @@
       <div id="liveWeather" role="status" hidden>
         <strong>Cambridge now</strong> · <span id="liveConditions"></span>
       </div>
+      <section id="timeMachine" class="card" aria-label="Time Machine" hidden>
+        <div class="skyHead">
+          <button id="skyFold" aria-expanded="true" aria-controls="skyFields">
+            <span class="skyTitle">Cambridge time ·&nbsp;<span id="skyZone"></span></span>
+            <span id="skySummary"></span>
+          </button>
+          <button id="skyCopy" aria-live="polite">Copy link</button>
+        </div>
+        <div id="skyFields">
+          <div class="skyInputs">
+            <input type="date" id="skyDate" required aria-label="Cambridge date" aria-describedby="skyError">
+            <input type="time" id="skyTime" required step="1" aria-label="Cambridge local time" aria-describedby="skyError">
+          </div>
+          <div id="skyError" role="alert" hidden></div>
+          <button id="skyRestore" hidden>Restore last valid time</button>
+          <button id="skyRepeat" hidden>Switch to the other occurrence of this hour</button>
+          <input id="skyRail" type="range" min="0" step="1" aria-label="Time of day in Cambridge">
+          <div class="skyActions">
+            <button id="skyPlay" aria-label="Play sky">▶ Play</button>
+            <select id="skySpeed" aria-label="Sky playback speed">
+              <option value="1">Real time</option>
+              <option value="60">1 min/s</option>
+              <option value="600" selected>10 min/s</option>
+              <option value="3600">1 hour/s</option>
+              <option value="86400">1 day/s</option>
+            </select>
+            <button id="skyLive" title="Return to Live Cambridge with current weather">Back to live</button>
+          </div>
+          <div class="skyBodies">
+            <button id="skySun">
+              <svg viewBox="0 0 20 20" stroke="currentColor" fill="#f6c05c" stroke-width="1.5" aria-hidden="true">
+                <circle cx="10" cy="10" r="4.5"/><path d="M10 0v3m0 14v3M0 10h3m14 0h3M3 3l2 2m10 10 2 2M3 17l2-2M15 5l2-2"/>
+              </svg>
+              Sun <span></span>
+            </button>
+            <button id="skyMoon">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" fill="#263752"/><path id="skyPhase" fill="#fff8d8"/>
+              </svg>
+              Moon <span></span><b id="skyLit"></b>
+            </button>
+          </div>
+          <small>Clear sky · City unchanged
+            <button id="skyAbout" aria-expanded="false" aria-controls="skyNotes">How it works</button>
+          </small>
+          <p id="skyNotes" hidden>
+            Tap the Sun or Moon to look toward it. Buildings may block the view.
+            The clock uses New York time rules from 1600 to 2200. Early dates use the modern calendar.
+            <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a>
+            calculates directions without atmospheric refraction. Shadows and brightness are illustrative.
+            Stars from David Nash’s <a href="https://github.com/astronexus/HYG-Database/tree/main/hyg" target="_blank" rel="noopener">HYG 4.1</a>
+            subset under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+          </p>
+        </div>
+      </section>
     </header>
 
     <dialog id="course" aria-label="Memorial Drive ride"></dialog>

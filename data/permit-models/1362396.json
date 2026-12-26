@@ -10,6 +10,13 @@
   "drawn": "2026-03-13",
   "url": "https://cambridgema.portal.opengov.com/records/1362396",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Issued for permit June 17, 2025. Revision 11 is dated March 10, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1362396": "2026-03-16"},
+   "version": 5
+  },
   "sheets": {
    "A002": "Lot shape and length",
    "A102": "First floor outline and place on the lot",

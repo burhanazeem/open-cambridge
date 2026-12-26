@@ -1,4 +1,4 @@
-// Draw a small picture of each approved building. permit_pictures.py bundles, serves and saves them.
+// Draw a small picture of each planned building. permit_pictures.py bundles, serves and saves them.
 import * as T from "three";
 import { permitModel } from "./permit-model.mjs";
 

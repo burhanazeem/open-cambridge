@@ -10,6 +10,13 @@
   "drawn": "2026-10-21",
   "url": "https://cambridgema.portal.opengov.com/records/1475689",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit and pricing set, revision 4, October 21, 2026. The measured sheets are revision 2, September 11, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1475689": "2026-11-02"},
+   "version": 2
+  },
   "sheets": {
    "A0.12": "Height and yards",
    "A2.11": "Outline and place on the lot",

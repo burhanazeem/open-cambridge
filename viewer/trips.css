@@ -1,0 +1,152 @@
+/* Keep the parcel map interactive alongside the departure board. In Walk the
+   same board floats beside the vehicle, or below it on a small screen. */
+#layers #departures {
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  background:#0c5352; color:white; border:none; margin:0 0 10px; font-size:13px;
+}
+#layers #departures span { font-weight:500; font-size:12px; color:#ffdb93 }
+#layers #departures:hover { background:#153f42 }
+#side:has(#tripPanel:not([hidden])) { padding:0; overflow:hidden }
+#side:has(#tripPanel:not([hidden])) > :not(#tripPanel) { display:none }
+#tripPanel [hidden], #tripPanel[hidden] { display:none !important }
+#tripPanel {
+  --pine:#075b59; --ink:#143f40; --quiet:#526763; --paper:#fffef8; --line:#dbe1da;
+  display:flex; flex-direction:column; text-align:left; color:var(--ink);
+  font:14px/1.35 system-ui,sans-serif; background:var(--paper);
+  margin:0; padding:0; border:none; overflow:hidden; touch-action:pan-y;
+}
+#tripPanel.tp-map { height:100% }
+#tripPanel.tp-walk {
+  position:fixed; z-index:12; left:16px; top:76px; width:320px;
+  height:min(630px, calc(100dvh - 160px)); border-radius:16px;
+  box-shadow:0 5px 32px #0e272a45,0 0 0 1px #183f4020;
+}
+#tripPanel.tp-walk.folded { height:auto }
+body:has(#tripPanel.tp-walk:not([hidden]):not(.folded)) #map { visibility:hidden }
+#tripPanel.tp-map .tp-fold { display:none }
+#tripPanel button, #tripPanel a {
+  color:inherit; background:none; border:0; margin:0; font:inherit; font-weight:600;
+  white-space:normal; cursor:pointer; padding:0; min-width:0; border-radius:6px;
+}
+#tripPanel :is(button,select,a):focus-visible { outline:3px solid #ca7425; outline-offset:-3px }
+#tripPanel .tp-head { padding:9px 15px 13px; background:#114849; color:#fffef8 }
+#tripPanel .tp-tools, #tripPanel .tp-actions, #tripPanel .tp-name, #tripPanel .tp-filters {
+  display:flex; align-items:center; gap:6px;
+}
+#tripPanel .tp-tools { min-height:32px; gap:0 }
+#tripPanel .tp-kicker { font-size:10px; letter-spacing:1.6px; color:#ffda87; text-transform:uppercase; margin-right:auto }
+#tripPanel .tp-tools .tp-back { font-size:13px; padding:7px 4px; color:#ffda87; margin-right:auto }
+#tripPanel .tp-tools :is(.tp-close,.tp-fold) { width:32px; height:32px; font-size:22px; font-weight:400; line-height:1 }
+#tripPanel .tp-tools button:hover, #tripPanel .tp-actions .tp-follow:hover { background:#ffffff20 }
+#tripPanel .tp-stop, #tripPanel .tp-name {
+  width:100%; font:24px/1.1 Georgia,serif; color:white; background:#114849;
+  border:0; border-radius:0; min-width:0; padding:4px 0; text-overflow:ellipsis;
+}
+#tripPanel .tp-name { gap:9px; overflow-wrap:anywhere }
+#tripPanel .tp-stop { cursor:pointer; border-bottom:1px solid #ffffff45 }
+#tripPanel .tp-stop option, #tripPanel .tp-stop optgroup { background:#fffef8; color:#143f40; font:14px system-ui }
+#tripPanel .tp-caption { font-size:12px; margin-top:6px; color:#d6e7e2 }
+#tripPanel .tp-actions:not(:empty) { margin-top:11px }
+#tripPanel .tp-actions > * {
+  font-size:12px; border:1px solid #ffffff70; padding:8px 6px; text-align:center;
+  flex:1; line-height:1.25; text-decoration:none; min-height:34px;
+}
+#tripPanel .tp-actions .tp-ride { background:#ffdb8e; color:#213b3a; border-color:transparent }
+#tripPanel .tp-actions .tp-ride:hover { background:#ffecbc }
+#tripPanel .tp-body { flex:1; display:flex; flex-direction:column; min-height:0 }
+#tripPanel .tp-vehicle { font-size:12px; background:#edf3ed; padding:0 14px }
+#tripPanel .tp-vehicle summary {
+  justify-content:space-between; font:600 13px/1.35 system-ui,sans-serif; color:var(--pine);
+  height:auto; padding:9px 0; border-radius:0; box-shadow:none; background:none;
+}
+#tripPanel .tp-vehicle p { margin:0 0 7px; white-space:normal }
+#tripPanel .tp-body:has(.tp-vehicle[open]) { display:block; overflow:auto }
+#tripPanel .tp-filters { padding:8px 14px; border-bottom:1px solid var(--line) }
+#tripPanel .tp-filters button, #tripPanel .tp-color {
+  font-size:12px; padding:6px 10px; border:1px solid var(--line); border-radius:20px;
+}
+#tripPanel button[aria-pressed="true"] { background:var(--pine); border-color:var(--pine); color:white }
+#tripPanel .tp-state:not(:empty) { padding:9px 15px; font-size:12px; color:var(--quiet) }
+#tripPanel .tp-list { flex:1; min-height:0; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain }
+#tripPanel .tp-row {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto 7px; gap:9px;
+  align-items:center; padding:13px 14px; width:100%; text-align:left;
+  font-weight:400; border-bottom:1px solid var(--line); border-radius:0;
+}
+#tripPanel .tp-row:hover, #tripPanel button[aria-pressed="false"]:hover { background:#f3f1e4 }
+#tripPanel .tp-badge {
+  display:inline-block; text-align:center; font:bold 13px/26px system-ui,sans-serif;
+  min-width:35px; padding:0 5px; color:#332800; background:#ffca3d; border-radius:6px;
+}
+#tripPanel .tp-badge[data-line] { color:white; background:#c8362d }
+#tripPanel .tp-badge[data-line="Orange"] { background:#b64c00 }
+#tripPanel .tp-badge[data-line="Blue"] { background:#175698 }
+#tripPanel .tp-badge[data-line="Green"] { background:#047442 }
+#tripPanel .tp-badge[data-line="CR"] { background:#762761; font-size:11px }
+#tripPanel .tp-info { overflow-wrap:anywhere }
+#tripPanel .tp-time { text-align:right; font-variant-numeric:tabular-nums }
+#tripPanel .tp-row strong { font-size:14px; font-weight:680 }
+#tripPanel .tp-row small { display:block; color:var(--quiet); margin-top:2px; font-size:11.5px }
+#tripPanel .tp-row .tp-meta { color:var(--ink); margin-top:5px; font-weight:540 }
+#tripPanel .tp-arrow { color:#66807a; font:20px Georgia,serif }
+#tripPanel .tp-dot { height:11px; width:11px; border:2px solid #11716e; border-radius:50%; position:relative; margin:0 4px }
+#tripPanel .tp-itinerary .tp-row:first-child .tp-dot { background:#11716e }
+#tripPanel .tp-footer { padding:9px 14px; font-size:11px; color:var(--quiet); border-top:1px solid var(--line); background:#f6f4e9 }
+#tripPanel .tp-footer a { color:var(--pine); font-size:11px; text-decoration:underline; display:inline }
+#tripPanel .tp-clock { margin-left:6px }
+#tripPanel .tp-key { display:flex; gap:4px 10px; flex-wrap:wrap; margin-top:6px }
+#tripPanel .tp-key span::before, #tripPanel .tp-meta::before {
+  content:""; display:inline-block; margin-right:5px; width:8px; height:8px;
+  border-radius:50%; background:var(--dot); box-shadow:inset 0 0 0 1px #24353720;
+}
+#tripPanel .tp-note:not(:empty) { margin:5px 0 }
+#tripPanel .tp-footer .tp-color { display:block; margin:0 0 6px; color:var(--ink); background:var(--paper) }
+#tripPanel .tp-footer .tp-color[aria-pressed=true] { color:white; background:var(--pine) }
+@media(max-width:730px), (max-height:580px) {
+  #side:has(#tripPanel:not([hidden])) { height:48dvh; max-height:48dvh }
+  #tripPanel.tp-walk { inset:auto 7px max(7px,env(safe-area-inset-bottom)); width:auto; height:42dvh }
+  #tripPanel .tp-head { padding:5px 12px 9px }
+  #tripPanel .tp-stop, #tripPanel .tp-name { font-size:19px; padding:2px 0 }
+  #tripPanel .tp-caption { font-size:11px; margin-top:3px }
+  #tripPanel .tp-actions:not(:empty) { margin-top:6px }
+  #tripPanel .tp-row { padding:9px 12px }
+  #tripPanel .tp-footer { padding:6px 12px }
+  #tripPanel .tp-filters { padding:5px 12px }
+  #tripPanel .tp-footer { display:flex; align-items:center; gap:5px 9px; flex-wrap:wrap }
+  #tripPanel .tp-footer .tp-color { display:inline-block; margin:0 }
+  #tripPanel .tp-key { order:1; width:100%; margin:0 }
+  #tripPanel .tp-clock { margin-left:auto }
+  #tripPanel .tp-note:not(.tp-error) { display:none }
+
+  #tripPanel .tp-state:not(:empty) { padding:5px 12px }
+}
+@media(max-height:700px) {
+  #tripPanel .tp-body { overflow:auto; display:block }
+  #tripPanel .tp-list { overflow:visible }
+}
+@media(min-width:480px) and (max-height:580px) {
+  #tripPanel.tp-walk { width:300px; top:8px; bottom:8px; height:auto }
+  #tripPanel.tp-walk.folded { bottom:auto }
+}
+/* On short landscape phones, keep the board beside the map so the zoom
+   controls and upcoming stops fit at the same time. */
+@media(min-width:500px) and (max-width:730px) and (max-height:580px) {
+  main:has(#tripPanel.tp-map:not([hidden])) {
+    display:grid; grid-template-columns:min(270px, 46%) 1fr; grid-template-rows:minmax(0, 1fr);
+  }
+}
+@media(min-width:500px) and (max-height:580px) {
+  #side:has(#tripPanel:not([hidden])) { height:100%; max-height:100% }
+}
+@media(max-width:730px) and (max-height:595px) {
+  #side:has(#tripPanel:not([hidden])) + #stage #zoom { flex-direction:row }
+}
+
+body[data-riding] :is(#nav,#junction,#placeBar) { display:none }
+/* Display, Views, search suggestions and the sky picker must stay usable on phones. */
+body:has(#views[open],#placeSettings[open],#light[aria-expanded=true],#results:not(:empty)) #tripPanel.tp-walk {
+  visibility:hidden;
+}
+@media (max-width:790px), (max-height:580px) {
+  body:has(#tripPanel.tp-walk:not([hidden])) :is(#nav,#junction,#map,#placeBar) { display:none }
+}

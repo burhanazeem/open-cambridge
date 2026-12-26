@@ -10,6 +10,13 @@
   "drawn": "2026-08-10",
   "url": "https://cambridgema.portal.opengov.com/records/1446460",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Unlabeled",
+   "marking": "No issue label. Dated July 9, 2026, with a revision, August 10, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1446460": "2026-08-10"},
+   "version": 2
+  },
   "sheets": {
    "A-020": "Place on the lot",
    "A-100": "Foundation outline",

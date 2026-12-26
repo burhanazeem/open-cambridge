@@ -141,16 +141,21 @@ export function streetStone(shader) {
       vec3 surface = cameraPosition - vViewPosition * mat3(viewMatrix);
       if(pvTag.y>=2.9 && pvTag.y<=5.1)
         diffuseColor.rgb = pvIron(surface.xz,vec2(pvTag.x,4.-pvTag.y));
+      else if(pvTag.y<-.5) diffuseColor.rgb = pvGranite(diffuseColor.rgb,surface.xz,pvTag.x,pvTag.y+1.);
       else if(abs(pvTag.y-1.)<.08) diffuseColor.rgb = pvGranite(diffuseColor.rgb,surface.xz,pvTag.x,surface.y);
-      else if(surface.y>.012 && surface.y<.04) diffuseColor.rgb = pvPaint(diffuseColor.rgb,surface.xz);
+      else if(abs(pvTag.y-2.)<.08 || (surface.y>.012 && surface.y<.04)) diffuseColor.rgb = pvPaint(diffuseColor.rgb,surface.xz);
     `,
     );
 }
 
 export function sidewalkStone(shader) {
   shader.uniforms.pvBed = { value: pavingGrain() };
+  // A constant tag per polygon survives the cut along the terrain lattice.
+  // Untagged paths and other studies use the previous finish.
+  shader.vertexShader = "attribute float pavingType; varying float pvKind;\n" +
+    shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\npvKind=pavingType;");
   shader.fragmentShader =
-    pavingGLSL +
+    "varying float pvKind;\n" + pavingGLSL +
     stoneGLSL +
     shader.fragmentShader.replace(
       "#include <color_fragment>",
@@ -169,8 +174,27 @@ export function sidewalkStone(shader) {
         clay = (1.-smoothstep(2.84,2.96,border)) * smoothstep(22.,23.,abs(campus.x));
         st = campus;
       }
-      vec3 concrete = pvConcrete(pAve.xz,vMapUv);
-      diffuseColor.rgb = mix(concrete,pvClay(pAve.xz,st),clay);
+      // Mapped concrete and brick take precedence over the old corridor
+      // estimate, except for the narrow hand-drawn Lobby 7 edging.
+      if(pvKind>.5 && !(abs(campus.x)<255. && abs(campus.y)<62. && clay>0.)) {
+        clay = float(pvKind>1.5 && pvKind<2.5);
+        st = vMapUv*5.;
+      }
+      if(pvKind>2.5) {
+        vec4 grit = texture2D(pvBed,pAve.xz*.092);
+        vec4 dust = texture2D(pvBed,pAve.xz*.017);
+        if(pvKind>3.5) {
+          // Open planting beds sit just above the grass infill.
+          vec3 earth=mix(vec3(.061,.032,.017),vec3(.18,.108,.052),dust.b);
+          diffuseColor.rgb=pvDebris(earth*(.24+grit.r+grit.g*.64),pAve.xz,1.,length(fwidth(pAve.xz)));
+        } else {
+          vec3 asphalt=mix(vec3(.083,.084,.085),vec3(.196,.179,.157),dust.b);
+          diffuseColor.rgb=asphalt*(.42+grit.r+grit.g*.24)*(1.-.56*dust.a);
+        }
+      } else {
+        vec3 concrete = pvConcrete(pAve.xz,vMapUv);
+        diffuseColor.rgb = mix(concrete,pvClay(pAve.xz,st),clay);
+      }
     `,
     );
 }

@@ -11,6 +11,14 @@
   "drawn": "2026-08-03",
   "url": "https://cambridgema.portal.opengov.com/records/1444374",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "90% construction set",
+   "marking": "Covers say 90% construction set. Units 2 to 5 are dated August 3, 2026, and Unit 6 is dated August 27, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1444374": "2026-09-29", "1444562": "2026-09-29", "1444579": "2026-09-29", "1444617": "2026-09-29", "1444640": "2026-09-28"},
+   "version": 2,
+   "disclaimer": "These are the plans the City had when it issued the permit. An architect sealed them, but the covers say “90% construction set”, so the finished building may differ."
+  },
   "sheets": {
    "A-003": "Place of every unit on the lot, the existing house and the lot lines",
    "A-101": "First floor and basement outlines",

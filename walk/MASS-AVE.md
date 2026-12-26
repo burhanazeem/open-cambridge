@@ -1,8 +1,10 @@
 # Walking Massachusetts Avenue
 
-Open **Views → Mass Ave stops** to jump to any of 30 locations on a continuous 4.51-mile walk. The route follows 112 connected City street sections from Alewife Brook at the Arlington line to the Boston end of the Harvard Bridge. Start at the Arlington line and press Walk to travel toward Boston, or start at the bridge end to walk back. The existing walker handles both directions and the split through Harvard Square. You can still turn off the avenue.
+Open **Views → Mass Ave stops** to jump to any of 39 locations on a continuous 4.51-mile walk. The route follows 112 connected City street sections from Alewife Brook at the Arlington line to the Boston end of the Harvard Bridge. Start at the Arlington line and press Walk to travel toward Boston, or start at the bridge end to walk back. The existing walker handles both directions and the split through Harvard Square. You can still turn off the avenue.
 
-**Views → Walk Mass Ave** opens Prospect Street facing City Hall in Autumn sun. Drag to look around. The Frank’s, station entrance, City Hall and MIT views start across from the subject. Walking brings you back to the regular street line. Click a building to compare its illustrated finish and source values. The cards for 41 buildings have links to 54 images or source documents.
+See [Central Square to Harvard Square](CENTRAL-HARVARD.md) for the nine new camera stops, selectable street trees and how to find a live Route 1 bus.
+
+**Views → Walk Mass Ave** opens Prospect Street facing City Hall in Autumn sun. Drag to look around. The Frank’s, station entrance, City Hall and MIT views start across from the subject. Walking brings you back to the regular street line. Click a building to compare its illustrated finish and source values. The cards for 42 buildings have links to 56 images or source documents.
 
 - **Display → Simulated street life** shows or hides [moving people and vehicles](STREET-DETAILS.md).
 - **Display → Mass Ave street details** switches off the whole treatment, including its height estimates. Other citywide finishes stay available.

@@ -10,6 +10,13 @@
   "drawn": "2025-12-23",
   "url": "https://cambridgema.portal.opengov.com/records/1418296",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, December 23, 2025",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1418296": "2025-12-29"},
+   "version": 1
+  },
   "sheets": {
    "A-020": "Place on the lot, north and the zoning table",
    "A-100": "First and second floors",

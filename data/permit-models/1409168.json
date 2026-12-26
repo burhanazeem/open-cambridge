@@ -11,6 +11,13 @@
   "drawn": "2025-09-30",
   "url": "https://cambridgema.portal.opengov.com/records/1409168",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, September 30, 2025. The mechanical and electrical sheets are pricing and progress sets",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1409168": "2025-10-10", "1410320": "2025-10-17", "1410348": "2025-10-17"},
+   "version": 1
+  },
   "sheets": {
    "A006": "Window sizes",
    "A100B": "Place on the lot",

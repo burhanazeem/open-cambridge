@@ -145,6 +145,12 @@
       "time": "Vehicle measurement and browser retrieval times are separate.",
       "scope": "The browser requests live reports while the layer is active. Only the feed values are observations."
     },
+    "bike-share": {
+      "kind": "observation", "status": "probe", "optional": true,
+      "depends": [], "files": ["viewer/bikes.js", "viewer/walk-bikes.js"],
+      "time": "Each station's report time. Counts older than one hour are hidden.",
+      "scope": "Cambridge stations, available bikes and open docks from the public GBFS feed. Requested only while shown and never archived here. Dock positions and occupancy are illustrative. A marker replaces the row where a clear placement is unavailable."
+    },
     "vehicle-display": {
       "kind": "presentation", "status": "probe", "optional": true,
       "depends": ["vehicle-positions", "bus-routes", "service-shapes", "rail-depth"],
@@ -154,6 +160,13 @@
     "storefront-display": {
       "kind": "presentation", "status": "probe", "optional": true, "depends": ["storefronts"],
       "files": ["viewer/storefronts.js", "viewer/walk-storefronts.js"]
+    },
+    "live-departures": {
+      "kind": "presentation", "status": "probe", "optional": true,
+      "depends": ["vehicle-display"],
+      "files": ["viewer/trip-data.js", "viewer/trips.js", "viewer/trips.css", "viewer/ride-camera.js"],
+      "time": "Predicted and scheduled times from MBTA V3. Positions expire after two minutes.",
+      "scope": "Stop boards and trip itineraries, schedule comparisons and a camera following the displayed vehicle. The browser only requests predictions while the board is open."
     },
     "vehicle-playback": {
       "kind": "presentation", "status": "planned", "optional": true,
@@ -189,7 +202,7 @@
       "kind": "presentation", "status": "probe", "optional": true,
       "depends": ["building-permits"], "files": ["data/permit-models/1356042.json", "data/permit-models/1362396.json", "data/permit-models/1388909.json", "data/permit-models/1399810.json", "data/permit-models/1402990.json", "data/permit-models/1405905.json", "data/permit-models/1406551.json", "data/permit-models/1407423.json", "data/permit-models/1409168.json", "data/permit-models/1412115.json", "data/permit-models/1412575.json", "data/permit-models/1412594.json", "data/permit-models/1412829.json", "data/permit-models/1413466.json", "data/permit-models/1413713.json", "data/permit-models/1414031.json", "data/permit-models/1414966.json", "data/permit-models/1415405.json", "data/permit-models/1416292.json", "data/permit-models/1418296.json", "data/permit-models/1419135.json", "data/permit-models/1422531.json", "data/permit-models/1423522.json", "data/permit-models/1423524.json", "data/permit-models/1423598.json", "data/permit-models/1424181.json", "data/permit-models/1424863.json", "data/permit-models/1429294.json", "data/permit-models/1431854.json", "data/permit-models/1433089.json", "data/permit-models/1434327.json", "data/permit-models/1436326.json", "data/permit-models/1437801.json", "data/permit-models/1437899.json", "data/permit-models/1438023.json", "data/permit-models/1439901.json", "data/permit-models/1440191.json", "data/permit-models/1440687.json", "data/permit-models/1441890.json", "data/permit-models/1441923.json", "data/permit-models/1442131.json", "data/permit-models/1443140.json", "data/permit-models/1444374.json", "data/permit-models/1446064.json", "data/permit-models/1446460.json", "data/permit-models/1446464.json", "data/permit-models/1450428.json", "data/permit-models/1453043.json", "data/permit-models/1453594.json", "data/permit-models/1469041.json", "data/permit-models/1475689.json", "data/permit-models/1480638.json", "data/permit-models/1488161.json", "viewer/permit-shape.mjs", "viewer/permit-model.mjs", "viewer/permit-ground.mjs", "viewer/permit-pictures.mjs", "permit_pictures.py", "walk/permit-pictures/index.json"],
       "time": "Drawing date and permit issue date kept separately",
-      "scope": "Approved designs measured from permit drawings. One file can cover several permits on a lot. Shown in place of today's buildings only on request. Never a record of what was built.",
+      "scope": "Planned buildings measured from the plans the City had on file when it issued the permit. Each file says how its plans are marked, and some are early designs. One file can cover several permits on a lot. Shown in place of today's buildings only on request. Never a record of what was built.",
       "vertical": "Heights on the drawing's City of Cambridge datum, drawn above its average grade, which sits at the average ground around the building on the walk's terrain"
     }
   }

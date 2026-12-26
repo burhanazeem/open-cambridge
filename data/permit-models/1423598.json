@@ -11,6 +11,13 @@
   "drawn": "2026-06-25",
   "url": "https://cambridgema.portal.opengov.com/records/1423598",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, June 25, 2026. The civil and landscape sheets say not for construction",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1423598": "2026-06-29", "1463784": "2026-06-29"},
+   "version": 2
+  },
   "sheets": {
    "A-020 (both permits)": "Place of both buildings on the lot",
    "C-1": "Existing building to be razed",

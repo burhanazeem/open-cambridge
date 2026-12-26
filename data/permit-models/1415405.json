@@ -10,6 +10,13 @@
   "drawn": "2025-10-21",
   "url": "https://cambridgema.portal.opengov.com/records/1415405",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, October 21, 2025",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1415405": "2026-04-07"},
+   "version": 2
+  },
   "sheets": {
    "Z1.0": "Average grade and height",
    "A1.1": "First floor and place on the lot",

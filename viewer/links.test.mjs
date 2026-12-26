@@ -39,6 +39,8 @@ test("a point without a parcel keeps roof and geometry modes without a building 
   assert.equal(viewLink("point=-389,456", street), "#point=-389,456");
   assert.equal(pointViewLink("#point=-389,456~roof", street), "#point=-389,456");
   assert.equal(pointViewLink("#place=river", street), null);
+  assert.equal(pointViewLink("#district=one-kendall~geometry", street), "#district=one-kendall");
+  assert.equal(pointViewLink("#district=chapel", { roof: true, plain: true }), "#district=chapel~roof~geometry");
 });
 
 test("Riverbend preserves a cycling opt-out and both display modes across reload and history", () => {
@@ -79,12 +81,26 @@ test("Walk restores cycling mode and loads the destination once per history entr
 
 test("returning to a plain Walk link resets the lighting, finishes, speed and cycling", () => {
   const settings = (search) => walkSettings(new URLSearchParams(search));
-  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&memorial=0&avenue=0&surfaces=basic&grade=off&textures=0"), {
-    bike: true, light: "golden", pace: "stroll", memorial: false, avenue: false, textured: false, grade: false, textures: false,
+  assert.deepEqual(settings("bike=1&light=golden&pace=stroll&memorial=0&avenue=0&districts=0&surfaces=basic&stops=1&grade=off&textures=0"), {
+    bike: true, light: "golden", pace: "stroll", memorial: false, avenue: false, districts: false, textured: false, stopSigns: true, grade: false, textures: false,
   });
   assert.deepEqual(settings(""), {
-    bike: false, light: "springAfterRain", pace: 1, memorial: true, avenue: true, textured: true, grade: true, textures: true,
+    bike: false, light: "springAfterRain", pace: 1, memorial: true, avenue: true, districts: true, textured: true, stopSigns: false, grade: true, textures: true,
   });
+});
+
+test("STOP signs require an explicit opt-in, independent of street surfaces and the camera", () => {
+  for (const camera of ["", "#crossing=ash", "#crossing=berkshire~roof", "#riverbend"]) {
+    for (const surface of ["", "surfaces=basic"]) {
+      for (const flag of ["", "0", "true", "1"]) {
+        const query = new URLSearchParams(surface);
+        if (flag) query.set("stops", flag);
+        const settings = walkSettings(query, camera);
+        assert.equal(settings.stopSigns, flag === "1");
+        assert.equal(settings.textured, !surface);
+      }
+    }
+  }
 });
 
 test("Walk preloads exactly the city files the bundle fetches, with the same cache keys", async (t) => {
@@ -105,7 +121,7 @@ test("Walk preloads exactly the city files the bundle fetches, with the same cac
   assert.deepEqual(preloads.sort(), requested.sort());
   const bundle = bytes("walk/app.js");
   for (const url of preloads) assert.ok(bundle.includes(url), url);
-  for (const worker of ["walk/tree-worker.js", "walk/building-worker.js"]) {
+  for (const worker of ["walk/tree-worker.js", "walk/building-worker.js", "walk/stata-worker.js", "walk/finish-worker.js"]) {
     const key = createHash("sha256").update(bytes(worker)).digest("hex").slice(0, 12);
     assert.ok(bundle.includes(worker + "?v=" + key), "Walk loads the matching " + worker);
   }

@@ -4,13 +4,25 @@ We're recreating Cambridge, Massachusetts, block by block, as it looks today and
 
 [**Take the 3D tour**](https://burhanazeem.github.io/open-cambridge/tour/) · [**Walk the city**](https://burhanazeem.github.io/open-cambridge/walk.html) · [**Compare Central Square in 1916 and today**](https://burhanazeem.github.io/open-cambridge/journey/central/?split=50) · [**Explore the map**](https://burhanazeem.github.io/open-cambridge/baseline.html)
 
+[Make a postcard of your block](https://burhanazeem.github.io/open-cambridge/postcards/) · [Find a tree on your street](https://burhanazeem.github.io/open-cambridge/trees/)
+
+The [Cambridge soundtrack](audio/README.md) changes with the ride, weather and era. Use the music note to choose a track, change volume or mute.
+
+Try the [47-stop architecture tour](walk/DISTRICTS.md) in Walk, from Harvard Yard and MIT to neighborhood libraries, shops and stations.
+
 [Walk Mass Ave](walk/MASS-AVE.md) from the Arlington line through Porter, Harvard, Central and MIT to the Harvard Bridge. Other starting points include the [Stata Center](https://burhanazeem.github.io/open-cambridge/walk.html#place=mit) and the [Harvard Square kiosk](https://burhanazeem.github.io/open-cambridge/walk.html#place=harvard). [Choose a turn or add another place](walk/PLACES.md).
 
 [![Open Cambridge citywide atlas](preview.png)](https://burhanazeem.github.io/open-cambridge/Cambridge.html)
 
 [**Every Lot**](lots/) compares the mapped use and dimensions of every FY2027 parcel with selected November 2026 zoning rules. Try [6 Harrington Road](lots/#F_755629_2969907) and its neighbor [8 Harrington Road](lots/#F_755631_2969872). Read the [methods and limits](lots/README.md) before using the results.
 
+[**Housing permits by year**](housing/) shows City projects and net unit changes since 2016, plus a sample of reported floor areas on new-construction permits. [Sources and method](housing/README.md).
+
+[**Change the time in Walk**](walk/SKY.md) to compare sunlight on the same street in summer and winter. Select Time Machine from the sunlight menu.
+
 [**Study a building’s shadow**](shadow/) on nearby lots and open spaces. Try a hypothetical change beside Market Street Park, compare heights and print a seasonal study. [Methods and limits](shadow/README.md).
+
+[**Explore curb parking estimates**](parking/) by street and block, with three scenarios and comparisons to City counts. [Method, checks and limits](parking/README.md).
 
 ## Help get a block right
 
@@ -71,9 +83,13 @@ python3 check_project.py --viewer
 
 Run `python3 atlas.py --ui-only` after changing the viewer if the intermediate atlas and pilot files exist. The 20 task files in this snapshot were downloaded from the viewer. Refresh those files explicitly if the underlying data or prompts change. Several counts and example locations in the viewer refer to this specific release.
 
+The viewer checks also cover [postcards](postcards/) and [street trees](trees/). With Chrome, Playwright Core and a local server, run `node home/check-detours.cjs http://127.0.0.1:8000/` for desktop and touch checks. Set `BROWSER=webkit` to use Playwright WebKit. To refresh the two homepage illustrations, run `node home/detours.cjs http://127.0.0.1:8000/` with cwebp installed.
+
 To run the street viewer locally, serve the project root with `python3 -m http.server 8000 --bind 127.0.0.1` and open [walk.html](http://127.0.0.1:8000/walk.html). It requires HTTP, WebGL 2 and support for gzip via DecompressionStream. The atlas HTML remains self-contained. Its Street view and Rooftops links use the public site when opened from a local file.
 
-After the first full build, edit the street viewer and run `python3 street_build.py`. [PERMITS.md](PERMITS.md) covers building permits and approved buildings. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. [Zoning envelopes](ZONING.md) have their own source refresh. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
+After the first full build, edit the street viewer and run `python3 street_build.py`. [PERMITS.md](PERMITS.md) covers building permits and planned buildings. The command combines the generated atlas with the included model registry and exterior hints, then bundles the browser code. [Zoning envelopes](ZONING.md) have their own source refresh. Separate [street](STREETS.md) and [3D](walk/MESHES.md) instructions cover source refreshes. The demo study in [pilot.js](viewer/pilot.js) is a curated input. Its 123 detailed models and remaining simplified forms can differ from the city mesh layer. Four pilot outlines omit interior rings. Only the source layers enter parcel calculations.
+
+Walk’s illustrated view adds [residential roofs and windows](viewer/residential.md), [raised decks](viewer/neighborhoods/README.md) and [commercial façades and rooftop equipment](viewer/commercial.md). Switch to Geometry at the same camera to inspect the source model. The [coverage report](COVERAGE.md) explains the selection and counts.
 
 </details>
 
@@ -82,6 +98,8 @@ After the first full build, edit the street viewer and run `python3 street_build
 Calculations use the full original geometries in EPSG 2249. The overview atlas draws simplified flat-topped masses from the footprint and positive TOP_GL values, all on one ground plane. Heights are absent on 250 features. They appear flat. The map uses a local origin of 761000, 2963000 US survey feet and rounds coordinates to tenths of a foot for rendering. Shading is illustrative. Neither shadow positions nor flat roofs should be used for measurement. Square labels and street labels are navigation aids.
 
 ## Sources and reuse
+
+The street trees use [MapSynth](https://github.com/xirtus/Matsynth) for bark detail generated offline. The [material guide](walk/MATERIALS.md) explains where it helps, how to reproduce the pattern and how to compare a new finish in the browser.
 
 See [parcel metadata](PARCELS.md) and [building metadata](buildings.md). Additional Cambridge GIS layers include [street centerlines](https://www.cambridgema.gov/gis/gisdatadictionary/trans/trans_centerlines) dated October 29, 2026, and [water bodies](https://www.cambridgema.gov/gis/gisdatadictionary/hydro/hydro_waterbodies) dated July 27, 2021. The viewer uses street label points on named lines over 75 feet long and excludes wetland polygons from open water. The build omits an empty centerline. The seven original atlas layers carry the [Open Data Commons PDDL 1.0](https://opendatacommons.org/licenses/pddl/1.0/). This is an independent analysis. No City endorsement is implied. No owner data is necessary to use the atlas.
 

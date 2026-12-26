@@ -11,6 +11,13 @@
   "drawn": "2026-02-05",
   "url": "https://cambridgema.portal.opengov.com/records/1412575",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Unlabeled",
+   "marking": "No issue label. Dated October 29, 2025, with revised windows and siding, December 11, 2025",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1412575": "2026-02-10", "1411197": "2026-03-13", "1412562": "2026-02-10", "1412570": "2026-03-13"},
+   "version": 2
+  },
   "sheets": {"A010": "Place on the lot", "A101": "First floors", "A102": "Second floors", "A103": "Third floors", "A104": "Roofs", "A201": "Home 1", "A202": "Home 2", "A203": "Home 3", "A204": "Home 4"}
  },
  "notes": ["Four separate houses share this lot, and each one has its own permit. This model covers all four.", "Lengths were read from the drawings at 3/16 inch to the foot.", "Colors follow the colored elevations.", "The spiral stairs, basement window wells, walks and parking are left out."],

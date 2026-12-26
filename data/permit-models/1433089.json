@@ -10,6 +10,13 @@
   "drawn": "2026-04-13",
   "url": "https://cambridgema.portal.opengov.com/records/1433089",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Unlabeled",
+   "marking": "No issue label. Dated February 19, 2026, with revisions for the City to April 13, 2026",
+   "seal": "On every architectural sheet we viewed, except site plan A-020",
+   "uploaded": {"1433089": "2026-04-14"},
+   "version": 2
+  },
   "sheets": {
    "A-020": "Place on the lot",
    "A-022": "Roof decks, green roofs and stair heads",

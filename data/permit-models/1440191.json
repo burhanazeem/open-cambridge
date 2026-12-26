@@ -10,6 +10,13 @@
   "drawn": "2026-08-25",
   "url": "https://cambridgema.portal.opengov.com/records/1440191",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "For permit, March 30, 2026, with revisions to August 25, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1440191": "2026-09-24"},
+   "version": 2
+  },
   "sheets": {
    "Z0.1": "Lot shape, setbacks and roof plan",
    "SURVEY": "Lot lines and street names",

@@ -10,6 +10,13 @@
   "drawn": "2026-08-18",
   "url": "https://cambridgema.portal.opengov.com/records/1446064",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, July 8, 2026. Revision 4 is dated August 18, 2026. The landscape sheets say not for construction",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1446064": "2026-08-21"},
+   "version": 2
+  },
   "sheets": {
    "A-020": "Place on the lot",
    "A-101": "First floor outline, doors and stoops",

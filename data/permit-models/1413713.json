@@ -10,6 +10,14 @@
   "drawn": "2025-10-20",
   "url": "https://cambridgema.portal.opengov.com/records/1413713",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, October 20, 2025",
+   "seal": "None on the architectural sheets. The stamp box is empty. The civil and landscape sheets are sealed",
+   "uploaded": {"1413713": "2025-11-05"},
+   "version": 1,
+   "disclaimer": "These are the plans the City had when it issued the permit. They’re marked “permit set”, but the architect’s stamp box is empty, so the finished building may differ."
+  },
   "sheets": {
    "A030": "Place on the lot and the building that stays",
    "A101": "First floor outline, doors and landings",

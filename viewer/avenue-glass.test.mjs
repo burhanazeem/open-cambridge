@@ -81,7 +81,8 @@ test("one atlas per active resolution, with ownership separate from the block he
   assert.equal(small.image.height, atlas.image.height / 2);
   assert.equal(small.flipY, false);
   assert.equal(atlas.colorSpace, T.SRGBColorSpace);
-  assert.equal(atlas.image.commands.filter(([op]) => op === "clip").length, 36);
+  assert.equal(atlas.image.commands.filter(([op]) => op === "clip").length, 48);
+  assert.equal(atlas.image.height, 12 * 160);
   assert.equal(phone.defines.COMPACT_GLASS, 1);
   const disposed = [];
   for (const texture of [atlas, small, field.texture])

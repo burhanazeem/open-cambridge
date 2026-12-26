@@ -9,6 +9,13 @@
   "drawn": "2025-08-28",
   "url": "https://cambridgema.portal.opengov.com/records/1412594",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Construction documents",
+   "marking": "CD set, for construction documents, August 28, 2025",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1412594": "2025-10-29"},
+   "version": 1
+  },
   "sheets": {
    "A-020": "Zoning table and place on the lot",
    "A-102": "First floor, parking, ramp and lot lines",

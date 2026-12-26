@@ -1,3 +1,5 @@
+import { runningSurface, trackBuilder } from "./rail-finish.mjs";
+import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 // Live trains in the street view. Positions come from the MBTA V3 API, requested from the browser
 // every 15 seconds only while trains are shown (rail.js fetchLive). The MBTA reports one point per
 // train; each train is drawn with its cars laid behind that point along the nearest service shape
@@ -15,11 +17,13 @@
 //   counts, on a plain schematic deck; the bridge and viaduct themselves are not modeled.
 //   Everywhere else trains sit on the ground.
 // - Car lengths, widths, heights and colors are rounded public figures for each fleet, built
-//   from boxes. No photographs, logos or numbers. Cars follow the service shape, which is a
+//   as fleet illustrations, with simplified distant cars. Cars follow the service shape, which is a
 //   drawing aid rather than a surveyed track.
+import { railGeometry } from "./fleet-detail.mjs";
+import { riding } from "./ride-camera.js";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
+import { classForLabel, measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
 
 // Feet, from Railwayback's fleet records (railwayback.com, data/fleet.json): red-4-crrc 21.28 x 3.05 m,
 // green-type9 21.95 x 2.64 m, cr-btc4d-rotem coach 25.91 x 3.05 m, cr-hsp46 locomotive 21.64 x 3.05 x 4.69 m,
@@ -36,6 +40,19 @@ export const CONSISTS = {
 };
 const GAP = 3, RANGE = 2600, MAX = 220;
 
+// Colors belong to a slot in a particular mesh, not to a vehicle. A change
+// in distance or consist order can give that same slot to another vehicle.
+const tint = new T.Color();
+export function setDelayColor(mesh, slot, color) {
+  if (!color && !mesh.instanceColor) return false;
+  const colors = mesh.userData.delayColors ??= [], value = color || "#ffffff";
+  if (colors[slot] === value) return false;
+  colors[slot] = value;
+  mesh.setColorAt(slot, tint.set(value));
+  mesh.instanceColor.needsUpdate = true;
+  return true;
+}
+
 export function inWater(e, n, water) {
   const x = e * 10, y = n * 10;
   for (const polygon of water) {
@@ -50,12 +67,31 @@ export function inWater(e, n, water) {
   return false;
 }
 
+// Full Red / Green reports may include the car numbers in train order.
+// A missing trailing number is not evidence that it matches the lead car.
+export function fleetCars(vehicle, fleet) {
+  const spec = CONSISTS[vehicle.route];
+  if (!spec || spec.lead) return null;
+  const labels = vehicle.carriages || [];
+  const complete = vehicle.route === "Red" ? [4, 6].includes(labels.length) : [1, 2, 3].includes(labels.length);
+  const count = complete ? labels.length : spec.cars;
+  return Array.from({length: count}, (_, i) => {
+    const label = (complete && labels[i]) || (i === 0 ? String(vehicle.label || "").split("-")[0] : null);
+    const model = classForLabel(fleet, vehicle.route, label)?.id || "";
+    let length = spec.length;
+    if (model.startsWith("green-type7") || model === "green-type8") length = 74;
+    if (model === "green-type9") length = 72;
+    if (model === "red-1-pullman" || model === "red-3-bombardier") length = 69.5;
+    return { model, label, length };
+  });
+}
+
 // Car centers and headings for a train whose head is at distance d along a shape.
 export function carsAt(line, cum, d, spec) {
   const out = [];
   let back = 0;
   for (let i = 0; i < spec.cars + (spec.lead ? 1 : 0); i++) {
-    const length = spec.lead && i === 0 ? spec.lead.length : spec.length;
+    const length = spec.units?.[i]?.length ?? (spec.lead && i === 0 ? spec.lead.length : spec.length);
     const front = d - back, rear = front - length;
     back += length + GAP;
     if (rear < 0) break;
@@ -64,6 +100,21 @@ export function carsAt(line, cum, d, spec) {
       length, mid: front - length / 2, lead: Boolean(spec.lead) && i === 0 });
   }
   return out;
+}
+
+// At close range each half of a Green Line car follows the rails from
+// the common pivot to its own truck. Limit articulation at coarse vertices.
+export function tramPose(line, cum, car) {
+  const pivot = along(line, cum, car.mid);
+  const headings = [1, -1].map(s => {
+    const point = along(line, cum, car.mid + s * (car.length / 2 - 7));
+    const dx = s * (point[0] - pivot[0]), dy = s * (point[1] - pivot[1]);
+    if (Math.hypot(dx, dy) < .01) return car.heading;
+    const angle = Math.atan2(dx, dy) - car.heading;
+    const delta = Math.atan2(Math.sin(angle), Math.cos(angle));
+    return car.heading + Math.max(-.29, Math.min(.29, delta));
+  });
+  return { pivot, headings };
 }
 
 // Rotation about the vertical axis that turns a box's local +z toward a heading measured
@@ -177,7 +228,7 @@ function displayProfile(source, cum) {
   return { grade, depth_ft: depth, height_ft: height };
 }
 
-export async function walkTrains(scene, water, terrain) {
+export async function walkTrains(scene, water, terrain, environment) {
   const ground = (e, n) => (terrain ? terrain.elevationAt(e, n) : 0);
   const [response, depthResponse, fleetResponse] = await Promise.all([fetch("data/service-shapes.json"),
     fetch("data/rail-depth.json").catch(() => null), fetch("data/train-fleet.json").catch(() => null)]);
@@ -213,8 +264,9 @@ export async function walkTrains(scene, water, terrain) {
   };
 
   const group = new T.Group();
-  group.name = "Scheduled trains";
+  group.name = "Live trains";
   const PER = 90;
+  const closeMaterial = fleetPaint(environment);
   const solidMaterial = new T.MeshLambertMaterial({ vertexColors: true });
   // Underground cars use the same solid material at their estimated depth. X-ray works as a cutaway:
   // the street view makes the ground see-through (walk.js xrayGround), so buildings still hide a train
@@ -222,19 +274,25 @@ export async function walkTrains(scene, water, terrain) {
   // A slight glow keeps them readable in the shadow and haze below the street.
   const ghostMaterial = new T.MeshLambertMaterial({ vertexColors: true, emissive: "#5a5f66", fog: false });
   const kinds = new Map();
-  function kind(route, variant) {
-    const key = route + ":" + variant;
+  function kind(route, variant, close, unit) {
+    const key = [route, variant, close, unit?.model].join(":");
     if (!kinds.has(key)) {
-      const geometry = carGeometry(CONSISTS[route], variant);
-      const solid = new T.InstancedMesh(geometry, solidMaterial, PER), ghost = new T.InstancedMesh(geometry, ghostMaterial, PER);
-      for (const mesh of [solid, ghost]) {
+      const look = unit ? { ...CONSISTS[route], length: unit.length, model: unit.model } : CONSISTS[route];
+      const hinge = close && look.pantograph;
+      const shapes = hinge ? railGeometry(look, variant, route, true)
+        : [close ? railGeometry(look, variant, route) : carGeometry(look, variant)];
+      const [solid, ...ends] = shapes.map(g => new T.InstancedMesh(g, close ? closeMaterial : solidMaterial, PER));
+      const ghost = new T.InstancedMesh(hinge ? carGeometry(look, variant) : shapes[0], ghostMaterial, PER);
+      for (const mesh of [solid, ...ends, ghost]) {
+        mesh.receiveShadow = mesh !== ghost;
         mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
         mesh.frustumCulled = false;
         mesh.count = 0;
         mesh.userData.cars = [];
         group.add(mesh);
       }
-      kinds.set(key, { solid, ghost, n: 0, g: 0 });
+      for (const mesh of ends) mesh.userData.cars = solid.userData.cars;
+      kinds.set(key, { solid, ends, ghost, n: 0, g: 0 });
     }
     return kinds.get(key);
   }
@@ -242,6 +300,7 @@ export async function walkTrains(scene, water, terrain) {
   const box = new T.BoxGeometry(1, 1, 1);
   const stems = new T.InstancedMesh(box, new T.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.6,
     depthWrite: false }), MAX);
+  stems.count = 0;
   stems.instanceMatrix.setUsage(T.DynamicDrawUsage);
   stems.frustumCulled = false;
   group.add(stems);
@@ -264,7 +323,9 @@ export async function walkTrains(scene, water, terrain) {
   bed.renderOrder = -1;
   const deck = new T.Mesh(new T.BufferGeometry(), new T.MeshLambertMaterial({ color: "#9a9890" }));
   deck.name = "Schematic elevated deck";
-  group.add(bed, deck);
+  const track = new T.Mesh(new T.BufferGeometry(), new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));
+  track.name = "Illustrative rails, ties and elevated guards";
+  group.add(bed, deck, track);
   // Track pieces short enough to follow the ground: both ends, and how far along the piece they lie.
   function pieces([a, b], [c, d]) {
     const n = terrain?.enabled ? Math.max(1, Math.ceil(Math.hypot(c - a, d - b) / 25)) : 1;
@@ -275,6 +336,7 @@ export async function walkTrains(scene, water, terrain) {
     // The toggle changes the vertex counts. Rebuild normals and release
     // uploaded attributes together instead of resizing an in-use buffer.
     const ballast = new T.BufferGeometry(), tunnelGeometry = new T.BufferGeometry();
+    const rails = trackBuilder();
     const strip = [], deckParts = [], tunnelPoints = [];
     data.shapes.forEach((s, i) => {
       const z = shapes[i].depth?.depth_ft;
@@ -292,17 +354,26 @@ export async function walkTrains(scene, water, terrain) {
       for (let k = 1; k < s.line.length; k++) {
         if (under[i][k] !== false || under[i][k - 1] !== false) continue;
         const lift = h ? ((h[k - 1] || 0) + (h[k] || 0)) / 2 : 0;
-        for (const [[a, b], [c, d]] of pieces(s.line[k - 1], s.line[k])) {
+        // Interpolate each deck edge from the same vertical profile as the
+        // cars. One constant lift per long shape segment produced steps.
+        const endLift = t => !h ? 0 : (h[k-1] ?? h[k] ?? 0) * (1-t) + (h[k] ?? h[k-1] ?? 0) * t;
+        for (const [[a, b, ta], [c, d, tb]] of pieces(s.line[k - 1], s.line[k])) {
           const len = Math.hypot(c - a, d - b) || 1, low = ground(a, b), high = ground(c, d);
+          const riseA = lift > 1 ? endLift(ta) - lift : 0;
+          const riseB = lift > 1 ? endLift(tb) - lift : 0;
+          rails.segment(a, b, c, d, low + riseA, high + riseB, lift, s.route.startsWith("Green-"));
           if (lift > 1) {
-            const slab = new T.BoxGeometry(15, 2.5, len + 0.5);
-            slab.rotateX(-Math.atan2(high - low, len));
+            const delta = high + riseB - low - riseA;
+            const slab = new T.BoxGeometry(15, 2.5, Math.hypot(len, delta) + 0.5);
+            slab.rotateX(-Math.atan2(delta, len));
             slab.rotateY(yawFor(Math.atan2(c - a, d - b)));
-            slab.translate((a + c) / 2, (low + high) / 2 + lift - 1.25, -(b + d) / 2);
+            slab.translate((a + c) / 2, (low + high + riseA + riseB) / 2 + lift - 1.25, -(b + d) / 2);
             deckParts.push(slab.toNonIndexed());
             for (sincePost += len; sincePost > 110; sincePost -= 110) {
-              const t = 1 - (sincePost - 110) / len, post = new T.BoxGeometry(2.2, lift - 1.5, 2.2);
-              post.translate(a + (c - a) * t, low + (high - low) * t + (lift - 3.5) / 2, -(b + (d - b) * t));
+              const t = 1 - (sincePost - 110) / len, postTop = lift + riseA + (riseB - riseA) * t;
+              if (postTop <= 1.5) continue;
+              const post = new T.BoxGeometry(2.2, postTop - 1.5, 2.2);
+              post.translate(a + (c - a) * t, low + (high - low) * t + (postTop - 3.5) / 2, -(b + (d - b) * t));
               deckParts.push(post.toNonIndexed());
             }
             continue;
@@ -317,6 +388,8 @@ export async function walkTrains(scene, water, terrain) {
     ballast.setAttribute("position", new T.Float32BufferAttribute(strip, 3));
     ballast.computeVertexNormals();
     for (const g of [ballast, tunnelGeometry]) g.computeBoundingSphere();
+    track.geometry.dispose();
+    track.geometry = rails.finish();
     bed.geometry.dispose();
     bed.geometry = ballast;
     tunnels.geometry.dispose();
@@ -341,14 +414,15 @@ export async function walkTrains(scene, water, terrain) {
   let vehicles = [], retrieved = 0, error = null;
   const drawn = new Map();
   const feed = liveSession((next, failure) => {
-    vehicles = next;
+    vehicles = next.map(v => ({...v, units: fleetCars(v, fleet)}));
     error = failure;
     if (error) drawn.clear();
     else retrieved = Date.now();
   });
-  let last = performance.now();
+  let last = performance.now(), pose = null;
   // Place every reported train near (x, y). Returns how many are in range.
-  function update(x, y) {
+  function update(x, y, target, colorFor) {
+    pose = null;
     const now = performance.now(), dt = Math.min(1, (now - last) / 1000);
     last = now;
     count = ghostCount = 0;
@@ -358,37 +432,65 @@ export async function walkTrains(scene, water, terrain) {
     for (const vehicle of vehicles) {
       if (staleReport(vehicle, nowMs)) continue;
       if (Math.hypot(vehicle.at[0] - x, vehicle.at[1] - y) > RANGE) continue;
-      const spec = CONSISTS[vehicle.route], match = spec && matchTrack(vehicle, shapes);
+      const { units } = vehicle;
+      const spec = units ? { ...CONSISTS[vehicle.route], units, cars: units.length } : CONSISTS[vehicle.route];
+      const match = spec && matchTrack(vehicle, shapes);
       if (!match) continue;
       const shape = shapes[match.index];
       let shown = drawn.get(vehicle.id);
-      if (!shown || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500) shown = { index: match.index, d: match.d };
+      if (!shown || shown.tripId !== vehicle.tripId || shown.index !== match.index || Math.abs(shown.d - match.d) > 1500)
+        shown = { tripId: vehicle.tripId, index: match.index, d: match.d };
       shown.d += Math.sign(match.d - shown.d) * Math.min(Math.abs(match.d - shown.d), 90 * dt);
       drawn.set(vehicle.id, shown);
       const cars = carsAt(shape.line, shape.cum, shown.d, spec), final = spec.cars + (spec.lead ? 1 : 0) - 1;
+      const tracking = riding(target, vehicle) && vehicle.measured <= nowMs + 30000;
+      const color = colorFor?.(vehicle);
       cars.forEach((car, i) => {
         const underground = undergroundAt(match.index, car.mid);
         if (underground == null) return;
         const variant = car.lead ? "loco" : final === 0 ? "single" : i === 0 ? "head" : i === final ? "tail" : "car";
-        const k = kind(vehicle.route, variant), info = { vehicle, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
+        if (underground && !xray) return;
+        const close = Math.hypot(car.center[0] - x, car.center[1] - y) < 610;
+        const k = kind(vehicle.route, variant, close, units?.[i]), info = { vehicle, label: units?.[i]?.label, route: vehicle.route, car: i, of: final + 1, lead: car.lead };
         if (underground) {
           const z = depthAt(match.index, car.mid);
           if (!xray || z == null || k.g >= PER || ghostCount >= MAX) return;
           const street = ground(...car.center);
+          setDelayColor(k.ghost, k.g, color);
+          if (tracking && !i) pose = { at: car.center, heading: car.heading, lift: street - z, depth: z };
           place(stems, ghostCount++, car.center, yawFor(car.heading), street - z / 2 + 0.5, [0.7, z, 0.7]);
           place(k.ghost, k.g++, car.center, yawFor(car.heading), street - z);
           k.ghost.userData.cars.push({ ...info, depth: z });
           return;
         }
         if (k.n >= PER) return;
-        const lift = heightAt(match.index, car.mid), road = onRoad(terrain, car.center, car.heading, car.length);
-        place(k.solid, k.n++, car.center, yawFor(car.heading), road.y + lift, undefined, road.pitch);
+        const hinge = k.ends.length ? tramPose(shape.line, shape.cum, car) : null;
+        const center = hinge?.pivot || car.center;
+        const lift = heightAt(match.index, car.mid), road = onRoad(terrain, center, car.heading, car.length);
+        const span = car.length * .35;
+        const rise = heightAt(match.index, car.mid + span) - heightAt(match.index, car.mid - span);
+        const pitch = road.pitch + (lift > 1 ? Math.atan2(rise, span * 2) : 0);
+        if (close) fleetNumber(k.solid, k.n, info.label);
+        const level = road.y + runningSurface(lift);
+        if (tracking && !i) pose = { at: center, heading: car.heading, lift: level };
+        setDelayColor(k.solid, k.n, color);
+        if (hinge) k.ends.forEach((mesh, j) => {
+          fleetNumber(mesh, k.n, info.label);
+          setDelayColor(mesh, k.n, color);
+          place(mesh, k.n, center, yawFor(hinge.headings[j]), level, undefined, pitch);
+        });
+        place(k.solid, k.n++, center, yawFor(car.heading), level, undefined, pitch);
         k.solid.userData.cars.push(lift > 1 ? { ...info, height: lift } : info);
         count++;
       });
       near++;
     }
     for (const k of kinds.values()) {
+      for (const end of k.ends) {
+        end.count = k.n;
+        end.boundingSphere = null;
+        end.instanceMatrix.needsUpdate = true;
+      }
       k.solid.count = k.n;
       k.ghost.count = k.g;
       // Three.js caches the raycast bounds, but each update can move or replace every car.
@@ -402,13 +504,14 @@ export async function walkTrains(scene, water, terrain) {
 
   // The car under a ray, for hover and click: { trip, route, car, of, lead, depth? }.
   function pick(raycaster) {
-    const meshes = [...kinds.values()].flatMap(k => xray ? [k.solid, k.ghost] : [k.solid]).filter(mesh => mesh.count);
+    const meshes = [...kinds.values()].flatMap(k => xray ? [k.solid, ...k.ends, k.ghost] : [k.solid, ...k.ends]).filter(mesh => mesh.count);
     const hit = raycaster.intersectObjects(meshes, false)[0];
     return hit ? hit.object.userData.cars[hit.instanceId] || null : null;
   }
 
   return {
     group, update, pick, data, fleet, depth: depthData, layTrack,
+    get pose() { return pose; },
     get retrieved() { return retrieved; },
     get error() { return error; },
     set visible(on) {
@@ -418,6 +521,10 @@ export async function walkTrains(scene, water, terrain) {
       else {
         feed.stop();
         vehicles = [];
+        // Drop every rendered slot so reopening cannot briefly show or pick
+        // the previous trip before the first poll of the new session.
+        update(0, 0);
+        retrieved = 0;
         error = null;
         drawn.clear();
       }

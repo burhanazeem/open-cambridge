@@ -10,6 +10,13 @@
   "drawn": "2026-02-06",
   "url": "https://cambridgema.portal.opengov.com/records/1429294",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Unlabeled",
+   "marking": "No issue label. Dated February 6, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1429294": "2026-02-09"},
+   "version": 1
+  },
   "sheets": {
    "A010": "Place on the lot, behind the house that stays",
    "A100": "Basement and first floor outlines, porches",

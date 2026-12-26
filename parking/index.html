@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On-street parking · Open Cambridge</title>
+<meta name="description" content="An estimate of on-street parking capacity in Cambridge, Massachusetts, one side of one block at a time.">
+<link rel="icon" href="../home/block.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../"><img src="../home/block.svg" width="43" height="43" alt="">Open Cambridge</a>
+<nav><a href="#method">Method</a><a href="block-faces.csv" download>Data</a></nav>
+</header>
+<main>
+<div class="intro">
+<div>
+<h1>How many cars can park on Cambridge’s streets?</h1>
+<p>Explore an estimate for each side of a block. The three scenarios vary car length and which curb rules count. Individual blocks can differ considerably from a street count. <strong>Check signs before parking.</strong></p>
+</div>
+<div class="figures" id="figures" aria-live="polite">
+<div class="figure"><span>Low</span><b data-total="low">–</b><span>20-foot spaces</span></div>
+<div class="figure main"><span>Central estimate</span><b data-total="central">–</b><span>18-foot spaces</span></div>
+<div class="figure"><span>High</span><b data-total="high">–</b><span>17-foot spaces, looser rules</span></div>
+</div>
+</div>
+<div id="work">
+<div id="left">
+<div id="frame">
+<canvas id="map" tabindex="0" aria-label="Map of block faces colored by estimated spaces. Use arrow keys to pan and plus or minus to zoom. Search by street for the same information as text."></canvas>
+<form id="search" role="search" autocomplete="off"><input id="query" type="search" aria-controls="matches" aria-label="Find a street" placeholder="Find a street…"><div id="matches" aria-label="Street suggestions" role="group" hidden></div></form>
+<div id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show the whole city">⤢</button><oc-music mix="city" manual></oc-music></div>
+<div id="tip" hidden></div>
+</div>
+<div id="legend" aria-label="Estimated spaces per side of a block"></div>
+</div>
+<aside id="panel" aria-label="Parking estimate" tabindex="-1"><p role="status">Loading the block faces…</p></aside>
+</div>
+
+<section class="text" id="check">
+<h2>Checked against the City’s counts</h2>
+<p>The City and its consultants counted these areas. Loading zones and taxi stands are left out of both columns where the report allows it. Five studies informed the original model. Its authors held out the last three for comparison. The revised method has been checked against all eight.</p>
+<p id="comparison"></p>
+<div class="scroll" role="region" aria-label="City counts and estimates" tabindex="0"><table id="studies"><thead><tr><th>Area</th><th>Counted</th><th>City</th><th>Estimate</th><th>Miss</th><th>Range</th><th>Use here</th></tr></thead><tbody></tbody></table></div>
+<p id="points"></p>
+</section>
+
+<section class="text" id="method">
+<h2>How the estimate works</h2>
+<div class="columns">
+<div><h3>Measure the curb</h3><p>Trace outer curbs inside Cambridge at one-foot intervals, accounting for traffic islands. Take out driveways, 20 feet at each corner, 10 feet either side of a hydrant, crosswalks and bus stops.</p></div>
+<div><h3>Read the rules</h3><p>The City’s traffic regulations list permit, time-limit, no-parking and loading rules by street and side. We use July 2014 schedules. Three years of ticket locations help weigh conflicting records. A ticket does not establish that parking is allowed.</p><p id="conflicts"></p></div>
+<div><h3>Fit the cars</h3><p>Count mapped stalls individually. For unmarked curb, reserve a 10-foot travel lane, allow 7 feet of width per parked car and fit 18-foot spaces along the curb. The last space can be 2 feet shorter.</p></div>
+<div><h3>What is left out</h3><p>Loading zones, bus stops, off-street lots and garages, state parkways, and most private ways. Spaces reserved for people with disabilities are included. Construction and street dining are ignored.</p></div>
+<div><h3>Where it is weakest</h3><p>Recent street redesigns and short restrictions are hard to capture. Unmatched schedules and rules with weak evidence appear separately in the block details. Some areas lack usable curb geometry.</p></div>
+<div><h3>Fix a block</h3><p>Choose a block on the map, count the legal spaces and use the correction link. Include a public source or a sign photo without faces, plates or location metadata. <a href="https://github.com/burhanazeem/open-cambridge/blob/main/parking/README.md#correct-a-block">Details</a>.</p></div>
+</div>
+<p><a href="https://github.com/burhanazeem/open-cambridge/blob/main/parking/README.md">Full method, sources and limits</a> · <a href="block-faces.csv" download>Block faces (CSV)</a> · <a href="block-faces.geojson" download>Map (GeoJSON)</a> · <a href="summary.json">Totals and checks (JSON)</a></p>
+</section>
+</main>
+<footer>City of Cambridge open data, Traffic Regulations, parking tickets and MBTA bus stops. Data checked December 25, 2026. Independent estimate. The City has not reviewed it. Read the signs before you park.</footer>
+<script type="module" src="app.js"></script>
+<script defer src="../audio/music.js"></script>
+</body>
+</html>

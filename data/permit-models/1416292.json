@@ -9,6 +9,13 @@
   "drawn": "2026-05-27",
   "url": "https://cambridgema.portal.opengov.com/records/1416292",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Building permit set, May 27, 2026. The landscape sheets say not for construction",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1416292": "2026-06-01"},
+   "version": 1
+  },
   "sheets": {
    "Survey": "Lot corners and existing house",
    "AS1.1": "Place on the lot",

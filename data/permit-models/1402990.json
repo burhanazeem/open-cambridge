@@ -5,11 +5,18 @@
  "maplot": "262-24",
  "replaces": [2350, 11467],
  "source": {
-  "title": "Ivy Street Residences permit set",
+  "title": "Ivy Street Residences permit set, revision 4",
   "author": "Studio47 Architects",
-  "drawn": "2025-12-19",
-  "url": "https://cambridgema.portal.opengov.com/records/1402990",
-  "checked": "2026-12-25",
+  "drawn": "2026-04-10",
+  "url": "https://cambridgema.portal.opengov.com/records/1400551",
+  "checked": "2026-12-26",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permitting, with revision 4 for the roof decks, March 31, 2026. Sheets are dated April 7 and 10, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1402990": "2026-01-05"},
+   "revision": {"record": "1400551", "number": "1206021", "approved": "2026-05-11", "uploaded": "2026-04-12", "change": "two private roof decks with their own stairs"}
+  },
   "sheets": {
    "A100": "First floor outline and windows",
    "A101": "Second and third floor outlines",
@@ -23,10 +30,10 @@
  },
  "notes": [
   "Lengths come from the written dimensions, or were read from the drawings at their printed scales.",
-  "The listed height of 35 ft is the heavy dashed line just under the eaves on the elevations. The top of the roof is 38.4 ft above the finished grade.",
+  "The listed height of 35 ft is the heavy dashed line just under the eaves on the elevations. The main roof is 38.4 ft above the finished grade, and the two stair enclosures rise about 6.6 ft above it.",
   "The City lists four stories. The drawings show three above ground, so the fourth looks like the basement, and its windows sit in wells below grade and are not drawn.",
   "The drawings name shingles, boards and battens, lap siding and asphalt roofing but no colors, so the colors here are our choice.",
-  "The gutters, downspouts, deck bracing and rooftop equipment are left out, and the ground is drawn level although it falls about a foot toward the rear."
+  "The gutters, downspouts and rooftop equipment are left out, and the ground is drawn level although it falls about a foot toward the rear. The privacy screen between the roof decks is drawn at railing height because the elevations don't show how tall it is."
  ],
  "units": "feet",
  "datum": "First floor at 0",
@@ -92,7 +99,42 @@
   {"name": "Entry bay", "bottom": -3, "top": 11.33, "roof": false, "outline": [ [28.75, 0.0, "shingle"], [31.0, 0.0, null], [29.88, 0.5, null] ], "trims": [ [10.73, 11.33, 0.15, "trim"] ]},
   {"name": "Entry bay", "bottom": 11.33, "top": 34, "roof": false, "outline": [ [19.71, 0.0, "batten"], [31.0, 0.0, null], [25.36, 0.5, null] ]},
   {"name": "Raised center of the roof", "bottom": 34, "top": 35.83, "outline": [ [5.1, 7.23, "siding", "", 36.83], [25.25, 7.23, "siding", "", 36.83], [25.25, 86.2, "siding", "", 36.83], [5.1, 86.2, "siding", "", 36.83] ]},
-  {"name": "Roof hatch bump", "bottom": 34, "top": 36.83, "outline": [ [25.25, 45.1, "siding"], [30.7, 45.1, "siding"], [30.7, 51.1, "siding"], [25.25, 51.1, null] ]}
+  {
+   "name": "Unit 7 roof access",
+   "bottom": 34,
+   "top": 38.7,
+   "roof": false,
+   "outline": [
+    [20.0, 45.5, "batten"],
+    [31.1, 45.5, "batten"],
+    [31.1, 49.8, "batten"],
+    [20.0, 49.8, null]
+   ]
+  },
+  {
+   "name": "Unit 7 door wall",
+   "bottom": 34,
+   "top": 43.4,
+   "roof": false,
+   "outline": [
+    [20.0, 49.8, "batten"],
+    [20.0, 45.5, null],
+    [20.3, 45.5, null],
+    [20.3, 49.8, null]
+   ]
+  },
+  {
+   "name": "Unit 8 door wall",
+   "bottom": 34,
+   "top": 43.4,
+   "roof": false,
+   "outline": [
+    [12.54, 69.3, "batten"],
+    [16.95, 69.3, null],
+    [16.95, 69.6, null],
+    [12.54, 69.6, null]
+   ]
+  }
  ],
  "windowTypes": {
   "A1": {"width": 2.92, "bottom": 1.65, "top": 7.56},
@@ -177,7 +219,9 @@
   {"side": "+x", "at": 5.6, "width": 2.8, "bottom": 22.67, "top": 29.42, "glazed": true, "inner": 1},
   {"side": "-y", "at": 2.85, "width": 2.8, "bottom": 0.0, "top": 6.75, "glazed": true, "inner": 1},
   {"side": "-y", "at": 2.85, "width": 2.8, "bottom": 11.33, "top": 18.08, "glazed": true, "inner": 1},
-  {"side": "+y", "at": 2.85, "width": 2.8, "bottom": 22.67, "top": 29.42, "glazed": true, "inner": 1}
+  {"side": "+y", "at": 2.85, "width": 2.8, "bottom": 22.67, "top": 29.42, "glazed": true, "inner": 1},
+  {"near": [20.0, 47.9], "width": 2.6, "bottom": 35.95, "top": 42.4},
+  {"near": [14.75, 69.3], "width": 2.4, "bottom": 35.95, "top": 42.4}
  ],
  "canopies": [
   {"outline": [ [11.33, 1.95], [19.71, 1.95], [19.71, 7.33], [11.33, 7.33] ], "bottom": -1.0, "top": -0.33, "finish": "boardwalk"},
@@ -190,18 +234,6 @@
   {"outline": [ [0.0, 53.89], [0.45, 53.89], [0.45, 61.57], [0.0, 61.57] ], "bottom": 19.9, "top": 21.67, "finish": "shingle"},
   {"outline": [ [0.0, 53.89], [0.45, 53.89], [0.45, 61.57], [0.0, 61.57] ], "bottom": 31.1, "top": 33.7, "finish": "siding"},
   {"outline": [ [12.1, 91.17], [19.7, 91.17], [19.7, 96.1], [12.1, 96.1] ], "bottom": -0.95, "top": -0.3, "finish": "boardwalk"},
-  {"outline": [ [0.0, 91.17], [19.74, 91.17], [19.74, 93.38], [0.0, 93.38] ], "bottom": 10.33, "top": 10.98, "finish": "boardwalk"},
-  {"outline": [ [0.0, 93.38], [31.0, 93.38], [31.0, 98.8], [0.0, 98.8] ], "bottom": 10.33, "top": 10.98, "finish": "boardwalk"},
-  {"outline": [ [0.0, 91.17], [19.74, 91.17], [19.74, 93.38], [0.0, 93.38] ], "bottom": 21.67, "top": 22.32, "finish": "boardwalk"},
-  {"outline": [ [0.0, 93.38], [31.0, 93.38], [31.0, 98.8], [0.0, 98.8] ], "bottom": 21.67, "top": 22.32, "finish": "boardwalk"},
-  {"outline": [ [0.1, 98.25], [0.6, 98.25], [0.6, 98.75], [0.1, 98.75] ], "bottom": -3.0, "top": 10.33, "finish": "post"},
-  {"outline": [ [0.1, 98.25], [0.6, 98.25], [0.6, 98.75], [0.1, 98.75] ], "bottom": 10.98, "top": 21.67, "finish": "post"},
-  {"outline": [ [9.61, 98.25], [10.11, 98.25], [10.11, 98.75], [9.61, 98.75] ], "bottom": -3.0, "top": 10.33, "finish": "post"},
-  {"outline": [ [9.61, 98.25], [10.11, 98.25], [10.11, 98.75], [9.61, 98.75] ], "bottom": 10.98, "top": 21.67, "finish": "post"},
-  {"outline": [ [19.11, 98.25], [19.61, 98.25], [19.61, 98.75], [19.11, 98.75] ], "bottom": -3.0, "top": 10.33, "finish": "post"},
-  {"outline": [ [19.11, 98.25], [19.61, 98.25], [19.61, 98.75], [19.11, 98.75] ], "bottom": 10.98, "top": 21.67, "finish": "post"},
-  {"outline": [ [30.41, 98.25], [30.91, 98.25], [30.91, 98.75], [30.41, 98.75] ], "bottom": -3.0, "top": 10.33, "finish": "post"},
-  {"outline": [ [30.41, 98.25], [30.91, 98.25], [30.91, 98.75], [30.41, 98.75] ], "bottom": 10.98, "top": 21.67, "finish": "post"},
   {"outline": [ [21.8, -3.0], [28.85, -3.0], [28.85, 0.0], [21.8, 0.0] ], "bottom": 6.07, "top": 6.7, "finish": "coping"},
   {"outline": [ [23.2, -3.0], [27.65, -3.0], [27.65, 0.0], [23.2, 0.0] ], "bottom": 18.85, "top": 19.5, "finish": "coping"},
   {"outline": [ [23.2, -3.0], [27.65, -3.0], [27.65, 0.0], [23.2, 0.0] ], "bottom": 30.2, "top": 30.85, "finish": "coping"},
@@ -226,7 +258,10 @@
    "bottom": 33.7,
    "top": 34.3,
    "finish": "trim"
-  }
+  },
+  {"outline": [[12.1, 91.17], [19.7, 91.17], [19.7, 96.1], [12.1, 96.1]], "bottom": 10.35, "top": 11.0, "finish": "boardwalk"},
+  {"outline": [[12.1, 91.17], [19.7, 91.17], [19.7, 96.1], [12.1, 96.1]], "bottom": 21.7, "top": 22.35, "finish": "boardwalk"},
+  {"outline": [[6.0, 7.8], [24.5, 7.8], [24.5, 84.9], [6.0, 84.9]], "bottom": 35.83, "top": 35.95, "finish": "boardwalk"}
  ],
  "railings": [
   {"line": [ [11.4, 2.1], [19.65, 2.1] ], "bottom": -0.33, "top": 3.25, "finish": "railing"},
@@ -236,8 +271,11 @@
   {"line": [ [11.4, 2.1], [19.65, 2.1] ], "bottom": 22.34, "top": 25.92, "finish": "railing"},
   {"line": [ [0.1, 53.95], [0.1, 61.5] ], "bottom": 22.34, "top": 25.92, "finish": "railing"},
   {"line": [ [12.2, 91.2], [12.2, 96.0], [19.6, 96.0], [19.6, 93.5] ], "bottom": -0.3, "top": 3.2, "finish": "railing"},
-  {"line": [ [0.1, 91.3], [0.1, 98.7], [30.9, 98.7], [30.9, 93.5] ], "bottom": 10.98, "top": 14.53, "finish": "railing"},
-  {"line": [ [0.1, 91.3], [0.1, 98.7], [30.9, 98.7], [30.9, 93.5] ], "bottom": 22.32, "top": 25.87, "finish": "railing"}
+  {"line": [[12.2, 91.2], [12.2, 96.0], [19.6, 96.0], [19.6, 93.5]], "bottom": 11.0, "top": 14.55, "finish": "railing"},
+  {"line": [[12.2, 91.2], [12.2, 96.0], [19.6, 96.0], [19.6, 93.5]], "bottom": 22.35, "top": 25.9, "finish": "railing"},
+  {"line": [[24.5, 49.8], [24.5, 84.9], [17.0, 84.9]], "bottom": 35.95, "top": 39.33, "finish": "railing"},
+  {"line": [[12.5, 84.9], [6.0, 84.9], [6.0, 7.8], [24.5, 7.8], [24.5, 45.5]], "bottom": 35.95, "top": 39.33, "finish": "railing"},
+  {"line": [[6.0, 49.6], [20.0, 49.6]], "bottom": 35.95, "top": 39.33, "finish": "railing"}
  ],
  "slopes": [
   {"finish": "asphalt", "corners": [ [-1.4, 2.1, 34.33], [5.1, 8.6, 36.65], [5.1, 86.15, 36.65], [-1.4, 92.65, 34.33] ]},
@@ -252,6 +290,58 @@
   {"finish": "asphalt", "corners": [ [18.4, 95.1, 34.33], [18.4, 86.2, 34.33], [25.4, 86.2, 36.83], [25.4, 88.1, 36.83] ]},
   {"finish": "roof", "corners": [ [11.0, 86.2, 34.35], [18.4, 86.2, 34.35], [18.4, 91.2, 34.35], [11.0, 91.2, 34.35] ]},
   {"finish": "stone", "corners": [ [31.0, 0.0, -1.54], [35.5, 0.0, -1.54], [35.5, 45.0, -0.05], [31.0, 45.0, -0.05] ]},
-  {"finish": "stone", "corners": [ [35.5, 0.0, -1.54], [35.5, 0.0, -3.0], [35.5, 45.0, -3.0], [35.5, 45.0, -0.05] ]}
+  {"finish": "stone", "corners": [ [35.5, 0.0, -1.54], [35.5, 0.0, -3.0], [35.5, 45.0, -3.0], [35.5, 45.0, -0.05] ]},
+  {
+   "finish": "asphalt",
+   "corners": [
+    [19.7, 45.2, 43.5],
+    [31.5, 45.2, 38.6],
+    [31.5, 50.1, 38.6],
+    [19.7, 50.1, 43.5]
+   ]
+  },
+  {
+   "finish": "batten",
+   "corners": [
+    [20.0, 45.5, 38.7],
+    [31.1, 45.5, 38.7],
+    [20.0, 45.5, 43.35]
+   ]
+  },
+  {
+   "finish": "batten",
+   "corners": [
+    [20.0, 49.8, 38.7],
+    [31.1, 49.8, 38.7],
+    [20.0, 49.8, 43.35]
+   ]
+  },
+  {
+   "finish": "asphalt",
+   "corners": [
+    [12.2, 68.9, 43.5],
+    [17.3, 68.9, 43.5],
+    [17.3, 85.0, 36.8],
+    [12.2, 85.0, 36.8]
+   ]
+  },
+  {
+   "finish": "batten",
+   "corners": [
+    [12.54, 69.3, 35.8],
+    [12.54, 85.0, 35.8],
+    [12.54, 85.0, 36.8],
+    [12.54, 69.3, 43.35]
+   ]
+  },
+  {
+   "finish": "batten",
+   "corners": [
+    [16.95, 69.3, 35.8],
+    [16.95, 85.0, 35.8],
+    [16.95, 85.0, 36.8],
+    [16.95, 69.3, 43.35]
+   ]
+  }
  ]
 }

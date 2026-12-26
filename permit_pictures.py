@@ -1,4 +1,4 @@
-"""Draw the small pictures of approved buildings, or check that none are missing or out of date."""
+"""Draw the small pictures of permitted buildings, or check that none are missing or out of date."""
 import argparse
 import hashlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,9 +15,15 @@ INDEX = PICTURES / "index.json"
 LIMIT = 200_000
 
 
+def fingerprint(model):
+    """Changes with anything that is drawn. Titles, sources and notes don't show in a picture."""
+    drawn = {k: v for k, v in model.items() if k not in ("title", "source", "notes")}
+    return hashlib.sha256(json.dumps(drawn, sort_keys=True).encode()).hexdigest()[:16]
+
+
 def expected():
-    """Each picture is tied to the exact model file that it shows."""
-    return {p.stem: hashlib.sha256(p.read_bytes()).hexdigest()[:16] for p in sorted(MODELS.glob("*.json"))}
+    """Tie each picture to the building that it shows."""
+    return {p.stem: fingerprint(json.loads(p.read_text())) for p in sorted(MODELS.glob("*.json"))}
 
 
 def problems():

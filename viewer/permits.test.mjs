@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { groupPins, permitCard, permitLines, permitNamed, permitSites, permitSteps, permitSummary, permitURL, permitsFor } from "./permits.mjs";
+import { planStatus, groupPins, permitCard, permitLines, permitNamed, permitSites, permitSteps, permitSummary, permitURL, permitsFor } from "./permits.mjs";
 import { massingFor, massingNotes, outside } from "./massing.mjs";
 import { groundSite, groundWalls, modelSite, onLot } from "./permit-ground.mjs";
 import { openingsOf, permitShape, wallsOf } from "./permit-shape.mjs";
@@ -164,6 +164,35 @@ test("the card names the project in one line and never adds up homes", () => {
   // Earlier permits can stay active after the building is finished.
   assert.equal(permitSummary([{ ...r, issued: "2022-05-01" }]).title, "New construction permit");
   assert.equal(permitSummary([{ ...r, status: "Complete" }]).title, "New construction permit");
+});
+
+test("an active permit speaks for its lot before a completed one", () => {
+  const done = { record: "2", address: "117 Walden St", status: "Complete", issued: "2021-06-21", homes: 1 };
+  const open = { record: "1", address: "121 Walden St", status: "Active", issued: "2026-03-09", homes: 4 };
+  assert.deepEqual(permitSummary([done, open]), { title: "New construction coming", line: "4 homes · Permitted 2026" });
+  assert.deepEqual(permitsFor({ A: [done, open] }, "A").map((r) => r.record), ["1", "2"]);
+  assert.equal(permitSites({ A: [done, open] }, ["A"])[0].address, "121 Walden St");
+  // 121 Walden St is active and shares its lot with 117 Walden St, which is complete.
+  const { parcel } = permitNamed(permits, "154043");
+  assert.deepEqual(permitsFor(permits, parcel).map((r) => r.record), ["154043", "186502"]);
+  assert.equal(permitSites(permits, [parcel])[0].address, "121 Walden St");
+});
+
+test("the card shows the plans' own label, any approved change and any disclaimer", () => {
+  const card = (record) => permitCard(permitsFor(permits, permitNamed(permits, record).parcel));
+  assert.match(card("1469041"), /<p class="permitPlans"><span>[^<]+<\/span><\/p>/);
+  assert.doesNotMatch(card("1469041"), /permitDisclaimer|Revised/);
+  assert.match(card("1441923"), /<span>Permit set<\/span><span>Revised<\/span>.*The City approved a smaller rear house on October 6, 2026\./);
+  assert.match(card("1441923"), /permitDisclaimer.*schematic design.*not for construction/);
+  assert.match(card("1412115"), /<span>Draft<\/span><span>Revised<\/span>.*permitDisclaimer.*draft/);
+  assert.match(card("1406551"), /permitDisclaimer.*not for construction/);
+  assert.equal(planStatus(undefined), "");
+  for (const m of models) {
+    const { stage, revision, disclaimer } = m.source.status, r = permitNamed(permits, m.id);
+    assert.deepEqual([r.plans, r.change, r.changed, r.disclaimer], [stage, revision?.change, revision?.approved, disclaimer], m.title);
+    // Only a change that the City approved may say so.
+    assert.equal(/approved/i.test(planStatus({ ...r, disclaimer: "" })), !!revision, m.title);
+  }
 });
 
 test("the card leads with the picture and the 3D view, and keeps the details in a disclosure", () => {

@@ -37,7 +37,7 @@
       </div>
       <div id="mapFrame">
         <canvas id="map" tabindex="0" aria-label="Interactive parcel map. Use arrow keys to pan, plus or minus to zoom, Enter for the parcel at the center. Use List for all results."></canvas>
-        <div id="mapButtons"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show whole city" title="Show whole city">⤢</button></div>
+        <div id="mapButtons"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" aria-label="Show whole city" title="Show whole city">⤢</button><oc-music mix="city" manual></oc-music></div>
         <div id="hover" hidden></div>
         <div id="scale"></div><div id="north" aria-hidden="true">▲<br>N</div>
         <span id="mapCount"></span>
@@ -102,5 +102,12 @@
 <script src="energy.js"></script>
 <script src="map.js"></script>
 <script src="app.js"></script>
+<script>
+if (location.protocol.startsWith("http")) {
+  const music = document.createElement("script");
+  music.src = "../audio/music.js";
+  document.head.append(music);
+}
+</script>
 </body>
 </html>

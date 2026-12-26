@@ -55,6 +55,10 @@ button.addressLink:focus-visible { outline: 2px solid currentColor; outline-offs
 .permitNews span { font-size: 13px; margin-top: 2px; }
 a.permitAction { display: block; margin-top: 13px; padding: 12px; border-radius: 9px; background: #263752; color: white; font-weight: 600; text-align: center; text-decoration: none; }
 a.permitAction:hover { background: #1a2840; }
+.permitPlans { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.permitPlans span { padding: 3px 10px; border: 1px solid #0000002e; border-radius: 99px; background: #fff9; font-size: 12px; line-height: 1.4; }
+.permitChange { margin: 7px 0 0; font-size: 13px; line-height: 1.4; }
+.permitDisclaimer { margin: 10px 0 0; padding: 8px 11px; border-radius: 9px; background: #fbe6c2; font-size: 13px; line-height: 1.4; }
 .permitSteps { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 9px; }
 .permitSteps button { flex: 1; }
 .permitSteps small { white-space: nowrap; }
@@ -74,12 +78,13 @@ button.back:focus-visible { outline: 2px solid currentColor; outline-offset: 2px
 .siteList strong, .siteList small { display: block; }
 .siteList strong { font-size: 14.5px; }
 .siteList small { font-size: 12.5px; margin-top: 2px; }
+oc-music:not(:defined){display:none}
 </style></head>
 <body><aside>
 <header><a href="index.html"><img width="37" height="37" src="home/block.svg" alt="">Open Cambridge</a></header>
 <div id="place"><input type="search" autocomplete="off" id="q" aria-label="Find a Cambridge parcel" placeholder="Search address or map–lot"><div id="list"></div></div>
 <div class="next places"><button id="all">Whole city</button><button id="home">Berkshire St</button><button id="sites" aria-pressed="false">New construction</button><button id="sample">Next lot →</button></div>
-<div class="next visit"><a id="street-start" href="walk.html">Street view →</a><a id="roof-start" href="walk.html#F_766939_2960510~roof">Rooftops →</a></div>
+<div class="next visit"><a id="street-start" href="walk.html">Street view →</a><a id="roof-start" href="walk.html#F_766939_2960510~roof">Rooftops →</a><oc-music mix="city"></oc-music></div>
 <div id="details"></div>
 <section id="review"><span class="caps" id="reviewID">Contribute a correction</span>
 <select id="field" aria-label="Choose review type"><option value="area">Check the lot area</option><option value="boundary">Check a zoning boundary</option><option value="building">Check a building footprint</option><option value="overlay">Check an overlay</option><option value="other">Report another issue</option></select>
@@ -105,6 +110,13 @@ button.back:focus-visible { outline: 2px solid currentColor; outline-offset: 2px
 <div class="float" id="legend"></div>
 <div id="bar"><span><i id="scale"></i><span id="dist"></span></span><span>Cambridge GIS · FY2027 parcels</span></div>
 <div id="loading">Preparing the Cambridge map…</div></main>
+<script>
+if (location.protocol.startsWith("http")) {
+  const music = document.createElement("script");
+  music.src = "audio/music.js";
+  document.head.append(music);
+}
+</script>
 <!-- earcut triangulation library, then MiniSearch
 @@LICENSE@@
 -->

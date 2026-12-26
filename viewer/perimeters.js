@@ -29,7 +29,20 @@ function boundsFor(data) {
   cache.set(data, rows);
   return rows;
 }
-export function drawPerimeters(group, ancillaries, x, y, mats, omitRun) {
+// Apply openings only to the displayed, nearby runs. Unchanged fences
+// share the cached linework and retain the same post spacing.
+function* visibleRuns(data, x, y, radius, omitRun, splitRun) {
+  for (const run of boundsFor(data)) {
+    const [left, right, bottom, top, id, kind, width, path] = run;
+    if (left > x + radius || right < x - radius || bottom > y + radius || top < y - radius) continue;
+    if (omitRun?.(id, kind, path)) continue;
+    const parts = splitRun?.(id, kind, path);
+    if (!parts) yield run;
+    else for (const part of parts) yield [left, right, bottom, top, id, kind, width, part];
+  }
+}
+
+export function drawPerimeters(group, ancillaries, x, y, mats, omitRun, splitRun) {
   if (!ancillaries?.walls || !ancillaries?.fences) return;
   const boxes = [],
     foliage = [];
@@ -44,9 +57,7 @@ export function drawPerimeters(group, ancillaries, x, y, mats, omitRun) {
     );
     batch.push([matrix, c]);
   }
-  for (const [left, right, bottom, top, id, kind, width, path] of boundsFor(ancillaries)) {
-    if (left > x + radius || right < x - radius || bottom > y + radius || top < y - radius) continue;
-    if (omitRun?.(id, kind, path)) continue;
+  for (const [, , , , id, kind, width, path] of visibleRuns(ancillaries, x, y, radius, omitRun, splitRun)) {
     const timber = id % 7 < 2;
     const tint = timber ? woodColors[id % 4] : metalColors[id % 4];
     const H = timber ? 3.25 : 3.1;

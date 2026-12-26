@@ -10,6 +10,13 @@
   "drawn": "2026-03-15",
   "url": "https://cambridgema.portal.opengov.com/records/1439901",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "For building permit, March 15, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1439901": "2026-03-23"},
+   "version": 1
+  },
   "sheets": {"A001": "Place on the lot", "A101": "First and second floor outlines", "A102": "Third floor outline and roof", "A201": "All four elevations and window sizes"}
  },
  "notes": [

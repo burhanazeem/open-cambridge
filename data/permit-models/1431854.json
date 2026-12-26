@@ -10,6 +10,13 @@
   "drawn": "2026-04-10",
   "url": "https://cambridgema.portal.opengov.com/records/1431854",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, April 10, 2026. The civil sheets say not for construction",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1431854": "2026-04-16"},
+   "version": 1
+  },
   "sheets": {
    "A-000": "Colors on the cover picture",
    "A-020": "Site plans, lot lines and the garage that comes down",

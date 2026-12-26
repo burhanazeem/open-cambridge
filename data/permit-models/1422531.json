@@ -9,6 +9,13 @@
   "drawn": "2026-07-23",
   "url": "https://cambridgema.portal.opengov.com/records/1422531",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, November 20, 2025, then a CD set, July 10, 2026, and a revision, July 23, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1422531": "2026-07-28"},
+   "version": 2
+  },
   "sheets": {
    "A-003": "Listed height and storeys",
    "A-102": "Lot lines, first floor, patio and light wells",

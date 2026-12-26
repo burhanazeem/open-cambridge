@@ -10,6 +10,13 @@
   "drawn": "2026-09-15",
   "url": "https://cambridgema.portal.opengov.com/records/1488161",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit drawings, February 24, 2026, with revisions to September 15, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1488161": "2026-10-01"},
+   "version": 1
+  },
   "sheets": {
    "C101": "Place on the lot, ground levels and floor elevation",
    "A1.0": "Parts of the old house that come down",

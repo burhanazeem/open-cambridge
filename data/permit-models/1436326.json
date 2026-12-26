@@ -10,6 +10,13 @@
   "drawn": "2026-09-02",
   "url": "https://cambridgema.portal.opengov.com/records/1436326",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Unlabeled",
+   "marking": "No issue label. Dated June 26, 2026, with a revision for City comments, July 20, 2026, and revision 5, September 2, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1436326": "2026-09-08"},
+   "version": 2
+  },
   "sheets": {
    "A-020": "Place on the lot",
    "A-101": "First floor outline, entry ramp and side decks",

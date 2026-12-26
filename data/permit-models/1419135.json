@@ -11,6 +11,14 @@
   "drawn": "2025-10-24",
   "url": "https://cambridgema.portal.opengov.com/records/1419135",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Issued for client",
+   "marking": "The only issue listed is “issued for client”, January 24, 2025. Sheets are dated October 24, 2025",
+   "seal": "None on the architectural sheets. The seal box is empty",
+   "uploaded": {"1419135": "2025-12-03", "1419233": "2025-12-04"},
+   "version": 1,
+   "disclaimer": "These are the plans the City had when it issued the permit. They’re marked “issued for client”, and the seal box is empty, so the finished building may differ."
+  },
   "sheets": {
    "T-001": "Colors and the view from the street",
    "A.100": "Place of both buildings on the lot",

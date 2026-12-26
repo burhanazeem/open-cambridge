@@ -10,6 +10,14 @@
   "drawn": "2025-09-05",
   "url": "https://cambridgema.portal.opengov.com/records/1423524",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Schematic design",
+   "marking": "Cover says SD set, for schematic design, September 5, 2025",
+   "seal": "None on the architectural sheets",
+   "uploaded": {"1423524": "2026-01-07"},
+   "version": 1,
+   "disclaimer": "These are the plans the City had when it issued the permit. The cover says “SD set”, which means schematic design, so the finished building may differ."
+  },
   "sheets": {
    "A-020": "Place on the lot, the street side and the zoning table",
    "A-100": "First floor",

@@ -10,6 +10,13 @@
   "drawn": "2026-03-10",
   "url": "https://cambridgema.portal.opengov.com/records/1424863",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit revision, March 10, 2026. Revision 1 is dated March 11, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1424863": "2026-03-13"},
+   "version": 2
+  },
   "sheets": {
    "A010": "Site plan, setbacks and heights",
    "A011": "Lot shape, garages to be removed and the house that stays",

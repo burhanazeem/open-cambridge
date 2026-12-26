@@ -10,6 +10,13 @@
   "drawn": "2026-02-11",
   "url": "https://cambridgema.portal.opengov.com/records/1413466",
   "checked": "2026-12-25",
+  "status": {
+   "stage": "Permit set",
+   "marking": "Permit set, December 8, 2025. Revision 2 is dated February 12, 2026",
+   "seal": "On every architectural sheet we viewed",
+   "uploaded": {"1413466": "2026-02-18"},
+   "version": 3
+  },
   "sheets": {
    "A-020": "Lot shape, setbacks, average grade and buildings to be removed",
    "A-100": "Foundation outline and window wells",

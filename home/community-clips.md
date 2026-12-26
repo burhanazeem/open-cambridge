@@ -1,6 +1,17 @@
-# Community clips
+# Homepage previews
 
-These short, silent videos play on demand. The homepage links to the interactive views and the original work. Both covers are frames from the videos.
+Open Cambridge captured these silent, on-demand previews on December 26, 2026 from the public project at 15a057a. The 1120 × 760 FilmCraft sequences use short holds and compressed interactions. The covers are crops of the recordings. The Central Square daylight and rain comparison uses the same street camera in Walk. The citywide artwork and narrated film are separate.
+
+- **Records.** The [street atlas](../grid/README.md) shows surveyed spans on Grozier Road, then route drawings, utilities and pavement markings on Broadway. The [tree finder](../trees/README.md) switches from ginkgos to maples along Garden Street. [City traffic counts](../central-traffic.html) drive simulated movement at Mass Ave and Prospect. The [rail preview](../layers/RAIL-HISTORY.md) advances the dated map from 1900 through 2026. It does not show current train locations.
+- **Estimates.** [Every Lot](../lots/README.md) opens at 8 Rockingham Street. [Parking](../parking/README.md) zooms to Hampshire Street. The [winter shadows](../shadow/README.md) use hypothetical heights near Market Street Park. The [Harvard Square study](../examples/car-free-harvard-square/) uses sacohen11’s map, with roads from [Overture Maps](https://overturemaps.org/) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The interactive comparison reads the revised CSV.
+- **Places.** The [Kendall comparison](../BASELINE.md) uses the 1916 Bromley map and City imagery labeled 2026. The other recordings show the [Central Square reconstruction](../journey/central/), [campuses](../campus/), [Walk illustrations](../walk/DISTRICTS.md) and [Charles Circuit](../circuit.html). The race route is fictional.
+- **Prints.** The [postcard studio](../postcards/) changes seasons and light in Harvard and Inman squares.
+
+Source credits and reuse terms for the underlying layers remain with the linked projects. Run `python3 -m unittest test_home` to check the homepage figures against the shipped data.
+
+# Earlier community clips
+
+The original clips remain here for reference. The homepage now uses the previews above.
 
 ## Where’s the T right now?
 
