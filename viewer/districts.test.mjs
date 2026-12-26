@@ -3,17 +3,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import earcut from "earcut";
 import { readCity } from "./context.js";
 import { dimensions, fallback, wallPlanes } from "./building-geometry.mjs";
 import { ensureTiles, hasModel, shellInputs, raiseLink } from "./houses.js";
 import { landmarkFor } from "./campus/landmarks.mjs";
 import { atlasColor, squareBuilding } from "./harvard-square-data.mjs";
-import { isAvenueStudy } from "./avenue.mjs";
+import { isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
 import { selectPilot } from "./pilot.js";
 import { westHeight } from "./circuit-west.mjs";
 import { createWalls } from "./roam.mjs";
 import { districtStop, districtStops, districtFocus } from "./district-stops.mjs";
-import { stationWork, districtSites, districts, districtStudy, districtHeight } from "./districts.mjs";
+import { stationWork, districtSites, districts, neighborhoods, districtStudy, districtHeight } from "./districts.mjs";
 import { districtFrames } from "./district-frames.mjs";
 import { finishes } from "./district-wall.mjs";
 import { frontage } from "./district-frontage.mjs";
@@ -67,7 +68,8 @@ test("every study has a unique, current, previously generic wall", () => {
         !landmarkFor(b) &&
         !squareBuilding(b) &&
         !atlasColor(b) &&
-        !isAvenueStudy(b) &&
+        !isNamedAvenueStudy(b) &&
+        (!isAvenueStudy(b) || (row === 18176 && b[0] === "74-4" && b[1] === 83 && !b[6])) &&
         !westHeight(b) &&
         !b[9] &&
         !reviewed.has(row),
@@ -81,14 +83,28 @@ test("every study has a unique, current, previously generic wall", () => {
     assert.equal(districtStudy(wrongId), undefined);
     assert.equal(districtStudy(wrongType), undefined);
     const [x, y] = b.box;
-    assert.equal(districtSites([b], x, y, false, hasModel).get(row), study);
+    const block = study.dependsOn ? [b, byRow.get(study.dependsOn)] : [b];
+    const active = districtSites(block, x, y, false, hasModel);
+    assert.equal(active.get(row), study);
+    if (study.ring) assert.equal(districtStudy(b.with(3, [])), undefined);
+    if (study.dependsOn) {
+      const neighbor = block[1];
+      assert.ok(active.has(study.dependsOn) && neighbor[6]);
+      for (const changed of [[b], [b, neighbor.with(3, [])], [b, neighbor.with(6, null)]]) {
+        const disabled = districtSites(changed, x, y, false, hasModel);
+        assert.ok(!disabled.has(row));
+        assert.equal(districtHeight(b, disabled), b[1]);
+      }
+      assert.ok(!districtSites(block, x, y, false, () => false).has(row));
+      assert.ok(!districtSites(block, x, y, false, hasModel, (item) => item === neighbor).has(row));
+    }
     assert.equal(districtSites([b], x, y, false, hasModel, () => true).size, 0);
     if (b[6]) assert.equal(districtSites([b], x, y, false, () => false).size, 0);
     if (study.height || study.soffit) {
       assert.equal(study.sourceHeight, b[1]);
       assert.ok(!b[6] && (study.height ?? b[1]) > 0);
-      assert.equal(districtHeight(b), study.peak ?? study.height ?? b[1]);
-      assert.equal(districtSites([b], x - 760, y, true, hasModel).get(row), study);
+      assert.equal(districtHeight(b, active), study.peak ?? study.height ?? b[1]);
+      assert.equal(districtSites(block, x - 760, y, true, hasModel).get(row), study.dependsOn ? undefined : study);
       const corrected = b.slice(),
         matched = b.slice();
       corrected[1] = study.height;
@@ -109,6 +125,44 @@ test("only the matching temporary fence at the illustrated Kendall station is hi
   assert.ok(!stationWork(sites, 1529, "FENCE", fence.slice(0, -2)));
   assert.ok(!stationWork(sites, 1529, "FENCE", fence.with(-1, 0)));
   assert.ok(!stationWork(null, 1529, "FENCE", fence));
+});
+
+test("the mobility hub removes just the matching temporary fence, never a retaining wall", () => {
+  const study = districtStudy(byRow.get(17900));
+  const sites = new Map([[17900, study]]);
+  const fence = [
+    85839, -47396, 85882, -47092, 85940, -46921, 86012, -46495, 86093, -46129,
+    86132, -46026, 86181, -45936, 86468, -45947, 86710, -45948, 86731, -46040,
+  ];
+  assert.ok(study.mobilityHub);
+  assert.ok(stationWork(sites, 462, "FENCE", fence));
+  assert.ok(!stationWork(sites, 462, "RETWALL", fence));
+  assert.ok(!stationWork(sites, 462, "FENCE", fence.with(5, 0)));
+  assert.ok(!stationWork(sites, 462, "FENCE", fence.slice(2)));
+  assert.ok(!stationWork(sites, 463, "FENCE", fence));
+  assert.ok(!stationWork(new Map(), 462, "FENCE", fence));
+});
+
+test("only matched walkway meshes keep their surveyed underside above grade", () => {
+  for (const [row, study] of plans) {
+    if (!study.supported) continue;
+    const shape = shapes.get(row), b = byRow.get(row);
+    const measured = dimensions(shape, true), ordinary = dimensions(shape);
+    assert.ok(ordinary.drop > 30);
+    assert.equal(measured.base, shape.floor);
+    assert.equal(measured.drop, 0);
+    assert.equal(study.type, "OVHD-WALKWAY");
+    assert.ok(Math.abs(measured.h - study.sourcePeak) < 0.005);
+    assert.equal(districtHeight(b), study.sourcePeak);
+    const [x, y] = b.box;
+    assert.equal(districtSites([b], x - 800, y, true, hasModel).get(row), study);
+    for (const metadata of [null, b[6].with(0, "new"), b[6].with(4, 75)])
+      assert.equal(districtStudy(b.with(6, metadata)), undefined);
+    const { faces } = wallPlanes(shape, measured, null, null, null, () => {});
+    const frames = districtFrames(b, faces, study, streets);
+    assert.ok(frames.length && frames.every(({ f }) => f.base >= ordinary.drop - 0.1));
+    assert.deepEqual(dimensions(shape), ordinary);
+  }
 });
 
 test("tour stops are outside footprints and return to their heading from the roof", () => {
@@ -171,7 +225,7 @@ test("all elevations fit their source triangles and draw at every detail level",
     try {
       const b = byRow.get(row);
       const shape = shapes.get(row) ?? fallback(b, study.height);
-      const size = dimensions(shape);
+      const size = dimensions(shape, study.supported);
       if (study.soffit) {
         assert.equal(study.type, "OVHD-WALKWAY");
         assert.ok(!b[6] && study.soffit > 10 && study.soffit < size.h);
@@ -253,4 +307,53 @@ test("the Science Park front draws one entrance and one dome under both terrain 
     assert.equal(domes, 1);
     assert.ok(Math.abs(door - grade - 0.41) < 0.001);
   }
+});
+
+// A positive width and height alone do not guarantee visible artwork.
+// Check the same projection used by district-ornament and catch panes
+// drawn inside the backing panel on their own wall.
+test("neighborhood fabric, trim and glazing survive projection onto the wall", () => {
+  const failed = [];
+  for (const { studies, draw } of neighborhoods) {
+    for (const [id, study] of Object.entries(studies)) {
+      const row = +id, b = byRow.get(row);
+      const shape = shapes.get(row) ?? fallback(b, study.height);
+      const size = dimensions(shape, study.supported), roof = [];
+      if (study.soffit) raiseLink(shape, study);
+      const { faces } = wallPlanes(shape, size, b[7]?.[2], b[8]?.[2], null, (triangle) => roof.push(triangle));
+      for (const { f: wall } of districtFrames(b, faces, study, streets)) {
+        for (const [fine, mobile, dist] of [[true, false, 36], [false, true, 173]]) {
+          const f = { ...wall, fine, mobile, dist };
+          if (f.front) Object.assign(f, { roof, walls: faces });
+          const boxes = [], windows = [];
+          const pen = {
+            box(x, y, z, w, h, depth, tint, tilt, turn) {
+              if (!tilt && !turn) boxes.push([x, y, z, w, h, depth]);
+            },
+            glass(x, y, z, w, h, kind, seed, turn) {
+              if (!turn) windows.push([x, y, z, w, h]);
+            },
+            form(path, z, tint, projection = "wall") {
+              const outline = path.flatMap(([x, y, d = 0]) => [
+                projection === "side" ? d : x, projection === "plan" ? d : y,
+              ]);
+              if (!earcut(outline).length) failed.push([row, "empty", projection, path[0], dist]);
+            },
+            column() {}, apron() {}, sign() {},
+          };
+          if (!draw(f, pen, study)) frontage(f, pen, study);
+          // Restrict this test to axis-aligned panes and solid trim in
+          // the same local frame. Allow slim gaps around the edges.
+          for (const [x, y, z, w, h] of windows) {
+            const blocked = boxes.some(([a, b, c, width, height, depth]) =>
+              c + depth / 2 >= z - 0.0005 && c - depth / 2 <= z + 0.12 &&
+              Math.abs(x - a) + w * 0.49 < width / 2 &&
+              b < y + h * 0.01 && b + height > y + h * 0.99);
+            if (blocked) failed.push([row, "buried glass", x, y, z, dist]);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(failed.slice(0, 12), []);
 });

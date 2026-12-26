@@ -27,8 +27,34 @@ export const racks = [
   [4853, 1944, 1835.1, -4613.2, 83, -1],
   [4853, 1945, 1823.8, -4615.1, 83, 1],
   [15197, 1988, 9367, -3228.5, 9, 0],
+  [5855, 220, 2085.6, -2695, 118, -1],
+  [5855, 241, 2075.4, -2689.4, 118, 0],
+  [5832, 1908, 2311, -2759.7, 118, -1],
+  [5832, 2310, 2275.1, -2745.2, 118, 1],
 ];
 
+// The school racks are on the two private approaches beside the court.
+// They use the same City source as the sidewalk racks above.
+export const schoolRacks = [
+  [6162, 1714, 2171.3, -2671.5, 118, 0],
+  [6162, 1715, 2173.2, -2667.7, 118, 0],
+  [6162, 1716, 2174.8, -2664.8, 118, 0],
+  [6162, 1717, 2176.4, -2661.7, 118, 0],
+  [6162, 1718, 2100.8, -2634.9, 118, -1],
+  [6162, 1719, 2102.9, -2631.6, 118, 0],
+  [6162, 1720, 2104.2, -2627.8, 118, 1],
+  [6162, 1721, 2105.4, -2626.1, 118, 0],
+];
+
+// Illustrated merchandise at Broadway Bicycle School. There is no
+// surveyed rack or public parking claim at these positions.
+export const displayBikes = [
+  // Coordinates give the top hook projected to the ground.
+  ...[2.41,4.63,6.85,9.07,17.31,19.53,21.75].map((u,i) =>
+    [5832,i%6,2280.722+.888*u-.459*1.02,-2733.24-.459*u-.888*1.02,207.34]),
+];
+
+const placements = [...racks, ...schoolRacks, ...displayBikes];
 const frames = [0x934233, 0x255970, 0x2f4644, 0xa87a2e, 0x476d74, 0x272931];
 function rail(parts, shape, tint) {
   shape.deleteAttribute("uv");
@@ -40,7 +66,7 @@ function rail(parts, shape, tint) {
 }
 
 function rack(parts, id, fine, side) {
-  const hitch = id === 2407;
+  const hitch = id === 2407 || (id >= 1714 && id <= 1721);
   const tint = id % 3 === 0 ? 0x677475 : 0x394846;
   const path = new T.CurvePath();
   const line = (y, z, Y, Z) => path.add(new T.LineCurve3(new T.Vector3(0, y, z), new T.Vector3(0, Y, Z)));
@@ -75,7 +101,7 @@ function rack(parts, id, fine, side) {
 // draping each vertex, which would warp the frame on a sloped sidewalk.
 export function cycleParking(sites, x, y, mobile, terrain) {
   const pieces = [];
-  for (const [row, id, east, north, axis, side] of racks) {
+  for (const [row, id, east, north, axis, side] of placements) {
     if (!sites.has(row)) continue;
     const d = Math.hypot(x - east, y - north);
     if (d > (mobile ? 146 : 224)) continue;
@@ -83,11 +109,20 @@ export function cycleParking(sites, x, y, mobile, terrain) {
     const u = Math.sin(angle),
       v = Math.cos(angle);
     const grade = (a) => (terrain?.enabled ? terrain.elevationAt(east + a * u, north + a * v) : 0);
+    if (side == null) {
+      // Turn the shop display upright about the wheels’ common axle
+      // direction. Its support is attached to the facade, not the road.
+      const bike = parkedCycle(frames[id], !mobile && d<92, id);
+      bike.rotateX(-Math.PI/2).rotateY(-angle).translate(east,grade(0)+3.55,-north);
+      pieces.push(bike);
+      continue;
+    }
     const a = grade(-1.8),
       b = grade(1.8);
     const pitch = Math.atan2(b - a, 3.6);
     const parts = [];
-    rack(parts, id, !mobile && d < 95, side);
+    const fine = !mobile && d < 95;
+    rack(parts, id, fine, side);
     for (const part of parts) {
       part
         .rotateX(pitch)

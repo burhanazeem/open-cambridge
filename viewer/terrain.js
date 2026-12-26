@@ -624,7 +624,8 @@ export function seatBuildings(group, terrain, { find, byId, streets, mats, plain
         // A level doorway or pier may overhang the downhill side of its
         // lot. Extend only upright pieces that meet grade. Upper trim,
         // glazing and the tops of supports stay on their original lines.
-        if (y - half <= .21 && half > .09 && Math.abs(m[k + 1]) < 1e-5 && Math.abs(m[k + 9]) < 1e-5) {
+        const grade = mesh.userData.trimGrades?.[i] ?? 0;
+        if (y - half <= grade + .21 && half > .09 && Math.abs(m[k + 1]) < 1e-5 && Math.abs(m[k + 9]) < 1e-5) {
           const x = m[k + 12], z = m[k + 14];
           let foot = base + y - half;
           for (const a of [-.5,.5]) for (const c of [-.5,.5])

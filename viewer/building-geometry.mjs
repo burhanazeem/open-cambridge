@@ -36,7 +36,7 @@ function extrude(polygons, height) {
   }
   return { vertices: v, index: idx, floor: 0 };
 }
-export function dimensions({ vertices: v, floor }) {
+export function dimensions({ vertices: v, floor }, keepSurveyFloor = false) {
   let max = -Infinity,
     min = Infinity;
   for (let n = 2; n < v.length; n += 3) {
@@ -44,7 +44,9 @@ export function dimensions({ vertices: v, floor }) {
     max = Math.max(max, v[n]);
   }
   // The ground plane is level. Some OBJ walls extend far below their catalog base.
-  const base = min > floor + 0.5 ? min : floor,
+  // Only an identified elevated walkway keeps its surveyed clearance.
+  // Its lowest vertex is the deck underside rather than a foundation.
+  const base = !keepSurveyFloor && min > floor + 0.5 ? min : floor,
     h = max - base;
   return { base, h, drop: base - floor };
 }

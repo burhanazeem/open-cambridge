@@ -642,8 +642,13 @@ function treeGeometry(T, curb, castShadows) {
 // Ordered [x, z, caliper, distant?] tuples use exactly the same units and
 // defaults as tree(). All transferable arrays own their entire buffers.
 export function generateTrees(T, points, curb = 0, castShadows = false) {
-  const { tree, collect } = treeGeometry(T, curb, castShadows);
-  for (const point of points) tree(...point);
+  // Shrubs share the tree worker and batches. A string tag distinguishes
+  // their width/height arguments from the normal numeric tree records.
+  const { tree, shrub, collect } = treeGeometry(T, curb, castShadows);
+  for (const point of points) {
+    if (point[0] === "shrub") shrub(point[1], point[2], point[3], point[4]);
+    else tree(...point);
+  }
   return collect();
 }
 
