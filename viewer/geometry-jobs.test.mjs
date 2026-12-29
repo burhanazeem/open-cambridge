@@ -124,3 +124,24 @@ test("only dispatched jobs transfer their packed model data", async () => {
   assert.deepEqual(inputs.map(input => input.length), [0, 1, 0]);
   assert.deepEqual(received.map(({ id, input }) => [id, input[0]]), [[1, 1], [3, 3]]);
 });
+
+test("warming is optional and does not send or replace a job", async () => {
+  const h = harness();
+  assert.equal(h.starts, 0);
+  assert.equal(h.run.warm(), true);
+  assert.deepEqual(h.sent, []);
+  const first = h.run(5, points);
+  assert.equal(h.run.warm(), true);
+  assert.equal(h.starts, 1);
+  assert.deepEqual(h.sent, [{ id: 5, input: points }]);
+  h.worker.onmessage({ data: { id: 5, output: buffers } });
+  assert.equal(await first, buffers);
+});
+
+test("a worker that cannot start stays on the inline path", () => {
+  let attempts = 0;
+  const run = geometryJobs(() => { attempts++; throw Error("unavailable"); }, validTrees);
+  assert.equal(run.warm(), false);
+  assert.equal(run(1, points), null);
+  assert.equal(attempts, 1);
+});

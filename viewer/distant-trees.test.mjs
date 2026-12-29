@@ -99,3 +99,34 @@ test("far crowns match inventory families and fade on the street canopy's bands"
     assert.equal(shader.uniforms.crownAtlas.value,mesh.material.map);
   }
 });
+
+test("the first summer tile requests its crown views before shader compilation", t => {
+  const original = globalThis.document;
+  globalThis.document = {};
+  t.after(() => {
+    if (original === undefined) delete globalThis.document;
+    else globalThis.document = original;
+  });
+  const calls = [], atlas = new T.Texture();
+  t.mock.method(T.TextureLoader.prototype, "load", url => {
+    calls.push(url);
+    return atlas;
+  });
+  for (const summer of [false, true, true]) {
+    const group = new T.Group();
+    finishNow(farCitySteps({
+      buildings: [], trees: [[501,802,14]], group, summer,
+      terrain: { elevationAt: () => 0 }, from: [0,0],
+    }));
+    assert.equal(calls.length, Number(summer));
+    if (!summer) continue;
+    assert.match(calls[0], /summer-crowns\.png$/);
+    const material = group.children[0].material;
+    assert.ok(material.map.image.data.length, "the local leaf texture is ready throughout loading");
+    const shader = { ...T.ShaderLib.lambert, uniforms: {} };
+    material.onBeforeCompile(shader);
+    assert.equal(shader.uniforms.crownAtlas.value, atlas);
+    assert.equal(atlas.colorSpace, T.NoColorSpace);
+    assert.equal(calls.length, 1);
+  }
+});

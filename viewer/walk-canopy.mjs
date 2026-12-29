@@ -10,16 +10,19 @@ import { runSlices, resumeSoon } from "./slices.mjs";
 import { geometryJobs } from "./geometry-jobs.mjs";
 import { uploadSteps } from "./walk-upload.mjs";
 
-// Allow one more refill interval for fast movement on a busy phone.
-// Two quick 28 ft taps still wait for the next complete window.
-const margin = 58;
+// Keep three 28 ft steps ready while a busy worker finishes its refill.
+// Leave room for rounded tree roots at the edge of the blend and a
+// fractional foot on a step calculated from a diagonal heading.
+const margin = 88;
 const refresh = 21;
-const follow = margin - 3;
-export const canopySizes = [32, 96, 448];
-// Opening the page grows only the trees around the visitor. The worker then adds the
-// rest of the near levels, and last the distant crowns. Each entry is a number of
-// levels and a reach in feet.
-const passes = [[3], [2], [2, 120]];
+// Each grid is a whole number of the smallest cells. Finer middle
+// patches limit how many trees enter together in a dense street.
+export const canopySizes = [32, 64, 320];
+// The first worker request covers all three levels. If the worker
+// is unavailable, grow the nearest trees first and fill in the rest.
+const full = { levels: 3 };
+const middle = { levels: 2, next: full };
+const nearby = { levels: 2, limit: 120, next: middle };
 const grids = new WeakMap();
 function grid(points) {
   if (grids.has(points)) return grids.get(points);
@@ -31,6 +34,16 @@ function grid(points) {
   }
   grids.set(points, cells);
   return cells;
+}
+
+// A cell can touch the window before it contains a tree we can use.
+// Keep the whole patch once its first real root enters the buffer.
+function within(rows, x, y, radius) {
+  const r2 = radius * radius;
+  for (const p of rows) {
+    if ((p[0] / 10 - x) ** 2 + (p[1] / 10 - y) ** 2 <= r2) return true;
+  }
+  return false;
 }
 
 export function canopyWindow(points, x, y, ranges, live, limit = Infinity) {
@@ -45,7 +58,8 @@ export function canopyWindow(points, x, y, ranges, live, limit = Infinity) {
         const key = level + ":" + i + ":" + j;
         const existing = live?.get(key);
         if (existing) {
-          if (existing.bounds.distanceToPoint(center) <= radius) result.set(key, existing);
+          if (existing.bounds.distanceToPoint(center) <= radius &&
+              within(existing.rows, x, y, radius)) result.set(key, existing);
           continue;
         }
         const rows = [];
@@ -54,7 +68,7 @@ export function canopyWindow(points, x, y, ranges, live, limit = Infinity) {
             const list = cells.get(a * 65536 + b);
             if (list) rows.push(...list);
           }
-        if (rows.length) {
+        if (rows.length && within(rows, x, y, radius)) {
           const bounds = new T.Box2(), point = new T.Vector2();
           for (const p of rows) bounds.expandByPoint(point.set(p[0] / 10, p[1] / 10));
           if (bounds.distanceToPoint(center) <= radius) result.set(key, { level, rows, bounds });
@@ -72,6 +86,7 @@ const generate = geometryJobs(
   // to finish before falling back to rebuilding that layer on the UI thread.
   5000,
 );
+export const warmCanopy = generate.warm;
 let serial = 0;
 
 // Three calls getVertexPosition when raycasting. Match the vertex shader below
@@ -166,9 +181,12 @@ export function streetCanopy(points, describe, compact, summer = false) {
   const ranges = compact ? [[14, 58, 32], [130, 210, 158], [555, 730]] : [[18, 78, 48], [190, 300, 235], [720, 1050]];
   const eye = new T.Vector2(), here = new T.Vector2(), last = new T.Vector2();
   let live = new Map(), center, pending = false, jump = false;
-  let behind = false, settling = false, left = 0;
-  function* prepare(group, x, y, terrain, renderer, pass) {
-    const [levels, limit] = passes[pass];
+  let behind = false, settling = false, stage = full;
+  // Stay inside the prepared window while the next one is in flight.
+  const reach = ({ limit = Infinity }) => Math.min(margin, limit - ranges[0][1]) - 3;
+  let openingJob;
+  function plan(x, y, terrain, pass) {
+    const { levels, limit } = pass;
     const wanted = canopyWindow(points, x, y, ranges.slice(0, levels), live, limit);
     const fresh = [...wanted].filter(([key]) => !live.has(key));
     const patches = fresh.map(([, { rows, level }]) => rows.map(p => {
@@ -176,15 +194,30 @@ export function streetCanopy(points, describe, compact, summer = false) {
       if (terrain.enabled) tree[8] = terrain.elevationAt(tree[0], -tree[1]);
       return tree;
     }));
-    const request = renderer && fresh.length && generate(++serial, { patches });
-    const data = request ? yield request : null;
+    return { wanted, fresh, patches };
+  }
+  // Start the tree worker alongside the first block. It does not touch
+  // the published scene and can safely finish after a new location wins.
+  function prime(x, y, terrain) {
+    if (!warmCanopy()) return false;
+    const job = plan(x, y, terrain, full);
+    if (!job.fresh.length) return false;
+    const result = generate(++serial, { patches: job.patches });
+    if (!result) return false;
+    openingJob = result.then(data => data && { ...job, data });
+    return true;
+  }
+  function* prepare(group, x, y, terrain, renderer, pass, ready) {
+    const { wanted, fresh, patches } = ready ?? plan(x, y, terrain, pass);
+    const request = !ready && renderer && fresh.length && generate(++serial, { patches });
+    const data = request ? yield request : ready?.data;
     const next = new Map();
     for (const [key] of wanted) if (live.has(key)) next.set(key, live.get(key));
-    for (const [i, [key, { level, bounds }]] of fresh.entries()) {
+    for (const [i, [key, cell]] of fresh.entries()) {
       const buffers = data?.patches[i] ?? (yield* generateTreeSteps(T, patches[i], 0, true, true));
       const n = group.children.length;
       greenery(T, group, 0, { castShadows: true }).finish(buffers);
-      next.set(key, { level, bounds, meshes: group.children.slice(n) });
+      next.set(key, { ...cell, meshes: group.children.slice(n) });
       yield;
     }
     canopyLight(group);
@@ -204,8 +237,8 @@ export function streetCanopy(points, describe, compact, summer = false) {
   // dispose independently when a different location wins the race.
   function adopt(next) {
     const retired = new Set(), retained = new Map();
-    for (const [key, { meshes }] of live)
-      if (!next.has(key)) for (const mesh of meshes) dispose(mesh, retired);
+    for (const [key, cell] of live)
+      if (!next.has(key)) for (const mesh of cell.meshes) dispose(mesh, retired);
     for (const { level, meshes } of next.values()) for (const mesh of meshes) {
       const key = 2 * level + Number(!!mesh.material.userData.crownSun);
       const shared = retained.get(key);
@@ -225,7 +258,13 @@ export function streetCanopy(points, describe, compact, summer = false) {
   function* initial(group, x, y, terrain, renderer, opening = false) {
     const temp = new T.Group();
     try {
-      adopt(yield* prepare(temp, x, y, terrain, renderer, left = opening ? passes.length - 1 : 0));
+      // Collect the same job we started before the survey. The worker
+      // timeout, a superseded request or an error releases this wait and
+      // leaves us on the ordinary near-first fallback.
+      const ready = openingJob ? yield openingJob : null;
+      openingJob = null;
+      stage = opening && !ready ? nearby : full;
+      adopt(yield* prepare(temp, x, y, terrain, renderer, stage, ready));
       attach(group);
       center = [x, y];
       eye.set(x, -y);
@@ -236,7 +275,7 @@ export function streetCanopy(points, describe, compact, summer = false) {
   }
   async function extend(x, y, terrain, renderer, current, publish) {
     pending = true;
-    const pass = Math.max(0, left - 1);
+    const pass = stage.next ?? full;
     const temp = new T.Group();
     try {
       function* refill() {
@@ -248,10 +287,10 @@ export function streetCanopy(points, describe, compact, summer = false) {
       if (!next || !current()) return;
       // A U-turn while the worker was busy can put the current blend
       // outside this refill. Keep the last complete window in that case.
-      if (jump || Math.hypot(x - eye.x, y + eye.y) <= follow) {
+      if (jump || Math.hypot(x - eye.x, y + eye.y) <= reach(pass)) {
         const group = publish(temp);
         adopt(next);
-        left = pass;
+        stage = pass;
         center = [x, y];
         if (temp.children.length) group.add(...temp.children.slice());
         return;
@@ -267,17 +306,17 @@ export function streetCanopy(points, describe, compact, summer = false) {
     // still fading. Advance by covered steps until the camera is in range.
     const dx = last.x - eye.x, dy = last.y + eye.y;
     const gap = Math.hypot(dx, dy);
-    const step = follow - 1;
+    const step = reach(stage) - 1;
     const t = !jump && gap > step ? step / gap : 1;
     const x = eye.x + t * dx, y = -eye.y + t * dy;
-    if (left || Math.hypot(x - center[0], y - center[1]) >= refresh)
+    if (stage.next || Math.hypot(x - center[0], y - center[1]) >= refresh)
       return extend(x, y, terrain, renderer, current, publish);
   }
   // Several 28 ft taps may arrive before the previous refill finishes.
   // Check the last complete window, not the length of the last tap.
   function stepTo(x, y) {
     behind = settling = false;
-    jump = Math.hypot(x - center[0], y - center[1]) > follow;
+    jump = Math.hypot(x - center[0], y - center[1]) > reach(stage);
   }
   function move(x, y, terrain, renderer, current, publish) {
     const dx = x - center[0], dy = y - center[1], d = Math.hypot(dx, dy);
@@ -288,14 +327,15 @@ export function streetCanopy(points, describe, compact, summer = false) {
     const travel = Math.hypot(x - last.x, y - last.y);
     if (travel > 112) jump = true;
     last.set(x, y);
-    if (d <= follow) jump = false;
-    const k = d > follow ? follow / d : 1;
+    const radius = reach(stage);
+    if (d <= radius) jump = false;
+    const k = d > radius ? radius / d : 1;
     const tx = center[0] + k * dx, tz = -center[1] - k * dy;
     // A late refill can free a whole block of held detail on a single
     // frame. Catch up a foot at a time, on top of normal camera travel.
     // Only interpolate inside the loaded disk. Jumps go there directly.
     settling = false;
-    if (behind && !jump && Math.hypot(eye.x - center[0], eye.y + center[1]) <= follow) {
+    if (behind && !jump && Math.hypot(eye.x - center[0], eye.y + center[1]) <= radius) {
       const gap = Math.hypot(tx - eye.x, tz - eye.y);
       if (gap > travel + 1) {
         const t = (travel + 1) / gap;
@@ -304,20 +344,24 @@ export function streetCanopy(points, describe, compact, summer = false) {
       }
     }
     if (!settling) eye.set(tx, tz);
-    behind = !jump && (settling || d > follow);
-    // Skip entire cells outside the blend. Retain the middle layer for
-    // the cached shadow map, including trees behind the camera.
+    behind = !jump && (settling || d > radius);
+    if ((stage.next || d >= refresh) && !pending) return refillAtEye(terrain, renderer, current, publish);
+  }
+  // The middle level still casts shadows beyond the last visible leaves.
+  // Restore those cells when the cached shadow map needs a new draw.
+  function cull(shadows) {
     here.set(eye.x, -eye.y);
-    for (const { level, bounds, meshes } of live.values()) {
-      if (level === 1) continue;
-      const visible = bounds.distanceToPoint(here) < ranges[level][1] + 1;
+    for (const { level, bounds, rows, meshes } of live.values()) {
+      // Roots in the shader are rounded to the nearest foot.
+      const radius = ranges[level][1] + 1;
+      const visible = (shadows && level === 1) ||
+        (bounds.distanceToPoint(here) < radius && within(rows, here.x, here.y, radius));
       for (const mesh of meshes) mesh.visible = visible;
     }
-    if ((left || d >= refresh) && !pending) return refillAtEye(terrain, renderer, current, publish);
   }
   return {
-    points, initial, attach, move, stepTo,
-    get filling() { return left > 0; },
+    points, prime, initial, attach, move, stepTo, cull,
+    get filling() { return !!stage.next; },
     get center() { return center; },
     get jumping() { return jump; },
     get settling() { return settling; },

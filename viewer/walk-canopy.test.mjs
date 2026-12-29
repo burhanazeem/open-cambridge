@@ -28,8 +28,8 @@ test("overlap includes every crown in the next step, across negative grid lines 
       assert.equal(set.size, visible.length);
       for (const p of points) {
         const d = Math.hypot(p[0] / 10 - x, p[1] / 10 + 3.2);
-        if (d <= end + 55) assert.ok(set.has(p), "missing tree in overlap");
-        if (d > end + 58 + Math.SQRT2 * canopySizes[level]) assert.ok(!set.has(p));
+        if (d <= end + 84) assert.ok(set.has(p), "missing tree in overlap");
+        if (d > end + 88 + Math.SQRT2 * canopySizes[level]) assert.ok(!set.has(p));
       }
     }
   }
@@ -103,7 +103,7 @@ function mockCanvas(t) {
 test("cancelling a refill keeps old GPU buffers usable until their replacements are ready", async t => {
   mockCanvas(t);
   const old = new T.Group(), current = new T.Group();
-  const canopy = streetCanopy([[10, 10, 8], [1320, 20, 9], [20000, 20, 10]], describe, true);
+  const canopy = streetCanopy([[10, 10, 8], [1610, 20, 9], [20000, 20, 10]], describe, true);
   finishNow(canopy.initial(old, 0, 0, flat, null));
   const initial = old.children.slice(), retired = [];
   for (const mesh of initial) mesh.geometry.addEventListener("dispose", () => retired.push(mesh));
@@ -127,20 +127,20 @@ test("cancelling a refill keeps old GPU buffers usable until their replacements 
   const eye = initial[0].userData.canopy.eye;
   const late = moveTo(54);
   assert.ok(late);
-  moveTo(93);
+  moveTo(122);
   const held = eye.x;
-  assert.ok(held < 93);
+  assert.ok(held < 122);
   await late;
-  const finish = moveTo(93);
+  const finish = moveTo(122);
   assert.ok(canopy.settling);
   assert.equal(eye.x, held + 1);
   await finish;
   for (let i = 0; i < 45 && canopy.settling; i++) {
     const previous = eye.x;
-    moveTo(93);
+    moveTo(122);
     assert.ok(eye.x > previous && eye.x <= previous + 1);
   }
-  assert.equal(eye.x, 93);
+  assert.equal(eye.x, 122);
   assert.equal(canopy.settling, false);
   function moveTo(x) { return canopy.move(x, 0, flat, null, () => true, publish); }
   const jump = canopy.move(2000, 0, flat, null, () => true, publish);
@@ -167,17 +167,17 @@ test("late tree windows stay covered through a long ride and a reversal", async 
     const x = eye.x;
     await move(167);
     assert.ok(eye.x > x && eye.x <= x + 1);
-    assert.ok(Math.abs(canopy.center[0] - eye.x) <= 55);
+    assert.ok(Math.abs(canopy.center[0] - eye.x) <= 84);
   }
   assert.equal(eye.x, 167);
   await move(167);
   const next = move(197);
   assert.ok(next);
-  for (let x = 196; x >= 123; x--) move(x);
-  assert.equal(eye.x, 123);
+  for (let x = 196; x >= 94; x--) move(x);
+  assert.equal(eye.x, 94);
   await next;
-  assert.ok(Math.abs(canopy.center[0] - 123) < 21);
-  assert.equal(eye.x, 123);
+  assert.ok(Math.abs(canopy.center[0] - 94) < 21);
+  assert.equal(eye.x, 94);
   dispose(group);
 });
 
@@ -207,7 +207,7 @@ test("opening draws near trees first and fills in the distance without a step", 
   dispose(group);
 });
 
-test("five quick manual steps wait for the camera's own tree window", async () => {
+test("three quick steps stay covered and a longer sequence waits for its own tree window", async () => {
   const group = new T.Group(), canopy = streetCanopy([], describe, true);
   const move = x => canopy.move(x, 0, flat, null, () => true, () => group);
   finishNow(canopy.initial(group, 0, 0, flat, null));
@@ -216,7 +216,7 @@ test("five quick manual steps wait for the camera's own tree window", async () =
   const first = move(28);
   for (const x of [56, 84, 112, 140]) {
     canopy.stepTo(x, 0);
-    assert.equal(canopy.jumping, true);
+    assert.equal(canopy.jumping, x > 84);
     assert.equal(move(x), undefined);
   }
   await first;
@@ -327,4 +327,173 @@ test("summer shading keeps the tree worker, canopy overlap and shared materials 
   }
   dispose(preview);
   dispose(original);
+});
+
+test("cached shadows do not require drawing invisible middle crowns every frame", t => {
+  mockCanvas(t);
+  const group = new T.Group();
+  const canopy = streetCanopy([[0, 0, 8], [2490, 0, 8]], describe, true);
+  finishNow(canopy.initial(group, 0, 0, flat, null));
+  const casters = group.children.filter(m => m.castShadow);
+  assert.equal(casters.length, 4);
+  canopy.cull(false);
+  assert.equal(casters.filter(m => m.visible).length, 2);
+  canopy.cull(true);
+  assert.ok(casters.every(m => m.visible));
+  canopy.cull(false);
+  assert.equal(casters.filter(m => m.visible).length, 2);
+});
+
+test("the opening window still limits the eye until the complete crown layer arrives", async t => {
+  mockCanvas(t);
+  for (const phone of [true, false]) {
+    const group = new T.Group();
+    const canopy = streetCanopy([[0, 0, 8], [1300, 0, 9]], describe, phone);
+    const move = x => canopy.move(x, 0, flat, null, () => true, () => group);
+    finishNow(canopy.initial(group, 0, 0, flat, null, true));
+    const eye = group.children[0].userData.canopy.eye;
+    const pending = move(0);
+    move(79);
+    assert.ok(eye.x + (phone ? 58 : 78) < 120);
+    await pending;
+    await move(79);
+    for (let i = 0; i < 50 && canopy.settling; i++) await move(79);
+    assert.equal(eye.x, 79);
+    assert.equal(canopy.settling, false);
+    dispose(group);
+  }
+});
+
+test("an empty corner does not pull in a full distant patch", () => {
+  const points = [[2000, 0], [0, 2000]];
+  const ranges = [[1, 25], [25, 40], [40, 80]];
+  const first = canopyWindow(points, 0, 0, ranges);
+  assert.ok(![...first.values()].some(v => v.level === 2));
+  const next = canopyWindow(points, 36, 0, ranges, first);
+  assert.deepEqual([...next.values()].filter(v => v.level === 2).flatMap(v => v.rows), [...points].reverse());
+  const last = canopyWindow(points, 0, 0, ranges, next);
+  assert.ok(![...last.values()].some(v => v.level === 2));
+});
+
+const snapshot = group => group.children.map(mesh => [
+  mesh.userData.canopy.level, ...mesh.geometry.attributes.position.array,
+]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+
+test("a warm opening publishes every visible crown together, including a reply after assembly", async t => {
+  mockCanvas(t);
+  const { runSlices } = await import("./slices.mjs");
+  const { streetCanopy } = await import("./walk-canopy.mjs?opening");
+  const original = globalThis.Worker;
+  const replies = [];
+  globalThis.Worker = class {
+    postMessage({ id, input }) {
+      replies.push(() => {
+        const patches = input.patches.map(rows => generateTrees(T, rows, 0, true, true));
+        this.onmessage({ data: { id, output: { patches } } });
+      });
+    }
+    terminate() {}
+  };
+  t.after(() => {
+    if (original === undefined) delete globalThis.Worker;
+    else globalThis.Worker = original;
+  });
+  const points = [[10, 10, 8], [1700, 20, 9], [4000, 20, 9]];
+  const canonical = new T.Group();
+  finishNow(streetCanopy(points, describe, true).initial(canonical, 0, 0, flat, null));
+  for (const late of [false, true]) {
+    const canopy = streetCanopy(points, describe, true);
+    const group = new T.Group();
+    assert.ok(canopy.prime(0, 0, flat));
+    assert.equal(replies.length, 1);
+    if (!late) replies.shift()();
+    const first = runSlices(canopy.initial(group, 0, 0, flat, null, true), () => true);
+    if (late) {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      assert.equal(group.children.length, 0);
+      replies.shift()();
+    }
+    await first;
+    assert.equal(canopy.filling, false);
+    canopy.stepTo(84.000000001, 0);
+    assert.equal(canopy.jumping, false);
+    const publish = () => assert.fail("A complete opening must not request a second window");
+    assert.equal(replies.length, 0);
+    assert.deepEqual(snapshot(group), snapshot(canonical));
+    assert.equal(canopy.move(0, 0, flat, null, () => true, publish), undefined);
+    assert.deepEqual(snapshot(group), snapshot(canonical));
+    dispose(group);
+  }
+  dispose(canonical);
+  // Three taps can arrive before the next worker reply. Once the camera
+  // stops, held detail must catch up a foot at a time without duplicates.
+  for (const phone of [false, true]) {
+    const group = new T.Group();
+    const canopy = streetCanopy(points, describe, phone);
+    const move = x => canopy.move(x, 0, flat, null, () => true, () => group);
+    assert.ok(canopy.prime(0, 0, flat));
+    assert.equal(replies.length, 1);
+    replies.shift()();
+    await runSlices(canopy.initial(group, 0, 0, flat, null, true), () => true);
+    const eye = group.children[0].userData.canopy.eye;
+    const requests = [0, 28, 56, 79].map(move);
+    await Promise.all(requests);
+    let steps = 0;
+    do {
+      const x = eye.x;
+      await move(79);
+      assert.ok(eye.x >= x && eye.x <= x + 1.00001, [phone, x, eye.x]);
+      assert.ok(++steps < 110);
+    } while (canopy.filling || canopy.settling || eye.x !== 79);
+    assert.equal(replies.length, 0);
+    assert.equal(move(79), undefined);
+    const final = new T.Group();
+    finishNow(streetCanopy(points, describe, phone).initial(final, 79, 0, flat, null));
+    assert.deepEqual(snapshot(group), snapshot(final));
+    dispose(final);
+    dispose(group);
+  }
+});
+
+test("a superseded opening never attaches crowns and a failed worker fills the street inline", async t => {
+  mockCanvas(t);
+  const { runSlices } = await import("./slices.mjs");
+  const { streetCanopy, warmCanopy } = await import("./walk-canopy.mjs?failure");
+  const original = globalThis.Worker;
+  let worker;
+  globalThis.Worker = class {
+    constructor() { worker = this; }
+    postMessage({ id, input }) { this.request = { id, input }; }
+    terminate() { this.stopped = true; }
+  };
+  t.after(() => {
+    if (original === undefined) delete globalThis.Worker;
+    else globalThis.Worker = original;
+  });
+  assert.equal(warmCanopy(), true);
+  const points = [[0, 0, 8], [1600, 30, 9], [4900, -20, 8]];
+  const first = streetCanopy(points, describe, true);
+  const abandoned = new T.Group();
+  assert.ok(first.prime(0, 0, flat));
+  let current = true;
+  const start = runSlices(first.initial(abandoned, 0, 0, flat, null, true), () => current);
+  current = false;
+  const next = streetCanopy(points, describe, true);
+  assert.ok(next.prime(160, 0, flat));
+  worker.onerror();
+  await start;
+  assert.ok(worker.stopped);
+  assert.equal(abandoned.children.length, 0);
+  assert.equal(first.center, undefined);
+  const group = new T.Group(), full = new T.Group();
+  await runSlices(next.initial(group, 160, 0, flat, null, true), () => true);
+  assert.ok(group.children.length > 0);
+  for (let i = 0; i < 3 && next.filling; i++)
+    await next.move(160, 0, flat, null, () => true, () => group);
+  assert.equal(next.filling, false);
+  finishNow(streetCanopy(points, describe, true).initial(full, 160, 0, flat, null));
+  assert.deepEqual(snapshot(group), snapshot(full));
+  assert.equal(streetCanopy(points, describe, true).prime(0, 0, flat), false);
+  dispose(group);
+  dispose(full);
 });

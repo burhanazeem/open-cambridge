@@ -72,15 +72,16 @@ export function distantTrees() {
     map:sprays(),vertexColors:true,side:T.DoubleSide,alphaTest:.385,
   });
   leaf.userData.sharedMap = true;
-  return {crown,leaf};
-}
-
-export function applyCrownViews(shader, fallback) {
-  // Share the viewer's texture cache and its image-load redraw notification.
-  // These are linear leaf intensities. Walk supplies the species hue.
-  const atlas = typeof document === "undefined" ? fallback : photoTexture("../summer-crowns.png");
+  // Load the leaf views while the city builds. Waiting for shader
+  // compilation can leave the temporary crowns on the first frame.
+  // The atlas stores linear intensities. Walk supplies the species hue.
+  const atlas = typeof document === "undefined" ? leaf.map : photoTexture("../summer-crowns.png");
   atlas.colorSpace = T.NoColorSpace;
   atlas.anisotropy = 1;
+  return {crown,leaf,atlas};
+}
+
+export function applyCrownViews(shader, atlas) {
   shader.uniforms.crownAtlas = { value: atlas };
   const vary = "varying vec4 vCrownView;\n";
   shader.vertexShader = vary + `attribute float crownRoot, crownType;

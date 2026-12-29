@@ -142,14 +142,14 @@ export function* farCitySteps({
   const table = new Uint8Array(WIDE * Math.ceil((last + 1) / WIDE)), drawn = new T.DataTexture(table, WIDE, table.length / WIDE, T.RedFormat);
   drawn.needsUpdate = true;
   const material = finish(drawn), grow = { eye: { value: new T.Vector2() }, reach: { value: new T.Vector2(...(compact ? [540, 720] : [720, 1000])) } };
-  const { crown, leaf } = summer ? distantTrees(compact) : {
+  const { crown, leaf, atlas } = summer ? distantTrees() : {
     crown: new T.IcosahedronGeometry(1, compact ? 0 : 1),
     leaf: new T.MeshLambertMaterial({ color: 0xffffff, flatShading: true }),
   };
   leaf.customProgramCacheKey = () => summer ? "oc-summer-far-trees" : "oc-far-trees";
   leaf.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, grow);
-    if (summer) return applyCrownViews(shader,leaf.map);
+    if (summer) return applyCrownViews(shader, atlas);
     // Grow in where the street's own trees fade out.
     shader.vertexShader = "uniform vec2 eye, reach;\n" + shader.vertexShader.replace("#include <begin_vertex>", `
       #include <begin_vertex>

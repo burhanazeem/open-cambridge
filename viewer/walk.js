@@ -20,7 +20,7 @@ import { setRiverConditions } from "./memorial-water.mjs";
 import { describe as describeRiver, gauge, live as liveRiver, lookConditions } from "../river/conditions.mjs";
 import { campusFade, parkFade, parkRange, parkWeight } from "./walk-groves.mjs";
 import { distantHeight, skylineHeight, skylineStyle } from "./walk-heights.mjs";
-import { streetCanopy } from "./walk-canopy.mjs";
+import { streetCanopy, warmCanopy } from "./walk-canopy.mjs";
 import { visibleTrim } from "./window-mask.mjs";
 import { groundJobs } from "./walk-ground.mjs";
 import { uploadSteps } from "./walk-upload.mjs";
@@ -1307,6 +1307,12 @@ function loadDaily() {
   });
   return dailyLoading;
 }
+function streetActivity(roof) {
+  const moving = !roof && !state.plain && !utilities.mode && !network.mode &&
+    !(trains?.visible && trains.xray) && $("activity").checked;
+  if (moving && !dailyRequested) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
+  return moving;
+}
 function dailyClock() {
   if (ride?.trip) return ride.trip.minute * 60;
   if (state.light === "time" && timeMachine?.active) return localSeconds(timeMachine.instant);
@@ -1656,9 +1662,9 @@ const droneRange = () => innerWidth < 700 ? 4500 : 9000;
 // the city matters there too. Buildings close by hide most of it, and a shorter reach is enough.
 const streetRange = () => farReach(innerWidth < 700);
 const farStreets = () => !state.roof && !state.plain && !localView && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
-function farCity(s) {
+function farCity(s, prepare = false) {
   const flying = !!ride?.drone || !!kaiju, show = flying || farStreets();
-  if (show && !beyond && (flying || !sceneBusy)) {
+  if (show && !beyond && (flying || prepare || !sceneBusy)) {
     beyond = new T.Group();
     beyond.name = "The rest of the city";
     runSlices(farCitySteps({
@@ -1669,9 +1675,9 @@ function farCity(s) {
       onChange: () => { if (beyond.parent) dirty = true; },
       heightOf: b => distantHeight(b, state, bankPeaks, terrain.enabled),
       colorOf: (b, h) => studyFor(b)?.[2] ?? skylinePaint(b, h, state.textures),
-    }), () => true).catch(console.error);
+    }), () => true, prepare ? resumeSoon : undefined).catch(console.error);
   }
-  if (!beyond) return show;
+  if (!beyond || prepare) return show;
   if (show !== !!beyond.parent) show ? city.add(beyond) : beyond.removeFromParent();
   const far = beyond.userData.city;
   if (!far) return show;
@@ -2299,9 +2305,26 @@ async function buildBlock(seq, x, y, force) {
   // either bank and from the drone, without widening the city grid.
   const sightlines = graphics === "full" && !state.plain && state.districts
     ? riverSightlines(byRow, x, y, innerWidth < 700, stride) : null;
-  const [missing, waterfront] = await Promise.all([
+  // The initial street trees depend on the grade, not the survey tiles.
+  let opening, early;
+  if (force && !canopy && !state.plain && !state.roof && !riding()) {
+    if (bank) riverStreets ??= localStreets(streets);
+    const local = bank ? riverStreets : streets;
+    opening = streetCanopy(local.trees, describeTree, innerWidth < 700, summerPreview);
+    early = opening.prime(x, y, terrain);
+  }
+  const surveys = Promise.all([
     ensureTiles(x, y, state.plain, sightlines?.size ? riverTile : null), studies ? walkWaterfront(modelFor) : null,
   ]);
+  // Start the same nearest-first queue while the first street loads.
+  // Its meshes stay off scene until the block supplies its hidden rows.
+  if (opening) {
+    if (!beyond) farCity({ x, y }, true);
+    // Start street life with the block so people can join its first frame.
+    // Share the panel's request. A slow weekday file never holds up a block.
+    if (!localView) streetActivity(false);
+  }
+  const [missing, waterfront] = await surveys;
   if (seq !== stamp) return;
   // A cached full study can cover a missing tile. Keep valid compact
   // entries if neither the survey nor the backup is available.
@@ -2317,11 +2340,14 @@ async function buildBlock(seq, x, y, force) {
   if (seq !== stamp) return;
   if (sightlines) for (const row of sightlines)
     if (!hasModel(row) || !districtStudy(byRow.get(row), terrain.enabled)) sightlines.delete(row);
-  const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group(), sightlines };
+  const stage = { g: new T.Group(), h: new T.Group(), t: new T.Group(), sightlines, opening };
   const steps = assembleBlockSteps(seq, x, y, force, bank, records === carleton, missing, records, stage, standing);
   try {
     const began = performance.now();
-    if (force) finishNow(steps);
+    // Opening may collect an already running tree request. All other
+    // forced jumps stay synchronous and travel keeps its usual slices.
+    if (early) await runSlices(steps, () => seq === stamp, resumeSoon, 16);
+    else if (force) finishNow(steps);
     else await runSlices(steps, () => seq === stamp, riding() ? resumeSoon : undefined, riding() ? 8 : undefined);
     if (!force && seq === stamp) buildSeconds = Math.min(20, (performance.now() - began) / 1000);
   } finally {
@@ -2413,7 +2439,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   // Trees follow the visitor. A block aimed ahead of a rider must not move them.
   const crowns = riding() ? blockCenter(at()) : [x, y];
   const reuseCanopy = !force && canopy?.points === local.trees && !outsideOverlap(crowns, canopy.center);
-  const nextCanopy = state.plain ? null : reuseCanopy ? canopy : streetCanopy(local.trees, describeTree, innerWidth < 700, summerPreview);
+  const nextCanopy = state.plain ? null : reuseCanopy ? canopy : stage.opening ?? streetCanopy(local.trees, describeTree, innerWidth < 700, summerPreview);
   if (frontages?.has(3751)) boathouseGrove({ tree: (...point) => points.push(point) }, x, y, stride);
   courtPlantings(frontages, {
     tree: (...point) => points.push(point),
@@ -2677,7 +2703,6 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     // Keep Harvard Plaza independent of the supplemental campus trees.
     // The measured inventory has its own overlapping cells.
     for (let i = 0; i < campusEnd; i++) campusFade(t.children[i], innerWidth < 700);
-    if (nextCanopy !== canopy) yield* nextCanopy.initial(t, ...crowns, terrain, force ? null : renderer, !canopy);
     yield;
     if (along) {
       g.userData.leaves = autumnVerge(g.userData.localCurbs, x, y, pocket.matches);
@@ -2717,6 +2742,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   if (summerPreview && detail && illustratedStreet) summerGround(pavement, pocket.matches, () => { dirty = true; });
   yield;
   if (!state.plain) {
+    if (nextCanopy !== canopy)
+      yield* nextCanopy.initial(t, ...crowns, terrain, force ? null : renderer, !canopy);
     streetShadows(g);
     streetShadows(h);
     streetShadows(t);
@@ -4021,9 +4048,7 @@ function draw() {
   } else if (fauna) fauna.group.visible = false;
   const { x: eastFt, z: southFt } = cam.position, y0 = terrain.elevationAt(eastFt, -southFt);
   if (drops) drops.material.uniforms.street.value.set(y0, ...terrain.slopeAt(eastFt, -southFt));
-  const moving = !roof && !state.plain && !utilities.mode && !network.mode &&
-    !(trains?.visible && trains.xray) && $("activity").checked;
-  if (moving && !dailyRequested) loadDaily().catch(err => console.warn("Daily walks unavailable", err));
+  const moving = streetActivity(roof);
   streetMotion = !!(longView || daily) && moving;
   const dog = onFoot() && !kaiju && !fall && !state.plain && !costumed && walker.look.dog !== "none" && walker.look.dog;
   if (dog || streetMotion) {
@@ -4057,6 +4082,10 @@ function draw() {
   // The pavement mirror and the main view must share the current wire layer.
   network.syncOverhead(s, !localView && !roof && (!state.plain || network.mode) &&
     !utilities.mode && !riverDesign, avenue?.life?.userData, terrain, previousMaterials);
+  if (canopy && !roof) {
+    const { enabled, autoUpdate, needsUpdate } = renderer.shadowMap;
+    canopy.cull(enabled && (autoUpdate || needsUpdate));
+  }
   const glow = wet || (embedNight || liveLook)?.nightFactor > 0 || timedLook?.nightFactor > 0;
   // The transparent X-ray copies have no mirror sampler.
   const reflective = wet && !utilities.mode && !network.mode && !(trains?.visible && trains.xray);
@@ -7125,6 +7154,7 @@ async function start() {
     console.warn("Street detail unavailable", e);
     return null;
   });
+  if (!location.hash.split("~").includes("geometry")) warmCanopy();
   let cityData, yards;
   [cityData, sidewalkData, inventory, paintData, shapeData, yards] = await Promise.all([
     readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
