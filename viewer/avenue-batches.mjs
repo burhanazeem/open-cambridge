@@ -185,6 +185,7 @@ function signSheet(page, reuse) {
 
 export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimCell, trimEnd = 0) {
   const cells = trimCells(trimCell),
+    stone = [],
     rounds = [],
     panes = new Panels(),
     // A single 2048 × 1536 sign sheet can block a WebKit frame while it
@@ -212,7 +213,9 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
         w, h, d, q, color, row, frame.trimGrade, detail]);
     };
     function box(x, y, z, w, h, d, color, tilt = 0, turn = 0) {
-      place(cubes, x, y, z, w, h, d, color, tilt, turn);
+      if (typeof color === "object" && color?.stone !== undefined)
+        place(stone, x, y, z, w, h, d, color.stone, tilt, turn);
+      else place(cubes, x, y, z, w, h, d, color, tilt, turn);
     }
     function detailBox(x, y, z, w, h, d, color, tilt = 0, turn = 0) {
       place(cubes, x, y, z, w, h, d, color, tilt, turn, true);
@@ -267,9 +270,9 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     }
     return { box, column, glass, sign, clearGlass, detailBox: trimEnd ? detailBox : box };
   }
-  let mat;
-  function mount(list, shape, name) {
-    mat ??= shaded(new T.MeshLambertMaterial(), field, mobile, label === "District" ? "trim" : "facade");
+  const materials = {};
+  function mount(list, shape, name, finish = label === "District" ? "trim" : "facade") {
+    const mat = materials[finish] ??= shaded(new T.MeshLambertMaterial(), field, mobile, finish);
     const mesh = new T.InstancedMesh(shape, mat, list.length);
     const rows = (mesh.userData.instances = new Uint32Array(list.length));
     let fading;
@@ -302,6 +305,12 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     for (const cubes of cells.lists()) {
       if (!cubes.length) continue;
       mount(cubes, shape("box", () => new T.BoxGeometry()), label + " masonry and trim");
+      yield;
+    }
+    // City Hall's arches, courses and window surrounds share one batch.
+    // Brick and painted trim in the same cells keep their usual finish.
+    if (stone.length) {
+      mount(stone, shape("box", () => new T.BoxGeometry()), label + " cut stone", "granite");
       yield;
     }
     if (rounds.length) mount(rounds, new T.CylinderGeometry(0.5, 0.5, 1, 16), label === "Avenue" ? "Savings Bank columns" : label + " columns");

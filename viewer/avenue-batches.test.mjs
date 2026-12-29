@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { Group, Euler, Matrix4, Quaternion, ShaderLib, Vector3 } from "three";
+import { Color, Group, Euler, Matrix4, Quaternion, ShaderLib, Vector3 } from "three";
 import { dispose } from "./dispose.js";
 import { facadeBatches } from "./avenue-batches.mjs";
 
@@ -213,5 +213,36 @@ test("only modeled atriums add a clear glass draw, with no room canvas", () => {
     assert.equal(material.transparent, true);
     material.dispose();
     mesh.geometry.dispose();
+  }
+});
+
+test("brownstone keeps the box color and transform without applying the brick pattern", () => {
+  const field = { center: { x: 30, y: 5 }, span: 1600 };
+  for (const mobile of [true, false]) {
+    const group = new Group();
+    const pens = facadeBatches(group, null, field, mobile, "Avenue", 205);
+    const f = { X: 12, Y: 14, u: .8, v: -.6, row: 5030, base: 1.5 };
+    const pen = pens.writer(f);
+    const tint = 0x795442;
+    pen.box(3, 1, .2, 5, 6, .25, { stone: tint }, .53, -.26);
+    pens.writer({ ...f, row: 42 }).box(3, 1, .2, 5, 6, .25, tint, .53, -.26);
+    pens.finish();
+    assert.equal(group.children.length, 2);
+    const byRow = row => group.children.find(mesh => mesh.userData.instances[0] === row);
+    const stone = byRow(5030), brick = byRow(42);
+    assert.equal(stone.count, 1);
+    assert.deepEqual(stone.instanceMatrix.array, brick.instanceMatrix.array);
+    const paint = new Color();
+    stone.getColorAt(0, paint);
+    assert.equal(paint.getHex(), tint);
+    const fragment = mesh => {
+      const shader = { ...ShaderLib.lambert, uniforms: {} };
+      mesh.material.onBeforeCompile(shader);
+      return shader.fragmentShader;
+    };
+    assert.match(fragment(brick), /float brick/);
+    assert.match(fragment(stone), /float mortar/);
+    assert.doesNotMatch(fragment(stone), /float brick/);
+    dispose(group);
   }
 });
