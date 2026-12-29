@@ -98,6 +98,10 @@ test("City Hall has distinct street, side, chamber and court elevations without 
   const side = elevation(5030, 94.67, 50.76, { front: false, u: .62 });
   const back = elevation(5030, 61.5, 50.76, { front: false });
   const court = elevation(5030, 32.26, 50.76, { front: false });
+  for (const face of [front, side, back, court]) {
+    assert.ok(face.box.some(box => box[6]?.stone === 0x795442));
+    assert.ok(face.box.every(box => box[6] !== 0x795442));
+  }
   const arches = face => face.glass.filter(([, y, , , h]) => y === 21 && h === 11.5);
   assert.equal(arches(front).length, 5);
   assert.equal(arches(side).length, 3);
@@ -109,6 +113,8 @@ test("City Hall has distinct street, side, chamber and court elevations without 
     assert.ok(face.glass.every(([, y]) => y >= 6));
   }
   const tower = elevation(5030, 27.71, 127.26);
+  const courses = tower.box.filter(([, y,,,,, tint]) => y === 124 && tint?.stone === 0x795442);
+  assert.equal(courses.length, 4, "brownstone reaches every face of the clock tower");
   const dials = tower.box.filter(([, y]) => y === 90.96);
   assert.equal(new Set(dials.map(([, , z]) => Math.round(z))).size, 3);
   assert.equal(dials.length, 4 * 32);

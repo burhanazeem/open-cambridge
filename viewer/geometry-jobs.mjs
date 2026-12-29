@@ -20,8 +20,10 @@ export function geometryJobs(createWorker, validate, timeout = 1500) {
       stop();
     }
   }
-  return (id, input, transfer = []) => {
-    if (disabled) return null;
+  // A viewer can start the worker while it is still fetching inputs.
+  // Warming neither sends a job nor changes the queue or the timeout.
+  function warm() {
+    if (disabled) return false;
     if (!worker) {
       try {
         worker = createWorker();
@@ -44,14 +46,20 @@ export function geometryJobs(createWorker, validate, timeout = 1500) {
         };
       } catch {
         stop();
-        return null;
+        return false;
       }
     }
+    return true;
+  }
+  function submit(id, input, transfer = []) {
+    if (!warm()) return null;
     return new Promise((resolve) => {
       const job = { id, input, transfer, resolve };
       if (!current) return send(job);
       next?.resolve(null);
       next = job;
     });
-  };
+  }
+  submit.warm = warm;
+  return submit;
 }

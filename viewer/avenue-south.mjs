@@ -309,7 +309,8 @@ export function rogers(f, p) {
 // frame their planes are 0.9 ft behind the face, 65.1 and 65.4 ft wide.
 // The clock has its own narrow plane. Use the real wing planes for
 // the arches, rather than drawing a second facade behind the tower.
-const brown = 0x795442;
+// Longmeadow brownstone. The tint alone also matches the brick palette.
+const brown = Object.freeze({ stone: 0x795442 });
 function hallWing(f, p) {
   const { w, h, front } = f;
   const { box } = p, c = w / 2;
