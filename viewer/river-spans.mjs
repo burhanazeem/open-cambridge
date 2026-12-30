@@ -150,8 +150,8 @@ export function crossing({ name, course, start, axis, level, right, left, open, 
     const land = terrain.land ?? terrain;
     const ground = (s, o) => land.elevationAt(...place(s, o));
     draw({ group, solid, skin, paint, ground, g: terrain.enabled ? deckLevel : () => 0 });
-    solid.finish(name);
-    skin.finish(name + " masonry");
+    solid.finish(name, {box: "stone", rod: "iron"});
+    skin.finish(name + " masonry", false, "stone");
     paint.finish(name + " markings", true);
     for (const mesh of group.children)
       if (mesh.name === name + " masonry" || mesh.name === name + " box") bond(mesh.material);

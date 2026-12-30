@@ -281,13 +281,14 @@ export function summerWater(renderer, city, camera, active, ground, dome, tier=1
     return;
   }
   renderer.getDrawingBufferSize(size);
-  const ratio = Math.min(full ? .66 : .5, (full ? 1280 : 812) / Math.max(size.x,size.y));
+  const ratio = Math.min(full ? .8 : .5, (full ? 1536 : 812) / Math.max(size.x,size.y));
   const w=Math.max(1,Math.round(ratio*size.x)), h=Math.max(1,Math.round(ratio*size.y));
   // A stationary camera still sees moving crews. Refresh immediately on
   // a jump, substantial turn, lens change or resize, including paused views.
   if (same && w===target.width && h===target.height && pass.zoom===camera.projectionMatrix.elements[5]
       && now-pass.previous < (full ? 33 : 76) && point.distanceToSquared(pass.lastEye)<mirrorTravel(point.y-height,pass.zoom)**2
       && Math.abs(camera.quaternion.dot(pass.lastTurn))>.99995) {
+    uniforms.reflection.value = view.strength;
     if (stats) stats.reused++;
     return;
   }
@@ -319,7 +320,7 @@ export function summerWater(renderer, city, camera, active, ground, dome, tier=1
     }
     uniforms.mirrorVP.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
     uniforms.mirrored.value = target.texture;
-    uniforms.reflection.value = 1;
+    uniforms.reflection.value = view.strength;
     pass.lastEye.copy(point);
     pass.lastTurn.copy(camera.quaternion);
     pass.previous = now;

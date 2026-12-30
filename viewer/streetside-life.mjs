@@ -4,6 +4,7 @@ import * as T from "three";
 import tracks from "../walk/streetside-life.json" with { type: "json" };
 import { streetFigure, sequence } from "./streetside-figure.mjs";
 import { poseWalker } from "./walker-gait.mjs";
+import { finishedMaterial } from "./street-pbr.mjs";
 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const smooth = (x) => x * x * (3 - 2 * x);
@@ -109,10 +110,16 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
   geometry.setIndex(attribute(ix, 1));
   const coverage = attribute(new Float32Array(max), 1);
   geometry.setAttribute("coverage", coverage);
-  const cloth = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
+  const cloth = finishedMaterial(name === "Your character" ? "leather" : null, "avatar",
+    { vertexColors: true, side: T.DoubleSide });
+  const garment = cloth.isMeshStandardMaterial && attribute(new Float32Array(max*3), 3);
+  if (garment) geometry.setAttribute("garment", garment);
+  let dressed;
+  const finishCloth = cloth.onBeforeCompile;
   // Dissolve close camera intersections and the ends of long cycle runs
   // without depth sorting translucent limbs against one another.
-  cloth.onBeforeCompile = (shader) => {
+  cloth.onBeforeCompile = (shader, renderer) => {
+    finishCloth.call(cloth, shader, renderer);
     shader.vertexShader =
       "attribute float coverage; varying float amount;\n" +
       shader.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n amount=coverage;");
@@ -223,6 +230,20 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
       point.grip[1] = point.ground + h + (point.air ?? 0) + .008 + b * r;
       point.grip[2] = -y + (u * d - v * a) * r;
     }
+    if (point.eyes) {
+      const eye = model.eyes, up = eye.y*r + (point.air ?? 0) + .008;
+      const a = Math.cos(point.lean || 0), b = Math.sin(point.lean || 0);
+      const across = eye.x*r*a + up*b;
+      point.eyes.set(x + u*across + v*eye.z*r, point.ground + h + up*a - eye.x*r*b, -y + u*eye.z*r - v*across);
+    }
+    // Only the visitor has a dedicated single-figure batch. Keep its
+    // rest-space garment data on the GPU through stride and pedal changes.
+    if (garment && dressed !== g) {
+      if (g.attributes.garment) garment.array.set(g.attributes.garment.array);
+      else garment.array.fill(0);
+      upload(garment, g.attributes.position.count*3);
+      dressed = g;
+    }
     let j = vertices * 3;
     c.set(g.attributes.color.array, j);
     coverage.array.fill(point.fade, vertices, vertices + g.attributes.position.count);
@@ -273,7 +294,7 @@ export function figureBatch(group, mobile, name = "Cambridge sidewalk and trail 
   };
   function finish() {
     if (vertices) {
-      for (const attr of Object.values(geometry.attributes)) upload(attr, vertices * attr.itemSize);
+      for (const attr of Object.values(geometry.attributes)) if (attr !== garment) upload(attr, vertices * attr.itemSize);
       upload(geometry.index, indices);
       feet.needsUpdate = true;
       footprints.instanceMatrix.needsUpdate = true;

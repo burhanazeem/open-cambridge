@@ -702,6 +702,6 @@ function draw(kit) {
   }
   for (let i = 0, s = -30; s < end; s += 92, i++) for (const o of [-12.9, 12.9]) pole(metal, s + (o > 0 ? 24 : 0), o, g(s) + 1.7);
   clearance(group, riverside(kit, metal));
-  metal.finish("Longfellow Bridge steel");
+  metal.finish("Longfellow Bridge steel", {box: "iron", rod: "iron"});
 }
 export const longfellowBridge = (scene, terrain) => longfellow.build(scene, terrain, draw);

@@ -4,6 +4,7 @@
 // Road heights follow USGS lidar. Steel sections and the lower crossing
 // remain photographic estimates. See walk/BU-BRIDGE.md.
 import * as T from "three";
+import { finishedMaterial, bridgeMaterial } from "./street-pbr.mjs";
 import { roadHeight } from "./bridge-profiles.mjs";
 import { graffiti } from "./bu-graffiti.mjs";
 import { bronze, towerFronts } from "./bu-tablet.mjs";
@@ -122,7 +123,9 @@ const steel = 0xa4a996,
 // Keep the crossing legible from either bank, like the trees beyond it.
 export function clearer(material) {
   material.customProgramCacheKey = () => "bu-bridge-haze";
-  material.onBeforeCompile = (shader) => {
+  const finish = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    finish.call(material, shader, renderer);
     shader.fragmentShader = shader.fragmentShader.replace("#include <fog_fragment>", `
       #ifdef USE_FOG
         float veil = 1.-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth*.16);
@@ -158,7 +161,7 @@ export function kit(parent) {
     beam([s - along / 2, (low + high) / 2, o], [s + along / 2, (low + high) / 2, o], across, high - low, color);
   const rod = (a, b, d, color) => beam(a, b, d, d, color, "rod");
   const ball = (s, h, o, d, color) => beam([s - d / 2, h, o], [s + d / 2, h, o], d, d, color, "ball");
-  const finish = (name) => {
+  const finish = (name, surfaces = {}) => {
     const shapes = {
       box: () => new T.BoxGeometry(),
       rod: () => new T.CylinderGeometry(0.5, 0.5, 1, 8).rotateZ(Math.PI / 2),
@@ -167,7 +170,9 @@ export function kit(parent) {
     const c = new T.Color();
     for (const [kind, items] of Object.entries(lists)) {
       if (!items.length) continue;
-      const mesh = new T.InstancedMesh(shapes[kind](), clearer(new T.MeshLambertMaterial()), items.length);
+      const geometry = shapes[kind]();
+      const material = bridgeMaterial(geometry, items, kind, surfaces[kind]);
+      const mesh = new T.InstancedMesh(geometry, clearer(material), items.length);
       items.forEach(([m, color], i) => {
         mesh.setMatrixAt(i, m);
         mesh.setColorAt(i, c.setHex(color));
@@ -199,7 +204,7 @@ export function sheets(parent) {
       quad([s, h(s), o], [e, h(e), o], [e, k(e), q], [s, k(s), q], color);
     }
   };
-  const finish = (name, decal = false) => {
+  const finish = (name, decal = false, surface) => {
     if (!pos.length) return;
     const geometry = new T.BufferGeometry();
     geometry.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
@@ -212,7 +217,7 @@ export function sheets(parent) {
     }
     const mesh = new T.Mesh(
       geometry,
-      clearer(new T.MeshLambertMaterial({
+      clearer(finishedMaterial(surface, "sheet", {
         vertexColors: true, side: T.DoubleSide,
         polygonOffset: decal, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
       })),
@@ -505,7 +510,7 @@ function rivets(parent, g) {
       }
     }
   const shape = new T.SphereGeometry(0.5, 5, 2, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2);
-  const mesh = new T.InstancedMesh(shape, clearer(new T.MeshLambertMaterial({ color: 0x7c8272 })), spots.length);
+  const mesh = new T.InstancedMesh(shape, clearer(finishedMaterial("steel", "rivet", { color: 0x7c8272 })), spots.length);
   const m = new T.Matrix4(),
     turn = new T.Matrix4().makeRotationY(Math.PI),
     size = new T.Matrix4().makeScale(0.24, 0.24, 0.22);
@@ -808,8 +813,9 @@ export function buBridge(scene, terrain) {
   roadway(draw, skin, paint, level);
   rivets(road, level);
   if (terrain.enabled) stairs(draw, level, (x, y) => terrain.land.elevationAt(x, y));
-  draw.finish("BU Bridge");
-  skin.finish("BU Bridge deck and walls");
+  const painted = new Set([steel, shade, pale, green, stairGreen]);
+  draw.finish("BU Bridge", {box: color => painted.has(color) ? 1 : 0, rod: "iron"});
+  skin.finish("BU Bridge deck and walls", false, "stone");
   paint.finish("BU Bridge lanes", true);
   // A level street view has no room for the lower crossing.
   if (terrain.enabled) railBridge(parent, terrain);

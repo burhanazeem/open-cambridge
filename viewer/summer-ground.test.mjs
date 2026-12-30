@@ -201,7 +201,7 @@ test("the mirror uses the terrain water surface, hides both river meshes and res
   assert.equal(frames,1);
   assert.equal(material.uniforms.time.value,34);
   assert.equal(material.uniforms.mirrored.value,null);
-  budget=1280;
+  budget=1536;
   summerWater(renderer,world,camera,true,ground,dome,2,35);
   assert.equal(frames,2);
   camera.position.x+=1;

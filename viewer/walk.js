@@ -2144,7 +2144,8 @@ function setup() {
   resolution();
   // On dense desktop displays the street view is already supersampled.
   // Avoid an additional multisample resolve above a full HD frame.
-  contact = streetContact(renderer, { highDensityLimit: summerPreview ? 1750000 : 2100000, summer: fieldLight });
+  contact = streetContact(renderer, { highDensityLimit: summerPreview ? 1750000 : 2100000, summer: fieldLight,
+    cinematic: graphics === "full" && !pocket.matches });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -4173,7 +4174,11 @@ function draw() {
   // Keep the same render target while the light tile loads. Switching
   // destinations recompiles the visible scene on the first lit phone frame.
   else contact.draw(city, cam, !roof && state.grade && !state.plain &&
-    !wet && (summerPreview ? summerPass : (!pocket.matches && state.light !== "live" && !timedLook)));
+    !wet && (summerPreview ? summerPass : (!pocket.matches && state.light !== "live" && !timedLook)), {
+      sun,
+      eyes: person?.group.visible && person.inFocus ? person.eyes : null,
+      night: timedLook?.nightFactor ?? liveLook?.nightFactor ?? embedNight?.nightFactor ?? (state.light === "blueHourEmber" ? .7 : 0),
+    });
   poolMotion = moving && (!!pool?.active || !!ground.userData.pondMotion);
   disposeMaterials(previousMaterials);
   retiring.afterDraw();
@@ -4242,7 +4247,7 @@ function followWalker(s) {
     const group = new T.Group();
     group.name = "Your character";
     city.add(group);
-    person = { group, grip: [], draws: figureBatch(group, true, "Your character") };
+    person = { group, grip: [], eyes: new T.Vector3(), draws: figureBatch(group, true, "Your character") };
   }
   const neighbor = ride?.resident;
   const role = riding ? "bike" : neighbor?.role ?? "walk";
@@ -4253,9 +4258,11 @@ function followWalker(s) {
     Object.assign(person, { look, role, figure });
   }
   person.group.visible = view.fade > 0;
+  person.inFocus = view.fade > .5;
   // Figures turn counterclockwise, the reverse of a compass heading.
   person.draws.begin(city.children.find((o) => o.isDirectionalLight));
   person.draws.add({
+    eyes: person.eyes,
     x: s.x, y: s.y, ground: base - sink, h: lift, grip: person.grip, yaw: -(riding ? front : motion.heading), role, fade: view.fade,
     ...(neighbor ? { travel: trip.pose.travel ?? trip.pose.d, effort: trip.arrived ? 0 : trip.pose.effort ?? 1 } : riding ? {
       // The rider leans further than the first-person camera, which stays gentle.

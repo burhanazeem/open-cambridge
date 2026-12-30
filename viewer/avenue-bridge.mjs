@@ -3,6 +3,7 @@
 // This is an illustration, never a replacement network or a height survey.
 // See walk/AVENUE-BRIDGE.md for the sections, dates and image comparisons.
 import * as T from "three";
+import { bridgeMaterial } from "./street-pbr.mjs";
 import { greenery } from "./green.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { createActor, poseActor, disposeActor } from "./vehicles.js";
@@ -145,12 +146,12 @@ function parts(parent, name, geometry, far = false) {
     const len = w.length();
     if (len > 0) add((t + b) * 0.5, (d + e) * 0.5, (h + z) * 0.5, width, width, len, color, w.normalize());
   }
-  function finish() {
+  function finish(surface) {
     if (!items.length) {
       geometry.dispose();
       return;
     }
-    const mat = new T.MeshLambertMaterial();
+    const mat = bridgeMaterial(geometry, items, geometry.type === "CylinderGeometry" ? "post" : "box", surface);
     if (far) distant(mat, name === "Back Bay backdrop");
     if (items.some(item => item[2])) {
       const flags = Uint8Array.from(items, item => item[2]);
@@ -912,8 +913,11 @@ export function* avenueBridgeSteps(group, streets, x, y, mats, mobile, ground) {
   riverRailing(parent, post, rods.rod, [t, d], mobile);
   yield;
   underside(parent, { mid, grade, eye: t, mobile });
-  for (const panel of panels) panel.finish();
-  rods.finish();
+  // Plates, hatches and post straps expose more metal than painted pickets.
+  const hardware = new Set([0xc9cfd3, 0xd3d8db, 0xa7acae, 0x7f8587, 0x7b7f80]);
+  const painted = new Set([iron, steel, 0x2f7f6d, 0x5d6464]);
+  for (const panel of panels) panel.finish(color => hardware.has(color) ? 2 : painted.has(color) ? 1 : 0);
+  rods.finish("iron");
   decals(parent);
   yield;
   yield* smootSteps(parent, { mid, grade, mobile });

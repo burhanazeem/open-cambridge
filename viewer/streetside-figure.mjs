@@ -1,4 +1,5 @@
 import { portrait } from "./portrait.mjs";
+import { graphics } from "./summer-preview.mjs";
 import { beaver, beaverHead, sweater, paw, boot } from "./mit-beaver.mjs";
 // Procedural figures with CC0 portrait geometry (walk/PORTRAITS.md). Local coordinates [right, up, forward] in feet.
 // A part is a contiguous range of an indexed mesh, never a separate draw call.
@@ -40,7 +41,7 @@ export function sequence(seed) {
   };
 }
 
-function tailor(racing, distant = false) {
+function tailor(racing, distant = false, dressed = false) {
   const p = [],
     colors = [],
     idx = [],
@@ -49,10 +50,14 @@ function tailor(racing, distant = false) {
     normals,
     knit = false;
   const uv = [];
+  const garment = dressed && graphics === "full" ? [] : null;
+  let leather = false;
   const geometry = new T.BufferGeometry();
   function vertex(x, y, z, col, shade = 1) {
     const i = p.length / 3;
     p.push(x, y, -z);
+    // Keep texture coordinates attached to the part as joints turn.
+    if (garment) garment.push(2*x + 1.4*z, 2*y - .84*z, leather ? 1 : col === metal ? 2 : 0);
     if (racing) {
       if (knit) uv.push(0.25 + x * 0.21 + z * 0.086, 0.49 + y * 0.24);
       else uv.push(0.486, 0.015);
@@ -170,7 +175,7 @@ function tailor(racing, distant = false) {
       }
   }
   // A bone rotates about its own origin. Pose from rest to avoid accumulated error.
-  function part(draw, grip) {
+  function part(draw, grip, eyes) {
     const from = p.length;
     draw();
     const to = p.length;
@@ -179,6 +184,12 @@ function tailor(racing, distant = false) {
         s = sin(a),
         u = cos(yaw),
         v = sin(yaw);
+      // The midpoint of the pupils uses the same transform as the head
+      // vertices, even when the simplified model omits the eyes.
+      if (eyes) {
+        const f = eyes.height * s - eyes.forward * c;
+        eyes.at.set(x + f*v, y + eyes.height*c + eyes.forward*s, -z + f*u);
+      }
       // Palm center in the same arm frame as the animated fingers.
       if (grip) {
         grip[0] = x - .912 * s * v;
@@ -245,6 +256,7 @@ function tailor(racing, distant = false) {
   function finish() {
     geometry.setAttribute("position", new T.Float32BufferAttribute(p, 3));
     geometry.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+    if (garment) geometry.setAttribute("garment", new T.Float32BufferAttribute(garment, 3));
     if (racing) geometry.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
     geometry.setIndex(idx);
     geometry.computeVertexNormals();
@@ -261,7 +273,7 @@ function tailor(racing, distant = false) {
       colors[colors.length - 1] *= 1 - .37 * lip;
     }, (a, b, c) => idx.push(start + a, start + b, start + c));
   }
-  return { features, part, drape, cloth, form, bead, stitch, finish, hoop, fabric, bib };
+  return { features, part, drape, cloth, form, bead, stitch, finish, hoop, fabric, bib, leather(on) { leather = on; } };
 }
 
 function bicycle(model, frame, detail, racing, fitted = false) {
@@ -320,8 +332,10 @@ function bicycle(model, frame, detail, racing, fitted = false) {
   stitch(metal, seat, [0, 3.078, -0.61], 0.052);
   if (fitted) {
     // A wide pad under the hips and a narrow nose between the thighs.
+    model.leather(true);
     bead(black, 0, 3.075, -0.605, 0.235, 0.088, 0.235, 12);
     stitch(black, [0, 3.078, -0.6], [0, 3.062, -0.09], 0.084, 9, 0.047);
+    model.leather(false);
   } else bead(black, 0, 3.05, -0.56, 0.24, 0.109, 0.414, 8);
   for (const side of both) {
     const aft = [0.136 * side, radius, -1.84];
@@ -498,7 +512,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     crest = collar = zip;
     tucked = !still && (polo || (look.belt && sleeves));
   }
-  const model = tailor(racing, distant && role === "stand"),
+  const model = tailor(racing, distant && role === "stand", !!look && look !== beaver),
     { form, bead, stitch, part } = model;
   const n = racing ? 22 : look ? 18 : detail ? 10 : 6,
     m = racing || look ? 12 : detail ? 7 : 4;
@@ -590,7 +604,9 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       form(pants, [[-0.02, 0.474 * hip, 0.31], [0.13, 0.47 * hip, 0.318], [0.265, 0.466 * hip, 0.32]], n);
       if (look.belt) {
         const leather = 0x4a2d20;
+        model.leather(true);
         form(leather, [[0.125, 0.48 * hip, 0.329], [0.135, 0.485 * hip, 0.333], [0.225, 0.483 * hip, 0.333], [0.235, 0.478 * hip, 0.329]], n);
+        model.leather(false);
         for (const side of both) {
           stitch(metal, [side * 0.06, 0.125, 0.345], [side * 0.06, 0.235, 0.345], 0.011, 5);
           stitch(metal, [-0.06, 0.18 + side * 0.055, 0.345], [0.06, 0.18 + side * 0.055, 0.345], 0.011, 5);
@@ -715,6 +731,11 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
       if (detail) stitch(ride ? cream : metal, [-0.244, 0.724, -0.781], [0.244, 0.724, -0.781], 0.02);
     }
   });
+  const eyes = {
+    height: look === beaver ? .13 : .009,
+    forward: look === beaver ? .606 : .306,
+    at: new T.Vector3(),
+  };
   const head = part(() => {
     if (look === beaver) return beaverHead(model);
     if (detail && !distant) model.features(id, face);
@@ -815,7 +836,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           const x = side * .105;
           bead(0xb9aca0, x, .009, .287, .048, .016, .017, 8);
           bead(0x362920, x, .009, .301, .018, .015, .006, 8);
-          bead(0x161619, x, .009, .306, .009, .01, .003);
+          bead(0x161619, x, eyes.height, eyes.forward, .009, .01, .003);
           bead(0xe6e2d6, x - .005, .015, .309, .004, .004, .002, 4);
           stitch(locks, [x - side * .045, .022, .31], [x + side * .045, .019, .292], .005, 5);
           if (look?.glasses === "glasses") {
@@ -866,7 +887,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
           stitch(black, [s * 0.185, 0.431, -0.203], [s * 0.172, 0.436, 0.207], 0.036);
         }
     }
-  });
+  }, null, eyes);
   // On a bicycle the skirt lies over both thighs and falls behind the saddle.
   const lap = skirt && ride ? model.cloth(pants, 10, 24) : null;
   const skirted = skirt && !ride
@@ -948,6 +969,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
     });
     const foot = part(() => {
       if (look === beaver) return boot(model);
+      model.leather(kicks === 0x7e5946 || kicks === 0x9c6136);
       form(
         kicks,
         [
@@ -958,6 +980,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
         ],
         m,
       );
+      model.leather(false);
       form(
         pale,
         [
@@ -1262,7 +1285,7 @@ export function streetFigure(role, id, detail = true, distant = false, look = nu
   pose(0);
   // A chosen character walks, runs and jumps with walker-gait.mjs.
   const rig = look && { trunk, head, limbs, skirted, armX, contacts };
-  return { geometry, scale, stride: stride * scale, pose, contacts, rig, grip };
+  return { geometry, scale, stride: stride * scale, pose, contacts, rig, grip, eyes: eyes.at };
 }
 
 // The race jersey and number are original illustrations. Its map uses

@@ -91,7 +91,10 @@ function project(tile,e,bounds) {
 const eyeVP = new T.Matrix4();
 export function visibleWater(ground,camera,tier,seconds) {
   const eye=camera.position;
-  let nearest=(tier===2 ? 560 : 385)**2, selected;
+  // Include more of the opposite bank from the air. Fade into the ripple
+  // shader's sky at the edge of the budget to avoid a mid-flight pop.
+  const reach=tier===2 ? 1500 + Math.min(1000,Math.max(0,eye.y)) : 385;
+  let nearest=reach*reach, selected;
   let updated=false;
   for (const mesh of ground.children) {
     if (!mesh.visible || (mesh.name!=="Charles River" && mesh.name!=="Open water below bridges")
@@ -117,6 +120,7 @@ export function visibleWater(ground,camera,tier,seconds) {
     }
   }
   if (!selected) return null;
+  selected.strength=tier===2 ? 1-T.MathUtils.smoothstep(Math.sqrt(nearest),.69*reach,reach) : 1;
   if (selected.mesh.name==="Charles River") {
     // Boston continues the river beyond the local drape. Allow the
     // reflected skyline all the way up to the actual rolled horizon.

@@ -2,10 +2,11 @@
 // actual depth at the current camera, so feet, tires and tree roots still
 // meet the ground between shadow-map refreshes. Distances are survey feet.
 import * as T from "three";
+import { lensShader, lensState } from "./street-lens.mjs";
 
 const fragmentShader = `
 uniform sampler2D frame, depth;
-uniform vec2 pixel, scale, planes;
+uniform vec2 pixel, scale, planes, lensShift;
 uniform float film;
 varying vec2 uv0;
 float linearZ(vec2 uv) {
@@ -13,8 +14,11 @@ float linearZ(vec2 uv) {
   return planes.x / (1. - d*planes.y);
 }
 vec3 pos(vec2 uv) {
-  return vec3((uv-.5)*scale,-1.)*linearZ(uv);
+  return vec3((uv-.5+lensShift)*scale,-1.)*linearZ(uv);
 }
+#ifdef STREET_LENS
+${lensShader}
+#endif
 float occlusion(vec3 P) {
   vec3 dx = dFdx(P), dy = dFdy(P);
   vec3 perp=cross(dx,dy);
@@ -43,7 +47,16 @@ void main() {
   vec3 P=pos(uv0);
   float ao=occlusion(P);
   vec3 col=texture2D(frame,uv0).rgb;
+  #ifdef STREET_LENS
+    float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    col=aperture(col,-P.z,grain);
+    // Soften contact detail beyond the plane of focus, too.
+    if(focusFt>0.) ao*=1.-.55*iris*smoothstep(.12,.86,abs(1.+focusFt/P.z));
+  #endif
   col*=1.-ao*vec3(1.,.951,.88);
+  #ifdef STREET_LENS
+    col=airPerspective(col,P)+mist(P,grain);
+  #endif
   // Keep highlights neutral. Cool only the low-light bounce under the
   // canopy. Walk retains its own film curve and switch.
   float l=dot(col,vec3(.2126,.7152,.0722));
@@ -61,11 +74,14 @@ export function contactSamples(width, height, pixelRatio, highDensityLimit = 250
   return area <= 1680000 ? 4 : 2;
 }
 
-export function streetContact(renderer, { stencil = false, film = false, highDensityLimit, summer } = {}) {
+export function streetContact(renderer, { stencil = false, film = false, highDensityLimit, summer, cinematic = false } = {}) {
   const size = new T.Vector2();
   let target, quad;
   const view = new T.Camera();
+  const lens = cinematic && lensState();
   const uniforms = {
+    ...lens?.uniforms,
+    lensShift: { value: new T.Vector2() },
     ...summer?.uniforms,
     frame: { value: null },
     depth: { value: null },
@@ -105,6 +121,7 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
       geom,
       new T.ShaderMaterial({
         name: "Street contact",
+        defines: cinematic ? { STREET_LENS: 1 } : {},
         depthTest: false,
         depthWrite: false,
         uniforms,
@@ -122,7 +139,7 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
     target = null;
     uniforms.frame.value = uniforms.depth.value = null;
   }
-  function draw(scene, cam, on = true) {
+  function draw(scene, cam, on = true, lighting) {
     const { x: w, y: h } = renderer.getDrawingBufferSize(size);
     if (!on || !w || !h || w * h > 8500000 || !cam.isPerspectiveCamera) {
       if (target) release();
@@ -134,6 +151,7 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
     if (!target) allocate(w, h, samples);
     const p = cam.projectionMatrix.elements;
     uniforms.scale.value.set(2 / p[0], 2 / p[5]);
+    uniforms.lensShift.value.set(p[8] / 2, p[9] / 2);
     uniforms.planes.value.set(cam.near, 1 - cam.near / cam.far);
     const previous = renderer.getRenderTarget();
     renderer.setRenderTarget(target);
@@ -142,6 +160,7 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
     } finally {
       renderer.setRenderTarget(previous);
     }
+    if (lens) lens.update(cam, scene.fog, renderer.shadowMap.enabled, lighting);
     renderer.render(quad, view);
   }
   // The screen and the contact pass use different output programs. Link
