@@ -249,8 +249,11 @@ test("all elevations fit their source triangles and draw at every detail level",
         raiseLink(shape, study);
         for (let i = 2; i < shape.vertices.length; i += 3) assert.ok(shape.vertices[i] >= study.soffit);
       }
+      // The pen sees the illustrated planes. Keep the roof and the frame
+      // on the same copy, as housesSteps does for pitched covers.
+      const display = study.displayShape?.(shape, size) ?? shape;
       const roof = [],
-        { faces } = wallPlanes(shape, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
+        { faces } = wallPlanes(display, size, b[7]?.[2], b[8]?.[2], null, (t) => roof.push(t));
       const frames = districtFrames(b, faces, study, streets);
       assert.equal(frames.filter(({ f }) => f.front).length, 1, "no front");
       const source = new Set(faces);

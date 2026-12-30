@@ -79,6 +79,8 @@ Mark `px` around the opening, or around the outside of the trim for `casing`. It
 
 For a single round or oval light use `"style": "round"`. Mark the enclosing box around the outside of the casing on the wall. Each dimension must exceed 1.04 ft to leave room for the casing and frame.
 
+For a tall double sash with a semicircular light, use `"style": "arched"`. Its box includes the trim from the sill to the top of the curve. The arch springs half the width below the top, with a rail across its base and another between the two sashes. The width and the straight height below the arch must each exceed 1.04 ft.
+
 For an oblique window wall, `"turn": [x, y, degrees]` rotates the window counterclockwise about the building origin, then translates it in feet. Add `"measure_turn": true` when reading `px` directly on that plane. Give `wall` and `at` in its local axes. For example, `"wall": "front", "at": 0, "turn": [10, 5, 30], "measure_turn": true` reads a window on the plane through (10, 5) whose outward normal is the front normal rotated 30 degrees. A plain `turn` still moves the window after measuring it on the original wall.
 
 ## Porches and trim

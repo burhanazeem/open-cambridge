@@ -6,7 +6,10 @@ import { gunzipSync } from "node:zlib";
 import { Box3, Group, MeshBasicMaterial, Ray, Triangle, Vector3 } from "three";
 import index from "../walk/house-details/index.json" with { type: "json" };
 import houses from "../walk/house-models/index.json" with { type: "json" };
-import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, houseSeats, isMeasured, porterApproach, readDetail } from "./house-details.mjs";
+import { courtPaving, courtTree, detailFor, detailsNear, drawDetail, drawDetailSteps, houseCourt, houseSeats, isMeasured, measuredApproach, readDetail } from "./house-details.mjs";
+import { createNavigator } from "./navigation.mjs";
+import { createWalls, rejoin } from "./roam.mjs";
+import { insidePolygon } from "./footprint.mjs";
 import { localCity } from "./homes/select.mjs";
 import { paths } from "./homes/paths.mjs";
 import { pathHeight } from "./homes/grade.mjs";
@@ -63,7 +66,7 @@ test("Every measured house is complete and sits on its packed shape", () => {
 test("The stair mouths meet Walk's grade at both ends of the bottom tread", () => {
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
   terrain.enabled = true;
-  const targets = [18042, 18101, 18107, 18112, 18185, 18199, 18226];
+  const targets = [18042, 18078, 18101, 18107, 18112, 18185, 18199, 18226];
   const byRow = new Map(targets.map(r => [r, [index.rows[r].id, , "BLDG", , r]]));
   const ordinary = Object.freeze({ base: 30, bottom: 28 });
   const seats = houseSeats(byRow, () => true, terrain, () => ordinary);
@@ -85,13 +88,80 @@ test("The stair mouths meet Walk's grade at both ends of the bottom tread", () =
         const X = detail.X + x * c - y * s, Y = detail.Y + x * s + y * c;
         const edge = vertices.filter(([u, v]) => Math.hypot(X - u, Y - v) < .01);
         const top = Math.max(...edge.map(p => p[2]));
-        const rise = base + top - terrain.elevationAt(X, Y) - (row === 18199 || row === 18101 ? .31 : 0);
+        const rise = base + top - terrain.elevationAt(X, Y) - (row === 18199 || row === 18101 ? .31 : row === 18078 ? pathHeight : 0);
         const expected = (flight.z - top) / (flight.count - 1);
         assert.ok(rise > .25 && rise < .8 && Math.abs(rise - expected) < .22, row + " bottom rise " + rise);
       }
     }
   }
-  assert.equal(flights, 11);
+  assert.equal(flights, 13);
+});
+
+test("The Pemberton gables share a survey datum and face different sides of the court", async () => {
+  const { streets, P, B } = await localCity();
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("data/terrain.json", root))));
+  terrain.enabled = true;
+  const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
+  function approach(b, data = streets) {
+    const homes = { paving: paths(data, P, new Group(), material, -5490, 4655, 130), shrubs: [] };
+    measuredApproach(b, homes);
+    return [homes.paving.finish()?.geometry.attributes, homes.shrubs.length];
+  }
+  const byRow = new Map([18078, 18079].map(row => [row, B.find(b => b[4] === row)]));
+  const seats = houseSeats(byRow, () => true, terrain, () => ({ bottom: 0 }));
+  const parking = streets.parking.slice();
+  parking[920] = structuredClone(parking[920]);
+  parking[920][0][30]++;
+  const offsets = [];
+  for (const [row, b] of byRow) {
+    const { frame } = JSON.parse(readFileSync(new URL("building-models/specs/" + row + ".json", root)));
+    const detail = readDetail(bytes(row), index.rows[row]);
+    offsets.push(seats.get(b).base - frame.z0_navd88_ft);
+    assert.equal(houses.rows[row][1], "shingle");
+    const angle = frame.x_axis_deg * Math.PI / 180;
+    // Outward normal in the drawing frame, starting at the south wall.
+    const counts = [0, 0, 0, 0];
+    for (const { u, v } of detail.panes) {
+      const a = (Math.atan2(v, u) - angle) * 2 / Math.PI;
+      assert.ok(Math.abs(a - Math.round(a)) < .0001);
+      counts[(Math.round(a) + 4) % 4]++;
+    }
+    assert.deepEqual(counts, row === 18078 ? [5, 3, 1, 7] : [0, 5, 4, 0]);
+    const [{ position, pavingType }, shrubs] = approach(b);
+    assert.equal(position.count, row === 18078 ? 8 : 7);
+    assert.deepEqual(Array.from(pavingType.array), Array(position.count).fill(2));
+    assert.equal(shrubs, row === 18079 ? 3 : 0);
+    assert.deepEqual(approach(b, { ...streets, parking }), [undefined, 0]);
+    assert.deepEqual(approach(["changed", ...b.slice(1)]), [undefined, 0]);
+  }
+  assert.ok(Math.abs(offsets[1] - offsets[0]) < .0001);
+});
+
+test("The two court views face their own footprints and can return to Pemberton Street", async () => {
+  const { streets, B } = await localCity();
+  const nav = createNavigator(streets.paths), walls = createWalls(B);
+  const links = B.filter(b => houseCourt(b, streets));
+  assert.deepEqual(links.map(b => b[4]).sort(), [18078, 18079]);
+  for (const b of links) {
+    assert.equal(houseCourt(b, { ...streets, parking: [] }), undefined);
+    assert.equal(houseCourt(["changed", ...b.slice(1)], streets), undefined);
+    const [x, y, e, n, sx, sy] = houseCourt(b, streets);
+    for (const dx of [-2, 0, 2]) for (const dy of [-2, 0, 2])
+      assert.ok(insidePolygon(streets.parking[920], 10 * (x + dx), 10 * (y + dy)));
+    assert.ok(!walls.inside(x, y) && b[3].some(r => insidePolygon(r, 10 * e, 10 * n)));
+    const road = nav.sample(nav.nearest(sx, sy, { dx: e - x, dy: n - y }));
+    assert.equal(road.name, "Pemberton St");
+    assert.equal(walls.reach(x, y, road.x - x, road.y - y), 1);
+    for (const stride of [.25, 12]) {
+      let foot = [x, y];
+      for (let i = 0; foot && i * stride < 105; i++) {
+        const step = rejoin(walls, foot, road, stride);
+        assert.ok(!step.blocked);
+        foot = step.foot;
+      }
+      assert.equal(foot, null);
+    }
+  }
 });
 
 test("Porter Road keeps the four gables level with each other and the glass on the lane side", () => {
@@ -127,7 +197,7 @@ test("Porter approaches reach the actual steps and stop at the matching lane edg
   const material = { w: 5, h: 5, mat: new MeshBasicMaterial() };
   function approach(b, data = streets) {
     const homes = { paving: paths(data, P, new Group(), material, -2680, 4090, 180), shrubs: [] };
-    porterApproach(b, homes);
+    measuredApproach(b, homes);
     return [homes.paving.finish()?.geometry.attributes.position, homes.shrubs];
   }
   const top = new Map([[18100, .56], [18102, .29], [18101, .835]]);
@@ -290,7 +360,7 @@ test("Porter trees clear the packed walls, eaves and hoods at all three distance
       corridor.max.z += 6.5;
       paths.push(tri => corridor.intersectsTriangle(new Triangle(local(tri.a), local(tri.b), local(tri.c))));
     } };
-    porterApproach(byRow.get(row), { paving, shrubs: [] });
+    measuredApproach(byRow.get(row), { paving, shrubs: [] });
   }
   assert.equal(paths.length, 2);
   // Search only the house faces in the same 5 ft grid cells as a leaf

@@ -210,6 +210,15 @@ export function paths(streets, lots, ground, walk, x, y, range) {
   return {
     nearby,
     add(b, faces, site, study, next) {
+      if (study?.pavers) {
+        if (!study.onCourt(streets)) return false;
+        paving.types ??= new Array(paving.pos.length/3).fill(0);
+        paving.kind = 2;
+        const brick = new Color(0xc58e74);
+        for (const pad of study.pavers) paving.plane([pad.flat().map(v => v*10)], pathHeight, brick, study.axis);
+        paving.kind = 0;
+        return true;
+      }
       if (study?.threshold) {
         const axis=[study.frame.u,study.frame.v];
         const ring=points=>points.flat().map(v=>v*10);

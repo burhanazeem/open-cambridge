@@ -77,6 +77,7 @@ import { carhouse } from "./carhouse.mjs";
 import { oakYard } from "./oak-yard.mjs";
 import { towerA } from "./tower-a.mjs";
 import { prisonPoint } from "./prison-point.mjs";
+import { riverHood } from "./river-hood.mjs";
 import { westCambridge } from "./west-cambridge.mjs";
 import { harvardLoo, centralLoo } from "./square-restrooms.mjs";
 
@@ -92,6 +93,7 @@ const schedule = {
   3438: plaza,
   4557: korean,
   4638: moore,
+  4703: riverHood,
   5034: king,
   5186: oakYard,
   5470: towerA,

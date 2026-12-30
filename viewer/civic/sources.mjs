@@ -240,6 +240,10 @@ export const sources = {
     "Yard office · 4300streetcar · Wikimedia Commons",
     "https://commons.wikimedia.org/wiki/File:North_Cambridge_bus_garage_construction_progress_November_2025_2.jpg",
   ],
+  4703: [
+    "River Street entrance · City photograph, June 2023",
+    "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/0147/IMG_1361_147602.JPG",
+  ],
   5186: [
     "City cemetery master plan · p. 58",
     "https://www.cambridgema.gov/-/media/files/publicworksdepartment/cemetery/cambridgecemeterympbookview20240702.pdf#page=58",

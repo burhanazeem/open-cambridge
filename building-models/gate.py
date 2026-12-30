@@ -106,7 +106,7 @@ def _true_sides_score(G, cam, name, expanded, boxes):
 
     scores = []
     for p in expanded:
-        if "px" not in p or p["px"][0] != name or p.get("hidden") or "turn" in p or p.get("style") == "round" or p["name"] not in boxes:
+        if "px" not in p or p["px"][0] != name or p.get("hidden") or "turn" in p or p.get("style") in ("round", "arched") or p["name"] not in boxes:
             continue
         q = np.array(corners(p, boxes[p["name"]], cam), float)
         for a, b in zip(q, np.roll(q, -1, 0)):

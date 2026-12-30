@@ -303,25 +303,34 @@ class Building:
         def on(*a):
             return place(s.on(W, A, *a))
 
-        if p.get("style") == "round":
+        if p.get("style") in ("round", "arched"):
             # The marked box circumscribes the outside of the casing. Cut the
             # actual curved aperture, including on a turned gable wall.
             axis, sign = SIDE[W]
             u, z = (u0 + u1) / 2, (z0 + z1) / 2
             ru, rz = (u1 - u0) / 2, (z1 - z0) / 2
-            if min(ru, rz) <= .52:
-                raise ValueError(f"{n} is too small for a round casing and frame")
+            arch = p["style"] == "arched"
+            if arch:
+                rz, z = ru, z1 - ru  # semicircle springs from the tops of the jambs
+            if min(ru, rz) <= .52 or (arch and z - z0 <= 1.04):
+                raise ValueError(f"{n} is too small for {p['style']} trim and frame")
 
-            def disc(inset, near, far):
-                t = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+            def opening(inset, near, far):
+                t = np.linspace(0, np.pi, 21) if arch else np.linspace(0, 2 * np.pi, 40, endpoint=False)
                 rim = np.c_[u + (ru - inset) * np.cos(t), z + (rz - inset) * np.sin(t)]
+                if arch:
+                    rim = np.vstack([rim, [u0 + inset, z0 + inset], [u1 - inset, z0 + inset]])
                 return place(hull([np.insert(q, axis, A + sign * d) for d in (near, far) for q in rim]))
 
-            hole = disc(.36, -.35, .6)
+            hole = opening(.36, -.35, .6)
             s.holes.append((W, hole))
-            s.add(n + " casing", "trim", src, disc(0, -.02, .14) - hole)
-            s.add(n + " frame", "frame", src, disc(.36, -.33, -.1) - disc(.52, -.38, 0))
-            s.add(n + " glass", "glass", src, disc(.36, -.37, -.24))
+            s.add(n + " casing", "trim", src, opening(0, -.02, .14) - hole)
+            frame = opening(.36, -.33, -.1) - opening(.52, -.38, 0)
+            if arch:
+                for rail in (z, (z0 + .36 + z) / 2):
+                    frame += on(u0 + .43, u1 - .43, -.32, -.1, rail - .08, rail + .08)
+            s.add(n + " frame", "frame", src, frame)
+            s.add(n + " glass", "glass", src, opening(.36, -.37, -.24))
             return
 
         panes = p.get("panes", 1)

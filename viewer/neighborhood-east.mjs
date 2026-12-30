@@ -1,5 +1,7 @@
 // Illustrations on East Cambridge walls not already owned by a study.
 // See walk/NEIGHBORHOOD-EAST.md for sources, row identity and limitations.
+import { auburn, drawAuburn } from "./neighborhood-east-auburn.mjs";
+import { pilgrim, drawPilgrim } from "./neighborhood-east-pilgrim.mjs";
 import { maple, mobility } from "./neighborhood-east-hub.mjs";
 
 import { binney, drawBinney } from "./neighborhood-east-binney.mjs";
@@ -47,6 +49,8 @@ export const studies = {
   ...parkway,
   ...press,
   ...eastern,
+  ...auburn,
+  ...pilgrim,
   ...ames,
   ...towers,
   ...broadway,
@@ -75,6 +79,8 @@ export function draw(f, pen, study) {
   if (parkway[f.row]) return drawParkway(f, pen, study);
   if (press[f.row]) return drawPress(f, pen, study);
   if (eastern[f.row]) return drawEastern(f, pen, study);
+  if (auburn[f.row]) return drawAuburn(f, pen);
+  if (pilgrim[f.row]) return drawPilgrim(f, pen);
   if (ames[f.row]) return drawAmes(f, pen, study);
   if (towers[f.row]) return drawTowers(f, pen, study);
   if (broadway[f.row]) return drawBroadway(f, pen, study);

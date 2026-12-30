@@ -1,0 +1,1814 @@
+{
+ "address": "203 Pemberton St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 18078,
+ "lot": "194-43",
+ "building_id": "90-21",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755504.1012958859,
+   2967645.57963815
+  ],
+  "x_axis_deg": -101.65798719639304,
+  "z0_navd88_ft": 15.419916666666444
+ },
+ "checked": "2026-12-29",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16226",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "c6fa1ed845bcb87e7909ceef550371a491ae03d7",
+   "local_edits": false,
+   "fingerprint": "4b0de35c75bf"
+  },
+  "built": "2026-12-29",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6",
+   "thinking": "unknown",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "gpt-6",
+    "thinking": "unknown",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 605,
+   "covered": 1.0,
+   "median_ft": 0.11,
+   "bias_ft": 0.01,
+   "within_1ft": 0.998,
+   "over_3ft": 0.002,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 605,
+   "covered": 1.0,
+   "median_ft": 2.26,
+   "bias_ft": 2.26,
+   "within_1ft": 0.274,
+   "over_3ft": 0.385
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 429,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 17,
+   "photo": 57,
+   "record": 17,
+   "guess": 14
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "203-5 Pemberton St",
+  "notes": [
+   "203 Pemberton Street, 203-5, City building 90-21, address point 30846. City of Cambridge address points on parcel 194-43 distinguish the seven roofs. The shared parcel photograph of the yellow house does not show this one.",
+   "City of Cambridge Board of Zoning Appeal, petition 1140111 for Unit 5, pages 14\u201315 (A-1 and A-2), 18 and 20, the survey of 16 October 2024 on page 22, the Current panels on 23\u201324 and letter on 26\u201327. Existing views in the 2024 packet, checked 29 December 2026. https://www.cambridgema.gov/-/media/files/inspectionalservicesdepartment/bzadocuments/2035pembertonstbza1140111documents1.pdf",
+   "The October survey places this townhouse near both the back and the west lot line. The crossed ridges, displaced south peak and the sloping patio cover on the west half of the end wall agree with the laser. The home across the drive has its long peak on the other side.",
+   "Use the existing staggered west sashes and the offset pair on the south. The original patio window and door are visible under the canopy. The new slider and enlarged, relocated windows are proposals. City alteration permit 274309 approved replacement in place. It does not establish completion of the proposed changes. https://data.cambridgema.gov/resource/qu2z-8suj.json?id=274309",
+   "The case exhibits are photographs of cropped prints. Register one wall plane at a time using the rakes, wall corners and canopy against the measured roof. Check against the unchanged center sash and the existing opening positions in the demolition plan. These are fixed dimensions, outside the saved assessor image collection.",
+   "The unaltered low west openings and the small window on the return follow the plan and elevations. The first-floor plan also locates the main door at the inset facing the drive.",
+   "The two projecting eaves end at the roof valleys. They leave the triangular shingle wall around the round light exposed, as shown above the south pair.",
+   "The contrast print on page 20 shows the thin shared casings and a center sill well below its neighbors. The three cutouts are inside that frame. Measure the two outside sills separately.",
+   "The roof intersections come from four sloping planes. Two near-level strips follow the flattened caps where the slopes meet. In the laser, 403 of 605 inset returns fixed the final slopes. The remaining 202 are a check on the fit within that flight."
+  ],
+  "unresolved": [
+   "Only openings supported by the views are included. Glass and finishes, hidden wall depths and the joint to the adjoining home are approximate. The 2021 laser and 2026 aerials constrain the roof. The exterior photos are older than the aerials.",
+   "The court door treatment, the sizes of the lights seen only in plan, the narrow wall shared with 203-4 and the exact patio threshold are estimates. Step heights meet the rendered ground. The outer edges on the reduced color reproductions are approximate. No later exterior view was available to date the work."
+  ],
+  "colors": {
+   "shingle": "#ac8a6d",
+   "roof": "#56565b",
+   "metal": "#383e42",
+   "glass": "#4c6066",
+   "trim": "#3c5b4a",
+   "frame": "#273235",
+   "door": "#485751",
+   "concrete": "#918574",
+   "iron": "#33363a",
+   "slat": "#8e9188",
+   "lid": "#c6c8b9",
+   "light": "#e3dfcb",
+   "shadow": "#4b504f",
+   "felt": "#4b4848",
+   "bar": "#997564",
+   "wall": "#898077"
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "patio base",
+    "area": [
+     -9.13,
+     9.36,
+     -12.69,
+     1.01
+    ],
+    "top": 11.7,
+    "material": "shingle",
+    "plinth": {
+     "to": 1.23,
+     "out": 0.023,
+     "material": "concrete"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "court return",
+    "area": [
+     -9.13,
+     7.49,
+     0.86,
+     11.58
+    ],
+    "top": 11.76,
+    "material": "shingle",
+    "plinth": {
+     "to": 1.23,
+     "out": 0.023,
+     "material": "concrete"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "west and court gables",
+    "area": [
+     -9.13,
+     9.36,
+     -12.69,
+     12.69
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.543
+      ],
+      [
+       -0.981,
+       0.017,
+       35.632
+      ]
+     ],
+     "cap": 35.129
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     0,
+     1.06,
+     1.11
+    ],
+    "base": 11.61,
+    "thick": 0.43,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "north party wall",
+    "area": [
+     -10.69,
+     -9.05,
+     -6.64,
+     11.57
+    ],
+    "top": 24.48,
+    "material": "shingle",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "crossed ridge",
+    "area": [
+     -10.69,
+     9.405,
+     -7.47,
+     11.78
+    ],
+    "top": {
+     "planes": [
+      [
+       0.024,
+       0.982,
+       33.273
+      ],
+      [
+       -0.005,
+       -0.981,
+       37.779
+      ]
+     ],
+     "cap": 35.146
+    },
+    "material": "shingle",
+    "roof": "roof",
+    "overhang": [
+     0,
+     1.425,
+     0.9,
+     0.42
+    ],
+    "base": 22.09,
+    "thick": 0.43,
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "north west eave",
+    "area": [
+     [
+      -10.69,
+      -13.8
+     ],
+     [
+      -9.13,
+      -13.8
+     ],
+     [
+      -9.13,
+      -6.626
+     ],
+     [
+      -10.69,
+      -8.148
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.543
+      ],
+      [
+       -0.981,
+       0.017,
+       35.632
+      ]
+     ],
+     "cap": 35.129
+    },
+    "thick": 0.43,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "north court eave",
+    "area": [
+     [
+      -10.69,
+      13.328
+     ],
+     [
+      -9.13,
+      11.72
+     ],
+     [
+      -9.13,
+      13.75
+     ],
+     [
+      -10.69,
+      13.75
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.543
+      ],
+      [
+       -0.981,
+       0.017,
+       35.632
+      ]
+     ],
+     "cap": 35.129
+    },
+    "thick": 0.43,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "north west outer rake",
+    "area": [
+     [
+      -10.69,
+      -8.148
+     ],
+     [
+      -10.69,
+      -7.89
+     ],
+     [
+      -10.425558475689881,
+      -7.89
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.024,
+       0.982,
+       33.273
+      ],
+      [
+       -0.005,
+       -0.981,
+       37.779
+      ]
+     ],
+     "cap": 35.146
+    },
+    "thick": 0.43,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "north court outer rake",
+    "area": [
+     [
+      -10.06134328358209,
+      12.68
+     ],
+     [
+      -10.69,
+      12.68
+     ],
+     [
+      -10.69,
+      13.328
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.024,
+       0.982,
+       33.273
+      ],
+      [
+       -0.005,
+       -0.981,
+       37.779
+      ]
+     ],
+     "cap": 35.146
+    },
+    "thick": 0.43,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south west eave",
+    "area": [
+     [
+      9.36,
+      -13.8
+     ],
+     [
+      10.83,
+      -13.8
+     ],
+     [
+      10.83,
+      -8.834
+     ],
+     [
+      9.36,
+      -7.303
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.543
+      ],
+      [
+       -0.981,
+       0.017,
+       35.632
+      ]
+     ],
+     "cap": 35.129
+    },
+    "thick": 0.43,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south court eave",
+    "area": [
+     [
+      9.36,
+      11.305
+     ],
+     [
+      10.83,
+      12.743
+     ],
+     [
+      10.83,
+      13.75
+     ],
+     [
+      9.36,
+      13.75
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.543
+      ],
+      [
+       -0.981,
+       0.017,
+       35.632
+      ]
+     ],
+     "cap": 35.129
+    },
+    "thick": 0.43,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "south west outer rake",
+    "area": [
+     [
+      10.83,
+      -8.834
+     ],
+     [
+      9.923612018288699,
+      -7.89
+     ],
+     [
+      10.83,
+      -7.89
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.024,
+       0.982,
+       33.273
+      ],
+      [
+       -0.005,
+       -0.981,
+       37.779
+      ]
+     ],
+     "cap": 35.146
+    },
+    "thick": 0.43,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "west rakes",
+    "area": [
+     -10.71,
+     10.89,
+     -13.92,
+     -13.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.543
+      ],
+      [
+       -0.981,
+       0.017,
+       35.632
+      ]
+     ],
+     "cap": 35.129
+    },
+    "thick": 0.89,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "west rakes flashing",
+    "area": [
+     -10.735000000000001,
+     10.915000000000001,
+     -13.945,
+     -13.695
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.578
+      ],
+      [
+       -0.981,
+       0.017,
+       35.667
+      ]
+     ],
+     "cap": 35.163999999999994
+    },
+    "thick": 0.12,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "court rakes",
+    "area": [
+     -10.705,
+     10.89,
+     13.67,
+     13.87
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.543
+      ],
+      [
+       -0.981,
+       0.017,
+       35.632
+      ]
+     ],
+     "cap": 35.129
+    },
+    "thick": 0.81,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "court rakes flashing",
+    "area": [
+     -10.73,
+     10.915000000000001,
+     13.645,
+     13.895
+    ],
+    "top": {
+     "planes": [
+      [
+       0.994,
+       -0.012,
+       35.578
+      ],
+      [
+       -0.981,
+       0.017,
+       35.667
+      ]
+     ],
+     "cap": 35.163999999999994
+    },
+    "thick": 0.12,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "south rakes",
+    "area": [
+     10.77,
+     10.94,
+     -8.82,
+     12.94
+    ],
+    "top": {
+     "planes": [
+      [
+       0.024,
+       0.982,
+       33.273
+      ],
+      [
+       -0.005,
+       -0.981,
+       37.779
+      ]
+     ],
+     "cap": 35.146
+    },
+    "thick": 0.84,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "south rakes flashing",
+    "area": [
+     10.745,
+     10.965,
+     -8.845,
+     12.965
+    ],
+    "top": {
+     "planes": [
+      [
+       0.024,
+       0.982,
+       33.308
+      ],
+      [
+       -0.005,
+       -0.981,
+       37.814
+      ]
+     ],
+     "cap": 35.181
+    },
+    "thick": 0.12,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "south lower roof edge",
+    "area": [
+     10.73,
+     10.904,
+     -13.89,
+     -8.79
+    ],
+    "z": [
+     24.27,
+     25.13
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "south gutter",
+    "area": [
+     10.86,
+     11.03,
+     -13.93,
+     -8.82
+    ],
+    "z": [
+     24.7,
+     24.98
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west corner 0",
+    "area": [
+     -9.22,
+     -8.84,
+     -12.791,
+     -12.41
+    ],
+    "z": [
+     1.19,
+     25.91
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east upper corner 0",
+    "area": [
+     -9.22,
+     -8.84,
+     12.42,
+     12.79
+    ],
+    "z": [
+     11.59,
+     25.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west corner 1",
+    "area": [
+     9.08,
+     9.46,
+     -12.791,
+     -12.41
+    ],
+    "z": [
+     1.19,
+     25.91
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east upper corner 1",
+    "area": [
+     9.08,
+     9.46,
+     12.42,
+     12.79
+    ],
+    "z": [
+     11.59,
+     25.71
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court band",
+    "area": [
+     -9.21,
+     9.459999999999999,
+     12.5,
+     12.764
+    ],
+    "z": [
+     11.57,
+     11.87
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "soffit",
+    "area": [
+     -9.13,
+     9.36,
+     11.56,
+     12.68
+    ],
+    "z": [
+     11.55,
+     11.66
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "court recess ceiling",
+    "area": [
+     7.470000000000001,
+     9.36,
+     0.94,
+     11.61
+    ],
+    "z": [
+     11.55,
+     11.64
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "small return",
+    "area": [
+     7.23,
+     7.58,
+     11.34,
+     11.67
+    ],
+    "z": [
+     1.18,
+     11.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "patio corner",
+    "area": [
+     9.08,
+     9.45,
+     0.73,
+     1.11
+    ],
+    "z": [
+     1.19,
+     11.63
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "patio return cap",
+    "area": [
+     9.2,
+     9.452,
+     0.9,
+     12.69
+    ],
+    "z": [
+     11.58,
+     11.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west arch",
+    "wall": "right",
+    "at": -12.69,
+    "box": [
+     -1.31,
+     1.38,
+     25.48,
+     32.76
+    ],
+    "style": "arched",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west left upper",
+    "wall": "right",
+    "at": -12.69,
+    "box": [
+     -3.55,
+     -1.46,
+     16.72,
+     20.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "left west sill",
+    "area": [
+     -3.77,
+     -1.24,
+     -12.879999999999999,
+     -12.66
+    ],
+    "z": [
+     16.53,
+     16.72
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west middle upper",
+    "wall": "right",
+    "at": -12.69,
+    "box": [
+     -1.0,
+     1.35,
+     14.49,
+     20.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "middle west sill",
+    "area": [
+     -1.22,
+     1.57,
+     -12.879999999999999,
+     -12.66
+    ],
+    "z": [
+     14.3,
+     14.49
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west right upper",
+    "wall": "right",
+    "at": -12.69,
+    "box": [
+     1.79,
+     3.98,
+     16.61,
+     20.3
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right west sill",
+    "area": [
+     1.57,
+     4.2,
+     -12.879999999999999,
+     -12.66
+    ],
+    "z": [
+     16.42,
+     16.61
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west shared lintel",
+    "area": [
+     -3.79,
+     4.2,
+     -12.809999999999999,
+     -12.66
+    ],
+    "z": [
+     20.3,
+     20.56
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west north edge",
+    "area": [
+     -3.78,
+     -3.55,
+     -12.825,
+     -12.645
+    ],
+    "z": [
+     16.53,
+     20.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west shared north",
+    "area": [
+     -1.46,
+     -1.0,
+     -12.825,
+     -12.645
+    ],
+    "z": [
+     14.3,
+     20.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west shared south",
+    "area": [
+     1.35,
+     1.79,
+     -12.825,
+     -12.645
+    ],
+    "z": [
+     14.3,
+     20.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west south edge",
+    "area": [
+     3.98,
+     4.19,
+     -12.825,
+     -12.645
+    ],
+    "z": [
+     16.42,
+     20.3
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "short west light 0",
+    "wall": "right",
+    "at": -12.69,
+    "box": [
+     -6.48,
+     -3.48,
+     8.63,
+     10.67
+    ],
+    "style": "casement",
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "short west light 1",
+    "wall": "right",
+    "at": -12.69,
+    "box": [
+     3.46,
+     6.46,
+     8.63,
+     10.67
+    ],
+    "style": "casement",
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "west vertical light",
+    "wall": "right",
+    "at": -12.69,
+    "box": [
+     -0.97,
+     1.15,
+     6.75,
+     10.68
+    ],
+    "style": "casement",
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "north return sash",
+    "wall": "front",
+    "at": -9.13,
+    "box": [
+     -11.54,
+     -9.04,
+     5.2,
+     9.09
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "round south light",
+    "wall": "back",
+    "at": 9.36,
+    "box": [
+     0.72,
+     4.18,
+     29.11,
+     32.97
+    ],
+    "style": "round",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "offset upper pair",
+    "wall": "back",
+    "at": 9.36,
+    "box": [
+     1.53,
+     7.03,
+     16.72,
+     20.17
+    ],
+    "panes": 2,
+    "post": 0.36,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "patio light",
+    "wall": "back",
+    "at": 9.36,
+    "box": [
+     -9.97,
+     -6.52,
+     5.42,
+     9.02
+    ],
+    "style": "casement",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "patio door",
+    "wall": "back",
+    "at": 9.36,
+    "box": [
+     -6.24,
+     -3.44,
+     1.63,
+     8.46
+    ],
+    "glass_from": 0.12,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "return light",
+    "wall": "back",
+    "at": 7.49,
+    "box": [
+     7.87,
+     10.42,
+     5.45,
+     9.06
+    ],
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "high court stair light",
+    "wall": "left",
+    "at": 12.69,
+    "box": [
+     -7.51,
+     -5.44,
+     14.47,
+     20.16
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "high court bath light",
+    "wall": "left",
+    "at": 12.69,
+    "box": [
+     5.89,
+     7.72,
+     17.01,
+     20.15
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "court door",
+    "wall": "left",
+    "at": 11.58,
+    "box": [
+     -1.7,
+     1.14,
+     1.53,
+     8.31
+    ],
+    "glass_from": 0.65,
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "court door stone",
+    "area": [
+     -2.06,
+     1.49,
+     11.540000000000001,
+     13.23
+    ],
+    "z": [
+     "ground",
+     1.53
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "court step",
+    "wall": "left",
+    "at": 13.23,
+    "span": [
+     -2.05,
+     1.48
+    ],
+    "z": 1.53,
+    "count": 3,
+    "to": 0.18,
+    "run": 0.94,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "patio door stone",
+    "area": [
+     9.33,
+     10.67,
+     -6.65,
+     -3.03
+    ],
+    "z": [
+     "ground",
+     1.63
+    ],
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "steps",
+    "name": "patio step",
+    "wall": "back",
+    "at": 10.67,
+    "span": [
+     -6.63,
+     -3.06
+    ],
+    "z": 1.63,
+    "count": 3,
+    "to": 0.01,
+    "run": 1.01,
+    "material": "concrete",
+    "from": "guess"
+   },
+   {
+    "type": "coping",
+    "name": "patio shed roof",
+    "top": {
+     "planes": [
+      [
+       -0.665,
+       0.005,
+       18.063
+      ]
+     ]
+    },
+    "area": [
+     9.29,
+     12.86,
+     -13.49,
+     1.79
+    ],
+    "thick": 0.39,
+    "material": "felt",
+    "from": "laser"
+   },
+   {
+    "type": "coping",
+    "name": "canopy barge",
+    "area": [
+     9.27,
+     12.89,
+     -13.58,
+     -13.41
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.665,
+       0.005,
+       18.063
+      ]
+     ]
+    },
+    "thick": 0.58,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "canopy barge flashing",
+    "area": [
+     9.245,
+     12.915000000000001,
+     -13.605,
+     -13.385
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.665,
+       0.005,
+       18.098
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "canopy return",
+    "area": [
+     9.27,
+     12.89,
+     1.71,
+     1.86
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.665,
+       0.005,
+       18.063
+      ]
+     ]
+    },
+    "thick": 0.58,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "canopy return flashing",
+    "area": [
+     9.245,
+     12.915000000000001,
+     1.685,
+     1.885
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.665,
+       0.005,
+       18.098
+      ]
+     ]
+    },
+    "thick": 0.12,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "patio fascia",
+    "area": [
+     12.79,
+     12.92,
+     -13.52,
+     1.84
+    ],
+    "z": [
+     8.96,
+     9.51
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "patio drip",
+    "area": [
+     12.86,
+     12.99,
+     -13.53,
+     1.84
+    ],
+    "z": [
+     9.39,
+     9.57
+    ],
+    "material": "iron",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "patio beam",
+    "area": [
+     12.31,
+     12.72,
+     -13.49,
+     1.77
+    ],
+    "z": [
+     8.91,
+     9.56
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "slender posts",
+    "square": true,
+    "d": 0.21,
+    "z": [
+     -0.56,
+     9.12
+    ],
+    "at": [
+     [
+      12.46,
+      -12.69
+     ],
+     [
+      12.46,
+      0.74
+     ]
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "west pipe",
+    "area": [
+     9.34,
+     9.6,
+     -13.04,
+     -12.82
+    ],
+    "z": [
+     -0.54,
+     24.99
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west collector",
+    "area": [
+     9.41,
+     10.93,
+     -13.04,
+     -12.8
+    ],
+    "z": [
+     24.48,
+     24.75
+    ],
+    "material": "metal",
+    "from": "photo"
+   }
+  ]
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     -10.5,
+     -8.1
+    ],
+    [
+     -10.8,
+     13.2
+    ],
+    [
+     -10.9,
+     13.6
+    ],
+    [
+     10.7,
+     13.5
+    ],
+    [
+     10.7,
+     12.5
+    ],
+    [
+     10.6,
+     -13.7
+    ],
+    [
+     -10.5,
+     -13.6
+    ],
+    [
+     -10.5,
+     -8.1
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -36.7,
+     -20.4
+    ],
+    [
+     -29.2,
+     -20.3
+    ],
+    [
+     -29.0,
+     -30.1
+    ],
+    [
+     -36.5,
+     -30.3
+    ],
+    [
+     -36.7,
+     -20.4
+    ]
+   ],
+   [
+    [
+     -65.6,
+     -26.7
+    ],
+    [
+     -37.7,
+     -25.4
+    ],
+    [
+     -37.5,
+     -30.9
+    ],
+    [
+     -36.5,
+     -52.4
+    ],
+    [
+     -62.5,
+     -53.6
+    ],
+    [
+     -64.4,
+     -53.7
+    ],
+    [
+     -65.6,
+     -26.7
+    ]
+   ],
+   [
+    [
+     -67.5,
+     20.0
+    ],
+    [
+     -46.4,
+     19.6
+    ],
+    [
+     -46.7,
+     5.6
+    ],
+    [
+     -46.9,
+     -0.5
+    ],
+    [
+     -46.9,
+     -1.7
+    ],
+    [
+     -47.0,
+     -7.4
+    ],
+    [
+     -68.1,
+     -6.9
+    ],
+    [
+     -67.9,
+     1.4
+    ],
+    [
+     -67.7,
+     10.7
+    ],
+    [
+     -67.6,
+     16.7
+    ],
+    [
+     -67.5,
+     20.0
+    ]
+   ],
+   [
+    [
+     -10.9,
+     13.6
+    ],
+    [
+     -10.8,
+     13.2
+    ],
+    [
+     -10.5,
+     -8.1
+    ],
+    [
+     -34.0,
+     -8.0
+    ],
+    [
+     -34.0,
+     -1.9
+    ],
+    [
+     -33.9,
+     13.7
+    ],
+    [
+     -20.3,
+     13.6
+    ],
+    [
+     -14.3,
+     13.6
+    ],
+    [
+     -10.9,
+     13.6
+    ]
+   ],
+   [
+    [
+     -12.6,
+     48.9
+    ],
+    [
+     -12.6,
+     55.9
+    ],
+    [
+     -11.4,
+     55.9
+    ],
+    [
+     6.1,
+     55.9
+    ],
+    [
+     7.8,
+     55.9
+    ],
+    [
+     7.8,
+     31.7
+    ],
+    [
+     7.8,
+     28.4
+    ],
+    [
+     -12.6,
+     28.4
+    ],
+    [
+     -12.7,
+     29.3
+    ],
+    [
+     -13.1,
+     29.3
+    ],
+    [
+     -12.6,
+     48.9
+    ]
+   ],
+   [
+    [
+     -12.6,
+     48.9
+    ],
+    [
+     -13.1,
+     29.3
+    ],
+    [
+     -40.2,
+     29.8
+    ],
+    [
+     -40.2,
+     48.9
+    ],
+    [
+     -38.6,
+     48.9
+    ],
+    [
+     -12.6,
+     48.9
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -17.9,
+    19.99,
+    26
+   ],
+   "y": [
+    -20.945,
+    22.11,
+    29
+   ],
+   "hundredths": [
+    "64 67 66 59 54 56 63 71 77 81 83 85 86 87 89 90 92 93 95 97 99 98 88 66 48 42 39 35 31",
+    "61 65 64 59 55 58 65 73 79 82 83 84 85 87 88 89 91 93 94 96 98 97 86 65 48 42 39 35 32",
+    "58 62 64 61 60 64 70 76 80 82 82 83 84 85 86 87 89 90 92 93 95 93 81 61 46 41 38 35 32",
+    "56 60 63 63 64 68 72 76 78 79 80 81 82 83 84 85 86 87 88 89 90 87 74 55 43 40 38 35 33",
+    "53 57 61 63 65 68 70 73 75 76 78 79 81 82 83 83 84 85 86 87 87 82 67 50 41 39 38 36 34",
+    "51 55 60 63 65 67 69 71 73 75 76 78 80 81 83 84 85 85 86 86 86 80 65 47 39 38 37 36 36",
+    "52 56 61 64 67 69 71 73 75 76 78 79 81 82 83 85 86 87 88 88 87 81 66 48 39 37 37 36 37",
+    "55 59 64 67 70 72 74 76 78 80 81 82 83 84 86 87 88 89 90 91 90 84 68 49 39 36 35 34 34",
+    "58 62 66 70 73 75 78 80 82 83 85 86 87 88 89 90 91 92 93 94 93 86 69 50 39 36 33 31 30",
+    "63 66 70 73 76 79 81 84 85 87 88 89 91 92 93 94 95 96 97 97 94 85 68 49 39 35 32 28 25",
+    "69 71 73 76 80 82 85 87 89 91 92 93 94 95 96 97 99 100 100 99 93 82 65 48 37 31 28 25 22",
+    "72 74 77 80 83 86 89 91 93 94 96 97 98 99 100 101 102 103 103 99 90 76 59 43 32 27 23 21 19",
+    "73 75 79 82 86 89 92 94 96 98 99 101 102 103 104 105 106 106 104 98 86 70 53 38 28 22 19 17 16",
+    "69 73 78 83 87 91 94 97 99 101 103 104 105 107 108 109 109 109 104 94 80 63 47 35 26 20 16 15 14",
+    "63 69 76 81 86 91 95 98 101 104 106 108 109 110 111 112 112 109 101 89 73 57 43 34 27 20 15 12 12",
+    "54 62 71 78 84 91 95 98 102 106 109 111 113 114 115 116 114 108 97 83 67 52 40 32 26 19 12 10 11",
+    "46 55 65 74 83 91 96 98 101 105 110 114 116 118 119 118 114 105 92 77 62 48 36 28 23 16 11 9 11",
+    "42 51 62 72 81 90 97 99 100 104 109 115 118 121 121 119 112 100 87 73 59 44 31 24 19 14 10 10 12",
+    "42 52 64 73 81 90 97 101 101 102 107 113 119 122 123 117 107 94 82 70 56 40 27 20 15 11 8 8 10",
+    "43 56 69 77 83 91 99 103 103 103 105 110 116 121 121 114 103 90 79 68 52 35 23 17 13 9 6 4 4",
+    "43 56 72 82 88 95 102 106 106 106 107 109 113 117 117 110 101 91 81 67 49 32 21 16 12 8 4 0 -2",
+    "42 56 72 84 92 98 103 106 109 110 111 111 113 114 114 109 102 95 85 71 52 34 23 17 14 10 5 0 -4",
+    "41 55 72 84 92 98 103 107 110 112 113 113 114 115 113 110 106 100 92 78 60 41 28 22 19 15 9 2 -3",
+    "40 54 70 82 91 98 104 107 109 112 113 114 116 116 114 111 109 104 97 86 69 50 37 31 28 24 17 9 3",
+    "42 55 69 80 90 99 105 108 110 112 114 116 118 118 115 111 108 105 100 92 78 60 46 42 40 38 31 22 17",
+    "44 56 68 78 89 99 105 109 111 113 115 118 121 121 116 111 108 105 101 95 83 66 53 49 50 49 44 37 34"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -10.73,
+   -13.95,
+   -1.54,
+   12.99,
+   15.11,
+   35.18
+  ],
+  "sqft": {
+   "concrete": 1373.7,
+   "door": 87.4,
+   "felt": 145.7,
+   "frame": 130.0,
+   "glass": 276.3,
+   "iron": 14.3,
+   "metal": 91.0,
+   "roof": 2802.2,
+   "shingle": 7215.6,
+   "trim": 728.6
+  }
+ }
+}

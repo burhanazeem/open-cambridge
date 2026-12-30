@@ -35,6 +35,7 @@ SECTIONS = {
             "shelter roof": (1, -10.56, 17, -1)}),
     3232: ([-5604.3325, 7549.9287, .7072, .707],
            {"walk": (3.46, .65, 5.1, 4.09), "roof screen": (3.2, -18, 9.62, -1.26)}),
+    4703: ([1550.8, -4860.8, -.9056902266, -.4239401060], {}),
     5186: ([-7611.8046, -3483.6484, -.9811, -.1937],
            {"garage apron": (0, 1, 70, 25), "west wing roof": (71.8, -26, 77, -2),
             "low return roof": (2, -31.9, 66.9, -25.2)}),
@@ -252,6 +253,38 @@ def check_hospital_yard(s, t, h, roof, base):
     assert held.sum() == 103 and diff[held].mean() < .035
 
 
+def check_river_hood(footprint, x, y, z, cls, echo, t, base, report):
+    """The normal two-foot roof inset erases this narrow hood."""
+    import numpy as np
+    import shapely as geo
+
+    inside = geo.contains_xy(footprint, x, y)
+    # Include *every* first return at the hood elevation, even those
+    # labeled vegetation. The main eave overhangs the rear of this strip.
+    hood = inside & (echo == 1) & (z > base + 9) & (z < base + 12)
+    assert hood.sum() == 20 and (hood & (cls == 4)).sum() == 18
+    report("hood first returns", hood)
+    report("hood high side", hood & (t < -1.5))
+    report("hood street edge", hood & (t > -.75))
+    report("ground or step under hood", inside & (z < base + 3))
+    # Compare with the old flat deck at Walk's own terrain seat. Fit
+    # just one slope perpendicular to the River Street drip edge.
+    seat = 15.212
+    height = z[hood] - seat
+    a = np.column_stack((np.ones(len(height)), t[hood]))
+    slope = np.linalg.lstsq(a, height, rcond=None)[0]
+    assert np.allclose(slope, [9.52, -.315], atol=.002)
+    error = []
+    for j in range(len(height)):
+        rest = np.arange(len(height)) != j
+        line = np.linalg.lstsq(a[rest], height[rest], rcond=None)[0]
+        error.append(np.abs(height[j] - np.array([10.3, np.median(height[rest]), a[j] @ line])))
+    flat, median, pitched = np.mean(error, axis=0)
+    assert pitched < .24 < median < flat
+    print(f"4703 River Street hood, leave-one-out MAE in ft: old deck {flat:.3f}, "
+          f"median {median:.3f}, slope {pitched:.3f}", file=sys.stderr)
+
+
 def check_restroom(i, footprint, x, y, z, cls, echo, report):
     """Compare the small enclosure with its own sidewalk, not a parcel or road grade."""
     import numpy as np
@@ -389,6 +422,9 @@ def compare():
             x0, y0, u, v = wall
             a, d = x - (761000 + x0), y - (2963000 + y0)
             s, t = a * u + d * v, a * v - d * u
+            if i == 4703:
+                assert not b[6] and not roof.any() and b[1] == 10.3
+                check_river_hood(footprint, x, y, z, cls, echo, t, base, report)
             if i == 12861:
                 from elm_church import check
                 check(s, t, z - base, roof)

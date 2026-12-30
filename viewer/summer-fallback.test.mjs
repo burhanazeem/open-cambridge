@@ -75,16 +75,16 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
     changed[6]=["new survey"];
     assert.equal(cityFallback(changed),null);
   }
-  // Four of the five courtyard and street models replace estimated gables.
+  // Both Pemberton models replace estimated gables along with four earlier homes.
   // The split house on Mt Pleasant (18185) also has a City solid.
-  for (const row of [3258,5000,5054,5123,5140,5913,6390,6912,18042,18107,18112,18185,18226]) {
+  for (const row of [3258,5000,5054,5123,5140,5913,6390,6912,18042,18078,18079,18107,18112,18185,18226]) {
     const b = B.find(candidate => candidate[4] === row);
     assert.ok(houseLook(b), "loaded model for " + row);
     assert.equal(cityFallback(b, districtStudy(b)), null);
   }
   // These outlines have authored exteriors and no City mesh. The
   // estimated gables and insets must stay out of the summer roof pass.
-  for (const row of [15609, 6415, 5866, 1037, 18011]) {
+  for (const row of [15609, 6415, 5866, 1037, 18011, 4703]) {
     const b = B.find(candidate => candidate[4] === row);
     const study = districtStudy(b);
     assert.ok(study, "authored exterior at " + row);
@@ -92,10 +92,10 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
     assert.equal(fittedPeak(b), study.height ?? b[1]);
     assert.ok(cityFallback(b, study));
   }
-  // The two right-of-way structures have no matched terrain solid. One
-  // has no source height either. Without the exterior drawing both must
-  // keep their original inset deck and the same estimated silhouette.
-  for (const [row,peak] of [[1037,8.6],[18011,9.2]]) {
+  // Keep the original roof when the right-of-way structures or
+  // River Street hood lose their drawings. The hood also falls back
+  // when the adjoining wall is unavailable.
+  for (const [row,peak] of [[1037,8.6],[18011,9.2],[4703,10.3]]) {
     const b=B.find(b=>b[4]===row);
     assert.equal(needsFittedRoof(b,true),true);
     assert.equal(fittedPeak(b,true),peak);
@@ -113,5 +113,5 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   // Keep the inset roof on the City footprint beside 289 Elm.
   const elmNeighbor = B.find(b => b[4] === 18128);
   assert.equal(cityFallback(elmNeighbor, districtStudy(elmNeighbor))?.form, "inset");
-  assert.deepEqual(counts,{gable:581, inset:527, study:68, mansard:4, shed:1, gambrel:2});
+  assert.deepEqual(counts,{gable:579, inset:526, study:69, mansard:4, shed:1, gambrel:2});
 });

@@ -6,6 +6,7 @@ import { finishNow } from "./slices.mjs";
 import { wallTone } from "./building-geometry.mjs";
 import { residentialRoofUV } from "./residential-roofs.mjs";
 import { current } from "./homes/identity.mjs";
+import { pathHeight } from "./homes/grade.mjs";
 
 const loaded = new Map(), waiting = new Map();
 // The building ID must still match, as for the plain shapes.
@@ -34,9 +35,16 @@ const porter = [
   [18101, "8d074f709807", [[-2650.72, 4118.96, 3.1847]], .45],
   [18099, "3e1cb2095763", [[-2650.72, 4118.96, 4.8251]], .45],
 ];
+// The two Pemberton buildings meet along a stepped party wall. Use the
+// bottoms of the two flights at 203-5 in each model's survey frame.
+const pemberton = [
+  [18078, "7365c6b677de", [[-5481.043, 4642.806, .18], [-5503.208, 4634.130, .01]], pathHeight],
+  [18079, "6479eb9c36fc", [[-5481.043, 4642.806, -.14808], [-5503.208, 4634.130, -.31808]], pathHeight],
+];
 const stairGrades = [
   [18042, "4151b946fb90", [[-4159.751, 6682.592, .490]]],
   ...porter,
+  ...pemberton,
   [18107, "8f671bff9d4f", [[-3531.289, 3582.245, .427]]],
   [18112, "0fff20fd57b4", [[-4107.530, 3566.909, -.758]]],
   [18185, "b0aeec4bd8a0", [[-3498.787, 3502.433, .010], [-3494.254, 3490.955, .316]]],
@@ -49,7 +57,26 @@ const stairGrades = [
 // 56 and the hedge below its sill are clearest in 2023 and the photo.
 // Estimate the last few feet in shade. Leave the hidden end entry open.
 const lane = [-26941, 40582, -26690, 40856];
+// The October 2024 plan shows pavers at 203-5. The adjacent north
+// gable photo shows brick at the meter wall and shrubs below the
+// first two side windows. Estimate the limits in shade. Leave the rest
+// of the parking court alone. See BZA 1140111, pp. 22 and 25.
+function onPembertonCourt(streets) {
+  const edge = [-54848,46324, -54797,46569, -54788,46568, -54756,46760, -54909,46792];
+  const ring = streets.parking?.[920]?.[0];
+  return ring && edge.every((v, i) => v === ring[30 + i]);
+}
 const approaches = new Map([
+  [18078, { onCourt: onPembertonCourt, view: [-5463.49, 4673.55, -5484.20, 4642.29, -5458.72, 4759.27],
+    axis: [-.20207, -.97937], pavers: [
+    [[-5510.151,4639.004], [-5496.773,4636.244], [-5497.612,4632.179], [-5510.990,4634.940]],
+    [[-5484.131,4645.408], [-5480.380,4644.634], [-5481.166,4640.824], [-5484.917,4641.598]],
+  ] }],
+  [18079, { onCourt: onPembertonCourt, view: [-5461.24, 4684.32, -5479.03, 4676.18, -5462.08, 4760.00],
+    axis: [-.20049, -.97970], pavers: [
+    [[-5493.176,4678.887], [-5477.501,4675.679], [-5475.702,4675.239], [-5474.912,4673.965],
+      [-5473.932,4673.764], [-5471.809,4684.139], [-5491.285,4688.125]],
+  ] }],
   [18100, { landingEdge: [-26721, 40901, -26288, 41358],
     landing: [[-2646.461,4117.182], [-2648.710,4114.809], [-2651.872,4117.845], [-2649.607,4120.204]] }],
   [18102, { landingEdge: lane,
@@ -58,12 +85,27 @@ const approaches = new Map([
     landing: [[-2690.522,4062.128], [-2694.022,4058.307], [-2701.279,4065.187], [-2697.715,4068.946]] }],
 ]);
 
-export function porterApproach(b, homes) {
+function approachFor(b) {
   const row = b[4], study = approaches.get(row);
   if (!study || !current || b[2] !== "BLDG") return;
-  const [, version] = porter.find(([n]) => n === row);
-  if (entryFor(b)?.file !== row + ".bin?v=" + version) return;
-  homes.paving.add(b, null, null, study);
+  const [, version] = stairGrades.find(([n]) => n === row);
+  if (entryFor(b)?.file === row + ".bin?v=" + version) return study;
+}
+
+// Pemberton Street faces the garages. A direct link to either of the
+// two rear homes can look back from the same mapped parking court. Each
+// view gives the eye, the target and a street point clear of the houses.
+export function houseCourt(b, streets) {
+  const study = approachFor(b);
+  if (study?.onCourt?.(streets)) return study.view;
+}
+
+export function measuredApproach(b, homes) {
+  const row = b[4], study = approachFor(b);
+  if (!study) return;
+  if (homes.paving.add(b, null, null, study) === false) return;
+  if (row === 18079) homes.shrubs.push(
+    [-5476.318,-4672.732,2.12,3.82], [-5477.405,-4670.862,1.24,1.1], [-5477.888,-4669.246,1.1,.88]);
   if (row === 18100) homes.shrubs.push(
     [-2651.79,-4115.40,1.76,1.35], [-2652.79,-4114.32,1.91,1.56], [-2653.89,-4113.17,1.81,1.37],
     [-2654.99,-4111.93,1.93,1.79], [-2655.98,-4111.01,1.77,1.61]);

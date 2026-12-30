@@ -81,11 +81,32 @@ test("illustrated planting beds stay off mapped routes and clear the tree invent
   const hits = [];
   for (const [row, {trees, shrubs}] of courts) {
     assert.ok(districtStudy(B.find((b) => b[4]===row)));
+    // Walk 2980 includes both photographed beds at 3 Brookline Pl.
+    // Check the entire shrub width and a clear strip beyond each rim.
+    if (row === 4256) {
+      assert.equal(trees.length, 0);
+      assert.equal(shrubs.length, 12);
+      const beds = [[-4.98,-0.38,2.315,4.445], [0.15,19.23,0.52,2.94]];
+      for (const [x,y,d] of shrubs) {
+        const a = x - 2413.52663, b = y + 6090.29103;
+        const u = 0.62019*a + 0.78445*b, v = 0.78445*a - 0.62019*b;
+        const [l,r,back,front] = beds[u < 0 ? 0 : 1];
+        assert.ok(u-d/2 > l && u+d/2 < r && v-d/2 > back && v+d/2 < front);
+      }
+      for (const [l,r,,front] of beds)
+        for (let along = l-0.08; along <= r+0.08; along += 0.2)
+          for (const out of [front+0.1, front+1.75, front+3.5]) {
+            const X = 2413.52663 + along*0.62019 + out*0.78445;
+            const Y = -6090.29103 + along*0.78445 - out*0.62019;
+            assert.ok(inside(streets.walks[2980], X*10, Y*10));
+          }
+    }
     for (const [x,y,d] of [...trees,...shrubs]) {
       assert.ok(d>0 && !walls.inside(x,y), String([row,x,y]));
       for (const key of ["roads","walks","footpaths","drives","parking"]) {
         const id = streets[key].findIndex((p) => inside(p, x*10, y*10));
         if (id < 0) continue;
+        if (row === 4256 && key === "walks" && id === 2980) continue;
         // The west parking area includes the photographed hedge along
         // the south wall of Lowell School. Require its narrow bed.
         if (row === 7932 && key === "parking" && id === 670) {

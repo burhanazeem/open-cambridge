@@ -95,7 +95,7 @@ async function fixture() {
         const court = study.courtView
           ? {
               nav: civicNav,
-              surface: n === 5470 || n === 5866 ? streets.footpaths : streets.parking,
+              surface: n === 4703 ? streets.walks : n === 5470 || n === 5866 ? streets.footpaths : streets.parking,
               walls: createWalls(B),
             }
           : null;
@@ -4051,6 +4051,7 @@ test("civic court views open on mapped parking or a public path with a clear ret
     assert.ok(!walls.inside(x, y));
     if (n === 5470 || n === 5866) assert.equal(road.name, "Education St");
     if (n === 5186) assert.equal(road.name, "Coolidge Ave");
+    if (n === 4703) assert.equal(road.name, "River St");
     let foot = [x, y];
     for (let i = 0; foot && i < (n === 5470 ? 821 : 300); i++) {
       const step = rejoin(walls, foot, road, 1);
@@ -4688,4 +4689,62 @@ test("the rail yard and square details stay off the adjacent structures", () => 
       for (const [path, depth] of form) for (const [x, , z = 0] of path) clear(x, depth + z);
     }
   }
+});
+
+test("the River Street hood retains every roof corner and the closed walking boundary", () => {
+  const { b, study, model, display, court } = rows.get(4703);
+  assert.deepEqual(b[5], [[849, 67.3897]]);
+  assert.equal(b[6], null);
+  assert.equal(display.index, model.index);
+  assert.notEqual(display.vertices, model.vertices);
+  assert.deepEqual(model.vertices, fallback(b).vertices);
+  const f = trace(4703)[0].f;
+  const profile = new Map();
+  for (let i = 0; i < model.vertices.length; i += 3) {
+    const [x, y, old] = model.vertices.slice(i, i + 3);
+    const [u, v, h] = display.vertices.slice(i, i + 3);
+    assert.equal(x, u);
+    assert.equal(y, v);
+    if (!old) {
+      assert.equal(h, 0);
+      continue;
+    }
+    const out = (x - f.X) * f.v - (y - f.Y) * f.u;
+    assert.ok(Math.abs(h - (9.52 - 0.315 * out)) < 0.001);
+    profile.set([x, y].join(), h);
+  }
+  assert.equal(profile.size, 6);
+  assert.equal(f.roof.length, 4);
+  assert.equal(+Math.max(...profile.values()).toFixed(1), b[1]);
+  for (const [distance, phone] of [
+    [11, true],
+    [38, false],
+    [512, true],
+  ]) {
+    const { box, glass, apron } = trace(4703, distance, phone)[0];
+    assert.equal(glass.length, 1);
+    assert.ok(glass[0][1] > 7.8 && glass[0][1] + glass[0][4] < 9.15, "transom above door");
+    const struts = box.filter((a) => a[7] > 0.9 && a[4] > 0.3);
+    assert.equal(struts.length, 2);
+    assert.ok(struts[0][0] < 1 && struts[1][0] > 4.5);
+    assert.ok(struts.every((a) => a[8] === -Math.PI / 2));
+    assert.ok(apron[0][0].every(([x, z]) => x > 0 && x < f.w && z <= 0));
+  }
+  assert.ok(court.walls.inside(f.X + 2 * f.u - f.v, f.Y + 2 * f.v + f.u));
+  const group = new Group(),
+    roof = [];
+  const { faces } = wallPlanes(display, dimensions(model), 1, null, null, (t) => roof.push(t));
+  const layer = districtLayer({
+    sites: new Map([[4703, study]]),
+    group,
+    near: [b],
+    field: {},
+    streets: {},
+    x: f.X,
+    y: f.Y,
+  });
+  assert.ok(layer.draw(b, faces, roof));
+  assert.equal(faces.length, 0, "remove the full-height box below the canopy");
+  assert.deepEqual(roof, f.roof);
+  layer.dispose();
 });

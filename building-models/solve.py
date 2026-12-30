@@ -876,7 +876,7 @@ def snap_opening_boxes(parts, boxes, cameras, photos_bgr, spec):
     for p in openings:
         # The edge search and supporting masses use straight sides in the
         # building frame. Keep the measured box on curved or turned openings.
-        if "turn" in p or p.get("style") == "round":
+        if "turn" in p or p.get("style") in ("round", "arched"):
             continue
         stats["total"] += 1
         ph_name = p["px"][0]

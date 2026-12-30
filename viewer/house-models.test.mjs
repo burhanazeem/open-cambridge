@@ -378,3 +378,63 @@ test("The steep sides of a mansard are roof, near and far, with no openings", as
   };
   assert.deepEqual([area(false), area(true)], [sides, sides]);
 });
+
+test("River Street keeps the separate hood only while its packed wall is present", async (t) => {
+  fakeCanvas(t);
+  const doc = globalThis.document;
+  t.after(() => {
+    if (doc === undefined) delete globalThis.document;
+    else globalThis.document = doc;
+  });
+  const ctx = new Proxy({}, { get: () => () => ({ width: 128, addColorStop() {} }), set: () => true });
+  globalThis.document = { createElement: () => ({ getContext: () => ctx }) };
+  const { districtStudy, districtLayer } = await import("./districts.mjs");
+  const { walkDetail } = await import("./walk-visibility.mjs");
+  const { B, streets } = await readCity();
+  const wall = B.find(b => b[4] === 4700), hood = B.find(b => b[4] === 4703);
+  const design = districtStudy(hood), [x, y] = design.courtView;
+  const { row, fits } = design.backing;
+  assert.equal(row, wall[4]);
+  await ensureTiles(x, y);
+  const model = shellInputs([wall], 1e5, 1e5).houses[0].model;
+  const before = model.vertices.slice();
+  assert.ok(fits(wall, model));
+  assert.ok(!fits(wall, undefined));
+  assert.ok(!fits(wall.with(5, []), model));
+  assert.ok(!fits(wall.with(6, null), model));
+  assert.ok(!fits(wall, { ...model, vertices: before.with(51, before[51] + .2) }));
+  assert.ok(!fits(wall, { ...model, index: model.index.with(18, 17) }));
+
+  function sample(near, { hold, skip, plain, off } = {}) {
+    const group = new T.Group(), mats = {};
+    for (const name of ["boards", "brick", "glass", "solid", "shingle"])
+      mats[name] = { mat: new T.MeshLambertMaterial() };
+    const sites = new Map([[4703, design]]);
+    const layer = off ? undefined : districtLayer({ sites, group, near, x, y, streets, field: {}, sky: {} });
+    const detail = hold ? { ...walkDetail, keepFallback: new Set([row]) } : walkDetail;
+    houses(group, near, new Set(skip ? [wall[0]] : []), mats, plain, streets, x, y,
+      null, null, null, layer, detail, new Map());
+    layer?.finish();
+    const active = !!layer?.affected.has(4703);
+    const screen = group.getObjectByName("District screens");
+    assert.equal(!!screen, active);
+    if (active) {
+      assert.ok(screen.geometry.index);
+      for (const m of group.children.filter(o => o.name.startsWith("District "))) {
+        const ids = m.userData.rows ?? m.userData.instances;
+        assert.ok(ids.length && ids.every(id => id === 4703), m.name);
+      }
+    }
+    assert.ok(!layer?.affected.has(row));
+    return active;
+  }
+  assert.ok(sample([wall, hood]));
+  assert.ok(!sample([hood]));
+  assert.ok(!sample([hood, wall], { skip: true }));
+  assert.ok(!sample([hood, wall], { hold: true }));
+  assert.ok(!sample([wall, hood], { plain: true }));
+  assert.ok(!sample([wall, hood], { off: true }));
+  assert.ok(sample([hood, wall]));
+  assert.deepEqual(model.vertices, before);
+  assert.deepEqual(before, packed.get(row).at);
+});

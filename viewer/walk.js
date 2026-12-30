@@ -49,6 +49,7 @@ import { elmwoodTrees } from "./homes/elmwood-trees.mjs";
 import { clearYardDoors } from "./outbuildings/crowns.mjs";
 import { fitCivicCrowns, squareLindens } from "./civic/yard-crowns.mjs";
 import { windsorElm } from "./neighborhood-east-windsor.mjs";
+import { auburnTree } from "./neighborhood-east-crowns.mjs";
 import { useHouseShell, studyRoofs } from "./residential-studies.mjs";
 import { projectSources } from "./commercial.mjs";
 import { exteriorSource } from "./district-sources.mjs";
@@ -139,7 +140,7 @@ import { sheltersAt, railingRest, riverPath, matchingRailings } from "./river-pa
 import { buildingSite, createTerrain, drapeGeometry, drapeGeometrySteps, drapeGroundSteps, drapeDetails, drapeDetailsSteps, drapeSquareDetails, drapePropsSteps, drapeTreeSteps, seatBuildingsSteps } from "./terrain.js";
 import { materials, sky, clamp } from "./finishes.js";
 import { modelNote } from "./house-models.mjs";
-import { courtPaving, courtTree, houseSeats } from "./house-details.mjs";
+import { courtPaving, courtTree, houseCourt, houseSeats } from "./house-details.mjs";
 import { housesSteps, ensureTiles, hasHouse, hasModel, hasOpenings, modelFor, skylinePaint, setFacadeSharpness, shellInputs } from "./houses.js";
 import { art } from "./architecture.js";
 import { blockRetirement, dispose, disposeMaterials, publishReused } from "./dispose.js";
@@ -2257,8 +2258,11 @@ function sceneStatus() {
 function describeTree(p, level) {
   const record = treeRecords.get(p);
   let shape = record && treeShape(record[1]);
-  if (record?.[1] === 8683 && !state.plain && state.districts && byRow.has(5754))
-    shape = windsorElm(shape, p, districtStudy(byRow.get(5754), terrain.enabled));
+  if (shape && !state.plain && state.districts) {
+    if (record[1] === 8683 && byRow?.has(5754))
+      shape = windsorElm(shape, p, districtStudy(byRow.get(5754), terrain.enabled));
+    else shape = auburnTree(record[1], p, shape, byRow, terrain.enabled);
+  }
   return [p[0] / 10, -p[1] / 10, p[2] || 11, level === 2,
     record?.[0], record?.[1], shape, level];
 }
@@ -5453,10 +5457,11 @@ async function jump(i, initial = false, targetRow, address) {
   // Only a direct link to a drawn exterior needs this sight line.
   // Searches still approach from the named street. Keep the lot's
   // original focus for roof mode and the existing Geometry camera.
-  const exterior = initial && targetRow && !address && !state.envelope && !state.roof &&
-    !state.plain && state.districts && !hasHouse(targetRow) && districtStudy(targetRow);
+  const direct = initial && targetRow && !address && !state.envelope && !state.roof && !state.plain && state.districts;
+  const house = direct && hasHouse(targetRow);
+  const exterior = direct && !house && districtStudy(targetRow);
   const view = exterior?.streetView;
-  const court = terrain.enabled && exterior?.courtView;
+  const court = terrain.enabled && (house ? houseCourt(targetRow, streets) : exterior?.courtView);
   const street = view && nav.nearest(view[0], view[1], {
     dx: view[2] - view[0], dy: view[3] - view[1], maxDist: 4,
   });
@@ -5475,11 +5480,12 @@ async function jump(i, initial = false, targetRow, address) {
     x = view[2];
     y = view[3];
   } else if (court && !walls.inside(court[0], court[1])) {
-    // 51 Moulton faces a parking court over 300 feet from the road.
-    // Keep the nearest path for returning to street navigation.
+    // Some doors face a parking court well back from the road.
+    // At Pemberton the nearest point would lead back through a house.
     x = court[2];
     y = court[3];
-    pos = nav.nearest(court[0], court[1], { dx: x - court[0], dy: y - court[1] });
+    const [sx, sy] = house ? court.slice(4) : court;
+    pos = nav.nearest(sx, sy, { dx: x - court[0], dy: y - court[1] });
     foot = court.slice(0, 2);
   } else {
     // A corner lot can have doors on two streets. Face the one that was searched.

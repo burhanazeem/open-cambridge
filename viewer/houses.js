@@ -26,7 +26,7 @@ import {
 } from "./building-geometry.mjs";
 export { fallback };
 import { chimneyRow, finishParts, houseLook, paintOver, tiles as houseTiles } from "./house-models.mjs";
-import { detailFor, detailsNear, drawDetailSteps, isMeasured, porterApproach } from "./house-details.mjs";
+import { detailFor, detailsNear, drawDetailSteps, isMeasured, measuredApproach } from "./house-details.mjs";
 import manifest from "../walk/tiles/index.json" with { type: "json" };
 const tiles = new Map(),
   models = new Map(),
@@ -359,7 +359,17 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     const hold = look && detail.keepFallback?.has(row) && distance < detail.entry;
     const own = look && !hold ? drawn.get(row) : undefined;
     const distant = !plain && distantSites?.get(row);
-    const design = !plain && (district?.sites.get(row) ?? distant);
+    let design = !plain && (district?.sites.get(row) ?? distant);
+    // A separately mapped door hood can meet a particular packed wall.
+    // Never extend a return into a substitute wall or a recovered tile
+    // still being held on its fallback. Leave the host building untouched.
+    if (design?.backing) {
+      const { row: host, fits } = design.backing;
+      const other = near.find((item) => item[4] === host);
+      if (!other || skip.has(other[0]) || !houseLook(other) || isMeasured(other) ||
+          (detail.keepFallback?.has(host) && distanceTo(other, x, y) < detail.entry) ||
+          !fits(other, drawn.get(host))) design = undefined;
+    }
     const outlined = drawnOnFootprint(b, design) || (!plain && !design && avenue && estimatedHeight(b));
     const official = own ?? (outlined ? undefined : models.get(row));
     if (look && !own) (group.userData.fallbackHouses ??= new Set()).add(row);
@@ -491,7 +501,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     // The finished model has its own windows, doors, porches and chimney.
     const finished = own && !ready && distance < detail.entry && detailFor(b);
     if (finished) {
-      if (homes) porterApproach(b, homes);
+      if (homes) measuredApproach(b, homes);
       const shingle = paintOver(look.roof, mats.shingle.mat, .45).toArray();
       const surfaces = {
         wall: finished.siding
