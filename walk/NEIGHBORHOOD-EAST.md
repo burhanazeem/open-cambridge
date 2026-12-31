@@ -1321,3 +1321,15 @@ tower and the north corner. One by Antony-22 from 2023 (CC BY-SA 4.0) shows the
 building across the river. Windows, glass block, the canopy and the clock were scaled
 from them. The south end, the back and its windows are estimated, and the
 rooftop equipment is simplified from the lidar.
+
+### Former Beth Israel Synagogue
+
+The brick synagogue at 238 Columbia Street (row 15860), now condominiums, dates
+from the early 1900s. Its walls, gable and two pointed towers stay on the City's 2010
+model, which agrees with the 2021 lidar. The drawing adds eaves around the towers and
+the front gable, which the model leaves out.
+
+Tim Pierce's 2010 photograph (CC BY-SA 3.0) shows the Columbia Street front and the
+south side of the taller tower. Openings and stonework were scaled from it. The
+shorter tower's windows are partly hidden by a tree and mirror the taller one. The
+other sides, their windows and the plain stone panels over the arch are estimated.
