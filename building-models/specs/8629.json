@@ -1,0 +1,1215 @@
+{
+ "address": "39 Roberts Rd",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8629,
+ "lot": "141-7",
+ "building_id": "999-3595",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761938.6287516693,
+   2962695.4411126208
+  ],
+  "x_axis_deg": 167.7249429267248,
+  "z0_navd88_ft": 15.551150000000032
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/11371.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "3b846c4c995292443502a2dc6a12e1f61931c41b2e79072d92cf215cf7dfae14"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/11371.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "213d4b5e24b10ecf3a4800621144cfffdec1ec78f4cf6df68fc77185c01e02cf"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11371",
+    "exterior": [
+     [
+      "Style",
+      "MULT-RESDNCE"
+     ],
+     [
+      "Occupancy",
+      "4-8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "2.5"
+     ],
+     [
+      "Exterior Wall Type",
+      "ASBSTOS-SHNG"
+     ],
+     [
+      "Roof Material",
+      "ASPHALT-SHNG"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3724"
+     ],
+     [
+      "Year Built",
+      "1920"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3ff611226ec35e1d963abb6a0f334ab9476f0532",
+   "local_edits": false,
+   "fingerprint": "1cc19587ec81"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "low",
+    "date": "2026-12-29"
+   },
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "low",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 92,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": 0.03,
+   "within_1ft": 0.837,
+   "over_3ft": 0.12,
+   "inset_ft": 0.75
+  },
+  "walk_today": {
+   "returns": 92,
+   "covered": 1.0,
+   "median_ft": 4.93,
+   "bias_ft": 4.93,
+   "within_1ft": 0.0,
+   "over_3ft": 1.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "record": 25,
+   "guess": 14
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "39 Roberts Rd",
+  "notes": [
+   "Permit drawings in the City record (219297, November 3, 2021): back elevation of the two story porch at 1/4 inch to the foot. The decks, posts and railings come from it.",
+   "The City draws this back porch as its own outline. The house in front of it is a different row.",
+   "The laser puts the upper deck at 12.5 ft, which matches the drawing, and shows the stair in the notch.",
+   "The City photos for this address show the house, not this porch, so no photo was used."
+  ],
+  "unresolved": [
+   "The drawing shows one side only, so the stair direction comes from the laser and the step count is a guess."
+  ],
+  "corners": {
+   "A.fl": [
+    -3.4,
+    10.3,
+    12.5
+   ],
+   "A.fr": [
+    -3.4,
+    -4.2,
+    12.5
+   ],
+   "A.bl": [
+    4.1,
+    10.3,
+    12.5
+   ],
+   "A.br": [
+    4.1,
+    -4.2,
+    12.5
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "first deck",
+    "from": "record",
+    "area": [
+     -3.4,
+     4.3,
+     -4.0,
+     10.1
+    ],
+    "top": 4.1,
+    "base": 3.5,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "upper deck",
+    "from": "laser",
+    "area": [
+     -3.4,
+     4.3,
+     -4.0,
+     10.1
+    ],
+    "top": 12.5,
+    "base": 11.9,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair landing",
+    "from": "laser",
+    "area": [
+     -3.4,
+     0.8,
+     -13.1,
+     -10.4
+    ],
+    "top": 4.1,
+    "base": 3.5,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "post 1",
+    "from": "record",
+    "area": [
+     3.75,
+     4.25,
+     9.549999999999999,
+     10.049999999999999
+    ],
+    "top": 16.1,
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "post 2",
+    "from": "record",
+    "area": [
+     3.75,
+     4.25,
+     4.95,
+     5.45
+    ],
+    "top": 16.1,
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "post 3",
+    "from": "record",
+    "area": [
+     3.75,
+     4.25,
+     0.65,
+     1.15
+    ],
+    "top": 16.1,
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "post 4",
+    "from": "record",
+    "area": [
+     3.75,
+     4.25,
+     -3.95,
+     -3.45
+    ],
+    "top": 16.1,
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "post 5",
+    "from": "record",
+    "area": [
+     -3.35,
+     -2.85,
+     9.549999999999999,
+     10.049999999999999
+    ],
+    "top": 16.1,
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "post 6",
+    "from": "record",
+    "area": [
+     -3.35,
+     -2.85,
+     -3.95,
+     -3.45
+    ],
+    "top": 16.1,
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "stair post",
+    "from": "guess",
+    "area": [
+     0.4,
+     0.8,
+     -13.1,
+     -12.7
+    ],
+    "top": 8.2,
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "stair post 2",
+    "from": "guess",
+    "area": [
+     0.4,
+     0.8,
+     -10.8,
+     -10.4
+    ],
+    "top": 8.2,
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 end post",
+    "from": "record",
+    "area": [
+     -3.27,
+     -2.93,
+     9.629999999999999,
+     9.969999999999999
+    ],
+    "z": [
+     3.9,
+     7.72
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 end post 2",
+    "from": "record",
+    "area": [
+     3.83,
+     4.17,
+     9.629999999999999,
+     9.969999999999999
+    ],
+    "z": [
+     3.9,
+     7.72
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 4 end post 3",
+    "from": "record",
+    "area": [
+     3.83,
+     4.17,
+     -3.87,
+     -3.5300000000000002
+    ],
+    "z": [
+     3.9,
+     7.72
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail 4",
+    "from": "record",
+    "line": [
+     [
+      -3.1,
+      9.799999999999999,
+      3.98
+     ],
+     [
+      4.0,
+      9.799999999999999,
+      3.98
+     ]
+    ],
+    "h": 3.62
+   },
+   {
+    "type": "rail",
+    "name": "deck rail 4 2",
+    "from": "record",
+    "line": [
+     [
+      4.0,
+      9.799999999999999,
+      3.98
+     ],
+     [
+      4.0,
+      -3.7,
+      3.98
+     ]
+    ],
+    "h": 3.62
+   },
+   {
+    "type": "block",
+    "name": "deck rail 12 end post",
+    "from": "record",
+    "area": [
+     -3.27,
+     -2.93,
+     9.629999999999999,
+     9.969999999999999
+    ],
+    "z": [
+     12.3,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 12 end post 2",
+    "from": "record",
+    "area": [
+     3.83,
+     4.17,
+     9.629999999999999,
+     9.969999999999999
+    ],
+    "z": [
+     12.3,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "deck rail 12 end post 3",
+    "from": "record",
+    "area": [
+     3.83,
+     4.17,
+     -3.87,
+     -3.5300000000000002
+    ],
+    "z": [
+     12.3,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "deck rail 12",
+    "from": "record",
+    "line": [
+     [
+      -3.1,
+      9.799999999999999,
+      12.38
+     ],
+     [
+      4.0,
+      9.799999999999999,
+      12.38
+     ]
+    ],
+    "h": 3.62
+   },
+   {
+    "type": "rail",
+    "name": "deck rail 12 2",
+    "from": "record",
+    "line": [
+     [
+      4.0,
+      9.799999999999999,
+      12.38
+     ],
+     [
+      4.0,
+      -3.7,
+      12.38
+     ]
+    ],
+    "h": 3.62
+   },
+   {
+    "type": "block",
+    "name": "upper stair rail end post",
+    "from": "record",
+    "area": [
+     3.83,
+     4.17,
+     -3.87,
+     -3.5300000000000002
+    ],
+    "z": [
+     12.3,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "upper stair rail end post 2",
+    "from": "record",
+    "area": [
+     0.63,
+     0.9700000000000001,
+     -3.87,
+     -3.5300000000000002
+    ],
+    "z": [
+     12.3,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "upper stair rail",
+    "from": "record",
+    "line": [
+     [
+      4.0,
+      -3.7,
+      12.38
+     ],
+     [
+      0.8,
+      -3.7,
+      12.38
+     ]
+    ],
+    "h": 3.62
+   },
+   {
+    "type": "block",
+    "name": "landing rail end post",
+    "from": "record",
+    "area": [
+     0.42999999999999994,
+     0.77,
+     -10.77,
+     -10.43
+    ],
+    "z": [
+     3.9,
+     7.72
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "landing rail end post 2",
+    "from": "record",
+    "area": [
+     0.42999999999999994,
+     0.77,
+     -13.07,
+     -12.73
+    ],
+    "z": [
+     3.9,
+     7.72
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "landing rail end post 3",
+    "from": "record",
+    "area": [
+     -3.27,
+     -2.93,
+     -13.07,
+     -12.73
+    ],
+    "z": [
+     3.9,
+     7.72
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "landing rail",
+    "from": "record",
+    "line": [
+     [
+      0.6,
+      -10.6,
+      3.98
+     ],
+     [
+      0.6,
+      -12.9,
+      3.98
+     ]
+    ],
+    "h": 3.62
+   },
+   {
+    "type": "rail",
+    "name": "landing rail 2",
+    "from": "record",
+    "line": [
+     [
+      0.6,
+      -12.9,
+      3.98
+     ],
+     [
+      -3.1,
+      -12.9,
+      3.98
+     ]
+    ],
+    "h": 3.62
+   },
+   {
+    "type": "mass",
+    "name": "stair 1",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -10.4,
+     -9.836666666666668
+    ],
+    "top": 4.8,
+    "base": 3.85,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 2",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -9.866666666666667,
+     -9.303333333333335
+    ],
+    "top": 5.5,
+    "base": 4.55,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 3",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -9.333333333333334,
+     -8.770000000000001
+    ],
+    "top": 6.2,
+    "base": 5.25,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 4",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -8.8,
+     -8.236666666666668
+    ],
+    "top": 6.9,
+    "base": 5.95,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 5",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -8.266666666666667,
+     -7.703333333333334
+    ],
+    "top": 7.6,
+    "base": 6.65,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 6",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -7.733333333333334,
+     -7.170000000000001
+    ],
+    "top": 8.3,
+    "base": 7.35,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 7",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -7.199999999999999,
+     -6.636666666666666
+    ],
+    "top": 9.0,
+    "base": 8.05,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 8",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -6.666666666666666,
+     -6.103333333333333
+    ],
+    "top": 9.7,
+    "base": 8.75,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 9",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -6.133333333333334,
+     -5.57
+    ],
+    "top": 10.4,
+    "base": 9.45,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 10",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -5.6000000000000005,
+     -5.036666666666667
+    ],
+    "top": 11.1,
+    "base": 10.15,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 11",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -5.066666666666667,
+     -4.503333333333334
+    ],
+    "top": 11.8,
+    "base": 10.85,
+    "material": "deck"
+   },
+   {
+    "type": "mass",
+    "name": "stair 12",
+    "from": "guess",
+    "area": [
+     -3.4,
+     0.8,
+     -4.533333333333333,
+     -3.97
+    ],
+    "top": 12.5,
+    "base": 11.55,
+    "material": "deck"
+   }
+  ],
+  "colors": {
+   "deck": "#9a8b75",
+   "trim": "#e8e6e0"
+  }
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     -3.4,
+     -13.2
+    ],
+    [
+     -3.4,
+     10.1
+    ],
+    [
+     4.3,
+     10.1
+    ],
+    [
+     4.3,
+     6.1
+    ],
+    [
+     4.3,
+     -4.1
+    ],
+    [
+     0.8,
+     -4.1
+    ],
+    [
+     0.8,
+     -13.2
+    ],
+    [
+     -3.4,
+     -13.2
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     8.4,
+     22.7
+    ],
+    [
+     7.8,
+     45.9
+    ],
+    [
+     28.1,
+     46.4
+    ],
+    [
+     30.7,
+     46.5
+    ],
+    [
+     31.3,
+     23.3
+    ],
+    [
+     8.4,
+     22.7
+    ]
+   ],
+   [
+    [
+     -5.7,
+     29.5
+    ],
+    [
+     -7.0,
+     29.5
+    ],
+    [
+     -7.0,
+     28.0
+    ],
+    [
+     -51.6,
+     27.0
+    ],
+    [
+     -51.7,
+     28.7
+    ],
+    [
+     -51.8,
+     35.1
+    ],
+    [
+     -52.1,
+     50.4
+    ],
+    [
+     -18.1,
+     51.3
+    ],
+    [
+     -14.2,
+     51.2
+    ],
+    [
+     -8.6,
+     51.3
+    ],
+    [
+     -7.7,
+     51.3
+    ],
+    [
+     -7.7,
+     50.4
+    ],
+    [
+     -2.6,
+     50.5
+    ],
+    [
+     -1.5,
+     50.5
+    ],
+    [
+     -1.4,
+     46.2
+    ],
+    [
+     -1.3,
+     41.0
+    ],
+    [
+     1.1,
+     41.0
+    ],
+    [
+     1.3,
+     29.7
+    ],
+    [
+     -2.1,
+     29.6
+    ],
+    [
+     -5.7,
+     29.5
+    ]
+   ],
+   [
+    [
+     38.2,
+     9.3
+    ],
+    [
+     38.5,
+     51.5
+    ],
+    [
+     51.8,
+     51.5
+    ],
+    [
+     52.1,
+     53.3
+    ],
+    [
+     61.1,
+     53.2
+    ],
+    [
+     62.4,
+     53.2
+    ],
+    [
+     62.4,
+     51.6
+    ],
+    [
+     76.0,
+     51.5
+    ],
+    [
+     75.7,
+     9.0
+    ],
+    [
+     73.9,
+     9.1
+    ],
+    [
+     58.0,
+     9.2
+    ],
+    [
+     54.8,
+     9.2
+    ],
+    [
+     40.9,
+     9.3
+    ],
+    [
+     38.2,
+     9.3
+    ]
+   ],
+   [
+    [
+     -3.4,
+     10.1
+    ],
+    [
+     -3.4,
+     -13.2
+    ],
+    [
+     -3.7,
+     -15.3
+    ],
+    [
+     -8.0,
+     -15.3
+    ],
+    [
+     -8.0,
+     -20.6
+    ],
+    [
+     -39.7,
+     -20.6
+    ],
+    [
+     -39.7,
+     -10.4
+    ],
+    [
+     -45.0,
+     -10.4
+    ],
+    [
+     -45.0,
+     -4.5
+    ],
+    [
+     -45.0,
+     0.4
+    ],
+    [
+     -45.1,
+     7.0
+    ],
+    [
+     -40.0,
+     7.0
+    ],
+    [
+     -40.0,
+     17.2
+    ],
+    [
+     -8.7,
+     17.2
+    ],
+    [
+     -8.7,
+     12.8
+    ],
+    [
+     -3.4,
+     12.8
+    ],
+    [
+     -3.4,
+     10.1
+    ]
+   ],
+   [
+    [
+     -3.0,
+     -63.5
+    ],
+    [
+     -21.2,
+     -63.6
+    ],
+    [
+     -21.2,
+     -60.2
+    ],
+    [
+     -39.7,
+     -60.3
+    ],
+    [
+     -39.7,
+     -58.2
+    ],
+    [
+     -43.5,
+     -58.2
+    ],
+    [
+     -43.5,
+     -57.2
+    ],
+    [
+     -43.5,
+     -50.6
+    ],
+    [
+     -39.6,
+     -50.3
+    ],
+    [
+     -39.6,
+     -47.6
+    ],
+    [
+     -39.6,
+     -46.7
+    ],
+    [
+     -41.3,
+     -46.7
+    ],
+    [
+     -41.3,
+     -40.9
+    ],
+    [
+     -39.8,
+     -40.9
+    ],
+    [
+     -39.8,
+     -34.6
+    ],
+    [
+     -14.5,
+     -34.5
+    ],
+    [
+     -14.5,
+     -32.6
+    ],
+    [
+     -9.1,
+     -32.5
+    ],
+    [
+     -9.1,
+     -34.6
+    ],
+    [
+     -2.3,
+     -34.6
+    ],
+    [
+     -2.3,
+     -37.4
+    ],
+    [
+     -2.2,
+     -48.7
+    ],
+    [
+     -2.2,
+     -53.1
+    ],
+    [
+     -2.2,
+     -60.1
+    ],
+    [
+     -3.0,
+     -60.1
+    ],
+    [
+     -3.0,
+     -63.5
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -10.4,
+    11.3,
+    8
+   ],
+   "y": [
+    -20.2,
+    17.1,
+    13
+   ],
+   "hundredths": [
+    "-63 -63 -60 -57 -53 -49 -46 -42 -38 -35 -32 -35 -53",
+    "-57 -48 -50 -49 -46 -42 -39 -35 -31 -28 -28 -42 -61",
+    "-49 -33 -19 -27 -32 -31 -28 -25 -21 -20 -27 -40 -50",
+    "-39 -26 -1 13 2 -12 -15 -13 -10 -14 -17 -20 -29",
+    "-23 -13 15 35 42 27 13 3 9 17 5 4 2",
+    "-9 -2 19 34 39 30 29 33 29 19 16 17 19",
+    "2 6 15 22 22 24 30 34 30 20 20 22 35",
+    "5 6 6 10 7 13 17 26 26 22 21 27 49"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -3.4,
+   -13.1,
+   -2.13,
+   4.3,
+   10.1,
+   16.12
+  ],
+  "sqft": {
+   "deck": 682.9,
+   "trim": 525.0
+  }
+ }
+}

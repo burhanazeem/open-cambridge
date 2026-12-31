@@ -1,0 +1,3362 @@
+{
+ "address": "14-16 1/2 Magnolia Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8598,
+ "lot": "141-76",
+ "building_id": "281-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762195.9202145481,
+   2962650.8016394144
+  ],
+  "x_axis_deg": 80.97366507792282,
+  "z0_navd88_ft": 12.762441666666621
+ },
+ "checked": "2026-12-31",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/11434.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "72e29b0eb8a1df5a9ca5de1bc1c83aa29c626c22e777e01d04b518ae24ff7086"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11434",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENT"
+     ],
+     [
+      "Number of Stories",
+      "1"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "988"
+     ],
+     [
+      "Year Built",
+      "1903"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3ff611226ec35e1d963abb6a0f334ab9476f0532",
+   "local_edits": false,
+   "fingerprint": "1cc19587ec81"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 341,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": 0.22,
+   "within_1ft": 0.994,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 341,
+   "covered": 1.0,
+   "median_ft": 0.84,
+   "bias_ft": 0.84,
+   "within_1ft": 0.642,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1240,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "photo": 169,
+   "guess": 6
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1176363296347538,
+    -0.6806618918548013,
+    0.9861597067237373,
+    -56.32327633658362,
+    24.244378149168654,
+    7.3998827404129255,
+    1173.21743971946
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 4.170249113662926,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "14-16 1/2 Magnolia Ave",
+  "notes": [
+   "The City photo filed for this address shows row 8601 next door, and only the edge of this building. The camera for that photo comes from row 8601.",
+   "Some of this comes from real estate listing photos of 16 1/2 Magnolia Ave that a contributor supplied (https://www.zillow.com/homedetails/16-1-2-Magnolia-Ave-16-2-Cambridge-MA-02138/56433283_zpid/). They were used only for measuring and are not included here. Their dates are not known.",
+   "The front and right side come from one listing photo. Its camera was solved from the laser roof corners, which land within 2 to 7 pixels of the photo, in a photo 1536 pixels wide. Wall edges fit within 11 pixels. Expect the front to be good to about half a foot, and the windows toward the back of the right side to about 1.5 feet.",
+   "Row 8601 has the same design, so its City photo was used as a check on the window positions along the right side.",
+   "The left side shows two columns of windows on the lower floors in the listing photos. Their third-floor windows are a guess.",
+   "The laser returns in the bay are mixed, so its full height comes from the listing photo."
+  ],
+  "unresolved": [
+   "The back is not shown in any photo and is left plain. That means unseen, not known to be blank.",
+   "The front part of the left side is not shown in any photo.",
+   "A tree and the right porch column hide part of the porch wall. A dark opening behind that column is not drawn."
+  ],
+  "corners": {
+   "A.fl": [
+    -22.1,
+    14.3,
+    36.6
+   ],
+   "A.fr": [
+    -22.1,
+    -14.2,
+    36.6
+   ],
+   "A.bl": [
+    23.9,
+    14.3,
+    36.6
+   ],
+   "A.br": [
+    23.9,
+    -14.2,
+    36.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      757,
+      172,
+      -24.61,
+      41.82,
+      36.46
+     ],
+     [
+      911,
+      117,
+      -24.66,
+      35.62,
+      36.46
+     ],
+     [
+      1061,
+      145,
+      -21.39,
+      31.49,
+      36.46
+     ],
+     [
+      1221,
+      558,
+      24.21,
+      31.13,
+      36.66
+     ]
+    ],
+    "edges": [
+     [
+      917,
+      209,
+      935,
+      1083,
+      -24.66,
+      35.62
+     ],
+     [
+      1058,
+      234,
+      1089,
+      1083,
+      -21.39,
+      31.49
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "from": "laser",
+    "area": [
+     [
+      -22.2,
+      -13.6
+     ],
+     [
+      -22.2,
+      13.6
+     ],
+     [
+      23.6,
+      13.6
+     ],
+     [
+      23.6,
+      -13.6
+     ]
+    ],
+    "top": 36.6,
+    "overhang": 0.0,
+    "material": "wood"
+   },
+   {
+    "type": "mass",
+    "name": "bay",
+    "from": "photo",
+    "area": [
+     [
+      -20.5,
+      -13.5
+     ],
+     [
+      -21.9,
+      -13.7
+     ],
+     [
+      -24.95,
+      -9.8
+     ],
+     [
+      -24.95,
+      -3.6
+     ],
+     [
+      -21.9,
+      -0.1
+     ],
+     [
+      -20.5,
+      -0.1
+     ]
+    ],
+    "top": 36.58,
+    "overhang": 0.0,
+    "material": "wood"
+   },
+   {
+    "type": "block",
+    "name": "roof edge",
+    "from": "photo",
+    "area": [
+     [
+      -23.2,
+      -13.66
+     ],
+     [
+      -25.95,
+      -10.14
+     ],
+     [
+      -25.95,
+      -3.23
+     ],
+     [
+      -23.2,
+      -0.07
+     ],
+     [
+      -23.2,
+      14.6
+     ],
+     [
+      24.6,
+      14.6
+     ],
+     [
+      24.6,
+      -14.6
+     ],
+     [
+      -21.13,
+      -14.6
+     ],
+     [
+      -22.33,
+      -14.77
+     ],
+     [
+      -22.47,
+      -14.6
+     ],
+     [
+      -23.2,
+      -14.6
+     ]
+    ],
+    "z": [
+     36.050000000000004,
+     36.85
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "roof top",
+    "from": "photo",
+    "area": [
+     [
+      -23.0,
+      -13.59
+     ],
+     [
+      -25.75,
+      -10.08
+     ],
+     [
+      -25.75,
+      -3.3
+     ],
+     [
+      -23.0,
+      -0.14
+     ],
+     [
+      -23.0,
+      14.4
+     ],
+     [
+      24.4,
+      14.4
+     ],
+     [
+      24.4,
+      -14.4
+     ],
+     [
+      -21.14,
+      -14.4
+     ],
+     [
+      -22.25,
+      -14.56
+     ],
+     [
+      -22.37,
+      -14.4
+     ],
+     [
+      -23.0,
+      -14.4
+     ]
+    ],
+    "z": [
+     36.7,
+     36.93
+    ],
+    "material": "roof"
+   },
+   {
+    "type": "block",
+    "name": "cornice",
+    "from": "photo",
+    "area": [
+     [
+      -22.8,
+      -13.52
+     ],
+     [
+      -25.55,
+      -10.01
+     ],
+     [
+      -25.55,
+      -3.38
+     ],
+     [
+      -22.8,
+      -0.22
+     ],
+     [
+      -22.8,
+      14.2
+     ],
+     [
+      24.2,
+      14.2
+     ],
+     [
+      24.2,
+      -14.2
+     ],
+     [
+      -21.16,
+      -14.2
+     ],
+     [
+      -22.16,
+      -14.34
+     ],
+     [
+      -22.27,
+      -14.2
+     ],
+     [
+      -22.8,
+      -14.2
+     ]
+    ],
+    "z": [
+     35.65,
+     36.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "frieze",
+    "from": "photo",
+    "area": [
+     [
+      -22.34,
+      -13.36
+     ],
+     [
+      -25.09,
+      -9.85
+     ],
+     [
+      -25.09,
+      -3.55
+     ],
+     [
+      -22.34,
+      -0.39
+     ],
+     [
+      -22.34,
+      13.74
+     ],
+     [
+      23.74,
+      13.74
+     ],
+     [
+      23.74,
+      -13.74
+     ],
+     [
+      -21.19,
+      -13.74
+     ],
+     [
+      -21.96,
+      -13.85
+     ],
+     [
+      -22.05,
+      -13.74
+     ],
+     [
+      -22.34,
+      -13.74
+     ]
+    ],
+    "z": [
+     33.35,
+     35.7
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "blue line",
+    "from": "photo",
+    "area": [
+     [
+      -22.4,
+      -13.39
+     ],
+     [
+      -25.15,
+      -9.87
+     ],
+     [
+      -25.15,
+      -3.53
+     ],
+     [
+      -22.4,
+      -0.37
+     ],
+     [
+      -22.4,
+      13.8
+     ],
+     [
+      23.8,
+      13.8
+     ],
+     [
+      23.8,
+      -13.8
+     ],
+     [
+      -21.19,
+      -13.8
+     ],
+     [
+      -21.99,
+      -13.91
+     ],
+     [
+      -22.08,
+      -13.8
+     ],
+     [
+      -22.4,
+      -13.8
+     ]
+    ],
+    "z": [
+     33.1,
+     33.4
+    ],
+    "material": "blue"
+   },
+   {
+    "type": "block",
+    "name": "water table",
+    "from": "photo",
+    "area": [
+     [
+      -22.38,
+      -13.38
+     ],
+     [
+      -25.13,
+      -9.86
+     ],
+     [
+      -25.13,
+      -3.53
+     ],
+     [
+      -22.38,
+      -0.38
+     ],
+     [
+      -22.38,
+      13.78
+     ],
+     [
+      23.78,
+      13.78
+     ],
+     [
+      23.78,
+      -13.78
+     ],
+     [
+      -21.19,
+      -13.78
+     ],
+     [
+      -21.98,
+      -13.89
+     ],
+     [
+      -22.07,
+      -13.78
+     ],
+     [
+      -22.38,
+      -13.78
+     ]
+    ],
+    "z": [
+     4.2,
+     4.8
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "bay right dentil 1",
+    "from": "photo",
+    "area": [
+     [
+      -24.71,
+      -9.95
+     ],
+     [
+      -24.52,
+      -10.18
+     ],
+     [
+      -24.93,
+      -10.5
+     ],
+     [
+      -25.12,
+      -10.27
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay right dentil 2",
+    "from": "photo",
+    "area": [
+     [
+      -24.2,
+      -10.6
+     ],
+     [
+      -24.02,
+      -10.83
+     ],
+     [
+      -24.43,
+      -11.15
+     ],
+     [
+      -24.61,
+      -10.92
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay right dentil 3",
+    "from": "photo",
+    "area": [
+     [
+      -23.69,
+      -11.25
+     ],
+     [
+      -23.51,
+      -11.48
+     ],
+     [
+      -23.92,
+      -11.8
+     ],
+     [
+      -24.1,
+      -11.57
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay right dentil 4",
+    "from": "photo",
+    "area": [
+     [
+      -23.18,
+      -11.9
+     ],
+     [
+      -23.0,
+      -12.13
+     ],
+     [
+      -23.41,
+      -12.45
+     ],
+     [
+      -23.59,
+      -12.22
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay right dentil 5",
+    "from": "photo",
+    "area": [
+     [
+      -22.68,
+      -12.55
+     ],
+     [
+      -22.49,
+      -12.78
+     ],
+     [
+      -22.9,
+      -13.1
+     ],
+     [
+      -23.09,
+      -12.87
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay right dentil 6",
+    "from": "photo",
+    "area": [
+     [
+      -22.17,
+      -13.2
+     ],
+     [
+      -21.98,
+      -13.43
+     ],
+     [
+      -22.39,
+      -13.75
+     ],
+     [
+      -22.58,
+      -13.52
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 1",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -3.84
+     ],
+     [
+      -24.85,
+      -4.14
+     ],
+     [
+      -25.37,
+      -4.14
+     ],
+     [
+      -25.37,
+      -3.84
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 2",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -4.61
+     ],
+     [
+      -24.85,
+      -4.91
+     ],
+     [
+      -25.37,
+      -4.91
+     ],
+     [
+      -25.37,
+      -4.61
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 3",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -5.39
+     ],
+     [
+      -24.85,
+      -5.69
+     ],
+     [
+      -25.37,
+      -5.69
+     ],
+     [
+      -25.37,
+      -5.39
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 4",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -6.16
+     ],
+     [
+      -24.85,
+      -6.46
+     ],
+     [
+      -25.37,
+      -6.46
+     ],
+     [
+      -25.37,
+      -6.16
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 5",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -6.94
+     ],
+     [
+      -24.85,
+      -7.24
+     ],
+     [
+      -25.37,
+      -7.24
+     ],
+     [
+      -25.37,
+      -6.94
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 6",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -7.71
+     ],
+     [
+      -24.85,
+      -8.01
+     ],
+     [
+      -25.37,
+      -8.01
+     ],
+     [
+      -25.37,
+      -7.71
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 7",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -8.49
+     ],
+     [
+      -24.85,
+      -8.79
+     ],
+     [
+      -25.37,
+      -8.79
+     ],
+     [
+      -25.37,
+      -8.49
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay front dentil 8",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -9.26
+     ],
+     [
+      -24.85,
+      -9.56
+     ],
+     [
+      -25.37,
+      -9.56
+     ],
+     [
+      -25.37,
+      -9.26
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay left dentil 1",
+    "from": "photo",
+    "area": [
+     [
+      -21.98,
+      -0.34
+     ],
+     [
+      -22.18,
+      -0.57
+     ],
+     [
+      -22.57,
+      -0.23
+     ],
+     [
+      -22.37,
+      -0.0
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay left dentil 2",
+    "from": "photo",
+    "area": [
+     [
+      -22.49,
+      -0.93
+     ],
+     [
+      -22.69,
+      -1.15
+     ],
+     [
+      -23.08,
+      -0.81
+     ],
+     [
+      -22.88,
+      -0.59
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay left dentil 3",
+    "from": "photo",
+    "area": [
+     [
+      -23.0,
+      -1.51
+     ],
+     [
+      -23.19,
+      -1.74
+     ],
+     [
+      -23.59,
+      -1.4
+     ],
+     [
+      -23.39,
+      -1.17
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay left dentil 4",
+    "from": "photo",
+    "area": [
+     [
+      -23.51,
+      -2.09
+     ],
+     [
+      -23.7,
+      -2.32
+     ],
+     [
+      -24.09,
+      -1.98
+     ],
+     [
+      -23.9,
+      -1.75
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay left dentil 5",
+    "from": "photo",
+    "area": [
+     [
+      -24.01,
+      -2.68
+     ],
+     [
+      -24.21,
+      -2.9
+     ],
+     [
+      -24.6,
+      -2.56
+     ],
+     [
+      -24.41,
+      -2.34
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay left dentil 6",
+    "from": "photo",
+    "area": [
+     [
+      -24.52,
+      -3.26
+     ],
+     [
+      -24.72,
+      -3.49
+     ],
+     [
+      -25.11,
+      -3.15
+     ],
+     [
+      -24.91,
+      -2.92
+     ]
+    ],
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "brackets",
+    "name": "front dentils",
+    "from": "photo",
+    "wall": "front",
+    "at": -22.2,
+    "span": [
+     0.5,
+     13.4
+    ],
+    "every": 0.75,
+    "out": 0.42,
+    "width": 0.3,
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "brackets",
+    "name": "right dentils",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "span": [
+     -21.2,
+     23.4
+    ],
+    "every": 0.75,
+    "out": 0.42,
+    "width": 0.3,
+    "z": [
+     35.25,
+     35.75
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "bay belt",
+    "from": "photo",
+    "area": [
+     [
+      -21.78,
+      0.22
+     ],
+     [
+      -21.78,
+      -14.05
+     ],
+     [
+      -25.07,
+      -9.84
+     ],
+     [
+      -25.07,
+      -3.56
+     ]
+    ],
+    "z": [
+     12.7,
+     14.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "bay belt cap",
+    "from": "photo",
+    "area": [
+     [
+      -21.25,
+      1.64
+     ],
+     [
+      -21.25,
+      -15.59
+     ],
+     [
+      -25.6,
+      -10.02
+     ],
+     [
+      -25.6,
+      -3.36
+     ]
+    ],
+    "z": [
+     14.0,
+     14.4
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "bay belt line",
+    "from": "photo",
+    "area": [
+     [
+      -21.7,
+      0.43
+     ],
+     [
+      -21.7,
+      -14.28
+     ],
+     [
+      -25.15,
+      -9.87
+     ],
+     [
+      -25.15,
+      -3.53
+     ]
+    ],
+    "z": [
+     12.45,
+     12.75
+    ],
+    "material": "blue"
+   },
+   {
+    "type": "block",
+    "name": "belt right dentil 1",
+    "from": "photo",
+    "area": [
+     [
+      -24.71,
+      -9.95
+     ],
+     [
+      -24.52,
+      -10.18
+     ],
+     [
+      -24.92,
+      -10.49
+     ],
+     [
+      -25.1,
+      -10.25
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt right dentil 2",
+    "from": "photo",
+    "area": [
+     [
+      -24.2,
+      -10.6
+     ],
+     [
+      -24.02,
+      -10.83
+     ],
+     [
+      -24.41,
+      -11.14
+     ],
+     [
+      -24.59,
+      -10.9
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt right dentil 3",
+    "from": "photo",
+    "area": [
+     [
+      -23.69,
+      -11.25
+     ],
+     [
+      -23.51,
+      -11.48
+     ],
+     [
+      -23.9,
+      -11.79
+     ],
+     [
+      -24.09,
+      -11.55
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt right dentil 4",
+    "from": "photo",
+    "area": [
+     [
+      -23.18,
+      -11.9
+     ],
+     [
+      -23.0,
+      -12.13
+     ],
+     [
+      -23.39,
+      -12.44
+     ],
+     [
+      -23.58,
+      -12.2
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt right dentil 5",
+    "from": "photo",
+    "area": [
+     [
+      -22.68,
+      -12.55
+     ],
+     [
+      -22.49,
+      -12.78
+     ],
+     [
+      -22.89,
+      -13.09
+     ],
+     [
+      -23.07,
+      -12.85
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt right dentil 6",
+    "from": "photo",
+    "area": [
+     [
+      -22.17,
+      -13.2
+     ],
+     [
+      -21.98,
+      -13.43
+     ],
+     [
+      -22.38,
+      -13.74
+     ],
+     [
+      -22.56,
+      -13.5
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 1",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -3.84
+     ],
+     [
+      -24.85,
+      -4.14
+     ],
+     [
+      -25.35,
+      -4.14
+     ],
+     [
+      -25.35,
+      -3.84
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 2",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -4.61
+     ],
+     [
+      -24.85,
+      -4.91
+     ],
+     [
+      -25.35,
+      -4.91
+     ],
+     [
+      -25.35,
+      -4.61
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 3",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -5.39
+     ],
+     [
+      -24.85,
+      -5.69
+     ],
+     [
+      -25.35,
+      -5.69
+     ],
+     [
+      -25.35,
+      -5.39
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 4",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -6.16
+     ],
+     [
+      -24.85,
+      -6.46
+     ],
+     [
+      -25.35,
+      -6.46
+     ],
+     [
+      -25.35,
+      -6.16
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 5",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -6.94
+     ],
+     [
+      -24.85,
+      -7.24
+     ],
+     [
+      -25.35,
+      -7.24
+     ],
+     [
+      -25.35,
+      -6.94
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 6",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -7.71
+     ],
+     [
+      -24.85,
+      -8.01
+     ],
+     [
+      -25.35,
+      -8.01
+     ],
+     [
+      -25.35,
+      -7.71
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 7",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -8.49
+     ],
+     [
+      -24.85,
+      -8.79
+     ],
+     [
+      -25.35,
+      -8.79
+     ],
+     [
+      -25.35,
+      -8.49
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt front dentil 8",
+    "from": "photo",
+    "area": [
+     [
+      -24.85,
+      -9.26
+     ],
+     [
+      -24.85,
+      -9.56
+     ],
+     [
+      -25.35,
+      -9.56
+     ],
+     [
+      -25.35,
+      -9.26
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt left dentil 1",
+    "from": "photo",
+    "area": [
+     [
+      -21.98,
+      -0.34
+     ],
+     [
+      -22.18,
+      -0.57
+     ],
+     [
+      -22.55,
+      -0.24
+     ],
+     [
+      -22.36,
+      -0.02
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt left dentil 2",
+    "from": "photo",
+    "area": [
+     [
+      -22.49,
+      -0.93
+     ],
+     [
+      -22.69,
+      -1.15
+     ],
+     [
+      -23.06,
+      -0.83
+     ],
+     [
+      -22.87,
+      -0.6
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt left dentil 3",
+    "from": "photo",
+    "area": [
+     [
+      -23.0,
+      -1.51
+     ],
+     [
+      -23.19,
+      -1.74
+     ],
+     [
+      -23.57,
+      -1.41
+     ],
+     [
+      -23.37,
+      -1.18
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt left dentil 4",
+    "from": "photo",
+    "area": [
+     [
+      -23.51,
+      -2.09
+     ],
+     [
+      -23.7,
+      -2.32
+     ],
+     [
+      -24.08,
+      -1.99
+     ],
+     [
+      -23.88,
+      -1.77
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt left dentil 5",
+    "from": "photo",
+    "area": [
+     [
+      -24.01,
+      -2.68
+     ],
+     [
+      -24.21,
+      -2.9
+     ],
+     [
+      -24.59,
+      -2.58
+     ],
+     [
+      -24.39,
+      -2.35
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "belt left dentil 6",
+    "from": "photo",
+    "area": [
+     [
+      -24.52,
+      -3.26
+     ],
+     [
+      -24.72,
+      -3.49
+     ],
+     [
+      -25.1,
+      -3.16
+     ],
+     [
+      -24.9,
+      -2.93
+     ]
+    ],
+    "z": [
+     13.55,
+     14.1
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "window",
+    "name": "bay right window 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.45,
+     1.45,
+     6.1,
+     11.4
+    ],
+    "turn": [
+     -23.425,
+     -11.75,
+     38.03
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay right window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.45,
+     1.45,
+     16.3,
+     21.7
+    ],
+    "turn": [
+     -23.425,
+     -11.75,
+     38.03
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay right window 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.45,
+     1.45,
+     26.7,
+     31.9
+    ],
+    "turn": [
+     -23.425,
+     -11.75,
+     38.03
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay front window 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.45,
+     1.45,
+     6.1,
+     11.4
+    ],
+    "turn": [
+     -24.95,
+     -6.7,
+     0.0
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay front window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.45,
+     1.45,
+     16.3,
+     21.7
+    ],
+    "turn": [
+     -24.95,
+     -6.7,
+     0.0
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay front window 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.45,
+     1.45,
+     26.7,
+     31.9
+    ],
+    "turn": [
+     -24.95,
+     -6.7,
+     0.0
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay left window 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.0,
+     1.0,
+     6.1,
+     11.4
+    ],
+    "turn": [
+     -23.425,
+     -1.85,
+     -41.07
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay left window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.0,
+     1.0,
+     16.3,
+     21.7
+    ],
+    "turn": [
+     -23.425,
+     -1.85,
+     -41.07
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "bay left window 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.0,
+     1.0,
+     26.7,
+     31.9
+    ],
+    "turn": [
+     -23.425,
+     -1.85,
+     -41.07
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "block",
+    "name": "corner board 1",
+    "from": "photo",
+    "area": [
+     -22.15,
+     -21.65,
+     -13.95,
+     -13.45
+    ],
+    "z": [
+     4.7,
+     33.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board 2",
+    "from": "photo",
+    "area": [
+     -25.2,
+     -24.7,
+     -10.05,
+     -9.55
+    ],
+    "z": [
+     4.7,
+     33.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board 3",
+    "from": "photo",
+    "area": [
+     -25.2,
+     -24.7,
+     -3.85,
+     -3.35
+    ],
+    "z": [
+     4.7,
+     33.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board 4",
+    "from": "photo",
+    "area": [
+     -22.15,
+     -21.65,
+     -0.35,
+     0.15
+    ],
+    "z": [
+     4.7,
+     33.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board 5",
+    "from": "photo",
+    "area": [
+     -22.45,
+     -21.95,
+     13.2,
+     13.7
+    ],
+    "z": [
+     4.7,
+     33.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board 6",
+    "from": "photo",
+    "area": [
+     23.2,
+     23.7,
+     -13.75,
+     -13.25
+    ],
+    "z": [
+     4.7,
+     33.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "corner board 7",
+    "from": "photo",
+    "area": [
+     23.2,
+     23.7,
+     13.25,
+     13.75
+    ],
+    "z": [
+     4.7,
+     33.3
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "window",
+    "name": "front window 2",
+    "from": "photo",
+    "wall": "front",
+    "at": -22.2,
+    "box": [
+     5.3,
+     8.4,
+     16.3,
+     21.7
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 3",
+    "from": "photo",
+    "wall": "front",
+    "at": -22.2,
+    "box": [
+     5.3,
+     8.4,
+     26.7,
+     31.9
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "small front window",
+    "from": "photo",
+    "wall": "front",
+    "at": -22.2,
+    "box": [
+     3.0,
+     6.0,
+     9.0,
+     11.6
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "from": "photo",
+    "wall": "front",
+    "at": -22.2,
+    "box": [
+     7.1,
+     10.1,
+     4.7,
+     11.5
+    ],
+    "glass_from": 0.62
+   },
+   {
+    "type": "window",
+    "name": "right window 1-1",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     -16.2,
+     -13.4,
+     6.1,
+     11.4
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right double window 1",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     -3.9,
+     2.1,
+     6.1,
+     11.4
+    ],
+    "panes": 2,
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 3-1",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     5.6,
+     8.0,
+     6.1,
+     11.4
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 4-1",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     11.5,
+     13.9,
+     6.1,
+     11.4
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 1-1",
+    "from": "photo",
+    "wall": "left",
+    "at": 13.6,
+    "box": [
+     17.5,
+     20.1,
+     6.1,
+     11.4
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 2-1",
+    "from": "photo",
+    "wall": "left",
+    "at": 13.6,
+    "box": [
+     5.6,
+     8.2,
+     6.1,
+     11.4
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 1-2",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     -16.2,
+     -13.4,
+     16.3,
+     21.7
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right double window 2",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     -3.9,
+     2.1,
+     16.3,
+     21.7
+    ],
+    "panes": 2,
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 3-2",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     5.6,
+     8.0,
+     16.3,
+     21.7
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 4-2",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     11.5,
+     13.9,
+     16.3,
+     21.7
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 1-2",
+    "from": "photo",
+    "wall": "left",
+    "at": 13.6,
+    "box": [
+     17.5,
+     20.1,
+     16.3,
+     21.7
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 2-2",
+    "from": "photo",
+    "wall": "left",
+    "at": 13.6,
+    "box": [
+     5.6,
+     8.2,
+     16.3,
+     21.7
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 1-3",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     -16.2,
+     -13.4,
+     26.7,
+     31.9
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right double window 3",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     -3.9,
+     2.1,
+     26.7,
+     31.9
+    ],
+    "panes": 2,
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 3-3",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     5.6,
+     8.0,
+     26.7,
+     31.9
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "right window 4-3",
+    "from": "photo",
+    "wall": "right",
+    "at": -13.6,
+    "box": [
+     11.5,
+     13.9,
+     26.7,
+     31.9
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 1-3",
+    "from": "guess",
+    "wall": "left",
+    "at": 13.6,
+    "box": [
+     17.5,
+     20.1,
+     26.7,
+     31.9
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 2-3",
+    "from": "guess",
+    "wall": "left",
+    "at": 13.6,
+    "box": [
+     5.6,
+     8.2,
+     26.7,
+     31.9
+    ],
+    "grid": [
+     1,
+     1
+    ]
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "from": "laser",
+    "area": [
+     -23.9,
+     -22.1,
+     0.25,
+     14.2
+    ],
+    "top": 14.35,
+    "base": 12.4,
+    "material": "trim",
+    "overhang": 0.45,
+    "roof": "trim"
+   },
+   {
+    "type": "block",
+    "name": "porch blue line",
+    "from": "photo",
+    "area": [
+     -24.05,
+     -22.1,
+     -0.15,
+     14.35
+    ],
+    "z": [
+     12.75,
+     13.0
+    ],
+    "material": "blue"
+   },
+   {
+    "type": "brackets",
+    "name": "porch dentils",
+    "from": "photo",
+    "wall": "front",
+    "at": -23.9,
+    "span": [
+     0,
+     14
+    ],
+    "every": 0.75,
+    "out": 0.35,
+    "width": 0.3,
+    "z": [
+     13.65,
+     14.25
+    ],
+    "material": "cream"
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "from": "photo",
+    "area": [
+     -23.9,
+     -22.1,
+     -0.1,
+     14.2
+    ],
+    "z": [
+     4.2,
+     4.7
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch base",
+    "from": "photo",
+    "area": [
+     -23.75,
+     -22.1,
+     0.0,
+     14.0
+    ],
+    "z": [
+     "ground",
+     4.2
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "column",
+    "name": "porch column",
+    "from": "photo",
+    "at": [
+     [
+      -23.3,
+      13.5
+     ],
+     [
+      -23.3,
+      0.7
+     ]
+    ],
+    "d": 0.8,
+    "z": [
+     4.7,
+     12.4
+    ]
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "from": "photo",
+    "wall": "front",
+    "at": -23.9,
+    "z": 4.7,
+    "span": [
+     4.0,
+     9.5
+    ],
+    "count": 6,
+    "run": 0.9
+   },
+   {
+    "type": "block",
+    "name": "porch rail left end post",
+    "from": "photo",
+    "area": [
+     -23.57,
+     -23.229999999999997,
+     12.93,
+     13.27
+    ],
+    "z": [
+     4.5,
+     7.42
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "porch rail left end post 2",
+    "from": "photo",
+    "area": [
+     -23.57,
+     -23.229999999999997,
+     9.63,
+     9.97
+    ],
+    "z": [
+     4.5,
+     7.42
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail left",
+    "from": "photo",
+    "line": [
+     [
+      -23.4,
+      13.1,
+      4.58
+     ],
+     [
+      -23.4,
+      9.8,
+      4.58
+     ]
+    ],
+    "h": 2.72
+   },
+   {
+    "type": "block",
+    "name": "porch rail right end post",
+    "from": "photo",
+    "area": [
+     -23.57,
+     -23.229999999999997,
+     3.5300000000000002,
+     3.87
+    ],
+    "z": [
+     4.5,
+     7.42
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "porch rail right end post 2",
+    "from": "photo",
+    "area": [
+     -23.57,
+     -23.229999999999997,
+     0.93,
+     1.27
+    ],
+    "z": [
+     4.5,
+     7.42
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail right",
+    "from": "photo",
+    "line": [
+     [
+      -23.4,
+      3.7,
+      4.58
+     ],
+     [
+      -23.4,
+      1.1,
+      4.58
+     ]
+    ],
+    "h": 2.72
+   },
+   {
+    "type": "block",
+    "name": "step rail left end post",
+    "from": "photo",
+    "area": [
+     -23.770000000000003,
+     -23.43,
+     9.58,
+     9.92
+    ],
+    "z": [
+     4.5,
+     7.42
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "step rail left end post 2",
+    "from": "photo",
+    "area": [
+     -27.770000000000003,
+     -27.43,
+     9.58,
+     9.92
+    ],
+    "z": [
+     1.7,
+     4.62
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "from": "photo",
+    "line": [
+     [
+      -23.6,
+      9.75,
+      4.58
+     ],
+     [
+      -27.6,
+      9.75,
+      1.78
+     ]
+    ],
+    "h": 2.72
+   },
+   {
+    "type": "block",
+    "name": "step rail right end post",
+    "from": "photo",
+    "area": [
+     -23.770000000000003,
+     -23.43,
+     3.58,
+     3.92
+    ],
+    "z": [
+     4.5,
+     7.42
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "step rail right end post 2",
+    "from": "photo",
+    "area": [
+     -27.770000000000003,
+     -27.43,
+     3.58,
+     3.92
+    ],
+    "z": [
+     1.7,
+     4.62
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "from": "photo",
+    "line": [
+     [
+      -23.6,
+      3.75,
+      4.58
+     ],
+     [
+      -27.6,
+      3.75,
+      1.78
+     ]
+    ],
+    "h": 2.72
+   }
+  ],
+  "fill": false,
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     4.3
+    ],
+    "color": "#8a4a38"
+   },
+   {
+    "on": "bay",
+    "z": [
+     -5,
+     4.3
+    ],
+    "color": "#8a4a38"
+   }
+  ],
+  "colors": {
+   "wood": "#b84f39",
+   "trim": "#efe7d0",
+   "cream": "#d9c99a",
+   "blue": "#34465e",
+   "door": "#3b434f",
+   "deck": "#8d8a84",
+   "roof": "#8a8c8d"
+  }
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     24.0,
+     -14.2
+    ],
+    [
+     -21.9,
+     -14.2
+    ],
+    [
+     -23.1,
+     -12.6
+    ],
+    [
+     -25.1,
+     -10.0
+    ],
+    [
+     -25.1,
+     -3.5
+    ],
+    [
+     -22.2,
+     -0.2
+    ],
+    [
+     -23.7,
+     -0.2
+    ],
+    [
+     -23.7,
+     3.7
+    ],
+    [
+     -23.7,
+     9.6
+    ],
+    [
+     -23.7,
+     14.3
+    ],
+    [
+     -22.3,
+     14.3
+    ],
+    [
+     -8.1,
+     14.3
+    ],
+    [
+     22.3,
+     14.2
+    ],
+    [
+     24.0,
+     14.2
+    ],
+    [
+     24.0,
+     -14.2
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -8.5,
+     -19.1
+    ],
+    [
+     -18.9,
+     -19.6
+    ],
+    [
+     -18.9,
+     -18.3
+    ],
+    [
+     -18.9,
+     -16.8
+    ],
+    [
+     -8.5,
+     -16.6
+    ],
+    [
+     -8.5,
+     -19.1
+    ]
+   ],
+   [
+    [
+     53.7,
+     -63.1
+    ],
+    [
+     53.5,
+     -63.9
+    ],
+    [
+     53.2,
+     -64.8
+    ],
+    [
+     46.4,
+     -64.4
+    ],
+    [
+     46.4,
+     -63.2
+    ],
+    [
+     46.5,
+     -60.7
+    ],
+    [
+     35.6,
+     -60.1
+    ],
+    [
+     35.8,
+     -49.2
+    ],
+    [
+     35.8,
+     -48.4
+    ],
+    [
+     54.3,
+     -48.8
+    ],
+    [
+     55.8,
+     -48.8
+    ],
+    [
+     55.6,
+     -60.4
+    ],
+    [
+     53.6,
+     -60.4
+    ],
+    [
+     53.7,
+     -63.1
+    ]
+   ],
+   [
+    [
+     63.2,
+     -33.7
+    ],
+    [
+     61.9,
+     -33.6
+    ],
+    [
+     62.5,
+     -27.5
+    ],
+    [
+     67.2,
+     -28.0
+    ],
+    [
+     66.5,
+     -34.1
+    ],
+    [
+     65.6,
+     -34.0
+    ],
+    [
+     63.2,
+     -33.7
+    ]
+   ],
+   [
+    [
+     29.4,
+     -46.6
+    ],
+    [
+     29.4,
+     -49.1
+    ],
+    [
+     29.4,
+     -54.4
+    ],
+    [
+     26.1,
+     -54.4
+    ],
+    [
+     -18.8,
+     -54.2
+    ],
+    [
+     -18.8,
+     -51.9
+    ],
+    [
+     -18.8,
+     -41.1
+    ],
+    [
+     -24.8,
+     -41.1
+    ],
+    [
+     -24.8,
+     -33.4
+    ],
+    [
+     -24.8,
+     -30.1
+    ],
+    [
+     -24.8,
+     -25.2
+    ],
+    [
+     24.0,
+     -25.4
+    ],
+    [
+     24.0,
+     -27.0
+    ],
+    [
+     23.9,
+     -39.1
+    ],
+    [
+     29.4,
+     -39.1
+    ],
+    [
+     29.4,
+     -46.6
+    ]
+   ],
+   [
+    [
+     -8.0,
+     31.4
+    ],
+    [
+     -21.4,
+     31.5
+    ],
+    [
+     -24.8,
+     35.8
+    ],
+    [
+     -24.7,
+     41.9
+    ],
+    [
+     -21.4,
+     45.3
+    ],
+    [
+     -23.2,
+     45.3
+    ],
+    [
+     -23.4,
+     49.2
+    ],
+    [
+     -23.3,
+     55.2
+    ],
+    [
+     -23.2,
+     59.3
+    ],
+    [
+     -21.8,
+     59.3
+    ],
+    [
+     24.5,
+     59.0
+    ],
+    [
+     24.3,
+     31.1
+    ],
+    [
+     23.0,
+     31.1
+    ],
+    [
+     -8.0,
+     31.4
+    ]
+   ],
+   [
+    [
+     66.6,
+     -15.5
+    ],
+    [
+     38.8,
+     -15.5
+    ],
+    [
+     38.8,
+     11.1
+    ],
+    [
+     37.8,
+     11.1
+    ],
+    [
+     37.8,
+     13.4
+    ],
+    [
+     42.2,
+     17.4
+    ],
+    [
+     48.1,
+     17.4
+    ],
+    [
+     52.0,
+     14.1
+    ],
+    [
+     66.8,
+     14.1
+    ],
+    [
+     70.7,
+     14.1
+    ],
+    [
+     70.7,
+     11.0
+    ],
+    [
+     69.6,
+     11.0
+    ],
+    [
+     69.6,
+     -15.5
+    ],
+    [
+     66.6,
+     -15.5
+    ]
+   ],
+   [
+    [
+     70.0,
+     59.7
+    ],
+    [
+     69.6,
+     32.8
+    ],
+    [
+     70.7,
+     32.8
+    ],
+    [
+     70.7,
+     30.2
+    ],
+    [
+     66.9,
+     30.3
+    ],
+    [
+     51.7,
+     30.5
+    ],
+    [
+     48.3,
+     27.4
+    ],
+    [
+     42.8,
+     27.5
+    ],
+    [
+     38.1,
+     31.2
+    ],
+    [
+     38.1,
+     33.9
+    ],
+    [
+     38.9,
+     33.9
+    ],
+    [
+     39.3,
+     60.1
+    ],
+    [
+     70.0,
+     59.7
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -35.4,
+    31.6,
+    23
+   ],
+   "y": [
+    -22.59,
+    21.6,
+    15
+   ],
+   "hundredths": [
+    "-43 -37 -32 -30 -21 -27 -26 -22 -26 -26 -30 -33 -37 -42 -43",
+    "-5 -8 1 35 40 27 9 11 9 5 3 -7 -14 -15 -15",
+    "5 3 7 19 28 29 25 22 21 17 15 15 7 4 5",
+    "17 12 12 27 47 72 76 70 65 56 60 64 22 15 15",
+    "26 21 19 33 53 68 78 86 92 89 86 78 36 31 30",
+    "27 20 24 37 53 67 80 86 89 90 89 83 50 43 41",
+    "27 18 30 45 59 72 76 79 82 83 83 80 59 56 52",
+    "42 24 38 52 62 66 69 71 73 76 78 76 67 68 65",
+    "36 33 44 52 55 58 61 63 66 69 72 75 76 78 74",
+    "34 38 42 45 48 52 56 60 67 73 79 86 88 90 92",
+    "40 37 41 45 51 57 64 70 77 84 91 98 103 98 103",
+    "41 41 47 54 61 68 74 81 88 95 102 109 113 100 101",
+    "47 46 52 59 66 73 80 88 95 102 109 116 120 104 105",
+    "56 57 63 70 77 83 90 98 106 114 122 129 133 108 109",
+    "59 66 75 83 90 98 106 114 122 130 138 146 148 112 113",
+    "66 71 83 92 100 108 116 124 132 140 148 156 159 114 116",
+    "67 71 87 100 109 117 125 133 141 149 158 169 163 116 121",
+    "76 72 88 105 118 126 134 142 150 159 171 181 172 119 120",
+    "76 80 88 107 126 136 143 151 160 172 180 184 170 123 121",
+    "78 81 92 105 125 146 152 160 169 180 187 183 162 125 129",
+    "80 90 91 102 116 141 157 161 174 183 185 179 153 129 147",
+    "85 99 91 103 114 125 150 158 162 164 165 164 149 134 152",
+    "90 99 99 104 113 130 151 161 165 168 167 170 153 137 142"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -28.4,
+   -15.59,
+   -1.93,
+   24.6,
+   14.65,
+   36.93
+  ],
+  "sqft": {
+   "blue": 2795.4,
+   "cream": 2951.2,
+   "deck": 226.4,
+   "door": 45.9,
+   "frame": 362.8,
+   "glass": 695.1,
+   "roof": 2821.6,
+   "trim": 10305.1,
+   "wood": 8489.3,
+   "wood on A 1": 3401.8,
+   "wood on bay 2": 297.8
+  }
+ }
+}
