@@ -1292,3 +1292,15 @@ The City records the station below the landmark sign as two features. Row [3570]
 **What the drawing changes.** The City model stands the canopy on four piers 1.5 ft thick. The photographs show slim posts on two islands, so the near drawing removes the piers. The original shape still sets the footprint, movement and Geometry.
 
 **Estimated.** The size of the kiosk, pumps and posts. The garage doors on the southwest wall, which neither photograph shows directly. The corner sign's height. No prices are drawn, and a plain scallop stands for the company's mark. The name and mark belong to their owner.
+
+### Former Beth Israel Synagogue
+
+The brick synagogue at 238 Columbia Street (row 15860), now condominiums, dates
+from the early 1900s. Its walls, gable and two pointed towers stay on the City's 2010
+model, which agrees with the 2021 lidar. The drawing adds eaves around the towers and
+the front gable, which the model leaves out.
+
+Tim Pierce's 2010 photograph (CC BY-SA 3.0) shows the Columbia Street front and the
+south side of the taller tower. Openings and stonework were scaled from it. The
+shorter tower's windows are partly hidden by a tree and mirror the taller one. The
+other sides, their windows and the plain stone panels over the arch are estimated.
