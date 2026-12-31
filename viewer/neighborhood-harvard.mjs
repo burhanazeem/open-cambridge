@@ -47,6 +47,7 @@ import { currier, drawCurrier } from "./neighborhood-harvard-currier.mjs";
 import { cabot, drawCabot } from "./neighborhood-harvard-cabot.mjs";
 
 import { conductors, drawConductors } from "./neighborhood-harvard-conductors.mjs";
+import { jarvis, drawJarvis } from "./neighborhood-harvard-jarvis.mjs";
 
 export const studies = {
   ...kennedy,
@@ -95,6 +96,7 @@ export const studies = {
   ...currier,
   ...cabot,
   ...conductors,
+  ...jarvis,
 };
 export function draw(f, p, s) {
   return (
@@ -143,6 +145,7 @@ export function draw(f, p, s) {
     drawConant(f, p, s) ||
     drawCurrier(f, p, s) ||
     drawCabot(f, p, s) ||
-    drawConductors(f, p, s)
+    drawConductors(f, p, s) ||
+    drawJarvis(f, p, s)
   );
 }

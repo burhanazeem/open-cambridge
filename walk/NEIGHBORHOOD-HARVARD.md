@@ -90,6 +90,18 @@ left out.
 The [Memorial Drive review](memorial-buildings-supplement.csv) took this row
 for the parking deck beside it. This study now takes its place in Walk.
 
+## The Jarvis
+
+The Jarvis is the brick apartment house at 27 Everett Street (row 9634). Its walls,
+turret, dormers, gables and chimneys stay on the City's 2010 model, and the 2021 lidar
+agrees with its roofs. The near drawing adds the windows, tan brick trim, brownstone
+base, corbeled cornices, balcony rail, weathervane and arched entrance. The City outline
+still sets the footprint, movement and Geometry.
+
+Daderot's photographs from 2010 (public domain) and 2019 (CC0) guide the Everett Street
+front and the west side. The brownstone portal and its steps are scaled from them. The
+east side, the back and the courtyard windows are estimated.
+
 ## The University Museum
 
 **16929 · 241-17 · Harvard Museum of Natural History, Museum of Comparative Zoology and Peabody Museum.** One footprint covers all three museums. The City gives it one height, 86.5 ft, and Walk has no matched City model. Walk had drawn a flat-topped block from the original pilot study. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.
