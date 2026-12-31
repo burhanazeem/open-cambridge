@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,054 are eligible and 2,958 emit a detail,
+December 23, 2026 snapshot, 2,965 are eligible and 2,871 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -29,7 +29,7 @@ The groups below overlap.
   At [Elmwood](#elmwood) the stable has a point of its own. The
   unaddressed garage shows vehicle bays and has no assigned entry.
   The pointers do not assign a door to a unit.
-- 2,066 buildings have roof color estimates from paired flights or
+- 1,986 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The
@@ -270,6 +270,26 @@ and the lower rear ridge. The drawing on 7113 stays in place between
 7092 and 7099, with roof gaps of 6.677 and 5.625 ft. The outbuilding
 on 893 clears 7038 by 38.298 ft. Run the neighbor check above to replay
 all three measurements.
+
+### Tremont, Norfolk, Prospect and nearby streets
+
+These 110 saved houses include 13 on Tremont Street, ten on Norfolk
+and eight on Prospect. They replace 89 automatic drawings. The other
+21 had no automatic façade. Their close models have 4,852 panes in all.
+For the photographed sides and limits of each reading, see the saved
+[house records](../../building-models/specs). The placement of hidden
+entrances, rear windows and steps can be an estimate.
+
+In [neighbors.json](evidence/neighbors.json), 32 additional roof gaps
+cover 28 neighboring buildings. The closest is 1.557 ft from 27 Fainwood
+Circle (7072) to its outbuilding (871), with 1.253 ft to the trim.
+The secondary buildings at 265 Norfolk (5955), 89 Plymouth (15111)
+and 35 Bigelow (15460) clear their main roofs by 11.858, 10.268
+and 9.851 ft. The drawing on 34 Harding (7350) clears the roof
+of 32 Harding (7326) by 2.054 ft and its trim by 1.255 ft. Each
+pair depends on the exact saved model and its current parcel links.
+The [outbuilding behind 106 Ellery](../outbuildings/README.md)
+also keeps its existing drawing.
 
 ### Rows 18000–18236
 
