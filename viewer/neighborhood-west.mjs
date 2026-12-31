@@ -13,6 +13,7 @@ import { montrose, drawMontrose } from "./neighborhood-montrose.mjs";
 import { lovell, drawLovell } from "./neighborhood-lovell-block.mjs";
 import { carhouse, drawCarhouse } from "./neighborhood-carhouse.mjs";
 import { lowell, drawLowell } from "./neighborhood-the-lowell.mjs";
+import { dodge, drawDodge } from "./neighborhood-edward-dodge.mjs";
 import { rindgeTowers, studies as towers } from "./neighborhood-rindge-towers.mjs";
 import { auburnGate, studies as gateway } from "./neighborhood-auburn-gate.mjs";
 import { cooperFrostAustin, studies as firstPeriod } from "./neighborhood-cooper-frost-austin.mjs";
@@ -29,6 +30,7 @@ export const studies = {
   ...lovell,
   ...carhouse,
   ...lowell,
+  ...dodge,
   ...towers,
   ...gateway,
   ...firstPeriod,
@@ -368,6 +370,7 @@ export function draw(f, p, study) {
   if (drawLovell(f, p)) return true;
   if (drawCarhouse(f, p)) return true;
   if (drawLowell(f, p)) return true;
+  if (drawDodge(f, p)) return true;
   if (rindgeTowers(f, p)) return true;
   if (auburnGate(f, p)) return true;
   if (cooperFrostAustin(f, p)) return true;

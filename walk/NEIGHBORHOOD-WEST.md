@@ -69,6 +69,16 @@ Row 8638 is the Lowell, wooden apartments of 1900 at 33 Lexington Avenue. The dr
 - The City model fills the porches at both front corners. The drawing opens them 10 ft deep on all three floors. That depth, and the doors and windows inside, are estimated.
 - The windows on the sides and back are estimated. The wooden decks behind the building are left out.
 
+## Edward Dodge House
+
+Row 9551 is the Edward Dodge House of 1878 at 70 Sparks Street. The drawing is in [neighborhood-edward-dodge.mjs](../viewer/neighborhood-edward-dodge.mjs).
+
+- The City model gives the walls, turret, gables, chimney and roofs. The 2021 lidar shows the same outline and roof heights.
+- [Daderot, 31 January 2010](https://commons.wikimedia.org/wiki/File:Edward_Dodge_House_-_70_Sparks_Street,_Cambridge,_MA_-_IMG_4034.JPG), public domain, shows the whole Sparks Street front. It gives the brick first floor, the shingles above, the arched porch, the leaded windows, the half-timbered gable and the turret windows. The drawing contains no photographs. Checked on 2026-12-31.
+- The City model fills the porch. The drawing opens it between the floor and the eave.
+- The City model carries the main roof about 2.6 ft too low over the second-floor bay. The near drawing raises that edge to the eave in the photograph.
+- The small porch at the north corner is drawn as shaded arches on a solid wall. Its north side, the windows on the sides and back, and the shape of the front steps are estimated.
+
 ## St. John the Evangelist
 
 **13060**. The [Mass Ave elevation](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_R.C._Church_North_Cambridge_Massachusetts.jpg), [oblique view](https://commons.wikimedia.org/wiki/File:Cambridge_MA_St_Johns_Roman_Catholic_Church.jpg) and [tower detail](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_Church_tower,_Cambridge,_Massachusetts.jpg) in Wikimedia Commons show the five arches with three tall green entrances, pale patterned frieze, colored roundel and doubled belfry openings. The drawings simplify the ornament. Individual treads clear the inclined City mesh. **12987** uses the parish house front, paired arches and lawn board in its own City photograph. Lettering is abbreviated.
