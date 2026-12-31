@@ -19,6 +19,18 @@ export const halls = {
     },
     chimneys: [[-15.4, 4.55, 3.4, 8, 53.5]], deck: [-37.8, 38.3, -8.9, 4.7, 48.4], clear: 5.6,
   },
+  9823: {
+    center: [-3270.6, 1001.9], bearing: 327.6, ends: [-52.1, 51.8], inner: [-24, 24.1], front: 26.2, recess: 15.5, back: -25.9, rear: -22.2,
+    eave: 36.6, vertices: 232, triangles: 316, dentils: true,
+    dormers: {
+      front: [[-21.65, 12.95, 43.8, 46.4], [-12.05, 13.1, 43.7, 46.1], [0.45, 13.5, 43.7, 46.1], [12.6, 13.6, 43.7, 46.1], [21.4, 13.7, 43.7, 46.1]],
+      back: [[-12.05, 19.7, 43.5, 45.6], [0.2, 19.7, 43.5, 45.5, true], [12.7, 19.7, 43.5, 45.6]],
+      left: [[3.6, 49.8, 44.1, 46.1], [-3.5, 49.3, 44.1, 46.1]],
+      right: [[4.3, 49.3, 43.5, 46.2], [-3.3, 49.2, 43.5, 46.2]],
+    },
+    chimneys: [[-48.8, 10.45, 3.4, 5.7, 51.3], [-48.6, -11.3, 3.4, 6.4, 51.3], [-17.25, -18.9, 3.5, 5, 51.3], [18.05, -17.5, 3.4, 4.2, 51.3], [48.5, 10.9, 3.7, 6.3, 51.3], [48.4, -9.7, 3.7, 6, 51.3]],
+    deck: [-37.8, 38.1, -8.5, 1.6, 47.7], clear: 7.7,
+  },
 };
 
 const common = {
@@ -36,13 +48,23 @@ export const cabot = {
     },
     exteriorNote: "A photograph guides the side facing the Quad. The Shepard Street side follows its twin, Bertram Hall, and the ends are estimated.",
   },
+  9823: {
+    ...common, id: "206-18", name: "Bertram Hall", bearing: 327.6, frontWidth: 27.7,
+    sourceDate: "2010-04-14", sourcePeak: 51.338, sourceHeight: 51.6,
+    shapeNote: "The City model's block-shaped terrace and porch are redrawn, following photographs of the hall and its twin.",
+    exteriorSource: {
+      label: "Wikimedia Commons · Daderot, 14 February 2010",
+      url: "https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg",
+    },
+    exteriorNote: "A photograph guides the Shepard Street side. The side facing the Quad follows its twin, Eliot Hall, and the ends are estimated.",
+  },
 };
 
 const frameOf = (hall) => {
   const t = ((hall.bearing - 90) * Math.PI) / 180, S = [Math.sin(t), Math.cos(t)];
   return { S, E: [S[1], -S[0]] };
 };
-// Drop the model's plain terrace, which is drawn below. Other surveys pass through.
+// Drop the model's plain terrace and porch, which are drawn below. Other surveys pass through.
 function finish(shape, { base }) {
   const count = shape.vertices.length / 3, hall = Object.values(halls).find((h) => h.vertices === count && h.triangles === shape.index.length / 3);
   if (!hall) return shape;

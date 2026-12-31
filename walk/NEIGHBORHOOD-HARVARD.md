@@ -54,6 +54,14 @@ Daderot photographed that side on [14 February 2010](https://commons.wikimedia.o
 
 The Shepard Street side follows Bertram Hall, its twin next door, which Daderot photographed on [the same day](https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg), also in the public domain. The lidar has a porch of the same size here, with its deck at 15 ft and its railing at 17.7 ft, and the State's 2023 aerial shows its white balcony. The two ends are estimated. Movement and the Geometry view are unchanged.
 
+## Bertram Hall
+
+**9823 · 206-18 · 53 Shepard Street.** The first Radcliffe dormitory, opened in 1901, stands beside its twin, Eliot Hall. The City's 2010 model supplies the walls, hipped roof, twelve dormers and six chimneys, and they match the [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417). The model has plain blocks for the terrace and the street porch. The illustration redraws both in the same places. The porch deck and balcony railing follow the lidar.
+
+Daderot photographed the Shepard Street side on [14 February 2010](https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg). The photograph is in the public domain, was checked on 2026-12-31 and is not stored in the project. The porch, balcony, arched window, dentils, round-headed dormer, stonework and window rows were read from it. It is a stitched panorama, so window spacing was scaled near the middle of the front.
+
+The Quad side follows Eliot Hall, with no name over the doors because none was seen. The two ends and the entrance steps are estimated. The hedges are left out. Movement and the Geometry view are unchanged.
+
 ## The University Museum
 
 **16929 · 241-17 · Harvard Museum of Natural History, Museum of Comparative Zoology and Peabody Museum.** One footprint covers all three museums. The City gives it one height, 86.5 ft, and Walk has no matched City model. Walk had drawn a flat-topped block from the original pilot study. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.

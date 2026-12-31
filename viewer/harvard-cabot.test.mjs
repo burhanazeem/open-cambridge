@@ -31,7 +31,7 @@ for (const [key, hall] of Object.entries(halls)) {
     assert.deepEqual([study.id, study.sourceHeight, study.sourceDate, study.sourcePeak], [b[0], b[1], b[6][0], b[6][4]]);
     const before = structuredClone(shape), next = study.displayShape(shape, { base: shape.floor });
     assert.deepEqual(shape, before);
-    const high = ({ vertices, index }) => Array.from({ length: index.length / 3 }, (_, i) => [0, 1, 2].map((k) => index[3 * i + k])).filter((q) => q.some((k) => vertices[3 * k + 2] - shape.floor > 6)).flat();
+    const high = ({ vertices, index }) => Array.from({ length: index.length / 3 }, (_, i) => [0, 1, 2].map((k) => index[3 * i + k])).filter((q) => q.some((k) => vertices[3 * k + 2] - shape.floor >= hall.clear)).flat();
     assert.deepEqual(Array.from(next.index), high(shape));
     assert.ok(next.index.length < shape.index.length);
     const other = { ...shape, index: shape.index.slice(3) };
