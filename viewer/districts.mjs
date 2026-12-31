@@ -42,6 +42,7 @@ import { fences as aldenFences, walls as aldenWalls } from "./alden-park.mjs";
 import { fences as fieldFences } from "./sacramento-field.mjs";
 import { fences as sumnerFences } from "./charles-sumner.mjs";
 import { walls as johnstonWalls } from "./johnston-gate.mjs";
+import { walls as washingtonWalls } from "./washington-gate.mjs";
 import { higherEd } from "./higher-ed/index.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
@@ -222,6 +223,10 @@ export function stationWork(sites, id, kind, path) {
   }
   if (kind?.endsWith("WALL") && sites?.johnston && johnstonWalls.has(id)) {
     const wall = johnstonWalls.get(id);
+    return path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
+  if (kind?.endsWith("WALL") && sites?.washingtonGate && washingtonWalls.has(id)) {
+    const wall = washingtonWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
   if (kind?.endsWith("WALL") && sites?.park && parkWalls.has(id)) {

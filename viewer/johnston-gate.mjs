@@ -65,12 +65,12 @@ function brickwork() {
 }
 
 // A local frame: a runs along `u`, o runs along `v`, h is height above `z`.
-const frame = ([x, y], u, v, z) => (a, o, h) => [x + a * u[0] + o * v[0], y + a * u[1] + o * v[1], z + h];
-const box = (at, a, A, o, O2, h) => [at(a, o, h), at(A, o, h), at(A, O2, h), at(a, O2, h)];
-const square = (at, w, h) => box(at, -w, w, -w, w, h);
+export const frame = ([x, y], u, v, z) => (a, o, h) => [x + a * u[0] + o * v[0], y + a * u[1] + o * v[1], z + h];
+export const box = (at, a, A, o, O2, h) => [at(a, o, h), at(A, o, h), at(A, O2, h), at(a, O2, h)];
+export const square = (at, w, h) => box(at, -w, w, -w, w, h);
 const ground2 = (ring) => ring.map(([x, y]) => [x, y]);
 
-function ball(b, at, h, r, color, sides = 16) {
+export function ball(b, at, h, r, color, sides = 16) {
   const rows = [-1, -0.92, -0.7, -0.38, 0, 0.38, 0.7, 0.92, 1];
   const ring = (t) => Array.from({ length: sides }, (_, i) => { const q = (i * 2 * Math.PI) / sides, w = Math.max(0.01, Math.sqrt(1 - t * t)) * r; return at(w * Math.cos(q), w * Math.sin(q), h + r * t); });
   rows.slice(1).forEach((t, i) => b.loft(ring(rows[i]), ring(t), color));
@@ -78,7 +78,7 @@ function ball(b, at, h, r, color, sides = 16) {
 const steps = (b, at, rows, colors) => rows.slice(1).forEach((r, i) => b.loft(square(at, ...rows[i]), square(at, ...r), colors[i % colors.length]));
 
 // Iron spiral: starts at [a, h], turns by `turns` and closes to a small eye.
-function scroll(b, at, a, h, r, from, turns, thick = 0.055, n = 14) {
+export function scroll(b, at, a, h, r, from, turns, thick = 0.055, n = 14) {
   let last;
   for (let i = 0; i <= n; i++) {
     const t = i / n, q = from + turns * 2 * Math.PI * t, R = r * (1 - 0.82 * t), p = at(a + R * Math.cos(q), 0, h + R * Math.sin(q));
@@ -87,7 +87,7 @@ function scroll(b, at, a, h, r, from, turns, thick = 0.055, n = 14) {
   }
   b.tube(last, [last[0], last[1], last[2] + 0.01], thick * 2, IRON, thick * 2, 6);
 }
-const wire = (b, at, list, r = 0.055, o = 0) => list.slice(1).forEach(([a, h], i) => b.tube(at(list[i][0], o, list[i][1]), at(a, o, h), r, IRON, r, 4));
+export const wire = (b, at, list, r = 0.055, o = 0) => list.slice(1).forEach(([a, h], i) => b.tube(at(list[i][0], o, list[i][1]), at(a, o, h), r, IRON, r, 4));
 
 function mainPier(b, brick, at, side) {
   steps(b, at, [[-1, 3.1], [1.35, 3.1], [1.6, 2.95], [1.9, 2.75]].map(([h, w]) => [w, h]), [GRANITE, 0xc4c1b8]);

@@ -60,3 +60,4 @@ export { fieldLift, nearField, sacramentoField } from "../sacramento-field.mjs";
 export { charlesSumner, islandLift, nearSumner } from "../charles-sumner.mjs";
 export { johnstonGate, nearJohnston } from "../johnston-gate.mjs";
 export { nearBurying, oldBuryingGround } from "../old-burying-ground.mjs";
+export { nearWashingtonGate, washingtonGate } from "../washington-gate.mjs";
