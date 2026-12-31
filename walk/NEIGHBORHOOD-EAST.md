@@ -1292,3 +1292,17 @@ The City records the station below the landmark sign as two features. Row [3570]
 **What the drawing changes.** The City model stands the canopy on four piers 1.5 ft thick. The photographs show slim posts on two islands, so the near drawing removes the piers. The original shape still sets the footprint, movement and Geometry.
 
 **Estimated.** The size of the kiosk, pumps and posts. The garage doors on the southwest wall, which neither photograph shows directly. The corner sign's height. No prices are drawn, and a plain scallop stands for the company's mark. The name and mark belong to their owner.
+
+### Margaret Fuller House
+
+The house at 71 Cherry Street (row 17482) dates from 1807. Its walls, hip roof and
+lean-to stay on the City's 2010 model, which agrees with the 2021 lidar. The model
+fills the front porch as a solid block, so the near drawing folds that block into the
+wall and draws an open porch with columns and steps. The City outline still sets the
+footprint, movement and Geometry.
+
+Daderot's 2007 photograph (CC BY-SA 3.0) shows the whole five-bay front and the Eaton
+Street side partway through repainting. Midnightdreary's from July 2008 (CC BY-SA 3.0)
+shows the finished yellow clapboards, white trim and red basement. Windows were scaled
+from both. The back, the north side and the steps' lower half are estimated. The low
+later wing to the north is left plain, because neither photograph shows it.
