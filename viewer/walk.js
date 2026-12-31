@@ -184,7 +184,7 @@ import {
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
   cambridgeCommon, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, johnHarvard, CONSISTS, lechmereStation, civilWarMonument,
   courtPaving, courtPlantings, courtTree, createKaiju, dailyBus, distantHeight, districtLayer,
-  districtSeats, districtSites, districtStudy, downeySquare, drawApproachSigns, drawnHere,
+  districtSeats, districtSites, districtStudy, downeySquare, drawApproachSigns, stationApproaches, subwayEntrances, drawnHere,
   drawTactile, eastWalkSteps, elmwoodTrees, ensureTiles, estimatedHeight, exteriorSource,
   farCitySteps, fitCivicCrowns, fitCogswellBed, furnishPlaza, gateOpenings, gates, groves,
   hasCloseDetail, hasHouse, hasModel, hasOpenings, houseAddress, houseCourt, houseLook, houseOpenings,
@@ -3233,6 +3233,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     squareLamps(g, streets.lights);
   }
   if (plaza) pavePlaza(g, plaza, nextMats);
+  const stationGate = illustratedStreet && frontages
+    ? stationApproaches(g, x, y, frontages, nextMats.walk, innerWidth < 700, stride) : null;
   if (detail && new URLSearchParams(location.search).get("wear") !== "0")
     serviceFinish(g, x, y, innerWidth < 700, () => { dirty = true; });
   // Capture only the pavement meshes. The shared AO canvas still belongs
@@ -3252,7 +3254,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const b = byRow.get(row);
     return b && group.includes(b) && hasCloseDetail(b, x, y, walkDetail.entry, force ? undefined : solids);
   };
-  const openings = state.plain ? yardGates : photoGates(closeModel, yardGates);
+  const streetGates = state.plain ? yardGates : photoGates(closeModel, yardGates);
+  const openings = stationGate ? (...run) => stationGate(...run) ?? streetGates?.(...run) : streetGates;
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
     (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || (modeledFence(...run) && closeModel(10350)) || stationWork(frontages, ...run),
@@ -3337,6 +3340,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield;
   yield* drapePropsSteps(g, terrain, surfaceCount);
   if (frontages) {
+    if (illustratedStreet) subwayEntrances(g, x, y, terrain, byRow, innerWidth < 700, stride, frontages);
     concordHiker(g, x, y, terrain);
     johnHarvard(g, x, y, terrain);
     lechmereStation(g, x, y, terrain);

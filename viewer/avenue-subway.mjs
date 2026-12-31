@@ -26,7 +26,7 @@ function stairs(f, w, l, id, mobile) {
   const { place, beam } = f;
   const church = id >= 10;
   const both = id === 6;
-  const key = church ? "RED LINE|TO TRAINS" : id === 6 || id === 4 ? "CENTRAL|INBOUND" : "CENTRAL|OUTBOUND";
+  const key = church ? "RED LINE|TO TRAINS" : [4, 6, 8].includes(id) ? "CENTRAL|INBOUND" : "CENTRAL|OUTBOUND";
   // Shallow tread illustration fading into shade. Do not open a hole
   // in the ground mesh or claim an underground path.
   place(0, 0.025, 0, w, 0.13, l, 0x161b20);
@@ -95,7 +95,7 @@ function stairs(f, w, l, id, mobile) {
       );
     }
   }
-  if (church || id === 6 || id === 7 || id === 9)
+  if (church || id >= 6)
     marker(
       f,
       (id === 7 || id === 10 ? 1 : -1) * (w / 2 - 0.17),
@@ -110,7 +110,13 @@ function central(build, near, mobile) {
     center: [x, y],
     ring,
   } of survey.headhouses) {
-    if (!near(x, y) || id === 8) continue;
+    if (!near(x, y)) continue;
+    if (id === 8) {
+      // Western. The northwest part of the City ring also contains bin
+      // 612. Stay inside the southeast end, clear of the bin and signal.
+      stairs(build(2102.2, -4483.2, 0.89), 6.55, 15.3, id, mobile);
+      continue;
+    }
     let angle = 0,
       longest = 0;
     for (let j = 1; j < ring.length; j++) {

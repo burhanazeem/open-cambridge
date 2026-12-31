@@ -10,10 +10,10 @@ const dark = 0x243337,
 const up = new T.Vector3(0, 1, 0),
   axis = new T.Vector3(1, 0, 0);
 
-export function frame(x, y, yaw, solid, screens, faces) {
+export function frame(x, y, yaw, solid, screens, faces, base = 0) {
   const u = Math.cos(yaw),
     v = Math.sin(yaw);
-  const location = (t, h, s) => new T.Vector3(x + t * u + s * v, 0.394 + h, -y - t * v + s * u);
+  const location = (t, h, s) => new T.Vector3(x + t * u + s * v, 0.394 + h + base, -y - t * v + s * u);
   function place(t, h, s, w, b, d, color, pitch = 0, glass = false) {
     const rotation = new T.Quaternion().setFromAxisAngle(up, yaw);
     if (pitch) rotation.multiply(new T.Quaternion().setFromAxisAngle(axis, pitch));
@@ -179,11 +179,11 @@ function artwork(c, key) {
     return;
   }
   if (key.includes("|")) {
-    const [title, detail] = key.split("|");
+    const [title, detail, line] = key.split("|");
     c.save();
     // Each painted wayfinding panel occupies one cell of the common atlas.
     c.scale(0.5, 4);
-    c.fillStyle = title === "COMMUTER RAIL" ? "#774367" : "#b82432";
+    c.fillStyle = line === "GREEN" ? "#08754e" : title === "COMMUTER RAIL" ? "#774367" : "#b82432";
     c.fillRect(0, 0, 512, 64);
     c.fillStyle = "#e7e3d6";
     c.fillRect(0, 64, 512, 64);

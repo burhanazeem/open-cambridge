@@ -34,6 +34,8 @@ export { streetMaterials } from "../surfaces.js";
 export { blendPaving, blockFinish, neighborhoodMaterials } from "../walk-paving.mjs";
 export { rampGradeSteps } from "../ramp-grades.mjs";
 export { drawTactile } from "../tactile.mjs";
+export { stationApproaches } from "../subway-approaches.mjs";
+export { subwayEntrances } from "../subway-entrances.mjs";
 export { drawApproachSigns } from "../approach-signs.mjs";
 export { streetscapeSteps } from "../intersection.js";
 export { courtPlantings } from "../neighborhood-gardens.mjs";
