@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,062 are eligible and 2,966 emit a detail,
+December 23, 2026 snapshot, 2,956 are eligible and 2,862 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -29,7 +29,7 @@ The groups below overlap.
   At [Elmwood](#elmwood) the stable has a point of its own. The
   unaddressed garage shows vehicle bays and has no assigned entry.
   The pointers do not assign a door to a unit.
-- 2,072 buildings have roof color estimates from paired flights or
+- 1,977 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The
@@ -252,6 +252,65 @@ The two exceptions depend on the reviewed specs and parcel links.
 Models 6034 and 6630 use automatic openings because their measured trim comes
 within a foot of a neighbor. The models of 6050, 6527 and 6654 replace
 three rows in `overlap.json`.
+
+### Winter Street
+
+Eight saved houses replace eight automatic façades between
+[61 Winter](../../walk.html?light=day&view=first#F_769300_2961138~row-7001)
+and [107 Winter](../../walk.html?light=day&view=first#F_768952_2961210~row-7129).
+In street order the rows are 7001, 7071, 7028, 7038, 7092, 7099, 7088 and
+7129. The close drawings include 184 panes. The windows follow archived
+assessor photographs where visible. Side entrances, obscured steps and
+rear walls can be estimates. The saved records describe the limits of
+each reading.
+
+At [85 Winter](../../walk.html?light=day&view=first#F_769098_2961185~row-7092)
+the parcel label differs from the entry label. Look for the raised bay
+and the lower rear ridge. The drawing on 7113 stays in place between
+7092 and 7099, with roof gaps of 6.677 and 5.625 ft. The outbuilding
+on 893 clears 7038 by 38.298 ft. Run the neighbor check above to replay
+all three measurements.
+
+### Tremont, Norfolk, Prospect and nearby streets
+
+These 110 saved houses include 13 on Tremont Street, ten on Norfolk
+and eight on Prospect. They replace 89 automatic drawings. The other
+21 had no automatic façade. Their close models have 4,852 panes in all.
+For the photographed sides and limits of each reading, see the saved
+[house records](../../building-models/specs). The placement of hidden
+entrances, rear windows and steps can be an estimate.
+
+In [neighbors.json](evidence/neighbors.json), 32 additional roof gaps
+cover 28 neighboring buildings. The closest is 1.557 ft from 27 Fainwood
+Circle (7072) to its outbuilding (871), with 1.253 ft to the trim.
+The secondary buildings at 265 Norfolk (5955), 89 Plymouth (15111)
+and 35 Bigelow (15460) clear their main roofs by 11.858, 10.268
+and 9.851 ft. The drawing on 34 Harding (7350) clears the roof
+of 32 Harding (7326) by 2.054 ft and its trim by 1.255 ft. Each
+pair depends on the exact saved model and its current parcel links.
+The [outbuilding behind 106 Ellery](../outbuildings/README.md)
+also keeps its existing drawing.
+
+### Warren, Hampshire and Hurley
+
+A further 11 measured houses replace nine automatic façades. Two had
+no automatic façade. The close models include 491 panes. Their links
+and limits are in the [saved studies](../../building-models/specs).
+The closest approach is at [44 Warren](../../walk.html?light=day#F_767569_2961323~row-7264).
+The two displayed houses on 7264 and 7226 clear each other by 2.730 ft
+at the roofs and 1.123 ft including trim. Recheck both together if
+40 Warren returns to its City walls.
+
+Eleven measured gaps preserve the drawings on nearby lots. The
+wing beside 193–195 Hampshire (7167) has 7.490 ft between roofs and
+7.196 ft to the trim. The wing beside 303 Hurley (15148) has 33.084 ft
+between roofs. Both outbuildings behind 291 Hurley clear its trim by
+more than 19 ft. The separate drawings on 909, 15414 and 15416 also
+depend on checked overlaps with 930 and 15418 on adjoining lots.
+
+At 152 Third, the adjacent house at 146 Third keeps its City walls.
+The two fitted models together would leave only 0.791 ft between
+their trim. Recheck that gap before considering the second house.
 
 ### Rows 18000–18236
 

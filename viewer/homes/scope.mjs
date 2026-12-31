@@ -24,16 +24,21 @@ export function residentialShell(b) {
 }
 
 // Most doorless wings clear the model on their parcel by at least eight feet.
-// At Elm and Winter the two narrower gaps improve on the City shapes.
+// The narrower gaps at Elm and Winter improve on the City shapes.
+// The Harding wing clears the fitted trim by over a foot. The Hampshire
+// wing has 7.196 ft clear at the trim and 7.490 ft at the roof.
 // select.mjs checks the exact neighbouring specs.
 const wings = new Map([
   [782,[6574]], [820,[808]], [825,[6691]],
   [1295,[8576]], [3778,[3767]],
   [4917,[4924]], [5584,[5683]],
-  [5634,[520]], [6155,[6079]], [6248,[6366]], [6744,[6809]],
+  [5634,[520]], [5955,[15880]], [6155,[6079]], [6248,[6366]], [6744,[6809]],
   [6888,[6868]], [8527,[8525]], [8683,[17861]], [9490,[9499]], [11193,[11256]],
   [6279,[6250]], [7009,[6958]], // 5.185 and 3.084 ft, with no modeled trim
-  [14495,[14520]], [14571,[14555]], [15726,[5678]], [16624,[5462,5627]],
+  [7167,[7128]],
+  [7350,[7326]], // 2.054 ft between roofs and 1.255 ft including trim
+  [14495,[14520]], [14571,[14555]],
+  [15111,[15152]], [15148,[15113]], [15460,[15094]], [15726,[5678]], [16624,[5462,5627]],
 ]);
 export function separateWing(b,main) {
   return !!main && !!wings.get(b[4])?.includes(main[4]);
