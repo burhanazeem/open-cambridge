@@ -1889,6 +1889,7 @@
       }
       </style>
     <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
+    <link rel="stylesheet" href="viewer/subway.css?v=@@SUBWAY_STYLE@@" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1958,6 +1959,7 @@
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="#" id="commuteOpen">My commute <span>→</span></a>
+          <a href="#" id="subwayOpen" aria-haspopup="dialog">Ride the T <span>→</span></a>
           <a href="#" id="dailyOpen">Walk with a neighbor <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
@@ -2051,6 +2053,7 @@
                 <label title="Simulated bikes from City counts and Bluebikes trip records, in bike lanes where there are any. Not live."><input id="riders" type="checkbox"> Simulated bike traffic</label>
                 <button id="ridersClock" type="button" aria-controls="trafficPanel" aria-pressed="false" hidden>Bike clock</button>
               </div>
+              <button type="button" id="subwaySchedule" class="pine" aria-haspopup="dialog">Scheduled subway rides →</button>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
@@ -2398,6 +2401,58 @@
         </g>
       </svg>
     </div>
+    <button id="subwayPrompt" type="button" class="pine" aria-haspopup="dialog" hidden></button>
+    <dialog id="subwayDialog" aria-labelledby="subwayTitle">
+      <div class="subwayTop">
+        <h2 id="subwayTitle">Ride the T</h2>
+        <button id="subwayClose" type="button" aria-label="Close subway board">×</button>
+      </div>
+      <p id="subwayLoading" role="status">Opening the MBTA schedule…</p>
+      <div id="subwayForm" hidden>
+        <div class="subwayPair">
+          <label>From<select id="subwayFrom"></select></label>
+          <button id="subwaySwap" type="button" aria-label="Swap stations">⇄</button>
+          <label>To<select id="subwayTo"></select></label>
+        </div>
+        <div class="subwayTime">
+          <label>Cambridge time<input id="subwayWhen" type="datetime-local"></label>
+          <button id="subwayNow" type="button">Now</button>
+        </div>
+        <p id="subwayArchive" hidden>Today falls outside the published dates. Pick a time to replay.</p>
+        <div id="subwayOptions" role="radiogroup" aria-label="Scheduled departures"></div>
+        <p id="subwayStatus" role="status"></p>
+        <div class="subwayActions">
+          <button type="button" id="subwayBoard" class="pine">Board now</button>
+          <button type="button" id="subwayWait">Wait for train</button>
+        </div>
+        <p>Board now skips the wait. The ride runs at real speed, with estimated motion between stops.</p>
+        <p>MBTA schedule · Dec 21, 2026 – Apr 3, 2027<br>For live service, open Departures &amp; ride along.</p>
+      </div>
+    </dialog>
+    <section id="subwayRide" class="card" aria-label="Scheduled subway ride" hidden>
+      <div class="subwayTop">
+        <b id="subwayLine"></b>
+        <strong id="subwayHead"></strong>
+        <span id="subwayClock"></span>
+        <button id="subwayCancel" type="button" aria-label="Cancel ride and return to the start" title="Cancel ride and return to the start (Esc)">×</button>
+      </div>
+      <progress id="subwayProgress" value="0" max="1" aria-label="Scheduled journey progress"></progress>
+      <div class="subwayJourney">
+        <span id="subwayNext" role="status"></span>
+        <label>Speed
+          <select id="subwaySpeed" title="Playback speed · [ slower, ] faster">
+            <option value="1">1×</option><option value="2">2×</option><option value="5">5×</option>
+            <option value="10">10×</option><option value="30">30×</option>
+          </select>
+        </label>
+      </div>
+      <div class="subwayActions">
+        <button id="subwayFollow" type="button" aria-pressed="true" title="Follow the train (V)">Follow</button>
+        <button id="subwayWindow" type="button" aria-pressed="false" title="Passenger window (V)">Window</button>
+        <button id="subwaySkip" type="button" class="pine" hidden>Board now</button>
+        <button id="subwayGetOff" type="button">Off at next stop</button>
+      </div>
+    </section>
     <div id="carPrompt" class="card" hidden><button id="carEnter" type="button"><kbd>F</kbd> <span id="carPromptText">Drive this car</span></button></div>
     <div id="bikePrompt" class="card" hidden><button id="bikeEnter" type="button"><kbd>F</kbd> <span id="bikeAction">Ride this bike</span></button></div>
     <div id="quadPrompt" class="card" hidden><button id="quadBoard" type="button"><kbd>F</kbd> Take the free seat</button></div>

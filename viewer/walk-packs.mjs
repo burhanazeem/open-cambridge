@@ -140,10 +140,10 @@ export const riverside = lazy(() => import("./packs/riverside.mjs"), (m) => {
 export let placeView;
 export const place = lazy(() => import("./packs/place.mjs"), (m) => ({ placeView } = m), manifest.place);
 
-export let commuteCar, walkTraffic, walkTrains, CONSISTS, walkBuses, stopStatus, walkGrandJunction,
+export let commuteCar, walkTraffic, walkTrains, CONSISTS, subwayPanel, subwayScene, frameSubway, walkBuses, stopStatus, walkGrandJunction,
   dailyBus, furnishPlaza, pavePlaza, createKaiju, lumber, playBlast, playStep;
 export const extras = lazy(() => import("./packs/extras.mjs"), (m) => ({
-  commuteCar, walkTraffic, walkTrains, CONSISTS, walkBuses, stopStatus, walkGrandJunction,
+  commuteCar, walkTraffic, walkTrains, CONSISTS, subwayPanel, subwayScene, frameSubway, walkBuses, stopStatus, walkGrandJunction,
   dailyBus, furnishPlaza, pavePlaza, createKaiju, lumber, playBlast, playStep,
 } = m), manifest.extras);
 

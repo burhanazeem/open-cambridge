@@ -43,7 +43,7 @@ export function heading(s, o = 0) {
   const a = place(Math.max(0, s - 0.3), o), b = place(Math.min(edges.length - 1, s + 0.3), o), l = Math.hypot(b[0] - a[0], b[1] - a[1]);
   return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
 }
-export const TRACK = 11.6;
+export const TRACK = 11.6, platform = [21.6, 28.7];
 
 // The published line runs down the middle for both directions. Put each on its
 // own track, keeping right, with rails at the measured height. `level` holds
