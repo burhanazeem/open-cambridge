@@ -1292,3 +1292,21 @@ The City records the station below the landmark sign as two features. Row [3570]
 **What the drawing changes.** The City model stands the canopy on four piers 1.5 ft thick. The photographs show slim posts on two islands, so the near drawing removes the piers. The original shape still sets the footprint, movement and Geometry.
 
 **Estimated.** The size of the kiosk, pumps and posts. The garage doors on the southwest wall, which neither photograph shows directly. The corner sign's height. No prices are drawn, and a plain scallop stands for the company's mark. The name and mark belong to their owner.
+
+### B&B Chemical Company building
+
+The white brick building with the clock at 784 Memorial Drive is row 4021. Row
+3949 is the office block behind it and shares its address.
+
+The City's 2010 model fills the space below the round entrance canopy and stands
+about 3 to 7 ft taller than the 2021 lidar. The illustration keeps the City outline and
+moves the model's own corners: the canopy's edge becomes the curved lobby wall, and
+each roof drops to the height of its parapet in the lidar. Those are 42.8 ft for the
+wings, 52.3 ft for the setback floor, 54.3 ft at the back and 74 ft for the tower.
+The roofs inside the parapets really sit 1 to 3 ft lower.
+
+Three photographs by Daderot from 2009 (public domain) show the entrance, the clock
+tower and the north corner. One by Antony-22 from 2023 (CC BY-SA 4.0) shows the
+building across the river. Windows, glass block, the canopy and the clock were scaled
+from them. The south end, the back and its windows are estimated, and the
+rooftop equipment is simplified from the lidar.
