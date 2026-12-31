@@ -252,7 +252,7 @@ function fitWalls(b, faces, lines, neighbors, named, wrap) {
 }
 
 // Landmarks with their own drawing in a neighborhood module: row → BldgID.
-const drawnElsewhere = { 11834: "112-1" };
+const drawnElsewhere = { 11834: "112-1", 10007: "220-1" };
 
 // Away from the individual studies, only
 // draw anonymous fronts for a commercial use facing the mapped avenue.

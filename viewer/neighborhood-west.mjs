@@ -9,6 +9,7 @@ import { verandas } from "./neighborhood-verandas.mjs";
 import { mews } from "./neighborhood-mews.mjs";
 import { russell, massGarden, officeSide } from "./neighborhood-russell.mjs";
 import { engine } from "./neighborhood-engine.mjs";
+import { montrose, drawMontrose } from "./neighborhood-montrose.mjs";
 import { lovell, drawLovell } from "./neighborhood-lovell-block.mjs";
 import { rindgeTowers, studies as towers } from "./neighborhood-rindge-towers.mjs";
 import { auburnGate, studies as gateway } from "./neighborhood-auburn-gate.mjs";
@@ -22,6 +23,7 @@ function site(id, name, kind, tone, floors, use, bearing, extra = {}) {
 }
 
 export const studies = {
+  ...montrose,
   ...lovell,
   ...towers,
   ...gateway,
@@ -358,6 +360,7 @@ export function draw(f, p, study) {
   if (mews(f, p, study)) return true;
   if (russell(f, p, study)) return true;
   if (engine(f, p, study)) return true;
+  if (drawMontrose(f, p)) return true;
   if (drawLovell(f, p)) return true;
   if (rindgeTowers(f, p)) return true;
   if (auburnGate(f, p)) return true;
