@@ -61,3 +61,4 @@ export { charlesSumner, islandLift, nearSumner } from "../charles-sumner.mjs";
 export { johnstonGate, nearJohnston } from "../johnston-gate.mjs";
 export { nearBurying, oldBuryingGround } from "../old-burying-ground.mjs";
 export { nearWashingtonGate, washingtonGate } from "../washington-gate.mjs";
+export { fortLift, fortWashington, nearFort } from "../fort-washington.mjs";
