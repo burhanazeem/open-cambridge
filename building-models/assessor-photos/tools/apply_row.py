@@ -152,7 +152,7 @@ def standing(d, least=8):
         return
     big = [(V, F) for *_, V, F in parts if np.ptp(V[:, 0]) * np.ptp(V[:, 1]) > 60]
     roof = np.max([top(V, F, P[:, :2]) for V, F in big] or [np.full(len(P), -np.inf)], axis=0)
-    for q in flat_things(P[:, :3], roof, least):
+    for q in flat_things(P[:, :4], roof, least):
         z, whole = np.median(q[:, 2]), shapely.MultiPoint(q[:, :2]).convex_hull
         tall = [shapely.MultiPoint(V[:, :2]).convex_hull.buffer(0.2) for *_, V, _ in parts if abs(V[:, 2].max() - z) < 1.5]
         have = shapely.union_all(tall or [Polygon()]).intersection(whole).area / max(whole.area, 0.01)
