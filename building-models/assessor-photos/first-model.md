@@ -6,13 +6,13 @@ Start with the practice building, where the reading is already written. Then do 
 
 This is a white two-story house with black shutters. It already has a saved model, so **don't save this one.** You are only learning what the pieces look like.
 
-**1. Prepare it.** This takes about 10 seconds. The practice reading was made from an older photo, so ask for those years. For your own buildings, leave `--years` out.
+**1. Prepare it.** This takes about 10 seconds. The practice reading was made from the older photos, so ask for only those years. For your own buildings, leave `--years` out.
 
 ```bash
 .venv/bin/python building-models/assessor-photos/tools/prepare.py 18127 --years 2019,2021
 ```
 
-It should say `18127: READY 2 photo(s), 2 from 2019 or 2021, 1 sketch(es), account 20625` and tell you to compare the sheets. Everything is now in `building-models/work/18127/`.
+It should say `18127: READY 2 photo(s) from 2019, 2021, 1 sketch(es), account 20625` and tell you to look at `photos.jpg` first. Everything is now in `building-models/work/18127/`.
 
 **2. Look at `read-photo-0.png` and `read-photo-1.png`** in that folder. There is one sheet for each photo. On the left is the photo with a pixel grid. On the right is a plan with the street at the bottom. The plan names the roof corners: `A.fl` is the front left corner of wing A.
 
@@ -71,7 +71,7 @@ You can also look up an address, such as `find.py "16 Aberdeen Ave"`. For a firs
 
 The commands below use row 8004. Put your own number in its place.
 
-**2. Prepare it** and open `building-models/work/8004/read.png`. If there are several photos, compare all of the `read-photo-` sheets. The photos are from 2026 unless the last line says `from 2019 or 2021`. Look at `sketch-0.png` too, the assessor's plan with lengths in feet. [How to read it](city-photos.md#sketches).
+**2. Prepare it** and open `photos.jpg` in `building-models/work/8004/` if it's there, to compare the photos. With only one photo, open `read.png`. The last line lists the year of each, starting with `photo-0`. Look at `sketch-0.png` too, the assessor's plan with lengths in feet, or find your building in `sketches.png` if there are several. [How to read it](city-photos.md#sketches).
 
 ```bash
 .venv/bin/python building-models/assessor-photos/tools/prepare.py 8004
@@ -84,7 +84,7 @@ The commands below use row 8004. Put your own number in its place.
 - Is the roof the same kind, such as a gable facing the street or a flat top?
 - Is there a house number? Does it match the address?
 - Does the sketch have the same shape as the plan?
-- Has the building changed since the laser scan in spring 2021? A photo from the 2026 archive can be newer than the scan. If the front or the roof is different, skip it
+- Has the building changed since the laser scan in spring 2021? A photo from the 2026 mirror can be newer than the scan. If the front or the roof is different, skip it
 
 If the photo shows another building, is mostly hidden by trees, or clearly shows a building that has changed, **stop.** See if [an older photo or one a person saved](city-photos.md) is better, or choose another building. Write down why.
 

@@ -23,9 +23,10 @@ You decide whether each photo shows the building it's supposed to. You don't mod
    - **House number**, if you can read it, against the address
    - **Chimneys** in the photo but not on the plan are no reason for `doubt`. The scan often files them as plants
    - **Changes** between the photo, the laser scan of spring 2021 and today's outline. What `scan.py` printed names later building dates and permits. If the building is assessed as built after the photo, say `doubt` at best, even if everything fits: it may have been replaced
-   - **Sketch:** `sketch-0.png`, if it's there, is the assessor's plan with lengths in feet. Its shape should match the outline, perhaps turned. `Sketches` in `city-photos.md` explains it
+   - **Sketch:** `sketch-0.png`, if it's there, is the assessor's plan with lengths in feet. If there are several, find this building's in `sketches.png` by its address, lengths and shape, and name it in your advice. Its shape should match the outline, perhaps turned. `Sketches` in `city-photos.md` explains it
+   - **Another lot:** a photo or sketch with `from_lot` in `facts.json` comes from the lot next door. Expect a neighbor, and say `match` only if it clearly fits this building
    - **Which year:** the photo's address in `facts.json` contains `cambma-images-dec2026`, or it's an older copy. Say so if it's older
-5. If there are several photos, look at every `read-photo-*.png`. Check each one separately, since one may show a different building. Say which is clearest, and whether another shows a wall that one doesn't.
+5. If there are several photos, `photos.jpg` shows them all, and continues in `photos-2.jpg` when there are more than nine. Open a `read-photo-*.png` only for one that could show this building and needs a closer look. Judge each photo separately, since one may show a different building. The best photo is the newest that shows the building well. In your advice, name every other photo that shows something different about this building.
 
 ## Clean up
 

@@ -5,7 +5,7 @@ import shutil
 import sys
 import urllib.request
 
-from common import HERE, KIT, REPO, SITE
+from common import HERE, KIT, MIRRORS, REPO, SITE
 
 bad = 0
 
@@ -42,7 +42,7 @@ report(not gone and (HERE / "photo-index.csv").exists(), "repository files", f"T
 report("def eye_range" in (KIT / "solve.py").read_text(), "kit version", "These scripts are older than this guide. Update to the latest main")
 free = shutil.disk_usage(REPO).free / 1e9
 report(free > 3, f"disk space, {free:.0f} GB free", f"Only {free:.1f} GB free. Allow 3 GB")
-report(reach(f"{SITE}/cambma-images-dec2026/photos/0157/hotel_157424.JPG"), "photo site", f"{SITE} did not answer. Try again later")
+report(reach(f"{SITE}/{MIRRORS['2026']}/photos/0157/hotel_157424.JPG"), "photo site", f"{SITE} did not answer. Try again later")
 report(reach("https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json"), "laser archive", "The USGS laser archive did not answer. Try again later")
 print("Ready." if not bad else f"{bad} thing(s) to fix.")
 sys.exit(bool(bad))

@@ -6,7 +6,8 @@
 | --- | --- |
 | `not a building row` | Look the building up with `find.py` |
 | `no photo for this building` | Ask for an [authorized local photo](city-photos.md#use-a-photo-a-person-saved) or choose another building |
-| `of 2026 not copied yet` | The archive lists the photo but doesn't have the file. An older copy was used if there was one. Try again later, or go on with the older one |
+| `may show a neighbor` | Those pictures come from the lot next door. Use one only if it clearly matches this building's outline |
+| `missing from the mirrors` | A listed file isn't on the mirror. The other photos are used. If there are none, ask for an [authorized local photo](city-photos.md#use-a-photo-a-person-saved) |
 | `no photo from those years` | Leave out `--years`, or name others |
 | `the photo's address should start with` | Copy the address of the photo itself, not the page |
 | `is not a picture` | You may have saved the page. Open the photo by itself and save that |

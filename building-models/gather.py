@@ -73,6 +73,12 @@ def collection_file(photo, directory):
     return raw, when
 
 
+def used_photos(record):
+    """A record lists every photo of the lot, which can be many. Rebuilding needs photo-0 and the ones its spec names."""
+    photos, used = record["sources"]["photos"], record["spec"].get("photos")
+    return [p for p in photos if p["file"][:-4] in {"photo-0", *used}] if used else photos
+
+
 def city(path):
     """One polite City request for a single property page or image, never a search. A lock file keeps the 1-per-second limit even if several copies run."""
     if not PAGES.fullmatch(path):
@@ -190,7 +196,7 @@ def page(pid, directory=None):
             if len(r) == 4 and re.fullmatch(r"[A-Z0-9_]{2,4}", r[0]) and r[2].replace(",", "").isdigit()
         ],
     )
-    return rec, links("Photos"), links("Sketches")
+    return rec, links("Photos")[:3], links("Sketches")[:2]
 
 
 def lidar(box):
@@ -266,11 +272,13 @@ def main():
     assessment, ph, sk = page(selected, a.assessor_dir)
     facts["assessor"].append(assessment)
     # A record can use photos the property page does not list, or lists in another order. Take the record's own, in order.
-    saved = json.loads(a.record.read_text())["sources"]["photos"] if a.record else []
+    saved = used_photos(json.loads(a.record.read_text())) if a.record else []
+    # Each keeps the name the record gave it, since the spec refers to photo-1 and so on.
+    names = {p["url"].removeprefix(CITY): p["file"][:-4] for p in saved}
     collected = {p["url"]: p for p in saved if identity.collection_path(p["url"])}
     if saved:
-        ph = [p["url"].removeprefix(CITY) for p in saved]
-    for kind, urls in (("photos", ph[:3]), ("sketches", sk[:2])):
+        ph = list(names)
+    for kind, urls in (("photos", ph), ("sketches", sk)):
         for u in urls:
             if u in seen:
                 continue
@@ -282,7 +290,7 @@ def main():
             sub = ex.get_ifd(0x8769)
             im = ImageOps.exif_transpose(im).convert("RGB")
             full = im.size
-            name = f"{kind[:-1] if kind == 'photos' else 'sketch'}-{len(facts[kind])}"
+            name = names.get(u) or f"{'photo' if kind == 'photos' else 'sketch'}-{len(facts[kind])}"
             if kind == "photos":
                 im.save(out / f"{name}-full.jpg", quality=92)
                 im.thumbnail((1600, 1600))

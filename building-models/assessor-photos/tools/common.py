@@ -9,10 +9,9 @@ REPO = KIT.parent
 WORK = KIT / "work"  # ignored by Git
 PHOTOS = WORK / "photos"
 SITE = "https://housing.crschmidt.net"
-ARCHIVE = "cambma-images-dec2026"  # the main source: every photo and sketch the City had in December 2026
-COLLECTIONS = {"photo_2019": "prop-images", "photo_2021": "cambma-images-2021"}  # older copies, for when it has none
+# Copies of the assessor's photos, newest first: every photo and sketch from 2026, and one photo per account from the others
+MIRRORS = {"2026": "cambma-images-dec2026", "2021": "cambma-images-2021", "2019": "prop-images"}
 CITY = "https://www.cambridgema.gov/propertydatabase"  # only for the links find.py prints for a person to open
-MOST = 6  # a lot with many condo accounts repeats one picture
 
 sys.path.insert(0, str(KIT))
 
@@ -27,6 +26,11 @@ def buildings():
     return {int(r["building_row"]): r for r in table(REPO / "data/building-detail.csv") if r["feature_type"] == "BLDG"}
 
 
+def addresses_of(building_id):
+    """A building's own addresses. Its lot's address can be another building's."""
+    return sorted({a["full_addr"] for a in table(REPO / "data/addresses.csv") if building_id and a["building_id"] == building_id})
+
+
 def lots():
     """The lots under each building row, largest share first. Slivers under 5% are left out."""
     out = {}
@@ -37,7 +41,7 @@ def lots():
 
 
 def accounts():
-    """Assessor accounts that have a photo, by lot."""
+    """Assessor accounts that have a photo or sketch, by lot."""
     out = {}
     for r in table(HERE / "photo-index.csv"):
         for lot in {r["lot"], r["unit_lot"]} - {""}:
@@ -45,20 +49,30 @@ def accounts():
     return out
 
 
-def files_2026(account, kind="photos"):
-    """Paths in the 2026 archive, in the order of the City's page. A listed photo may not have been copied yet."""
-    return [p for p in account[f"{kind}_2026"].split(";") if p]
+def photo_files(account, year):
+    """Names of an account's photos in that year's mirror, such as prop-images/7316.jpg. A listed file may be missing."""
+    if year == "2026":
+        return [f"{MIRRORS[year]}/{p}" for p in account["photos_2026"].split(";") if p]
+    return [f"{MIRRORS[year]}/{account['property_id']}.jpg"] if account[f"photo_{year}"] == "1" else []
+
+
+def sketch_files(account):
+    """Names of an account's sketches, which only the 2026 mirror has."""
+    return [f"{MIRRORS['2026']}/{p}" for p in account["sketches_2026"].split(";") if p]
+
+
+def has_photo(found):
+    """Some accounts have only sketches."""
+    return any(photo_files(p, year) for p in found for year in MIRRORS)
 
 
 def photos_for(row, lots_by_row, by_lot):
-    """Accounts with photos for one row: its main lot first, and on each lot 2026 photos and whole buildings before units."""
-    out, seen = [], set()
+    """Accounts with photos or sketches for one row: its main lot first, and on each lot 2026 photos and whole buildings before units."""
+    out = {}
     for lot in lots_by_row.get(row, []):
         for r in sorted(by_lot.get(lot, []), key=lambda r: (not r["photos_2026"], r["class"] != "CONDO-BLDG")):
-            if r["property_id"] not in seen:
-                seen.add(r["property_id"])
-                out.append(r)
-    return out[:MOST]
+            out.setdefault(r["property_id"], r)
+    return list(out.values())
 
 
 def flat_things(P, roof, least=8, low=1.2, high=9):

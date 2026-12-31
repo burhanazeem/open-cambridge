@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Rebuild photo-index.csv from the December 2026 archive. For maintainers: nobody modeling a building needs it.
+"""Rebuild photo-index.csv from the December 2026 mirror. For maintainers: nobody modeling a building needs it.
 
   python make_index.py index.sqlite
 
-Download index.sqlite from the archive first. It holds owner names, addresses and sales, so keep it out of the repository
-and delete it afterwards. This reads only the columns named below. Accounts in the older collections keep their rows.
+Download index.sqlite from the mirror first. It holds owner names, addresses and sales, so keep it out of the repository
+and delete it afterwards. This reads only the columns named below. Accounts already in the index keep their rows.
 """
 import csv
 import sqlite3
@@ -30,9 +30,8 @@ def number(v):
 def read(path):
     db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     files = {}
-    # Photos that failed to copy keep their path here, since the archive may get them later. Ones the City lacks are left out.
     for pid, kind, name in db.execute("select p.pid, m.media_type, m.local_path from property_media p join media m using (remote_path) "
-                                      "where m.status != 'not_found' order by p.pid, m.media_type, p.ordinal"):
+                                      "where m.status = 'done' order by p.pid, m.media_type, p.ordinal"):
         have = files.setdefault((str(pid), kind), [])
         if name not in have:
             have.append(name)
@@ -47,15 +46,16 @@ def read(path):
 def main(path):
     old = {r["property_id"]: r for r in table(INDEX)}
     out, seen = [], {}
-    # Whole buildings first, so that a unit is listed only when it adds a photo of its lot.
+    # Whole buildings first, so that a unit is listed only when it adds a photo or sketch of its lot. A unit can be a building or townhouse of its own.
     for r in sorted(read(path), key=lambda r: (r["class"] != "CONDO-BLDG", int(r["property_id"]))):
         was = old.pop(r["property_id"], None)
-        photos = set(filter(None, r["photos_2026"].split(";")))
+        pictures = set(filter(None, f"{r['photos_2026']};{r['sketches_2026']}".split(";")))
         have = seen.setdefault(r["lot"], set())
         if was and r["class"] == "CONDO-BLDG" and not any(r[k] for k in FACTS):
             r.update({k: was[k] for k in FACTS})  # the City drops the description of a house that becomes condos
-        if was or photos - have:
-            have |= photos
+        listed = was and (pictures or "1" in (was["photo_2019"], was["photo_2021"]))
+        if listed or pictures - have:
+            have |= pictures
             out.append({**r, "photo_2019": was["photo_2019"] if was else "", "photo_2021": was["photo_2021"] if was else ""})
     out += [{**r, "photos_2026": "", "sketches_2026": ""} for r in old.values()]
     with INDEX.open("w", encoding="utf8", newline="") as f:

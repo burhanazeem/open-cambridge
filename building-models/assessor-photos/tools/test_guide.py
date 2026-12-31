@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from common import ARCHIVE, CITY, HERE, KIT, REPO, SITE, accounts, buildings, files_2026, lots, photos_for
+from common import CITY, HERE, KIT, MIRRORS, REPO, SITE, accounts, buildings, lots, photo_files, photos_for, sketch_files
 
 DOCS = sorted(HERE.rglob("*.md"))
 
@@ -65,17 +65,18 @@ class Guide(unittest.TestCase):
 
         by_lot = accounts()
         rows = {r["property_id"]: r for group in by_lot.values() for r in group}
-        self.assertEqual(len(rows), 21598)
+        self.assertEqual(len(rows), 21607)
         for r in rows.values():
-            self.assertTrue(r["photos_2026"] or "1" in (r["photo_2019"], r["photo_2021"]))
-            for path in files_2026(r) + files_2026(r, "sketches"):
-                self.assertEqual(identity.collection_path(prepare.address_of(f"{ARCHIVE}/{path}")), f"{ARCHIVE}/{path}")
-        self.assertIn(f"{SITE}/{ARCHIVE}/", [c["url"] for c in identity.COLLECTIONS])
+            names = [name for year in MIRRORS for name in photo_files(r, year)] + sketch_files(r)
+            self.assertTrue(names)
+            for name in names:
+                self.assertEqual(identity.collection_path(prepare.address_of(name)), name)
+        self.assertLessEqual({f"{SITE}/{folder}/" for folder in MIRRORS.values()}, {c["url"] for c in identity.COLLECTIONS})
         self.assertFalse([k for k in rows["20625"] if re.search("owner|name|address|sale|value", k)])
         self.assertEqual([p["property_id"] for p in photos_for(18127, lots(), by_lot)], ["20625"])
         self.assertIn(18127, buildings())
 
-    def test_the_index_is_made_without_owner_fields(self):
+    def test_make_index_keeps_the_right_accounts_and_no_owner_fields(self):
         import contextlib
         import io
         import sqlite3
@@ -88,18 +89,18 @@ class Guide(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as t:
             index, db = Path(t) / "index.csv", Path(t) / "index.sqlite"
-            index.write_text(",".join(make_index.COLUMNS[:-2]) + "\n" + "1,9-1,9-1,TWO-FAM-RES,OLD,,2,,,,,,1,,1\n" + "7,9-7,9-7,X,GONE,,1,,,,,,,1,1\n")
+            index.write_text(",".join(make_index.COLUMNS[:-2]) + "\n" + "1,9-1,9-1,TWO-FAM-RES,OLD,,2,,,,,,1,,1\n" + "7,9-7,9-7,X,GONE,,1,,,,,,,1,1\n" + "8,9-8,9-8,X,,,,,,,,,,,1\n")
             c = sqlite3.connect(db)
             c.execute("create table properties (pid, gisid, map_lot, propertyclass, bldg_count, assessor_json)")
             c.execute("create table media (remote_path, media_type, local_path, status)")
             c.execute("create table property_media (pid, remote_path, media_type, ordinal)")
             c.executemany("insert into properties values (?,?,?,?,?,?)", [
                 (1, "9-1", "9-1", "CONDO-BLDG", 1, building("", 0)), (2, "9-1", "9-1-2", "CONDOMINIUM", 1, building("", 0)),
-                (3, "9-1", "9-1-3", "CONDOMINIUM", 1, building("", 0)), (4, "9-4", "9-4", "HOUSE", 1, building("CAPE", 2.0))])
+                (3, "9-1", "9-1-3", "CONDOMINIUM", 1, building("", 0)), (5, "9-1", "9-1-5", "CONDOMINIUM", 1, building("", 0)), (4, "9-4", "9-4", "HOUSE", 1, building("CAPE", 2.0)), (8, "9-8", "9-8", "X", 1, building("", 0))])
             c.executemany("insert into media values (?,?,?,?)", [
-                ("a", "photo", "photos/a.jpg", "done"), ("b", "photo", "photos/b.jpg", "error"), ("c", "photo", "photos/c.jpg", "not_found"), ("s", "sketch", "sketches/s.jpeg", "done")])
+                ("a", "photo", "photos/a.jpg", "done"), ("b", "photo", "photos/b.jpg", "done"), ("e", "photo", "photos/e.jpg", "error"), ("c", "photo", "photos/c.jpg", "not_found"), ("s", "sketch", "sketches/s.jpeg", "done"), ("u", "sketch", "sketches/u.jpeg", "done")])
             c.executemany("insert into property_media values (?,?,?,?)", [
-                (1, "a", "photo", 0), (2, "a", "photo", 0), (3, "b", "photo", 0), (4, "b", "photo", 1), (4, "a", "photo", 0), (4, "c", "photo", 2), (4, "s", "sketch", 0)])
+                (1, "a", "photo", 0), (2, "a", "photo", 0), (5, "a", "photo", 0), (5, "u", "sketch", 0), (3, "b", "photo", 0), (4, "b", "photo", 1), (4, "a", "photo", 0), (4, "c", "photo", 2), (4, "e", "photo", 3), (4, "s", "sketch", 0)])
             c.commit()
             c.close()
             with patch.object(make_index, "INDEX", index), contextlib.redirect_stdout(io.StringIO()):
@@ -107,11 +108,11 @@ class Guide(unittest.TestCase):
             text = index.read_text()
             rows = {r["property_id"]: r for r in make_index.table(index)}
         self.assertNotIn("SECRET", text)
-        self.assertEqual(sorted(rows), ["1", "3", "4", "7"], "a unit that adds no photo is left out, and an old account stays")
+        self.assertEqual(sorted(rows), ["1", "3", "4", "5", "7"], "a unit that adds no photo or sketch is left out, an old account with a photo stays, and one with nothing goes")
         self.assertEqual((rows["1"]["style"], rows["1"]["photo_2019"], rows["1"]["photos_2026"]), ("OLD", "1", "photos/a.jpg"))
         self.assertEqual((rows["4"]["stories"], rows["4"]["photos_2026"], rows["4"]["sketches_2026"]), ("2", "photos/a.jpg;photos/b.jpg", "sketches/s.jpeg"))
 
-    def test_a_photo_missing_from_the_archive_is_passed_over(self):
+    def test_a_photo_missing_from_the_mirror_is_passed_over(self):
         import urllib.error
         from unittest.mock import patch
 
@@ -123,10 +124,51 @@ class Guide(unittest.TestCase):
             return Path(name)
 
         with patch.object(prepare, "download", download):
-            self.assertEqual(list(prepare.from_archive(["photos/gone.jpg", "photos/a [1].jpg"])),
-                             [(Path(f"{ARCHIVE}/photos/a [1].jpg"), f"{SITE}/{ARCHIVE}/photos/a%20%5B1%5D.jpg")])
+            self.assertEqual(list(prepare.available(["m/gone.jpg", "m/a [1].jpg"])),
+                             [(Path("m/a [1].jpg"), f"{SITE}/m/a%20%5B1%5D.jpg")])
             with self.assertRaises(urllib.error.HTTPError):
-                list(prepare.from_archive(["photos/down.jpg"]))
+                list(prepare.available(["m/down.jpg"]))
+
+    def test_the_same_picture_is_kept_once(self):
+        import numpy as np
+        import prepare
+        from PIL import Image
+
+        rng = np.random.default_rng(1)
+        with tempfile.TemporaryDirectory() as t:
+            def picture(name, seed, size):
+                f = Path(t) / f"{name}.png"
+                Image.fromarray(seed).resize(size, Image.BICUBIC).save(f)
+                return f, name
+
+            front, side = (rng.integers(0, 255, (9, 12), np.uint8) for _ in range(2))
+            new, again, other = picture("2026", front, (1600, 1200)), picture("2021", front, (1024, 768)), picture("2019", side, (2000, 1500))
+            self.assertEqual(prepare.different([new, again, other]), [new, other])
+
+    def test_photos_come_by_year_with_the_main_account_first(self):
+        from unittest.mock import patch
+
+        import prepare
+
+        def account(pid, lot, photos):
+            return dict(property_id=pid, lot=lot, unit_lot="", photo_2019="1", photo_2021="", photos_2026=photos, sketches_2026=f"{pid}.jpeg")
+
+        found, new = [account("7", "1-2", "a.jpg;b.jpg"), account("8", "1-3", "b.jpg;c.jpg")], MIRRORS["2026"]
+        with patch.object(prepare, "available", lambda names: [(n, n) for n in names if "c.jpg" not in n]):
+            photos, missing = prepare.collect(found, ["2026", "2021", "2019"])
+        self.assertEqual([url for _, url, _ in photos], [f"{new}/a.jpg", f"{new}/b.jpg", "prop-images/7.jpg", "prop-images/8.jpg"])
+        self.assertEqual(([year for *_, year in photos], missing), (["2026", "2026", "2019", "2019"], 1))
+        self.assertEqual(prepare.other_lots(found, "1-2"), {f"{SITE}/{n}": "1-3" for n in (f"{new}/c.jpg", f"{new}/8.jpeg", "prop-images/8.jpg")}, "b.jpg is on both lots")
+
+    def test_all_sketches_with_buildings_before_units(self):
+        import prepare
+
+        def account(lot, unit, sketches):
+            return dict(lot=lot, unit_lot=unit, sketches_2026=sketches)
+
+        whole, other, unit = account("1-2", "1-2", "a;b"), account("1-3", "", "c;b"), account("1-2", "1-2-4", "d")
+        self.assertEqual(prepare.sketches_of([unit, whole, other]), [f"{MIRRORS['2026']}/{x}" for x in "abcd"])
+        self.assertEqual(prepare.sketches_of([unit, account("1-2", "1-2-5", "e")]), [f"{MIRRORS['2026']}/{x}" for x in "de"], "units can be separate buildings")
 
     def test_city_photo_is_checked_and_never_requested(self):
         import prepare

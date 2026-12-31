@@ -10,7 +10,7 @@ Turn one Cambridge building into a GLB model and a small JSON file with the meas
 
 ## Make one yourself
 
-**Start with [assessor-photos](assessor-photos/README.md).** It is a complete guide to modeling from the December 2026 archive of the City's assessor photos and sketches, the main source for new models. It has a practice building, skills and agent briefs, and downloads what a building needs without contacting the City.
+**Start with [assessor-photos](assessor-photos/README.md).** It is a complete guide to modeling from the December 2026 mirror of the City's assessor photos and sketches, the main source for new models. It has a practice building, skills and agent briefs, and downloads what a building needs without contacting the City.
 
 The rest of this page describes the scripts underneath, which can also start from assessor pages you saved yourself. Use Python 3.13 in a separate environment. The example below uses a local copy of the assessor page. See [Source files](#source-files) for the folder layout.
 
@@ -28,11 +28,11 @@ python3.13 -m venv .venv && .venv/bin/pip install -r building-models/requirement
 
 ### Source files
 
-For photos and sketches, use [the archive](assessor-photos/city-photos.md) first: `assessor-photos/tools/prepare.py ROW` makes the same work folder as `start`. The rest of this section is for saved pages.
+For photos and sketches, use [the mirrors](assessor-photos/city-photos.md) first: `assessor-photos/tools/prepare.py ROW` makes the same work folder as `start`. The rest of this section is for saved pages.
 
 Keep private material under the ignored `building-models/work/` directory. In the example above, save the original HTML source for [property 20144](https://www.cambridgema.gov/propertydatabase/20144) as `building-models/work/assessor/20144.html`. Preserve the original links. Save the linked images under the same folder using the path after `/Assess/PropertyDatabase/`, for example `Photos/0161/IMG_0005[1]_161406.JPG`. Include the first three photos and first two sketches if available. The script reports missing files.
 
-The City’s [robots.txt](https://www.cambridgema.gov/robots.txt) asks crawlers to avoid property pages. Prefer the archive, then local copies. Only use the direct single-building option (omitting `--assessor-dir`) when authorized to retrieve that specific record. The script limits those requests to one per second and does not run searches. `batch.py start rows.txt --assessor-dir DIR` requires local copies. While preparing new sources, the script still needs the City open data table for account matching and USGS for lidar. Packing downloads two pinned viewer libraries on first use.
+The City’s [robots.txt](https://www.cambridgema.gov/robots.txt) asks crawlers to avoid property pages. Prefer the mirrors, then local copies. Only use the direct single-building option (omitting `--assessor-dir`) when authorized to retrieve that specific record. The script limits those requests to one per second and does not run searches. `batch.py start rows.txt --assessor-dir DIR` requires local copies. While preparing new sources, the script still needs the City open data table for account matching and USGS for lidar. Packing downloads two pinned viewer libraries on first use.
 
 `start` leaves existing work folders intact. A corrected reading starts from the laser draft and keeps the previous reading under `work/<row>/readings/`. The script refuses to replace separate hand edits to `spec.json`.
 
@@ -91,7 +91,7 @@ Known weak spots: recessed entries, angled footprints, facades behind trees, and
 
 To reproduce an example in a fresh work folder, run `python building-models/model.py rebuild building-models/specs/9544.json --assessor-dir building-models/work/assessor`. After the inputs and viewer libraries have been cached, use `--reuse` in place of `--assessor-dir DIR` for an offline rebuild. Rebuilding checks the snapshot, row, building ID, parcel, coordinate frame and photo references. New records include a photo checksum. Older examples only have URLs and dates, so compare the images before trusting an old reading.
 
-A camera can be saved for a photo on the City's site, or for one from a collection listed in [photo-sources.json](photo-sources.json), such as the December 2026 archive, if the record has the photo's checksum. `rebuild` gets the photo from the collection, or from a folder with the collection's name under `--assessor-dir`, and stops if the checksum differs. The checksum shows whether the photo changed later. It does not prove where the photo came from.
+A camera can be saved for a photo on the City's site, or for one from a collection listed in [photo-sources.json](photo-sources.json), such as the December 2026 mirror, if the record has the photo's checksum. `rebuild` gets the photo from the collection, or from a folder with the collection's name under `--assessor-dir`, and stops if the checksum differs. The checksum shows whether the photo changed later. It does not prove where the photo came from.
 
 To propose another collection, add an entry with its web address, a credit and a short description, in its own pull request. The owner decides whether the source and its rights are acceptable.
 

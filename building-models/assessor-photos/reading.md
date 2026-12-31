@@ -44,7 +44,7 @@ Orange `bay N` areas are parts of the footprint in front of a wing: a bay window
 - Ground: when a wall corner's foot is in view, add it to `marks` as `[x, y, X, Y, Z]`, with `Z` the ground height there. Roof
   corners alone can fit well and still leave doors and steps feet too high or too low. The review prints the camera's height
   above the ground: expect about 4 to 7 ft. Far outside that, a mark is on the wrong corner, often one at the back.
-- `more`: the same building in other photos, when one shows a wall or corner the main photo does not:
+- `more`: the same building in other photos, for each one that shows something the main photo does not:
   `[{"photo": "photo-1", "marks": [...], "edges": [...], "openings": [...]}]`. Pixels are from that photo's own sheet. Each
   photo needs enough marks for its own camera. List each window once, in the photo that shows it best. An entry can also
   have `bays`, `dormers`, `align` and `eye_ft`. Everything else stays in the main reading.
@@ -75,11 +75,9 @@ that each mark's name matches its place on the plan. Cars, trees and neighboring
 - **Prove the match first.** If the photo shows another building, write `{"skip": "why"}` and stop.
 - **For a window that slopes in the photo**, give the exact top left and bottom right corners of its frame. The kit measures from those two points. A level box drawn around the whole slope makes the window too tall or too short.
 - **Check heights near the ground, not just at the roof.** Marks near the eaves can fit well while the lower floors sit a foot too low. The laser often catches window sills: run `.venv/bin/python building-models/laser.py building-models/work/<row> box X0 X1 Y0 Y1` over a strip 2 ft deep along the front wall, and look at `levels z`. If the windows in the model are off by more at each lower floor, mark a few sills with the laser's height, as `[x, y, X, Y, Z]`.
-- **Look at every photo before you choose.** When a building has several, `prepare.py` makes a sheet for each: `read-photo-0.png`, `read-photo-1.png`. Read from the clearest, and name it, as in `"photo": "photo-1"`. Without that, pixels are taken to be from `photo-0`.
-- **Use a second photo only if it adds something**, such as another side of the building or a wall that a tree hides in the first. Put it under `more`. A second view of the same wall costs work and adds little.
+- **Use every photo that shows something different about this building.** Read from the newest one that shows it well, and name it, as in `"photo": "photo-1"`. Without that, pixels are taken to be from `photo-0`. Put the others under `more`. Read pixels from each photo's own sheet, `read-photo-*.png`. [Which photos to use, and what to do when they disagree](city-photos.md#photos).
 - **Tie the second photo to the first with a window they both show.** The second photo often has few clear corners. Build with the main photo alone first. When its camera is right, run `.venv/bin/python building-models/assessor-photos/tools/corners.py <row> --windows`. It prints where each window ended up, ready to use as marks in the second photo. Two or three shared windows are usually enough. List each of those windows under `openings` only once.
-- **Read from the 2026 photo if you can.** Its address in `facts.json` contains `cambma-images-dec2026`. An older copy may show the building before changes. If you use one, say so in `notes`.
-- **Check porches, decks and floors against `sketch-0.png`**, the assessor's plan. [How to read it](city-photos.md#sketches). Mark a part you know only from the sketch as `record`.
+- **Check porches, decks and floors against the sketch**, the assessor's plan. It is `sketch-0.png`, or the one you match in `sketches.png` if there are several. [How to read it](city-photos.md#sketches). Mark a part you know only from the sketch as `record`.
 - **Prove the match for every photo you use.** On a lot with several accounts, one of the photos may show a different building.
 - **A mark can be 10 px off. Its name can't be wrong.** Leave out any corner you aren't sure of, above all at the back.
 - **Always look for a corner at ground level.** It keeps doors and steps at the right height. `.venv/bin/python building-models/assessor-photos/tools/corners.py <row>` prints a ready-made mark for the foot of each wall corner. Put in the pixel where the wall meets the ground, not the bottom of the siding, which can be a foot or two higher.

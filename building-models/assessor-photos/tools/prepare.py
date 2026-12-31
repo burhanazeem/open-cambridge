@@ -7,16 +7,21 @@
   python prepare.py 18127 --account 7316 --city-photo FILE ADDRESS
                                            add a photo a person saved from the City's site
   python prepare.py 18127 --years 2026,2021
-                                           choose the years, in order. Without it, 2026, or an older copy if there is none
+                                           use only these years, in this order. Without it, 2026, 2021 and 2019
 
-Photos come from the December 2026 archive. An account whose 2026 photos can't be had gets its copy of 2021 or 2019, and
-the last line says so. For each row it downloads the photos and sketches, fetches the laser points, measures the roof, drafts the building and makes
-building-models/work/ROW/read.png, or a sheet for each photo (read-photo-0.png, read-photo-1.png) when there are
-several. It contacts housing.crschmidt.net for photos and the public USGS laser archive.
-It never contacts the City's websites. See city-photos.md.
+It downloads the building's photos from the 2026, 2021 and 2019 mirrors, newest first, and its sketches. The same picture is
+kept once. Then it fetches the laser points, measures the roof and drafts the building in building-models/work/ROW/:
+  read.png         the photo to read from, or read-photo-0.png and so on when there are several
+  photos.jpg       all the photos on one page, when there are several
+  sketches.png     the same for sketches
+The last line for each row lists the year of each photo.
+
+It contacts only housing.crschmidt.net and the public USGS laser archive, never the City's websites. See city-photos.md.
 """
 import argparse
+import collections
 import email.utils
+import functools
 import json
 import os
 import re
@@ -30,7 +35,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from common import ARCHIVE, COLLECTIONS, KIT, PHOTOS, REPO, SITE, WORK, accounts, buildings, files_2026, lots, photos_for
+from common import KIT, MIRRORS, PHOTOS, REPO, SITE, WORK, accounts, addresses_of, buildings, has_photo, lots, photo_files, photos_for, sketch_files
 
 AGENT = {"User-Agent": "open-cambridge-modeling"}
 FACTS = {"style": "Style", "occupancy": "Occupancy", "stories": "Number of Stories", "wall": "Exterior Wall Type", "roof": "Roof Type",
@@ -60,11 +65,11 @@ def download(name):
     return f
 
 
-def from_archive(paths):
-    """The files the 2026 archive has. Some are listed there but were not copied, and answer 404."""
-    for path in paths:
+def available(names):
+    """Each file and its address. One that is listed but missing from the mirror answers 404 and is passed over."""
+    for name in names:
         try:
-            yield download(f"{ARCHIVE}/{path}"), address_of(f"{ARCHIVE}/{path}")
+            yield download(name), address_of(name)
         except urllib.error.HTTPError as e:
             if e.code != 404:
                 raise
@@ -91,6 +96,7 @@ def city_photo(file, address):
     return f, address
 
 
+@functools.cache
 def look(f):
     """A tiny gray version, to notice when two files hold the same picture."""
     import numpy as np
@@ -99,112 +105,227 @@ def look(f):
     return np.asarray(ImageOps.exif_transpose(Image.open(f)).convert("L").resize((64, 48)), float).ravel()
 
 
-def same(a, b):
+def different(photos):
+    """The photos without repeats. Two years, or two accounts on one lot, can hold the same picture in different sizes.
+    In a sample of 30 buildings, copies of one picture scored 1.0 here and different photos 0.71 or less."""
     import numpy as np
 
-    return np.corrcoef(look(a), look(b))[0, 1] > 0.9
+    kept = []
+    for photo in photos:
+        if not any(np.corrcoef(look(photo[0]), look(k[0]))[0, 1] > 0.9 for k in kept):
+            kept.append(photo)
+    return kept
 
 
-def one(row, account, city=(), years=None):
-    import gather
-    import identity
+def collect(found, years):
+    """Every photo these accounts have from these years, as (file, address, year), and how many listed ones are missing.
+    A lot can hold many buildings, and nothing says which photo shows which, so none is left out here."""
+    photos, missing = [], 0
+    for year in years:
+        names = dict.fromkeys(name for p in found for name in photo_files(p, year))
+        got = [(f, url, year) for f, url in available(names)]
+        missing += len(names) - len(got)
+        photos += got
+    return photos, missing
 
-    old = WORK / str(row)
-    if old.exists():
-        sys.exit(f"building-models/work/{row} exists. Work there, or move it to start again")
-    if row not in buildings():
-        sys.exit("not a building row. Use find.py")
-    found = photos_for(row, lots(), accounts())
-    use = [city_photo(*c) for c in city]
-    if len({a for _, a in use}) < len(use) or len(use) > 3:
-        sys.exit("give each City photo once, three at most")
-    if not found and not use:
-        sys.exit("no photo for this building. See city-photos.md")
-    if use and not re.fullmatch("[0-9]+", account or ""):
+
+def other_lots(found, lot):
+    """Addresses of the pictures that no account on this lot has, each with the lot it comes from. They may show a neighbor."""
+    def urls(p):
+        return {address_of(name) for name in [n for year in MIRRORS for n in photo_files(p, year)] + sketch_files(p)}
+
+    own = [p for p in found if lot in (p["lot"], p["unit_lot"])]
+    ours = {url for p in own for url in urls(p)}
+    return {url: p["lot"] or p["unit_lot"] for p in found if p not in own for url in urls(p) - ours}
+
+
+def pages(d, name, kind, pictures, columns, rows, size, header=""):
+    """name.kind, name-2.kind and so on: labeled pictures in a grid. Pages stay small enough to read whole."""
+    from PIL import Image, ImageDraw
+
+    (w, h), top, each = size, 30 if header else 0, columns * rows
+    count = -(-len(pictures) // each)
+    for n in range(count):
+        some = pictures[n * each : (n + 1) * each]
+        page = Image.new("RGB", (columns * w, top + -(-len(some) // columns) * h), "white")
+        draw = ImageDraw.Draw(page)
+        draw.text((4, 4), header, fill="black", font_size=20)
+        for i, (label, im) in enumerate(some):
+            im.thumbnail((w - 8, h - 28), Image.LANCZOS)
+            x, y = i % columns * w, top + i // columns * h
+            page.paste(im, (x + 4, y + 24))
+            draw.text((x + 4, y + 3), label, fill="red", font_size=16)
+        if kind == "png":  # line drawings need few colors, and stay sharp
+            page = page.quantize(32)
+        page.save(d / (f"{name}-{n + 1}.{kind}" if n else f"{name}.{kind}"), quality=90)
+    return f"{name}.{kind}" + (f" to {name}-{count}.{kind}" if count > 1 else "")
+
+
+def opened(f):
+    from PIL import Image
+
+    with Image.open(f) as im:
+        return im.convert("RGB")
+
+
+def label(item):
+    """photo-1, or photo-1 (lot 97-127) if it comes from another lot."""
+    return item["file"][:-4] + (f" (lot {item['from_lot']})" if "from_lot" in item else "")
+
+
+def overview(d, facts, years):
+    """photos.jpg: every photo, with its name and year. Large when there are few, to read windows from."""
+    pictures = [(f"{label(p)}  {year}", opened(d / p["file"])) for p, year in zip(facts["photos"], years, strict=True)]
+    if len(pictures) <= 4:
+        return pages(d, "photos", "jpg", pictures, 2, 2, (960, 748))
+    return pages(d, "photos", "jpg", pictures, 3, 3, (640, 508))
+
+
+def sketches_of(found):
+    """Every sketch of the lots under the building: whole buildings first, then units, which can be a building or townhouse of their own."""
+    def is_unit(p):
+        return p["unit_lot"] not in ("", p["lot"])
+
+    return list(dict.fromkeys(name for p in sorted(found, key=is_unit) for name in sketch_files(p)))
+
+
+def plans(d, facts):
+    """sketches.png: every sketch without its empty margins, under this building's own address and size to compare."""
+    import cv2
+    import numpy as np
+
+    short, long = sorted(cv2.minAreaRect(np.vstack([np.array(r, np.float32)[:, :2] for r in facts["footprint"]]))[1])
+    pictures = []
+    for sketch in facts["sketches"]:
+        im = opened(d / sketch["file"])
+        ink = np.argwhere(np.asarray(im.convert("L")) < 200)
+        if len(ink):
+            (y0, x0), (y1, x1) = ink.min(0), ink.max(0)
+            im = im.crop((max(0, int(x0) - 6), max(0, int(y0) - 6), min(im.width, int(x1) + 7), min(im.height, int(y1) + 7)))
+        pictures.append((label(sketch), im))
+    names = ", ".join((addresses_of(facts["building_id"]) or [facts["address"]])[:6])
+    return pages(d, "sketches", "png", pictures, 3, 3, (640, 480), f"This building: {names}, about {long:.0f} by {short:.0f} ft, {facts['footprint_sqft']} sq ft on the ground")
+
+
+def account_for(row, lot, account, found, by_hand):
+    """The assessor account to describe the building with: the one asked for, or the first on its main lot."""
+    if by_hand and not re.fullmatch("[0-9]+", account or ""):
         sys.exit("add --account with the number at the end of the City page's address")
-    lot = identity.source_rows(REPO)[1][row][1]
-    known = {p["property_id"]: p for p in found}
-    main = account or next((p["property_id"] for p in found if p["lot"] == lot), found[0]["property_id"] if found else None)
-    if main not in known:
-        elsewhere = {p["property_id"]: at for at, group in accounts().items() for p in group}.get(main)
-        if use and elsewhere:
-            sys.exit(f"account {main} is on lot {elsewhere}, not on this building's lot {lot}")
-        if not use:
-            sys.exit(f"account {main} is not on this building's lot, or has no photo. Use find.py {row}")
-    saved, repeats, old_ones, missing = [], 0, set(), 0
-    for p in sorted(found, key=lambda p: p["property_id"] != main):
-        if len(saved) >= 3:
-            break
-        mine = []
-        for year in years or ("2026", "2021", "2019"):
-            if year == "2026":
-                listed = files_2026(p)[:3]
-                got = list(from_archive(listed))
-                missing += len(listed) - len(got)
-                mine += got
-            elif p[f"photo_{year}"] == "1" and (years or not mine):
-                name = f"{COLLECTIONS[f'photo_{year}']}/{p['property_id']}.jpg"
-                mine.append((download(name), address_of(name)))
-                old_ones.add(address_of(name))
-        for photo in mine:  # two files, or two accounts on one lot, can hold the same picture
-            if any(same(photo[0], s[0]) for s in saved):
-                repeats += 1
-            else:
-                saved.append(photo)
-    use = (use + saved)[:3]
-    if not use:
-        sys.exit(f"{missing} photo(s) of 2026 not copied yet, and no other to use. See city-photos.md" if missing else "no photo from those years")
-    about = known.get(main, {})
-    sketches = list(from_archive(files_2026(about, "sketches")[:2])) if about else []
-    sources = {"photo": use, "sketch": sketches}
+    ids = [p["property_id"] for p in found]
+    if not account:
+        return next((p["property_id"] for p in found if p["lot"] == lot), ids[0])
+    if account not in ids:
+        elsewhere = {p["property_id"]: at for at, group in accounts().items() for p in group}.get(account)
+        if by_hand and elsewhere:
+            sys.exit(f"account {account} is on lot {elsewhere}, not on this building's lot {lot}")
+        if not by_hand:
+            sys.exit(f"account {account} is not on this building's lot, or has no photo. Use find.py {row}")
+    return account
 
-    def give(u, directory):
-        """The file, and its date on the server for the older copies. Elsewhere that is only when someone saved it."""
-        kind, i = u.split()
-        f, url = sources[kind][int(i)]
-        return f.read_bytes(), email.utils.formatdate(f.stat().st_mtime, usegmt=True) if url in old_ones else None
 
-    # gather.py normally reads the City's property pages. Give it the saved photos and facts, and let it reach only the laser archive.
+def gather_saved(row, account, about, photos, sketches, others):
+    """Make the work folder with gather.py. It normally reads the City's property pages, so give it these files and facts
+    instead, and let it reach only the laser archive. Returns the folder and its facts."""
+    import gather
+
+    # The older copies have the City's date on the server. For the others it is only when someone saved the file.
+    files = {url: (f, email.utils.formatdate(f.stat().st_mtime, usegmt=True) if year in ("2021", "2019") else None) for f, url, year in photos}
+    files |= {url: (f, None) for f, url in sketches}
     fetch = gather.fetch
 
     def refuse(*_, **__):
         sys.exit("stopped: this step would have contacted a City website")
 
+    def saved_file(url, directory):
+        f, when = files[url]
+        return f.read_bytes(), when
+
+    record = dict(pid=account, exterior=[[name, about[k]] for k, name in FACTS.items() if about.get(k)], areas=[])
     gather.city = refuse
     gather.fetch = lambda url, tries=4: fetch(url, tries) if url.startswith(gather.EPT) else refuse()
-    gather.records = lambda lot: [dict(pid=main)]
-    gather.page = lambda pid, directory=None: (
-        dict(pid=pid, exterior=[[name, about[k]] for k, name in FACTS.items() if about.get(k)], areas=[]), [f"photo {i}" for i in range(len(use))], [f"sketch {i}" for i in range(len(sketches))])
-    gather.property_file = give
+    gather.records = lambda lot: [dict(pid=account)]
+    gather.page = lambda pid, directory=None: (record, [url for _, url, _ in photos], [url for _, url in sketches])
+    gather.property_file = saved_file
     with tempfile.TemporaryDirectory(dir=WORK) as t:
-        sys.argv = ["gather", f"row:{row}", "--repo", str(REPO), "--out", t, "--property-id", main]
+        sys.argv = ["gather", f"row:{row}", "--repo", str(REPO), "--out", t, "--property-id", account]
         try:
             gather.main()
         except ValueError as e:
             sys.exit(f"could not place this building ({e}). It may have no street within 400 ft. Skip it")
         f = Path(t) / str(row) / "facts.json"
         facts = json.loads(f.read_text())
-        for kind, have in (("photos", use), ("sketches", sketches)):
-            for item, (_, url) in zip(facts[kind], have, strict=True):
-                item["url"] = url
+        for item in facts["photos"] + facts["sketches"]:
+            item["url"] = item["url"].removeprefix(gather.CITY)  # gather.py puts the City's address before every one
+            if item["url"] in others:
+                item["from_lot"] = others[item["url"]]
         f.write_text(json.dumps(facts, indent=1))
-        f.parent.rename(old)
-    d = WORK / str(row)
-    # The main sheet, read.png, ends up showing photo-0.
-    sheets = [("sheet", f"photo-{i}") for i in reversed(range(len(use)))]
+        f.parent.rename(WORK / str(row))
+    return WORK / str(row), facts
+
+
+def measure(d, count):
+    """Measure the roof, draft the building and draw a sheet for each photo. The main sheet, read.png, ends up showing photo-0."""
+    sheets = [("sheet", f"photo-{i}") for i in reversed(range(count))]
     for step, *photo in [("survey",), ("draft",), *sheets]:
         r = subprocess.run([sys.executable, str(KIT / f"{step}.py"), str(d), *photo], capture_output=True, text=True)
         if r.returncode:
             sys.exit(f"{step}.py stopped: {(r.stdout + r.stderr).strip()[-600:]}")
-        if photo and len(use) > 1:
+        if photo and count > 1:
             shutil.copyfile(d / "read.png", d / f"read-{photo[0]}.png")
-    check = "" if main in known else f". Check that the City page for this account says lot {lot}"
-    left = f", {repeats} repeated picture(s) left out" if repeats else ""
+
+
+def ready(photos, sketches, facts, account, repeats, missing):
+    """The start of the line that says what a folder holds."""
+    years = [year for *_, year in photos]
+    says = f"READY {len(photos)} photo(s) from " + ", ".join(years if len(years) <= 6 else [f"{y} ({n})" for y, n in collections.Counter(years).items()])
+    if repeats:
+        says += f", {repeats} repeated picture(s) left out"
     if missing:
-        left += f", {missing} of 2026 not copied yet"
-    if any(url in old_ones for _, url in use):
-        left += f", {sum(url in old_ones for _, url in use)} from 2019 or 2021"
-    print(f"READY {len(use)} photo(s){left}, {len(sketches)} sketch(es), account {main}{check}" + (f". Compare read-photo-0.png to read-photo-{len(use) - 1}.png" if len(use) > 1 else ""))
+        says += f", {missing} listed photo(s) missing from the mirrors"
+    says += f", {len(sketches)} sketch(es), account {account}"
+    away = [label(item) for item in facts["photos"] + facts["sketches"] if "from_lot" in item]
+    if away:
+        says += f". Not from this building's lot, {facts['lot']}, so may show a neighbor: {', '.join(away[:6])}" + (f" and {len(away) - 6} more" if away[6:] else "")
+    return says
+
+
+def one(row, account, city, years):
+    import identity
+
+    if (WORK / str(row)).exists():
+        sys.exit(f"building-models/work/{row} exists. Work there, or move it to start again")
+    if row not in buildings():
+        sys.exit("not a building row. Use find.py")
+    by_hand = [(*city_photo(*c), "the City") for c in city]
+    if len({url for _, url, _ in by_hand}) < len(by_hand) or len(by_hand) > 3:
+        sys.exit("give each City photo once, three at most")
+    found = photos_for(row, lots(), accounts())
+    if not by_hand and not has_photo(found):
+        sys.exit("no photo for this building. See city-photos.md")
+    lot = identity.source_rows(REPO)[1][row][1]
+    account = account_for(row, lot, account, found, by_hand)
+    found.sort(key=lambda p: p["property_id"] != account)
+    known = bool(found) and found[0]["property_id"] == account
+
+    mirrored, missing = collect(found, years)
+    kept = different(mirrored)
+    photos = by_hand + kept
+    if not photos:
+        sys.exit(f"{missing} listed photo(s) missing from the mirrors, and no other to use. See city-photos.md" if missing else "no photo from those years")
+    sketches = list(available(sketches_of(found)))
+    d, facts = gather_saved(row, account, found[0] if known else {}, photos, sketches, other_lots(found, lot))
+    measure(d, len(photos))
+
+    says = ready(photos, sketches, facts, account, len(mirrored) - len(kept), missing)
+    if "2026" in years and not by_hand and not any(year == "2026" for *_, year in mirrored):
+        says += ". There is no 2026 photo"
+    if not known:
+        says += f". Check that the City page for this account says lot {lot}"
+    if len(photos) > 1:
+        says += f". Look at {overview(d, facts, [year for *_, year in photos])} first"
+    if len(sketches) > 1:
+        says += f". Find this building in {plans(d, facts)}"
+    print(says)
 
 
 def main():
@@ -212,13 +333,13 @@ def main():
     a.add_argument("rows", nargs="+", type=int)
     a.add_argument("--account")
     a.add_argument("--city-photo", nargs=2, action="append", default=[], metavar=("FILE", "ADDRESS"), help="a photo a person saved from the City's site")
-    a.add_argument("--years", type=lambda v: v.split(","), help="which photos to use, in order, such as 2026,2021")
+    a.add_argument("--years", type=lambda v: v.split(","), default=list(MIRRORS), help="use only these years, in this order, such as 2026,2021")
     a.add_argument("--one", action="store_true", help=argparse.SUPPRESS)
     a = a.parse_args()
     if (a.account or a.city_photo) and len(a.rows) > 1:
         sys.exit("--account and --city-photo go with a single row")
 
-    if a.years and not set(a.years) <= {"2026", "2021", "2019"}:
+    if not set(a.years) <= set(MIRRORS):
         sys.exit("--years takes 2026, 2021 and 2019, with commas between them")
 
     WORK.mkdir(exist_ok=True)
@@ -228,7 +349,7 @@ def main():
     def go(row):
         extra = ["--account", a.account] if a.account else []
         extra += [x for c in a.city_photo for x in ("--city-photo", *c)]
-        extra += ["--years", ",".join(a.years)] if a.years else []
+        extra += ["--years", ",".join(a.years)]
         r = subprocess.run([sys.executable, __file__, str(row), "--one", *extra], capture_output=True, text=True)
         lines = (r.stdout + r.stderr).strip().splitlines() or ["stopped without a message"]
         return row, r.returncode, lines[-1]

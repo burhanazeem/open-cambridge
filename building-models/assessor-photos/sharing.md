@@ -6,7 +6,7 @@
 - [ ] You looked at the pictures in [review.md](review.md), not only the gate
 - [ ] Someone who didn't make the model reviewed it, and you dealt with what they found
 - [ ] The roof misses by 0.5 ft or less, and is at least 90% covered
-- [ ] `notes` says how you matched the photo, its date if known, and what you read. If it isn't from the 2026 archive, it says why
+- [ ] `notes` says how you matched the photo, its date if known, and what you read. It says what came from older photos, and why you left out any photo of this building
 - [ ] `unresolved` lists every guess, every wall no photo shows, and every warning you accepted
 - [ ] There is nothing about owners, residents, people or license plates
 
@@ -17,7 +17,7 @@ Both are lists of sentences:
 "unresolved": ["No photo shows the back or right side. Their windows are guesses."]
 ```
 
-The date must be printed on the photo or listed as `taken` in `facts.json`. Otherwise write that it's unknown. December 2026 is when the archive was made, not when a photo was taken. One City camera, a Canon ELPH 360, recorded dates four years too early.
+The date must be printed on the photo or listed as `taken` in `facts.json`. Otherwise write that it's unknown. December 2026 is when the mirror was made, not when a photo was taken. Camera dates can be years off, so [check it against the folder](city-photos.md#when-was-a-photo-taken) first.
 
 ## Save
 

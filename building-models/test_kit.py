@@ -1344,6 +1344,13 @@ class Kit(unittest.TestCase):
                     gather.collection_file(bad, root)
             request.assert_not_called()
 
+    def test_rebuild_takes_only_the_photos_the_model_uses(self):
+        photos = [dict(file=f"photo-{i}.png") for i in range(5)]
+        def files(used):
+            return [p["file"] for p in gather.used_photos(dict(sources=dict(photos=photos), spec=dict(photos=used)))]
+        self.assertEqual(files({"photo-3": {}, "photo-1": {}}), ["photo-0.png", "photo-1.png", "photo-3.png"])
+        self.assertEqual(len(files({})), 5, "a model made without photo cameras keeps them all")
+
     def test_property_id_and_address_must_match_one_building(self):
         repo = Path(__file__).resolve().parents[1]
         self.assertEqual(gather.find_row(repo, "55 Fayerweather St")[:2], ("9544", "236-143"))

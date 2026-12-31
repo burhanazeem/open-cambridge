@@ -15,9 +15,9 @@ PY building-models/assessor-photos/tools/find.py "<address>"   # gives the row, 
 PY building-models/assessor-photos/tools/prepare.py ROW
 ```
 
-This downloads the photo and building sketch from the December 2026 archive of the City's assessor images, the main source for new models. It doesn't contact the City. See [Photos and sketches](assessor-photos/city-photos.md).
+This downloads the building's photos and sketch: the December 2026 mirror of the City's assessor images, the main source for new models, and older copies from 2021 and 2019 that may show other sides. It doesn't contact the City. See [Photos and sketches](assessor-photos/city-photos.md).
 
-If the archive lacks the photo and you have [saved assessor pages](README.md#source-files), start from those instead:
+If the mirrors lack the photo and you have [saved assessor pages](README.md#source-files), start from those instead:
 
 ```sh
 PY building-models/model.py start <link | address | row:N> --assessor-dir DIR_WITH_SAVED_PAGES

@@ -13,7 +13,7 @@ You check finished models against their photos. You change nothing. The pictures
 
 ## For each row
 
-Look at the photos first, all of the `photo-0.png`, `photo-1.png` files in the folder. If the model leaves one out, ask whether it shows something that is missing. List what you see before opening the model: stories, roof type, windows on each visible wall, doors, porches, bays, dormers, chimneys. Then compare your list with `compare.png`, `drape.png`, `openings.png` and `views.png`.
+Look at the photos first. If there is a `photos.jpg`, start there: it shows every photo on one page, and continues in `photos-2.jpg` and so on when there are more than nine. Pick out the ones of this building. Open a single `photo-*.png` only for what is too small to make out, such as window panes or a door. If there is no `photos.jpg`, there is only `photo-0.png`. The model should use every photo that shows something different about this building. Ignore the ones that show only others. If it leaves one out, check whether that photo shows a side or part that is missing, and report it if so. List what you see before opening the model: stories, roof type, windows on each visible wall, doors, porches, bays, dormers, chimneys. Then compare your list with `compare.png`, `drape.png`, `openings.png` and `views.png`.
 
 1. **Right building?** Do the outline, stories, roof and house number agree with the plan in `read.png`?
 2. **Camera.** Do the red lines follow real edges at both ends of the building and at the ground? Is the camera 4 to 7 ft up? Also check window heights on the lowest floor against the laser, as [reading.md](../reading.md) explains. A camera can fit the roof and still be a foot off down there.

@@ -42,7 +42,7 @@ Orange `bay N` areas are parts of the footprint in front of a wing: a bay window
 - Ground: when a wall corner's foot is in view, add it to `marks` as `[x, y, X, Y, Z]`, with `Z` the ground height there. Roof
   corners alone can fit well and still leave doors and steps feet too high or too low. The review prints the camera's height
   above the ground: expect about 4 to 7 ft. Far outside that, a mark is on the wrong corner, often one at the back.
-- `more`: the same building in other photos, when one shows a wall or corner the main photo does not:
+- `more`: the same building in other photos, for each one that shows something the main photo does not:
   `[{"photo": "photo-1", "marks": [...], "edges": [...], "openings": [...]}]`. Pixels are from that photo's own sheet. Each
   photo needs enough marks for its own camera. List each window once, in the photo that shows it best. An entry can also
   have `bays`, `dormers`, `align` and `eye_ft`. Everything else stays in the main reading.
