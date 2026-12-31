@@ -72,7 +72,7 @@ import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, buildingAddressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, onLot, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, onLot, pointViewLink, searchTarget, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
@@ -6817,9 +6817,10 @@ function controls(locate) {
       } else if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
-        const { lot, label, building, point } = found[+btn.dataset.hit];
-        if (point) return void goPoint(...point, { address: label, building }).catch(error);
-        jump(lot, false, searchedBuilding(B, { building, lot }), label).catch(error);
+        const hit = found[+btn.dataset.hit];
+        if (hit.point) return void goPoint(...hit.point, { address: hit.label, building: hit.building }).catch(error);
+        const target = searchTarget(B, P, hit);
+        jump(target.lot, false, target.building, hit.label).catch(error);
       }
     }
   };

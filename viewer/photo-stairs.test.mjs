@@ -38,6 +38,8 @@ test("the photo links face the intended building from the mapped street", () => 
     [5351, "Spring St", "walks"], [6097, "Willow St", "walks"], [6209, "Marcella St", "walks"],
     [6239, "Lincoln St", "walks"], [6328, "Marcella St", "walks"], [6367, "Crawford St", "drives"],
     [6735, "Carlisle St", "walks"], [6898, "Harding St", "walks"], [6945, "Norfolk St", "walks"],
+    [4520, "Pleasant Pl", "drives"], [5839, "Webster Ave", "walks"],
+    [6756, "Gore St", "walks"], [6804, "Fifth St", "walks"],
     [4039, "Magazine St", "walks"], [4060, "Erie St", "walks"], [4354, "Pleasant St", "walks"],
     [4642, "River St", "trees"], [4682, "Magazine St", "walks"], [4958, "Green St", "walks"],
     [5312, "Spring St", "walks"], [5420, "Webster Ave", "walks"],
@@ -132,16 +134,17 @@ test("the 179 Prospect link looks past the street tree toward the porch", () => 
   assert.deepEqual(B.filter(b => houseStreetView(b, streets)).map(b => b[4]).sort((a, b) => a - b),
     [1295, 1653, 3658, 3767, 3839, 3858, 3940, 4039, 4041, 4043, 4059, 4060, 4076,
       4082, 4087, 4105, 4107, 4130, 4149, 4150, 4161, 4162, 4166, 4179, 4188,
-      4212, 4226, 4259, 4322, 4349, 4354, 4362, 4388, 4413, 4435, 4499, 4544,
+      4212, 4226, 4259, 4322, 4349, 4354, 4362, 4388, 4413, 4435, 4499, 4520, 4544,
       4560, 4566, 4578, 4580, 4593, 4594, 4617, 4618, 4636, 4642, 4651, 4653,
       4657, 4659, 4661, 4672, 4679, 4682, 4699, 4705, 4730, 4737, 4806, 4820,
       4846, 4848, 4851, 4857, 4860, 4863, 4874, 4897, 4911, 4934, 4944, 4956, 4958,
       4964, 4971, 4981, 5191, 5195, 5215, 5242, 5260, 5303, 5312, 5331, 5346,
       5351, 5352, 5371, 5406, 5420, 5458, 5538, 5545, 5555, 5558, 5565, 5619,
-      5642, 5665, 5694, 5699, 5705, 5735, 5740, 5743, 5746, 5777, 5788, 5907,
-      5931, 5939, 6003, 6040, 6086, 6097, 6107, 6124, 6137, 6183, 6209, 6234, 6239, 6247, 6271,
-      6273, 6328, 6367, 6395, 6423, 6442, 6491, 6499, 6578, 6654, 6716, 6735,
-      6764, 6779, 6799, 6826, 6854, 6860, 6873, 6880, 6898, 6899, 6924, 6945, 6973,
+      5642, 5665, 5694, 5699, 5705, 5735, 5740, 5743, 5746, 5777, 5788, 5839,
+      5907, 5931, 5939, 6003, 6040, 6086, 6097, 6107, 6124, 6137, 6183, 6209,
+      6234, 6239, 6247, 6271, 6273, 6328, 6367, 6395, 6423, 6442, 6491, 6499,
+      6578, 6654, 6716, 6735, 6756, 6764, 6779, 6799, 6804, 6826, 6854, 6860,
+      6873, 6880, 6898, 6899, 6924, 6945, 6973,
       6974, 8012, 8108, 8189, 8192, 18071]);
   assert.equal(houseStreetView(["other", ...house.slice(1)], streets), undefined);
   assert.equal(houseStreetView(house, { trees: [] }), undefined);
@@ -356,6 +359,19 @@ test("the packed bottom treads meet the mapped surface, including both corners",
         assert.ok(Math.abs(base + top - terrain.elevationAt(u, v) - .31 - .672) < .025);
       }
     }
+    if (row === 6804) {
+      // The pavement slopes past two low windows at different heights.
+      // The casing can meet the sidewalk. Keep both panes above it.
+      assert.equal(seats.get(b).skirtLimit, -.32);
+      const lights = detailFor(b).panes.filter(p => p.low < .6);
+      assert.equal(lights.length, 2);
+      for (const { X, Y, low, u, v, width } of lights) {
+        for (const side of [-.5, 0, .5]) {
+          const x = X - v * side * width, y = Y + u * side * width;
+          assert.ok(base + low - terrain.elevationAt(x, y) - lift(x, y) > .05);
+        }
+      }
+    }
     if (row === 6423) {
       // 300 Norfolk. Walk's sidewalk is flatter than the survey.
       // The steel flight must reach it without burying the low door.
@@ -429,6 +445,7 @@ test("the packed bottom treads meet the mapped surface, including both corners",
 test("measured stairs connect to their mapped sidewalks or driveways", () => {
   for (const [row, layer, id, type] of [
     [4226, "walks", 96, 1], [5000, "drives", 7371, 1], [5931, "walks", 3689, 2],
+    [4520, "drives", 549, 1], [5839, "walks", 2336, 1], [6756, "walks", 5570, 1],
     [4076, "walks", 2717, 1],
     [4956, "walks", 4817, 2], [6040, "walks", 496, 1], [6899, "walks", 2163, 1],
     [5351, "walks", 384, 1], [6209, "walks", 2364, 1], [6239, "walks", 2326, 1],
@@ -1174,6 +1191,33 @@ test("the entrance finishes follow only these versions of Franklin, Willow and W
         const roof = groups.find(g => g.kind === "roof");
         assert.deepEqual(roof.slate?.slice(1), Object.keys(changes).length ? undefined : ["#77695f", .15, .219]);
       }
+    }
+  }
+});
+
+test("the two neighbors of 109 Gore and the paired addresses stay distinct", () => {
+  for (const [row, address, evidence] of [
+    [4520, "15–17 Pleasant Pl", /side hood/], [5839, "168–170 Webster Ave", /screen profiles/],
+    [6756, "111 Gore St", /Panel relief/], [6804, "16 Fifth St", /fanlight/],
+  ]) {
+    const b = byRow.get(row), parcel = P[b[5][0][0]];
+    assert.equal(houseAddress(b, parcel), address);
+    assert.equal(houseAddress(b.with(0, "other"), parcel), undefined);
+    assert.equal(houseAddress(b, parcel.with(1, "other")), undefined);
+    assert.equal(houseAddress(b, parcel.with(2, "other")), undefined);
+    assert.match(modelNote(b, true), evidence);
+    assert.doesNotMatch(modelNote(b), evidence);
+  }
+  assert.equal(houseAddress(B.find(b => b[4] === 6794), P[byRow.get(6756)[5][0][0]]), undefined);
+});
+
+test("the brick below the two entries follows each measured version", () => {
+  for (const [row, color] of [[6756, "#a4573a"], [6804, "#8a5a4c"]]) {
+    const entry = index.rows[row];
+    for (const changes of [{}, { file: row + ".bin?v=other" }, { id: "other" }]) {
+      const { groups } = packed(row, { ...entry, ...changes });
+      const group = groups.find(g => g.paint === color && g.kind !== "brick");
+      assert.equal(group.finish, Object.keys(changes).length ? undefined : "brick");
     }
   }
 });

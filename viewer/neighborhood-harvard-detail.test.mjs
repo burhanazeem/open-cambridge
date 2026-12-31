@@ -11,6 +11,7 @@ import { buildingSite, createTerrain } from "./terrain.js";
 import { studies as older } from "./district-harvard.mjs";
 import { studies, draw } from "./neighborhood-harvard.mjs";
 import { gambrel } from "./neighborhood-harvard-brattle.mjs";
+import { roofs } from "./neighborhood-harvard-museum.mjs";
 import { gates } from "./neighborhood-harvard-gates.mjs";
 
 const read = (path) => readFileSync(new URL("../walk/" + path, import.meta.url));
@@ -102,6 +103,9 @@ test("Old Cambridge studies keep their City IDs and leave Square and Yard studie
       assert.ok(drawnOnFootprint(b, s) && s.sourceHeight === b[1] && s.sourceHeight === 68.4);
       assert.equal(s.height, 14.2);
       assert.equal(s.peak, 38.2);
+    } else if (row === 16929) {
+      assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 86.5);
+      assert.equal(s.height, 82.9);
     } else if (row === 8498) {
       assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 135.9);
       assert.equal(s.height, 118);
@@ -554,4 +558,46 @@ test("Brattle Hall opens its marquee without changing any other City wall or an 
   const frames = survey(7349), front = frames.find((f) => f.front);
   for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
   assert.ok(record(front, 410).length < record(front, 45).length / 4);
+});
+
+test("The University Museum’s ten roofs meet the 2021 survey and stay near the City outline", () => {
+  const b = stock.get(16929), study = studies[16929], shape = study.fittedFallback(b);
+  const t = (-74 * Math.PI) / 180, world = (a, n) => [-868 + a * Math.cos(t) - n * Math.sin(t), 197 + a * Math.sin(t) + n * Math.cos(t)];
+  const roofAt = (a, n) => {
+    const [x, y] = world(a, n);
+    let top = 0;
+    for (let i = 0; i < shape.index.length; i += 3) {
+      const [p, q, r] = [0, 1, 2].map((k) => shape.vertices.slice(3 * shape.index[i + k], 3 * shape.index[i + k] + 3));
+      const area = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]);
+      if (Math.abs(area) < 1e-6) continue;
+      const u = ((x - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (y - p[1])) / area;
+      const v = ((q[0] - p[0]) * (y - p[1]) - (x - p[0]) * (q[1] - p[1])) / area;
+      if (u >= 0 && v >= 0 && u + v <= 1) top = Math.max(top, p[2] + u * (q[2] - p[2]) + v * (r[2] - p[2]));
+    }
+    return top;
+  };
+  // Median first returns along ridges and halfway down the slopes.
+  for (const [a, n, h] of [[-150.5, -102, 81.7], [-175.5, -102, 72.6], [137.5, -102, 80.7], [162.5, -102, 73.3], [-65, -98, 72.3], [-65, -118, 66.4],
+    [55, -118, 66.7], [-5.5, -124, 82.8], [-17.5, -124, 74.2], [6.5, -61, 73.6], [-152, 35, 72.4], [-168, 105, 66.3], [-149, 134, 65.2], [-100, 38, 71.8],
+    [142, 70, 72.5], [122, 10, 67.4], [92, 25.5, 66.6], [140, 98, 72.7], [109.5, 119.5, 68.1]])
+    assert.ok(Math.abs(roofAt(a, n) - h) < 1.01, a + "," + n + " " + roofAt(a, n) + " / " + h);
+  assert.equal(roofs.length, 10);
+  // Every outside corner lies on the City footprint to within three feet.
+  const ring = b[3][0][0], edge = ([x, y]) => {
+    let best = Infinity;
+    for (let i = 0; i < ring.length; i += 2) {
+      const j = (i + 2) % ring.length, [ax, ay, bx, by] = [ring[i], ring[i + 1], ring[j], ring[j + 1]].map((v) => v / 10);
+      const k = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1)));
+      best = Math.min(best, Math.hypot(ax + k * (bx - ax) - x, ay + k * (by - ay) - y));
+    }
+    return best;
+  };
+  for (const { corners } of roofs) for (const [a, n] of corners) {
+    const p = world(a, n);
+    assert.ok(insidePolygon(b[3][0], 10 * p[0], 10 * p[1]) || edge(p) < 3, a + "," + n);
+  }
+  for (const [k, v] of [[1, 90], [3, []], [5, []], [6, ["2030-01-01", 90, "id", "E-3", 80]]]) assert.equal(study.fittedFallback(b.with(k, v)), undefined);
+  const frames = survey(16929), front = frames.find((f) => f.front);
+  for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
+  assert.ok(record(front, 500).length < record(front, 45).length / 4);
 });

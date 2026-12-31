@@ -92,6 +92,10 @@ WILLOW_LIGHT = (6003, "418-24", "20eb3b218b9b")
 COLUMBIA_STAIR = (6040, "434-20", "795d452ec4f4")
 COLUMBIA_PAIR = (6124, "434-15", "ac0f52ec2c62")
 WARREN_SHOP = (6899, "373-13", "6a5d621d011e")
+PLEASANT_DRIVE = (4520, "642-31", "3f9924f39d3c")
+WEBSTER_SCREENS = (5839, "459-8", "3696ae8c2917")
+GORE_LIGHTS = (6756, "393-28", "2c9caad651ac")
+FIFTH_FAN = (6804, "393-22", "aa8e13900d48")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -871,16 +875,28 @@ def street_lights(key, name, face, a, b, bottom, top):
                 arc = np.linspace(i*np.pi/4+.05, (i+1)*np.pi/4-.05, 6)
                 face -= build.outline([(mid+.748*r*np.cos(t), 5.59+.762*r*np.sin(t))
                                        for r, angles in ((1, arc), (.218, arc[::-1])) for t in angles])
+    elif key == GORE_LIGHTS:
+        # Two small lights over the four fielded panels on 111 Gore.
+        for y in (mid-.547, mid+.547):
+            face -= rectangle(y, 6.127, .884, .856)
+    elif key == FIFTH_FAN:
+        # The four sectors, central boss and raised panels are estimates
+        # from photo-1. Keep the narrower dark sash inside the white frame.
+        for i in range(4):
+            angles = np.linspace(i*np.pi/4+.04, (i+1)*np.pi/4-.04, 6)
+            face -= build.outline([(mid+.986*r*np.cos(t), 5.391+.932*r*np.sin(t))
+                                   for r, arc in ((1, angles), (.173, angles[::-1])) for t in arc])
     return face
 
 
 def screen_door(key, name, vertices):
-    """White storm doors with scalloped lights on Hamlin, Eighth and Willow."""
+    """White storm doors with scalloped lights on Hamlin, Eighth, Willow and Webster."""
+    webster = key == WEBSTER_SCREENS and name in ("front door left", "front door right")
     hamlin = key == HAMLIN_SCREEN and name == "back B door 1"
     willow = key == WILLOW_LIGHT and name == "front A door 1"
-    if not (hamlin or willow or (key == EIGHTH_SCREEN and name == "entry door")):
+    if not (hamlin or willow or webster or (key == EIGHTH_SCREEN and name == "entry door")):
         return
-    axis = 0 if hamlin or willow else 1
+    axis = 0 if hamlin or willow or webster else 1
     x, a, bottom = vertices.min(axis=0)[[axis, 1-axis, 2]]
     back, b, top = vertices.max(axis=0)[[axis, 1-axis, 2]]
     leaf = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
@@ -892,17 +908,27 @@ def screen_door(key, name, vertices):
     light = build.outline(opening)
     if willow:
         light -= build.outline([(a, 7.938), (b, 7.938), (b, 8.055), (a, 8.055)])
-    elif not hamlin:
+    elif not (hamlin or webster):
         # The Eighth St house also has a horizontal storm sash.
         light -= build.outline([(a, 7.854), (b, 7.854), (b, 8.018), (a, 8.018)])
     body = build.Manifold.extrude(leaf - light, back-x)
-    if hamlin or willow:
+    if hamlin or willow or webster:
         return body.rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
     return body.rotate([90, 0, 0]).translate([0, back, 0]).to_mesh()
 
 
 def rounded_lights(key, name, vertices, faces):
     """Replace the rectangular cut in the leaf. Keep the glass, opening and frame."""
+    if key == PLEASANT_DRIVE and name == "entry door":
+        # Photo-0 looks along the garden side. The sash rail and plain
+        # kick plate are estimates. The saved opening faces local +Y.
+        a, y, low = vertices.min(axis=0)
+        b, back, high = vertices.max(axis=0)
+        face = build.outline([(a, low), (b, low), (b, high), (a, high)])
+        for u, v in ((4.62, 7.51), (7.62, 9.14)):
+            face -= build.outline([(a+.5, u), (b-.5, u), (b-.5, v), (a+.5, v)])
+        mesh = build.Manifold.extrude(face, back-y).rotate([90, 0, 0]).translate([0, back, 0]).to_mesh()
+        return mesh.vert_properties, mesh.tri_verts
     screen = screen_door(key, name, vertices)
     if screen is not None:
         return screen.vert_properties, screen.tri_verts
@@ -917,7 +943,9 @@ def rounded_lights(key, name, vertices, faces):
         solid = build.Manifold.extrude(glazed_leaf(key, a, b, bottom, top), back - x)
         mesh = solid.rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
         return mesh.vert_properties, mesh.tri_verts
-    street = ((key == WESTERN_ARCH and name in ("entry door left", "entry door right")) or
+    street = ((key == GORE_LIGHTS and name == "front A door 1") or
+              (key == FIFTH_FAN and name == "front door") or
+              (key == WESTERN_ARCH and name in ("entry door left", "entry door right")) or
               (key == WESTERN_PAIR and name in ("entry door 1", "entry door 2")) or
               (key == FRANKLIN_SCREEN and name == "front door") or
               (key == COLUMBIA_STAIR and name == "front A door 1") or
@@ -1246,6 +1274,41 @@ def harvard_entrance():
 
 def paired_woodwork(site):
     """Street details estimated from photo-0, limited to the saved revisions."""
+    if site == PLEASANT_DRIVE:
+        # The two painted consoles, dark box and pale front rail are
+        # visible in the two 6322 exposures. Keep the recorded brackets.
+        for x in (-9.8, -4.9):
+            yield "#97a8a5", build.hull([(u, y, z) for u in (x-.128, x+.128)
+                                         for y, z in ((15.6, 9.51), (15.6, 11.12), (17.24, 11.12))])
+            yield "#c5cfc9", build.box(x-.247, x+.247, 15.14, 15.76, 9.171, 9.328)
+        yield "#423c37", build.box(-10.494, -9.345, 15.015, 15.916, 5.732, 6.468)
+        yield "#2f3031", build.box(-10.569, -9.27, 15.032, 15.97, 6.409, 6.547)
+        yield "#e6e5df", build.box(-8.539, -6.261, 14.849, 14.966, 7.521, 7.609)
+    elif site == WEBSTER_SCREENS:
+        # In photo-1 both storm doors have a pierced upper half with a
+        # narrow rail above the solid lower panel.
+        for center in (4.85, 8.45):
+            yield "#ece8dd", panel_moulding(-20.2, center, 4.327, 6.556, 2.18, .093)
+            yield "#474545", build.box(-20.35, -20.163, center-1.32, center-1.233, 6.33, 6.77)
+    elif site == GORE_LIGHTS:
+        # Both sills meet the edge of the pavement. Depth and color
+        # are estimates. Keep them clear of the saved glass.
+        yield "#aaa69c", build.box(-13.032, -12.447, -7.793, -4.637, -.47, .585)
+        for y in (-6.832, -5.598):
+            for a, b in ((.939, 3.08), (3.777, 5.823)):
+                yield "#aa4725", panel_moulding(-12.5, y, a, b, 1.03, .076)
+        yield "#c28f4e", build.box(-12.599, -12.474, -6.741, -5.689, 3.273, 3.51)
+        yield "#694b29", build.box(-12.646, -12.554, -6.618, -5.812, 3.355, 3.455)
+    elif site == FIFTH_FAN:
+        yield "#afaca2", build.box(-10.754, -10.14, 6.237, 9.483, -.71, .379)
+        for y in (7.225, 8.495):
+            for a, b in ((.791, 3.845), (4.208, 5.098)):
+                yield "#54362a", panel_moulding(-10.2, y, a, b, 1.066)
+        # Narrow boards above the recessed door and flutes in the lintel.
+        for y in np.linspace(6.11, 9.48, 9):
+            yield "#b0aea6", build.box(-10.535, -10.46, y-.021, y+.021, 7.35, 11.234)
+        for y in np.linspace(4.392, 10.732, 17):
+            yield "#b1aea6", build.box(-10.997, -10.91, y-.03, y+.03, 11.29, 12.388)
     if site == FRANKLIN_FAN:
         yield from franklin_fan()
     elif site == FAIRMONT_BRACKETS:

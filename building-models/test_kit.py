@@ -2146,6 +2146,39 @@ class Kit(unittest.TestCase):
             # One closed frame with nine lights has Euler characteristic -16.
             self.assertEqual(len(frame) - len(faces)//2, -16)
 
+    def test_fifth_and_gore_and_both_entrance_screens(self):
+        import walk_details as w
+
+        # Intersect each leaf through its lights and the intervening rails.
+        cases = [
+            (w.GORE_LIGHTS, "front A door 1", (-7.71, -4.72, .57, 7.65),
+             [(-6.762, 6.5), (-5.668, 6.5)], (-6.215, 6.5)),
+            (w.FIFTH_FAN, "front door", (6.35, 9.37, .36, 7.01),
+             [(7.86+y, z) for y, z in ((-.64, 5.65), (-.24, 5.97), (.24, 5.97), (.64, 5.65))],
+             (7.86, 5.93)),
+            (w.WEBSTER_SCREENS, "front door left", (7, 9.9, 3.95, 10.8), [(8.45, 8)], (8.45, 6.77)),
+            (w.WEBSTER_SCREENS, "front door right", (3.4, 6.3, 3.95, 10.8), [(4.85, 8)], (4.85, 6.77)),
+            (w.PLEASANT_DRIVE, "entry door", (-8.85, -5.95, 3, 9.75), [(-7.4, 6), (-7.4, 8)], (-7.4, 7.57)),
+        ]
+        for site, name, (a, b, low, top), lights, rail in cases:
+            side = site == w.PLEASANT_DRIVE
+            corners = np.array([[a, -1., low], [b, -.78, top]])
+            if not side:
+                corners = corners[:, [1, 0, 2]]
+            v, f = w.rounded_lights(site, name, corners, None)
+            leaf = build.Manifold(build.Mesh(vert_properties=v, tri_verts=f))
+            self.assertGreater(leaf.volume(), 0)
+            for y, z in lights + [rail]:
+                axis = (y-.01, y+.01)
+                bounds = (*axis, -1.2, -.5) if side else (-1.2, -.5, *axis)
+                probe = build.box(*bounds, z-.01, z+.01)
+                self.assertEqual((leaf ^ probe).is_empty(), (y, z) != rail, (site, y, z))
+            self.assertIs(w.rounded_lights(site, "other door", corners, None)[0], corners)
+            self.assertTrue(list(w.paired_woodwork(site)))
+            for wrong in [(*site[:2], "old"), (site[0], "other", site[2]), (site[0]+1, *site[1:])]:
+                self.assertIs(w.rounded_lights(wrong, name, corners, None)[0], corners)
+                self.assertFalse(list(w.paired_woodwork(wrong)))
+
     def test_paired_lights_are_inside_the_measured_backs(self):
         import walk_details as w
 

@@ -11,6 +11,23 @@ export const onLot = (building, lot) => building?.[2] === "BLDG" && building[5][
 export const searchedBuilding = (buildings, { building, lot }) =>
   (building && buildings.find((b) => b[0] === building && onLot(b, lot))) || undefined;
 
+export function searchTarget(buildings, parcels, hit) {
+  // City address 10995 names the same building as 4, but links to the
+  // adjoining lot at 8. Follow this one result to the building's primary
+  // lot so the link, arrival card and permits all agree. A parcel range,
+  // an unmatched point or a second building with the ID cannot opt in.
+  if (hit.label === "6 Holworthy Ter" && hit.building === "279-35" && hit.point === null &&
+      hit.lot === 10897 && parcels[hit.lot]?.[2] === "F_750462_2962644" &&
+      parcels[8793]?.[2] === "F_750470_2962604") {
+    const matches = buildings.filter(b => b[0] === hit.building && b[2] === "BLDG");
+    const [b] = matches;
+    if (matches.length === 1 && b[4] === 18126 &&
+        JSON.stringify(b[5]) === "[[8793,96.6252],[10897,3.3748]]")
+      return { lot: b[5][0][0], building: b };
+  }
+  return { lot: hit.lot, building: searchedBuilding(buildings, hit) };
+}
+
 // A click or a row link can identify a detached structure without
 // assigning the parcel's postal address to it. Keep ambiguous overlaps
 // out of the link and keep address searches on principal buildings.

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { createSearch } from "./addresses.mjs";
-import { layerValue, setLayer, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { layerValue, setLayer, bikeLink, linkedBuilding, lotLink, pointViewLink, searchedBuilding, searchTarget, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 
 const read = (name) => JSON.parse(gunzipSync(readFileSync(new URL("../walk/" + name, import.meta.url))));
 const { P, B } = read("sites.dat");
@@ -35,6 +35,40 @@ test("search distinguishes the two houses on each shared permit lot", () => {
       assert.equal(searchedBuilding([b], { ...hit, lot: hit.lot + 1 }), undefined);
     }
   }
+});
+
+test("6 Holworthy Terrace follows its one building across the lot line without moving the address", () => {
+  for (const [number, lot, row] of [[4,8793,18126], [6,8793,18126], [8,10897,18125]]) {
+    const [hit] = search(number + " Holworthy Ter");
+    const original = { ...hit };
+    const target = searchTarget(B, P, hit);
+    assert.equal(target.lot, lot);
+    assert.equal(target.building, byRow.get(row));
+    const link = lotLink(lot, P[lot][2], street, null, target.building);
+    assert.equal(link, "#" + P[lot][2] + "~row-" + row);
+    assert.equal(linkedBuilding(link.split("~").slice(1), byRow, lot).building, target.building);
+    assert.deepEqual(hit, original);
+  }
+  const [hit] = search("6 Holworthy Ter");
+  assert.equal(P[hit.lot][1], "254-68");
+  assert.equal(searchedBuilding(B,hit), undefined);
+  assert.equal(linkedBuilding(["row-18126"], byRow, hit.lot).building, undefined);
+
+  const b = byRow.get(18126);
+  const original = (rows, lots, result) =>
+    assert.deepEqual(searchTarget(rows, lots, result),
+      { lot: result.lot, building: searchedBuilding(rows, result) });
+  for (const changes of [{ label: "6-A Holworthy Ter" }, { label: "8 Holworthy Ter" },
+    { building: null }, { building: "279-41" }, { lot: 8793 }, { lot: -1 }, { point: [1,2] }])
+    original(B, P, { ...hit, ...changes });
+  for (const changes of [{ 0: "279-34" }, { 2: "OUTBLDG" }, { 4: 18127 },
+    { 5: [[8793,100]] }, { 5: [[8793,96.6252],[10896,3.3748]] }, { 5: [[8793,90],[10897,10]] }])
+    original([Object.assign([...b], changes)], P, hit);
+  original([], P, hit);
+  original([b, Object.assign([...b], { 4: 18127 })], P, hit);
+  for (const i of [8793,10897]) original(B, P.with(i, P[i].with(2, "other")), hit);
+  const [parcel] = createSearch(P)("6 Holworthy Ter");
+  original(B, P, parcel);
 });
 
 test("an open card comes before the searched building, and only on the same lot", () => {

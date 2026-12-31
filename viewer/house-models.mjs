@@ -62,6 +62,31 @@ const courtHouses = new Map([
     note: "The City point for 14 Warren is inside the building with the two entrances below the long awning. The parcel label includes 16.",
     estimates: "The shop windows and fanlight follow the photograph. The awning edge, rear openings and paved strip are estimates.",
   }],
+  // The address points at Pleasant Place share one gable. Gore and Fifth are separate.
+  [4520, {
+    id: "642-31", spec: "3f9924f39d3c", lot: "104-96", loc: "F_762235_2957579",
+    address: "15–17 Pleasant Pl", passed: true,
+    note: "The sign beside the drive reads 15. The City links both address points to the same gable across two lots. The point for 15 falls just outside the roof.",
+    estimates: "The side hood, street windows and fire escape follow three photographs. Door details, the short path and unseen walls are estimates.",
+  }],
+  [5839, {
+    id: "459-8", spec: "3696ae8c2917", lot: "78-104", loc: "F_765957_2960299",
+    address: "168–170 Webster Ave", passed: true,
+    note: "The paired doors at the left share a porch facing Webster. The second photograph shows the screen doors beside the bay.",
+    estimates: "The landing, stair, screen profiles, walk and unseen openings are estimates.",
+  }],
+  [6756, {
+    id: "393-28", spec: "2c9caad651ac", lot: "22-67", loc: "F_768897_2960951",
+    address: "111 Gore St", passed: true,
+    note: "The number on the orange door and the two lights over its panels identify the corner house. The dark gable next door is 109 Gore.",
+    estimates: "Panel relief, the step to the sidewalk and openings away from the photographed faces are estimates.",
+  }],
+  [6804, {
+    id: "393-22", spec: "aa8e13900d48", lot: "22-68", loc: "F_768903_2960987",
+    address: "16 Fifth St", passed: true,
+    note: "Two views show a dark front door under a tall white surround. The City point is just outside this entrance. The third photo shows 109 Gore.",
+    estimates: "The fanlight, boards, threshold and openings on unseen walls are estimates.",
+  }],
   // The parcel labels combine buildings or name a different entrance.
   [4226, {
     id: "689-8", spec: "c6234b72ba90", lot: "101-91", loc: "F_761432_2956915",
