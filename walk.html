@@ -8,7 +8,7 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script type="module" src="walk/app.js?v=c7c94efa58" fetchpriority="high"></script>
+    <script type="module" src="walk/app.js?v=8a4682f407" fetchpriority="high"></script>
     <!-- Start the first view's scripts and models too. Geometry skips the illustration. -->
     <script>
       {
@@ -1889,7 +1889,7 @@
       }
       </style>
     <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
-    <link rel="stylesheet" href="viewer/subway.css?v=5c9c36a6a323" />
+    <link rel="stylesheet" href="viewer/subway.css?v=3ae12646ebbb" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -2401,7 +2401,6 @@
         </g>
       </svg>
     </div>
-    <button id="subwayPrompt" type="button" class="pine" aria-haspopup="dialog" hidden></button>
     <dialog id="subwayDialog" aria-labelledby="subwayTitle">
       <div class="subwayTop">
         <h2 id="subwayTitle">Ride the T</h2>
@@ -2645,6 +2644,7 @@
       <small data-saved>Saved in this browser only. Drag the scene to turn around.</small>
     </section>
     <div id="junction">
+      <button id="subwayPrompt" type="button" class="pine" aria-haspopup="dialog" hidden></button>
       <button id="jumpRail" class="pine" type="button" title="Jump over the railing (Space)" hidden>Jump rail</button>
       <div id="walkerCard" class="card" role="group" aria-label="Your character" hidden>
         <button id="walkerLook" type="button" aria-expanded="false" aria-controls="walkerPanel" title="Choose clothes, hair and accessories">
