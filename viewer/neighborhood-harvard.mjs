@@ -46,6 +46,8 @@ import { conant, drawConant } from "./neighborhood-harvard-conant.mjs";
 import { currier, drawCurrier } from "./neighborhood-harvard-currier.mjs";
 import { cabot, drawCabot } from "./neighborhood-harvard-cabot.mjs";
 
+import { peabodyCourt, drawPeabodyCourt } from "./neighborhood-harvard-peabody-court.mjs";
+
 export const studies = {
   ...kennedy,
   ...winthrop,
@@ -92,6 +94,7 @@ export const studies = {
   ...conant,
   ...currier,
   ...cabot,
+  ...peabodyCourt,
 };
 export function draw(f, p, s) {
   return (
@@ -139,6 +142,7 @@ export function draw(f, p, s) {
     drawSemitic(f, p, s) ||
     drawConant(f, p, s) ||
     drawCurrier(f, p, s) ||
-    drawCabot(f, p, s)
+    drawCabot(f, p, s) ||
+    drawPeabodyCourt(f, p, s)
   );
 }
