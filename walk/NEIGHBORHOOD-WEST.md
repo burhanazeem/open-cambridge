@@ -60,6 +60,15 @@ side mirrors the south. The red-brick wing behind keeps the City's walls, and
 its windows are estimated. `drawnElsewhere` in `viewer/avenue.mjs` exempts this
 row from the avenue's generic storefronts.
 
+## The Lowell
+
+Row 8638 is the Lowell, wooden apartments of 1900 at 33 Lexington Avenue. The drawing is in [neighborhood-the-lowell.mjs](../viewer/neighborhood-the-lowell.mjs).
+
+- The City model gives the walls, bays and flat roof, 42 ft above the ground. The 2021 lidar shows the same outline and roof.
+- [Daderot, 13 February 2010](https://commons.wikimedia.org/wiki/File:The_Lowell,_33_Lexington_Avenue,_Cambridge,_MA_-_pano-1.jpg), public domain, shows the whole Lexington Avenue front. It gives the scrolled pediments, Ionic pilasters, cornice, entrance, oval windows and porches. Heights are read from it with equal floors of 11.2 ft, which end at the City roof. The drawing contains no photographs. Checked on 2026-12-31.
+- The City model fills the porches at both front corners. The drawing opens them 10 ft deep on all three floors. That depth, and the doors and windows inside, are estimated.
+- The windows on the sides and back are estimated. The wooden decks behind the building are left out.
+
 ## St. John the Evangelist
 
 **13060**. The [Mass Ave elevation](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_R.C._Church_North_Cambridge_Massachusetts.jpg), [oblique view](https://commons.wikimedia.org/wiki/File:Cambridge_MA_St_Johns_Roman_Catholic_Church.jpg) and [tower detail](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_Church_tower,_Cambridge,_Massachusetts.jpg) in Wikimedia Commons show the five arches with three tall green entrances, pale patterned frieze, colored roundel and doubled belfry openings. The drawings simplify the ornament. Individual treads clear the inclined City mesh. **12987** uses the parish house front, paired arches and lawn board in its own City photograph. Lettering is abbreviated.
