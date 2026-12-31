@@ -52,7 +52,7 @@ The date on the northwest gable was not legible in any view and is left blank. T
 
 Daderot photographed that side on [14 February 2010](https://commons.wikimedia.org/wiki/File:Grace_Hopkinson_Eliot_Hall,_Radcliffe_Quadrangle,_51_Shepard_Street,_Cambridge,_MA_-_IMG_4449.JPG). The photograph is in the public domain, was checked on 2026-12-31 and is not stored in the project. Window rows, stonework, the arched ground floor, lanterns and the name over the doors were read from it, scaled to the City model.
 
-The two ends and the Shepard Street side are estimated from the Quad side. The State's 2023 aerial shows the street steps, and their doorway is estimated. Movement and the Geometry view are unchanged.
+The Shepard Street side follows Bertram Hall, its twin next door, which Daderot photographed on [the same day](https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg), also in the public domain. The lidar has a porch of the same size here, with its deck at 15 ft and its railing at 17.7 ft, and the State's 2023 aerial shows its white balcony. The two ends are estimated. Movement and the Geometry view are unchanged.
 
 ## The University Museum
 

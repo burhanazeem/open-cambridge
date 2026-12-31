@@ -2,7 +2,7 @@
 // Cabot House. Roofs, dormers and chimneys stay as the City surveyed them.
 import { arc, arched, offset, panel, stroke } from "./neighborhood-harvard-joinery.mjs";
 
-const brick = 0x80493f, deep = 0x673a33, arch = 0x8c5145, stone = 0xcfc8b6, granite = 0xaaa396, seam = 0x857e73, white = 0xdedcd3;
+const brick = 0x89534a, deepLine = 0x673a33, arch = 0x8c5145, stone = 0xcfc8b6, granite = 0xaaa396, seam = 0x857e73, white = 0xdedcd3;
 const glass = 0x47545d, sash = 0xe2e0d7, gutter = 0x3b3937, slate = 0x737f7e, iron = 0x24282a, blue = 0x6f8094, membrane = 0xd5d5cf;
 
 // Survey feet from the middle of each hall: s runs left to right as seen from
@@ -17,7 +17,7 @@ export const halls = {
       left: [[7.05, 49.6, 43.1, 45.8], [-0.25, 49.3, 43.1, 45.8], [-7.45, 49.4, 43.1, 45.8]],
       right: [[-7.05, 49.5, 43, 45.1], [0.45, 48.6, 43, 45.1], [7.65, 49.4, 43, 45.1]],
     },
-    chimneys: [[-15.4, 4.55, 3.4, 8, 53.5]], deck: [-37.8, 38.3, -8.9, 4.7, 48.4],
+    chimneys: [[-15.4, 4.55, 3.4, 8, 53.5]], deck: [-37.8, 38.3, -8.9, 4.7, 48.4], clear: 5.6,
   },
 };
 
@@ -34,7 +34,7 @@ export const cabot = {
       label: "Wikimedia Commons · Daderot, 14 February 2010",
       url: "https://commons.wikimedia.org/wiki/File:Grace_Hopkinson_Eliot_Hall,_Radcliffe_Quadrangle,_51_Shepard_Street,_Cambridge,_MA_-_IMG_4449.JPG",
     },
-    exteriorNote: "A photograph guides the side facing the Quad. The ends and the Shepard Street side are estimated from it.",
+    exteriorNote: "A photograph guides the side facing the Quad. The Shepard Street side follows its twin, Bertram Hall, and the ends are estimated.",
   },
 };
 
@@ -49,7 +49,7 @@ function finish(shape, { base }) {
   const index = [];
   for (let i = 0; i < shape.index.length; i += 3) {
     const at = [0, 1, 2].map((k) => shape.index[i + k]);
-    if (Math.max(...at.map((k) => shape.vertices[3 * k + 2] - base)) < 5.6) continue;
+    if (Math.max(...at.map((k) => shape.vertices[3 * k + 2] - base)) < hall.clear) continue;
     index.push(...at);
   }
   return { ...shape, index: Uint32Array.from(index), triangles: index.length / 3 };
@@ -89,11 +89,11 @@ function stones(f, pen, x, y, w, h, top) {
   if (!top && near(f)) pen.box(x, y + h + 1, 0.08, 2.2, 0.25, 0.22, stone);
 }
 
-function bay(f, pen, x, { w = 3.8, door = false, grille = false } = {}) {
+function bay(f, pen, x, { w = 3.8, door = false, grille = false, plain = false } = {}) {
   const { y, h } = floors[0], r = w / 2 + 0.55, spring = y + h + 0.6;
   // Shallow brick arch around the ground-floor opening.
-  if (!far(f)) {
-    arched(pen, x, spring, 0.03, r, 1.85, y - 0.6, deep);
+  if (!far(f) && !plain) {
+    arched(pen, x, spring, 0.03, r, 1.85, y - 0.6, deepLine);
     for (let i = 0, n = near(f) ? 11 : 1; i < n; i++) {
       const a = (Math.PI * i) / n + (n > 1 ? 0.015 : 0), b = (Math.PI * (i + 1)) / n - (n > 1 ? 0.015 : 0), k = n > 1 ? 2 : 14;
       pen.form([...arc(x, spring, r + 0.65, 2.5, k, a, b), ...arc(x, spring, r, 1.85, k, b, a)], 0.05, arch);
@@ -128,9 +128,10 @@ function dress(f, pen, hall, { base = true, trim = 0 } = {}) {
   pen.box(x, hall.eave - 2, 0.1, w + 0.2, 1.25, 0.32, white);
   pen.box(x, hall.eave - 0.8, 0.4, w + 0.8, 0.45, 0.95, white);
   pen.box(x, hall.eave - 0.35, 0.65, w + 1.3, 0.5, 1.45, gutter);
+  if (hall.dentils && near(f)) for (let i = 0, n = Math.round(pen.w / 1.25); i < n; i++) pen.box((pen.w * (i + 0.5)) / n, hall.eave - 1.15, 0.4, 0.5, 0.4, 0.6, white);
 }
 
-function dormer(f, pen, x, y, peak, eave) {
+function dormer(f, pen, x, y, peak, eave, round = false) {
   const w = 6.3;
   // Slate cheeks, seen from both sides.
   if (!far(f)) for (const s of [-1, 1]) {
@@ -141,13 +142,15 @@ function dormer(f, pen, x, y, peak, eave) {
   panel(pen, x, y, 0.06, w, eave - y, white);
   if (near(f)) sashes(f, offset(pen, 0, 0, 0.06), x, y + 0.7, 2.9, eave - y - 1.1);
   else panel(pen, x, y + 0.7, 0.12, 2.9, eave - y - 1.1, glass);
-  pen.form([[x - w / 2 - 0.35, eave], [x + w / 2 + 0.35, eave], [x, peak + 0.25]], 0.08, white);
+  const gable = round ? arc(x, eave, w / 2 + 0.35, peak - eave + 0.25, 10) : [[x + w / 2 + 0.35, eave], [x, peak + 0.25], [x - w / 2 - 0.35, eave]];
+  pen.form(gable, 0.08, white);
   if (far(f)) return;
   for (const s of [-1, 1]) {
-    stroke(pen, x + s * (w / 2 + 0.45), eave + 0.05, x, peak + 0.4, 0.3, 0.38, sash);
+    if (!round) stroke(pen, x + s * (w / 2 + 0.45), eave + 0.05, x, peak + 0.4, 0.3, 0.38, sash);
     pen.box(x + s * (w / 2 - 0.45), y, 0.12, 0.8, eave - y, 0.25, sash);
   }
   pen.box(x, eave - 0.2, 0.2, w + 0.9, 0.35, 0.5, sash);
+  if (round) pen.form([...arc(x, eave, w / 2 + 0.6, peak - eave + 0.6, 12), ...arc(x, eave, w / 2 + 0.2, peak - eave + 0.2, 12).reverse()], 0.3, sash);
 }
 
 function quad(f, p, hall) {
@@ -177,7 +180,7 @@ function quad(f, p, hall) {
     for (const x of [19, 10.8]) upper(f, pen, mid + s * x, 3.5);
   }
   // French doors, triple windows and the name between them.
-  arched(pen, mid, 14.8, 0.03, 3.1, 2.6, 4.4, deep);
+  arched(pen, mid, 14.8, 0.03, 3.1, 2.6, 4.4, deepLine);
   if (!far(f)) for (let i = 0; i < 13; i++) {
     const s = (Math.PI * i) / 13 + 0.012, e = (Math.PI * (i + 1)) / 13 - 0.012;
     pen.form([...arc(mid, 14.8, 3.8, 3.3, 2, s, e), ...arc(mid, 14.8, 3.1, 2.6, 2, e, s)], 0.05, arch);
@@ -199,7 +202,7 @@ function quad(f, p, hall) {
   }
   if (!far(f)) for (const i of [1, 2]) pen.box(mid, floors[i].y - 0.65, 0.14, 10.6, 0.65, 0.4, stone);
   pen.box(mid, 26.55, 0.1, 11.2, 1.75, 0.35, stone);
-  if (near(f)) pen.sign(mid, 26.85, 0.31, 10.3, 1.1, hall.title, null, 0x4d483d, 0, 0, 0);
+  if (near(f) && hall.title) pen.sign(mid, 26.85, 0.31, 10.3, 1.1, hall.title, null, 0x4d483d, 0, 0, 0);
   for (const s of near(f) ? [-1, 1] : []) {
     const x = mid + s * 5.6;
     pen.box(x, 12.2, 0.7, 1, 1.9, 1, 0x3a4144);
@@ -251,29 +254,70 @@ function others(f, p, hall) {
   for (const [from, to] of [[[b, back], [b, rear]], [[a, rear], [a, back]]]) dress(f, wall(f, p, hall, from, to), hall);
   const pen = wall(f, p, hall, [b, rear], [a, rear]), mid = pen.w / 2;
   dress(f, pen, hall);
-  for (const s of [-1, 1]) for (const x of [19, 10.8]) { bay(f, pen, mid + s * x); upper(f, pen, mid + s * x); }
-  upper(f, pen, mid);
-  // Shepard Street entrance, seen only from above in the sources.
-  pen.box(mid, -1.5, 3.4, 11.5, 5.9, 6.4, granite);
-  for (let i = 0; i < 8; i++) pen.box(mid, -1, 7.1 + i, 9, 5.4 - (i + 1) * 0.56, 1.04, i % 2 ? granite : 0xb5aea1);
-  bay(f, pen, mid, { w: 3.9, door: true });
-  if (far(f)) return;
-  for (const s of [-1, 1]) {
-    pen.box(mid + s * 3.1, 4.4, 0.35, 0.9, 10.3, 0.6, stone);
-    pen.box(mid + s * 5.35, 4.4, 3.4, 0.7, 2, 6.4, stone);
+  for (const s of [-1, 1]) for (const x of [19.4, 11.6]) { bay(f, pen, mid + s * x, { plain: true }); upper(f, pen, mid + s * x); }
+  street(f, pen, mid);
+}
+
+// Shepard Street entrance: a columned porch, its balcony, and an arched window
+// between two small lights under one wide brick arch.
+function street(f, pen, mid) {
+  const deep = 6.2, floor = 3.6, top = 15.2;
+  pen.box(mid, -1.5, deep / 2, 14.4, floor + 1.5, deep, granite);
+  for (let i = 0; i < 6; i++) pen.box(mid, -1, deep + 0.5 + i, 6.2, floor + 0.98 - (i + 1) * 0.56, 1.04, i % 2 ? granite : 0xb5aea1);
+  for (const s of [-1, 1]) pen.box(mid + s * 5.2, -1.5, deep + 0.7, 4.1, floor + 1.5, 1.7, granite);
+  pen.box(mid, 13.1, deep / 2, 14, 1.35, deep, white);
+  pen.box(mid, 14.45, deep / 2 + 0.3, 15.4, 0.75, deep + 0.7, white);
+  if (!far(f)) pen.box(mid, 14.95, deep / 2 + 0.35, 15.8, 0.25, deep + 0.9, 0x5a5650);
+  for (const s of [-1, 1]) for (const [x, z] of [[6.4, deep - 0.7], [3.6, deep - 0.7], [6.4, 0.8]]) {
+    if (far(f)) { pen.box(mid + s * x, floor, z, 0.95, 13.1 - floor, 0.95, white); continue; }
+    pen.box(mid + s * x, floor, z, 1.35, 0.3, 1.35, white);
+    pen.column(mid + s * x, floor + 0.3, z, 1.02, 13.1 - floor - 0.75, white);
+    pen.box(mid + s * x, 12.65, z, 1.35, 0.45, 1.35, white);
   }
-  pen.box(mid, 14.7, 0.6, 7.6, 1, 1.2, stone);
+  pen.box(mid, floor, 0.1, 5, 8.2, 0.25, white);
+  pen.box(mid, floor, 0.18, 3.7, 7.2, 0.25, blue);
+  for (const s of [-1, 1]) panel(pen, mid + s * 4.7, 6.2, 0.1, 1.5, 6, glass);
+  if (near(f)) for (const s of [-1, 1]) for (const [y, h] of [[4, 2.1], [6.6, 2.2], [9.2, 1.1]]) panel(pen, mid + s * 0.85, y, 0.32, 1.3, h, 0x62738a);
+  // Balcony.
+  for (const x of [-6.6, -3.5, 3.5, 6.6]) pen.box(mid + x, top, deep - 0.5, 0.65, 3.1, 0.65, white);
+  pen.box(mid, top + 2.7, deep - 0.5, 13.8, 0.35, 0.55, white);
+  pen.box(mid, top + 0.25, deep - 0.5, 13.4, 0.3, 0.45, white);
+  for (const s of [-1, 1]) { pen.box(mid + s * 6.6, top + 2.7, deep / 2, 0.55, 0.35, deep, white); pen.box(mid + s * 6.6, top + 0.25, deep / 2, 0.45, 0.3, deep, white); }
+  if (near(f)) {
+    for (let i = 0; i < 25; i++) pen.box(mid - 6.2 + (12.4 * i) / 24, top + 0.5, deep - 0.5, 0.2, 2.25, 0.2, white);
+    for (const s of [-1, 1]) for (let i = 0; i < 9; i++) pen.box(mid + s * 6.6, top + 0.5, 0.5 + i * 0.6, 0.2, 2.25, 0.2, white);
+  }
+  // Upper windows.
+  for (const [d, w] of [[-3.75, 1.7], [0, 3.6], [3.75, 1.7]]) { sashes(f, pen, mid + d, floors[2].y, w, floors[2].h); stones(f, pen, mid + d, floors[2].y, w - (d ? 0.4 : 0), floors[2].h, true); }
+  arched(pen, mid, 22.6, 0.12, 2.1, 2.3, 16.2, sash);
+  arched(pen, mid, 22.6, 0.16, 1.75, 1.95, 16.4, glass);
+  for (const s of [-1, 1]) { panel(pen, mid + s * 4.4, 16.2, 0.1, 2, 5.7, sash); panel(pen, mid + s * 4.4, 16.4, 0.14, 1.5, 5.2, glass); }
+  if (far(f)) return;
+  pen.box(mid, floors[2].y - 0.65, 0.14, 11.4, 0.65, 0.4, stone);
+  for (const s of [-1, 1]) pen.box(mid + s * 4.35, 21.95, 0.1, 4.4, 0.8, 0.32, stone);
+  pen.box(mid, 25, 0.12, 1.1, 1.6, 0.35, stone);
+  const n = near(f) ? 21 : 1;
+  for (let i = 0; i < n; i++) {
+    const g = n > 1 ? 0.01 : 0, a = (Math.PI * i) / n + g, b = (Math.PI * (i + 1)) / n - g, k = n > 1 ? 2 : 16;
+    pen.form([...arc(mid, 25.3, 7.4, 3.5, k, a, b), ...arc(mid, 25.3, 6.6, 2.75, k, b, a)], 0.06, arch);
+  }
+  for (const s of [-1, 1]) panel(pen, mid + s * 6.6, 16, 0.05, 0.2, 9.3, deepLine);
+  if (!near(f)) return;
+  for (const [x, w] of [[-0.6, 0.09], [0.6, 0.09]]) panel(pen, mid + x, 16.4, 0.2, w, 6.6, sash);
+  for (const y of [18.3, 20.2, 22.3]) panel(pen, mid, y, 0.2, 3.5, 0.12, sash);
+  for (const a of [0.3, 0.5, 0.7]) stroke(pen, mid, 22.5, mid + 1.75 * Math.cos(a * Math.PI), 22.6 + 1.95 * Math.sin(a * Math.PI), 0.2, 0.1, sash);
+  for (const s of [-1, 1]) for (const y of [18.2, 20]) panel(pen, mid + s * 4.4, y, 0.18, 1.5, 0.1, sash);
 }
 
 function roofline(f, p, hall) {
   const { dormers } = hall;
   for (const [s, n, eave, peak] of dormers.front) dormer(f, wall(f, p, hall, [s, n], [s + 1, n]), 0, 37.9, peak, eave);
-  for (const [s, n, eave, peak] of dormers.back) dormer(f, wall(f, p, hall, [s, -n], [s - 1, -n]), 0, 37.9, peak, eave);
+  for (const [s, n, eave, peak, round] of dormers.back) dormer(f, wall(f, p, hall, [s, -n], [s - 1, -n]), 0, 37.9, peak, eave, round);
   for (const [n, s, eave, peak] of dormers.left) dormer(f, wall(f, p, hall, [-s, n], [-s, n + 1]), 0, 37.9, peak, eave);
   for (const [n, s, eave, peak] of dormers.right) dormer(f, wall(f, p, hall, [s, n], [s, n - 1]), 0, 37.9, peak, eave);
   for (const [s, n, w, d, top] of hall.chimneys) {
     const pen = wall(f, p, hall, [s, n], [s + 1, n]);
-    pen.box(0, top - 1.4, 0, w + 0.5, 0.5, d + 0.5, deep);
+    pen.box(0, top - 1.4, 0, w + 0.5, 0.5, d + 0.5, deepLine);
     pen.box(0, top - 0.9, 0, w + 0.9, 0.9, d + 0.9, brick);
     pen.box(0, top, 0, w - 0.8, 0.12, d - 0.8, 0x302b29);
   }
