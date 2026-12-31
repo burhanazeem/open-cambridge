@@ -6,7 +6,13 @@ import street from "../walk/central-street.json" with { type: "json" };
 import { pavingGrain } from "./paving-grain.mjs";
 
 const [ox, oy] = street.origin;
-const rings = street.cover;
+// Shapes are stored as steps from point to point, which download smaller. This adds them back up.
+function trail(r) {
+  const p = r.slice();
+  for (let i = 2; i < p.length; i++) p[i] += p[i - 2];
+  return p;
+}
+const rings = street.cover.map(trail);
 const box = [Infinity, Infinity, -Infinity, -Infinity];
 for (const ring of rings)
   for (let i = 0; i < ring.length; i += 2) {
@@ -68,13 +74,14 @@ export function streetShapes() {
   }
   const tar = new T.Color("#0d0d0e"), dust = new T.Color("#b9b2a4");
   // An alpha over 1 marks paint: the part over 1 is how much of it is left.
-  for (const [level, ring] of street.tone) shape([ring], 0.011, level < 0 ? tar : dust, Math.min(0.42, Math.abs(level) * (level < 0 ? 2.2 : 1.1)));
+  for (const [level, ring] of street.tone) shape([trail(ring)], 0.011, level < 0 ? tar : dust, Math.min(0.42, Math.abs(level) * (level < 0 ? 2.2 : 1.1)));
   let step = 0;
   for (const [name, list] of Object.entries(street.paint)) {
     const c = paintColor(name), h = name === "green" ? 0.017 : 0.0215 + (step++ % 4) * 0.0008;
-    for (const [left, ...r] of list) shape(r, h, c, 1 + left);
+    for (const [left, ...r] of list) shape(r.map(trail), h, c, 1 + left);
   }
-  for (const [width, p] of street.cracks) {
+  for (const [width, steps] of street.cracks) {
+    const p = trail(steps);
     for (let i = 2; i < p.length; i += 2) {
       const dx = p[i] - p[i - 2], dy = p[i + 1] - p[i - 1], l = Math.hypot(dx, dy) || 1;
       const u = (-dy / l) * width * 50, v = (dx / l) * width * 50, e = (dx / l) * 2, f = (dy / l) * 2;

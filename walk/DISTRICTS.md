@@ -22,7 +22,7 @@ I used destinations, campus entrances, transfers between transit and walking, st
 | --- | ---: | ---: | ---: |
 | [Harvard Square, Yard, Brattle, Radcliffe and Huron](DISTRICT-HARVARD.md) | 68 | 55 | 13 |
 | [MIT, Vassar Street and University Park](DISTRICT-MIT.md) | 49 | 43 | 6 |
-| [Kendall, Lechmere and Cambridge Crossing](DISTRICT-KENDALL.md) | 41 | 34 | 7 |
+| [Kendall, Lechmere and Cambridge Crossing](DISTRICT-KENDALL.md) | 43 | 34 | 9 |
 | [Central, Inman, Porter, Broadway, East Cambridge, Alewife and Fresh Pond](DISTRICT-SQUARES.md) | 76 | 60 | 16 |
 | [Riverside Boat Club](DISTRICT-RIVERSIDE.md) | 1 | 1 | 0 |
 | [Magazine Beach](magazine-beach.md) | 2 | 2 | 0 |

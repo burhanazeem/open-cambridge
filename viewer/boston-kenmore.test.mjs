@@ -47,6 +47,22 @@ test("the two 60-foot CITGO faces straddle the same frame in opposite directions
   }
 });
 
+test("the paired rims leave daylight between the steel ties", () => {
+  for (const g of [high,light]) {
+    const [a,b] = g.children.filter(m => m.name === "Citgo sign");
+    const center = a.position.clone().lerp(b.position,.5);
+    const side = a.getWorldDirection(new T.Vector3()).cross(new T.Vector3(0,1,0));
+    const hits = rise => {
+      const eye = center.clone().addScaledVector(side,-40);
+      eye.y += rise;
+      return new T.Raycaster(eye,side,0,80).intersectObject(g.getObjectByName("Landmark buildings"));
+    };
+    assert.ok(hits(0).length >= 2, "both horizontal ties");
+    assert.equal(hits(1).length, 0, "gap between a tie and the diagonal brace");
+    assert.ok(hits(2).length >= 2, "both diagonals");
+  }
+});
+
 test("one curved WHOOP sign wraps the corner above the seventh floor", () => {
   const names = high.children.filter(m => m.name === "WHOOP");
   assert.equal(names.length,1);

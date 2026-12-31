@@ -1,9 +1,13 @@
 import { gates as harvard } from "./neighborhood-harvard-gates.mjs";
+import { auburnFences } from "./neighborhood-auburn-fences.mjs";
+import { cooperFrostFences } from "./neighborhood-cooper-frost-fences.mjs";
 import { steelPlace } from "./civic/steel-place.mjs";
 
 export const gates = [
   ...harvard,
   ...steelPlace,
+  ...auburnFences,
+  ...cooperFrostFences,
   // The horizontal boards at 229 Elm follow the long front run only.
   {
     row: 6727, id: 198, segment: 2, from: 0, to: 1, horizontalBoards: true,

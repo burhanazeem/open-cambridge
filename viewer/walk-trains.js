@@ -15,7 +15,7 @@ import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 //   assumed platform height, interpolated between stations. Not a survey or tunnel profile.
 // - Depths and heights are measured from the ground above or below, which follows the terrain layer.
 //   On elevated stretches (MassGIS grade 4) cars ride at an ESTIMATED height from the same stair
-//   counts, on a plain schematic deck; the bridge and viaduct themselves are not modeled.
+//   counts, on a plain schematic deck. At Lechmere they ride on the measured deck in lechmere-line.mjs.
 //   Everywhere else trains sit on the ground.
 // - Car lengths, widths, heights and colors are rounded public figures for each fleet, built
 //   as fleet illustrations, with simplified distant cars. Cars follow the service shape, which is a
@@ -23,6 +23,7 @@ import { fleetPaint, fleetNumber } from "./fleet-glass.mjs";
 import { railGeometry } from "./fleet-detail.mjs";
 import { riding } from "./ride-camera.js";
 import { seatTrack } from "./longfellow-bridge.mjs";
+import { seatLechmere } from "./lechmere-line.mjs";
 import * as T from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { classForLabel, measure, along, liveSession, matchTrack, staleReport } from "./rail.js";
@@ -242,12 +243,29 @@ export async function walkTrains(scene, water, terrain, environment) {
   const shapes = data.shapes.map(s => {
     const seat = s.route === "Red" ? seatTrack(s.line) : null;
     if (seat) s.line = seat.line;
-    const cum = measure(s.line), depth = displayProfile(byId.get(s.id), cum);
+    const source = byId.get(s.id), carried = s.route.startsWith("Green-") && source?.grade ? seatLechmere(s.line) : null;
+    if (carried) {
+      const cum = measure(s.line), depth = displayProfile(source, cum);
+      const insert = (list, value) => list && [...list.slice(0, carried.from), ...carried.level.filter(z => z !== null).map(() => value), ...list.slice(carried.to)];
+      s.line = carried.line;
+      const profile = { grade: insert(depth.grade, 4), depth_ft: insert(depth.depth_ft, 0), height_ft: insert(depth.height_ft, 25) };
+      return { route: s.route, direction: s.direction, line: s.line, cum: measure(s.line), depth: profile, carried: carried.level };
+    }
+    const cum = measure(s.line), depth = displayProfile(source, cum);
     // Raised ground already includes the Longfellow deck.
     const seated = seat && depth?.height_ft?.map((h, k) => (seat.onDeck[k] ? 0 : h));
     return { route: s.route, direction: s.direction, line: s.line, cum, depth, seated };
   });
-  const heightsOf = (i) => (terrain?.enabled && terrain.raised && shapes[i].seated) || shapes[i].depth?.height_ft;
+  // The Lechmere deck has a measured level, so its height above the street
+  // depends on the ground below. Flat ground stands at 15 feet there.
+  const onDeck = new Map();
+  const heightsOf = (i) => {
+    const { carried, seated, depth, line } = shapes[i];
+    if (!carried) return (terrain?.enabled && terrain.raised && seated) || depth?.height_ft;
+    const key = i + ":" + Boolean(terrain?.enabled);
+    if (!onDeck.has(key)) onDeck.set(key, depth.height_ft.map((h, k) => carried[k] === null ? h : carried[k] - (terrain?.enabled ? ground(...line[k]) : 15)));
+    return onDeck.get(key);
+  };
   // Underground stretches: MassGIS grade 7 where known; otherwise Red Line away from mapped water.
   const under = data.shapes.map((s, i) => {
     const known = shapes[i].depth?.grade;
@@ -363,12 +381,14 @@ export async function walkTrains(scene, water, terrain, environment) {
         const lift = h ? ((h[k - 1] || 0) + (h[k] || 0)) / 2 : 0;
         // Interpolate each deck edge from the same vertical profile as the
         // cars. One constant lift per long shape segment produced steps.
+        // The drawn Lechmere deck brings its own piers and parapets.
+        const drawn = Boolean(shapes[i].carried) && shapes[i].carried[k] !== null && shapes[i].carried[k - 1] !== null;
         const endLift = t => !h ? 0 : (h[k-1] ?? h[k] ?? 0) * (1-t) + (h[k] ?? h[k-1] ?? 0) * t;
         for (const [[a, b, ta], [c, d, tb]] of pieces(s.line[k - 1], s.line[k])) {
           const len = Math.hypot(c - a, d - b) || 1, low = ground(a, b), high = ground(c, d);
           const riseA = lift > 1 ? endLift(ta) - lift : 0;
           const riseB = lift > 1 ? endLift(tb) - lift : 0;
-          rails.segment(a, b, c, d, low + riseA, high + riseB, lift, s.route.startsWith("Green-"));
+          rails.segment(a, b, c, d, low + riseA, high + riseB, lift, s.route.startsWith("Green-"), !drawn);
           if (lift > 1) {
             const delta = high + riseB - low - riseA;
             const slab = new T.BoxGeometry(15, 2.5, Math.hypot(len, delta) + 0.5);
@@ -376,6 +396,7 @@ export async function walkTrains(scene, water, terrain, environment) {
             slab.rotateY(yawFor(Math.atan2(c - a, d - b)));
             slab.translate((a + c) / 2, (low + high + riseA + riseB) / 2 + lift - 1.25, -(b + d) / 2);
             deckParts.push(slab.toNonIndexed());
+            if (drawn) continue;
             for (sincePost += len; sincePost > 110; sincePost -= 110) {
               const t = 1 - (sincePost - 110) / len, postTop = lift + riseA + (riseB - riseA) * t;
               if (postTop <= 1.5) continue;

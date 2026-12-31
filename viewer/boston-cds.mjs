@@ -4,12 +4,13 @@
 import { site } from "./boston-site.mjs";
 import { front } from "./boston-fronts.mjs";
 
-const glass = 0x98b5c6, trim = 0x424d5a, soffit = 0x56636c;
+const glass = 0x99afc5, trim = 0x404d60, soffit = 0x5a6773;
 const { cdsSilver: silver, cdsDiagonal: diagonal, cdsCopper: copper } = front;
 
 // West, south, east, north limits in the building's own axes, then absolute
 // elevations and visible horizontal divisions. The 2019 City model supplies
-// the setbacks. The completed west elevation determines which align vertically.
+// the setbacks. The June 2025 BU Bridge view shows the west screen runs
+// and the Commonwealth Avenue view locates the copper returns on the south.
 export const cdsTiers = [
   [-77,-47,44,74, 77,113,2, diagonal,copper,copper],
   [-55,-47,68,74, 113,156,3, silver,silver,copper],
@@ -37,8 +38,8 @@ export function underComputingCenter(x, y) {
 // plane for each group of blades along the two stepped elevations.
 function blades(h, x, b, t, lo, hi, west, style) {
   const slope = style === diagonal ? .37 : 0;
-  const tone = slope ? 0x60473c : 0xd1d3d2;
-  const gap = (t-b) / 20;
+  const tone = slope ? 0x604943 : 0xdde0de;
+  const gap = (t-b) / (slope ? 26 : 20);
   const start = west ? t : b, sign = west ? -1 : 1;
   const point = (u, z) => [x+sign*.24,start+sign*u,z];
   const shift = slope*(hi-lo);
@@ -80,9 +81,9 @@ export function computingCenter(context) {
       blades(h, r, b, t, lo, hi, false, ends);
       for (const [v,style,direction] of [[t,north,-1],[b,south,1]]) {
         if (style !== copper) continue;
-        for (let u = l+2; u < r-2; u += 5.8) {
+        for (let u = l+2; u < r-2; u += 6.05) {
           const line = v-direction*.24;
-          h.strip([u-direction*1.2,line], [u+direction*1.2,line], lo, hi, 0x874337);
+          h.strip([u-direction*1.2,line], [u+direction*1.2,line], lo, hi, 0x8e473d);
         }
       }
     }
@@ -94,7 +95,7 @@ export function computingCenter(context) {
   slab(8,14,75,58,309,318.9,0x9c9fa1,{windows:false,roof:0xa1a8a8});
   if (h.detailed) {
     band(8,14,76,59,317.5,319,0xd8d8d4,0xa6adb0);
-    // The southern end of the low wing opens into the glazed atrium.
+    // Narrow glazed end of the low wing on Commonwealth Avenue.
     for (let i=0; i<7; i++) {
       const x = 51 + 5.8*i;
       h.strip([x,-70.55],[x+.6,-70.55],37,77,trim);

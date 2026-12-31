@@ -135,11 +135,14 @@ def main():
         for i in v:
             u,w,r_=lids[i]; q=int(r_*.6); c=np.median(np.array(s[int(w)-q:int(w)+q,int(u)-q:int(u)+q]).reshape(-1,3),0); e=feet(np.array([u/K]),np.array([W-w/K]))[0]; covers.append([k,round(float(e[0]),2),round(float(e[1]),2),round(r_/K,2),'#%02x%02x%02x'%tuple(int(t) for t in c[::-1]),int(rd[int(w),int(u)]>0)])
     o=feet(np.array([WW/K/2]),np.array([0.]))[0].round(); I=lambda p:((feet(np.asarray(p,float)[:,0]/K,W-np.asarray(p,float)[:,1]/K)-o)*100).round().astype(int).ravel().tolist()
-    out=dict(note="Traced from Cyvl's October 2026 street photos. No photo is included. Hundredths of a foot from the origin, east and north. See walk/cyvl-build/README.md.",credit='Measured from OpenStreet3D, built by Cyvl and contributors, CC BY-NC 4.0',origin=o.tolist(),cover=[I(q) for q in cover],covers=covers,along=[round(float(U[0]),4),round(float(U[1]),4)],paint={k:[[round(f,2),*[I(r) for r in q]] for q,_,f in v] for k,v in shapes.items()},cracks=[[round(w,3),I(p)] for p,w in cracks],tone=[[l,I(q)] for q,l in dark])
+    out=dict(note="Traced from Cyvl's October 2026 street photos. No photo is included. Hundredths of a foot, east and north. The first point of each shape counts from the origin, and each later point from the one before. See walk/cyvl-build/README.md.",credit='Measured from OpenStreet3D, built by Cyvl and contributors, CC BY-NC 4.0',origin=o.tolist(),cover=[I(q) for q in cover],covers=covers,along=[round(float(U[0]),4),round(float(U[1]),4)],paint={k:[[round(f,2),*[I(r) for r in q]] for q,_,f in v] for k,v in shapes.items()},cracks=[[round(w,3),I(p)] for p,w in cracks],tone=[[l,I(q)] for q,l in dark])
     # Past 55 feet from the middle of the street, green is City Hall's lawn.
     out['paint']['green']=[e for e in out['paint']['green'] if abs((np.array(e[1]).reshape(-1,2)/100)@np.array([-U[1],U[0]])).mean()<55]
     # Ragged yellow by the curbs is fallen leaves. Paint there has straight edges.
     out['paint']['yellow']=[e for e in out['paint']['yellow'] if len(e[1])<=12 or abs((np.array(e[1]).reshape(-1,2)/100)@np.array([-U[1],U[0]])).mean()<18]
+    # Offsets from point to point take a third less room in Walk's first download.
+    step=lambda r:r[:2]+[r[i]-r[i-2] for i in range(2,len(r))]
+    out['cover']=[step(r) for r in out['cover']]; out['paint']={k:[[q[0],*map(step,q[1:])] for q in v] for k,v in out['paint'].items()}; out['cracks']=[[w,step(r)] for w,r in out['cracks']]; out['tone']=[[l,step(r)] for l,r in out['tone']]
     t=json.dumps(out,separators=(',',':')); open(R+'walk/central-street.json','w').write(t); print('cracks',len(cracks),round(sum(np.hypot(*np.diff(p,axis=0).T).sum() for p,_ in cracks)/K),'ft; tone',len(dark),'; cover',len(cover),len(t)//1024,'KB')
     V=np.full((H//2,WW//2,3),96,np.uint8); V[ok[::2,::2][:H//2,:WW//2]==0]=58; z=lambda q:(np.asarray(q)/2).round().astype(np.int32).reshape(-1,1,2)
     for q,l in dark: cv2.fillPoly(V,[z(q)],[int(np.clip(96*(1+2*l),20,230))]*3)

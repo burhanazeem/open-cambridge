@@ -153,6 +153,7 @@ Look at every wall in Walk next to its photo, from the front and from an angle. 
 | We drew cracks that aren't there. | Walk lays a stock asphalt picture under every road, and it has its own cracks. | We turned that off on this stretch. |
 | Paint vanished in the Rooftops view. | It was grouped with details that Walk hides from above. | It's now attached to the ground. |
 | The ground had too many separate pieces for the project's speed limit. | Paint and covers were two pieces. | They share one now. |
+| The new road data pushed Walk's first download 7 KB over its limit. | The outlines were stored as full positions. | `street.py` stores each point as a step from the one before, which is smaller and loses nothing. |
 | Surfaces flickered. | Two pieces sat at the same depth. | Keep them at least 0.03 feet apart. |
 
 ### Approach
