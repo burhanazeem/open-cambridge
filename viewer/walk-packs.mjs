@@ -104,7 +104,7 @@ export let serviceFinish, summerTurfSteps, summerBank, summerPlantingSteps, summ
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
   drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, downeySquare,
   longfellowLift, longfellowPark, nearLongfellowPark,
-  cambridgeCommon, nearCircle, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  cambridgeCommon, nearCircle, campCameron, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
   sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps;
 export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
@@ -121,7 +121,7 @@ export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
   drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, downeySquare,
   longfellowLift, longfellowPark, nearLongfellowPark,
-  cambridgeCommon, nearCircle, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  cambridgeCommon, nearCircle, campCameron, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
   sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps,
 } = m), manifest.drawings);
