@@ -1,0 +1,2960 @@
+{
+ "address": "63-65 Otis St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17684,
+ "lot": "24-113",
+ "building_id": "447-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   769527.6824109833,
+   2960331.713224371
+  ],
+  "x_axis_deg": 80.69117474322329,
+  "z0_navd88_ft": 32.64429166666644
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/1241.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:18:55 GMT",
+    "sha256": "d7028b8a49c70a81f5fb2d8b31607cf8a742e13c5fb0bcff17a16e54cee16a6d"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/1241.jpg",
+    "taken": "2020-07-05",
+    "server_date": "Wed, 24 Feb 2021 19:14:17 GMT",
+    "sha256": "c814de441d4d4a765d8db92480d7f4d79d59f29c0f846834d513b10ff492c473"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/1241",
+    "exterior": [],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ee42417843f314fb26f72eb2dcc540252667b491",
+   "local_edits": false,
+   "fingerprint": "f9daf39ff805"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "gemini-neon",
+   "thinking": "unknown",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 853,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.03,
+   "within_1ft": 0.986,
+   "over_3ft": 0.001,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 853,
+   "covered": 1.0,
+   "median_ft": 0.28,
+   "bias_ft": 0.25,
+   "within_1ft": 0.966,
+   "over_3ft": 0.011
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1538,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 23,
+   "photo": 135,
+   "guess": 74
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-1": {
+   "cam": [
+    0.7357618814841199,
+    -1.3306843451351287,
+    1.7640503010165223,
+    -53.466429749120174,
+    23.043957196962545,
+    5.609491038779147,
+    788.8527555082453
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 4.748822704474739,
+   "renamed": {},
+   "eye_ft": 4.9,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.85,
+    "outline_after": 0.855,
+    "wire_before": 0.551,
+    "wire_after": 0.601
+   }
+  },
+  "photo-0": {
+   "cam": [
+    1.2044496708852002,
+    -0.5318550978426377,
+    0.7460818652083143,
+    -69.99395488346734,
+    -41.765498177959564,
+    6.17300085117303,
+    1513.105070854646,
+    -0.10620145477264789
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.576350106198889,
+   "renamed": {},
+   "eye_ft": 7.0
+  }
+ },
+ "spec": {
+  "title": "63-65 Otis St",
+  "notes": [
+   "Primary photo-1 (taken 2020-07-05, saved 2021-02-24) and secondary photo-0 (saved 2019-05-25) both match 63-65 Otis St: a 3-story-plus-4th-story-mansard red-brick double end rowhouse with two symmetric 3-sided front bays, a central classical double-entry portico with dual brick stoops, a full west brick side wall, attached east neighbor 61 Otis St (row 17683), and rear brick carriage house (row 5976) beyond the left driveway.",
+   "Lidar roof heights and neighbor 17683's verified west wall show the true shared party wall sits at y=-17.8 (3.1 ft east of the City GIS parcel line at y=-14.7), matching the symmetric 2.6-ft east flat brick return strip visible in photo-0, photo-1, and 17683/photo-0; main mass A extends to y=-17.8 so 17684 and 17683 meet without a gap.",
+   "Lidar shows the 4th-story slate mansard sloping inward from the 3rd-floor cornice (~39.0 ft front, ~39.4 ft back) to the flat roof (~48.5-49.5 ft), so the lower 3 brick stories project forward of the aerial roof-edge GIS footprint.",
+   "Entry door colors swapped between photo-0 (2019) and photo-1 (2020-07-05); the newer photo-1 is followed (left door dark charcoal, right door cream). Both full-width doors sit on the recessed cream paneled vestibule wall (x=-25.0) flush on the porch floor (z=5.0).",
+   "The east (right) wall is an attached brick party wall shared with 61 Otis St and has no openings."
+  ],
+  "unresolved": [
+   "A mature street tree obscures much of photo-0, hiding the center mansard, front east bay dormer, and west bay dormers; photo-0 uses align=false because foliage hides the wall outline and edge alignment pulls the camera off the verified corners (3.3 px to 7.6 px). East bay right dormer and east bay left dormer are verified from photo-0, photo-1, 17683/photo-0, and lidar, while the west bay front and right angled-cheek dormers are modeled symmetrically as guesses.",
+   "The 3rd-floor west bay window tops are cropped off at the top edge of photo-1; their head heights (z=35.2 ft) are aligned to the matching 3rd-floor east bay windows above the visible sills (z=29.2 ft).",
+   "The unseen right angled cheek of the west bay (2nd and 3rd floor windows), all rear (back) windows, the rear door, and the rear steps and railings around the lidar-measured low rear landing (z ~2.5 ft, with minor higher returns around z ~6.5 ft possibly from a rear stair or fire escape) are guesses.",
+   "Left-wall windows are viewed nearly edge-on in photo-1 so their horizontal widths are approximate; the two side-by-side 4th-floor windows (left A window 4 and left A window 5) are placed under parts with explicit 2.1 ft widths separated by a 1.45 ft brick pier rather than the kit's 3.1 ft steep-wall clamp, though exact widths remain uncertain at this angle. Two class-5 lidar roof protrusions along the west brick wall (z 53.7 and 54.8 ft) are modeled as brick chimneys; the rear one is visible above the roof edge in photo-1.",
+   "Small wall-mounted white/gray light fixtures and vents on the left brick wall (photo-1), a round white exhaust vent hood on the east flat return strip (17683/photo-0), small roof vents/skylights along the ridge (z ~50.6-51.3 ft), and recessed front basement areaway details below the black iron fences are omitted/simplified.",
+   "A shared brick chimney straddling the east party wall (y=-17.8, mapping to x=-13.2 to -10.7 and y=-18.2 to -16.6 in 17684's frame, with 6 USGS 2021 lidar building returns at z=50.3-50.6 ft) is modeled by neighbor 17683 as 'left chimney' and omitted from 17684 to avoid duplicating the stack; May 2019 photos (17684/photo-0.png and 17683/photo-0.png) show this chimney standing several feet taller before the 2021 lidar survey."
+  ],
+  "corners": {
+   "A.fl": [
+    -21.0,
+    14.6,
+    48.6
+   ],
+   "A.fr": [
+    -21.0,
+    -14.4,
+    48.6
+   ],
+   "A.bl": [
+    23.0,
+    14.6,
+    48.5
+   ],
+   "A.br": [
+    23.0,
+    -14.4,
+    48.5
+   ],
+   "c1.fl": [
+    12.2,
+    -7.2,
+    51.7
+   ],
+   "c1.fr": [
+    12.2,
+    -9.8,
+    51.7
+   ],
+   "c1.bl": [
+    14.7,
+    -7.2,
+    51.7
+   ],
+   "c1.br": [
+    14.7,
+    -9.8,
+    51.7
+   ],
+   "c2.fl": [
+    9.7,
+    -1.9,
+    51.9
+   ],
+   "c2.fr": [
+    9.7,
+    -5.6,
+    51.9
+   ],
+   "c2.bl": [
+    14.3,
+    -1.9,
+    51.9
+   ],
+   "c2.br": [
+    14.3,
+    -5.6,
+    51.9
+   ],
+   "c3.fl": [
+    -3.4,
+    12.2,
+    53.0
+   ],
+   "c3.fr": [
+    -3.4,
+    8.5,
+    53.0
+   ],
+   "c3.bl": [
+    -0.1,
+    12.2,
+    53.0
+   ],
+   "c3.br": [
+    -0.1,
+    8.5,
+    53.0
+   ]
+  },
+  "photos": {
+   "photo-1": {
+    "marks": [
+     [
+      183,
+      168,
+      22.5,
+      14.8,
+      48.5
+     ],
+     [
+      110,
+      736,
+      23.5,
+      14.8,
+      -3.3
+     ],
+     [
+      208,
+      71,
+      14.0,
+      14.8,
+      53.7
+     ],
+     [
+      552,
+      358,
+      -27.7,
+      5.3,
+      15.9
+     ],
+     [
+      703,
+      5,
+      -27.7,
+      -6.2,
+      39.0
+     ],
+     [
+      792,
+      41,
+      -27.7,
+      -12.9,
+      39.0
+     ],
+     [
+      629,
+      17,
+      -24.8,
+      -3.3,
+      39.0
+     ],
+     [
+      803,
+      98,
+      -24.8,
+      -17.8,
+      39.0
+     ]
+    ],
+    "edges": [
+     [
+      318,
+      79,
+      278,
+      732,
+      "A.fl"
+     ],
+     [
+      178,
+      181,
+      112,
+      728,
+      "A.bl"
+     ]
+    ]
+   },
+   "photo-0": {
+    "marks": [
+     [
+      1138,
+      2,
+      -21.57,
+      -17.8,
+      48.53
+     ],
+     [
+      1126,
+      118,
+      -24.06,
+      -17.81,
+      40.95
+     ],
+     [
+      1122,
+      155,
+      -24.8,
+      -17.8,
+      39.0
+     ],
+     [
+      876,
+      1072,
+      -26.7,
+      -7.68,
+      5.43
+     ],
+     [
+      954,
+      1074,
+      -26.7,
+      -10.99,
+      5.43
+     ],
+     [
+      582,
+      886,
+      -26.7,
+      8.38,
+      12.76
+     ],
+     [
+      571,
+      1057,
+      -26.7,
+      8.38,
+      5.63
+     ],
+     [
+      618,
+      1057,
+      -26.7,
+      5.46,
+      5.63
+     ]
+    ],
+    "edges": [
+     [
+      1130,
+      180,
+      1168,
+      1130,
+      "A.fr"
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -23.8,
+     23.5,
+     -17.8,
+     14.8
+    ],
+    "top": {
+     "planes": [
+      [
+       0.046,
+       0.0,
+       49.52
+      ],
+      [
+       -0.046,
+       0.0,
+       49.59
+      ],
+      [
+       4.3,
+       0.0,
+       141.3
+      ],
+      [
+       -7.5,
+       0.0,
+       216.0
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "slate",
+    "overhang": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "note": "gable roof, mean miss 0.17 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     12.4,
+     14.5,
+     -9.6,
+     -7.4
+    ],
+    "z": [
+     46.0,
+     51.7
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     11.8,
+     14.1,
+     -5.5,
+     -3.1
+    ],
+    "z": [
+     46.0,
+     51.9
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 3",
+    "area": [
+     -3.2,
+     -0.3,
+     8.7,
+     12.1
+    ],
+    "z": [
+     46.4,
+     53.0
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "west bay",
+    "area": [
+     [
+      -23.0,
+      12.3
+     ],
+     [
+      -23.8,
+      12.3
+     ],
+     [
+      -26.7,
+      9.4
+     ],
+     [
+      -26.7,
+      4.2
+     ],
+     [
+      -23.0,
+      4.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.06,
+       0.0,
+       50.0
+      ],
+      [
+       4.3,
+       0.0,
+       153.8
+      ],
+      [
+       4.3,
+       -4.3,
+       194.2
+      ],
+      [
+       4.3,
+       4.3,
+       135.7
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "slate",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "west bay upper cheek",
+    "area": [
+     [
+      -23.0,
+      4.2
+     ],
+     [
+      -26.7,
+      4.2
+     ],
+     [
+      -23.8,
+      1.3
+     ],
+     [
+      -23.0,
+      1.3
+     ]
+    ],
+    "base": 15.4,
+    "top": {
+     "planes": [
+      [
+       0.06,
+       0.0,
+       50.0
+      ],
+      [
+       4.3,
+       0.0,
+       153.8
+      ],
+      [
+       4.3,
+       4.3,
+       135.7
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "slate",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "east bay",
+    "area": [
+     [
+      -23.0,
+      -7.1
+     ],
+     [
+      -26.7,
+      -7.1
+     ],
+     [
+      -26.7,
+      -12.3
+     ],
+     [
+      -23.8,
+      -15.2
+     ],
+     [
+      -23.0,
+      -15.2
+     ]
+    ],
+    "top": {
+     "planes": [
+      [
+       0.06,
+       0.0,
+       50.0
+      ],
+      [
+       4.3,
+       0.0,
+       153.8
+      ],
+      [
+       4.3,
+       -4.3,
+       123.3
+      ],
+      [
+       4.3,
+       4.3,
+       206.7
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "slate",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "east bay upper cheek",
+    "area": [
+     [
+      -23.0,
+      -4.2
+     ],
+     [
+      -23.8,
+      -4.2
+     ],
+     [
+      -26.7,
+      -7.1
+     ],
+     [
+      -23.0,
+      -7.1
+     ]
+    ],
+    "base": 15.4,
+    "top": {
+     "planes": [
+      [
+       0.06,
+       0.0,
+       50.0
+      ],
+      [
+       4.3,
+       0.0,
+       153.8
+      ],
+      [
+       4.3,
+       -4.3,
+       123.3
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "slate",
+    "overhang": 0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "porch entry wall",
+    "area": [
+     -25.0,
+     -23.6,
+     -7.0,
+     3.6
+    ],
+    "base": 5.0,
+    "top": 14.5,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -25.0,
+    "box": [
+     -0.85,
+     2.05,
+     5.0,
+     11.8
+    ],
+    "glass_from": 0.4,
+    "glass_inset": 0.35,
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 2",
+    "wall": "front",
+    "at": -25.0,
+    "box": [
+     -5.55,
+     -2.65,
+     5.0,
+     11.8
+    ],
+    "glass_from": 0.4,
+    "glass_inset": 0.35,
+    "trim": "casing",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney left front",
+    "area": [
+     -12.0,
+     -10.0,
+     13.4,
+     14.8
+    ],
+    "z": [
+     46.0,
+     54.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney left rear",
+    "area": [
+     12.4,
+     15.6,
+     13.0,
+     14.8
+    ],
+    "z": [
+     46.0,
+     53.7
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "east bay dormer",
+    "wall": "front",
+    "at": -26.0,
+    "center": -9.7,
+    "width": 3.6,
+    "depth": 2.0,
+    "z0": 39.2,
+    "eave": 45.0,
+    "peak": 46.5,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "metal",
+    "overhang": 0.35,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay dormer window",
+    "wall": "front",
+    "at": -26.0,
+    "box": [
+     -10.9,
+     -8.5,
+     40.0,
+     44.6
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     2
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "west bay dormer",
+    "wall": "front",
+    "at": -26.0,
+    "center": 6.8,
+    "width": 3.6,
+    "depth": 2.0,
+    "z0": 39.2,
+    "eave": 45.0,
+    "peak": 46.5,
+    "head": "triangle",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "metal",
+    "overhang": 0.35,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "west bay dormer window",
+    "wall": "front",
+    "at": -26.0,
+    "box": [
+     5.6,
+     8.0,
+     40.0,
+     44.6
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "mass",
+    "name": "east bay right dormer",
+    "area": [
+     [
+      -23.6,
+      -14.9
+     ],
+     [
+      -25.5,
+      -13.0
+     ],
+     [
+      -23.88,
+      -11.37
+     ],
+     [
+      -21.97,
+      -13.28
+     ]
+    ],
+    "base": 39.2,
+    "top": {
+     "planes": [
+      [
+       0.6809,
+       -0.6809,
+       53.318
+      ],
+      [
+       -0.6809,
+       0.6809,
+       38.882
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "metal",
+    "thick": 0.25,
+    "overhang": 0.25,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east bay right dormer cheek 1",
+    "area": [
+     [
+      -23.515,
+      -14.759
+     ],
+     [
+      -23.444,
+      -14.83
+     ],
+     [
+      -23.047,
+      -14.435
+     ],
+     [
+      -23.118,
+      -14.364
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east bay right dormer cheek 2",
+    "area": [
+     [
+      -25.358,
+      -12.915
+     ],
+     [
+      -25.429,
+      -12.845
+     ],
+     [
+      -25.032,
+      -12.45
+     ],
+     [
+      -24.961,
+      -12.521
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay right dormer window",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.55,
+     -13.95,
+     45
+    ],
+    "box": [
+     -0.85,
+     0.85,
+     40.0,
+     44.4
+    ],
+    "trim": "none",
+    "from": "photo",
+    "grid": [
+     2,
+     2
+    ],
+    "both": true
+   },
+   {
+    "type": "mass",
+    "name": "east bay left dormer",
+    "area": [
+     [
+      -25.6,
+      -6.5
+     ],
+     [
+      -23.7,
+      -4.6
+     ],
+     [
+      -22.07,
+      -6.22
+     ],
+     [
+      -23.98,
+      -8.13
+     ]
+    ],
+    "base": 39.2,
+    "top": {
+     "planes": [
+      [
+       -0.6809,
+       -0.6809,
+       25.536
+      ],
+      [
+       0.6809,
+       0.6809,
+       66.664
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "metal",
+    "thick": 0.25,
+    "overhang": 0.25,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east bay left dormer cheek 1",
+    "area": [
+     [
+      -25.459,
+      -6.585
+     ],
+     [
+      -25.53,
+      -6.656
+     ],
+     [
+      -25.135,
+      -7.053
+     ],
+     [
+      -25.064,
+      -6.982
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "east bay left dormer cheek 2",
+    "area": [
+     [
+      -23.615,
+      -4.742
+     ],
+     [
+      -23.545,
+      -4.671
+     ],
+     [
+      -23.15,
+      -5.068
+     ],
+     [
+      -23.221,
+      -5.139
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay left dormer window",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.65,
+     -5.55,
+     -45
+    ],
+    "box": [
+     -0.85,
+     0.85,
+     40.0,
+     44.4
+    ],
+    "trim": "none",
+    "from": "photo",
+    "grid": [
+     2,
+     2
+    ],
+    "both": true
+   },
+   {
+    "type": "mass",
+    "name": "west bay left dormer",
+    "area": [
+     [
+      -25.6,
+      10.0
+     ],
+     [
+      -23.7,
+      11.9
+     ],
+     [
+      -22.07,
+      10.28
+     ],
+     [
+      -23.98,
+      8.37
+     ]
+    ],
+    "base": 39.2,
+    "top": {
+     "planes": [
+      [
+       -0.6809,
+       -0.6809,
+       36.771
+      ],
+      [
+       0.6809,
+       0.6809,
+       55.429
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "metal",
+    "thick": 0.25,
+    "overhang": 0.25,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west bay left dormer cheek 1",
+    "area": [
+     [
+      -25.459,
+      9.915
+     ],
+     [
+      -25.53,
+      9.844
+     ],
+     [
+      -25.135,
+      9.447
+     ],
+     [
+      -25.064,
+      9.518
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "west bay left dormer cheek 2",
+    "area": [
+     [
+      -23.615,
+      11.758
+     ],
+     [
+      -23.545,
+      11.829
+     ],
+     [
+      -23.15,
+      11.432
+     ],
+     [
+      -23.221,
+      11.361
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west bay left dormer window",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.65,
+     10.95,
+     -45
+    ],
+    "box": [
+     -0.85,
+     0.85,
+     40.0,
+     44.4
+    ],
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "west bay right dormer",
+    "area": [
+     [
+      -23.7,
+      1.7
+     ],
+     [
+      -25.6,
+      3.6
+     ],
+     [
+      -23.98,
+      5.23
+     ],
+     [
+      -22.07,
+      3.32
+     ]
+    ],
+    "base": 39.2,
+    "top": {
+     "planes": [
+      [
+       0.6809,
+       -0.6809,
+       64.689
+      ],
+      [
+       -0.6809,
+       0.6809,
+       27.511
+      ]
+     ]
+    },
+    "material": "trim",
+    "roof": "metal",
+    "thick": 0.25,
+    "overhang": 0.25,
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "west bay right dormer cheek 1",
+    "area": [
+     [
+      -23.615,
+      1.841
+     ],
+     [
+      -23.544,
+      1.77
+     ],
+     [
+      -23.147,
+      2.165
+     ],
+     [
+      -23.218,
+      2.236
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "west bay right dormer cheek 2",
+    "area": [
+     [
+      -25.458,
+      3.685
+     ],
+     [
+      -25.529,
+      3.755
+     ],
+     [
+      -25.132,
+      4.15
+     ],
+     [
+      -25.061,
+      4.079
+     ]
+    ],
+    "z": [
+     40.5,
+     44.65
+    ],
+    "material": "slate",
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "west bay right dormer window",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.65,
+     2.65,
+     45
+    ],
+    "box": [
+     -0.85,
+     0.85,
+     40.0,
+     44.4
+    ],
+    "trim": "none",
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "cornice front left",
+    "area": [
+     -24.8,
+     -23.6,
+     12.1,
+     15.0
+    ],
+    "z": [
+     37.6,
+     39.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice west bay",
+    "area": [
+     [
+      -23.6,
+      12.7
+     ],
+     [
+      -24.8,
+      12.7
+     ],
+     [
+      -27.7,
+      9.8
+     ],
+     [
+      -27.7,
+      3.8
+     ],
+     [
+      -24.8,
+      0.9
+     ],
+     [
+      -23.6,
+      0.9
+     ]
+    ],
+    "z": [
+     37.6,
+     39.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice front center",
+    "area": [
+     -24.8,
+     -23.6,
+     -4.4,
+     1.5
+    ],
+    "z": [
+     37.6,
+     39.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice east bay",
+    "area": [
+     [
+      -23.6,
+      -3.8
+     ],
+     [
+      -24.8,
+      -3.8
+     ],
+     [
+      -27.7,
+      -6.7
+     ],
+     [
+      -27.7,
+      -12.7
+     ],
+     [
+      -24.8,
+      -15.6
+     ],
+     [
+      -23.6,
+      -15.6
+     ]
+    ],
+    "z": [
+     37.6,
+     39.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cornice front right",
+    "area": [
+     -24.8,
+     -23.6,
+     -17.8,
+     -15.0
+    ],
+    "z": [
+     37.6,
+     39.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch base",
+    "area": [
+     -26.7,
+     -23.8,
+     -7.4,
+     4.0
+    ],
+    "z": [
+     "ground",
+     4.25
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "porch columns",
+    "at": [
+     [
+      -26.2,
+      3.55
+     ],
+     [
+      -26.2,
+      -1.75
+     ],
+     [
+      -26.2,
+      -7.0
+     ]
+    ],
+    "d": 0.95,
+    "z": [
+     5.0,
+     13.8
+    ],
+    "square": true,
+    "order": true,
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch divider",
+    "area": [
+     -26.2,
+     -24.9,
+     -2.15,
+     -1.35
+    ],
+    "z": [
+     5.0,
+     13.8
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch entablature",
+    "area": [
+     -26.8,
+     -23.8,
+     -7.6,
+     4.4
+    ],
+    "z": [
+     13.8,
+     15.4
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "porch roof",
+    "area": [
+     -27.7,
+     -23.8,
+     -8.8,
+     5.3
+    ],
+    "z": [
+     15.4,
+     16.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.193,
+       0.012,
+       21.0
+      ]
+     ]
+    },
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "steps left",
+    "wall": "front",
+    "at": -26.2,
+    "z": 5.0,
+    "span": [
+     -1.35,
+     3.15
+    ],
+    "count": 8,
+    "run": 0.75,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "steps right",
+    "wall": "front",
+    "at": -26.2,
+    "z": 5.0,
+    "span": [
+     -6.6,
+     -2.15
+    ],
+    "count": 8,
+    "run": 0.75,
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall left top",
+    "area": [
+     -27.2,
+     -26.2,
+     3.15,
+     3.95
+    ],
+    "z": [
+     "ground",
+     5.4
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall left",
+    "area": [
+     -30.6,
+     -27.2,
+     3.15,
+     3.95
+    ],
+    "z": [
+     "ground",
+     5.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.735,
+       0.0,
+       25.4
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall left pier",
+    "area": [
+     -32.2,
+     -30.6,
+     3.15,
+     3.95
+    ],
+    "z": [
+     "ground",
+     2.9
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall center top",
+    "area": [
+     -27.2,
+     -26.2,
+     -2.15,
+     -1.35
+    ],
+    "z": [
+     "ground",
+     5.4
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall center",
+    "area": [
+     -30.6,
+     -27.2,
+     -2.15,
+     -1.35
+    ],
+    "z": [
+     "ground",
+     5.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.735,
+       0.0,
+       25.4
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall center pier",
+    "area": [
+     -32.2,
+     -30.6,
+     -2.15,
+     -1.35
+    ],
+    "z": [
+     "ground",
+     2.9
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall right top",
+    "area": [
+     -27.2,
+     -26.2,
+     -7.4,
+     -6.6
+    ],
+    "z": [
+     "ground",
+     5.4
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall right",
+    "area": [
+     -30.6,
+     -27.2,
+     -7.4,
+     -6.6
+    ],
+    "z": [
+     "ground",
+     5.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.735,
+       0.0,
+       25.4
+      ]
+     ]
+    },
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "cheek wall right pier",
+    "area": [
+     -32.2,
+     -30.6,
+     -7.4,
+     -6.6
+    ],
+    "z": [
+     "ground",
+     2.9
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -27.1,
+      3.55,
+      5.15
+     ],
+     [
+      -31.4,
+      3.55,
+      2.9
+     ]
+    ],
+    "h": 1.95,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -27.1,
+      -7.0,
+      5.15
+     ],
+     [
+      -31.4,
+      -7.0,
+      2.9
+     ]
+    ],
+    "h": 1.95,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "areaway curb front",
+    "area": [
+     -30.3,
+     -29.6,
+     3.95,
+     14.8
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "areaway curb left",
+    "area": [
+     -30.3,
+     -23.8,
+     14.2,
+     14.8
+    ],
+    "z": [
+     "ground",
+     0.6
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "fence",
+    "name": "areaway fence",
+    "style": "iron",
+    "line": [
+     [
+      -30.0,
+      3.95
+     ],
+     [
+      -30.0,
+      14.6
+     ],
+     [
+      -23.8,
+      14.6
+     ]
+    ],
+    "z": [
+     0.6,
+     4.8
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "fence",
+    "name": "right front fence",
+    "style": "iron",
+    "line": [
+     [
+      -30.2,
+      -17.8
+     ],
+     [
+      -30.2,
+      -7.4
+     ]
+    ],
+    "z": [
+     0.4,
+     4.65
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front west bay window 4",
+    "wall": "front",
+    "at": -26.7,
+    "box": [
+     5.35,
+     8.35,
+     29.2,
+     35.2
+    ],
+    "trim": "stone",
+    "lintel": 0.7,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west bay left window 3",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     10.85,
+     -45
+    ],
+    "box": [
+     -1.05,
+     1.05,
+     29.2,
+     35.2
+    ],
+    "trim": "stone",
+    "lintel": 0.7,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west bay left window 1",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     10.85,
+     -45
+    ],
+    "measure_turn": true,
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "px": [
+     "photo-1",
+     386,
+     427,
+     427,
+     610
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west bay left window 2",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     10.85,
+     -45
+    ],
+    "measure_turn": true,
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "px": [
+     "photo-1",
+     393,
+     160,
+     430,
+     322
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west bay left basement window",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     10.85,
+     -45
+    ],
+    "measure_turn": true,
+    "trim": "none",
+    "snap": false,
+    "px": [
+     "photo-1",
+     374,
+     672,
+     412,
+     764
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay left window 2",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     -5.65,
+     -45
+    ],
+    "measure_turn": true,
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "grid": [
+     2,
+     6
+    ],
+    "both": true,
+    "px": [
+     "photo-1",
+     664,
+     243,
+     709,
+     379
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay left window 3",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     -5.65,
+     -45
+    ],
+    "measure_turn": true,
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "grid": [
+     2,
+     6
+    ],
+    "both": true,
+    "px": [
+     "photo-1",
+     648,
+     84,
+     691,
+     173
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay right window 1",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     -13.75,
+     45
+    ],
+    "measure_turn": true,
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "px": [
+     "photo-0",
+     1006,
+     854,
+     1072,
+     1075
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay right window 2",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     -13.75,
+     45
+    ],
+    "measure_turn": true,
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "grid": [
+     2,
+     6
+    ],
+    "both": true,
+    "px": [
+     "photo-0",
+     1000,
+     518,
+     1064,
+     730
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "east bay right window 3",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     -13.75,
+     45
+    ],
+    "measure_turn": true,
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "grid": [
+     2,
+     4
+    ],
+    "both": true,
+    "px": [
+     "photo-0",
+     996,
+     274,
+     1054,
+     417
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "west bay right window 2",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     2.75,
+     45
+    ],
+    "box": [
+     -1.05,
+     1.05,
+     17.1,
+     25.0
+    ],
+    "trim": "stone",
+    "lintel": 0.7,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "west bay right window 3",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -25.25,
+     2.75,
+     45
+    ],
+    "box": [
+     -1.05,
+     1.05,
+     29.2,
+     35.2
+    ],
+    "trim": "stone",
+    "lintel": 0.7,
+    "from": "guess"
+   },
+   {
+    "type": "window",
+    "name": "left A window 4",
+    "wall": "left",
+    "at": 14.8,
+    "box": [
+     0.75,
+     2.85,
+     39.3,
+     45.9
+    ],
+    "trim": "sill",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "left A window 5",
+    "wall": "left",
+    "at": 14.8,
+    "box": [
+     -2.8,
+     -0.7,
+     39.3,
+     45.9
+    ],
+    "trim": "sill",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 1",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -12.5,
+     -6.0,
+     0.5
+    ],
+    "width": 3.0,
+    "z": [
+     5.5,
+     12.8
+    ],
+    "trim": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 2",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -12.5,
+     -6.0,
+     1.5,
+     8.5
+    ],
+    "width": 3.0,
+    "z": [
+     17.1,
+     25.0
+    ],
+    "trim": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 3",
+    "wall": "back",
+    "at": 23.5,
+    "centers": [
+     -12.5,
+     -6.0,
+     1.5,
+     8.5
+    ],
+    "width": 3.0,
+    "z": [
+     29.2,
+     35.2
+    ],
+    "trim": "stone",
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "back door",
+    "wall": "back",
+    "at": 23.5,
+    "box": [
+     6.5,
+     9.5,
+     2.5,
+     9.7
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "block",
+    "name": "back landing",
+    "area": [
+     23.5,
+     26.2,
+     5.2,
+     13.8
+    ],
+    "z": [
+     "ground",
+     2.5
+    ],
+    "material": "concrete",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "back steps",
+    "wall": "back",
+    "at": 26.2,
+    "z": 2.5,
+    "span": [
+     6.5,
+     10.5
+    ],
+    "count": 10,
+    "run": 0.75,
+    "material": "concrete",
+    "from": "guess",
+    "rail": true
+   },
+   {
+    "type": "rail",
+    "name": "back landing rail right",
+    "line": [
+     [
+      23.6,
+      5.3,
+      2.5
+     ],
+     [
+      26.1,
+      5.3,
+      2.5
+     ]
+    ],
+    "h": 3.0,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "back landing rail left",
+    "line": [
+     [
+      23.6,
+      13.7,
+      2.5
+     ],
+     [
+      26.1,
+      13.7,
+      2.5
+     ]
+    ],
+    "h": 3.0,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "back landing rail back left",
+    "line": [
+     [
+      26.1,
+      10.5,
+      2.5
+     ],
+     [
+      26.1,
+      13.7,
+      2.5
+     ]
+    ],
+    "h": 3.0,
+    "material": "metal",
+    "from": "guess"
+   },
+   {
+    "type": "rail",
+    "name": "back landing rail back right",
+    "line": [
+     [
+      26.1,
+      5.3,
+      2.5
+     ],
+     [
+      26.1,
+      6.5,
+      2.5
+     ]
+    ],
+    "h": 3.0,
+    "material": "metal",
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#a86e62",
+   "trim": "#e2e1d5",
+   "frame": "#2b2f34",
+   "door": "#434640",
+   "roof": "#555e67",
+   "slate": "#555e67",
+   "concrete": "#dcdad0",
+   "metal": "#2b2f34",
+   "door on front A door 2": "#dddcd0",
+   "frame on front west bay window 3": "#d6d8d4",
+   "trim on *dormer*": "#8b9498"
+  },
+  "openings": [
+   {
+    "on": "front west bay",
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "px": [
+     [
+      476,
+      427,
+      541,
+      613
+     ],
+     [
+      476,
+      155,
+      538,
+      338
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front west bay",
+    "trim": "none",
+    "style": "casement",
+    "snap": false,
+    "px": [
+     [
+      484,
+      673,
+      542,
+      764
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front east bay",
+    "trim": "stone",
+    "lintel": 0.7,
+    "snap": false,
+    "px": [
+     [
+      756,
+      459,
+      818,
+      609
+     ],
+     [
+      738,
+      240,
+      798,
+      389
+     ],
+     [
+      720,
+      79,
+      772,
+      188
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "left A",
+    "trim": "sill",
+    "snap": false,
+    "px": [
+     [
+      180,
+      501,
+      180,
+      589
+     ],
+     [
+      198,
+      332,
+      199,
+      407
+     ],
+     [
+      214,
+      185,
+      215,
+      244
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "porches": {
+   "front porch": {
+    "area": [
+     -26.7,
+     -23.8,
+     -7.4,
+     4.0
+    ],
+    "levels": [
+     5.0
+    ],
+    "raised": true,
+    "roof": false,
+    "rail": false,
+    "floor": "concrete"
+   }
+  },
+  "windows": {
+   "front east bay window 2": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   "front east bay window 3": {
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   "front west bay window 3": {
+    "grid": [
+     2,
+     3
+    ]
+   }
+  },
+  "blank": [
+   "front A",
+   "right A",
+   "back A",
+   "left west bay",
+   "right west bay",
+   "back west bay",
+   "front west bay upper cheek",
+   "left west bay upper cheek",
+   "right west bay upper cheek",
+   "back west bay upper cheek",
+   "left east bay",
+   "right east bay",
+   "back east bay",
+   "front east bay upper cheek",
+   "left east bay upper cheek",
+   "right east bay upper cheek",
+   "back east bay upper cheek",
+   "front porch entry wall",
+   "left porch entry wall",
+   "right porch entry wall",
+   "back porch entry wall",
+   "front east bay right dormer",
+   "back east bay right dormer",
+   "left east bay right dormer",
+   "right east bay right dormer",
+   "front east bay left dormer",
+   "back east bay left dormer",
+   "left east bay left dormer",
+   "right east bay left dormer",
+   "front west bay left dormer",
+   "back west bay left dormer",
+   "left west bay left dormer",
+   "right west bay left dormer",
+   "front west bay right dormer",
+   "back west bay right dormer",
+   "left west bay right dormer",
+   "right west bay right dormer"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "west bay left window 1": [
+    -1.14,
+    0.73,
+    5.81,
+    12.83
+   ],
+   "west bay left window 2": [
+    -1.04,
+    0.84,
+    17.11,
+    24.93
+   ],
+   "west bay left basement window": [
+    -0.69,
+    0.87,
+    0.62,
+    3.65
+   ],
+   "east bay left window 2": [
+    -0.41,
+    1.37,
+    17.14,
+    25.07
+   ],
+   "east bay left window 3": [
+    -0.38,
+    1.63,
+    29.14,
+    35.34
+   ],
+   "east bay right window 1": [
+    -0.99,
+    1.16,
+    5.42,
+    12.77
+   ],
+   "east bay right window 2": [
+    -1.0,
+    1.15,
+    17.19,
+    25.02
+   ],
+   "east bay right window 3": [
+    -1.0,
+    1.08,
+    29.15,
+    35.06
+   ],
+   "front west bay window 1": [
+    5.46,
+    8.36,
+    5.66,
+    12.77
+   ],
+   "front west bay window 2": [
+    5.33,
+    8.39,
+    17.04,
+    25.04
+   ],
+   "front west bay window 3": [
+    5.55,
+    8.01,
+    0.29,
+    3.57
+   ],
+   "front east bay window 1": [
+    -10.89,
+    -7.53,
+    5.71,
+    12.91
+   ],
+   "front east bay window 2": [
+    -11.33,
+    -7.82,
+    17.07,
+    24.99
+   ],
+   "front east bay window 3": [
+    -11.12,
+    -7.67,
+    29.13,
+    35.2
+   ],
+   "left A window 1": [
+    -1.95,
+    1.15,
+    7.28,
+    12.9
+   ],
+   "left A window 2": [
+    -1.96,
+    1.14,
+    18.39,
+    24.53
+   ],
+   "left A window 3": [
+    -1.82,
+    1.22,
+    29.82,
+    35.85
+   ]
+  },
+  "footprint": [
+   [
+    [
+     23.0,
+     -14.5
+    ],
+    [
+     -21.2,
+     -14.9
+    ],
+    [
+     -24.5,
+     -11.8
+    ],
+    [
+     -24.5,
+     -7.5
+    ],
+    [
+     -23.8,
+     -6.7
+    ],
+    [
+     -21.2,
+     -4.1
+    ],
+    [
+     -21.2,
+     1.4
+    ],
+    [
+     -23.8,
+     3.7
+    ],
+    [
+     -24.4,
+     4.3
+    ],
+    [
+     -24.4,
+     8.4
+    ],
+    [
+     -21.2,
+     12.0
+    ],
+    [
+     -21.2,
+     14.9
+    ],
+    [
+     23.0,
+     14.7
+    ],
+    [
+     23.0,
+     -14.5
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     31.3,
+     42.7
+    ],
+    [
+     14.0,
+     42.8
+    ],
+    [
+     14.0,
+     33.9
+    ],
+    [
+     11.4,
+     34.0
+    ],
+    [
+     -20.6,
+     34.0
+    ],
+    [
+     -20.6,
+     35.3
+    ],
+    [
+     -25.2,
+     35.3
+    ],
+    [
+     -25.1,
+     51.6
+    ],
+    [
+     -25.2,
+     61.8
+    ],
+    [
+     -25.2,
+     77.1
+    ],
+    [
+     -20.6,
+     77.2
+    ],
+    [
+     -20.6,
+     78.7
+    ],
+    [
+     12.0,
+     78.6
+    ],
+    [
+     14.1,
+     78.6
+    ],
+    [
+     14.0,
+     69.0
+    ],
+    [
+     31.3,
+     69.0
+    ],
+    [
+     31.3,
+     42.7
+    ]
+   ],
+   [
+    [
+     70.0,
+     -15.6
+    ],
+    [
+     48.6,
+     -15.7
+    ],
+    [
+     48.4,
+     30.8
+    ],
+    [
+     69.7,
+     30.9
+    ],
+    [
+     70.0,
+     -15.6
+    ]
+   ],
+   [
+    [
+     16.0,
+     -42.9
+    ],
+    [
+     -21.2,
+     -42.8
+    ],
+    [
+     -21.2,
+     -25.4
+    ],
+    [
+     -21.2,
+     -19.0
+    ],
+    [
+     -21.2,
+     -14.9
+    ],
+    [
+     23.0,
+     -14.5
+    ],
+    [
+     23.0,
+     -18.1
+    ],
+    [
+     42.2,
+     -18.2
+    ],
+    [
+     64.3,
+     -18.2
+    ],
+    [
+     64.3,
+     -33.9
+    ],
+    [
+     35.1,
+     -33.9
+    ],
+    [
+     28.2,
+     -33.9
+    ],
+    [
+     16.0,
+     -33.9
+    ],
+    [
+     16.0,
+     -42.9
+    ]
+   ],
+   [
+    [
+     15.8,
+     -67.8
+    ],
+    [
+     -24.0,
+     -67.3
+    ],
+    [
+     -23.5,
+     -49.5
+    ],
+    [
+     -23.5,
+     -43.7
+    ],
+    [
+     -23.6,
+     -42.8
+    ],
+    [
+     -21.2,
+     -42.8
+    ],
+    [
+     16.0,
+     -42.9
+    ],
+    [
+     52.4,
+     -42.9
+    ],
+    [
+     52.3,
+     -58.9
+    ],
+    [
+     15.8,
+     -58.9
+    ],
+    [
+     15.8,
+     -67.8
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -39.2,
+    39.95,
+    27
+   ],
+   "y": [
+    -24.8,
+    22.0,
+    16
+   ],
+   "hundredths": [
+    "-78 -73 -50 -41 -43 -48 -37 -22 -19 -15 -5 6 9 7 13 19",
+    "-60 -54 -39 -26 -20 -21 -12 -4 -2 11 27 37 34 29 28 32",
+    "-52 -48 -41 -41 -43 -43 -26 -2 9 10 12 6 28 39 34 28",
+    "-45 -47 -81 -170 -242 -292 -192 -87 -66 -91 -142 -246 -115 14 25 16",
+    "-49 -70 -206 -321 -347 -338 -305 -284 -278 -280 -288 -317 -272 -40 2 -5",
+    "-99 -172 -272 -349 -349 -337 -322 -288 -267 -260 -258 -260 -241 -86 -24 -25",
+    "-171 -250 -330 -353 -340 -326 -314 -297 -263 -228 -212 -206 -198 -108 -49 -45",
+    "-185 -263 -335 -356 -344 -322 -305 -290 -274 -243 -203 -167 -154 -120 -73 -67",
+    "-191 -267 -333 -358 -348 -333 -315 -284 -268 -251 -224 -183 -142 -107 -96 -90",
+    "-197 -268 -331 -360 -351 -338 -323 -305 -277 -248 -231 -209 -166 -125 -119 -116",
+    "-202 -266 -328 -363 -354 -341 -327 -313 -296 -271 -238 -212 -195 -152 -144 -138",
+    "-206 -264 -326 -365 -357 -344 -330 -316 -302 -287 -266 -232 -198 -180 -170 -168",
+    "-203 -260 -323 -367 -360 -347 -333 -319 -305 -291 -277 -259 -227 -196 -189 -189",
+    "-199 -257 -320 -370 -364 -350 -336 -322 -308 -295 -281 -267 -250 -227 -216 -212",
+    "-196 -253 -317 -372 -366 -353 -339 -325 -311 -298 -284 -270 -257 -245 -234 -232",
+    "-193 -250 -314 -371 -369 -356 -342 -328 -314 -301 -287 -275 -268 -265 -256 -250",
+    "-189 -247 -311 -368 -371 -359 -345 -331 -317 -304 -293 -290 -290 -274 -272 -268",
+    "-186 -243 -307 -365 -374 -362 -348 -334 -321 -311 -311 -315 -300 -284 -284 -280",
+    "-182 -240 -304 -362 -376 -365 -351 -338 -331 -333 -341 -329 -316 -302 -295 -289",
+    "-181 -237 -301 -360 -378 -368 -356 -350 -355 -367 -360 -351 -329 -312 -308 -307",
+    "-191 -237 -301 -359 -382 -375 -371 -377 -394 -395 -387 -366 -344 -330 -321 -319",
+    "-189 -253 -325 -371 -389 -390 -398 -417 -428 -422 -403 -375 -361 -343 -332 -327",
+    "-183 -247 -316 -365 -386 -402 -416 -431 -441 -435 -417 -397 -374 -357 -342 -335",
+    "-185 -248 -316 -359 -386 -403 -417 -426 -434 -434 -416 -400 -379 -365 -349 -337",
+    "-194 -259 -327 -360 -382 -401 -412 -417 -419 -420 -406 -393 -380 -369 -357 -345",
+    "-190 -251 -316 -353 -372 -386 -390 -395 -396 -398 -391 -380 -374 -361 -347 -334",
+    "-185 -242 -304 -347 -366 -373 -372 -379 -380 -377 -370 -367 -362 -348 -335 -325"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -32.2,
+   -17.87,
+   -5.91,
+   33.87,
+   15.02,
+   54.8
+  ],
+  "sqft": {
+   "brick": 15877.1,
+   "concrete": 1759.7,
+   "door": 93.5,
+   "door on front A door 2": 44.9,
+   "frame": 630.9,
+   "frame on front west bay window 3": 11.3,
+   "glass": 1501.3,
+   "metal": 755.1,
+   "slate": 4837.8,
+   "stone": 357.9,
+   "trim": 602.1,
+   "trim on *dormer*": 525.3
+  }
+ }
+}

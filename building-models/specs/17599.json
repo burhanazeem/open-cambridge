@@ -1,0 +1,1445 @@
+{
+ "address": "421 Broadway",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17599,
+ "lot": "139-39",
+ "building_id": "335-43",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761790.1027289188,
+   2961094.045182128
+  ],
+  "x_axis_deg": 62.22986507101401,
+  "z0_navd88_ft": 24.50782500000009
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/11115.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:27:36 GMT",
+    "sha256": "9a19c0132099c86787410ddec65473e45e596ffb28287a9f9385176cf4ed2fcc"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/11116.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:11:48 GMT",
+    "sha256": "9ecf41aa9550fafa410f08f8c7a225f2a1a9c7960e7ab9d6c2fb7d5ece9e308d"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11115",
+    "exterior": [
+     [
+      "Style",
+      "ROW"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2052"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ee42417843f314fb26f72eb2dcc540252667b491",
+   "local_edits": false,
+   "fingerprint": "f9daf39ff805"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "gemini-neon",
+   "thinking": "unknown",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 510,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.02,
+   "within_1ft": 0.992,
+   "over_3ft": 0.006,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 510,
+   "covered": 1.0,
+   "median_ft": 0.65,
+   "bias_ft": 0.64,
+   "within_1ft": 0.99,
+   "over_3ft": 0.006
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 720,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 25,
+   "photo": 39,
+   "guess": 22
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.5997470610141763,
+    -1.3569793295144392,
+    1.8866376240215368,
+    -45.07143672099043,
+    26.33279542909331,
+    5.050846154706152,
+    1341.1722994885763
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 3.9843366765290833,
+   "renamed": {},
+   "eye_ft": 4.4,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.712,
+    "outline_after": 0.712,
+    "wire_before": 0.52,
+    "wire_after": 0.52
+   }
+  }
+ },
+ "spec": {
+  "title": "421 Broadway",
+  "notes": [
+   "photo-0 has date stamp 2018-02-14 (no EXIF taken date; server date 2019-05-25) and shows the unobstructed leafless street front of 421 Broadway; photo-1 has date stamp 2017-05-23 and confirms house number 421 on the equal-leaf maroon double door with center hardware paired under the shared hood with 423 Broadway, whereas photo-0 (2018) shows a wider red active door leaf with a narrow inactive left strip and offset hardware.",
+   "3-story brick mansard rowhouse built 1873 (assessor account 11115), attached on the left to 423 Broadway (y = 9.7) and on the right to 419 Broadway (y = -9.8).",
+   "The front brick wall sits at x = -18.4 behind the overhanging cornice (x = -20.1, matching the City outline eave), verified by 2021 lidar ground returns, 1st-floor window sills at z = 8.1-8.5 ft, and the entry hood depth."
+  ],
+  "unresolved": [
+   "Left wall (attached to 423 Broadway) and right wall (attached to 419 Broadway) are blind party walls with no windows.",
+   "Back wall and rear dormer are unphotographed; the rear windows on all three floors are guesses.",
+   "No rear exit door is modeled because the back wall is unseen and the City map shows no rear stairs or deck on 421 Broadway (the adjacent rear deck and stairs in the map belong to 419 Broadway).",
+   "2021 lidar has 34 building-classified returns around z = 6.5-6.9 ft at x = -29 to -22, y = -1 to 4; these are the tall clipped front hedge visible in both photos, not a structure.",
+   "The recessed front door paneling, brass kickplate, and upper vestibule molding are simplified to a single solid door opening plus a single-pane glass transom; the front brownstone steps are partially obscured by the front hedge in photo-0 and modeled from photo-0, photo-1, and 2021 lidar, with the curved lower end scrolls of the brownstone cheek walls simplified as straight sloped cheek walls.",
+   "Both front dormer windows are modeled as 1-over-1 sashes matching photo-0 (2018-02-14); photo-1 (2017-05-23) shows earlier 6-over-6 muntins on both dormers before the sashes were replaced.",
+   "The shared front entry hood continues across the left party wall (y = 9.7) over 423 Broadway and is clipped at the party-wall boundary.",
+   "Both right party-wall brick chimneys straddle the shared party wall with 419 Broadway and are trimmed cleanly to 421's side (y >= -9.8 front, y >= -9.75 rear) with x-span, NAVD88 height, straight uncorbeled brick profile, and brick color matching 419 Broadway; hidden from 421's street photos by the mansard roof and verified from 2021 lidar and 419's street photo."
+  ],
+  "corners": {
+   "A.fl": [
+    -19.9,
+    9.7,
+    36.0
+   ],
+   "A.fr": [
+    -19.9,
+    -9.8,
+    36.0
+   ],
+   "A.bl": [
+    20.1,
+    9.7,
+    36.2
+   ],
+   "A.br": [
+    20.1,
+    -9.8,
+    36.2
+   ],
+   "A.r0": [
+    0.6,
+    -9.8,
+    43.2
+   ],
+   "A.r1": [
+    0.6,
+    9.7,
+    43.2
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      415,
+      447,
+      -21.2,
+      16.5,
+      17.5
+     ],
+     [
+      356,
+      495,
+      -18.4,
+      16.5,
+      17.5
+     ],
+     [
+      692,
+      524,
+      -21.2,
+      9.7,
+      17.45
+     ],
+     [
+      1381,
+      704,
+      -21.2,
+      -21.4,
+      17.45
+     ],
+     [
+      1110,
+      335,
+      -20.1,
+      -9.8,
+      29.75
+     ],
+     [
+      757,
+      10,
+      -19.3,
+      5.6,
+      36.35
+     ],
+     [
+      1095,
+      953,
+      -18.4,
+      -6.9,
+      8.15
+     ]
+    ],
+    "edges": [
+     [
+      1088,
+      418,
+      1153,
+      960,
+      -18.4,
+      -9.8
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -18.4,
+     19.3,
+     -9.8,
+     9.7
+    ],
+    "top": 29.75,
+    "material": "brick",
+    "roof": "brick",
+    "overhang": 0.0,
+    "note": "second-story brick mass above recessed front entry",
+    "from": "laser",
+    "base": 15.5
+   },
+   {
+    "type": "mass",
+    "name": "ground",
+    "area": [
+     [
+      -18.4,
+      -9.8
+     ],
+     [
+      -18.4,
+      3.7
+     ],
+     [
+      -16.6,
+      3.7
+     ],
+     [
+      -16.6,
+      8.9
+     ],
+     [
+      -18.4,
+      8.9
+     ],
+     [
+      -18.4,
+      9.7
+     ],
+     [
+      19.3,
+      9.7
+     ],
+     [
+      19.3,
+      -9.8
+     ]
+    ],
+    "top": 15.65,
+    "material": "brick",
+    "roof": "brick",
+    "overhang": 0.0,
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -19.1,
+     20.4,
+     -9.8,
+     9.7
+    ],
+    "base": 29.6,
+    "top": {
+     "planes": [
+      [
+       0.361,
+       0.002,
+       43.286
+      ],
+      [
+       -0.358,
+       -0.003,
+       43.431
+      ],
+      [
+       5.079,
+       0.0,
+       126.76
+      ],
+      [
+       -3.168,
+       0.0,
+       94.58
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": "roof",
+    "overhang": 0.0,
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front cornice frieze",
+    "area": [
+     -18.75,
+     -18.3,
+     -9.8,
+     9.7
+    ],
+    "z": [
+     28.95,
+     29.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front cornice crown",
+    "area": [
+     -20.1,
+     -18.3,
+     -9.8,
+     9.7
+    ],
+    "z": [
+     29.25,
+     29.75
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "brackets",
+    "name": "front cornice brackets",
+    "wall": "front",
+    "at": -18.4,
+    "span": [
+     -9.1,
+     9.1
+    ],
+    "every": 3.0,
+    "out": 1.25,
+    "width": 0.35,
+    "z": [
+     28.95,
+     29.3
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back cornice",
+    "area": [
+     19.2,
+     20.5,
+     -9.8,
+     9.7
+    ],
+    "z": [
+     29.3,
+     30.05
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer front left",
+    "wall": "front",
+    "at": -19.2,
+    "center": 2.95,
+    "width": 3.9,
+    "depth": 3.6,
+    "z0": 29.75,
+    "eave": 35.75,
+    "peak": 36.35,
+    "head": "flat",
+    "material": "trim",
+    "cheeks": "roof",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer front right",
+    "wall": "front",
+    "at": -19.2,
+    "center": -3.65,
+    "width": 3.9,
+    "depth": 3.6,
+    "z0": 29.75,
+    "eave": 35.75,
+    "peak": 36.35,
+    "head": "flat",
+    "material": "trim",
+    "cheeks": "roof",
+    "roof": "roof",
+    "overhang": 0.4,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer back",
+    "wall": "back",
+    "at": 19.7,
+    "center": -0.3,
+    "width": 11.4,
+    "depth": 3.5,
+    "z0": 30.0,
+    "eave": 36.2,
+    "peak": 36.6,
+    "head": "flat",
+    "material": "trim",
+    "cheeks": "roof",
+    "roof": "roof",
+    "overhang": 0.25,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer front left window",
+    "wall": "front",
+    "at": -19.2,
+    "px": [
+     "photo-0",
+     786,
+     60,
+     860,
+     209
+    ],
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer front right window",
+    "wall": "front",
+    "at": -19.2,
+    "px": [
+     "photo-0",
+     936,
+     136,
+     1000,
+     272
+    ],
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front entry door",
+    "wall": "front",
+    "at": -16.6,
+    "box": [
+     4.0,
+     8.6,
+     5.9,
+     12.7
+    ],
+    "glass": false,
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "entry transom",
+    "wall": "front",
+    "at": -16.6,
+    "box": [
+     4.0,
+     8.6,
+     12.9,
+     15.45
+    ],
+    "style": "casement",
+    "trim": "none",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood crown",
+    "area": [
+     -21.2,
+     -18.3,
+     1.25,
+     9.7
+    ],
+    "z": [
+     16.95,
+     17.45
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "entry hood soffit",
+    "area": [
+     -20.7,
+     -18.3,
+     1.8,
+     9.7
+    ],
+    "z": [
+     16.65,
+     17.05
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood bracket right upper",
+    "area": [
+     -20.25,
+     -18.3,
+     2.55,
+     2.95
+    ],
+    "z": [
+     15.95,
+     16.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood bracket right lower",
+    "area": [
+     -18.95,
+     -18.3,
+     2.55,
+     2.95
+    ],
+    "z": [
+     15.25,
+     16.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood bracket left upper",
+    "area": [
+     -20.25,
+     -18.3,
+     9.3,
+     9.7
+    ],
+    "z": [
+     15.95,
+     16.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry hood bracket left lower",
+    "area": [
+     -18.95,
+     -18.3,
+     9.3,
+     9.7
+    ],
+    "z": [
+     15.25,
+     16.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry vestibule upper",
+    "area": [
+     -17.3,
+     -16.5,
+     3.7,
+     8.9
+    ],
+    "z": [
+     "ground",
+     5.8
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry vestibule lower",
+    "area": [
+     -18.3,
+     -17.2,
+     3.7,
+     8.9
+    ],
+    "z": [
+     "ground",
+     5.05
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "entry landing",
+    "area": [
+     -19.1,
+     -18.2,
+     3.7,
+     9.1
+    ],
+    "z": [
+     "ground",
+     4.3
+    ],
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -19.1,
+    "z": 4.3,
+    "to": 1.35,
+    "span": [
+     3.7,
+     9.1
+    ],
+    "count": 7,
+    "run": 0.81,
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front steps cheek left",
+    "area": [
+     -23.96,
+     -18.3,
+     9.1,
+     9.7
+    ],
+    "z": [
+     "ground",
+     5.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5,
+       0.0,
+       13.95
+      ]
+     ]
+    },
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front steps cheek right",
+    "area": [
+     -23.96,
+     -18.3,
+     3.25,
+     3.75
+    ],
+    "z": [
+     "ground",
+     5.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0.5,
+       0.0,
+       13.95
+      ]
+     ]
+    },
+    "material": "stone",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "front downspout",
+    "area": [
+     -18.7,
+     -18.35,
+     -9.95,
+     -9.68
+    ],
+    "z": [
+     "ground",
+     27.65
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front downspout elbow lower",
+    "area": [
+     -20.08,
+     -18.4,
+     -9.95,
+     -9.68
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.5,
+       0.0,
+       18.42
+      ]
+     ]
+    },
+    "thick": 0.28,
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front downspout elbow upper",
+    "area": [
+     -20.12,
+     -19.82,
+     -9.95,
+     -9.68
+    ],
+    "z": [
+     28.15,
+     29.3
+    ],
+    "material": "panel",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney right front",
+    "area": [
+     -10.4,
+     -7.2,
+     -9.8,
+     -8.6
+    ],
+    "z": [
+     38.5,
+     45.85
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney right back",
+    "area": [
+     8.9,
+     12.0,
+     -9.75,
+     -8.45
+    ],
+    "z": [
+     38.0,
+     43.95
+    ],
+    "material": "brick",
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 1",
+    "wall": "back",
+    "at": 19.3,
+    "centers": [
+     4.5,
+     -4.5
+    ],
+    "width": 2.9,
+    "z": [
+     8.3,
+     14.5
+    ],
+    "trim": "stone",
+    "lintel": 0.75,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 2",
+    "wall": "back",
+    "at": 19.3,
+    "centers": [
+     4.5,
+     -4.5
+    ],
+    "width": 2.9,
+    "z": [
+     19.0,
+     24.9
+    ],
+    "trim": "stone",
+    "lintel": 0.65,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back dormer windows",
+    "wall": "back",
+    "at": 19.7,
+    "centers": [
+     2.8,
+     -3.4
+    ],
+    "width": 2.8,
+    "z": [
+     31.2,
+     34.8
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#b06a54",
+   "roof": "#747d76",
+   "trim": "#eceee9",
+   "frame": "#eceee9",
+   "door": "#99302a",
+   "stone": "#b88d6a",
+   "stone on entry*": "#a37e61",
+   "stone on front steps*": "#a37e61",
+   "metal": "#1e201f",
+   "panel": "#8b5740",
+   "frame on entry transom*": "#262321"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "trim": "stone",
+    "lintel": 0.65,
+    "snap": false,
+    "px": [
+     [
+      699,
+      324,
+      790,
+      544
+     ],
+     [
+      860,
+      388,
+      951,
+      588
+     ],
+     [
+      994,
+      438,
+      1077,
+      622
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front ground",
+    "style": "casement",
+    "trim": "stone",
+    "lintel": 0.75,
+    "snap": false,
+    "px": [
+     [
+      886,
+      704,
+      982,
+      953
+     ],
+     [
+      1034,
+      725,
+      1120,
+      953
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A",
+   "left ground",
+   "right ground",
+   "back ground",
+   "left mansard",
+   "right mansard"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "dormer front left window": [
+    1.59,
+    4.37,
+    30.79,
+    35.16
+   ],
+   "dormer front right window": [
+    -4.86,
+    -2.24,
+    30.95,
+    35.4
+   ],
+   "front A window 1": [
+    4.35,
+    7.32,
+    19.05,
+    25.02
+   ],
+   "front A window 2": [
+    -1.96,
+    1.32,
+    19.01,
+    24.87
+   ],
+   "front A window 3": [
+    -7.87,
+    -4.62,
+    18.98,
+    24.86
+   ],
+   "front ground window 1": [
+    -1.98,
+    1.08,
+    8.15,
+    14.91
+   ],
+   "front ground window 2": [
+    -8.09,
+    -5.17,
+    8.29,
+    15.11
+   ]
+  },
+  "footprint": [
+   [
+    [
+     20.2,
+     -9.7
+    ],
+    [
+     18.8,
+     -9.7
+    ],
+    [
+     -19.5,
+     -9.8
+    ],
+    [
+     -19.7,
+     -9.8
+    ],
+    [
+     -19.7,
+     -8.0
+    ],
+    [
+     -19.7,
+     1.8
+    ],
+    [
+     -19.7,
+     2.9
+    ],
+    [
+     -20.9,
+     3.1
+    ],
+    [
+     -20.9,
+     9.7
+    ],
+    [
+     20.2,
+     9.6
+    ],
+    [
+     20.2,
+     -9.7
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     47.3,
+     -67.0
+    ],
+    [
+     42.0,
+     -66.9
+    ],
+    [
+     -20.5,
+     -67.2
+    ],
+    [
+     -20.9,
+     -67.2
+    ],
+    [
+     -20.9,
+     -65.7
+    ],
+    [
+     -20.9,
+     -60.6
+    ],
+    [
+     -20.8,
+     -59.5
+    ],
+    [
+     -19.0,
+     -59.5
+    ],
+    [
+     -19.0,
+     -58.2
+    ],
+    [
+     -19.0,
+     -55.3
+    ],
+    [
+     -19.1,
+     -46.7
+    ],
+    [
+     -17.5,
+     -46.7
+    ],
+    [
+     17.9,
+     -46.6
+    ],
+    [
+     20.4,
+     -46.6
+    ],
+    [
+     20.4,
+     -48.1
+    ],
+    [
+     20.2,
+     -51.3
+    ],
+    [
+     20.5,
+     -52.6
+    ],
+    [
+     47.3,
+     -52.4
+    ],
+    [
+     47.3,
+     -53.3
+    ],
+    [
+     47.3,
+     -67.0
+    ]
+   ],
+   [
+    [
+     20.4,
+     -46.6
+    ],
+    [
+     17.9,
+     -46.6
+    ],
+    [
+     -17.5,
+     -46.7
+    ],
+    [
+     -19.1,
+     -46.7
+    ],
+    [
+     -19.1,
+     -44.3
+    ],
+    [
+     -19.2,
+     -41.5
+    ],
+    [
+     -19.1,
+     -35.3
+    ],
+    [
+     -20.5,
+     -35.3
+    ],
+    [
+     -20.5,
+     -33.3
+    ],
+    [
+     -20.5,
+     -28.8
+    ],
+    [
+     -20.1,
+     -28.8
+    ],
+    [
+     17.2,
+     -28.7
+    ],
+    [
+     20.4,
+     -28.8
+    ],
+    [
+     20.4,
+     -46.6
+    ]
+   ],
+   [
+    [
+     20.4,
+     -28.8
+    ],
+    [
+     17.2,
+     -28.7
+    ],
+    [
+     -20.1,
+     -28.8
+    ],
+    [
+     -20.5,
+     -28.8
+    ],
+    [
+     -20.5,
+     -22.5
+    ],
+    [
+     -20.5,
+     -21.4
+    ],
+    [
+     -19.6,
+     -21.4
+    ],
+    [
+     -19.6,
+     -10.6
+    ],
+    [
+     -19.7,
+     -9.8
+    ],
+    [
+     -19.5,
+     -9.8
+    ],
+    [
+     18.8,
+     -9.7
+    ],
+    [
+     20.2,
+     -9.7
+    ],
+    [
+     20.2,
+     -10.6
+    ],
+    [
+     20.2,
+     -15.2
+    ],
+    [
+     20.4,
+     -26.0
+    ],
+    [
+     20.4,
+     -28.8
+    ]
+   ],
+   [
+    [
+     20.6,
+     29.1
+    ],
+    [
+     19.4,
+     29.1
+    ],
+    [
+     -20.6,
+     28.9
+    ],
+    [
+     -20.8,
+     28.9
+    ],
+    [
+     -20.7,
+     29.4
+    ],
+    [
+     -20.7,
+     35.1
+    ],
+    [
+     -19.6,
+     35.1
+    ],
+    [
+     -19.7,
+     49.3
+    ],
+    [
+     20.5,
+     49.5
+    ],
+    [
+     20.6,
+     29.1
+    ]
+   ],
+   [
+    [
+     20.2,
+     9.6
+    ],
+    [
+     -20.9,
+     9.7
+    ],
+    [
+     -20.9,
+     16.5
+    ],
+    [
+     -19.7,
+     16.5
+    ],
+    [
+     -19.8,
+     28.0
+    ],
+    [
+     -20.8,
+     28.0
+    ],
+    [
+     -20.8,
+     28.9
+    ],
+    [
+     -20.6,
+     28.9
+    ],
+    [
+     19.4,
+     29.1
+    ],
+    [
+     20.6,
+     29.1
+    ],
+    [
+     20.6,
+     25.4
+    ],
+    [
+     45.6,
+     25.5
+    ],
+    [
+     45.7,
+     14.8
+    ],
+    [
+     45.7,
+     11.2
+    ],
+    [
+     45.7,
+     9.7
+    ],
+    [
+     20.2,
+     9.6
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -30.96,
+    27.5,
+    20
+   ],
+   "y": [
+    -16.95,
+    16.7,
+    12
+   ],
+   "hundredths": [
+    "174 171 149 118 102 107 116 119 128 122 113 128",
+    "180 174 156 132 108 104 118 125 129 127 116 129",
+    "185 181 175 164 144 137 138 134 138 135 123 127",
+    "175 174 181 171 164 159 153 145 141 133 123 117",
+    "153 153 154 151 146 140 135 130 122 113 104 98",
+    "129 126 125 123 118 113 109 107 99 90 82 79",
+    "106 98 97 96 91 86 84 85 77 68 60 60",
+    "82 69 68 68 63 58 59 62 55 46 38 41",
+    "58 43 40 39 35 30 34 40 33 24 19 22",
+    "35 19 13 11 7 3 9 17 10 2 -1 3",
+    "11 -5 -15 -17 -21 -24 -16 -5 -12 -20 -20 -16",
+    "-12 -29 -44 -45 -49 -50 -40 -28 -34 -42 -39 -35",
+    "-35 -53 -70 -73 -76 -76 -65 -51 -56 -62 -58 -53",
+    "-59 -76 -94 -101 -104 -101 -89 -75 -78 -81 -77 -72",
+    "-82 -99 -118 -128 -131 -126 -114 -99 -101 -100 -96 -91",
+    "-105 -122 -141 -156 -159 -151 -139 -123 -122 -119 -114 -110",
+    "-128 -146 -165 -182 -186 -176 -163 -147 -143 -138 -133 -129",
+    "-145 -162 -181 -200 -204 -192 -175 -159 -153 -149 -146 -143",
+    "-115 -125 -139 -166 -166 -139 -103 -87 -96 -107 -117 -122",
+    "-69 -74 -76 -87 -85 -81 -75 -72 -69 -80 -94 -107"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -23.96,
+   -9.95,
+   -3.54,
+   20.5,
+   9.7,
+   45.85
+  ],
+  "sqft": {
+   "brick": 12479.5,
+   "door": 67.6,
+   "frame": 180.5,
+   "frame on entry transom*": 10.7,
+   "glass": 458.9,
+   "metal": 340.7,
+   "panel": 42.4,
+   "roof": 2558.6,
+   "stone": 105.3,
+   "stone on entry*": 348.5,
+   "stone on front steps*": 384.7,
+   "trim": 545.6
+  }
+ }
+}

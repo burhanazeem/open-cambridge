@@ -1,0 +1,1380 @@
+{
+ "address": "6 James Way",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17627,
+ "lot": "39-151",
+ "building_id": "417-10",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   767221.5443398216,
+   2960279.3286349196
+  ],
+  "x_axis_deg": 66.55130661786286,
+  "z0_navd88_ft": 10.039349999999821
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2362.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:26:37 GMT",
+    "sha256": "a9fb27df7420ce36861692ebf0a3ed91d3228c7daf8d220ca18ce66d2e0dc16a"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/2362.jpg",
+    "taken": "",
+    "server_date": "Wed, 24 Feb 2021 19:51:57 GMT",
+    "sha256": "7e559480782ab0a209d88d6994268ac3148fa7d9195fa71be9c86acf18fff32e"
+   },
+   {
+    "file": "photo-2.png",
+    "url": "https://housing.crschmidt.net/prop-images/2364.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:45:00 GMT",
+    "sha256": "b2e25a4159179950da5f8f91382255599b4b9dbf356a99540200a5f8e2abae30"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2362",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHOUSE"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1309"
+     ],
+     [
+      "Year Built",
+      "1984"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "bd76f7f40f789244ad15ce918803327edd47d170",
+   "local_edits": false,
+   "fingerprint": "734bf056dae5"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "gemini-neon",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 860,
+   "covered": 1.0,
+   "median_ft": 0.07,
+   "bias_ft": 0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 860,
+   "covered": 1.0,
+   "median_ft": 0.29,
+   "bias_ft": -0.29,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 705,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 5,
+   "photo": 50,
+   "guess": 21
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1396055701715704,
+    -1.0195422976462525,
+    1.1989731128106975,
+    -60.045917743031595,
+    -3.44482323458527,
+    5.637807751358748,
+    2063.415056337602
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.4162671814812127,
+   "renamed": {},
+   "eye_ft": 6.2,
+   "align": {
+    "refined": false,
+    "reason": "no_strict_improvement",
+    "outline_before": 0.765,
+    "outline_after": 0.765,
+    "wire_before": 0.688,
+    "wire_after": 0.688
+   }
+  }
+ },
+ "spec": {
+  "title": "6 James Way",
+  "notes": [
+   "Photo-0 shows 6 James Way (house number 6 beside the recessed front door), capture date unknown (server date 2019-05-25).",
+   "Photo-1 (dated 2018-10-22) confirms the same building, the narrow upper sliver of the left party-wall step-out above the shrubs (blank), the brick rear chimney with light gray concrete cap and round metal flue, the front-left gutter downspout, and the right wrought-iron stoop handrail.",
+   "Photo-2 (PID 2364) shows neighboring end unit 8 James Way and was not used.",
+   "Minor roof vent pipes, a small wooden plank on the front roof slope, the wall lantern beside the door, and the wall-mounted satellite dish on the upper right front wall are omitted."
+  ],
+  "unresolved": [
+   "The back wall is unseen in the photos; all six rear windows (three per floor) are guessed.",
+   "No rear exit or steps appear in the City map or photos, so any way out to the backyard is unknown.",
+   "Both side walls are attached townhouse party walls (except short step-outs at front-left and rear-right; the upper portion of the front-left step-out is seen blank above the shrubs in photo-1, while its lower portion and the rear-right step-out are unseen) and have no windows.",
+   "The left flank and left portion of the front face of the first-floor cantilevered bay window are obscured by shrubs in photo-0 and photo-1; the bay window is modeled symmetrically around the left front bay using the visible right flank, partial front face, and 2021 lidar points.",
+   "The lower portion of the front steps and lower-right wall base are obscured by a parked car and recycling bin; the lower step tread count and wrought-iron step railing down to walkway elevation are estimated from the visible upper step and lidar ground heights."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.0,
+    11.3,
+    18.7
+   ],
+   "A.fr": [
+    -16.0,
+    -11.7,
+    18.7
+   ],
+   "A.bl": [
+    16.0,
+    11.3,
+    18.9
+   ],
+   "A.br": [
+    16.0,
+    -11.7,
+    18.9
+   ],
+   "A.r0": [
+    0.0,
+    -11.7,
+    27.9
+   ],
+   "A.r1": [
+    0.0,
+    11.3,
+    27.9
+   ],
+   "c1.fl": [
+    2.2,
+    10.8,
+    29.8
+   ],
+   "c1.fr": [
+    2.2,
+    9.0,
+    29.8
+   ],
+   "c1.bl": [
+    3.8,
+    10.8,
+    29.8
+   ],
+   "c1.br": [
+    3.8,
+    9.0,
+    29.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1285,
+      170,
+      0.2,
+      -11.55,
+      28.04
+     ],
+     [
+      1391,
+      314,
+      -16.1,
+      -11.55,
+      18.65
+     ],
+     [
+      351,
+      338,
+      -16.3,
+      11.5,
+      18.64
+     ],
+     [
+      917,
+      1116,
+      -12.0,
+      -1.05,
+      1.35
+     ],
+     [
+      911,
+      1137,
+      -15.5,
+      -1.05,
+      1.3
+     ]
+    ],
+    "edges": [
+     [
+      1390,
+      369,
+      1401,
+      695,
+      -15.2,
+      -11.55
+     ],
+     [
+      359,
+      357,
+      352,
+      591,
+      -15.2,
+      11.5
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -15.2,
+     15.4,
+     -11.55,
+     11.5
+    ],
+    "top": {
+     "planes": [
+      [
+       0.577,
+       0.0,
+       27.94
+      ],
+      [
+       -0.577,
+       0.0,
+       28.15
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.1,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "note": "gable roof, mean miss 0.15 ft",
+    "from": "laser",
+    "base": 10.45
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     2.2,
+     3.8,
+     9.0,
+     10.8
+    ],
+    "z": [
+     23.2,
+     29.8
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12,
+     "material": "concrete"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "first floor",
+    "area": [
+     -12.0,
+     15.4,
+     -11.55,
+     11.5
+    ],
+    "top": 10.48,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "front left 1F",
+    "area": [
+     -15.2,
+     -11.5,
+     0.72,
+     11.5
+    ],
+    "top": 10.48,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess fascia",
+    "area": [
+     -15.28,
+     -15.15,
+     -11.55,
+     1.0
+    ],
+    "z": [
+     10.12,
+     10.48
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess left trim",
+    "area": [
+     -15.28,
+     -15.15,
+     0.68,
+     1.0
+    ],
+    "z": [
+     "ground",
+     10.48
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "recess soffit",
+    "area": [
+     -15.2,
+     -11.95,
+     -11.55,
+     0.74
+    ],
+    "z": [
+     10.12,
+     10.46
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front gutter",
+    "area": [
+     -16.4,
+     -16.18,
+     -11.55,
+     11.5
+    ],
+    "z": [
+     18.3,
+     18.62
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "front left downspout elbow",
+    "area": [
+     -16.36,
+     -15.2,
+     11.2,
+     11.46
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.55,
+       0.0,
+       9.39
+      ]
+     ]
+    },
+    "thick": 0.26,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front left downspout",
+    "area": [
+     -15.42,
+     -15.18,
+     11.2,
+     11.46
+    ],
+    "z": [
+     "ground",
+     17.76
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "chimney 1 flue",
+    "at": [
+     [
+      3.0,
+      9.9
+     ]
+    ],
+    "d": 0.78,
+    "z": [
+     29.6,
+     30.4
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "mass",
+    "name": "street bay",
+    "area": [
+     [
+      -15.1,
+      2.35
+     ],
+     [
+      -15.2,
+      2.35
+     ],
+     [
+      -16.7,
+      4.15
+     ],
+     [
+      -16.7,
+      7.75
+     ],
+     [
+      -15.2,
+      9.55
+     ],
+     [
+      -15.1,
+      9.55
+     ]
+    ],
+    "base": 3.55,
+    "top": 8.78,
+    "material": "wood",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street bay fascia",
+    "area": [
+     [
+      -15.15,
+      2.2
+     ],
+     [
+      -16.82,
+      4.1
+     ],
+     [
+      -16.82,
+      7.8
+     ],
+     [
+      -15.15,
+      9.7
+     ]
+    ],
+    "z": [
+     8.48,
+     8.78
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street bay apron",
+    "area": [
+     [
+      -15.15,
+      2.3
+     ],
+     [
+      -16.75,
+      4.13
+     ],
+     [
+      -16.75,
+      7.77
+     ],
+     [
+      -15.15,
+      9.6
+     ]
+    ],
+    "z": [
+     3.48,
+     3.65
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "street bay roof",
+    "area": [
+     [
+      -15.15,
+      2.05
+     ],
+     [
+      -16.95,
+      4.05
+     ],
+     [
+      -16.95,
+      7.85
+     ],
+     [
+      -15.15,
+      9.85
+     ]
+    ],
+    "z": [
+     8.7,
+     9.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0.3486,
+       0.0,
+       14.6483
+      ],
+      [
+       0.2591,
+       0.2332,
+       12.1872
+      ],
+      [
+       0.2591,
+       -0.2332,
+       14.9621
+      ]
+     ]
+    },
+    "material": "roof",
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay right window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -0.8,
+     1.1,
+     3.9,
+     8.46
+    ],
+    "turn": [
+     -15.95,
+     3.25,
+     39.81
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay front window",
+    "wall": "front",
+    "at": -16.7,
+    "box": [
+     4.45,
+     7.45,
+     3.9,
+     8.46
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "street bay left window",
+    "wall": "front",
+    "at": 0,
+    "box": [
+     -1.1,
+     0.8,
+     3.9,
+     8.46
+    ],
+    "turn": [
+     -15.95,
+     8.65,
+     -39.81
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "door",
+    "name": "front first floor door 1",
+    "wall": "front",
+    "at": -12.0,
+    "px": [
+     "photo-0",
+     859,
+     779,
+     990,
+     1097
+    ],
+    "glass": true,
+    "glass_from": 0.27,
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front door threshold",
+    "area": [
+     -12.06,
+     -11.98,
+     -2.95,
+     0.72
+    ],
+    "z": [
+     1.28,
+     1.85
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front stoop landing",
+    "area": [
+     -15.6,
+     -11.95,
+     -2.98,
+     0.8
+    ],
+    "z": [
+     "ground",
+     1.28
+    ],
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front stoop steps",
+    "wall": "front",
+    "at": -15.6,
+    "z": 1.28,
+    "to": 0.15,
+    "span": [
+     -2.98,
+     0.8
+    ],
+    "count": 2,
+    "run": 1.0,
+    "material": "concrete",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "stoop rail posts",
+    "at": [
+     [
+      -12.1,
+      -2.9
+     ],
+     [
+      -15.5,
+      -2.9
+     ],
+     [
+      -12.1,
+      0.72
+     ],
+     [
+      -15.5,
+      0.72
+     ]
+    ],
+    "d": 0.1,
+    "z": [
+     1.24,
+     4.02
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "step rail posts",
+    "at": [
+     [
+      -16.5,
+      -2.9
+     ],
+     [
+      -16.5,
+      0.72
+     ]
+    ],
+    "d": 0.1,
+    "z": [
+     0.1,
+     3.45
+    ],
+    "square": true,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail right",
+    "line": [
+     [
+      -12.1,
+      -2.9,
+      1.28
+     ],
+     [
+      -15.5,
+      -2.9,
+      1.28
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail right",
+    "line": [
+     [
+      -15.5,
+      -2.9,
+      1.28
+     ],
+     [
+      -16.5,
+      -2.9,
+      0.72
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "stoop rail left",
+    "line": [
+     [
+      -12.1,
+      0.72,
+      1.28
+     ],
+     [
+      -15.5,
+      0.72,
+      1.28
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail left",
+    "line": [
+     [
+      -15.5,
+      0.72,
+      1.28
+     ],
+     [
+      -16.5,
+      0.72,
+      0.72
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 1",
+    "wall": "back",
+    "at": 15.4,
+    "centers": [
+     -6.5,
+     0.0,
+     6.5
+    ],
+    "width": 3.5,
+    "z": [
+     5.0,
+     9.5
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 2",
+    "wall": "back",
+    "at": 15.4,
+    "centers": [
+     -6.5,
+     0.0,
+     6.5
+    ],
+    "width": 3.5,
+    "z": [
+     13.0,
+     18.3
+    ],
+    "grid": [
+     0,
+     0
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#e6d9bc",
+   "trim": "#e8eaec",
+   "frame": "#eceeef",
+   "door": "#e4e6e6",
+   "roof": "#a38e81",
+   "brick": "#9c564f",
+   "concrete": "#b5b0a6",
+   "metal": "#232528",
+   "metal on front left downspout*": "#ddd3bc",
+   "concrete on chimney 1 cap": "#d2d4d6",
+   "metal on chimney 1 flue*": "#8d969e"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "snap": false,
+    "px": [
+     [
+      432,
+      370,
+      583,
+      591
+     ],
+     [
+      644,
+      366,
+      801,
+      590
+     ],
+     [
+      874,
+      359,
+      1035,
+      590
+     ],
+     [
+      1106,
+      354,
+      1268,
+      586
+     ]
+    ],
+    "door": []
+   },
+   {
+    "on": "front first floor",
+    "snap": false,
+    "px": [
+     [
+      1105,
+      779,
+      1269,
+      954
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "blank": [
+   "left A",
+   "right A",
+   "left first floor",
+   "right first floor",
+   "left front left 1F",
+   "right front left 1F",
+   "front front left 1F",
+   "back first floor",
+   "left street bay",
+   "right street bay",
+   "front street bay"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "front first floor door 1": [
+    -2.7,
+    0.28,
+    1.81,
+    9.0
+   ],
+   "front A window 1": [
+    6.23,
+    9.86,
+    13.0,
+    18.18
+   ],
+   "front A window 2": [
+    1.32,
+    4.93,
+    12.96,
+    18.16
+   ],
+   "front A window 3": [
+    -3.83,
+    -0.31,
+    12.9,
+    18.19
+   ],
+   "front A window 4": [
+    -8.84,
+    -5.46,
+    12.92,
+    18.18
+   ],
+   "front first floor window 1": [
+    -8.99,
+    -5.4,
+    5.04,
+    8.99
+   ]
+  },
+  "footprint": [
+   [
+    [
+     13.4,
+     -11.7
+    ],
+    [
+     -16.1,
+     -11.6
+    ],
+    [
+     -16.2,
+     -2.9
+    ],
+    [
+     -16.3,
+     -0.0
+    ],
+    [
+     -16.5,
+     11.7
+    ],
+    [
+     -12.4,
+     11.7
+    ],
+    [
+     16.1,
+     11.5
+    ],
+    [
+     16.2,
+     7.7
+    ],
+    [
+     16.3,
+     -0.4
+    ],
+    [
+     16.4,
+     -3.6
+    ],
+    [
+     16.5,
+     -11.6
+    ],
+    [
+     13.4,
+     -11.7
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     35.3,
+     -14.6
+    ],
+    [
+     29.6,
+     -14.7
+    ],
+    [
+     29.5,
+     -7.5
+    ],
+    [
+     35.2,
+     -7.4
+    ],
+    [
+     35.3,
+     -14.6
+    ]
+   ],
+   [
+    [
+     37.5,
+     31.4
+    ],
+    [
+     31.9,
+     31.6
+    ],
+    [
+     32.2,
+     39.0
+    ],
+    [
+     37.9,
+     38.8
+    ],
+    [
+     37.5,
+     31.4
+    ]
+   ],
+   [
+    [
+     65.6,
+     -2.1
+    ],
+    [
+     58.6,
+     -2.3
+    ],
+    [
+     58.3,
+     9.8
+    ],
+    [
+     65.3,
+     10.0
+    ],
+    [
+     65.6,
+     -2.1
+    ]
+   ],
+   [
+    [
+     17.8,
+     35.7
+    ],
+    [
+     -12.8,
+     35.3
+    ],
+    [
+     -12.9,
+     43.2
+    ],
+    [
+     -13.0,
+     46.7
+    ],
+    [
+     -13.2,
+     58.7
+    ],
+    [
+     17.4,
+     58.9
+    ],
+    [
+     17.8,
+     36.2
+    ],
+    [
+     17.8,
+     35.7
+    ]
+   ],
+   [
+    [
+     16.1,
+     11.5
+    ],
+    [
+     -12.4,
+     11.7
+    ],
+    [
+     -12.5,
+     22.3
+    ],
+    [
+     -12.6,
+     25.8
+    ],
+    [
+     -12.8,
+     35.3
+    ],
+    [
+     17.8,
+     35.7
+    ],
+    [
+     17.9,
+     33.5
+    ],
+    [
+     18.2,
+     14.8
+    ],
+    [
+     18.2,
+     11.7
+    ],
+    [
+     16.1,
+     11.5
+    ]
+   ],
+   [
+    [
+     -16.1,
+     -11.6
+    ],
+    [
+     13.4,
+     -11.7
+    ],
+    [
+     13.8,
+     -35.4
+    ],
+    [
+     -17.0,
+     -35.9
+    ],
+    [
+     -17.1,
+     -26.8
+    ],
+    [
+     -17.2,
+     -20.5
+    ],
+    [
+     -17.4,
+     -11.7
+    ],
+    [
+     -16.1,
+     -11.6
+    ]
+   ],
+   [
+    [
+     9.9,
+     -73.2
+    ],
+    [
+     5.5,
+     -75.3
+    ],
+    [
+     1.8,
+     -67.4
+    ],
+    [
+     0.2,
+     -63.8
+    ],
+    [
+     -4.6,
+     -53.3
+    ],
+    [
+     23.6,
+     -40.4
+    ],
+    [
+     33.6,
+     -62.4
+    ],
+    [
+     9.9,
+     -73.2
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -23.95,
+    23.5,
+    32
+   ],
+   "y": [
+    -18.7,
+    18.7,
+    25
+   ],
+   "hundredths": [
+    "43 44 44 46 46 43 38 34 33 32 28 23 20 19 17 16 16 16 18 23 26 28 30 36 44",
+    "45 46 48 48 47 43 38 34 33 32 29 25 23 23 21 20 18 18 19 23 26 27 30 37 44",
+    "46 48 50 50 47 41 36 32 30 30 30 27 26 25 24 23 20 19 20 22 24 27 31 38 46",
+    "47 48 49 49 46 41 36 32 29 29 30 30 27 26 24 23 21 19 19 20 23 27 31 38 44",
+    "48 47 47 47 45 41 37 34 32 31 33 32 29 26 24 23 22 19 17 18 23 28 32 37 42",
+    "47 46 46 45 45 42 40 38 36 36 36 35 31 29 27 25 23 19 16 18 23 29 35 38 41",
+    "45 45 45 45 45 44 43 41 40 40 40 38 35 32 30 28 25 20 17 19 25 31 37 41 42",
+    "44 44 44 45 46 47 47 44 42 42 42 41 38 35 32 30 26 22 19 21 27 34 39 42 43",
+    "43 43 44 45 47 49 49 46 43 43 43 42 40 37 34 31 28 24 21 24 30 37 41 43 43",
+    "42 43 44 46 48 49 49 46 43 43 44 44 41 39 36 33 29 25 24 27 34 39 43 44 43",
+    "42 43 45 47 49 50 49 45 42 43 44 45 43 40 37 34 30 27 26 30 37 42 44 44 44",
+    "42 43 45 47 49 50 48 44 42 43 44 45 44 42 39 36 32 29 29 33 39 44 45 45 44",
+    "43 44 46 48 50 50 47 43 42 43 44 46 45 43 40 37 33 30 31 36 42 45 46 45 44",
+    "44 45 47 49 50 50 46 43 42 43 44 46 46 45 42 39 35 32 34 39 44 46 46 45 44",
+    "45 46 48 50 51 50 46 43 42 43 45 46 47 46 43 40 37 35 37 42 46 47 46 45 45",
+    "45 47 48 50 51 49 45 42 42 43 45 47 48 47 45 42 39 37 40 44 47 48 47 46 45",
+    "46 47 49 51 51 48 44 42 42 43 45 47 48 48 46 44 41 39 42 46 48 48 47 46 45",
+    "47 48 50 51 51 48 44 42 42 44 45 47 48 49 48 45 42 42 45 48 49 48 47 46 45",
+    "48 49 51 52 51 47 43 42 43 44 46 47 49 50 49 46 44 44 47 49 49 49 47 46 46",
+    "48 50 51 52 50 46 43 42 43 44 46 47 49 50 50 48 46 46 49 50 50 49 48 46 46",
+    "49 51 52 52 50 45 42 42 43 45 46 48 49 51 51 49 48 49 50 51 50 49 48 47 46",
+    "50 51 53 53 49 44 42 42 44 45 47 48 49 51 52 51 50 51 52 51 50 49 48 47 46",
+    "49 51 52 52 49 44 42 43 44 45 47 48 50 51 52 52 52 52 52 52 51 49 48 47 46",
+    "44 47 50 50 47 44 43 43 45 46 48 49 50 52 53 53 53 54 53 52 51 49 48 47 46",
+    "35 39 43 45 45 45 45 46 47 49 50 51 52 52 53 54 54 55 55 54 52 50 49 48 47",
+    "27 29 32 37 42 47 50 52 53 54 55 56 55 54 53 53 55 58 60 59 57 54 52 51 49",
+    "22 22 24 30 38 47 54 58 60 62 63 62 60 56 53 53 55 61 66 68 67 64 61 58 57",
+    "21 21 23 27 35 45 54 61 64 66 66 64 60 56 54 53 55 61 70 77 79 77 74 70 68",
+    "22 22 24 27 33 42 52 59 64 64 62 58 56 53 53 53 54 59 68 78 86 87 85 82 79",
+    "22 23 24 27 33 41 50 56 60 59 55 53 52 52 52 53 54 56 61 73 86 92 91 89 87",
+    "23 23 25 27 33 41 49 54 56 54 51 50 51 52 52 53 53 54 57 67 82 91 93 93 92",
+    "23 24 25 28 34 42 48 52 53 52 49 49 51 52 53 53 53 53 55 64 79 88 93 95 95"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -16.96,
+   -11.55,
+   -1.34,
+   16.4,
+   11.5,
+   30.4
+  ],
+  "sqft": {
+   "brick": 47.9,
+   "concrete": 96.2,
+   "concrete on chimney 1 cap": 10.6,
+   "door": 48.7,
+   "frame": 163.0,
+   "glass": 354.4,
+   "metal": 35.2,
+   "metal on chimney 1 flue*": 2.6,
+   "metal on front left downspout*": 20.7,
+   "roof": 1821.5,
+   "trim": 432.4,
+   "wood": 5731.1
+  }
+ }
+}

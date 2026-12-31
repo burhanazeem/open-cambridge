@@ -1,0 +1,1035 @@
+{
+ "address": "179 Sherman St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17504,
+ "lot": "194-85",
+ "building_id": "64-11",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   755279.442172105,
+   2968175.791591085
+  ],
+  "x_axis_deg": -177.14031615963574,
+  "z0_navd88_ft": 19.881849999999822
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/16281.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:31:25 GMT",
+    "sha256": "9e1a27ba1e7757ba2ed70668052e77c14cbfadb72962a85a43682bc63379a719"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/16281.jpg",
+    "taken": "2016-08-30",
+    "server_date": "Wed, 24 Feb 2021 18:36:09 GMT",
+    "sha256": "a1b6bcfe43ba7dbc917f0ac1e716bd90bde34cf763a7249ca7b9ffe2ccb4b7db"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/16281",
+    "exterior": [
+     [
+      "Style",
+      "TOWNHSE-END"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "936"
+     ],
+     [
+      "Year Built",
+      "1984"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "bd76f7f40f789244ad15ce918803327edd47d170",
+   "local_edits": false,
+   "fingerprint": "734bf056dae5"
+  },
+  "built": "2026-12-30",
+  "reading": {
+   "by": "model",
+   "model": "gemini-neon",
+   "thinking": "unknown",
+   "date": "2026-12-30"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 563,
+   "covered": 1.0,
+   "median_ft": 0.04,
+   "bias_ft": 0.02,
+   "within_1ft": 0.996,
+   "over_3ft": 0.004,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 563,
+   "covered": 1.0,
+   "median_ft": 0.2,
+   "bias_ft": -0.11,
+   "within_1ft": 0.996,
+   "over_3ft": 0.004
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 487,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 6,
+   "photo": 21,
+   "guess": 24
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.0118413550130512,
+    -1.4199169235672067,
+    1.4882045614636707,
+    -91.6622099579484,
+    24.826894554916063,
+    5.101209413252412,
+    2643.131089778408
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 5.809935466881577,
+   "renamed": {},
+   "eye_ft": 5.3
+  },
+  "photo-1": {
+   "cam": [
+    1.2256504968867374,
+    -1.2247442892465719,
+    1.1708479881511773,
+    -93.23580871592485,
+    2.1554259415817523,
+    4.749082487717965,
+    1211.10110795463,
+    0.02
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 3.416080830292741,
+   "renamed": {},
+   "eye_ft": 4.9,
+   "align": {
+    "refined": true,
+    "outline_before": 0.679,
+    "outline_after": 0.701,
+    "wire_before": 0.786,
+    "wire_after": 0.799,
+    "matched_edges": 78,
+    "edge_median_px": 1.86,
+    "mark_median_before": 2.84,
+    "mark_median_after": 3.42
+   }
+  }
+ },
+ "spec": {
+  "title": "179 Sherman St",
+  "notes": [
+   "Primary photo-0 capture date is unknown (server_date 2019-05-25); shows east front facade leaf-off behind detached gabled carport (row 2781).",
+   "Secondary photo-1 was taken 2016-08-30; shows the same east front facade straight-on through the carport opening, revealing the front door sill, wooden front steps, and small first-floor right window.",
+   "House number 179 is visible beside the white front door, confirming the match to row 17504 (179 Sherman St); adjacent unit 177 (row 17506) sits attached to the left (south) along the flush party wall.",
+   "Lidar wall hits confirm front (~1.4 ft) and back (~1.2 ft) second-floor Garrison overhangs above the recessed first floor."
+  ],
+  "unresolved": [
+   "The tops of the first-floor front door and small right window are hidden behind the detached foreground carport roof beam in photo-1, while the door bottom is hidden in photo-0; the door head was aligned with photo-0 and the small right window head was inferred to match the door head.",
+   "For the small first-floor right window (front ground window 1), the vertical muntin count (grid [3, 3], three panes high) is inferred across the hidden upper portion behind the carport beam; photo-1 shows three panes across and one horizontal muntin in the bottom third.",
+   "The back (west) and right (north) walls are not visible in either photo; their windows and the rear entry door are guesses (the back deck footprint/height and the adjacent z = 1.37 ft rear stair landing follow the City map and lidar, while exact unseen stair treads and deck railings are omitted)."
+  ],
+  "corners": {
+   "A.fl": [
+    -14.2,
+    9.3,
+    18.7
+   ],
+   "A.fr": [
+    -14.2,
+    -9.2,
+    18.7
+   ],
+   "A.bl": [
+    14.3,
+    9.3,
+    18.6
+   ],
+   "A.br": [
+    14.3,
+    -9.2,
+    18.6
+   ],
+   "A.r0": [
+    0.1,
+    -9.2,
+    24.8
+   ],
+   "A.r1": [
+    0.1,
+    9.3,
+    24.8
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      431,
+      246,
+      -14.5,
+      9.2,
+      18.6
+     ],
+     [
+      991,
+      276,
+      -14.5,
+      -9.2,
+      18.7
+     ],
+     [
+      837,
+      175,
+      0.1,
+      -9.2,
+      24.8
+     ],
+     [
+      976,
+      295,
+      -13.5,
+      -9.1,
+      18.5
+     ],
+     [
+      399,
+      855,
+      -12.1,
+      9.2,
+      0.6
+     ],
+     [
+      409,
+      529,
+      -13.5,
+      9.2,
+      10.0
+     ]
+    ],
+    "edges": [],
+    "align": false
+   },
+   "photo-1": {
+    "marks": [
+     [
+      432,
+      85,
+      0.1,
+      9.2,
+      24.8
+     ],
+     [
+      676,
+      82,
+      0.1,
+      -9.2,
+      24.8
+     ],
+     [
+      424,
+      131,
+      -14.5,
+      9.2,
+      18.6
+     ],
+     [
+      701,
+      128,
+      -14.5,
+      -9.2,
+      18.7
+     ],
+     [
+      587,
+      149,
+      -13.5,
+      -1.4,
+      17.9
+     ],
+     [
+      659,
+      149,
+      -13.5,
+      -6.3,
+      17.9
+     ],
+     [
+      430,
+      413,
+      -12.1,
+      9.2,
+      0.6
+     ]
+    ]
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -13.5,
+     13.1,
+     -9.1,
+     9.2
+    ],
+    "top": {
+     "planes": [
+      [
+       0.424,
+       -0.009,
+       24.785
+      ],
+      [
+       -0.413,
+       0.002,
+       24.686
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.0,
+     1.3,
+     0.0,
+     0.1
+    ],
+    "note": "gable roof, mean miss 0.28 ft",
+    "from": "laser",
+    "base": 10.0
+   },
+   {
+    "type": "mass",
+    "name": "ground",
+    "area": [
+     -12.1,
+     11.9,
+     -9.1,
+     9.2
+    ],
+    "top": 10.0,
+    "material": "wood",
+    "from": "laser",
+    "note": "Recessed first floor under front and back Garrison overhangs"
+   },
+   {
+    "type": "block",
+    "name": "front landing",
+    "area": [
+     -14.8,
+     -12.1,
+     0.85,
+     5.15
+    ],
+    "z": [
+     "ground",
+     2.05
+    ],
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -14.8,
+    "z": 2.05,
+    "to": 0.2,
+    "span": [
+     0.85,
+     5.15
+    ],
+    "count": 4,
+    "run": 1.0,
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "front rail posts",
+    "at": [
+     [
+      -12.3,
+      1.0
+     ],
+     [
+      -12.3,
+      5.0
+     ],
+     [
+      -14.8,
+      1.0
+     ],
+     [
+      -14.8,
+      5.0
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     1.85,
+     4.7
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "front step bottom posts",
+    "at": [
+     [
+      -17.8,
+      1.0
+     ],
+     [
+      -17.8,
+      5.0
+     ]
+    ],
+    "d": 0.3,
+    "z": [
+     0.0,
+     2.85
+    ],
+    "square": true,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front landing rail right",
+    "line": [
+     [
+      -12.3,
+      1.0,
+      2.05
+     ],
+     [
+      -14.8,
+      1.0,
+      2.05
+     ]
+    ],
+    "h": 2.6,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front landing rail left",
+    "line": [
+     [
+      -12.3,
+      5.0,
+      2.05
+     ],
+     [
+      -14.8,
+      5.0,
+      2.05
+     ]
+    ],
+    "h": 2.6,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front step rail right",
+    "line": [
+     [
+      -14.8,
+      1.0,
+      2.05
+     ],
+     [
+      -17.8,
+      1.0,
+      0.2
+     ]
+    ],
+    "h": 2.6,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "front step rail left",
+    "line": [
+     [
+      -14.8,
+      5.0,
+      2.05
+     ],
+     [
+      -17.8,
+      5.0,
+      0.2
+     ]
+    ],
+    "h": 2.6,
+    "material": "deck",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "back deck",
+    "area": [
+     11.9,
+     22.4,
+     -1.6,
+     7.4
+    ],
+    "z": [
+     "ground",
+     2.1
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "back stair landing",
+    "area": [
+     14.4,
+     22.4,
+     -5.0,
+     -1.6
+    ],
+    "z": [
+     "ground",
+     1.37
+    ],
+    "material": "deck",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "back door",
+    "wall": "back",
+    "at": 11.9,
+    "box": [
+     1.0,
+     4.0,
+     2.1,
+     8.8
+    ],
+    "glass": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 1",
+    "wall": "back",
+    "at": 11.9,
+    "centers": [
+     -5.0
+    ],
+    "width": 3.0,
+    "z": [
+     5.5,
+     8.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 2",
+    "wall": "back",
+    "at": 13.1,
+    "centers": [
+     -4.0,
+     4.0
+    ],
+    "width": 3.0,
+    "z": [
+     13.5,
+     17.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows floor 1",
+    "wall": "right",
+    "at": -9.1,
+    "centers": [
+     -4.0,
+     4.0
+    ],
+    "width": 3.0,
+    "z": [
+     4.5,
+     8.8
+    ],
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "right windows floor 2",
+    "wall": "right",
+    "at": -9.1,
+    "centers": [
+     -4.0,
+     4.0
+    ],
+    "width": 3.0,
+    "z": [
+     13.5,
+     17.8
+    ],
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "wood": "#72808c",
+   "trim": "#e6e8ea",
+   "frame": "#e6e8ea",
+   "door": "#e8eaec",
+   "roof": "#b5b7b9",
+   "deck": "#8c867b"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "px": [
+     [
+      753,
+      294,
+      894,
+      434
+     ]
+    ],
+    "panes": 2,
+    "post": 0.1,
+    "style": "casement",
+    "grid": [
+     3,
+     4
+    ],
+    "both": true,
+    "door": []
+   },
+   {
+    "on": "front ground",
+    "door": [
+     [
+      498,
+      291,
+      540,
+      390
+     ]
+    ],
+    "glass": false,
+    "snap": false,
+    "px": [],
+    "photo": "photo-1"
+   },
+   {
+    "on": "front ground",
+    "px": [
+     [
+      603,
+      290,
+      650,
+      335
+     ]
+    ],
+    "style": "casement",
+    "grid": [
+     3,
+     3
+    ],
+    "both": true,
+    "snap": false,
+    "door": [],
+    "photo": "photo-1"
+   }
+  ],
+  "blank": [
+   "left A",
+   "left ground",
+   "back A",
+   "back ground",
+   "right A",
+   "right ground"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "front A window 1": [
+    -6.24,
+    -1.44,
+    13.6,
+    17.93
+   ],
+   "front ground door 1": [
+    1.71,
+    4.41,
+    2.05,
+    8.72
+   ],
+   "front ground window 1": [
+    -5.69,
+    -2.6,
+    5.61,
+    8.67
+   ]
+  },
+  "footprint": [
+   [
+    [
+     -11.1,
+     9.1
+    ],
+    [
+     14.4,
+     9.3
+    ],
+    [
+     14.4,
+     7.4
+    ],
+    [
+     14.4,
+     -1.6
+    ],
+    [
+     14.4,
+     -5.0
+    ],
+    [
+     14.4,
+     -9.2
+    ],
+    [
+     -14.7,
+     -9.1
+    ],
+    [
+     -14.5,
+     2.2
+    ],
+    [
+     -14.4,
+     5.5
+    ],
+    [
+     -14.3,
+     9.1
+    ],
+    [
+     -11.1,
+     9.1
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -52.4,
+     70.9
+    ],
+    [
+     -30.4,
+     70.7
+    ],
+    [
+     -30.7,
+     49.7
+    ],
+    [
+     -30.7,
+     48.6
+    ],
+    [
+     -52.6,
+     49.3
+    ],
+    [
+     -52.4,
+     70.9
+    ]
+   ],
+   [
+    [
+     -53.2,
+     14.0
+    ],
+    [
+     -30.6,
+     14.3
+    ],
+    [
+     -30.2,
+     -10.2
+    ],
+    [
+     -52.8,
+     -10.6
+    ],
+    [
+     -52.8,
+     -9.4
+    ],
+    [
+     -53.2,
+     13.2
+    ],
+    [
+     -53.2,
+     14.0
+    ]
+   ],
+   [
+    [
+     -35.2,
+     -20.3
+    ],
+    [
+     -25.1,
+     -19.9
+    ],
+    [
+     -24.9,
+     -28.2
+    ],
+    [
+     -35.1,
+     -28.5
+    ],
+    [
+     -35.2,
+     -20.3
+    ]
+   ],
+   [
+    [
+     -11.4,
+     33.8
+    ],
+    [
+     16.9,
+     33.7
+    ],
+    [
+     17.9,
+     33.7
+    ],
+    [
+     17.9,
+     32.1
+    ],
+    [
+     28.7,
+     32.1
+    ],
+    [
+     28.7,
+     28.3
+    ],
+    [
+     28.7,
+     27.3
+    ],
+    [
+     17.8,
+     27.3
+    ],
+    [
+     17.7,
+     9.3
+    ],
+    [
+     14.4,
+     9.3
+    ],
+    [
+     -11.1,
+     9.1
+    ],
+    [
+     -11.4,
+     33.8
+    ]
+   ],
+   [
+    [
+     16.9,
+     33.7
+    ],
+    [
+     -11.4,
+     33.8
+    ],
+    [
+     -11.4,
+     34.3
+    ],
+    [
+     -11.7,
+     50.6
+    ],
+    [
+     -11.7,
+     54.2
+    ],
+    [
+     -11.6,
+     58.9
+    ],
+    [
+     -8.1,
+     58.9
+    ],
+    [
+     17.0,
+     58.6
+    ],
+    [
+     17.0,
+     46.6
+    ],
+    [
+     17.0,
+     37.7
+    ],
+    [
+     16.9,
+     33.7
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -24.8,
+    29.4,
+    37
+   ],
+   "y": [
+    -16.2,
+    16.3,
+    22
+   ],
+   "hundredths": [
+    "77 69 58 47 41 37 32 27 20 14 11 10 10 11 9 6 3 5 10 18 23 24",
+    "76 70 59 50 44 39 34 29 23 18 14 12 11 13 12 8 6 7 12 18 21 22",
+    "74 69 60 52 47 42 37 32 27 22 18 15 13 14 15 12 9 11 15 18 20 22",
+    "74 69 61 54 50 46 40 35 30 25 22 18 16 16 16 14 14 16 19 22 23 24",
+    "75 70 62 56 53 49 43 36 32 28 25 23 21 20 19 19 19 22 26 29 30 30",
+    "77 72 64 59 56 52 46 39 35 33 31 31 30 27 26 26 27 30 35 38 39 39",
+    "81 76 67 62 60 57 51 46 42 41 42 44 42 39 36 35 36 39 44 47 49 49",
+    "86 78 68 63 62 60 57 54 53 54 56 58 56 53 50 49 48 49 52 56 58 58",
+    "86 78 67 62 63 64 63 62 63 65 67 68 67 66 63 59 56 54 56 59 62 61",
+    "82 75 65 62 65 68 69 69 70 72 72 73 73 71 67 61 56 52 53 56 58 57",
+    "77 72 65 65 70 73 74 75 75 76 76 76 75 72 65 58 51 47 47 50 51 50",
+    "73 70 67 69 74 77 78 78 79 79 79 78 75 69 61 52 45 41 41 43 44 42",
+    "71 70 69 72 77 81 81 82 82 81 80 78 73 65 56 47 39 34 34 36 36 33",
+    "72 73 73 76 81 84 84 84 83 82 80 76 68 59 50 41 33 28 27 29 28 25",
+    "77 77 78 80 84 86 86 85 84 82 79 72 63 54 45 35 27 22 20 21 21 17",
+    "82 81 80 82 86 88 87 86 84 81 76 67 58 49 39 30 21 15 13 14 13 8",
+    "84 82 80 82 86 88 88 87 84 79 71 62 53 43 34 24 15 9 6 7 5 1",
+    "83 81 79 81 85 88 89 87 83 75 66 57 47 38 28 19 10 3 0 0 -2 -5",
+    "81 81 80 81 86 89 90 86 79 70 61 51 42 32 23 13 4 -3 -7 -7 -7 -8",
+    "80 81 81 83 88 91 90 83 74 65 55 46 36 27 17 8 -2 -10 -14 -14 -12 -10",
+    "78 80 81 84 89 91 86 78 69 59 50 40 31 21 12 2 -7 -15 -20 -21 -17 -11",
+    "74 76 79 83 87 87 81 72 63 54 44 35 25 16 6 -4 -13 -21 -27 -28 -22 -11",
+    "70 73 77 82 85 84 77 68 58 48 39 29 20 10 1 -9 -18 -27 -33 -34 -26 -12",
+    "70 72 77 83 87 86 78 66 54 44 33 24 14 5 -5 -15 -24 -33 -39 -39 -28 -11",
+    "70 73 80 89 93 91 83 70 56 43 31 19 9 -1 -10 -20 -29 -38 -45 -43 -29 -9",
+    "68 74 84 95 101 99 91 78 63 47 33 19 7 -5 -15 -25 -35 -44 -50 -47 -28 -6",
+    "68 76 88 100 107 106 99 88 72 56 40 24 9 -5 -17 -29 -40 -49 -55 -50 -28 -4",
+    "68 77 91 104 113 114 107 97 82 66 50 33 17 1 -14 -28 -41 -52 -59 -52 -27 -1",
+    "67 77 91 105 115 118 114 104 92 76 60 43 27 10 -6 -22 -36 -47 -54 -48 -22 4",
+    "64 72 85 98 108 113 111 106 98 85 70 54 38 22 6 -8 -18 -23 -27 -24 -5 17",
+    "57 63 72 83 91 94 95 96 95 88 77 64 50 35 23 16 17 23 24 20 28 42",
+    "49 52 58 64 68 70 72 75 79 79 73 64 54 44 37 40 53 67 71 67 68 75",
+    "43 45 48 50 51 52 54 56 60 60 57 53 47 42 42 50 68 88 97 97 98 100",
+    "41 43 44 43 44 45 45 46 46 45 43 41 38 37 39 48 69 92 105 107 108 109",
+    "40 41 41 41 41 42 42 42 41 39 37 34 33 33 36 46 67 89 102 106 107 108",
+    "37 38 37 37 39 41 40 40 40 38 35 33 32 33 37 44 60 80 93 100 102 103",
+    "35 34 33 34 37 39 39 38 39 38 35 33 32 34 38 43 54 70 83 91 95 95"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -17.95,
+   -9.36,
+   -2.09,
+   22.4,
+   9.2,
+   24.77
+  ],
+  "sqft": {
+   "deck": 702.8,
+   "door": 85.5,
+   "frame": 105.6,
+   "glass": 195.1,
+   "roof": 1200.2,
+   "trim": 171.3,
+   "wood": 3896.1
+  }
+ }
+}
