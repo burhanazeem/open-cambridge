@@ -1,5 +1,5 @@
 {
-  "count": 298,
+  "count": 299,
   "records": [
     {
       "checked": "2026-12-29",
@@ -687,6 +687,23 @@
       "snapshot": "cambridge-2026-12-23",
       "source": "https://commons.wikimedia.org/wiki/File:Fariborz_Maseeh_Hall,_MIT,_Cambridge,_Massachusetts.jpg",
       "source_date": "2011-09-21",
+      "source_kind": "https"
+    },
+    {
+      "checked": "2026-12-31",
+      "claim": "The published design shows a six-story apartment house in an early English Tudor style, with a domed tower on each side of a recessed entrance court. The article gives a frontage of 200 feet on the esplanade and 240 feet on Massachusetts Avenue, set 20 feet back from the street line, and names H. B. Ball of Boston as architect.",
+      "credit": "The Cambridge Chronicle, Cambridge Public Library's Historic Cambridge Newspaper Collection",
+      "file": "records/avenue-305-riverbank-proposal.json",
+      "id": "avenue-305-riverbank-proposal",
+      "limits": "This is a proposal, not a view of the finished building. It does not establish that the domes were built, the final dimensions or a completion date. The article does not use the name Riverbank Court. The match to row 3741 rests on its location, the first lot on the left after crossing Harvard Bridge, at the corner of the esplanade and Massachusetts Avenue. The details were read from a PDF scan of the page. The contributor confirmed that the library link opens the same article. A dated photograph or building permit could show what was built.",
+      "locator": "Page 1, upper right, picture and three-column article headed “View of Proposed $750,000 Apartment House”",
+      "parcel": "F_766055_2955607",
+      "period": "Proposed design, January 1900, before construction",
+      "place": "Riverbank Court, now Maseeh Hall, 305 Memorial Drive at Massachusetts Avenue (cambridge-2026-12-23, row 3741, building 728-1, primary parcel F_766055_2955607)",
+      "row": 3741,
+      "snapshot": "cambridge-2026-12-23",
+      "source": "https://cambridge.dlconsulting.com/?a=d&d=Chronicle19000113-01.2.3",
+      "source_date": "1900-01-13",
       "source_kind": "https"
     },
     {
