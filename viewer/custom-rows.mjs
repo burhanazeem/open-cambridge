@@ -19,7 +19,7 @@ const { outputFiles: [{ contents }] } = await build({
       export { drawnHere } from "./harvard-square.js";
       export { landmarks } from "./campus/landmarks.mjs";
       export { foundryRow } from "./foundry.mjs";
-      export { selectPilot } from "./pilot.js";`,
+      export { photographed, selectPilot } from "./pilot.js";`,
   },
   bundle: true, platform: "node", format: "esm", write: false,
 });
@@ -49,7 +49,9 @@ export async function customRows() {
   // defaults in homes/rows.json can give way to a new building model.
   const homes = JSON.parse(readFileSync(new URL("viewer/homes/links.json", root)));
   for (const row of Object.keys(homes)) claim(row, "residential elevation");
-  const pilot = new Set(api.selectPilot(0, 0, Infinity).map((site) => site.id));
+  // The original studies are generated. One reconstructed from photographs
+  // of the building itself replaces its study. See photographed in pilot.js.
+  const pilot = new Set(api.selectPilot(0, 0, Infinity, api.photographed).map((site) => site.id));
   const landmarks = new Set(api.landmarks.map((l) => l.site.row));
   claim(api.foundryRow, "Foundry");
   for (const b of B) {
