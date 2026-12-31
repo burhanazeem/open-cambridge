@@ -1,0 +1,9685 @@
+{
+ "address": "291 Elm St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 7265,
+ "lot": "82-91",
+ "building_id": "347-23",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765509.5181596766,
+   2961328.14904306
+  ],
+  "x_axis_deg": 161.2665855080043,
+  "z0_navd88_ft": 10.662708333333333
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3862.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:27:36 GMT",
+    "sha256": "10ed3f393cf03dbd1ba3c2ede8ba23afa46cb457f84053a9c87e0e76e56085cf"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/3861.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:58:01 GMT",
+    "sha256": "d80627efa787068545a53f40ed2f371d47d615bb5b7b88fbbd66429481425786"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3862",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE TWO FAM"
+     ],
+     [
+      "Occupancy",
+      "TWO-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1350"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9dcfd6f2f83a4132e375891a8c657fb586289dc7",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6",
+   "thinking": "unknown",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 496,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.0,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 496,
+   "covered": 1.0,
+   "median_ft": 0.32,
+   "bias_ft": -0.14,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 696,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "photo": 448,
+   "guess": 46
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.035748678712975,
+    -1.0532987041736863,
+    1.278129905638754,
+    -39.82615573875891,
+    -0.2902610429012732,
+    8.082959822697166,
+    907.4050681639244
+   ],
+   "size": [
+    1600,
+    1194
+   ],
+   "median_px": 5.895946619528413,
+   "renamed": {},
+   "eye_ft": 8.3
+  }
+ },
+ "spec": {
+  "title": "291 Elm St",
+  "notes": [
+   "The white gable at 291 has a narrow red door surround, a low ribbed hood, two tall windows and a four-part slider under the attic sash. The second image centers on the yellow neighbor and includes only the left edge of the same house. Scan points locate the front hood and steps, the right-side canopy and steps by the mapped landing and a low slope behind the right rear corner.",
+   "Both photographs are undated."
+  ],
+  "unresolved": [
+   "The close frontal camera fits high. The roof peak clips the image and the hedge hides the ground, so the lowest tread, lower left sill and canopy depth are less certain. The air units, grille, panels, fittings and ironwork are approximate. A high cluster on the left slope is interpreted as a chimney. The close left side is assumed blank and the low returns in the gap could belong to the neighbor. The right and rear windows, canopy posts and side door under the awning are inferred. The low rear cover might be a shelter. A rear exit is unknown.",
+   "The setback and mesh spacing of the chain-link fence and the length of the alley return are approximate. The leading edge of the hood sits a little high against the image to keep its upper face at the scan elevation. Shrubs and wiring are omitted.",
+   "The frame uses a rectangular cut under the arched grille for the small fanlight in the otherwise solid leaf."
+  ],
+  "corners": {
+   "A.fl": [
+    -16.0,
+    11.7,
+    23.3
+   ],
+   "A.fr": [
+    -16.0,
+    -11.8,
+    23.8
+   ],
+   "A.bl": [
+    16.5,
+    11.7,
+    23.3
+   ],
+   "A.br": [
+    16.5,
+    -11.8,
+    23.8
+   ],
+   "A.r0": [
+    -16.0,
+    -0.3,
+    31.5
+   ],
+   "A.r1": [
+    16.5,
+    -0.3,
+    31.5
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      391,
+      254,
+      -16.76,
+      11.42,
+      23.48
+     ],
+     [
+      1232,
+      225,
+      -16.76,
+      -12.54,
+      23.48
+     ],
+     [
+      1003,
+      660,
+      -15.94,
+      -5.59,
+      11.8
+     ],
+     [
+      1024,
+      645,
+      -19.16,
+      -5.22,
+      11.77
+     ],
+     [
+      1252,
+      639,
+      -19.16,
+      -10.55,
+      11.79
+     ],
+     [
+      1259,
+      1029,
+      -18.22,
+      -9.86,
+      2.82
+     ],
+     [
+      1065,
+      1034,
+      -18.21,
+      -5.64,
+      2.81
+     ],
+     [
+      1072,
+      993,
+      -15.94,
+      -6.63,
+      3.17
+     ],
+     [
+      1205,
+      993,
+      -15.94,
+      -9.59,
+      3.17
+     ],
+     [
+      1113,
+      1134,
+      -19.94,
+      -5.98,
+      1.39
+     ],
+     [
+      1310,
+      1125,
+      -19.94,
+      -9.83,
+      1.37
+     ]
+    ],
+    "edges": [
+     [
+      434,
+      277,
+      374,
+      1020,
+      -15.94,
+      10.73
+     ],
+     [
+      1183,
+      254,
+      1285,
+      1001,
+      -15.94,
+      -11.86
+     ],
+     [
+      1012,
+      692,
+      1045,
+      1007,
+      -15.94,
+      -5.52
+     ],
+     [
+      1201,
+      672,
+      1234,
+      1008,
+      -15.94,
+      -10.52
+     ],
+     [
+      693,
+      391,
+      689,
+      529,
+      -15.94,
+      2.48
+     ],
+     [
+      757,
+      705,
+      754,
+      875,
+      -15.94,
+      0.98
+     ],
+     [
+      511,
+      719,
+      500,
+      880,
+      -15.94,
+      7.6
+     ],
+     [
+      921,
+      386,
+      924,
+      530,
+      -15.94,
+      -3.7
+     ],
+     [
+      1051,
+      711,
+      1073,
+      988,
+      -15.94,
+      -6.63
+     ],
+     [
+      1174,
+      708,
+      1202,
+      993,
+      -15.94,
+      -9.6
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -15.94,
+     15.36,
+     -11.69,
+     10.56
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.691,
+       31.96
+      ],
+      [
+       0.003,
+       -0.686,
+       31.357
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.84,
+     1.59,
+     0.85,
+     0.93
+    ],
+    "note": "gable roof, mean miss 0.14 ft",
+    "from": "laser",
+    "thick": 0.27
+   },
+   {
+    "type": "window",
+    "name": "attic",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.94,
+    "px": [
+     "photo-0",
+     757,
+     122,
+     860,
+     252
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "slider",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.94,
+    "px": [
+     "photo-0",
+     690,
+     389,
+     926,
+     534
+    ],
+    "snap": false,
+    "style": "casement",
+    "panes": [
+     1.58,
+     0.94,
+     1.63,
+     0.94
+    ],
+    "post": 0.049
+   },
+   {
+    "type": "window",
+    "name": "left front",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.94,
+    "px": [
+     "photo-0",
+     514,
+     714,
+     622,
+     918
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "middle front",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.94,
+    "px": [
+     "photo-0",
+     754,
+     709,
+     873,
+     912
+    ],
+    "snap": false
+   },
+   {
+    "type": "door",
+    "name": "white leaf",
+    "from": "photo",
+    "wall": "front",
+    "at": -15.94,
+    "px": [
+     "photo-0",
+     1052,
+     710,
+     1204,
+     997
+    ],
+    "glass_from": 0.799,
+    "snap": false,
+    "trim": "none"
+   },
+   {
+    "type": "coping",
+    "name": "gable boards",
+    "from": "photo",
+    "area": [
+     -16.822,
+     -16.692,
+     -12.62,
+     11.388
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.691,
+       31.96
+      ],
+      [
+       0.003,
+       -0.686,
+       31.357
+      ]
+     ]
+    },
+    "thick": 0.758,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "gable bead",
+    "from": "photo",
+    "area": [
+     -16.882,
+     -16.693,
+     -12.67,
+     11.446
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.691,
+       31.764
+      ],
+      [
+       0.003,
+       -0.686,
+       31.161
+      ]
+     ]
+    },
+    "thick": 0.119,
+    "material": "brick"
+   },
+   {
+    "type": "coping",
+    "name": "gable lining",
+    "from": "photo",
+    "area": [
+     -16.728,
+     -15.904,
+     -12.44,
+     11.272
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.691,
+       31.801
+      ],
+      [
+       0.003,
+       -0.686,
+       31.2
+      ]
+     ]
+    },
+    "thick": 0.565,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "stack",
+    "from": "laser",
+    "area": [
+     -1.308,
+     0.21,
+     3.22,
+     5.494
+    ],
+    "z": [
+     26.89,
+     33.68
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.23,
+     "out": 0.1
+    }
+   },
+   {
+    "type": "coping",
+    "name": "eave 0",
+    "from": "photo",
+    "area": [
+     -16.77,
+     16.938,
+     -12.55,
+     -11.63
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.691,
+       31.96
+      ],
+      [
+       0.003,
+       -0.686,
+       31.357
+      ]
+     ]
+    },
+    "thick": 0.79,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "gutter 0",
+    "from": "photo",
+    "area": [
+     -16.752,
+     16.917,
+     -12.724,
+     -12.389000000000001
+    ],
+    "z": [
+     23.11,
+     23.519
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "soffit 0",
+    "from": "photo",
+    "area": [
+     -16.727,
+     16.924,
+     -12.55,
+     -11.63
+    ],
+    "z": [
+     22.549,
+     22.82
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "end block 0",
+    "from": "photo",
+    "area": [
+     -16.786,
+     -15.912,
+     -12.55,
+     -11.63
+    ],
+    "z": [
+     22.55,
+     23.92
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "corner 0",
+    "from": "photo",
+    "area": [
+     -16.028,
+     -15.846,
+     -11.803,
+     -11.459000000000001
+    ],
+    "z": [
+     2.4120000000000026,
+     23.152
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "eave 1",
+    "from": "photo",
+    "area": [
+     -16.77,
+     16.938,
+     10.51,
+     11.363
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.003,
+       0.691,
+       31.96
+      ],
+      [
+       0.003,
+       -0.686,
+       31.357
+      ]
+     ]
+    },
+    "thick": 0.79,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "gutter 1",
+    "from": "photo",
+    "area": [
+     -16.752,
+     16.917,
+     11.189,
+     11.524
+    ],
+    "z": [
+     23.11,
+     23.519
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "soffit 1",
+    "from": "photo",
+    "area": [
+     -16.727,
+     16.924,
+     10.51,
+     11.363
+    ],
+    "z": [
+     22.549,
+     22.82
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "end block 1",
+    "from": "photo",
+    "area": [
+     -16.786,
+     -15.912,
+     10.51,
+     11.363
+    ],
+    "z": [
+     22.55,
+     23.92
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "corner 1",
+    "from": "photo",
+    "area": [
+     -16.028,
+     -15.846,
+     10.337,
+     10.681
+    ],
+    "z": [
+     2.4120000000000026,
+     23.152
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "air unit 0",
+    "from": "photo",
+    "area": [
+     -16.875,
+     -15.526,
+     -1.5819999999999999,
+     0.05399999999999994
+    ],
+    "z": [
+     23.855,
+     25.337
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "grille 0",
+    "from": "photo",
+    "area": [
+     -16.954,
+     -16.78,
+     -1.478932,
+     -0.04906800000000011
+    ],
+    "z": [
+     23.981,
+     25.225
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "slat 0 0",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.474024,
+     -0.053976000000000024
+    ],
+    "z": [
+     23.992,
+     24.04
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 0 1",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.474024,
+     -0.053976000000000024
+    ],
+    "z": [
+     24.2266,
+     24.2746
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 0 2",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.474024,
+     -0.053976000000000024
+    ],
+    "z": [
+     24.4612,
+     24.5092
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 0 3",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.474024,
+     -0.053976000000000024
+    ],
+    "z": [
+     24.695800000000002,
+     24.7438
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 0 4",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.474024,
+     -0.053976000000000024
+    ],
+    "z": [
+     24.930400000000002,
+     24.9784
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 0 5",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.474024,
+     -0.053976000000000024
+    ],
+    "z": [
+     25.165000000000003,
+     25.213
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "air unit 1",
+    "from": "photo",
+    "area": [
+     -16.875,
+     -15.526,
+     -1.1275,
+     0.5735
+    ],
+    "z": [
+     5.577,
+     6.916
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "grille 1",
+    "from": "photo",
+    "area": [
+     -16.954,
+     -16.78,
+     -1.020337,
+     0.466337
+    ],
+    "z": [
+     5.703,
+     6.804
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "slat 1 0",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.015234,
+     0.46123400000000003
+    ],
+    "z": [
+     5.7139999999999995,
+     5.762
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 1 1",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.015234,
+     0.46123400000000003
+    ],
+    "z": [
+     5.92,
+     5.968
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 1 2",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.015234,
+     0.46123400000000003
+    ],
+    "z": [
+     6.1259999999999994,
+     6.1739999999999995
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 1 3",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.015234,
+     0.46123400000000003
+    ],
+    "z": [
+     6.332,
+     6.38
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 1 4",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.015234,
+     0.46123400000000003
+    ],
+    "z": [
+     6.537999999999999,
+     6.585999999999999
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "slat 1 5",
+    "from": "photo",
+    "area": [
+     -16.989,
+     -16.85,
+     -1.015234,
+     0.46123400000000003
+    ],
+    "z": [
+     6.744,
+     6.792
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "door left jamb",
+    "from": "photo",
+    "area": [
+     -16.080000000000002,
+     -15.852,
+     -6.543,
+     -5.534
+    ],
+    "z": [
+     2.8200000000000003,
+     11.58
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "door right jamb",
+    "from": "photo",
+    "area": [
+     -16.080000000000002,
+     -15.852,
+     -10.473,
+     -9.809
+    ],
+    "z": [
+     2.8200000000000003,
+     11.58
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "door header",
+    "from": "photo",
+    "area": [
+     -16.08,
+     -15.85,
+     -10.473,
+     -5.534
+    ],
+    "z": [
+     10.242,
+     11.619
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "brass box",
+    "from": "photo",
+    "area": [
+     -16.314,
+     -15.885,
+     -10.393,
+     -9.784
+    ],
+    "z": [
+     7.234999999999999,
+     8.558
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "box lid",
+    "from": "photo",
+    "area": [
+     -16.450000000000003,
+     -16.110000000000003,
+     -10.428,
+     -9.733
+    ],
+    "z": [
+     8.333,
+     8.573
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "box slot",
+    "from": "photo",
+    "area": [
+     -16.362000000000002,
+     -16.127000000000002,
+     -10.36,
+     -9.82
+    ],
+    "z": [
+     8.180000000000001,
+     8.287
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "porch light",
+    "from": "photo",
+    "area": [
+     -16.344,
+     -15.88,
+     -6.381,
+     -5.892
+    ],
+    "z": [
+     7.659,
+     8.282
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "light glass",
+    "from": "photo",
+    "area": [
+     -16.383,
+     -16.079,
+     -6.292,
+     -5.981
+    ],
+    "z": [
+     7.811000000000001,
+     8.121
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "handle",
+    "from": "photo",
+    "area": [
+     -16.067,
+     -15.554,
+     -6.997,
+     -6.81
+    ],
+    "z": [
+     6.014,
+     6.224
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "deadbolt",
+    "from": "photo",
+    "area": [
+     -16.062,
+     -15.571,
+     -6.996,
+     -6.823
+    ],
+    "z": [
+     6.598,
+     6.776
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "door panel 0 0",
+    "from": "photo",
+    "area": [
+     -15.788,
+     -15.629,
+     -9.275,
+     -8.270999999999999
+    ],
+    "z": [
+     3.502,
+     5.847
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "door field 0 0",
+    "from": "photo",
+    "area": [
+     -15.833,
+     -15.642,
+     -9.202,
+     -8.344
+    ],
+    "z": [
+     3.6079999999999997,
+     5.737
+    ],
+    "material": "door"
+   },
+   {
+    "type": "block",
+    "name": "door panel 0 1",
+    "from": "photo",
+    "area": [
+     -15.788,
+     -15.629,
+     -9.275,
+     -8.270999999999999
+    ],
+    "z": [
+     6.182,
+     8.459
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "door field 0 1",
+    "from": "photo",
+    "area": [
+     -15.833,
+     -15.642,
+     -9.202,
+     -8.344
+    ],
+    "z": [
+     6.288,
+     8.349
+    ],
+    "material": "door"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 0 0",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -8.423842816666985,
+     -8.162
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.10103563768334657,
+       10.428152077629948
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 0 1",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -8.652000000000001,
+     -8.406842816666986
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.31788482693749115,
+       12.254562114629456
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 0 2",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -8.847923015002474,
+     -8.635000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.5888788512396701,
+       14.60093339606498
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 0 3",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -8.99826003198008,
+     -8.830923015002474
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.0001497047386003,
+       18.245642745187272
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 0 4",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -9.092765831669459,
+     -8.98126003198008
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1.8527685478677247,
+       25.935971131069667
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 0 5",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -9.125,
+     -9.07576583166946
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       5.829299667905347,
+       62.200687697764224
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan spoke 0",
+    "from": "photo",
+    "area": [
+     -15.804,
+     -15.624,
+     -8.845,
+     -8.151
+    ],
+    "material": "panel",
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.756,
+       2.61048
+      ]
+     ]
+    },
+    "thick": 0.037
+   },
+   {
+    "type": "block",
+    "name": "door panel 1 0",
+    "from": "photo",
+    "area": [
+     -15.788,
+     -15.629,
+     -8.069,
+     -7.065
+    ],
+    "z": [
+     3.502,
+     5.847
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "door field 1 0",
+    "from": "photo",
+    "area": [
+     -15.833,
+     -15.642,
+     -7.996,
+     -7.138
+    ],
+    "z": [
+     3.6079999999999997,
+     5.737
+    ],
+    "material": "door"
+   },
+   {
+    "type": "block",
+    "name": "door panel 1 1",
+    "from": "photo",
+    "area": [
+     -15.788,
+     -15.629,
+     -8.069,
+     -7.065
+    ],
+    "z": [
+     6.182,
+     8.459
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "door field 1 1",
+    "from": "photo",
+    "area": [
+     -15.833,
+     -15.642,
+     -7.996,
+     -7.138
+    ],
+    "z": [
+     6.288,
+     8.349
+    ],
+    "material": "door"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 1 0",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -8.179,
+     -7.917157183333015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.10103563768334657,
+       8.777229757884063
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 1 1",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -7.934157183333015,
+     -7.689
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.31788482693749237,
+       7.060324042470841
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 1 2",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -7.706,
+     -7.4930769849975265
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.5888788512396674,
+       4.978652966808791
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 1 3",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -7.510076984997527,
+     -7.342739968019921
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0001497047386003,
+       1.9031965697585416
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 1 4",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -7.359739968019921,
+     -7.248234168330542
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.8527685478677247,
+       -4.338266941088957
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan moulding 1 5",
+    "from": "photo",
+    "area": [
+     -15.85,
+     -15.646,
+     -7.265234168330542,
+     -7.216
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -5.829299667905347,
+       -33.05006887580914
+      ]
+     ]
+    },
+    "thick": 0.048,
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "fan spoke 1",
+    "from": "photo",
+    "area": [
+     -15.804,
+     -15.624,
+     -8.189,
+     -7.495
+    ],
+    "material": "panel",
+    "top": {
+     "planes": [
+      [
+       0,
+       0.756,
+       14.963519999999999
+      ]
+     ]
+    },
+    "thick": 0.037
+   },
+   {
+    "type": "block",
+    "name": "fan center",
+    "from": "photo",
+    "area": [
+     -15.803,
+     -15.623,
+     -8.184,
+     -8.156
+    ],
+    "z": [
+     8.746,
+     9.657
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "fan sill",
+    "from": "photo",
+    "area": [
+     -15.84,
+     -15.631,
+     -9.134,
+     -7.2059999999999995
+    ],
+    "z": [
+     8.611,
+     8.738
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "hood",
+    "from": "photo",
+    "area": [
+     -19.179,
+     -15.884,
+     -10.584,
+     -5.226
+    ],
+    "top": {
+     "planes": [
+      [
+       0.083,
+       0,
+       13.32
+      ]
+     ]
+    },
+    "thick": 0.173,
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "hood lip",
+    "from": "photo",
+    "area": [
+     -19.200000000000003,
+     -18.962000000000003,
+     -10.612,
+     -5.203
+    ],
+    "z": [
+     10.824,
+     11.757
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "hood seal",
+    "from": "photo",
+    "area": [
+     -16.121,
+     -15.854,
+     -10.459,
+     -5.41
+    ],
+    "z": [
+     11.833,
+     12.045
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "lip groove 0",
+    "from": "photo",
+    "area": [
+     -19.233,
+     -19.097,
+     -10.579,
+     -5.212
+    ],
+    "z": [
+     10.934000000000001,
+     10.977
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "lip groove 1",
+    "from": "photo",
+    "area": [
+     -19.233,
+     -19.097,
+     -10.579,
+     -5.212
+    ],
+    "z": [
+     11.065000000000001,
+     11.108
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "lip groove 2",
+    "from": "photo",
+    "area": [
+     -19.233,
+     -19.097,
+     -10.579,
+     -5.212
+    ],
+    "z": [
+     11.196000000000002,
+     11.239
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "hood side 0",
+    "from": "photo",
+    "area": [
+     -19.19,
+     -15.929,
+     -10.586,
+     -10.402
+    ],
+    "z": [
+     10.834,
+     11.94
+    ],
+    "material": "trim",
+    "top": {
+     "planes": [
+      [
+       0.083,
+       0,
+       13.32
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "hood side 1",
+    "from": "photo",
+    "area": [
+     -19.19,
+     -15.929,
+     -5.380999999999999,
+     -5.197
+    ],
+    "z": [
+     10.834,
+     11.94
+    ],
+    "material": "trim",
+    "top": {
+     "planes": [
+      [
+       0.083,
+       0,
+       13.32
+      ]
+     ]
+    }
+   },
+   {
+    "type": "block",
+    "name": "stoop",
+    "from": "photo",
+    "area": [
+     -18.228,
+     -15.906,
+     -10.064,
+     -5.554
+    ],
+    "z": [
+     "ground",
+     2.824
+    ],
+    "material": "stone"
+   },
+   {
+    "type": "block",
+    "name": "threshold",
+    "from": "photo",
+    "area": [
+     -16.506,
+     -15.716,
+     -9.967,
+     -6.252
+    ],
+    "z": [
+     2.79,
+     3.099
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "steps",
+    "name": "steps",
+    "from": "photo",
+    "wall": "front",
+    "at": -18.211,
+    "span": [
+     -10.063,
+     -5.555
+    ],
+    "z": 2.824,
+    "count": 4,
+    "run": 0.934,
+    "to": 0.123,
+    "material": "stone"
+   },
+   {
+    "type": "column",
+    "name": "landing post 0",
+    "from": "photo",
+    "at": [
+     [
+      -16.21,
+      -9.934
+     ],
+     [
+      -18.192,
+      -9.934
+     ]
+    ],
+    "z": [
+     2.803,
+     5.734
+    ],
+    "d": 0.111,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "step post 0",
+    "from": "photo",
+    "at": [
+     [
+      -20.99,
+      -9.934
+     ]
+    ],
+    "z": [
+     0.386,
+     3.717
+    ],
+    "d": 0.119,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "coping",
+    "name": "rail 0 0 0",
+    "from": "photo",
+    "area": [
+     -18.259,
+     -16.179,
+     -9.9885,
+     -9.879499999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       5.768999999999999
+      ]
+     ]
+    },
+    "thick": 0.109,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "rail 0 0 1",
+    "from": "photo",
+    "area": [
+     -18.259,
+     -16.179,
+     -9.975,
+     -9.892999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       3.183
+      ]
+     ]
+    },
+    "thick": 0.082,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 0 0 0",
+    "from": "photo",
+    "at": [
+     [
+      -17.715,
+      -9.934
+     ]
+    ],
+    "z": [
+     3.1069999999999998,
+     5.752999999999999
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 0 1",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.6149999999999998,
+     3.7129999999999996
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 0 2",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.132,
+     4.23
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 0 3",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.649,
+     4.747000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 0 4",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     5.1659999999999995,
+     5.264
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 0 0 1",
+    "from": "photo",
+    "at": [
+     [
+      -17.217,
+      -9.934
+     ]
+    ],
+    "z": [
+     3.1069999999999998,
+     5.752999999999999
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 1 1",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.6149999999999998,
+     3.7129999999999996
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 1 2",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.132,
+     4.23
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 1 3",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.649,
+     4.747000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 1 4",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     5.1659999999999995,
+     5.264
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 0 0 2",
+    "from": "photo",
+    "at": [
+     [
+      -16.719,
+      -9.934
+     ]
+    ],
+    "z": [
+     3.1069999999999998,
+     5.752999999999999
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 2 1",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.6149999999999998,
+     3.7129999999999996
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 2 2",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.132,
+     4.23
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 2 3",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.649,
+     4.747000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 0 2 4",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     5.1659999999999995,
+     5.264
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "rail 1 0 0",
+    "from": "photo",
+    "area": [
+     -21.06,
+     -18.136,
+     -9.9885,
+     -9.879499999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0.723,
+       0,
+       18.940122
+      ]
+     ]
+    },
+    "thick": 0.109,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "rail 1 0 1",
+    "from": "photo",
+    "area": [
+     -21.06,
+     -18.136,
+     -9.975,
+     -9.892999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0.723,
+       0,
+       16.341122
+      ]
+     ]
+    },
+    "thick": 0.082,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 0 0",
+    "from": "photo",
+    "at": [
+     [
+      -20.608857142857143,
+      -9.934
+     ]
+    ],
+    "z": [
+     1.364918285714285,
+     4.023918285714284
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 0 1",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     1.872918285714285,
+     1.9709182857142848
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 0 2",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     2.3899182857142853,
+     2.487918285714285
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 0 3",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     2.9069182857142852,
+     3.004918285714285
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 0 4",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.423918285714285,
+     3.521918285714285
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 0 1",
+    "from": "photo",
+    "at": [
+     [
+      -20.203714285714284,
+      -9.934
+     ]
+    ],
+    "z": [
+     1.657836571428572,
+     4.3168365714285715
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 1 1",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     2.165836571428572,
+     2.263836571428572
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 1 2",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     2.6828365714285725,
+     2.7808365714285723
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 1 3",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.1998365714285724,
+     3.2978365714285722
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 1 4",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.7168365714285723,
+     3.814836571428572
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 0 2",
+    "from": "photo",
+    "at": [
+     [
+      -19.798571428571428,
+      -9.934
+     ]
+    ],
+    "z": [
+     1.950754857142857,
+     4.609754857142857
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 2 1",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     2.458754857142857,
+     2.556754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 2 2",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     2.975754857142857,
+     3.073754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 2 3",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.4927548571428573,
+     3.590754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 2 4",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.009754857142856,
+     4.107754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 0 3",
+    "from": "photo",
+    "at": [
+     [
+      -19.393428571428572,
+      -9.934
+     ]
+    ],
+    "z": [
+     2.243673142857142,
+     4.902673142857141
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 3 1",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     2.751673142857142,
+     2.849673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 3 2",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.2686731428571423,
+     3.366673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 3 3",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.785673142857142,
+     3.883673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 3 4",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.302673142857142,
+     4.400673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 0 4",
+    "from": "photo",
+    "at": [
+     [
+      -18.988285714285716,
+      -9.934
+     ]
+    ],
+    "z": [
+     2.536591428571427,
+     5.195591428571426
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 4 1",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.044591428571427,
+     3.1425914285714267
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 4 2",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.5615914285714267,
+     3.6595914285714266
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 4 3",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.078591428571427,
+     4.176591428571427
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 4 4",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.595591428571427,
+     4.693591428571428
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 0 5",
+    "from": "photo",
+    "at": [
+     [
+      -18.583142857142857,
+      -9.934
+     ]
+    ],
+    "z": [
+     2.829509714285714,
+     5.488509714285714
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 5 1",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.337509714285714,
+     3.435509714285714
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 5 2",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     3.854509714285714,
+     3.9525097142857137
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 5 3",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.371509714285714,
+     4.4695097142857145
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 0 5 4",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -9.989999999999998,
+     -9.878
+    ],
+    "z": [
+     4.888509714285713,
+     4.986509714285714
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "landing post 1",
+    "from": "photo",
+    "at": [
+     [
+      -16.21,
+      -5.69
+     ],
+     [
+      -18.192,
+      -5.69
+     ]
+    ],
+    "z": [
+     2.803,
+     5.734
+    ],
+    "d": 0.111,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "step post 1",
+    "from": "photo",
+    "at": [
+     [
+      -20.99,
+      -5.69
+     ]
+    ],
+    "z": [
+     0.386,
+     3.717
+    ],
+    "d": 0.119,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "coping",
+    "name": "rail 0 1 0",
+    "from": "photo",
+    "area": [
+     -18.259,
+     -16.179,
+     -5.7445,
+     -5.6355
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       5.768999999999999
+      ]
+     ]
+    },
+    "thick": 0.109,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "rail 0 1 1",
+    "from": "photo",
+    "area": [
+     -18.259,
+     -16.179,
+     -5.731000000000001,
+     -5.649
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0,
+       3.183
+      ]
+     ]
+    },
+    "thick": 0.082,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 0 1 0",
+    "from": "photo",
+    "at": [
+     [
+      -17.715,
+      -5.69
+     ]
+    ],
+    "z": [
+     3.1069999999999998,
+     5.752999999999999
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 0 1",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.6149999999999998,
+     3.7129999999999996
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 0 2",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.132,
+     4.23
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 0 3",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.649,
+     4.747000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 0 4",
+    "from": "photo",
+    "area": [
+     -17.77,
+     -17.66,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     5.1659999999999995,
+     5.264
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 0 1 1",
+    "from": "photo",
+    "at": [
+     [
+      -17.217,
+      -5.69
+     ]
+    ],
+    "z": [
+     3.1069999999999998,
+     5.752999999999999
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 1 1",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.6149999999999998,
+     3.7129999999999996
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 1 2",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.132,
+     4.23
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 1 3",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.649,
+     4.747000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 1 4",
+    "from": "photo",
+    "area": [
+     -17.272,
+     -17.162,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     5.1659999999999995,
+     5.264
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 0 1 2",
+    "from": "photo",
+    "at": [
+     [
+      -16.719,
+      -5.69
+     ]
+    ],
+    "z": [
+     3.1069999999999998,
+     5.752999999999999
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 2 1",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.6149999999999998,
+     3.7129999999999996
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 2 2",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.132,
+     4.23
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 2 3",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.649,
+     4.747000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 0 1 2 4",
+    "from": "photo",
+    "area": [
+     -16.774,
+     -16.664,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     5.1659999999999995,
+     5.264
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "rail 1 1 0",
+    "from": "photo",
+    "area": [
+     -21.06,
+     -18.136,
+     -5.7445,
+     -5.6355
+    ],
+    "top": {
+     "planes": [
+      [
+       0.723,
+       0,
+       18.940122
+      ]
+     ]
+    },
+    "thick": 0.109,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "rail 1 1 1",
+    "from": "photo",
+    "area": [
+     -21.06,
+     -18.136,
+     -5.731000000000001,
+     -5.649
+    ],
+    "top": {
+     "planes": [
+      [
+       0.723,
+       0,
+       16.341122
+      ]
+     ]
+    },
+    "thick": 0.082,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 1 0",
+    "from": "photo",
+    "at": [
+     [
+      -20.608857142857143,
+      -5.69
+     ]
+    ],
+    "z": [
+     1.364918285714285,
+     4.023918285714284
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 0 1",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     1.872918285714285,
+     1.9709182857142848
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 0 2",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     2.3899182857142853,
+     2.487918285714285
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 0 3",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     2.9069182857142852,
+     3.004918285714285
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 0 4",
+    "from": "photo",
+    "area": [
+     -20.663857142857143,
+     -20.553857142857144,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.423918285714285,
+     3.521918285714285
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 1 1",
+    "from": "photo",
+    "at": [
+     [
+      -20.203714285714284,
+      -5.69
+     ]
+    ],
+    "z": [
+     1.657836571428572,
+     4.3168365714285715
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 1 1",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     2.165836571428572,
+     2.263836571428572
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 1 2",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     2.6828365714285725,
+     2.7808365714285723
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 1 3",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.1998365714285724,
+     3.2978365714285722
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 1 4",
+    "from": "photo",
+    "area": [
+     -20.258714285714284,
+     -20.148714285714284,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.7168365714285723,
+     3.814836571428572
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 1 2",
+    "from": "photo",
+    "at": [
+     [
+      -19.798571428571428,
+      -5.69
+     ]
+    ],
+    "z": [
+     1.950754857142857,
+     4.609754857142857
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 2 1",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     2.458754857142857,
+     2.556754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 2 2",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     2.975754857142857,
+     3.073754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 2 3",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.4927548571428573,
+     3.590754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 2 4",
+    "from": "photo",
+    "area": [
+     -19.853571428571428,
+     -19.74357142857143,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.009754857142856,
+     4.107754857142857
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 1 3",
+    "from": "photo",
+    "at": [
+     [
+      -19.393428571428572,
+      -5.69
+     ]
+    ],
+    "z": [
+     2.243673142857142,
+     4.902673142857141
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 3 1",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     2.751673142857142,
+     2.849673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 3 2",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.2686731428571423,
+     3.366673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 3 3",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.785673142857142,
+     3.883673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 3 4",
+    "from": "photo",
+    "area": [
+     -19.448428571428572,
+     -19.338428571428572,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.302673142857142,
+     4.400673142857142
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 1 4",
+    "from": "photo",
+    "at": [
+     [
+      -18.988285714285716,
+      -5.69
+     ]
+    ],
+    "z": [
+     2.536591428571427,
+     5.195591428571426
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 4 1",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.044591428571427,
+     3.1425914285714267
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 4 2",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.5615914285714267,
+     3.6595914285714266
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 4 3",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.078591428571427,
+     4.176591428571427
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 4 4",
+    "from": "photo",
+    "area": [
+     -19.043285714285716,
+     -18.933285714285716,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.595591428571427,
+     4.693591428571428
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "bar 1 1 5",
+    "from": "photo",
+    "at": [
+     [
+      -18.583142857142857,
+      -5.69
+     ]
+    ],
+    "z": [
+     2.829509714285714,
+     5.488509714285714
+    ],
+    "d": 0.054,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 5 1",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.337509714285714,
+     3.435509714285714
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 5 2",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     3.854509714285714,
+     3.9525097142857137
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 5 3",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.371509714285714,
+     4.4695097142857145
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "knuckle 1 1 5 4",
+    "from": "photo",
+    "area": [
+     -18.638142857142856,
+     -18.528142857142857,
+     -5.746,
+     -5.634
+    ],
+    "z": [
+     4.888509714285713,
+     4.986509714285714
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "door",
+    "name": "side door",
+    "from": "guess",
+    "wall": "right",
+    "at": -11.69,
+    "box": [
+     -0.393,
+     2.419,
+     3.893,
+     10.338
+    ]
+   },
+   {
+    "type": "coping",
+    "name": "side awning",
+    "from": "laser",
+    "area": [
+     -0.776,
+     2.836,
+     -14.584,
+     -11.609
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.207,
+       13.558
+      ]
+     ]
+    },
+    "thick": 0.167,
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side landing",
+    "from": "laser",
+    "area": [
+     -0.995,
+     3.092,
+     -13.921,
+     -11.63
+    ],
+    "z": [
+     "ground",
+     3.775
+    ],
+    "material": "stone"
+   },
+   {
+    "type": "steps",
+    "name": "side steps",
+    "from": "laser",
+    "wall": "back",
+    "at": 3.07,
+    "span": [
+     -13.916,
+     -11.68
+    ],
+    "z": 3.774,
+    "count": 4,
+    "run": 0.912,
+    "to": 1.023,
+    "material": "stone"
+   },
+   {
+    "type": "rail",
+    "name": "side rail",
+    "from": "guess",
+    "line": [
+     [
+      -0.909,
+      -13.761,
+      3.776
+     ],
+     [
+      3.071,
+      -13.761,
+      3.776
+     ]
+    ],
+    "h": 2.574,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "side guard",
+    "from": "guess",
+    "line": [
+     [
+      3.071,
+      -13.761,
+      3.776
+     ],
+     [
+      5.803,
+      -13.761,
+      1.712
+     ]
+    ],
+    "h": 2.574,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "garden canopy",
+    "from": "laser",
+    "area": [
+     15.305,
+     19.637,
+     -9.986,
+     -3.259
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.192,
+       0,
+       10.075
+      ]
+     ]
+    },
+    "thick": 0.159,
+    "material": "roof"
+   },
+   {
+    "type": "column",
+    "name": "canopy posts",
+    "from": "guess",
+    "at": [
+     [
+      19.366,
+      -9.754
+     ],
+     [
+      19.366,
+      -3.538
+     ]
+    ],
+    "z": [
+     0.982,
+     6.302
+    ],
+    "d": 0.203,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "windows",
+    "name": "right sashes 0",
+    "from": "guess",
+    "wall": "right",
+    "at": -11.69,
+    "centers": [
+     -10.7,
+     -5.27,
+     9.28
+    ],
+    "width": 2.68,
+    "z": [
+     5.42,
+     10.41
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "right sashes 1",
+    "from": "guess",
+    "wall": "right",
+    "at": -11.69,
+    "centers": [
+     -10.7,
+     -5.27,
+     9.28
+    ],
+    "width": 2.68,
+    "z": [
+     14.74,
+     19.46
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "ground back sashes 0",
+    "from": "guess",
+    "wall": "back",
+    "at": 15.36,
+    "centers": [
+     0.16,
+     6.47
+    ],
+    "width": 2.679,
+    "z": [
+     5.534,
+     10.42
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "upper back sashes 0",
+    "from": "guess",
+    "wall": "back",
+    "at": 15.36,
+    "centers": [
+     -7.274,
+     -0.539,
+     6.492
+    ],
+    "width": 2.756,
+    "z": [
+     14.815,
+     19.383
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "attic back sashes 0",
+    "from": "guess",
+    "wall": "back",
+    "at": 15.36,
+    "centers": [
+     -0.63
+    ],
+    "width": 2.691,
+    "z": [
+     23.926,
+     27.947
+    ]
+   },
+   {
+    "type": "column",
+    "name": "side posts",
+    "from": "guess",
+    "at": [
+     [
+      -0.904,
+      -13.761
+     ],
+     [
+      3.005,
+      -13.761
+     ]
+    ],
+    "z": [
+     3.626,
+     6.223
+    ],
+    "d": 0.128,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "step end",
+    "from": "guess",
+    "at": [
+     [
+      5.792,
+      -13.761
+     ]
+    ],
+    "z": [
+     1.343,
+     4.237
+    ],
+    "d": 0.133,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "leaf stop left",
+    "from": "photo",
+    "area": [
+     -16.016000000000002,
+     -15.848,
+     -6.656,
+     -6.471
+    ],
+    "z": [
+     3.1109999999999998,
+     10.296
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "leaf stop right",
+    "from": "photo",
+    "area": [
+     -16.016000000000002,
+     -15.848,
+     -9.908,
+     -9.717
+    ],
+    "z": [
+     3.1109999999999998,
+     10.296
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "leaf stop head",
+    "from": "photo",
+    "area": [
+     -16.023,
+     -15.839,
+     -9.914,
+     -6.451
+    ],
+    "z": [
+     10.094,
+     10.273
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "column",
+    "name": "wire panel 0 posts",
+    "from": "photo",
+    "at": [
+     [
+      -21.462,
+      -16.352
+     ],
+     [
+      -21.462,
+      -13.19
+     ]
+    ],
+    "z": [
+     -1.13,
+     3.722
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "wire panel 0 top",
+    "from": "photo",
+    "area": [
+     -21.532,
+     -21.392,
+     -16.352,
+     -13.19
+    ],
+    "z": [
+     3.492,
+     3.608
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "wire panel 0 foot",
+    "from": "photo",
+    "area": [
+     -21.526,
+     -21.398,
+     -16.352,
+     -13.19
+    ],
+    "z": [
+     0.26,
+     0.388
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 0",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -16.158500000000004
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -15.7965
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 1",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -15.728500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -15.3665
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 2",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -15.298500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -14.9365
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 3",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -14.868500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -14.5065
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 4",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -14.438500000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -14.076500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 5",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -14.008500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -13.6465
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 6",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -13.578500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -13.2165
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 7",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -16.310000000000002,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -12.7865
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 8",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -15.9485,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -12.356499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 9",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -15.5185,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -11.926499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 10",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -15.0885,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -11.4965
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 11",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -14.6585,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -11.0665
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 12",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -14.2285,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -10.6365
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 13",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.798499999999999,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -10.206499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh -1 14",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.368499999999997,
+     -13.232000000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -9.776499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 0",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.383499999999998,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       13.745499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 1",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.8135,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       14.1755
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 2",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -14.2435,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       14.6055
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 3",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -14.673499999999999,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       15.035499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 4",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -15.1035,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       15.4655
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 5",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -15.5335,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       15.8955
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 6",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -15.9635,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       16.3255
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 7",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -13.232
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       16.7555
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 8",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -13.593500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       17.1855
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 9",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -14.023500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       17.6155
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 10",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -14.453500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       18.045500000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 11",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -14.883500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       18.475500000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 12",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -15.313500000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       18.905500000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 13",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -15.743500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       19.335500000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 0 mesh 1 14",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -16.31,
+     -16.173500000000004
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       19.765500000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "wire panel 1 posts",
+    "from": "photo",
+    "at": [
+     [
+      -21.462,
+      -13.19
+     ],
+     [
+      -21.462,
+      -9.964
+     ]
+    ],
+    "z": [
+     -1.13,
+     3.722
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "wire panel 1 top",
+    "from": "photo",
+    "area": [
+     -21.532,
+     -21.392,
+     -13.19,
+     -9.964
+    ],
+    "z": [
+     3.492,
+     3.608
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "wire panel 1 foot",
+    "from": "photo",
+    "area": [
+     -21.526,
+     -21.398,
+     -13.19,
+     -9.964
+    ],
+    "z": [
+     0.26,
+     0.388
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 0",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -12.996500000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -12.634500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 1",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -12.5665
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -12.2045
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 2",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -12.1365
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -11.7745
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 3",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -11.7065
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -11.3445
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 4",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -11.276499999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -10.914499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 5",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -10.846499999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -10.484499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 6",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -10.4165
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -10.054499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 7",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -13.148,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -9.6245
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 8",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -12.786499999999997,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -9.1945
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 9",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -12.356499999999997,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -8.764499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 10",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -11.926499999999997,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -8.334499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 11",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -11.496499999999997,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -7.904499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 12",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -11.066499999999998,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -7.474499999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 13",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -10.636499999999996,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -7.044499999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh -1 14",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -10.206499999999997,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -6.614499999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 0",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -10.157499999999999,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       10.519499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 1",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -10.5875,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       10.9495
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 2",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -11.0175,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       11.3795
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 3",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -11.4475,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       11.8095
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 4",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -11.877500000000001,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       12.239500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 5",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -12.307500000000001,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       12.669500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 6",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -12.7375,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       13.0995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 7",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -10.006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       13.5295
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 8",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -10.367500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       13.9595
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 9",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -10.797500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       14.389500000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 10",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -11.227500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       14.819500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 11",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -11.657500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       15.249500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 12",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -12.087500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       15.679500000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 13",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -12.517500000000004
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       16.109500000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 1 mesh 1 14",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -13.148,
+     -12.947500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       16.539500000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "wire panel 2 posts",
+    "from": "photo",
+    "at": [
+     [
+      -21.462,
+      -5.232
+     ],
+     [
+      -21.462,
+      1.658
+     ]
+    ],
+    "z": [
+     -1.13,
+     3.928
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "wire panel 2 top",
+    "from": "photo",
+    "area": [
+     -21.532,
+     -21.392,
+     -5.232,
+     1.658
+    ],
+    "z": [
+     3.698,
+     3.814
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "wire panel 2 foot",
+    "from": "photo",
+    "area": [
+     -21.526,
+     -21.398,
+     -5.232,
+     1.658
+    ],
+    "z": [
+     0.26,
+     0.388
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 0",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -5.038500000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -4.6765
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 1",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -4.608500000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -4.2465
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 2",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -4.178500000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.816500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 3",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -3.7485000000000013
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.386500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 4",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -3.3185000000000016
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -2.9565000000000015
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 5",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -2.888500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -2.5265000000000017
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 6",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -2.458500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -2.096500000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 7",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.19,
+     -2.0285000000000024
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.6665000000000025
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 8",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -5.034500000000003,
+     -1.5985000000000027
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.2365000000000028
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 9",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -4.604500000000003,
+     -1.168500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.806500000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 10",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -4.174500000000004,
+     -0.7385000000000033
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.3765000000000033
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 11",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -3.7445000000000035,
+     -0.30850000000000355
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.05349999999999641
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 12",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -3.3145000000000038,
+     0.12149999999999617
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.48349999999999616
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 13",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -2.884500000000004,
+     0.5514999999999959
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.9134999999999959
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 14",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -2.4545000000000043,
+     0.9814999999999956
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       1.3434999999999955
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 15",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -2.0245000000000046,
+     1.4114999999999953
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       1.7734999999999952
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 16",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -1.594500000000005,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.203499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 17",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -1.1645000000000052,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.633499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 18",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -0.7345000000000055,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.0634999999999946
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 19",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     -0.30450000000000577,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.4934999999999943
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 20",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     0.12549999999999395,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.923499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 21",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     0.5554999999999937,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.353499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 22",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     0.9854999999999934,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.783499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh -1 23",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.415499999999993,
+     1.616
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.213499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 0",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.4645000000000001,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.1025000000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 1",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.0345000000000004,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.6725000000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 2",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     0.6045000000000007,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.24250000000000074
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 3",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     0.174500000000001,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.18749999999999897
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 4",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -0.25549999999999873,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.6174999999999987
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 5",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -0.6854999999999984,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.0474999999999983
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 6",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -1.1154999999999982,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.477499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 7",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -1.5454999999999979,
+     1.6159999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.9074999999999978
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 8",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -1.9754999999999976,
+     1.4605000000000024
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       2.3374999999999977
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 9",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -2.4054999999999973,
+     1.0305000000000026
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       2.7674999999999974
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 10",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -2.835499999999997,
+     0.6005000000000029
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.197499999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 11",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -3.2654999999999967,
+     0.1705000000000032
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.627499999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 12",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -3.6954999999999965,
+     -0.2594999999999965
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.0574999999999966
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 13",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -4.125499999999996,
+     -0.6894999999999962
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.487499999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 14",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -4.555499999999996,
+     -1.119499999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.917499999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 15",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -4.985499999999996,
+     -1.5494999999999957
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.347499999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 16",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -1.9794999999999954
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.777499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 17",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -2.409499999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       6.207499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 18",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -2.839499999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       6.637499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 19",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -3.2694999999999945
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.067499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 20",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -3.6994999999999942
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.497499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 21",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -4.129499999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.927499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 22",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -4.559499999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.357499999999993
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 2 mesh 1 23",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     -5.19,
+     -4.989499999999993
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.787499999999993
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "wire panel 3 posts",
+    "from": "photo",
+    "at": [
+     [
+      -21.462,
+      1.658
+     ],
+     [
+      -21.462,
+      9.994
+     ]
+    ],
+    "z": [
+     -1.13,
+     3.928
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "wire panel 3 top",
+    "from": "photo",
+    "area": [
+     -21.532,
+     -21.392,
+     1.658,
+     9.994
+    ],
+    "z": [
+     3.698,
+     3.814
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "wire panel 3 foot",
+    "from": "photo",
+    "area": [
+     -21.526,
+     -21.398,
+     1.658,
+     9.994
+    ],
+    "z": [
+     0.26,
+     0.388
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 0",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     1.8514999999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.2135000000000007
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 1",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     2.2814999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.6435000000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 2",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     2.711499999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.0735
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 3",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     3.141499999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.5035
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 4",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     3.5714999999999986
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.9334999999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 5",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     4.001499999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.363499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 6",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     4.431499999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.793499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 7",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.6999999999999993,
+     4.861499999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.223499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 8",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     1.8554999999999975,
+     5.291499999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.653499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 9",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     2.285499999999997,
+     5.721499999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.083499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 10",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     2.715499999999997,
+     6.151499999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.513499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 11",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     3.1454999999999966,
+     6.581499999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.943499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 12",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     3.5754999999999963,
+     7.011499999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       7.373499999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 13",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     4.005499999999996,
+     7.441499999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       7.803499999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 14",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     4.435499999999996,
+     7.871499999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       8.233499999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 15",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     4.8654999999999955,
+     8.301499999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       8.663499999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 16",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     5.295499999999995,
+     8.731499999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       9.093499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 17",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     5.725499999999995,
+     9.161499999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       9.523499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 18",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     6.155499999999995,
+     9.591499999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       9.953499999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 19",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     6.585499999999994,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.383499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 20",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     7.015499999999994,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.813499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 21",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     7.445499999999994,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       11.243499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 22",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     7.8754999999999935,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       11.673499999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 23",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     8.305499999999993,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       12.103499999999993
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 24",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     8.735499999999993,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       12.533499999999993
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 25",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     9.165499999999993,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       12.963499999999993
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh -1 26",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     9.595499999999992,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       13.393499999999992
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 0",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     9.8005,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -9.4385
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 1",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     9.3705,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -9.0085
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 2",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     8.9405,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -8.5785
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 3",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     8.5105,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -8.1485
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 4",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     8.0805,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -7.7185
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 5",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     7.650500000000001,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -7.2885
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 6",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     7.220500000000001,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -6.8585
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 7",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     6.7905000000000015,
+     9.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -6.4285000000000005
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 8",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     6.360500000000002,
+     9.796500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -5.998500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 9",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     5.930500000000002,
+     9.366500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -5.568500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 10",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     5.500500000000002,
+     8.936500000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -5.138500000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 11",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     5.070500000000003,
+     8.506500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -4.708500000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 12",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     4.640500000000003,
+     8.076500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -4.278500000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 13",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     4.210500000000003,
+     7.646500000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -3.8485000000000027
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 14",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     3.780500000000003,
+     7.2165000000000035
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -3.418500000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 15",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     3.3505000000000034,
+     6.786500000000004
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.9885000000000033
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 16",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     2.9205000000000036,
+     6.356500000000004
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.5585000000000035
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 17",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     2.490500000000004,
+     5.926500000000004
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.128500000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 18",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     2.060500000000004,
+     5.496500000000005
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.6985000000000043
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 19",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     5.066500000000005
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.2685000000000046
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 20",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     4.636500000000005
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.8385000000000048
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 21",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     4.2065000000000055
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.4085000000000051
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 22",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     3.7765000000000057
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.02149999999999461
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 23",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     3.346500000000006
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.45149999999999435
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 24",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     2.9165000000000063
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.8814999999999941
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 25",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     2.4865000000000066
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.3114999999999937
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 3 mesh 1 26",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     1.7,
+     2.056500000000007
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.7414999999999934
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "wire panel 4 posts",
+    "from": "photo",
+    "at": [
+     [
+      -21.462,
+      9.994
+     ],
+     [
+      -21.462,
+      11.181
+     ]
+    ],
+    "z": [
+     -1.13,
+     3.928
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "wire panel 4 top",
+    "from": "photo",
+    "area": [
+     -21.532,
+     -21.392,
+     9.994,
+     11.181
+    ],
+    "z": [
+     3.698,
+     3.814
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "wire panel 4 foot",
+    "from": "photo",
+    "area": [
+     -21.526,
+     -21.398,
+     9.994,
+     11.181
+    ],
+    "z": [
+     0.26,
+     0.388
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 0",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     10.187499999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.549499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 1",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     10.617499999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.9795
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 2",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     11.047499999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       11.4095
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 3",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     11.138999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       11.8395
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 4",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     11.138999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       12.269499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 5",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     11.138999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       12.699499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 6",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     11.138999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       13.129499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 7",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.035999999999998,
+     11.138999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       13.559499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 8",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.191499999999998,
+     11.138999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       13.989499999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh -1 9",
+    "from": "photo",
+    "area": [
+     -21.497999999999998,
+     -21.46,
+     10.621499999999997,
+     11.138999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       14.4195
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 0",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.9875,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -10.6255
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 1",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.5575,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -10.1955
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 2",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.1275,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -9.7655
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 3",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.036,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -9.3355
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 4",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.036,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -8.9055
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 5",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.036,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -8.4755
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 6",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.036,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -8.0455
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 7",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.036,
+     11.139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -7.615499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 8",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.036,
+     10.9835
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -7.185499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "wire panel 4 mesh 1 9",
+    "from": "photo",
+    "area": [
+     -21.464,
+     -21.426000000000002,
+     10.036,
+     10.5535
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -6.755499999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "alley gate posts",
+    "from": "photo",
+    "at": [
+     [
+      -21.492,
+      -16.337
+     ],
+     [
+      -14.609,
+      -16.337
+     ]
+    ],
+    "z": [
+     -1.13,
+     3.717
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "alley gate top",
+    "from": "photo",
+    "area": [
+     -21.492,
+     -14.609,
+     -16.407,
+     -16.267
+    ],
+    "z": [
+     3.487,
+     3.603
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "alley gate foot",
+    "from": "photo",
+    "area": [
+     -21.492,
+     -14.609,
+     -16.401,
+     -16.273
+    ],
+    "z": [
+     0.282,
+     0.41
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 0",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -21.289049999999996,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -20.90505
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 1",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -20.83805,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -20.45405
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 2",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -20.38705,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -20.00305
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 3",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -19.936049999999998,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -19.55205
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 4",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -19.48505,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -19.10105
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 5",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -19.03405,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -18.65005
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 6",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -18.58305,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -18.19905
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 7",
+    "from": "photo",
+    "area": [
+     -21.33505,
+     -18.13205,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -17.748050000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 8",
+    "from": "photo",
+    "area": [
+     -20.884050000000002,
+     -17.68105,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -17.297050000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 9",
+    "from": "photo",
+    "area": [
+     -20.43305,
+     -17.230050000000002,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -16.84605
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 10",
+    "from": "photo",
+    "area": [
+     -19.98205,
+     -16.77905,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -16.395050000000005
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 11",
+    "from": "photo",
+    "area": [
+     -19.53105,
+     -16.32805,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -15.944050000000006
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 12",
+    "from": "photo",
+    "area": [
+     -19.08005,
+     -15.877050000000004,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -15.493050000000006
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 13",
+    "from": "photo",
+    "area": [
+     -18.629050000000003,
+     -15.426050000000004,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -15.042050000000005
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 14",
+    "from": "photo",
+    "area": [
+     -18.178050000000002,
+     -14.975050000000003,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -14.591050000000006
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 15",
+    "from": "photo",
+    "area": [
+     -17.727050000000002,
+     -14.651,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -14.140050000000008
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 16",
+    "from": "photo",
+    "area": [
+     -17.276050000000005,
+     -14.651,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -13.689050000000007
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 17",
+    "from": "photo",
+    "area": [
+     -16.825050000000005,
+     -14.651,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -13.238050000000007
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 18",
+    "from": "photo",
+    "area": [
+     -16.374050000000004,
+     -14.651,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -12.787050000000008
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 19",
+    "from": "photo",
+    "area": [
+     -15.923050000000003,
+     -14.651,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -12.336050000000009
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 20",
+    "from": "photo",
+    "area": [
+     -15.472050000000003,
+     -14.651,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -11.885050000000009
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh -1 21",
+    "from": "photo",
+    "area": [
+     -15.021050000000006,
+     -14.651,
+     -16.372999999999998,
+     -16.335
+    ],
+    "top": {
+     "planes": [
+      [
+       -1,
+       0,
+       -11.434050000000008
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 0",
+    "from": "photo",
+    "area": [
+     -14.811950000000001,
+     -14.651,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       15.19595
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 1",
+    "from": "photo",
+    "area": [
+     -15.26295,
+     -14.651,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       15.646949999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 2",
+    "from": "photo",
+    "area": [
+     -15.71395,
+     -14.651,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       16.09795
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 3",
+    "from": "photo",
+    "area": [
+     -16.16495,
+     -14.651,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       16.54895
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 4",
+    "from": "photo",
+    "area": [
+     -16.615949999999998,
+     -14.651,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       16.99995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 5",
+    "from": "photo",
+    "area": [
+     -17.06695,
+     -14.651,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       17.45095
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 6",
+    "from": "photo",
+    "area": [
+     -17.51795,
+     -14.651,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       17.90195
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 7",
+    "from": "photo",
+    "area": [
+     -17.96895,
+     -14.76595,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       18.35295
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 8",
+    "from": "photo",
+    "area": [
+     -18.41995,
+     -15.216949999999999,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       18.80395
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 9",
+    "from": "photo",
+    "area": [
+     -18.870949999999997,
+     -15.667949999999998,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       19.254949999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 10",
+    "from": "photo",
+    "area": [
+     -19.321949999999998,
+     -16.118949999999998,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       19.705949999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 11",
+    "from": "photo",
+    "area": [
+     -19.772949999999998,
+     -16.56995,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       20.15695
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 12",
+    "from": "photo",
+    "area": [
+     -20.223949999999995,
+     -17.02095,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       20.607949999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 13",
+    "from": "photo",
+    "area": [
+     -20.674949999999995,
+     -17.471949999999996,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       21.058949999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 14",
+    "from": "photo",
+    "area": [
+     -21.125949999999996,
+     -17.922949999999997,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       21.509949999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 15",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -18.373949999999997,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       21.960949999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 16",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -18.824949999999994,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       22.411949999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 17",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -19.275949999999995,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       22.862949999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 18",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -19.726949999999995,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       23.313949999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 19",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -20.177949999999996,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       23.764949999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 20",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -20.628949999999996,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       24.215949999999992
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "alley gate mesh 1 21",
+    "from": "photo",
+    "area": [
+     -21.45,
+     -21.079949999999993,
+     -16.339,
+     -16.301000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       1,
+       0,
+       24.666949999999993
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "latch",
+    "from": "photo",
+    "area": [
+     -21.573,
+     -21.349,
+     -5.384,
+     -5.157
+    ],
+    "z": [
+     3.205,
+     3.359
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "hinge",
+    "from": "photo",
+    "area": [
+     -21.593,
+     -21.3,
+     -10.131,
+     -9.866
+    ],
+    "z": [
+     3.033,
+     3.189
+    ],
+    "material": "metal"
+   }
+  ],
+  "colors": {
+   "wood": "#eee9e3",
+   "trim": "#e5e7e5",
+   "frame": "#d5dadb",
+   "roof": "#6a6360",
+   "door": "#f3f0ea",
+   "brick": "#8e5141",
+   "metal": "#323034",
+   "deck": "#6b3330",
+   "concrete": "#b4b3ab",
+   "panel": "#b69664",
+   "stone": "#a9a5a2",
+   "metal on wire panel *": "#9d9c95",
+   "metal on alley gate*": "#999995",
+   "trim on lip groove*": "#c5c5c1",
+   "concrete on air unit *": "#cecfca",
+   "trim on leaf stop*": "#e2dacf"
+  },
+  "openings": [],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.448
+    ],
+    "color": "#95776e"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ },
+ "build": {
+  "boxes": {
+   "attic": [
+    -2.12,
+    0.85,
+    23.66,
+    28.18
+   ],
+   "slider": [
+    -3.59,
+    2.87,
+    15.0,
+    19.47
+   ],
+   "left front": [
+    4.55,
+    7.49,
+    5.21,
+    10.38
+   ],
+   "middle front": [
+    -1.74,
+    1.17,
+    5.22,
+    10.35
+   ],
+   "white leaf": [
+    -9.75,
+    -6.62,
+    3.06,
+    10.13
+   ]
+  },
+  "footprint": [
+   [
+    [
+     -16.5,
+     11.8
+    ],
+    [
+     16.4,
+     11.6
+    ],
+    [
+     16.4,
+     10.1
+    ],
+    [
+     16.4,
+     7.4
+    ],
+    [
+     16.4,
+     5.8
+    ],
+    [
+     16.4,
+     -3.3
+    ],
+    [
+     16.4,
+     -9.4
+    ],
+    [
+     16.4,
+     -10.7
+    ],
+    [
+     16.4,
+     -11.7
+    ],
+    [
+     5.3,
+     -11.7
+    ],
+    [
+     2.4,
+     -11.7
+    ],
+    [
+     -0.7,
+     -11.7
+    ],
+    [
+     -2.7,
+     -11.7
+    ],
+    [
+     -16.2,
+     -11.8
+    ],
+    [
+     -16.2,
+     -10.8
+    ],
+    [
+     -16.2,
+     -9.9
+    ],
+    [
+     -16.3,
+     -8.9
+    ],
+    [
+     -16.3,
+     -7.2
+    ],
+    [
+     -16.3,
+     -5.8
+    ],
+    [
+     -16.3,
+     -4.9
+    ],
+    [
+     -16.5,
+     11.8
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -16.5,
+     11.8
+    ],
+    [
+     -16.7,
+     14.4
+    ],
+    [
+     -16.7,
+     19.6
+    ],
+    [
+     -16.7,
+     37.5
+    ],
+    [
+     18.9,
+     37.6
+    ],
+    [
+     18.9,
+     12.1
+    ],
+    [
+     -16.5,
+     11.8
+    ]
+   ],
+   [
+    [
+     44.9,
+     -15.1
+    ],
+    [
+     41.6,
+     7.4
+    ],
+    [
+     45.0,
+     7.9
+    ],
+    [
+     54.1,
+     9.3
+    ],
+    [
+     59.0,
+     10.0
+    ],
+    [
+     65.1,
+     10.9
+    ],
+    [
+     71.3,
+     11.8
+    ],
+    [
+     74.6,
+     -10.8
+    ],
+    [
+     44.9,
+     -15.1
+    ]
+   ],
+   [
+    [
+     -20.7,
+     -22.6
+    ],
+    [
+     -20.8,
+     -21.1
+    ],
+    [
+     -3.0,
+     -21.1
+    ],
+    [
+     1.8,
+     -21.2
+    ],
+    [
+     4.8,
+     -21.2
+    ],
+    [
+     9.6,
+     -21.2
+    ],
+    [
+     26.6,
+     -21.3
+    ],
+    [
+     31.4,
+     -21.3
+    ],
+    [
+     49.1,
+     -21.3
+    ],
+    [
+     49.0,
+     -54.8
+    ],
+    [
+     -20.6,
+     -54.5
+    ],
+    [
+     -20.7,
+     -22.6
+    ]
+   ],
+   [
+    [
+     -113.4,
+     -111.5
+    ],
+    [
+     -113.3,
+     -40.4
+    ],
+    [
+     -110.3,
+     -40.4
+    ],
+    [
+     -110.2,
+     14.4
+    ],
+    [
+     -111.0,
+     14.4
+    ],
+    [
+     -110.9,
+     61.0
+    ],
+    [
+     -67.4,
+     67.7
+    ],
+    [
+     -60.7,
+     61.0
+    ],
+    [
+     -60.9,
+     15.1
+    ],
+    [
+     -61.4,
+     -118.4
+    ],
+    [
+     -111.2,
+     -118.3
+    ],
+    [
+     -113.4,
+     -111.5
+    ]
+   ],
+   [
+    [
+     27.6,
+     82.2
+    ],
+    [
+     32.9,
+     47.1
+    ],
+    [
+     31.4,
+     46.8
+    ],
+    [
+     32.4,
+     38.9
+    ],
+    [
+     17.0,
+     38.7
+    ],
+    [
+     -20.8,
+     38.0
+    ],
+    [
+     -20.6,
+     38.9
+    ],
+    [
+     -21.4,
+     38.7
+    ],
+    [
+     -23.3,
+     38.4
+    ],
+    [
+     -23.8,
+     75.7
+    ],
+    [
+     27.4,
+     83.7
+    ],
+    [
+     27.6,
+     82.2
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -28.593,
+    26.637,
+    37
+   ],
+   "y": [
+    -23.407,
+    18.8,
+    29
+   ],
+   "hundredths": [
+    "-31 -29 -27 -26 -26 -28 -32 -35 -34 -30 -27 -26 -26 -26 -24 -21 -19 -18 -17 -19 -18 -15 -13 -12 -10 -6 -2 2 4",
+    "-22 -20 -18 -15 -14 -16 -18 -20 -19 -14 -10 -10 -10 -10 -8 -5 -2 -1 -1 -2 -2 1 3 5 7 11 14 17 20",
+    "-11 -9 -6 -3 -1 0 -2 -2 0 4 6 7 6 7 9 12 15 16 16 14 15 17 20 22 24 27 30 33 36",
+    "-5 -2 3 7 9 10 10 10 12 15 17 17 18 19 20 22 24 26 25 25 26 28 29 31 35 38 41 44 47",
+    "2 5 10 13 16 18 20 20 23 26 28 29 30 30 30 31 33 34 35 35 37 39 39 42 48 54 58 62 65",
+    "9 12 16 19 23 27 30 31 35 39 42 43 43 41 40 42 44 47 49 51 53 55 55 58 68 79 86 91 93",
+    "16 18 22 26 32 36 39 41 46 50 52 51 50 49 49 52 56 60 63 66 69 72 73 77 87 99 108 113 116",
+    "23 25 29 34 40 44 46 48 53 56 56 55 54 55 58 62 66 70 74 77 81 84 87 91 99 108 115 121 124",
+    "29 31 35 40 46 49 50 53 57 58 58 59 61 63 67 71 74 78 81 84 87 90 94 98 104 111 117 122 126",
+    "32 35 39 44 49 52 54 56 59 61 62 64 67 70 74 77 80 82 85 88 91 94 97 101 107 113 119 124 128",
+    "35 39 43 46 50 54 57 60 63 64 67 69 72 75 77 80 82 85 88 90 93 96 99 104 109 115 121 126 130",
+    "39 42 46 49 52 57 62 65 66 67 69 72 74 77 79 82 85 87 90 93 96 99 102 106 112 118 123 129 132",
+    "42 46 50 52 55 61 66 68 69 69 71 74 76 79 81 84 87 90 92 95 98 101 104 109 114 120 126 131 134",
+    "46 50 53 56 59 65 69 70 70 71 73 76 78 81 84 87 89 92 95 98 101 103 107 111 116 122 128 133 136",
+    "51 53 57 59 63 67 70 70 71 73 75 78 81 83 86 89 92 95 97 100 103 106 109 113 119 125 130 135 138",
+    "54 56 58 61 64 69 71 71 72 75 77 80 83 86 89 91 94 97 100 103 105 108 112 116 121 127 132 137 140",
+    "57 58 59 61 65 69 72 73 75 77 80 83 85 88 91 94 97 99 102 105 108 111 114 118 124 129 135 139 142",
+    "57 58 59 61 65 69 73 75 77 79 82 85 88 91 93 96 99 102 105 107 110 113 116 121 126 132 137 141 143",
+    "58 59 60 61 65 70 73 76 79 82 85 88 90 93 96 99 102 104 107 110 113 116 119 123 128 134 139 143 145",
+    "58 59 60 62 65 70 74 77 81 84 87 90 93 96 98 101 104 107 110 112 115 118 121 125 131 136 141 144 147",
+    "59 60 61 63 67 72 76 79 83 86 89 92 95 98 101 104 106 109 112 115 118 120 124 128 133 138 143 146 148",
+    "60 62 63 65 69 74 79 82 85 88 92 95 98 101 103 106 109 112 114 117 120 123 126 130 135 140 144 148 150",
+    "63 65 67 68 72 78 84 87 88 90 94 97 100 103 106 109 111 114 117 120 122 125 129 133 137 142 146 149 151",
+    "68 70 71 72 76 81 88 91 91 92 96 99 103 106 108 111 114 117 119 122 125 128 131 135 140 144 148 151 153",
+    "72 74 75 76 79 84 88 91 92 94 97 101 105 108 111 114 116 119 122 125 127 130 133 137 142 146 149 152 154",
+    "77 79 79 79 81 84 87 90 91 94 98 103 107 110 113 116 119 122 124 127 130 133 136 140 144 148 151 154 156",
+    "82 84 83 82 82 85 88 90 92 94 98 102 107 111 115 119 121 124 127 130 132 135 138 142 146 150 153 156 158",
+    "86 88 87 85 84 86 89 92 95 96 98 101 105 110 116 120 124 127 130 133 136 139 141 145 149 153 157 161 165",
+    "88 89 89 88 87 88 89 93 97 100 100 101 103 107 113 122 129 133 136 139 142 145 148 152 159 165 169 174 179",
+    "87 88 89 89 89 89 90 93 99 103 104 103 103 105 111 123 134 140 143 147 151 154 158 165 176 185 190 194 197",
+    "85 87 89 90 91 90 91 94 99 105 107 106 106 108 115 126 137 142 145 150 155 162 170 181 195 205 210 212 213",
+    "84 86 89 91 92 92 93 95 100 104 107 108 110 114 122 131 138 142 145 151 159 168 178 190 205 217 224 227 228",
+    "84 86 90 92 93 93 95 97 100 103 107 111 115 121 128 135 140 143 148 155 166 175 184 195 208 222 233 240 242",
+    "83 86 90 93 94 94 96 99 101 104 109 117 126 134 142 147 151 155 161 170 179 187 193 199 208 222 236 247 253",
+    "83 86 90 93 95 95 97 101 104 107 116 132 149 161 170 175 177 180 185 192 198 203 205 206 210 219 233 246 253",
+    "83 86 90 94 96 97 99 102 106 113 128 154 178 192 199 202 203 204 207 210 213 215 215 213 212 217 227 239 246",
+    "83 86 91 95 96 98 101 104 108 117 137 171 198 209 213 215 214 214 216 217 219 220 219 216 213 215 222 232 240"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -21.59,
+   -16.42,
+   -1.85,
+   19.64,
+   11.52,
+   33.68
+  ],
+  "sqft": {
+   "brick": 83.9,
+   "concrete": 15.3,
+   "concrete on air unit *": 26.0,
+   "deck": 698.6,
+   "door": 109.4,
+   "frame": 196.7,
+   "glass": 376.7,
+   "metal": 78.1,
+   "metal on alley gate*": 33.9,
+   "metal on wire panel *": 129.3,
+   "panel": 6.3,
+   "roof": 2062.2,
+   "stone": 318.9,
+   "trim": 436.0,
+   "trim on leaf stop*": 12.9,
+   "wood": 4080.2,
+   "wood on A 1": 1852.8
+  }
+ }
+}
