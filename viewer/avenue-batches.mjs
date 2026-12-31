@@ -8,6 +8,7 @@ import { shaded } from "./avenue-light.mjs";
 import { finishNow } from "./slices.mjs";
 import { fadeTrim } from "./window-mask.mjs";
 import { trimCells, trimShapes } from "./trim-cells.mjs";
+import { artSheets } from "./sign-art.mjs";
 
 // Record a quad once, then write its four corners directly to the final
 // GPU buffers. Otherwise the large glass batch grows six temporary JS
@@ -199,7 +200,8 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     // per checkpoint. Desktop can batch up to 64 signs per draw.
     perSheet = mobile ? 4 : 64,
     faces = [],
-    labels = new Map();
+    labels = new Map(),
+    arts = artSheets(mobile);
   // A street contains thousands of repeated courses, piers and rails.
   // Reuse the wall rotation and compose directly into the final buffers.
   const euler = new T.Euler(0, 0, 0, "YXZ");
@@ -223,6 +225,15 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     }
     function detailBox(x, y, z, w, h, d, color, tilt = 0, turn = 0) {
       place(cubes, x, y, z, w, h, d, color, tilt, turn, true);
+    }
+    // A flat piece that leans toward the street, such as awning cloth. y is its center.
+    function slope(x, y, z, w, h, d, color, pitch) {
+      const q = new T.Quaternion().setFromEuler(euler.set(pitch, yaw, 0));
+      cubes.push([X + u * x + v * z, y + base, -Y - v * x + u * z, w, h, d, q, color, row, frame.trimGrade, false]);
+    }
+    // Measured lettering, drawn as shapes. See measured-fronts.mjs.
+    function art(x, y, z, w, h, steps, turn = 0) {
+      arts.add(steps, w, h, (batch, uv) => panel(batch, x, y, z, w, h, null, turn, uv, 0));
     }
     function column(x, y, z, d, h, color) {
       place(rounds, x, y, z, d, h, d, color);
@@ -273,7 +284,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       atrium ??= new Panels();
       panel(atrium, x, y, z, w, h, [w, h, Math.abs(Math.sin(x * 4.83)), 5], turn);
     }
-    return { box, column, glass, sign, clearGlass, detailBox: trimEnd ? detailBox : box };
+    return { box, column, glass, sign, art, slope, clearGlass, detailBox: trimEnd ? detailBox : box };
   }
   let mat;
   function mount(list, shape, name) {
@@ -290,7 +301,9 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
       if (grade) (mesh.userData.trimGrades ??= new Float32Array(list.length))[i] = grade;
       let paint = colors.get(finish);
       if (!paint) {
-        paint = new T.Color().setHex(finish);
+        // Measured fronts mark brick and stone above the color. Red carries the mark to the wall shader.
+        paint = new T.Color().setHex(finish & 0xffffff);
+        if (label !== "District") paint.r += (finish >> 24) * 2;
         colors.set(finish, paint);
       }
       mesh.setColorAt(i, paint);
@@ -345,6 +358,7 @@ export function facadeBatches(group, sky, field, mobile, label = "Avenue", trimC
     }
     faces.length = 0;
     labels.clear();
+    maps.push(...yield* arts.mount(group, Panels, label + " lettering", !!trimCell));
     colors.clear();
     return maps;
   }

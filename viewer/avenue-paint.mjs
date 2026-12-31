@@ -4,6 +4,7 @@ import * as T from "three";
 import { wearPaint } from "./paving-grain.mjs";
 import earcut from "earcut";
 import { closest } from "./avenue-catalog.mjs";
+import { measuredLine, measuredStreet } from "./central-street.mjs";
 import paint from "../walk/avenue-paint.json" with { type: "json" };
 
 // Approximate boundaries traced in the City's 2026 aerials. For auditability
@@ -124,6 +125,7 @@ export function avenuePaint(group, x, y, mobile, streets, axis, overlap = 0) {
         c = cx + (s - 290) / 2,
         d = cy + (290 - t) / 2;
       if (colors[kind]) {
+        if (measuredStreet((a + c) / 2, (b + d) / 2)) continue;
         stroke(a, b, c, d, width, 0.016, colors[kind]);
         continue;
       }
@@ -163,6 +165,7 @@ export function avenuePaint(group, x, y, mobile, streets, axis, overlap = 0) {
         const a = p[i - 2], b = p[i - 1], c = p[i], d = p[i + 1];
         if ((a < left && c < left) || (a > right && c > right) ||
             (b < bottom && d < bottom) || (b > top && d > top)) continue;
+        if (color === yellow && measuredLine((a + c) / 20, (b + d) / 20)) continue;
         stroke(a / 10, b / 10, c / 10, d / 10, width, h, color);
       }
     }

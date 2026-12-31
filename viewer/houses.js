@@ -653,7 +653,7 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
     if (yard?.rake) for (const [, , reg] of faces) reg.band = yard.rake.band;
     const illustrated = design && !distant && district.draw(b, faces, roofFaces, pendingRoof);
     if (pendingRoof) for (const [pts, shade] of pendingRoof) drawRoof(pts, shade);
-    const avenueFront = !illustrated && avenue?.draw(b, faces, distance);
+    const avenueFront = !illustrated && avenue?.draw(b, faces, distance, own);
     if (illustrated || avenueFront) view.detailed = false;
     const next = (home || yard) && (view.detailed || distance < detail.entry) ? homes.adjacent(b,models) : undefined;
     const outbuilding = yard && !illustrated && !avenueFront && distance < detail.entry &&

@@ -10,6 +10,7 @@ import { shadeArchitecture } from "./architecture.js";
 import { finishSkyline, roofPlan, roofPrint } from "./skyline-finish.mjs";
 import { wallSupports } from "./entry.js";
 import { districtFrames, insideRing as within, openWallRuns, wallDirection } from "./district-frames.mjs";
+import { addedFronts, cutWall, drawFront, measuredFronts } from "./measured-fronts.mjs";
 import { closest, axisSegments, studyFor, estimatedHeight, illustrationHeight } from "./avenue-catalog.mjs";
 import { roofField, shaded, streetShade } from "./avenue-light.mjs";
 import { facadeBatches } from "./avenue-batches.mjs";
@@ -269,7 +270,7 @@ function genericStudy(b) {
   return [b[0], office ? "office" : "shop", color, 0, "", b[7]?.[2]];
 }
 
-const isKiosk = (b) => b[4] === 15272 && b[0] === "999-3888" && b[2] === "OUTBLDG";
+const isKiosk = (b) => (b[4] === 15272 && b[0] === "999-3888" || b[4] === 15266) && b[2] === "OUTBLDG";
 
 // Keep possible street designs on the rendering thread. They need the
 // original wall planes, and an unmatched row may use an illustrated height.
@@ -456,7 +457,17 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       if (estimate) affected.set(b[4], { named: true, estimate });
       return estimate || b[1];
     },
-    draw(b, faces, distance) {
+    draw(b, faces, distance, own) {
+      // A detailed model keeps its own shops. Only add the signs it left out.
+      const added = own ? addedFronts(b[4]) : [];
+      if (added.length) {
+        if (distance < 420) for (const front of added) {
+          const [X, Y] = front.left, [x, y] = front.right, w = Math.hypot(x - X, y - Y);
+          const f = { X, Y, u: (x - X) / w, v: (y - Y) / w, w, h: front.base, row: b[4], front: true, fine: true };
+          drawFront(f, pens.writer(f), { front, x: 0 });
+        }
+        return;
+      }
       // The small street structure by the Essex entrance is a separate
       // outbuilding. Retain the City roof and all four mapped walls.
       if (isKiosk(b) && distance < 320 + overlap) {
@@ -474,6 +485,13 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
             f.Y = t * r.ny - r.max * r.nx;
             f.u *= -1;
             f.v *= -1;
+          }
+          const found = measuredFronts({ ...f, w: r.max - r.min });
+          if (found.length) {
+            for (const front of found) drawFront({ ...f, w: r.max - r.min, h: r.cut, front: true, fine: true }, pens.writer(f), front);
+            r.avenue = { color: new T.Color(found[0].front.finish), material: wall };
+            drew = true;
+            continue;
           }
           const { glass, box } = pens.writer(f);
           const w = r.max - r.min,
@@ -497,6 +515,7 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
       const wrap = named && hasReturns(b[4], study[1]);
       const parts = wallLayout(b, faces, lines, near, named, wrap);
       if (!parts) return;
+      const openings = [];
       const fine = distance < Math.max((fineRange ?? 0) + (tower ? 100 : 0), mobile ? 145 : 247);
       // Use the same supported wall planes on both sides of the drawing
       // limit. Beyond it, share flat windows and skip the projecting trim.
@@ -526,8 +545,12 @@ export function* avenueLayerSteps({ all, near, streets, x, y, ground, group, mat
         if (extra) {
           art[1] = study[1] === "office" ? "office" : "shop";
           design({ ...f, row: 0 }, pens.writer(f), art, false);
-        } else design(f, pens.writer(f), art, useShops);
+        } else {
+          design(f, pens.writer(f), art, useShops);
+          openings.push([new Set(indices.map((i) => faces[i])), f]);
+        }
       }
+      for (const [wall, f] of openings) cutWall(faces, wall, f);
       if (!distant) affected.set(b[4], { named: !!named, estimate: estimatedHeight(b) });
       return true;
     },

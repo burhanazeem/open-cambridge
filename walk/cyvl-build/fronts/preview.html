@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Measured front</title><body style="margin:0;background:#8fa6b8"><canvas id="c"></canvas>
+<script type="module">
+// A flat view of one record, at a fixed number of pixels per foot, to hold beside its photo.
+import { drawFront, paintArt } from "/viewer/measured-fronts.mjs";
+const q = new URLSearchParams(location.search), k = +(q.get("k") ?? 20), top = +(q.get("top") ?? 24);
+const front = await (await fetch(q.get("front") + ".json", { cache: "no-store" })).json();
+const w = Math.hypot(front.right[0] - front.left[0], front.right[1] - front.left[1]);
+const c = document.getElementById("c"), ctx = c.getContext("2d"), pieces = [];
+c.width = Math.ceil((w + 2) * k); c.height = Math.ceil(top * k);
+const hex = (n) => "#" + n.toString(16).padStart(6, "0");
+const box = (x, y, z, W, H, d, color, tilt = 0) => pieces.push([z + d / 2, () => {
+  ctx.translate(x, y + H / 2); ctx.rotate(tilt); ctx.fillStyle = hex(color); ctx.fillRect(-W / 2, -H / 2, W, H); }]);
+const pen = { box, detailBox: box, column: (x, y, z, d, h, color) => box(x, y, z, d, h, d, color),
+  glass: (x, y, z, W, H) => pieces.push([z, () => { ctx.fillStyle = "#5b6d76"; ctx.fillRect(x - W / 2, y, W, H); }]),
+  // Recesses show darker, since this view has no depth.
+  slope: (x, y, z, W, t, len, color, turn) => box(x, y - len * Math.sin(turn) / 2, z, W, len * Math.sin(turn), len * Math.cos(turn), color),
+  art: (x, y, z, W, H, steps, turn = 0) => pieces.push([z, () => {
+    if (turn) return; ctx.translate(x - W / 2, y); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); paintArt(ctx, steps, W, H); }]) };
+const f = { fine: true, w };
+drawFront(f, pen, { front, x: 0 }); if (front.upper) drawFront(f, pen, { front, x: 0 }, front.upper);
+pieces.sort((a, b) => a[0] - b[0]);
+for (const [, draw] of pieces) { ctx.save(); ctx.setTransform(k, 0, 0, -k, k, c.height); draw(); ctx.restore(); }
+document.title = "ready";
+</script>

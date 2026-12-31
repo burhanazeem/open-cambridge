@@ -1,6 +1,7 @@
 // Cambridge public GIS uses tenths of a US survey foot here. The scene uses
 // local feet, east / up / negative north. Cache bounds and tessellations on
 // the source arrays so moving the camera only requires new nearby geometry.
+import { centralStreet, measuredMarking } from "./central-street.mjs";
 import * as T from "three";
 import { nearFreshPond } from "./fresh-pond.mjs";
 import { finishNow } from "./slices.mjs";
@@ -488,6 +489,8 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
     for (const p of reidMarkings(poly)) solid.plane(p, .025, stripe);
   });
   else nearby(streets.markings, "poly", x, y, radius, (poly) => {
+    // Central Square's paint is drawn from measurements instead.
+    if (avenue && measuredMarking(poly)) return;
     divide(poly, solid, "paint", (p, to) => {
       to.paint = solid.paint;
       to.plane(p, .025, finish?.paired?.has(poly) ? yellow : stripe);
@@ -496,6 +499,7 @@ export function* drawGroundSteps(group, streets, water, x, y, mats, study = null
   });
   finish?.paint?.(solid);
   solid.paint = false;
+  if (avenue && !deck) centralStreet(group, x, y, radius);
   yield;
   const localCurbs = (group.userData.localCurbs = []);
   nearby(streets.curbs, "line", x, y, radius, (line) => {

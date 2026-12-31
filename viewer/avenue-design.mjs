@@ -5,6 +5,7 @@ import { harvard } from "./avenue-harvard.mjs";
 import { northDesign } from "./avenue-north.mjs";
 import { southDesign } from "./avenue-south.mjs";
 import { displaySeed } from "./avenue-glass.mjs";
+import { drawFront, measuredFronts } from "./measured-fronts.mjs";
 
 const ivory = 0xeee5d7,
   stone = 0xc5b49d,
@@ -125,7 +126,8 @@ function storefront(f, pen, entryHeight, labels, style) {
       box(cx, top + 0.05, 0.55, width, 1.14, 1.13, 0xdac5ac);
       box(cx, entryHeight - 0.22, 0.91, width, 0.29, 1.82, ivory);
     }
-    if (custom) fittings(f, pen, label, cx, bayWidth, top, display, bg, fg, door);
+    // Measured pieces laid over this wall leave no room for made-up lamps.
+    if (custom && !measuredFronts(f).length) fittings(f, pen, label, cx, bayWidth, top, display, bg, fg, door);
     const awning = /CHEAPO|target|TAVERN|CANTAB|CAFFÈ|DOSA|VIALE|Life Alive/i.test(label);
     if (awning) {
       const cloth = label === "target" ? 0xb82729 : label.includes("CHEAPO") ? 0xdd952d : bg;
@@ -375,20 +377,30 @@ function shopReturn(f, pen, level, kind) {
 }
 
 export function design(f, pen, study, shops) {
+  // Measured fronts replace the made-up shop bays, and the upper floors too where those were measured.
+  // One wall can hold several, side by side.
+  const fronts = measuredFronts(f), measured = fronts.find(({ front }) => !front.add);
+  for (const found of fronts) drawFront(f, pen, found);
+  if (measured?.front.upper) {
+    for (const found of fronts) if (found.front.upper) drawFront(f, pen, found, found.front.upper);
+    return;
+  }
   if (harvardRows.has(f.row) && harvard(f, pen, study, shops)) return;
-  if (northDesign(f, pen, study, shops, tools) || southDesign(f, pen, study, shops, tools)) return;
+  if (!measured && northDesign(f, pen, study, shops, tools) || !measured && southDesign(f, pen, study, shops, tools)) return;
   const { w, h, fine, front } = f,
     { box, glass, detailBox = box } = pen;
   const [, kind, , , lettering, stories] = study;
   const labels = front ? lettering.split("|") : kind === "leader" && f.v > 0 ? ["Leader Bank", ""] : [""];
-  if (kind === "leader" && h > 150 && w > 60) return tower(f, pen, labels);
-  if (kind === "western" && h > 90 && w > 32) return western(f, pen, labels);
-  if (kind === "savings" && (front ? w > 70 : w >= 16 && h > 37)) return savings(f, pen);
+  if (!measured && kind === "leader" && h > 150 && w > 60) return tower(f, pen, labels);
+  if (!measured && kind === "western" && h > 90 && w > 32) return western(f, pen, labels);
+  if (!measured && kind === "savings" && (front ? w > 70 : w >= 16 && h > 37)) return savings(f, pen);
   const cafe = f.row === 14536 && front && w > 22 && w < 28;
   const service = f.returnWall && shopsWithReturns.has(kind);
   const commercial = cafe || (shops && front) || service;
-  const base = commercial ? Math.min(14.16, h - 0.33) : 0.65;
-  if (service) {
+  const base = measured ? measured.front.base : commercial ? Math.min(14.16, h - 0.33) : 0.65;
+  if (measured) {
+    if (h - base < 5) return;
+  } else if (service) {
     // At 1607 Mass Ave the low shop sits in front of a taller block.
     // Continue the upper floors on that block even with a strip frontage.
     const strip = (kind === "strip" && h < 26) || kind === "garage" || (kind === "farm" && h < 20);

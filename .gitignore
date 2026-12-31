@@ -17,3 +17,6 @@ proposal.md
 
 # Building models: downloaded photos, laser points and outputs stay local
 /building-models/work/
+
+# Street photos and textures made from Cyvl (CC BY-NC 4.0): only drawings measured from them are kept
+/walk/cyvl/

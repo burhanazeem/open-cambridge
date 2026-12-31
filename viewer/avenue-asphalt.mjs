@@ -2,6 +2,7 @@
 // streets/asphalt.js and surface/film.js (MIT, see BOSTON-DRIVE-LICENSE).
 // Use City centerlines in feet, not the game's network or texture assets.
 // The wheel paths and repairs are visual estimates, never lane markings.
+import central from "../walk/central-street.json" with { type: "json" };
 import { axisSegments } from "./avenue-catalog.mjs";
 import { pavingGLSL, pavingGrain } from "./paving-grain.mjs";
 
@@ -50,6 +51,13 @@ export function driveSections(route) {
     pz = z;
   }
   return { values, update };
+}
+
+// 1 on the stretch of Mass Ave whose surface is measured, else 0. For a point in scene feet.
+export function centralArea(point) {
+  const [x, y] = central.origin, [u, v] = central.along, n = (k) => k.toFixed(4);
+  const at = `(${point}-vec2(${n(x)},${n(-y)}))`;
+  return `(step(abs(dot(${at},vec2(${n(u)},${n(-v)}))),1090.)*step(abs(dot(${at},vec2(${n(v)},${n(u)}))),37.))`;
 }
 
 const bed = `
@@ -106,6 +114,10 @@ vec3 apRoad(vec2 p,float farFt,float road,float gutter,float grazing,out float g
   vec2 cuts = apCut(p, chip, aa)*road;
   float hairline = texture2D(pvBed,p*.0171+(wide.rg-.5)*.011).a;
   hairline = smoothstep(.175,.773,hairline+chip*.64);
+  // Central Square has its own measured cracks and repairs (central-street.mjs).
+  float open = 1.-${centralArea("p")};
+  cuts *= open;
+  hairline *= open;
   float pitch = max(cuts.y,hairline*smoothstep(.09,.52,age+track*.16)*(1.-cuts.x));
   float fine = 1.-smoothstep(.055,.41,pixel);
   float stones = (pebble.r-.47)*(1.+.16*fine) + (pebble.g-.5)*(.12+.16*fine)
