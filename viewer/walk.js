@@ -177,7 +177,7 @@ import { labelMaterials } from "./label-materials.mjs";
 import * as packs from "./walk-packs.mjs";
 import {
   longfellowLift, longfellowPark, nearLongfellowPark,
-  aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField, charlesSumner, islandLift, nearSumner, johnstonGate, nearJohnston,
+  aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField, charlesSumner, islandLift, nearSumner, johnstonGate, nearJohnston, fortLift, fortWashington, nearFort,
   addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
   cambridgeCommon, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, johnHarvard, CONSISTS, lechmereStation, civilWarMonument,
@@ -2959,6 +2959,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     frontages.field = nearField(x, y);
     frontages.sumner = nearSumner(x, y);
     frontages.johnston = nearJohnston(x, y);
+    frontages.fort = nearFort(x, y);
   }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
@@ -3151,6 +3152,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     sacramentoField(g, x, y, terrain);
     charlesSumner(g, x, y, terrain, nextMats.grass);
     johnstonGate(g, x, y, terrain);
+    fortWashington(g, x, y, terrain, nextMats.grass);
   }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
@@ -4777,7 +4779,7 @@ function standingHeight(x, y) {
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
     : !state.plain && state.districts
       ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground),
-          longfellowLift(x, y, terrain, ground), fieldLift(x, y), islandLift(x, y)) : 0);
+          longfellowLift(x, y, terrain, ground), fieldLift(x, y), islandLift(x, y), fortLift(x, y)) : 0);
 }
 let onCampus, costumed = false;
 function syncCostume() {
