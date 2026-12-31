@@ -102,6 +102,14 @@ Daderot's photographs from 2010 (public domain) and 2019 (CC0) guide the Everett
 front and the west side. The brownstone portal and its steps are scaled from them. The
 east side, the back and the courtyard windows are estimated.
 
+## Peabody Court
+
+Row 10886 is Peabody Court, brick apartments of 1922 at 41-43 Linnaean Street. The drawing is in [neighborhood-harvard-peabody-court.mjs](../viewer/neighborhood-harvard-peabody-court.mjs) and replaces a pilot kit.
+
+- The City model gives every wall, bay and chimney. It sits about a foot north-west of the City outline, and the drawing follows the model. The 2021 lidar shows the same flat roof and chimneys.
+- [Daderot, 14 February 2010](https://commons.wikimedia.org/wiki/File:Peabody_Court_Apartments,_41-43_Linnaean_Street,_Cambridge,_MA_-_IMG_4541.JPG), public domain, shows the west end on Linnaean Street and the driveway side. It gives the banded first floor, cream corner stones, cornice, triple windows and floor heights. The drawing contains no photographs. Checked on 2026-12-31.
+- The Avon Hill Street side, both courts and the back repeat the same details with evenly spaced windows. Those windows, all four doors and the basement windows away from the street are estimated.
+
 ## The University Museum
 
 **16929 · 241-17 · Harvard Museum of Natural History, Museum of Comparative Zoology and Peabody Museum.** One footprint covers all three museums. The City gives it one height, 86.5 ft, and Walk has no matched City model. Walk had drawn a flat-topped block from the original pilot study. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.
