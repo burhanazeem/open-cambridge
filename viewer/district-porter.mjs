@@ -177,27 +177,6 @@ export function shoppingCenter(f, p) {
   return true;
 }
 
-export function whiteCorner(f, p) {
-  const { w, h } = f;
-  if (w < 7) return true;
-  cornice(f, p, cream);
-  if (h < 16) {
-    shopRow(f, p, h - 0.92, [[1, "", ink]]);
-    return true;
-  }
-  shopGlass(f, p, 0.33, w - 0.33, 0.25, 13.22, 0.12, 5.67, ink, 2, 0.38, 2);
-  p.box(w / 2, 12.84, 0.91, w, 0.73, 2.24, ink);
-  p.box(w / 2, 16.7, 0.33, w, 0.64, 0.83, sandstone);
-  const n = Math.max(1, Math.round(w / 10));
-  for (let j = 0; j < n; j++)
-    sash(f, p, (w * (j + 0.5)) / n, 20.78, (w / n) * 0.72, 9.1, ink, sandstone, 1, 2);
-  if (f.front || w > 85) {
-    p.sign(w * 0.34, 13.45, 0.29, 13.86, 3.21, "CVS", bright, red);
-    if (w > 83) p.sign(w * 0.72, 13.58, 0.29, 22, 2.81, "HEALTHWORKS", null, bright);
-  }
-  return true;
-}
-
 export function galleria(f, p) {
   const { w, h, bearing } = f;
   // The rear of the retail arcade shares a wall with the Somerville wing.

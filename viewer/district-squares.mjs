@@ -8,7 +8,7 @@ import { firstMarket, thorndike, stationThree } from "./district-first.mjs";
 import { superior, registry, artsCenter } from "./district-courts.mjs";
 import { mainLibrary, school, marketplace } from "./district-broadway.mjs";
 import { lunder } from "./district-lunder.mjs";
-import { hotel, whiteCorner, galleria, shoppingCenter } from "./district-porter.mjs";
+import { hotel, galleria, shoppingCenter } from "./district-porter.mjs";
 import { station, coffeeBlock, eastShops, bankCorner } from "./district-inman.mjs";
 import { baptist } from "./district-central.mjs";
 import { western, library, manning } from "./district-civic.mjs";
@@ -260,9 +260,6 @@ const porter = {
     sourceHeight: 71.7,
     height: 23,
     roof: 0x747678,
-  }),
-  12009: row("99-4", "White Street at Massachusetts Avenue", "brick", 0x985d40, 2, "shop", 228, {
-    blank: true,
   }),
   11970: row("111-4", "Porter Square Galleria", "brick", 0xa66247, 2, "shop", 253.3, {
     blank: true,
@@ -608,8 +605,6 @@ export function draw(f, pen, study) {
       return hotel(f, pen);
     case 12213:
       return shoppingCenter(f, pen);
-    case 12009:
-      return whiteCorner(f, pen);
     case 11970:
       return galleria(f, pen);
     case 14265:

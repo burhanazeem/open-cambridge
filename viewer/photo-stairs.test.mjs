@@ -1931,6 +1931,18 @@ test("the brick on both ends and piers at 10 Soden stays pale with this one pack
   assert.deepEqual(drawPack(4851).brick.xyz, next.buffBrick.xyz);
 });
 
+test("23 White keeps a plain white coat over its painted brick with this one pack", () => {
+  const entry = index.rows[12009];
+  const [, , triangles] = entry.groups.find(([kind, paint]) => kind === "brick" && paint === "#e9eaeb");
+  const next = drawPack(12009);
+  assert.equal(next.brick, undefined);
+  for (const stale of [{ id: "other" }, { file: "12009.bin?v=other" }]) {
+    const fallback = drawPack(12009, { ...entry, ...stale });
+    assert.equal(fallback.brick.xyz.length, 9 * triangles);
+    assert.equal(next.paint.xyz.length, fallback.paint.xyz.length + fallback.brick.xyz.length);
+  }
+});
+
 test("369 Franklin keeps the courtyard screen on the same three fence segments", () => {
   const original = streets.perimeters.fences.find(([id]) => id === 15026);
   const [id, kind, , path] = original;
