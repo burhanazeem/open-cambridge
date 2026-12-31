@@ -21,6 +21,7 @@ import { wallSections } from "./shopfronts/arcade.mjs";
 import * as harvard from "./district-harvard.mjs";
 import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
+import * as subway from "./district-subway.mjs";
 import * as squares from "./district-squares.mjs";
 import * as riverside from "./district-riverside.mjs";
 import * as magazine from "./district-magazine.mjs";
@@ -52,7 +53,7 @@ import * as shopfronts from "./shopfronts/index.mjs";
 import * as civic from "./civic/index.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts, civic];
-export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
+export const districts = [harvard, mit, kendall, subway, squares, riverside, magazine, dewolfe,
   taylorSquare, commander, epworth, longy, downey,
   weld, boatClub, saintJohn, skatingClub, longfellow, ...higherEd, ...neighborhoods];
 const drawings = new Map();
