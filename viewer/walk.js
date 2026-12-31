@@ -8254,10 +8254,6 @@ async function start() {
     if (loc === "dome") return goPoint(domeStop.x, domeStop.y, { stop: domeStop });
     const crossing = loc.startsWith("crossing=") && crossingView(loc.slice(9));
     if (crossing) return goPoint(crossing.x, crossing.y, { stop: crossing });
-    if (loc==="district=kiosk-plaza") {
-      const stop={x:-1915,y:-1579,row:945,yaw:Math.atan2(42.7,-33.8),tilt:.089,focus:[-1872.3,-1612.8]};
-      return goPoint(stop.x, stop.y, {stop});
-    }
     const view = loc === "district=riverside-water" ? riverPortrait : loc.startsWith("district=") && districtStop(loc.slice(9));
     if (view && byRow.has(view.row)) return goPoint(view.x, view.y, { stop: view });
     const asked = loc.startsWith("art=") && await askedArt(loc.slice(4));

@@ -112,6 +112,8 @@ h3{font:700 25px/1.15 Unbounded,Arial,sans-serif}
 .next h2{font-size:clamp(36px,4.3vw,70px)}
 .next h2 span{position:relative;color:var(--sun)}
 .next a:hover{color:white}
+.next .repo{margin:0 auto 24px;background:var(--sun);color:var(--ink)}
+.next .repo:is(:hover,:focus-visible){background:var(--cream);color:var(--ink)}
 footer{text-align:center}
 @media(max-width:800px){
 header.wrap{height:65px;width:92%}.brand{font-size:15px}.brand img{width:40px;height:40px}
@@ -172,7 +174,7 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 .skyline{display:block;position:relative;width:min(94%,1480px);margin:24px auto 0;border-radius:18px;overflow:hidden}
 .skyline img{display:block;width:100%;height:clamp(290px,32vw,510px);object-fit:cover}
 .skyline strong{position:absolute;top:18px;left:18px;background:var(--cream);color:var(--ink);padding:9px 15px;border-radius:8px;font:600 18px Instrument,sans-serif}
-.skyline:hover strong{background:var(--sun)}
+.map-link:is(:hover,:focus-visible) strong{background:var(--sun)}
 #movie{margin:40px auto 0;text-align:center}
 #poster{position:relative}
 #poster:after{content:'▶  Watch the film  ·  1:24';position:absolute;bottom:9%;left:50%;transform:translateX(-50%);background:var(--teal);color:white;padding:14px 22px;border-radius:10px;white-space:nowrap}
@@ -186,7 +188,7 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 
 .opening .skyline{background:#0a3074;aspect-ratio:2.24}
 .opening .skyline img{position:absolute;inset:0;width:100%;height:100%;object-position:center top;object-fit:cover}
-.opening .skyline strong{top:5%;left:auto;right:3%;border-radius:30px;padding:9px 18px}
+.opening .skyline strong{top:auto;bottom:5%;left:auto;right:3%;border-radius:30px;padding:9px 18px;font-size:16px}
 @media(max-width:800px){.opening .skyline{aspect-ratio:1.92}.opening .skyline strong{font-size:14px;top:auto;bottom:4%;padding:6px 12px}}
 @media(max-width:520px){.opening .skyline{aspect-ratio:1.69}.opening .skyline img{height:auto}.opening .skyline strong{bottom:5%}}
 
@@ -223,6 +225,59 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 #full .go{background:var(--sun);color:var(--ink)}
 :is(#build,#help) :focus-visible{outline-color:var(--sun)}
 
+/* Keep Walk, the full atlas and the film one click from the title. */
+.opening .actions{gap:14px;flex-wrap:wrap}
+@media(max-width:800px){.actions .where{display:none}}
+.actions .atlas{color:var(--ink);background:var(--mint)}
+.actions .atlas:hover{color:var(--ink);background:var(--sun)}
+#play{margin-left:9px}
+.map-link{display:block;position:absolute;inset:0;border-radius:inherit}
+.map-link:focus-visible{outline-color:var(--sun);outline-offset:-5px}
+/* The artwork is cropped only at the bottom. Anchor the walks to the full image. */
+.starts{display:block;position:absolute;inset:0 0 auto;aspect-ratio:16/9;pointer-events:none}
+.starts .hand{position:absolute;right:7%;top:6%;font-size:clamp(22px,2.6vw,40px);color:var(--cream);transform:rotate(4deg)}
+.starts a{position:absolute;transform:translate(-50%,-100%);padding:9px 14px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);border-radius:20px;box-shadow:0 3px var(--ink);pointer-events:auto;white-space:nowrap;line-height:1.1}
+.starts a:before,.starts a:after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);background:var(--ink)}
+.starts a:before{width:3px;height:var(--stem)}
+.starts a:after{margin-top:calc(var(--stem) - 6px);width:10px;height:10px;background:var(--sun);border-radius:50%;border:2px solid var(--ink)}
+.starts a:is(:hover,:focus-visible){background:var(--sun);text-decoration:none;z-index:1}
+.starts a:focus-visible{outline-color:white}
+.starts .pond{--stem:clamp(15px,2vw,30px);left:21%;top:calc(34% - var(--stem))}
+.starts .harvard{--stem:clamp(37px,6vw,90px);left:40.5%;top:calc(40% - var(--stem))}
+.starts .central{--stem:clamp(12px,2vw,30px);left:55.8%;top:calc(50% - var(--stem))}
+.starts .mit{--stem:clamp(25px,5vw,74px);left:68.3%;top:calc(55% - var(--stem))}
+@media(max-width:800px){
+  .starts a{font-size:14px;padding:8px 10px}
+  .starts .central{--stem:10px}
+  .starts .mit{--stem:62px;left:70%}
+}
+.preview-link{display:none}
+@media(max-width:600px){
+  header .detour-link{display:none}
+  .opening .actions{gap:9px 14px;max-width:340px}
+  .opening #play,.preview-link{display:inline-flex;align-items:center;min-height:40px;font-size:14px;margin:0}
+  .preview-link{text-decoration:none}
+  .skyline{margin-top:12px}
+  .starts .hand{font-size:18px;right:5%}
+  .starts a{font-size:13px;padding:9px;box-shadow:0 2px var(--ink)}
+  .starts .harvard{--stem:clamp(13px,5vw,29px)}
+  .starts .mit{--stem:clamp(13px,5vw,29px);left:70%}
+  .starts :is(.pond,.central){transform:translateX(-50%);--stem:13px}
+  .starts :is(.pond,.central):before{top:calc(0px - var(--stem))}
+  .starts :is(.pond,.central):after{top:0;margin-top:calc(-7px - var(--stem))}
+  .starts .pond{left:19%;top:calc(34% + var(--stem))}
+  .starts .central{top:calc(50% + var(--stem))}
+  .opening .skyline strong{bottom:4%;font-size:13px}
+}
+@media(max-width:520px){
+  .starts .hand{top:auto;bottom:4%;left:5%;right:auto;transform:rotate(-4deg)}
+}
+@media(max-width:380px){
+  .starts .harvard{--stem:14px}
+  .starts a{font-size:12px;padding:8px}
+  .starts .hand{font-size:16px}
+}
+
 /* The previews play on request, with the interactive tools one link away. */
 .index{border-block:2px dashed var(--line);padding:19px 0;gap:12px 32px;justify-content:center;flex-wrap:wrap}
 .index a{display:inline-block}
@@ -238,6 +293,7 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 .study-note{max-width:72ch;margin:0 0 clamp(24px,3vw,43px);text-wrap:pretty}
 #contributors ul{padding-left:1.15em}
 #contributors li{margin-block:9px}
+.catalog kbd{font:600 .91em Instrument,Arial,sans-serif;color:var(--teal)}
 .catalog .links{font-size:16px;gap:10px 19px}
 .catalog .links a{display:inline-flex;align-items:center;min-height:34px}
 .catalog .links a:first-child{padding:10px 16px;background:var(--sun);color:var(--ink);border-radius:9px;text-decoration:none}
@@ -247,7 +303,6 @@ nav .discord{display:inline-flex;align-items:center;background:var(--mint);color
 #flows{margin-bottom:14px}
 #movie{margin-top:0}
 @media(max-width:1000px){
-  header .detour-link{display:none}
   .records,.inventory{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:800px){

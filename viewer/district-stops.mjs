@@ -103,7 +103,18 @@ export const districtStops = [
   tilt: (tilt * Math.PI) / 180,
 }));
 
+// Keep the homepage start off the street network and out of the architecture tour.
+// The brick sidewalk faces the kiosk across Massachusetts Avenue.
+const kiosk = {
+  id: "kiosk-plaza", name: "Harvard Square kiosk", row: 945,
+  x: -1945, y: -1557, focus: [-1872.3, -1612.8], tilt: 0.089,
+};
+
 export function districtStop(id) {
+  if (id === kiosk.id) {
+    const yaw = Math.atan2(kiosk.focus[0] - kiosk.x, kiosk.focus[1] - kiosk.y);
+    return { ...kiosk, yaw };
+  }
   return districtStops.find((s) => s.id === id);
 }
 
