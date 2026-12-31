@@ -1,0 +1,962 @@
+{
+ "address": "23 Lexington Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8461,
+ "lot": "235-74",
+ "building_id": "999-3582",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753523.1838648741,
+   2962529.82850963
+  ],
+  "x_axis_deg": 15.502822146211164,
+  "z0_navd88_ft": 38.45136666666676
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/20061.jpg",
+    "taken": "2020-05-29",
+    "server_date": null,
+    "sha256": "605b8e24cde64ccb234a084e39ad1ad2e5b4b362d0e3f9a9040e6d89afd67a53"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/20061.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "e38d260944b7941461cbf2d7e023e2474e105cd263dd843384e64b271c944dc5"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20061",
+    "exterior": [
+     [
+      "Style",
+      "CONTEMPORARY"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "3292"
+     ],
+     [
+      "Year Built",
+      "1954"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3ff611226ec35e1d963abb6a0f334ab9476f0532",
+   "local_edits": false,
+   "fingerprint": "1cc19587ec81"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-29"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "low",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 298,
+   "covered": 1.0,
+   "median_ft": 0.03,
+   "bias_ft": 0.02,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 298,
+   "covered": 1.0,
+   "median_ft": 1.06,
+   "bias_ft": -0.4,
+   "within_1ft": 0.483,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": true,
+  "first_floor": {
+   "model_sqft": 0,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "guess": 1,
+   "record": 26
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "23 Lexington Ave",
+  "notes": [
+   "Permit drawings in the City record (372776, May 26, 2023): existing elevations of the carport at 1/8 inch to the foot, with a roof plan. The siding, open front, gable glazing and skylights come from them.",
+   "The roof shape follows the laser.",
+   "The City photos for this address show the house, not the carport, so no photo was used.",
+   "This is the carport as it stood before the 2023 work, which was a permit to change it."
+  ],
+  "unresolved": [
+   "A recent photo would show what was built after 2023.",
+   "Colors are guesses because the drawings are black and white."
+  ],
+  "corners": {
+   "A.fl": [
+    -13.8,
+    11.9,
+    6.9
+   ],
+   "A.fr": [
+    -13.8,
+    -12.1,
+    6.9
+   ],
+   "A.bl": [
+    13.7,
+    11.9,
+    8.1
+   ],
+   "A.br": [
+    13.7,
+    -12.1,
+    8.1
+   ],
+   "A.r0": [
+    1.7,
+    -12.1,
+    11.8
+   ],
+   "A.r1": [
+    1.7,
+    11.9,
+    11.8
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "roof",
+    "from": "laser",
+    "area": [
+     -11.0,
+     11.0,
+     -10.4,
+     10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.328,
+       0,
+       11.46
+      ],
+      [
+       -0.328,
+       0,
+       12.55
+      ]
+     ]
+    },
+    "base": 6.8,
+    "thick": 0.7,
+    "overhang": [
+     2.0,
+     2.0,
+     0.9000000000000004,
+     0.9000000000000004
+    ],
+    "material": "wood",
+    "roof": "roof"
+   },
+   {
+    "type": "block",
+    "name": "floor",
+    "from": "guess",
+    "area": [
+     -11.0,
+     11.0,
+     -10.4,
+     10.4
+    ],
+    "z": [
+     "ground",
+     1.6
+    ],
+    "material": "stone"
+   },
+   {
+    "type": "mass",
+    "name": "back wall",
+    "from": "record",
+    "area": [
+     10.5,
+     11.0,
+     -10.4,
+     10.4
+    ],
+    "top": 6.9,
+    "base": 1.5,
+    "overhang": 0,
+    "material": "wood"
+   },
+   {
+    "type": "mass",
+    "name": "left wall",
+    "from": "record",
+    "area": [
+     -11.0,
+     11.0,
+     9.9,
+     10.4
+    ],
+    "top": 6.9,
+    "overhang": 0,
+    "material": "wood"
+   },
+   {
+    "type": "block",
+    "name": "left gable glass",
+    "from": "record",
+    "area": [
+     -10.6,
+     10.6,
+     10.4,
+     10.5
+    ],
+    "z": [
+     6.95,
+     20
+    ],
+    "top": {
+     "planes": [
+      [
+       0.328,
+       0,
+       10.610000000000001
+      ],
+      [
+       -0.328,
+       0,
+       11.700000000000001
+      ]
+     ]
+    },
+    "material": "glass"
+   },
+   {
+    "type": "mass",
+    "name": "right wall",
+    "from": "record",
+    "area": [
+     -11.0,
+     11.0,
+     -10.4,
+     -9.9
+    ],
+    "top": 6.9,
+    "overhang": 0,
+    "material": "wood"
+   },
+   {
+    "type": "block",
+    "name": "right gable glass",
+    "from": "record",
+    "area": [
+     -10.6,
+     10.6,
+     -10.5,
+     -10.4
+    ],
+    "z": [
+     6.95,
+     20
+    ],
+    "top": {
+     "planes": [
+      [
+       0.328,
+       0,
+       10.610000000000001
+      ],
+      [
+       -0.328,
+       0,
+       11.700000000000001
+      ]
+     ]
+    },
+    "material": "glass"
+   },
+   {
+    "type": "block",
+    "name": "left gable post 1",
+    "from": "record",
+    "area": [
+     -10.87,
+     -10.63,
+     10.330000000000002,
+     10.57
+    ],
+    "z": [
+     6.8,
+     7.084000000000001
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left gable post 2",
+    "from": "record",
+    "area": [
+     -6.57,
+     -6.33,
+     10.330000000000002,
+     10.57
+    ],
+    "z": [
+     6.8,
+     8.4944
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left gable post 3",
+    "from": "record",
+    "area": [
+     -2.2700000000000005,
+     -2.0300000000000002,
+     10.330000000000002,
+     10.57
+    ],
+    "z": [
+     6.8,
+     9.904800000000002
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left gable post 4",
+    "from": "record",
+    "area": [
+     2.0300000000000002,
+     2.2700000000000005,
+     10.330000000000002,
+     10.57
+    ],
+    "z": [
+     6.8,
+     10.994800000000001
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left gable post 5",
+    "from": "record",
+    "area": [
+     6.329999999999999,
+     6.569999999999999,
+     10.330000000000002,
+     10.57
+    ],
+    "z": [
+     6.8,
+     9.5844
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left gable post 6",
+    "from": "record",
+    "area": [
+     10.63,
+     10.87,
+     10.330000000000002,
+     10.57
+    ],
+    "z": [
+     6.8,
+     8.174000000000001
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right gable post 1",
+    "from": "record",
+    "area": [
+     -10.87,
+     -10.63,
+     -10.57,
+     -10.330000000000002
+    ],
+    "z": [
+     6.8,
+     7.084000000000001
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right gable post 2",
+    "from": "record",
+    "area": [
+     -6.57,
+     -6.33,
+     -10.57,
+     -10.330000000000002
+    ],
+    "z": [
+     6.8,
+     8.4944
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right gable post 3",
+    "from": "record",
+    "area": [
+     -2.2700000000000005,
+     -2.0300000000000002,
+     -10.57,
+     -10.330000000000002
+    ],
+    "z": [
+     6.8,
+     9.904800000000002
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right gable post 4",
+    "from": "record",
+    "area": [
+     2.0300000000000002,
+     2.2700000000000005,
+     -10.57,
+     -10.330000000000002
+    ],
+    "z": [
+     6.8,
+     10.994800000000001
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right gable post 5",
+    "from": "record",
+    "area": [
+     6.329999999999999,
+     6.569999999999999,
+     -10.57,
+     -10.330000000000002
+    ],
+    "z": [
+     6.8,
+     9.5844
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right gable post 6",
+    "from": "record",
+    "area": [
+     10.63,
+     10.87,
+     -10.57,
+     -10.330000000000002
+    ],
+    "z": [
+     6.8,
+     8.174000000000001
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "front panel 1",
+    "from": "record",
+    "area": [
+     -11.0,
+     -10.5,
+     7.800000000000001,
+     10.4
+    ],
+    "top": 6.9,
+    "overhang": 0,
+    "material": "wood"
+   },
+   {
+    "type": "mass",
+    "name": "front panel 2",
+    "from": "record",
+    "area": [
+     -11.0,
+     -10.5,
+     -10.4,
+     -7.800000000000001
+    ],
+    "top": 6.9,
+    "overhang": 0,
+    "material": "wood"
+   },
+   {
+    "type": "block",
+    "name": "front post 1",
+    "from": "record",
+    "area": [
+     -11.0,
+     -10.55,
+     3.5800000000000005,
+     4.0200000000000005
+    ],
+    "z": [
+     1.5,
+     6.9
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front post 2",
+    "from": "record",
+    "area": [
+     -11.0,
+     -10.55,
+     -4.0200000000000005,
+     -3.5800000000000005
+    ],
+    "z": [
+     1.5,
+     6.9
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "front beam",
+    "from": "record",
+    "area": [
+     -11.0,
+     -10.5,
+     -10.4,
+     10.4
+    ],
+    "z": [
+     6.1,
+     7.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "coping",
+    "name": "skylight 1",
+    "from": "record",
+    "area": [
+     3.0,
+     7.4,
+     -7.2,
+     -4.300000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.328,
+       0,
+       12.8
+      ]
+     ]
+    },
+    "material": "glass",
+    "thick": 0.3
+   },
+   {
+    "type": "coping",
+    "name": "skylight 2",
+    "from": "record",
+    "area": [
+     3.0,
+     7.4,
+     -2.6000000000000005,
+     0.2999999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.328,
+       0,
+       12.8
+      ]
+     ]
+    },
+    "material": "glass",
+    "thick": 0.3
+   },
+   {
+    "type": "coping",
+    "name": "skylight 3",
+    "from": "record",
+    "area": [
+     3.0,
+     7.4,
+     1.9999999999999991,
+     4.899999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.328,
+       0,
+       12.8
+      ]
+     ]
+    },
+    "material": "glass",
+    "thick": 0.3
+   },
+   {
+    "type": "coping",
+    "name": "skylight 4",
+    "from": "record",
+    "area": [
+     3.0,
+     7.4,
+     6.599999999999999,
+     9.499999999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       -0.328,
+       0,
+       12.8
+      ]
+     ]
+    },
+    "material": "glass",
+    "thick": 0.3
+   }
+  ],
+  "colors": {
+   "wood": "#8a7d6c",
+   "roof": "#6b6a68",
+   "stone": "#9a9890"
+  }
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     13.8,
+     -12.1
+    ],
+    [
+     -13.8,
+     -12.1
+    ],
+    [
+     -13.8,
+     -7.6
+    ],
+    [
+     -13.8,
+     8.1
+    ],
+    [
+     -13.8,
+     12.1
+    ],
+    [
+     13.8,
+     12.1
+    ],
+    [
+     13.8,
+     -12.1
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     76.0,
+     -42.7
+    ],
+    [
+     75.8,
+     -64.1
+    ],
+    [
+     61.1,
+     -64.0
+    ],
+    [
+     61.0,
+     -69.2
+    ],
+    [
+     42.9,
+     -69.1
+    ],
+    [
+     37.9,
+     -69.1
+    ],
+    [
+     20.0,
+     -68.9
+    ],
+    [
+     20.0,
+     -67.8
+    ],
+    [
+     15.6,
+     -67.8
+    ],
+    [
+     15.6,
+     -64.4
+    ],
+    [
+     5.3,
+     -64.3
+    ],
+    [
+     5.3,
+     -61.9
+    ],
+    [
+     -14.2,
+     -61.8
+    ],
+    [
+     -14.2,
+     -60.3
+    ],
+    [
+     -14.0,
+     -37.8
+    ],
+    [
+     15.2,
+     -37.6
+    ],
+    [
+     15.2,
+     -40.3
+    ],
+    [
+     32.8,
+     -40.4
+    ],
+    [
+     32.8,
+     -38.8
+    ],
+    [
+     47.7,
+     -38.9
+    ],
+    [
+     47.7,
+     -40.3
+    ],
+    [
+     61.0,
+     -40.4
+    ],
+    [
+     61.0,
+     -42.6
+    ],
+    [
+     76.0,
+     -42.7
+    ]
+   ],
+   [
+    [
+     44.4,
+     75.2
+    ],
+    [
+     44.7,
+     59.8
+    ],
+    [
+     63.6,
+     60.0
+    ],
+    [
+     64.0,
+     29.2
+    ],
+    [
+     49.0,
+     29.0
+    ],
+    [
+     49.2,
+     11.3
+    ],
+    [
+     55.2,
+     11.4
+    ],
+    [
+     55.0,
+     9.1
+    ],
+    [
+     55.0,
+     6.1
+    ],
+    [
+     55.1,
+     -10.1
+    ],
+    [
+     55.1,
+     -13.0
+    ],
+    [
+     24.6,
+     -12.4
+    ],
+    [
+     24.3,
+     11.6
+    ],
+    [
+     30.6,
+     11.7
+    ],
+    [
+     30.3,
+     29.2
+    ],
+    [
+     7.6,
+     28.9
+    ],
+    [
+     7.2,
+     59.6
+    ],
+    [
+     26.9,
+     59.9
+    ],
+    [
+     26.7,
+     74.9
+    ],
+    [
+     44.4,
+     75.2
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -20.8,
+    20.8,
+    14
+   ],
+   "y": [
+    -19.1,
+    19.1,
+    13
+   ],
+   "hundredths": [
+    "53 77 83 87 43 5 3 7 24 141 222 267 319",
+    "55 74 61 58 31 8 8 12 24 117 189 259 329",
+    "64 78 66 49 17 12 17 20 28 97 168 261 339",
+    "67 84 91 67 44 35 44 48 64 105 172 305 384",
+    "78 99 104 82 65 64 77 89 98 122 179 324 418",
+    "80 104 106 97 85 94 108 122 135 148 178 301 443",
+    "87 107 121 109 112 125 138 151 164 176 189 296 447",
+    "90 112 120 128 139 148 155 161 168 174 188 292 440",
+    "98 120 132 141 148 154 160 166 172 178 195 307 454",
+    "129 149 148 154 161 168 174 180 186 192 210 321 454",
+    "145 192 174 167 178 186 192 198 204 210 228 318 444",
+    "145 191 188 203 197 204 211 215 218 210 223 314 435",
+    "164 202 210 232 231 221 223 215 207 209 228 326 458",
+    "178 236 240 233 221 213 204 206 209 212 225 322 466"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -13.0,
+   -11.3,
+   -1.47,
+   13.0,
+   11.3,
+   12.01
+  ],
+  "sqft": {
+   "glass": 339.5,
+   "roof": 1304.8,
+   "stone": 1178.4,
+   "trim": 106.3,
+   "wood": 2252.8
+  }
+ }
+}

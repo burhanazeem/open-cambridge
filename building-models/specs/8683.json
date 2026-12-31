@@ -1,0 +1,837 @@
+{
+ "address": "12 Lakeview Ave",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8683,
+ "lot": "235-80",
+ "building_id": "999-3598",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   753656.5653987866,
+   2962737.483762666
+  ],
+  "x_axis_deg": -164.92431733746943,
+  "z0_navd88_ft": 44.61933333333341
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/20064.jpg",
+    "taken": "2019-04-11",
+    "server_date": null,
+    "sha256": "649ee6a6fa238dae47eaf1fb05e34288b754bb73a394937fb066b64e8eced090"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/20064.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "c6fb419dd4316f517a8ef7cb2a2c946d4e28c64763eccdcdd629da7060c73778"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/20064",
+    "exterior": [
+     [
+      "Style",
+      "COLONIAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.75"
+     ],
+     [
+      "Exterior Wall Type",
+      "Frame-Clapbrd"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "9387"
+     ],
+     [
+      "Year Built",
+      "1847"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3ff611226ec35e1d963abb6a0f334ab9476f0532",
+   "local_edits": false,
+   "fingerprint": "1cc19587ec81"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-29"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 784,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": -0.01,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 784,
+   "covered": 1.0,
+   "median_ft": 0.48,
+   "bias_ft": 0.48,
+   "within_1ft": 1.0,
+   "over_3ft": 0.0
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1075,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 3,
+   "record": 57
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "no camera"
+  ]
+ },
+ "cameras": {},
+ "spec": {
+  "title": "12 Lakeview Ave",
+  "notes": [
+   "Match: the City permit drawings for the carriage house at 12 Lakeview Ave (record 159343, drawings dated September 27, 2021) show one gabled building with the same outline as this row, 47 by 23 ft at the walls and 49 by 26 ft at the roof edge. The laser ridge and eaves agree with the drawn roof.",
+   "Doors, windows and the entry come from the proposed elevations, drawn at 1/4 inch to the foot, set to the laser ridge height.",
+   "The two assessor photos for this lot show the main house, so no photo was used."
+  ],
+  "unresolved": [
+   "The permit was for replacing six windows, siding and roofing. A photo would show whether the work was finished as drawn.",
+   "Colors are borrowed from the main house in its assessor photo. The depth of the entry is a guess.",
+   "The round louver high on the back gable is left out."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.7,
+    12.6,
+    14.1
+   ],
+   "A.fr": [
+    -24.7,
+    -12.4,
+    13.9
+   ],
+   "A.bl": [
+    24.3,
+    12.6,
+    14.1
+   ],
+   "A.br": [
+    24.3,
+    -12.4,
+    13.9
+   ],
+   "A.r0": [
+    -24.7,
+    0.4,
+    20.4
+   ],
+   "A.r1": [
+    24.3,
+    0.4,
+    20.4
+   ]
+  },
+  "photos": {},
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -23.5,
+     23.5,
+     -11.45,
+     11.45
+    ],
+    "top": {
+     "planes": [
+      [
+       0.0,
+       0.527,
+       20.48
+      ],
+      [
+       0.0,
+       -0.527,
+       20.72
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 1.15,
+    "note": "gable roof, mean miss 0.10 ft",
+    "from": "laser"
+   },
+   {
+    "type": "door",
+    "name": "garage door left",
+    "wall": "front",
+    "at": -23.5,
+    "box": [
+     0.57,
+     8.59,
+     0.55,
+     7.87
+    ],
+    "from": "record",
+    "glass_from": 0.78
+   },
+   {
+    "type": "door",
+    "name": "garage door right",
+    "wall": "front",
+    "at": -23.5,
+    "box": [
+     -8.63,
+     -0.62,
+     0.55,
+     7.87
+    ],
+    "from": "record",
+    "glass_from": 0.78
+   },
+   {
+    "type": "door",
+    "name": "hay loft doors",
+    "wall": "front",
+    "at": -23.5,
+    "box": [
+     -2.38,
+     2.29,
+     10.25,
+     15.8
+    ],
+    "from": "record",
+    "glass_from": 0.62
+   },
+   {
+    "type": "window",
+    "name": "back window 1",
+    "wall": "back",
+    "at": 23.5,
+    "box": [
+     -3.52,
+     -0.09,
+     2.89,
+     9.28
+    ],
+    "from": "record",
+    "grid": [
+     3,
+     6
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "back window 2",
+    "wall": "back",
+    "at": 23.5,
+    "box": [
+     6.6,
+     10.04,
+     2.89,
+     9.28
+    ],
+    "from": "record",
+    "grid": [
+     3,
+     6
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left window 1",
+    "wall": "left",
+    "at": 11.45,
+    "box": [
+     17.1,
+     20.53,
+     2.89,
+     9.32
+    ],
+    "from": "record",
+    "grid": [
+     3,
+     6
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left window 2",
+    "wall": "left",
+    "at": 11.45,
+    "box": [
+     9.91,
+     13.35,
+     2.89,
+     9.32
+    ],
+    "from": "record",
+    "grid": [
+     3,
+     6
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left window 3",
+    "wall": "left",
+    "at": 11.45,
+    "box": [
+     -11.15,
+     -7.71,
+     2.89,
+     9.32
+    ],
+    "from": "record",
+    "grid": [
+     3,
+     6
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "left window 4",
+    "wall": "left",
+    "at": 11.45,
+    "box": [
+     -18.33,
+     -14.89,
+     2.89,
+     9.32
+    ],
+    "from": "record",
+    "grid": [
+     3,
+     6
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "right window 1",
+    "wall": "right",
+    "at": -11.45,
+    "box": [
+     7.97,
+     11.41,
+     2.23,
+     7.38
+    ],
+    "from": "record",
+    "grid": [
+     3,
+     4
+    ],
+    "both": true
+   },
+   {
+    "type": "window",
+    "name": "right window 2",
+    "wall": "right",
+    "at": -11.45,
+    "box": [
+     13.0,
+     19.07,
+     4.83,
+     7.3
+    ],
+    "from": "record",
+    "panes": 3,
+    "style": "casement",
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "block",
+    "name": "entry door",
+    "area": [
+     -0.4,
+     2.6,
+     11.399999999999999,
+     11.53
+    ],
+    "z": [
+     1.0,
+     7.91
+    ],
+    "material": "door",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "entry door frame",
+    "area": [
+     -1.75,
+     3.95,
+     11.399999999999999,
+     11.5
+    ],
+    "z": [
+     1.0,
+     8.3
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "window",
+    "name": "entry sidelight 1",
+    "wall": "left",
+    "at": 11.45,
+    "box": [
+     2.75,
+     3.75,
+     1.7,
+     7.75
+    ],
+    "from": "record",
+    "style": "casement",
+    "grid": [
+     1,
+     5
+    ],
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "entry sidelight 2",
+    "wall": "left",
+    "at": 11.45,
+    "box": [
+     -1.55,
+     -0.55,
+     1.7,
+     7.75
+    ],
+    "from": "record",
+    "style": "casement",
+    "grid": [
+     1,
+     5
+    ],
+    "trim": "none"
+   },
+   {
+    "type": "block",
+    "name": "entry frieze",
+    "area": [
+     -2.8,
+     5.35,
+     11.399999999999999,
+     12.45
+    ],
+    "z": [
+     8.27,
+     9.94
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "entry cornice",
+    "area": [
+     -3.5,
+     5.7,
+     11.399999999999999,
+     12.799999999999999
+    ],
+    "z": [
+     9.9,
+     10.38
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "column",
+    "name": "entry column",
+    "at": [
+     [
+      4.4,
+      12.0
+     ],
+     [
+      -2.25,
+      12.0
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     0.95,
+     8.3
+    ],
+    "order": true,
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "entry step",
+    "area": [
+     -3.1,
+     5.3,
+     11.399999999999999,
+     12.95
+    ],
+    "z": [
+     "ground",
+     1.02
+    ],
+    "material": "stone",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner board fl",
+    "area": [
+     -23.62,
+     -22.7,
+     10.649999999999999,
+     11.569999999999999
+    ],
+    "z": [
+     "ground",
+     13.0
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner cap fl",
+    "area": [
+     -23.85,
+     -22.5,
+     10.45,
+     11.799999999999999
+    ],
+    "z": [
+     12.3,
+     13.07
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "cornice return fl",
+    "area": [
+     -24.5,
+     -23.4,
+     8.85,
+     12.5
+    ],
+    "z": [
+     13.02,
+     13.38
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner board fr",
+    "area": [
+     -23.62,
+     -22.7,
+     -11.569999999999999,
+     -10.649999999999999
+    ],
+    "z": [
+     "ground",
+     13.0
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner cap fr",
+    "area": [
+     -23.85,
+     -22.5,
+     -11.799999999999999,
+     -10.45
+    ],
+    "z": [
+     12.3,
+     13.07
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "cornice return fr",
+    "area": [
+     -24.5,
+     -23.4,
+     -12.5,
+     -8.85
+    ],
+    "z": [
+     13.02,
+     13.38
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner board bl",
+    "area": [
+     22.7,
+     23.62,
+     10.649999999999999,
+     11.569999999999999
+    ],
+    "z": [
+     "ground",
+     13.0
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner cap bl",
+    "area": [
+     22.5,
+     23.85,
+     10.45,
+     11.799999999999999
+    ],
+    "z": [
+     12.3,
+     13.07
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "cornice return bl",
+    "area": [
+     23.4,
+     24.5,
+     8.85,
+     12.5
+    ],
+    "z": [
+     13.02,
+     13.38
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner board br",
+    "area": [
+     22.7,
+     23.62,
+     -11.569999999999999,
+     -10.649999999999999
+    ],
+    "z": [
+     "ground",
+     13.0
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "corner cap br",
+    "area": [
+     22.5,
+     23.85,
+     -11.799999999999999,
+     -10.45
+    ],
+    "z": [
+     12.3,
+     13.07
+    ],
+    "material": "trim",
+    "from": "record"
+   },
+   {
+    "type": "block",
+    "name": "cornice return br",
+    "area": [
+     23.4,
+     24.5,
+     -12.5,
+     -8.85
+    ],
+    "z": [
+     13.02,
+     13.38
+    ],
+    "material": "trim",
+    "from": "record"
+   }
+  ],
+  "colors": {
+   "wood": "#a9a296",
+   "trim": "#e4e2da",
+   "door": "#e4e2da",
+   "roof": "#66686a",
+   "frame": "#e4e2da"
+  }
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     -24.7,
+     -11.5
+    ],
+    [
+     -24.7,
+     10.4
+    ],
+    [
+     -24.7,
+     12.5
+    ],
+    [
+     -2.5,
+     12.5
+    ],
+    [
+     4.7,
+     12.4
+    ],
+    [
+     24.8,
+     12.4
+    ],
+    [
+     24.5,
+     8.9
+    ],
+    [
+     24.7,
+     -0.5
+    ],
+    [
+     24.8,
+     -12.4
+    ],
+    [
+     -24.7,
+     -12.4
+    ],
+    [
+     -24.7,
+     -11.5
+    ]
+   ]
+  ],
+  "neighbors": [],
+  "ground": {
+   "x": [
+    -31.7,
+    31.8,
+    22
+   ],
+   "y": [
+    -19.5,
+    19.95,
+    14
+   ],
+   "hundredths": [
+    "14 39 65 84 83 84 83 76 79 84 80 81 88 86",
+    "17 47 71 89 80 83 85 80 82 84 89 93 92 86",
+    "18 51 81 94 80 77 85 96 108 101 115 140 123 105",
+    "-1 43 69 76 73 78 91 107 123 136 145 150 142 125",
+    "0 37 65 70 72 84 100 117 133 149 160 163 156 142",
+    "-2 32 62 68 78 94 111 130 141 150 158 160 154 139",
+    "-14 23 59 73 92 110 120 129 138 146 153 155 147 127",
+    "-22 19 55 87 99 109 117 125 133 141 149 150 139 110",
+    "-35 7 58 88 98 105 112 120 128 136 144 144 125 97",
+    "-43 -14 47 81 91 100 109 118 125 132 139 139 119 93",
+    "-54 -25 40 82 93 101 108 116 123 129 134 134 117 90",
+    "-42 -22 41 76 88 97 106 115 121 127 131 121 94 85",
+    "-56 -22 38 63 73 82 91 101 111 123 135 130 109 91",
+    "-74 -35 22 45 57 68 81 96 110 125 136 128 116 107",
+    "-73 -41 8 35 53 68 82 97 112 127 132 121 109 106",
+    "-59 -36 1 24 52 70 85 100 115 128 127 114 102 93",
+    "-53 -33 0 18 43 70 88 103 117 127 120 108 99 103",
+    "-46 -24 12 28 41 66 89 105 120 124 116 110 111 105",
+    "-49 -25 29 44 47 64 88 106 118 121 121 120 114 105",
+    "-43 -17 31 38 46 62 85 97 104 121 131 122 113 104",
+    "-40 -15 23 34 55 66 77 94 108 123 142 118 107 100",
+    "-37 -17 10 38 56 63 59 71 97 111 135 129 101 78"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -24.65,
+   -12.6,
+   -2.24,
+   24.65,
+   12.95,
+   20.6
+  ],
+  "sqft": {
+   "door": 352.9,
+   "frame": 192.7,
+   "glass": 510.4,
+   "roof": 2883.1,
+   "stone": 90.9,
+   "trim": 748.5,
+   "wood": 4801.5
+  }
+ }
+}
