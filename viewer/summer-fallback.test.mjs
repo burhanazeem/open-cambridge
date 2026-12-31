@@ -84,7 +84,7 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   }
   // These outlines have authored exteriors and no City mesh. The
   // estimated gables and insets must stay out of the summer roof pass.
-  for (const row of [15609, 6415, 5866, 1037, 18011, 4703, 5903, 18000, 18001, 18018, 18019, 18123, 8273, 8498]) {
+  for (const row of [15609, 6415, 5866, 1037, 18011, 4703, 5903, 18000, 18001, 18018, 18019, 18123, 8273, 8498, 18125, 18126, 16929]) {
     const b = B.find(candidate => candidate[4] === row);
     const study = districtStudy(b);
     assert.ok(study, "authored exterior at " + row);
@@ -128,15 +128,16 @@ test("all summer estimates keep survey rows, footprints, peaks and authored buil
   assert.ok(Math.abs(dimensions(cityFallback(rear)).h-30.7)<.001);
   assert.equal(dimensions(cityFallback(rear,districtStudy(rear))).h,fittedPeak(rear));
   // The street and rear Griswold houses shared one estimated height.
-  for (const row of [18001, 18000]) {
+  // The original two Holworthy gables have different heights.
+  for (const [row, height] of [[18001, 25.9], [18000, 25.9], [18125, 28.25], [18126, 23]]) {
     const b = B.find(b => b[4] === row);
     assert.equal(needsFittedRoof(b, true), true);
-    assert.equal(fittedPeak(b, true), 25.9);
+    assert.equal(fittedPeak(b, true), height);
     assert.equal(cityFallback(b).form, "gable");
-    assert.ok(Math.abs(dimensions(cityFallback(b)).h - 25.9) < .001);
+    assert.ok(Math.abs(dimensions(cityFallback(b)).h - height) < .001);
   }
   // Keep the inset roof on the City footprint beside 289 Elm.
   const elmNeighbor = B.find(b => b[4] === 18128);
   assert.equal(cityFallback(elmNeighbor, districtStudy(elmNeighbor))?.form, "inset");
-  assert.deepEqual(counts,{gable:559, inset:518, study:78, mansard:4, shed:1, gambrel:2});
+  assert.deepEqual(counts,{gable:557, inset:517, study:81, mansard:4, shed:1, gambrel:2});
 });

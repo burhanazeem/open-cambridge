@@ -71,7 +71,7 @@ View images once and at the size the scripts produce. Do not open the full-size 
 
 ## Submitting
 
-If they want to share it, run `PY building-models/model.py save DIR` (add `--with-build` to embed the solved boxes and ground grid so `rebuild.py` can regenerate the GLB without photos or lidar). If `spec.json` was edited after `apply`, add the same flags to say who edited it. Offer `building-models/specs/<row>.json` for a pull request from a topic branch in their fork.
+If they want to share it, run `PY building-models/model.py save DIR` (add `--with-build` to embed the solved boxes and ground grid so `rebuild.py` can regenerate the GLB without photos or lidar). If `spec.json` was edited after `apply`, add the same flags to say who edited it. Then run `PY buildings/build.py` and offer `building-models/specs/<row>.json` and `buildings/coverage.json` for a pull request from a topic branch in their fork.
 
 Keep buildings and scripts apart: a pull request holds either building files or script and instruction changes. Buildings can go singly or in small batches. If a building needs a script change, that goes first in its own pull request. Then rebuild and save from the committed scripts, so the recorded commit is one others can check out.
 

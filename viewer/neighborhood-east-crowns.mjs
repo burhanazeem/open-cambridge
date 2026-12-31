@@ -6,12 +6,14 @@
 import { districtStudy } from "./districts.mjs";
 import { amoryCourt } from "./neighborhood-east-amory-court.mjs";
 import { broadwayCourt } from "./neighborhood-east-broadway-court.mjs";
+import { studies as shopfronts } from "./shopfronts/index.mjs";
 import { decatur } from "./neighborhood-east-decatur.mjs";
 import { auburn } from "./neighborhood-east-auburn.mjs";
 import { clifton } from "./neighborhood-east-clifton.mjs";
 import { jeffersonFive } from "./neighborhood-east-jefferson.mjs";
 import { hubbard } from "./neighborhood-east-hubbard.mjs";
 import { griswold } from "./neighborhood-east-griswold.mjs";
+import { terrace } from "./neighborhood-east-holworthy.mjs";
 import { thingvalla } from "./neighborhood-east-thingvalla.mjs";
 import { lancaster } from "./neighborhood-east-lancaster.mjs";
 import { mason } from "./neighborhood-east-mason.mjs";
@@ -313,6 +315,26 @@ const clearances = new Map([
     [[-.102604, .994722, 18.53, 35.91]]]],
   [52832, [4917, "9034,-43138,19.7", "197,54,8,40,35,30,40,46,24,32,49,20,20,19,19,14,15",
     [[-.102604, .994722, 10.66, 35.91]]]],
+  // Western and Putnam. At Hews the striped canopy starts 5.79 ft
+  // along the wall from the locust. Limit its reach toward both the
+  // cornice and the end of the cloth. The yard trees only graze the
+  // low rear walls with the broadest, most distant cards.
+  [7021, [4727, "-3290,-48719,12", "120,29,10,0,0,0,15,38,30,24,15,16,20,15,13,12,0",
+    [[-0.1569, 0.98761, 2.27, 16.92], [0.98761, 0.1569, 5.69, 12.9]], 9789, "Gleditsia triacanthos"]],
+  [50153, [4727, "-3609,-48032,29.2", "292,74,8,57,46,50,42,52,51,45,46,20,15,13,13,14,11",
+    [[0.698, -0.71608, 27.48, 13.42]]]],
+  [5585, [4732, "-900,-48448,7.8", "78,21,10,21,21,18,32,30,15,19,20,14,12,16,12,20,0",
+    [[-0.11045, 0.99388, 6.8, 17.6]], 7737, "Gymnocladus dioicus", "21,21,18,32,30,15,19,20,0,0,0,0,25,25,0,0"]],
+  [6981, [4732, "-1338,-48493,11.3", "113,28,12,29,0,42,21,26,26,23,30,18,20,15,13,13,14",
+    [[-0.11045, 0.99388, 6.42, 17.6]], 9737, "Gymnocladus dioicus"]],
+  [15793, [4732, "-1115,-48481,9.8", "98,25,11,13,20,20,19,6,11,12,12,9,10,11,20,0,0",
+    [[-0.11045, 0.99388, 7.7, 17.6]], 21968, "Quercus imbricaria", "13,20,20,19,6,11,12,12,21,21,0,0,0,0,0,0"]],
+  [7035, [4744, "-367,-48385,25", "250,46,25,56,50,39,44,36,35,29,34,16,18,20,19,20,12",
+    [[-0.09654, 0.99533, 5.09, 18.1]], 9806, "Fraxinus pennsylvanica"]],
+  [8746, [5263, "-4051,-33128,17.8", "178,41,6,39,37,34,44,60,41,19,15,20,10,5,6,4,4",
+    [[-0.745, 0.66706, 6.48, 29.6]], 12190, "Gleditsia triacanthos", "39,37,34,44,60,41,14,15,0,0,0,0,0,44,44,44"]],
+  [50213, [5263, "-4679,-33049,3.4", "34,15,4,9,13,8,11,12,10,11,10,20,18,17,16,15,13",
+    [[0.196, 0.9806, 6.62, 13.9]]]],
   // The peach is behind the last pair of Rollins balconies. Two
   // yard trees just graze the low end roof and the outer deck post.
   [28369, [4316, "21058,-58808,12", "120,14,6,25,26,28,31,47,47,20,47,20,10,9,7,7,6",
@@ -342,11 +364,26 @@ const clearances = new Map([
     [[-0.61898292, -0.78540445, 28.34, 35.45]]]],
 ]);
 
+// A single tree beside the platform at 6 also reaches the south wall
+// at 8. Keep the two sides independent when only one house is drawn.
+const terraceSides = new Map([
+  [33640, ["-105549,-4033,32.4", "324,68,8,62,76,86,30,33,95,64,60,11,20,18,17,15,13", [
+    [18126, [.97399716, .22656021, 2.31, 5.89], [.97399716, .22656021, 5.48, 29.27]],
+    [18125, [-.21889417, .97574861, 34.73, 30.4]],
+  ]]],
+  [33645, ["-105846,-3776,22.8", "228,67,7,40,37,31,34,41,28,22,48,17,19,16,12,20,15", [
+    [18125, [.97574861, .21889417, 12.83, 25.07]],
+  ]]],
+  [34032, ["-104933,-4209,27.1", "271,73,11,40,49,47,43,39,46,57,27,20,13,12,14,14,13", [
+    [18126, [-.7, .71414284, 19.32, 35.7]],
+  ]]],
+]);
+
 function besideWall([row, position, size, facade, seed, species = "", near], i, point, shape, buildings, terrainEnabled) {
   if (point.join() !== position || shape?.seed !== (seed ?? -i - 1) || shape.scientific !== species ||
       shape.near?.join() !== near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
   const b = buildings?.get(row);
-  const study = franklinCorner[row] ?? jeffersonFive[row] ?? hubbard[row] ?? griswold[row] ?? thingvalla[row] ?? lancaster[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmBay[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? broadwayCourt[row] ?? decatur[row];
+  const study = franklinCorner[row] ?? jeffersonFive[row] ?? hubbard[row] ?? griswold[row] ?? thingvalla[row] ?? lancaster[row] ?? clifton[row] ?? allstonCourt[row] ?? elmPorch[row] ?? riceGable[row] ?? elmBay[row] ?? elmGable[row] ?? perryPath[row] ?? pearlYard[row] ?? putnamCourt[row] ?? rollins[row] ?? sodenCourt[row] ?? websterCorner[row] ?? prince[row] ?? bayHouse[row] ?? brookline[row] ?? hamiltonGable[row] ?? otisDormers[row] ?? lopezBays[row] ?? amoryCourt[row] ?? broadwayCourt[row] ?? decatur[row] ?? shopfronts[row];
   if (!b || !study || districtStudy(b, terrainEnabled) !== study) return shape;
   const variant = franklinCorner[row] ? "franklin-corner" :
     jeffersonFive[row] ? "jefferson-five" :
@@ -363,6 +400,7 @@ function besideWall([row, position, size, facade, seed, species = "", near], i, 
     amoryCourt[row] ? "amory-court" :
     broadwayCourt[row] ? "broadway-court" :
     decatur[row] ? "decatur" :
+    shopfronts[row] ? "shopfront-" + row :
     prince[row] ? "prince-court" : bayHouse[row] ? "erie-bay" :
     brookline[row] ? "brookline-corner" : hamiltonGable[row] ? "hamilton-porch" : otisDormers[row] ? "otis-porch" : "lopez-bays";
   return { ...shape, facade, variant };
@@ -387,6 +425,18 @@ export function auburnTree(i, point, shape, buildings, terrainEnabled) {
     // Bending around the stair can push low leaves toward the other house.
     const combined = i === 51536 ? [...fit.facade, ...facade] : [...facade, ...fit.facade];
     return { ...fit, facade: combined, variant };
+  }
+  if (terraceSides.has(i)) {
+    const [position, size, sides] = terraceSides.get(i);
+    if (point.join() !== position || shape?.seed !== -i - 1 || shape.scientific !== "" ||
+        shape.near || shape.lean || shape.facade || shape.variant || shape.row?.join() !== size) return shape;
+    const active = sides.filter(([row]) => {
+      const b = buildings?.get(row);
+      return b && districtStudy(b, terrainEnabled) === terrace[row];
+    });
+    if (!active.length) return shape;
+    return { ...shape, facade: active.flatMap(side => side.slice(1)),
+      variant: "holworthy-" + active.map(([row]) => row).join("-") };
   }
   if (clearance) return besideWall(clearance, i, point, shape, buildings, terrainEnabled);
   const fit = fits.get(i);

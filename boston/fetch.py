@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Download the inputs for boston/build.py: python3 boston/fetch.py FOLDER
 
-Needs laspy with a LAZ reader, numpy and pyproj. The laser scan takes a while and about 500 MB.
+Add --streets for street inputs alone. The full build needs laspy with a LAZ reader, numpy
+and pyproj. The laser scan takes a while and about 500 MB.
 """
 import io
 import json
@@ -12,23 +13,25 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import laspy
-import numpy as np
-from pyproj import Transformer
-
 STATE = "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/"
 CITY = "https://services.arcgis.com/sFnw0xNflSi8J0uh/arcgis/rest/services/"
+PORTAL = "https://gisportal.boston.gov/arcgis/rest/services/"
 SCAN = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/"
 OX, OY = 761000, 2963000
 # file, service, layer, box in EPSG:2249, tile size
 LAYERS = [
     ("b.json", STATE, "Building_Structures/FeatureServer/0", (748000, 2946000, 778000, 2970000), 2500),
-    ("roads.json", STATE, "MassGIS_Roads_Hosted_Feature_Layer/FeatureServer/0", (750000, 2946500, 778000, 2970000), 4000),
-    ("open.json", CITY, "OpenSpace/FeatureServer/0", (750000, 2947500, 777000, 2969500), 3000),
-    ("hyd.json", CITY, "hydrography_downloadable/FeatureServer/0", (750000, 2947500, 777000, 2969500), 9000),
+    ("roads.json", STATE, "MassGIS_Roads_Hosted_Feature_Layer/FeatureServer/0", (750000, 2949000, 778000, 2963000), 8000),
     ("tracts.json", CITY, "Boston_Census_Tracts_2020_Shoreline_Clipped/FeatureServer/0", (750000, 2947500, 777000, 2969500), 9000),
 ]
-FIELDS = {"b.json": "OBJECTID,STRUCT_ID,TOWN_ID,SOURCEDATE,AREA_SQ_FT", "roads.json": "OBJECTID,ST_NAME,ROAD_CLASS,MUNI_L"}
+FIELDS = {"b.json": "OBJECTID,STRUCT_ID,TOWN_ID,SOURCEDATE,AREA_SQ_FT",
+          "roads.json": "OBJECTID,ST_NAME,ST_NAME_STD,PRE_TYPE,POST_TYPE,BASESEG_ID,ROAD_CLASS,MUNI_L"}
+STREETS = {
+    "open.json": "BaseServices/Open_Space_Public/MapServer/0",
+    "hyd.json": "EnvironmentEnergy/OpenData/MapServer/5",
+    "walks.json": "Infrastructure/OpenData/MapServer/5",
+    "curbs.json": "Infrastructure/OpenData/MapServer/6",
+}
 # Laser classes kept: 6 building, 2 ground, 3 to 5 plants. Depth 8 is a few points per 10 square feet.
 KINDS, DEPTH = {"b6": (6,), "g2": (2,), "t5": (3, 4, 5)}, 8
 
@@ -69,7 +72,42 @@ def layer(path, base, name, bounds, step, fields):
     print(path.name, len(found))
 
 
+def street_layer(path, service):
+    """The city's current MapServer layers use lowercase IDs and cap responses."""
+    def request(**params):
+        url = PORTAL + service + "/query?" + urllib.parse.urlencode({"f": "json", **params})
+        reply = json.loads(get(url))
+        if "error" in reply:
+            raise SystemExit(f"{service}: {reply['error']}")
+        return reply
+
+    region = "750980,2949280,777635,2961925"
+    ids = sorted(set(request(where="1=1", geometry=region, geometryType="esriGeometryEnvelope",
+                             inSR=2249, returnIdsOnly="true")["objectIds"]))
+
+    def chunk(batch):
+        result = request(objectIds=",".join(map(str, batch)), outFields="*", geometryPrecision=2,
+                         outSR=2249, returnGeometry="true")
+        if result.get("exceededTransferLimit"):
+            if len(batch) == 1:
+                raise SystemExit(f"{service}: transfer limit for object {batch[0]}")
+            half = len(batch) // 2
+            return chunk(batch[:half]) + chunk(batch[half:])
+        return result["features"]
+
+    with ThreadPoolExecutor(3) as pool:
+        batches = [ids[i:i + 190] for i in range(0, len(ids), 190)]
+        rows = [f for page in pool.map(chunk, batches) for f in page]
+    if not rows or len(rows) != len(ids):
+        raise SystemExit(f"{service}: expected {len(ids)} rows, received {len(rows)}")
+    path.write_text(json.dumps(rows, separators=(",", ":")))
+    print(path.name, len(rows))
+
+
 def scan(folder, box):
+    import laspy
+    import numpy as np
+    from pyproj import Transformer
     ept = json.loads(get(SCAN + "ept.json"))
     b = ept["bounds"]
     size = b[3] - b[0]
@@ -108,6 +146,10 @@ def scan(folder, box):
 if __name__ == "__main__":
     folder = Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=True)
+    for name, service in STREETS.items():
+        street_layer(folder / name, service)
     for name, base, service, bounds, step in LAYERS:
-        layer(folder / name, base, service, bounds, step, FIELDS.get(name, "*"))
-    scan(folder, (-10000, -15000, 16500, 2500))
+        if name == "roads.json" or "--streets" not in sys.argv:
+            layer(folder / name, base, service, bounds, step, FIELDS.get(name, "*"))
+    if "--streets" not in sys.argv:
+        scan(folder, (-10000, -15000, 16500, 2500))

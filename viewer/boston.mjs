@@ -1,13 +1,16 @@
 // Boston, seen across the Charles from Cambridge, its bridges and the drone. boston/build.py makes
 // the data: mapped outlines, measured roof heights, ground, trees and one picture of the streets.
 // Everything here is a light shell for a distant view. Boston is off the map, like Somerville: it has no
-// streets to walk, records to open or search results, and the drone stops at the usual edge.
+// streets to walk, records to open or search results, and the drone stays within the surveyed ground.
 import * as T from "three";
 import earcut from "earcut";
 import { finishBoston, front, huntingtonCap, roofScreen } from "./boston-fronts.mjs";
 import { streetSkyGLSL } from "./street-sky.js";
 import { art } from "./architecture.js";
 import { aerialFinish, contactSteps } from "./aerial-surface.mjs";
+import { marathon } from "./boston-marathon.mjs";
+import { eliotBank, approachHeight, fieldLights } from "./boston-eliot.mjs";
+import { streetDetail } from "./boston-streets.mjs";
 import { graphics } from "./summer-preview.mjs";
 import { distantTrees, applyCrownViews, crownSize } from "./distant-trees.mjs";
 import { shell } from "./far-city.mjs";
@@ -64,12 +67,18 @@ export function hazy(mat, key, more = (shader) => shader, air = haze) {
 
 // Retain the flat fallback if the map failed to load. The High shader
 // reads the painted map's UVs and keeps each town's own haze uniform.
-export function* townGround(g, map, data, detailed, compact, air = haze) {
+export function* townGround(g, map, data, detailed, compact, air = haze, streets = null) {
   const material = new T.MeshLambertMaterial(map ? { map } : { color: 0x8c9078 });
-  if (!detailed || !map) return new T.Mesh(g, hazy(material, "ground", undefined, air));
-  const contacts = yield* contactSteps(data,compact);
-  material.addEventListener("dispose", () => contacts.dispose());
-  return new T.Mesh(g,hazy(material,"aerial-ground",shader => aerialFinish(shader,contacts),air));
+  const contacts = detailed && map ? yield* contactSteps(data,compact) : null;
+  material.addEventListener("dispose", () => {
+    contacts?.dispose();
+    streets?.dispose();
+  });
+  const key = (contacts ? "aerial-ground" : "ground") + (streets ? "-streets" : "");
+  return new T.Mesh(g,hazy(material,key,shader => {
+    if (contacts) aerialFinish(shader,contacts);
+    streets?.finish(shader, !!contacts);
+  },air));
 }
 
 // A lumpy crown, darker underneath, with leaves suggested by speckle.
@@ -485,12 +494,12 @@ export function* fill(group, { tiles, trees: planted, groundAt, compact, air = h
   return { walls, leaf };
 }
 
-export function* bostonSteps({ data, map = null, river = null, compact = false, detailed = graphics === "full" }) {
+export function* bostonSteps({ data, map = null, roads = null, river = null, compact = false, detailed = graphics === "full" }) {
   const [west, south, east, north] = data.box, group = new T.Group(), wide = east - west, deep = north - south;
   group.name = "Boston";
   if (river) group.add(wholeRiver(river));
   // Land, with a wall down to the river.
-  const at = data.points, n = at.length / 3, land = new Float32Array(at.length), uv = new Float32Array(2 * n);
+  const { points:at, tris } = eliotBank(data), n = at.length / 3, land = new Float32Array(at.length), uv = new Float32Array(2 * n);
   for (let i = 0; i < n; i++) {
     land.set([at[3 * i], at[3 * i + 2] / 10, -at[3 * i + 1]], 3 * i);
     uv.set([(at[3 * i] - west) / wide, (at[3 * i + 1] - south) / deep], 2 * i);
@@ -498,18 +507,19 @@ export function* bostonSteps({ data, map = null, river = null, compact = false, 
   const g = new T.BufferGeometry();
   g.setAttribute("position", new T.BufferAttribute(land, 3));
   g.setAttribute("uv", new T.BufferAttribute(uv, 2));
-  g.setIndex(data.tris);
+  g.setIndex(tris);
   g.computeVertexNormals();
   const cells = new Map();
-  for (let i = 0; i < data.tris.length; i += 3) {
-    const [a, b, c] = [0, 1, 2].map((k) => 3 * data.tris[i + k]), xs = [at[a], at[b], at[c]], ys = [at[a + 1], at[b + 1], at[c + 1]];
+  for (let i = 0; i < tris.length; i += 3) {
+    const [a, b, c] = [0, 1, 2].map((k) => 3 * tris[i + k]), xs = [at[a], at[b], at[c]], ys = [at[a + 1], at[b + 1], at[c + 1]];
     for (let u = Math.floor(Math.min(...xs) / 400); u <= Math.max(...xs) / 400; u++)
       for (let v = Math.floor(Math.min(...ys) / 400); v <= Math.max(...ys) / 400; v++) {
         const key = u + "," + v;
         cells.has(key) ? cells.get(key).push(i) : cells.set(key, [i]);
       }
   }
-  const ground = yield* townGround(g, map, data, detailed, compact);
+  const streets = streetDetail(roads,compact);
+  const ground = yield* townGround(g, map, data, detailed, compact, haze, streets);
   ground.name = "Boston ground";
   group.add(ground);
   yield;
@@ -518,6 +528,8 @@ export function* bostonSteps({ data, map = null, river = null, compact = false, 
 
   const { step, cols, values } = data.grid;
   const groundAt = (x, y) => {
+    const approach = approachHeight(x,y,at,tris,cells);
+    if (approach != null) return approach;
     const u = Math.min(cols - 1.001, Math.max(0, (x - west) / step)), v = Math.min(values.length / cols - 1.001, Math.max(0, (y - south) / step));
     const i = Math.floor(u), j = Math.floor(v), s = u - i, t = v - j, k = j * cols + i;
     return ((values[k] * (1 - s) + values[k + 1] * s) * (1 - t) + (values[k + cols] * (1 - s) + values[k + cols + 1] * s) * t) / 10;
@@ -534,14 +546,16 @@ export function* bostonSteps({ data, map = null, river = null, compact = false, 
       for (let k = 0; k <= n; k++)
         for (const u of [-90, -30, 30, 90]) for (const v of [-90, -30, 30, 90]) planted.add(spot(x + (a - x) * k / n + u, y + (b - y) * k / n + v));
     }
+  const fields = fieldLights(tile,kit,groundAt);
   for (let i = 0; i < data.trees.length; i += 3) {
     const x = data.trees[i], y = data.trees[i+1];
     if (planted.has(spot(x,y)) || underComputingCenter(x,y) || campusClearings.some(r => inside(r,x,y))) continue;
-    tile(x,y).trees.push(i);
+    if (!fields.replace(x,y,data.trees[i+2])) tile(x,y).trees.push(i);
   }
   const { walls, leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact, detailed });
   const special = yield* landmarks({ walls, groundAt, compact, detailed });
   group.add(special);
+  const memorialTop = marathon({ data, group, batch, kit, hazy });
   group.updateMatrixWorld(true);
   group.traverse((mesh) => {
     mesh.matrixAutoUpdate = false;
@@ -549,22 +563,24 @@ export function* bostonSteps({ data, map = null, river = null, compact = false, 
   });
   return {
     group,
+    loadStreets: streets.load,
     groundAt,
     // Whether a point is on the Boston land drawn here, short of its far edges.
     on(x, y) {
       if (x < west + 300 || x > east - 300 || y < south + 300) return false;
       return (cells.get(Math.floor(x / 400) + "," + Math.floor(y / 400)) ?? []).some((i) => {
-        const [a, b, c] = [0, 1, 2].map((k) => 3 * data.tris[i + k]);
+        const [a, b, c] = [0, 1, 2].map((k) => 3 * tris[i + k]);
         const side = (p, q) => (at[q] - at[p]) * (y - at[p + 1]) - (at[q + 1] - at[p + 1]) * (x - at[p]);
         const u = side(a, b), v = side(b, c), w = side(c, a);
         return (u >= 0 && v >= 0 && w >= 0) || (u <= 0 && v <= 0 && w <= 0);
       });
     },
     // The highest roof or landmark here, and the highest thing under the drone.
-    roofAt(x, y) { return Math.max(roofAt(x, y), special.userData.topAt(x, y)); },
+    roofAt(x, y) { return Math.max(roofAt(x, y), special.userData.topAt(x, y), memorialTop(x,y), fields.topAt(x,y)); },
     topAt(x, y) { return Math.max(groundAt(x, y), this.roofAt(x, y)); },
     // Clear air shows the skyline from the far side of the basin. Rain and mist still close in.
-    update(density, bright) {
+    update(density, bright, x, y, height) {
+      streets.update(x,y,height == null ? 0 : height - groundAt(x,y));
       haze.value = density;
       clear.value = bright ? 1 : 0;
     },

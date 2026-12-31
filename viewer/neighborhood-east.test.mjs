@@ -165,6 +165,8 @@ test("Direct links look past the other buildings on the same lot to distinct ent
     [18014, sites.get(18014).study.courtView],
     [18000, sites.get(18000).study.courtView],
     [18001, sites.get(18001).study.courtView],
+    [18125, sites.get(18125).study.courtView],
+    [18126, sites.get(18126).study.courtView],
     [18018, sites.get(18018).study.courtView],
     [18019, sites.get(18019).study.courtView],
     [18123, sites.get(18123).study.courtView],
@@ -228,6 +230,41 @@ test("Close and street-distance branches clear the walls and open decks", () => 
   const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
   const byRow = new Map(B.map(b => [b[4], b]));
   const mesh = () => ({ pos: [], uv: [], col: [], ix: [], off: [], tone: [], fade: [] });
+  // A shopfront opts in with the same district guard as its wall. At
+  // Western and Hews two limits meet beside the striped awning.
+  for (const [row, ids] of [
+    [4727, [7021, 50153]], [4732, [5585, 6981, 15793]], [4744, [7035]], [5263, [8746, 50213]],
+  ]) {
+    for (const i of ids) {
+      const source = shapeAt(i), point = points[i];
+      const original = structuredClone(source);
+      const { variant, facade, ...other } = auburnTree(i, point, source, byRow, true);
+      assert.equal(variant, "shopfront-" + row);
+      assert.equal(facade.length, i === 7021 ? 2 : 1);
+      assert.deepEqual(other, original);
+      assert.deepEqual(source, original);
+      assert.equal(auburnTree(i, point, source, byRow, false), source);
+      assert.equal(auburnTree(i, point, source, new Map(), true), source);
+      assert.equal(auburnTree(i, point.with(1, point[1]+1), source, byRow, true), source);
+      for (const changed of [{ variant: "previous" }, { facade: [] }, { seed: -1 }, { near: [] },
+        { scientific: "different" }, { row: source.row.with(0, 0) }]) {
+        const edited = { ...source, ...changed };
+        assert.equal(auburnTree(i, point, edited, byRow, true), edited);
+      }
+      for (const level of [0, 1, 2]) {
+        const { wood, leaves } = generateTrees({ Vector3 }, [
+          [0, 0, point[2], level === 2, "", i, { ...source, facade, variant }, level],
+        ], 0, true, true);
+        for (const [east, north, gap, height] of facade) {
+          assert.ok(Math.abs(Math.hypot(east, north) - 1) < 0.0001);
+          for (const { pos } of [wood, leaves]) for (let k = 0; k < pos.length; k += 3) {
+            const toward = pos[k] * east - pos[k + 2] * north;
+            if (pos[k + 1] <= height) assert.ok(toward < gap, "tree " + i + " level " + level);
+          }
+        }
+      }
+    }
+  }
   for (const [row, trees, count] of [
     [4256, [6020], 0], [4299, [5204, 5205, 5244], 4], [4290, [5215, 5217, 5218, 5231, 5232, 5233], 6],
     [376, [52834], 0],
@@ -239,6 +276,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     [18014, [41337], 0],
     [18123, [46636, 46639], 0],
     [18001, [841], 0],
+    [18126, [33640, 34032], 0], [18125, [33640, 33645], 0],
     [18018, [33256], 0], [18019, [33247, 33249, 33251], 0],
     [2369, [48796, 48798, 48803, 48804], 0],
     [2811, [40755, 40756, 40760, 40761, 40763, 40764], 0],
@@ -271,7 +309,14 @@ test("Close and street-distance branches clear the walls and open decks", () => 
     assert.equal(decks.length, count);
     const tops = roof.map(path => [Math.max(...path.map(p => p[2])), path]);
     const front = sites.get(row).frames[0];
-    const additions = row === 18123 ? [
+    const additions = row === 18126 ? [
+      // The western eave and garden platform, then the back wall.
+      [32.1, 33.65, -1.94, 20.92, 26.34, 25.63], [32.11, 37.08, 11.54, 21.06, 4.1],
+      [-5.65, 20.97, 1.98, 27.84, 33.68],
+    ] : row === 18125 ? [
+      [-2.96, -2.26, 1.88, 21.48, 29.15, 24.38], [-2.26, 13.85, 20.94, 21.78, 29.17],
+      [22.28, 35.82, 23.75, 24.03, 25.13, 14.3],
+    ] : row === 18123 ? [
       // West fascia and terrace rail, north casings and well, then
       // the open patio on the two garden photographs.
       [-.31, .16, .02, 12.42, 32.49], [.33, 1.04, 12.4, 22.75, 26.11],
@@ -416,9 +461,10 @@ test("Close and street-distance branches clear the walls and open decks", () => 
       if ([1169, 2811, 2823, 4317, 4579, 5577, 5536, 5600, 4878, 4405, 5452, 5753, 5903, 5654].includes(row)) assert.equal(limits, undefined);
       const fitted = auburnTree(i, point, source, byRow, true);
       const fitName = { 376: "franklin-corner", 2979: "clifton", 2369: "lancaster", 18014: "jefferson-five", 18001: "griswold-street", 18018: "thingvalla-18018", 18019: "thingvalla-18019", 18123: "hubbard-court", 6609: "amory-court", 5987: "broadway-court", 4186: "decatur", 3841: "allston-court", 6279: "elm-porch", 6727: "elm-bay", 993: "elm-gable", 3049: "rice-gable", 4298: "perry-path", 3860: "pearl-yard", 3778: "putnam-bay", 4316: "rollins-court", 4917: "soden-court", 5693: "webster-corner", 4172: "brookline-corner", 4089: "prince-court", 4078: "erie-bay", 3870: "hamilton-porch", 5764: "otis-porch", 4340: "lopez-bays" }[row];
-      if (fitName) {
+      const terrace = row === 18125 || row === 18126;
+      if (fitName || terrace) {
         const { variant, facade, ...retained } = fitted;
-        assert.equal(variant, fitName);
+        assert.equal(variant, terrace ? i === 33640 ? "holworthy-18126-18125" : "holworthy-" + row : fitName);
         assert.deepEqual(retained, source);
         for (const [east, north, gap, h] of facade) {
           assert.ok(Math.abs(Math.hypot(east, north) - 1) < 1e-6 && gap > 0 && h > 0);
@@ -452,7 +498,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
             const fade = leafFade instanceof Uint16Array ? k => DataUtils.fromHalfFloat(leafFade[k]) : k => leafFade[k];
             // A distant leaf can span an entire porch even with every
             // corner clear. Check the triangles as the cards shrink.
-            if (leafFade && (side || (level === 2 && [18001, 18018, 18019, 18123, 376, 2369, 3841, 6279, 6727, 993, 3049, 3778, 3870, 5764, 4340, 4298, 3860, 6609, 5987, 4186].includes(row)))) {
+            if (leafFade && (side || (level === 2 && [18001, 18018, 18019, 18123, 18125, 18126, 376, 2369, 3841, 6279, 6727, 993, 3049, 3778, 3870, 5764, 4340, 4298, 3860, 6609, 5987, 4186].includes(row)))) {
               const frame = side ?? front;
               const bounds = boxes.map(([l, r, s, t, h, bottom = 0]) =>
                 new Box3(new Vector3(l, s, bottom), new Vector3(r, t, h)));
@@ -482,6 +528,12 @@ test("Close and street-distance branches clear the walls and open decks", () => 
           return false;
         }
         for (const level of [0, 1, 2]) assert.ok(!conflict(fitted, level), "tree " + i + " at level " + level);
+        if (i === 33640) {
+          const single = auburnTree(i, point, source, new Map([[row,b]]), true);
+          assert.equal(single.variant, "holworthy-" + row);
+          assert.deepEqual(single.facade, row === 18125 ? facade.slice(2) : facade.slice(0,2));
+          for (const level of [0, 1, 2]) assert.ok(!conflict(single, level));
+        }
         if (i === 52727 || i === 55401 || i === 51536) {
           const other = withPhotos(i);
           const original = i === 51536 ? [[.840524, -.541774, 16.46, 47]] :
@@ -504,7 +556,7 @@ test("Close and street-distance branches clear the walls and open decks", () => 
         }
         const plain = auburnTree(i, point, source, byRow, false);
         assert.equal(plain, source);
-        assert.ok(conflict(plain, i === 3340 || i === 56483 || i === 53831 ? 2 : 0), "original conflict " + i);
+        assert.ok(conflict(plain, [3340, 56483, 53831, 34032].includes(i) ? 2 : 0), "original conflict " + i);
         assert.ok(!conflict(auburnTree(i, point, source, byRow, true), 0), "second visit " + i);
         continue;
       }
@@ -838,6 +890,83 @@ function closedShell(display) {
   }
   for (const e of edges) assert.ok(edges.has(e.split("/").reverse().join("/")));
 }
+
+test("Three Holworthy entrances keep their two footprints, raised corners and distinct permit references", () => {
+  const terrain = createTerrain(JSON.parse(readFileSync(new URL("../data/terrain.json", import.meta.url))));
+  for (const [row, id, lots, record, panes, sections, stairs] of [
+    [18126, "279-35", [[8793,96.6252],[10897,3.3748]], 290017, 51,
+      [[1,11,23.05], [22,.68,-Infinity], [22,2.22,23.05], [35,26,33.68], [41,2,23.05]],
+      [[-12.295,6.47,4.02,6], [29.285,4.91,4.28,4], [-21.15,-6.24,3.68,7]]],
+    [18125, "279-41", [[10897,100]], 1145216, 37,
+      [[1,2,25.13], [14,8,36.58], [14,31,25.13], [26,8,15.14], [26,27,-Infinity]],
+      [[13.24,3.79,4.31,7]]],
+  ]) {
+    const { b, study, display, roof, faces, frames } = sites.get(row);
+    assert.equal(b[0], id);
+    assert.deepEqual(b[5], lots);
+    assert.equal(districtStudy(b, false), undefined);
+    assert.ok(exteriorSource(row, study).url.endsWith("id=" + record));
+    assert.match(study.exteriorNote, /predates/);
+    if (row === 18125) assert.match(study.exteriorNote, /active permit/);
+    closedShell(display);
+    for (const changed of [b.with(0, "279-32"), b.with(1, 26), b.with(2, "OUTBLDG"),
+      b.with(3, [[b[3][0][0].with(0, -105798)]]), b.with(4, row === 18125 ? 18126 : 18125),
+      b.with(5, [[10897, 99]]), b.with(6, ["survey"])]) {
+      assert.equal(districtStudy(changed), undefined);
+      assert.equal(study.fittedFallback(changed), undefined);
+    }
+    const [X,Y,x,y] = b[3][0][0].map(t => t / 10);
+    const w = Math.hypot(x-X, y-Y), u = (x-X)/w, v = (y-Y)/w;
+    for (const [s, d, target] of sections) {
+      const top = Math.max(...roof.map(t => roofHeight(X+u*s+v*d, Y+v*s-u*d, t)));
+      assert.ok(top === target || Math.abs(top-target) < .001, [row,s,d,top]);
+    }
+    const base = buildingSite(b, terrain, streets).base;
+    const rise = (x, y) => terrain.elevationAt(x, y) - base;
+    assert.equal(frames.filter(f => f.front).length, 1);
+    for (const view of [trace(row, 30, false, rise), trace(row, 212, true, rise)]) {
+      assert.equal(view.glass.length, panes);
+      assert.deepEqual(view.sign.map(({args}) => args[5]), [row === 18125 ? "8" : "4"]);
+      // Undo each quarter turn and standoff, then check the four
+      // corners and center against the triangulated wall behind it.
+      const glass = view.glass.map(({ f, args: [x, y, d, w, h, , , turn] }) => {
+        const c = Math.cos(turn), s = Math.sin(turn);
+        const a = x - .29*s, t = d - .29*c;
+        return { f: { X: f.X+f.u*a+f.v*t, Y: f.Y+f.v*a-f.u*t, base: 0,
+          u: f.u*c-f.v*s, v: f.v*c+f.u*s }, args: [0,y,.29,w,h] };
+      });
+      checkBacking(row, { glass }, faces);
+      for (const [x, d, top, n] of stairs) {
+        const treads = view.box.filter(({args: [a,,z,,h]}) =>
+          h === .096 && Math.abs(row === 18126 ? a-x : z-d) < .001);
+        assert.equal(treads.length, n-1);
+        const floor = treads[0].f.rise(x,d) + .39, step = (top-floor)/n;
+        assert.ok(step > .4 && step < .63);
+        for (const [j, {args}] of treads.entries())
+          assert.ok(Math.abs(args[1]+.096-floor-step*(j+1)) < .001);
+      }
+    }
+  }
+});
+
+test("The terrace paving meets sidewalk 752 and the return at the steps of 8", () => {
+  const { apron, gravel } = trace(18126);
+  const [{ f, args: [way] }] = apron.filter(g => g.args[3] === "asphalt");
+  const [a,b] = unpack(streets.walks[752][0]).slice(9,11);
+  const at = (r,[x,d]) => [r.X+r.u*x+r.v*d, r.Y+r.v*x-r.u*d];
+  for (const p of way.slice(1,3)) {
+    const [x,y] = at(f,p);
+    const t = (y-a[1])/(b[1]-a[1]);
+    assert.ok(t > 0 && t < 1 && Math.abs(x-a[0]-t*(b[0]-a[0])) < .02);
+  }
+  const join = apron.find(g => g.args[0].some(p => p[0] === way[3][0] && p[1] === way[3][1]) &&
+    g.args[3] !== "asphalt");
+  const [x,y] = at(f,join.args[0][1]);
+  const [end] = trace(18125).apron;
+  const [u,v] = at(end.f,end.args[0][2]);
+  assert.ok(Math.hypot(x-u,y-v) < .02);
+  assert.equal(gravel.length,2);
+});
 
 test("The two houses at 85 Griswold share one address but have different roof cuts", () => {
   const lot = P[10177];

@@ -636,6 +636,12 @@ function approachFor(b) {
 // On these narrow frontages the lot centre is behind foliage or faces
 // the next entrance. Tie each sight line to its model and street feature.
 const frontageViews = new Map([
+  // 28 Willow. Aim above the sidewalk crowd between the two street trees.
+  ["6003.bin?v=ced1dc24d962", [[5182.352, -2620.674, 5161.25, -2597.72, 15.25],
+    streets => streets.walks?.[2340]?.[0]?.slice(52, 56).join() === "51672,-26159,51743,-26186"]],
+  // 16 Fifth. Face the dark entry beside the two low windows.
+  ["6804.bin?v=57685b788f5b", [[7871.452, -1995.847, 7897.323, -2001.801, 9],
+    streets => streets.walks?.[5570]?.[0]?.slice(150, 154).join() === "78859,-20105,78899,-19874"]],
   // 9 Hamlin. Look toward the gable from Hamlin, clear of 107 Webster.
   ["5352.bin?v=2f1e066f9001", [[5225.537, -3119.312, 5200.697, -3102.212, 10.25],
     streets => streets.walks?.[410]?.[0]?.slice(72, 76).join() === "52183,-30945,51952,-31775"]],
@@ -922,6 +928,8 @@ export function houseSeats(byRow, active, terrain, site, seats) {
     if (row === 4566) seat.skirtLimit = -.18;
     // Exclude the casing of Gilmore’s low glass block from the footing.
     if (row === 4672) seat.skirtLimit = -.2;
+    // Keep the lower window frame at 16 Fifth separate from the brick footing.
+    if (row === 6804) seat.skirtLimit = -.32;
     // Keep the front basement sash on the rear house clear of the skirt.
     if (row === 6073) seat.skirtLimit = -.5;
     if (row === 1949) seat.skirtLimit = -.03;
@@ -1309,6 +1317,15 @@ const lobbyGlass = new Map([
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Weathered shakes around the blue screens and the octagonal light.
+  ["4956.bin?v=1a52b950200d", ["572-22", { "#776c61": "cedar" }]],
+  ["6003.bin?v=ced1dc24d962", ["418-24", { "#6d4a47": "cedar", "#84605a": "brick" }]],
+  // Masonry below the Warren Street awning, visible under both windows.
+  ["6899.bin?v=792487f12267", ["373-13", { "#4c3f3d": "brick" }]],
+  // Different houses beside 109 Gore. The two basement lights on
+  // Fifth face its sloping sidewalk, across the brick base.
+  ["6756.bin?v=d59b51c8c5e3", ["393-28", { "#a4573a": "brick" }]],
+  ["6804.bin?v=57685b788f5b", ["393-22", { "#8a5a4c": "brick" }]],
   // Hamlin. Estimate the newer teal from the 2023 and 2024
   // elevations. At Eighth St the painted lower story sits
   // below the rows of cedar shingles seen in photo-0.
@@ -1436,6 +1453,8 @@ function readDeltas(bytes, offset, target, stride) {
 // Absolute vertical component of the face normal on each slate skirt.
 // Exclude the cornice and dormers, particularly the arched ones on Inman.
 const mansards = new Map([
+  // Warren. The lower flare is separate from the four steep slopes.
+  ["6899.bin?v=792487f12267", ["373-13", "#77695f", .15, .219]],
   // Only the dark skirt between the four Spring Street dormers.
   ["5351.bin?v=247ef10b0069", ["504-16", "#4b4a4b", .13, .17]],
   // Pleasant and Magazine. Only the steep skirts take slate courses.

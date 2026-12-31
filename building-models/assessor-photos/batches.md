@@ -18,7 +18,7 @@ Do two or three buildings yourself first. You need to know what a good one looks
 | 7. Compare attached houses | You | `neighbors.py` has no unexplained `LOOK` lines |
 | 8. Final look | A person | You have looked at every overlay |
 | 9. Clean up | You | The work folders of finished rows are cleared |
-| 10. Share | You | One pull request with only spec files |
+| 10. Share | You | One pull request with only the spec files and [the updated index](sharing.md#update-the-index) |
 
 **Don't skip the pilot.** A misunderstanding in five buildings takes minutes to fix. In fifty it costs the whole batch.
 

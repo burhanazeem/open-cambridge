@@ -87,6 +87,15 @@ HAMLIN_SCREEN = (5352, "491-9", "66e7584118ea")
 EIGHTH_SCREEN = (5658, "472-8", "36cfdcdd88ce")
 FULKERSON_ROW = (5735, "467-5", "dd0602ebd751")
 HARVARD_STEPS = (5931, "453-1", "218885dcac99")
+FRANKLIN_SCREEN = (4956, "572-22", "8ffade0fd920")
+WILLOW_LIGHT = (6003, "418-24", "20eb3b218b9b")
+COLUMBIA_STAIR = (6040, "434-20", "795d452ec4f4")
+COLUMBIA_PAIR = (6124, "434-15", "ac0f52ec2c62")
+WARREN_SHOP = (6899, "373-13", "6a5d621d011e")
+PLEASANT_DRIVE = (4520, "642-31", "3f9924f39d3c")
+WEBSTER_SCREENS = (5839, "459-8", "3696ae8c2917")
+GORE_LIGHTS = (6756, "393-28", "2c9caad651ac")
+FIFTH_FAN = (6804, "393-22", "aa8e13900d48")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -371,6 +380,16 @@ def fit_flight(vertices, landing, measured, lawn):
 # For each flight: steps, rails, feet, axis and stations along the rail,
 # then number of rises, landing, surveyed foot and displayed foot.
 GARDEN_FLIGHTS = {
+    WILLOW_LIGHT: [
+        # The front steps meet the sidewalk. Seating them at the saved
+        # grade instead buries the little two-light cellar window.
+        ("entry steps", (), (), 0, -27.1, -29.2, 3, 2.2, .64645, .13),
+    ],
+    COLUMBIA_PAIR: [
+        # Clear the lower door on the return without burying the
+        # lowest rise at the street. Keep the estimated eight rises.
+        ("front steps", (), (), 0, -47.6, -54.1, 8, 4.3, -.6936, .19),
+    ],
     FAIRMONT_BRACKETS: [
         # The granite tread at .95 sits BELOW the flight of wooden steps.
         # Without the offset there is a .056 ft sliver above the granite.
@@ -836,15 +855,48 @@ def street_lights(key, name, face, a, b, bottom, top):
             arc = np.linspace(i*np.pi/4+.038, (i+1)*np.pi/4-.038, 6)
             face -= build.outline([(mid+.97*r*np.cos(t), top-1.641+.99*r*np.sin(t))
                                    for r, angles in ((1, arc), (.18, arc[::-1])) for t in angles])
+    elif key == FRANKLIN_SCREEN:
+        # One large screen over four smaller panels.
+        face -= rectangle(mid, 4.682, 1.376, 2.79)
+        for y in (mid-.371, mid+.371):
+            for z in (2.26, 3.455):
+                face -= rectangle(y, z, .626, 1.066)
+    elif key == COLUMBIA_STAIR:
+        # 319 Columbia. Six lights above two long panels, photo-0.
+        for y in (mid-.631, mid, mid+.631):
+            for z in (8.854, 9.491):
+                face -= rectangle(y, z, .555, .551)
+    elif key == WARREN_SHOP:
+        if name == "shop door":
+            face -= rectangle(mid, 1.729, 1.846, 4.737)
+        else:
+            # Separate entrance beside the display windows.
+            for i in range(4):
+                arc = np.linspace(i*np.pi/4+.05, (i+1)*np.pi/4-.05, 6)
+                face -= build.outline([(mid+.748*r*np.cos(t), 5.59+.762*r*np.sin(t))
+                                       for r, angles in ((1, arc), (.218, arc[::-1])) for t in angles])
+    elif key == GORE_LIGHTS:
+        # Two small lights over the four fielded panels on 111 Gore.
+        for y in (mid-.547, mid+.547):
+            face -= rectangle(y, 6.127, .884, .856)
+    elif key == FIFTH_FAN:
+        # The four sectors, central boss and raised panels are estimates
+        # from photo-1. Keep the narrower dark sash inside the white frame.
+        for i in range(4):
+            angles = np.linspace(i*np.pi/4+.04, (i+1)*np.pi/4-.04, 6)
+            face -= build.outline([(mid+.986*r*np.cos(t), 5.391+.932*r*np.sin(t))
+                                   for r, arc in ((1, angles), (.173, angles[::-1])) for t in arc])
     return face
 
 
 def screen_door(key, name, vertices):
-    """White storm doors with scalloped lights on Hamlin and Eighth."""
+    """White storm doors with scalloped lights on Hamlin, Eighth, Willow and Webster."""
+    webster = key == WEBSTER_SCREENS and name in ("front door left", "front door right")
     hamlin = key == HAMLIN_SCREEN and name == "back B door 1"
-    if not hamlin and not (key == EIGHTH_SCREEN and name == "entry door"):
+    willow = key == WILLOW_LIGHT and name == "front A door 1"
+    if not (hamlin or willow or webster or (key == EIGHTH_SCREEN and name == "entry door")):
         return
-    axis = 0 if hamlin else 1
+    axis = 0 if hamlin or willow or webster else 1
     x, a, bottom = vertices.min(axis=0)[[axis, 1-axis, 2]]
     back, b, top = vertices.max(axis=0)[[axis, 1-axis, 2]]
     leaf = build.outline([(a, bottom), (b, bottom), (b, top), (a, top)])
@@ -854,17 +906,29 @@ def screen_door(key, name, vertices):
     opening = [(y, low-z) for y, z in zip(edge, scallops)]
     opening += [(y, top-.67+z) for y, z in zip(edge[::-1], scallops)]
     light = build.outline(opening)
-    if not hamlin:
+    if willow:
+        light -= build.outline([(a, 7.938), (b, 7.938), (b, 8.055), (a, 8.055)])
+    elif not (hamlin or webster):
         # The Eighth St house also has a horizontal storm sash.
         light -= build.outline([(a, 7.854), (b, 7.854), (b, 8.018), (a, 8.018)])
     body = build.Manifold.extrude(leaf - light, back-x)
-    if hamlin:
+    if hamlin or willow or webster:
         return body.rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
     return body.rotate([90, 0, 0]).translate([0, back, 0]).to_mesh()
 
 
 def rounded_lights(key, name, vertices, faces):
     """Replace the rectangular cut in the leaf. Keep the glass, opening and frame."""
+    if key == PLEASANT_DRIVE and name == "entry door":
+        # Photo-0 looks along the garden side. The sash rail and plain
+        # kick plate are estimates. The saved opening faces local +Y.
+        a, y, low = vertices.min(axis=0)
+        b, back, high = vertices.max(axis=0)
+        face = build.outline([(a, low), (b, low), (b, high), (a, high)])
+        for u, v in ((4.62, 7.51), (7.62, 9.14)):
+            face -= build.outline([(a+.5, u), (b-.5, u), (b-.5, v), (a+.5, v)])
+        mesh = build.Manifold.extrude(face, back-y).rotate([90, 0, 0]).translate([0, back, 0]).to_mesh()
+        return mesh.vert_properties, mesh.tri_verts
     screen = screen_door(key, name, vertices)
     if screen is not None:
         return screen.vert_properties, screen.tri_verts
@@ -879,8 +943,13 @@ def rounded_lights(key, name, vertices, faces):
         solid = build.Manifold.extrude(glazed_leaf(key, a, b, bottom, top), back - x)
         mesh = solid.rotate([90, 0, 90]).translate([x, 0, 0]).to_mesh()
         return mesh.vert_properties, mesh.tri_verts
-    street = ((key == WESTERN_ARCH and name in ("entry door left", "entry door right")) or
+    street = ((key == GORE_LIGHTS and name == "front A door 1") or
+              (key == FIFTH_FAN and name == "front door") or
+              (key == WESTERN_ARCH and name in ("entry door left", "entry door right")) or
               (key == WESTERN_PAIR and name in ("entry door 1", "entry door 2")) or
+              (key == FRANKLIN_SCREEN and name == "front door") or
+              (key == COLUMBIA_STAIR and name == "front A door 1") or
+              (key == WARREN_SHOP and name in ("shop door", "side door")) or
               (key == HARVARD_STEPS and name == "front door") or
               (key == FRANKLIN_FAN and name == "front A door 1") or
               (key == GILMORE_BAY and name == "entry door") or
@@ -1015,8 +1084,34 @@ def panel_moulding(x, y, low, high, width, lip=.083):
             - build.box(x-.12, x+.12, a+lip, b-lip, low+lip, high-lip))
 
 
+def willow_trim(x, back, outside, inside):
+    """Fit the octagonal trim around the existing light, in local feet."""
+    def octagon(radius):
+        scale = radius / np.cos(np.pi/8)
+        return build.outline([(-10.535+scale*np.cos(t), 7.92+scale*np.sin(t))
+                              for t in np.arange(8)*np.pi/4+np.pi/8])
+    ring = octagon(outside) - octagon(inside)
+    return build.Manifold.extrude(ring, back-x).rotate([90, 0, 90]).translate([x, 0, 0])
+
+
 def paired_entry(site, name, v, f):
     """Keep the measured openings. Fit the visible leaf and stair within them."""
+    if site == WILLOW_LIGHT and name in ("front A window 2 casing", "front A window 2 frame"):
+        # Photo-0 distinguishes this light from the rectangles above it.
+        casing = name.endswith("casing")
+        trim = (willow_trim(-22.354, -21.965, 1.041, .645) if casing else
+                willow_trim(-22.006, -21.77, .735, .505))
+        mesh = trim.to_mesh()
+        return mesh.vert_properties, mesh.tri_verts
+    if site == COLUMBIA_STAIR and name == "steps 2":
+        # The saved estimate calls for six rises on the short rear
+        # drive. The scan-based adjustment leaves a single high block.
+        # The 2021 returns level off around x=27, then fall to the
+        # drive at 30.2. Estimate five rises to meet Walk's grade.
+        steps = build.total(build.box(23.7, 26.92+i*.82, -2.9, 3.3, -2.733, 2.6-i*.588)
+                            for i in range(5))
+        mesh = steps.to_mesh()
+        return mesh.vert_properties, mesh.tri_verts
     if site == FRANKLIN_FAN and name == "entry steps":
         # The kit spans the whole porch. In photo-0 the stair ends
         # between two newels at y -2.49 and 1.57, near x -14.55.
@@ -1179,6 +1274,41 @@ def harvard_entrance():
 
 def paired_woodwork(site):
     """Street details estimated from photo-0, limited to the saved revisions."""
+    if site == PLEASANT_DRIVE:
+        # The two painted consoles, dark box and pale front rail are
+        # visible in the two 6322 exposures. Keep the recorded brackets.
+        for x in (-9.8, -4.9):
+            yield "#97a8a5", build.hull([(u, y, z) for u in (x-.128, x+.128)
+                                         for y, z in ((15.6, 9.51), (15.6, 11.12), (17.24, 11.12))])
+            yield "#c5cfc9", build.box(x-.247, x+.247, 15.14, 15.76, 9.171, 9.328)
+        yield "#423c37", build.box(-10.494, -9.345, 15.015, 15.916, 5.732, 6.468)
+        yield "#2f3031", build.box(-10.569, -9.27, 15.032, 15.97, 6.409, 6.547)
+        yield "#e6e5df", build.box(-8.539, -6.261, 14.849, 14.966, 7.521, 7.609)
+    elif site == WEBSTER_SCREENS:
+        # In photo-1 both storm doors have a pierced upper half with a
+        # narrow rail above the solid lower panel.
+        for center in (4.85, 8.45):
+            yield "#ece8dd", panel_moulding(-20.2, center, 4.327, 6.556, 2.18, .093)
+            yield "#474545", build.box(-20.35, -20.163, center-1.32, center-1.233, 6.33, 6.77)
+    elif site == GORE_LIGHTS:
+        # Both sills meet the edge of the pavement. Depth and color
+        # are estimates. Keep them clear of the saved glass.
+        yield "#aaa69c", build.box(-13.032, -12.447, -7.793, -4.637, -.47, .585)
+        for y in (-6.832, -5.598):
+            for a, b in ((.939, 3.08), (3.777, 5.823)):
+                yield "#aa4725", panel_moulding(-12.5, y, a, b, 1.03, .076)
+        yield "#c28f4e", build.box(-12.599, -12.474, -6.741, -5.689, 3.273, 3.51)
+        yield "#694b29", build.box(-12.646, -12.554, -6.618, -5.812, 3.355, 3.455)
+    elif site == FIFTH_FAN:
+        yield "#afaca2", build.box(-10.754, -10.14, 6.237, 9.483, -.71, .379)
+        for y in (7.225, 8.495):
+            for a, b in ((.791, 3.845), (4.208, 5.098)):
+                yield "#54362a", panel_moulding(-10.2, y, a, b, 1.066)
+        # Narrow boards above the recessed door and flutes in the lintel.
+        for y in np.linspace(6.11, 9.48, 9):
+            yield "#b0aea6", build.box(-10.535, -10.46, y-.021, y+.021, 7.35, 11.234)
+        for y in np.linspace(4.392, 10.732, 17):
+            yield "#b1aea6", build.box(-10.997, -10.91, y-.03, y+.03, 11.29, 12.388)
     if site == FRANKLIN_FAN:
         yield from franklin_fan()
     elif site == FAIRMONT_BRACKETS:
@@ -1197,6 +1327,43 @@ def paired_woodwork(site):
         yield "#bbb6a8", build.box(-16.629, -16.488, 17.206, 18.05, 5.428, 5.681)
     elif site == HARVARD_STEPS:
         yield from harvard_entrance()
+    elif site == WILLOW_LIGHT:
+        yield "#d4d5d8", panel_moulding(-21.9, -5.84, 2.481, 4.692, 2.18)
+        yield "#47434a", build.box(-22.055, -21.851, -7.249, -7.122, 5.078, 5.527)
+        yield "#80848e", willow_trim(-22.18, -21.961, .647, .562)
+        # Pale projecting caps on the two exposed brick treads.
+        for x, z in ((-29.27, .82), (-28.32, 1.51)):
+            yield "#aaa39a", build.box(x, x+1.041, -13.251, -3.549, z-.074, z+.009)
+    elif site == COLUMBIA_STAIR:
+        for y in (6.586, 7.754):
+            yield "#67708b", panel_moulding(-22.7, y, 4.449, 8.452, .916)
+        # Both 2023 and 2024 City views show a dark door here,
+        # directly under the middle window. The old estimate stops
+        # at a window sill. Keep the upper light, extend the trim
+        # to the landing and estimate the opaque panel below it.
+        yield "#464341", build.box(24.558, 24.738, -.672, 1.872, 2.574, 6.513)
+        for y in (-1.019, 1.812):
+            yield "#dcdcd5", build.box(24.554, 24.854, y, y+.409, 2.594, 6.263)
+        # The cheek walls follow the fall of the stair in photo-0.
+        for y in (3.307, 10.107):
+            yield "#918e84", build.hull([(x, y+dy, z) for dy in (0, .686)
+                                          for x, h in ((-29.49, 2.152), (-26.54, 5.989))
+                                          for z in (-1.443, h)])
+    elif site == COLUMBIA_PAIR:
+        # The center rail is visible in photo-1. Post spacing and the
+        # tread below the door on the return are estimates.
+        yield "#343339", build.hull([(x, y, z+dz) for y in (.966, 1.095)
+                                     for x, z in ((-53.976, 3.519), (-47.455, 7.14))
+                                     for dz in (0, .15)])
+        for x, z, h in ((-53.756, .66, 3.701), (-50.912, 2.17, 5.296), (-47.51, 4.24, 7.211)):
+            yield "#302f33", build.box(x-.058, x+.058, .974, 1.087, z, h)
+        yield "#a6a49f", build.box(19.326, 23.1, -22.903, -21.333, -.598, .94)
+    elif site == WARREN_SHOP:
+        # A shallow hem below the awning. Do not infer shop lettering.
+        yield "#434754", build.box(-30.392, -30.303, -14.506, 17.306, 7.157, 7.291)
+        for y in (13.413, 14.337):
+            yield "#d1d3d2", panel_moulding(-28.2, y, 1.117, 5.235, .768)
+        yield "#524744", build.box(-28.383, -28.115, -10.941, -9.06, 5.437, 5.538)
 
 
 def howard_rail():

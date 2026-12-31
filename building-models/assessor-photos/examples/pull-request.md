@@ -20,4 +20,4 @@ Rows: ROW (ADDRESS), ROW (ADDRESS)
 
 **Please check.** WHAT YOU ARE LEAST SURE OF
 
-**Checks run.** `test_records.py`: RESULT
+**Checks run.** `test_records.py`: RESULT. `buildings/coverage.json` updated: YES OR NO

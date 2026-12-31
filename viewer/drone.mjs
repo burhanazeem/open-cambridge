@@ -15,6 +15,14 @@ const PACE = {
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const ease = (rate, dt) => 1 - Math.exp(-rate * dt);
 
+// Keep the usual 1,500-foot margin from the Cambridge navigator. A
+// loaded, illustrated Boston mesh has its own inset shoreline and survey
+// boundary. If that view goes away mid-flight, still allow a return.
+export function atFlightEdge(from, to, distance, last = 0, boston = null) {
+  if (distance <= 1500 || boston?.on(to.x,to.y)) return false;
+  return distance > last || !!boston?.on(from.x,from.y);
+}
+
 export function launch(x, y, ground, yaw) {
   return { x, y, z: ground + GEAR, vx: 0, vy: 0, vz: 0, yaw, turn: 0, pitch: 0, roll: 0, spin: 0, landed: false, rise: ground + 13, home: [x, y], homeYaw: yaw };
 }

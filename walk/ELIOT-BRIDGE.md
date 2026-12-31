@@ -5,7 +5,7 @@
 ## What is measured
 
 - **Deck heights and edges:** [2021 USGS lidar](../docs/audit/bridges.md), as the median of deck returns every 25 feet. Heights are relative to NAVD88.
-- **Alignment, pavement, sidewalks and lane lines:** the City's street data. It ends near the Boston bank, so the road stops there.
+- **Alignment, pavement, sidewalks and lane lines:** the City's street data on the bridge and [MassGIS roads and aerial measurements](../boston/streets.md) beyond its Boston end.
 - **Shore ends of the outer arches:** the City's water outline.
 
 ## What is drawn from photographs

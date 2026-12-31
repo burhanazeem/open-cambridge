@@ -46,6 +46,31 @@ These views were checked on 2026-12-31. The drawing contains no photographs.
 
 The date on the northwest gable was not legible in any view and is left blank. Tile spacing, iron anchors, glazing divisions, star ornaments and the pattern on the Bow Street side door, mostly hidden in the 2017 view, are estimates. The front steps fill the raised island in front of the tower and do not change where a visitor can walk. The survey, picking and Geometry view are unchanged.
 
+## The University Museum
+
+**16929 · 241-17 · Harvard Museum of Natural History, Museum of Comparative Zoology and Peabody Museum.** One footprint covers all three museums. The City gives it one height, 86.5 ft, and Walk has no matched City model. Walk had drawn a flat-topped block from the original pilot study. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.
+
+Ten roof solids follow first returns from the [USGS Central Eastern Massachusetts lidar, collected 2021-03-20 through 2021-04-24](https://www.fisheries.noaa.gov/inport/item/69417), read on 2026-12-31 from the [public point cloud](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json). Positions were transformed from EPSG 3857 to 2249 and heights measured above the seated base at 19.52 ft NAVD88.
+
+| Part | Ridge, ft | Eave, ft |
+| --- | --- | --- |
+| Central gable on Oxford Street | 82.9 | 62 |
+| North and south corner blocks | 81.5, 80.8 | 62.6 |
+| Ranges beside the gable | 72.4 | 61.9 |
+| North and south wings | 72.4, 72.6 | 61.7, 62.4 |
+| Courtyard cross wings | 72.0, 71.9 | 61.9, 62.4 |
+| Divinity Avenue end | 72.5 | 62.8 |
+
+These views were checked on 2026-12-31. The drawing contains no photographs.
+
+* [ajay_suresh, 7 November 2025](https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_Natural_History_(54940853196).jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shows the Oxford Street front: gable, half-round window, porch, window rows and piers.
+* [Daniel Hu, 14 July 2009](https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_Natural_History_-_panoramio.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shows the porch and its lettering.
+* [Pingswept, 27 February 2005](https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_Natural_History_050227.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), shows the stair beside the north block.
+* [Daderot, 21 December 2019](https://commons.wikimedia.org/wiki/File:Peabody_Museum,_courtyard_entrance_-_Harvard_University_-_Cambridge,_MA_-_DSC02650.jpg), CC0, shows the Peabody’s courtyard entrance.
+* [The City’s 2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=759882,2962942,760372,2963442&bboxSR=2249&imageSR=2249&size=1470,1500&format=jpg&f=image) shows dark metal on the center and north roofs, green copper on the south roofs, and the copper vents.
+
+No photograph here shows the north, south, Divinity Avenue or other courtyard walls. They repeat the Oxford Street bays as an estimate. The Divinity Avenue door repeats the courtyard entrance without its name panel lettering. The 2026 aerial also shows construction along the south side, which is not drawn.
+
 ## The Science Center
 
 **8498 · 266-18 · Harvard Science Center.** The City gives this footprint one height, 135.9 ft, and Walk has no matched City model. Walk had drawn it from the original pilot study with red brick and house windows. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.
@@ -70,6 +95,20 @@ These views were checked on 2026-12-31. The drawing contains no photographs.
 * [Jacob Rus, 2004](https://commons.wikimedia.org/wiki/File:Harvard_college_-_science_center.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), shows the white sun fins and the order of windows and panels on the west flank.
 
 No photograph here shows the north, east or courtyard elevations. Their windows are estimates over surveyed walls. Fin and panel spacing, the recessed ground floor and its piers are also estimates.
+
+## Brattle Hall
+
+**7349 · 355-8 · Brattle Hall, 40 Brattle Street.** The building is matched to City mesh E-3, dated 2010-04-14. Walls, roof planes, seven dormers, the side bay and both roof vents stay on that mesh. Walk had drawn it as an office with strip windows.
+
+The mesh carries the front marquee down to the ground as a solid block. The near display removes that block and closes the wall behind it, so the marquee hangs over the steps. Geometry, picking and movement keep the City shape.
+
+These sources were checked on 2026-12-31. The drawing contains no photographs.
+
+* [Biruitorul, 19 July 2008](https://commons.wikimedia.org/wiki/File:BrattleTheatreC.JPG), public domain, shows the brick gable straight on, with its arched window, crested marquee, steps and fenced basement areas.
+* [Beyond My Ken, 14 August 2017](https://commons.wikimedia.org/wiki/File:Brattle_Hall,_40_Brattle_Street,_Cambridge,_Massachusetts.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shows the clapboard side, tall windows, dormers and an awning on the passage.
+* [The City’s 2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=758348,2961287,758528,2961457&bboxSR=2249&imageSR=2249&size=1080,1020&format=jpg&f=image) shows green standing-seam metal over the front bay, red-brown shingles behind it, and both square vents.
+
+The brick ends and clapboard sides agree with the exterior record already in Walk. Window sizes, steps, railings and the flag were scaled from the photographs. The windows toward 42 Brattle Street and around the stage are estimates. Restaurant names in the photographs are left out because tenants have changed.
 
 ## Holyoke Street, Holyoke Place and Winthrop
 

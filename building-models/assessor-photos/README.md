@@ -10,6 +10,7 @@ You will turn one or more photos, a laser scan and a building outline into a sma
 
 - A Mac or Linux computer (on Windows, use WSL) with 3 GB free
 - Python 3.13 and Git
+- Node 24, only to update the building index before you share a model
 - An AI assistant that can look at images and run commands, or some patience to read photos yourself
 - An internet connection to prepare buildings. Modeling itself works offline
 

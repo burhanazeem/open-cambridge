@@ -3662,6 +3662,93 @@ test("the three address points on 539-7 share a shop roof, a hipped porch and th
   }
 });
 
+test("Western and Hews leaves the corner open below the red awning with two distinct lobbies to the west", () => {
+  const { frames, s, b, lot } = cases.get(4727);
+  assert.equal(b[0], "609-18");
+  assert.equal(s.address, "317 Western Ave");
+  assert.equal(lot[0], "323 Western Ave");
+  const section = (f, x, y) => [
+    [[x, y], [x + 0.1, y], [x, y + 0.1]].map(([t, h]) => [f.X + t * f.u, f.Y + t * f.v, h]),
+    null, { nx: f.v, ny: -f.u },
+  ];
+  for (const mode of [close, { mobile: true, fine: false, dist: 330 }]) {
+    const { panes, drawn: f, aprons } = trace(frames[0], s, mode);
+    const { drawn: side, panes: grille } = trace(frames[1], s, mode);
+    assert.equal(grille.length, 1);
+    assert.equal(panes.length, 14);
+    assert.equal(aprons.length, 2);
+    const door = panes.find(p => p[5] === 3 && p[7]);
+    assert.ok(door[2] < -1.4 && Math.abs(door[7] - Math.PI * 35.23 / 180) < 1e-6);
+    for (const [wall, x] of [[f, f.w - 1], [side, 1]]) {
+      assert.equal(wall.recess(section(wall, x, 4)).length, 0);
+      assert.equal(wall.recess(section(wall, x, 11)).length, 1);
+    }
+    for (const [x, expected] of [[20.45, 2.01], [33.68, 3.52]]) {
+      const [[[a]]] = f.recess(section(f, x, 4));
+      assert.ok(Math.abs((a[1] - f.Y) * f.u - (a[0] - f.X) * f.v - expected) < 1e-5);
+    }
+  }
+});
+
+test("The two sides of Dodge keep the angled entry opposite the gable and the downpipe clear of three high lights", () => {
+  const shop = cases.get(4732), gable = cases.get(4744);
+  for (const mode of [close, { mobile: true, dist: 320, fine: false }]) {
+    const corner = shop.frames.find(f => Math.abs(f.w - 9.78) < 0.02);
+    const { panes } = trace(corner, shop.s, mode);
+    assert.equal(panes.length, 4);
+    assert.equal(panes.filter(p => p[5] === 3).length, 1);
+    for (const [x, , z, w, , , , angle] of panes) {
+      assert.ok(z < -1 && Math.abs(z) > Math.abs(Math.sin(angle) * w / 2));
+      assert.ok(x < 5.43 ? angle > 0 : angle < 0);
+    }
+    const side = gable.frames.find(f => Math.abs(f.bearing - 269.01) < 0.14 && f.w > 24);
+    const lights = trace(side, gable.s, mode);
+    assert.equal(lights.panes.length, 3);
+    const [pipe] = lights.boxes.filter(b => b[4] > 14);
+    for (const [x, y, , w] of lights.panes) {
+      assert.ok(y > 7 && Math.abs(x - pipe[0]) > (w + pipe[3]) / 2 + 0.2);
+    }
+    assert.equal(trace(gable.frames[0], gable.s, mode).panes.length, 2);
+  }
+});
+
+test("The Putnam café has glazed returns, a clear landing and four openings above the fabric", () => {
+  const { frames: [f], s } = cases.get(5263);
+  for (const mode of [close, { mobile: true, fine: false, dist: 250 }]) {
+    const { panes, boxes, aprons } = trace(f, s, mode);
+    assert.equal(panes.filter(p => p[1] > 14).length, 4);
+    const returns = panes.filter(p => Math.abs(p[7]) === Math.PI / 2);
+    assert.deepEqual(returns.map(p => p[7]), [Math.PI / 2, -Math.PI / 2]);
+    const door = panes.find(p => p[5] === 3);
+    const [x, y, z, width] = boxes.find(b => b[3] > 8 && b[2] < 0 && b[5] === 3.95);
+    for (const p of returns) assert.ok(p[2] < 0 && Math.abs(p[0] - x) < width / 2);
+    for (const u of [x - width / 2, x + width / 2]) for (const d of [z - 1.975, z + 1.975]) {
+      const clearance = y + 0.737 - f.rise(u, d);
+      assert.ok(clearance > 0.36 && clearance < 0.72);
+    }
+    assert.ok(door[2] < -3 && Math.abs(door[1] - 0.53 - y - 0.735) < 0.001);
+    assert.ok(aprons[0][0].some(([, d]) => d > 2));
+  }
+});
+
+test("The 2021 Western and Putnam slopes retain every plan vertex, triangle and ground level", () => {
+  for (const [row, count] of [[4727, 8], [5263, 12]]) {
+    const { s, shape } = cases.get(row), original = structuredClone(shape);
+    const size = dimensions(shape), display = s.displayShape(shape, size);
+    assert.notEqual(display, shape);
+    assert.deepEqual(shape, original);
+    assert.equal(display.index, shape.index);
+    const changed = Array.from(display.vertices.keys()).filter(i => display.vertices[i] !== original.vertices[i]);
+    assert.equal(changed.length, count);
+    assert.ok(changed.every(i => i % 3 === 2 && display.vertices[i] > size.base + 9));
+    for (const k of ["vertices", "index"]) {
+      const other = structuredClone(shape);
+      other[k][0]++;
+      assert.equal(s.displayShape(other, size), other);
+    }
+  }
+});
+
 test("the selected wall receives its own storefront and panes stay on the original wall runs", () => {
   const failures = [];
   for (const [row, { frames, s }] of cases) {

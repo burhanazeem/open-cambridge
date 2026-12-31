@@ -29,6 +29,16 @@ This writes `building-models/specs/8004.json`. It holds the measurements, the ph
 
 Never change a photo's address or checksum in this file.
 
+## Update the index
+
+The project keeps an index of modeled buildings. Update it after you save, or the project's check will fail. This needs Node:
+
+```bash
+.venv/bin/python buildings/build.py
+```
+
+It rewrites `buildings/coverage.json`. Never edit that file by hand. If it has a merge conflict, take the version from `main` and run this again.
+
 ## Check
 
 ```bash
@@ -41,13 +51,13 @@ It should end with `OK`. Then look at what Git sees:
 git status --short
 ```
 
-**Only files in `building-models/specs/` should be listed.** If a photo or anything else shows up, find out why before going on.
+**Only files in `building-models/specs/` and `buildings/coverage.json` should be listed.** If a photo or anything else shows up, find out why before going on.
 
 ## Open a pull request
 
 An assistant does this only when the person asks.
 
-1. Commit the spec files on your branch and push to your fork.
+1. Commit the spec files and `buildings/coverage.json` on your branch and push to your fork.
 2. Open a pull request against `main`. [examples/pull-request.md](examples/pull-request.md) is a template.
 3. Keep it to buildings. Changes to scripts or instructions go in a separate pull request.
 4. Leave `SHA256SUMS` alone. The project owner updates it, and only the owner merges.

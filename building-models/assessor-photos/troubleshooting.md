@@ -60,6 +60,7 @@
 | Most of the main roof is missing | Trees cover it, or it's filed as plants. Skip the building |
 | The overlay is good but the model lacks a dormer or chimney | The gate can't notice this. Compare the photo and laser, then add it or explain it |
 | Attached houses show a shared chimney twice, or in two colors | Run `neighbors.py` on both rows. See [Compare attached houses](review.md#compare-attached-houses) |
+| `Rebuild with python3 buildings/build.py` | The index of modeled buildings is out of date. See [Update the index](sharing.md#update-the-index) |
 
 ## Known gaps
 

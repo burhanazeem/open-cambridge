@@ -90,6 +90,10 @@ import { batchOffice } from "./batch-office.mjs";
 import { stackShed } from "./stack-shed.mjs";
 import { gravelTower } from "./gravel-tower.mjs";
 import { massGable } from "./mass-gable.mjs";
+import { westernMarket } from "./western-market.mjs";
+import { dodgeCorner } from "./dodge-corner.mjs";
+import { westernGable } from "./western-gable.mjs";
+import { putnamCafe } from "./putnam-cafe.mjs";
 export { draw } from "./studies.mjs";
 
 export const studies = studiesFor(
@@ -184,4 +188,8 @@ export const studies = studiesFor(
   stackShed,
   gravelTower,
   massGable,
+  westernMarket,
+  dodgeCorner,
+  westernGable,
+  putnamCafe,
 );

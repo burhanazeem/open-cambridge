@@ -72,7 +72,7 @@ import { createStarField } from "./sky-stars.mjs";
 import { skyURL, skyView } from "./sky-clock.mjs";
 import { dataFile, readCity } from "./context.js";
 import { addressesByLot, buildingAddressList, createSearch, norm, placeAddressTip, splitAddress } from "./addresses.mjs";
-import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, onLot, pointViewLink, searchedBuilding, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
+import { layerValue, setLayer, artLink, pavementCloseup, bikeLink, linkedBuilding, lotLink, onLot, pointViewLink, searchTarget, viewLink, walkSettings, watchWalkLinks } from "./links.mjs";
 import { envelopeMesh, envelopeNotes, envelopeSources } from "./envelope.mjs";
 import { permitCard, permitLines, permitNamed, permitsFor, permitSites, permitSteps, permitURL } from "./permits.mjs";
 import { permitModel } from "./permit-model.mjs";
@@ -127,7 +127,7 @@ import { airTraffic, flyby, frameFlight, presetStart } from "./walk-air.mjs";
 import { fleet } from "./flight-paths.mjs";
 import { flightLandmarks, landmarkInView } from "./flight-landmarks.mjs";
 import { walkingLanding } from "./drone-landing.mjs";
-import { AIR_CEILING, CEILING, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
+import { AIR_CEILING, CEILING, atFlightEdge, column, droneCamera, droneExit, flyDrone, GEAR, launch, mph, sticks } from "./drone.mjs";
 import { droneModel, roofMap } from "./drone-model.mjs";
 import { flightContacts } from "./flight-obstacles.mjs";
 import { crashLanding, strikeBridge } from "./drone-impacts.mjs";
@@ -1840,7 +1840,7 @@ const tripMap = createTripMap(mini, {
 const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autumn", "blueHourEmber", "live"]);
 const BOSTON_NEAR = 900, standIns = new Set(["Back Bay stand-in", "Back Bay stand-in trees", "Back Bay towers"]);
 let riverShape = null, boston = null, bostonLoading = null, standInsOf = [];
-let outerBoston;
+let outerBoston, bostonStreetLoading;
 const bostonFar = () => innerWidth < 700 ? 9000 : 17000;
 // A reflection can see a distant ground map before the main camera ever does.
 // Decode off the draw path so the first water pass never has to unpack a
@@ -1882,6 +1882,14 @@ function acrossTheRiver(cx, cy, roof) {
     // Layers, because the bridge switches its own meshes on and off as the visitor moves.
     for (const group of city.children) if (group !== boston?.group)
       group.traverse((mesh) => { if (standIns.has(mesh.name)) on ? mesh.layers.disableAll() : mesh.layers.enable(0); });
+  }
+  // Cambridge walkers see the all-distance sheet across the Charles.
+  // Fetch the fine street layer separately for the drone. A failed request
+  // leaves the skyline and the regular sheet in place.
+  if (on && ride?.drone && !bostonStreetLoading) {
+    bostonStreetLoading = dataFile("walk/boston-streets.json.gz?v=@@BOSTON_STREETS@@")
+      .then(rows => { boston.loadStreets(rows); dirty = true; })
+      .catch(e => console.warn("Boston street detail is unavailable", e));
   }
   if (on) boston.tint(state.light === "autumn" ? 0xffb060 : 0xffffff);
   if (!on) clear.value = 0;
@@ -2068,10 +2076,11 @@ function advanceDrone(dt) {
   });
   const next = flyDrone(before, typing ? sticks(new Set()) : stick, dt, survey, true, contacts);
   toBridge(before, next, 1.4, true);
-  // Streets are only mapped around Cambridge. Hold the drone at that edge. Boston is scenery
-  // beyond the map, so the same limit applies there as over Somerville.
+  // The loaded Boston terrain and roof index also support drone flight.
+  // Keep the old edge outside their bounds, and for the Geometry view.
   const road = nav.nearest(next.x, next.y, { dx: Math.sin(next.yaw), dy: Math.cos(next.yaw) });
-  if (road.dist > 1500 && road.dist > (ride.road ?? 0)) {
+  const surveyArea = boston?.group.parent && !state.plain ? boston : null;
+  if (atFlightEdge(before, next, road.dist, ride.road, surveyArea)) {
     Object.assign(next, { x: before.x, y: before.y, vx: 0, vy: 0, splash: false });
     if (!ride.edge) notice("That's the edge of the map.");
     ride.edge = true;
@@ -4412,7 +4421,7 @@ function draw() {
   const lake = farther && !poorVisibility ? corridorWeight(distanceToLake(cx, cy, 1500) * .2) : 0;
   city.fog.density = openAir(city.fog.density, height, Math.max(openWater, lake), innerWidth < 700, poorVisibility);
   if (kaiju) city.fog.density += (Math.min(city.fog.density, innerWidth < 700 ? 0.0004 : 0.00024) - city.fog.density) * kaiju.size;
-  if (overRiver) boston.update(city.fog.density, airy);
+  if (overRiver) boston.update(city.fog.density, airy, cx, cy, cam.position.y);
   if (ride?.drone || outerBoston) {
     outerBoston ??= distantBoston(city, () => { dirty = true; });
     const flying = ride?.drone && nearRiver && !(trains?.visible && trains.xray);
@@ -6807,9 +6816,10 @@ function controls(locate) {
       } else if (btn.dataset.place)goPlace(placeFor(btn.dataset.place)).catch(error);
       else if (btn.dataset.campus) location.assign(btn.dataset.campus);
       else {
-        const { lot, label, building, point } = found[+btn.dataset.hit];
-        if (point) return void goPoint(...point, { address: label, building }).catch(error);
-        jump(lot, false, searchedBuilding(B, { building, lot }), label).catch(error);
+        const hit = found[+btn.dataset.hit];
+        if (hit.point) return void goPoint(...hit.point, { address: hit.label, building: hit.building }).catch(error);
+        const target = searchTarget(B, P, hit);
+        jump(target.lot, false, target.building, hit.label).catch(error);
       }
     }
   };

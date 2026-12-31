@@ -1,15 +1,16 @@
 # Boston across the river
 
-Walk draws Boston and a little of Brookline as a view from Cambridge: from the riverbank, the bridges and the drone. It covers Allston, Boston University, Kenmore Square, the Fenway, Back Bay, Beacon Hill, the West End and downtown. It is scenery beyond the edge of the map. As with Somerville and the other neighbors, it has no streets to walk or drive, no records to open and no search results, and the drone stops 1,500 feet past the last mapped street. No other page draws it.
+Walk draws Boston and a little of Brookline as a view from Cambridge: from the riverbank, the bridges and the drone. It covers Allston, Boston University, Kenmore Square, the Fenway, Back Bay, Beacon Hill, the West End and downtown. It is scenery beyond the edge of the map. Boston has no streets to walk or drive, records to open or search results. The drone can follow [the illustrated streets](streets.md) onto the surveyed terrain, including the marathon finish and both memorials on Boylston Street. Elsewhere the flight limit stays at 1,500 feet beyond the Cambridge street network. No other page draws it.
 
-It loads the first time a visitor comes within 900 feet of the Charles or takes off with the drone, and adds about 820 KB. In rain and mist the haze still closes in.
+It loads the first time a visitor comes within 900 feet of the Charles or takes off with the drone, and adds about 1.1 MiB. The drone fetches about 370 KiB of closer street detail separately. In rain and mist the haze still closes in.
 
 A separate [aerial layer](DISTANCE.md) fills the view beyond this footprint with simplified roof blocks for Roxbury, Dorchester and other Boston neighborhoods. It loads as the drone climbs.
 
 ## Files
 
 - `fetch.py FOLDER` downloads the inputs.
-- `build.py FOLDER` writes `walk/boston.json.gz` (buildings, ground, shoreline, trees) and `walk/boston-ground.webp` (roads, parks and water from above). It needs numpy, scipy, shapely 2.1 and Pillow.
+- `build.py FOLDER` writes `walk/boston.json.gz` (buildings, ground, shoreline, trees). It needs numpy, scipy and shapely 2.1.
+- `streets.py FOLDER` reads that snapshot and writes `walk/boston-ground.webp` and `walk/boston-streets.json.gz`. It also needs Pillow. The [street notes](streets.md) include a rebuild without the laser scan.
 - `../viewer/boston.mjs` draws them. `../viewer/boston-landmarks.mjs` holds the landmarks drawn by hand. `../viewer/river-haze.mjs` clears the haze over the river while Boston is showing.
 
 ## Measured, and guessed
@@ -18,6 +19,7 @@ A separate [aerial layer](DISTANCE.md) fills the view beyond this footprint with
 | --- | --- |
 | Building outlines | Mapped roof outlines. Buildings with two outlines keep one |
 | Heights and setbacks | 2021 laser scan, simplified to a few flat levels |
+| Streets and paths | MassGIS roads fitted to city curb widths, sidewalks, paths and marked crossings. Lane and sidewalk widths are estimates |
 | Ground and shoreline | 2021 laser scan every 200 feet, and City shoreline maps |
 | Trees | Tall treetops in parks and near the river from the scan. Shapes and colors are generic. Trees touching a building are left out |
 | Wall colors and windows | **Guessed** from height and neighborhood. Not a survey of materials |

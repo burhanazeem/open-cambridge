@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the Boston side of the Charles: python3 boston/build.py INPUTS
 
-INPUTS holds the downloads listed in boston/README.md. Writes walk/boston.json.gz and
-walk/boston-ground.webp. Needs numpy, scipy, shapely 2.1 and Pillow.
+INPUTS holds the downloads listed in boston/README.md. Writes walk/boston.json.gz.
+Run boston/streets.py next to bake the ground and streets. Needs numpy, scipy, shapely 2.1.
 
 Local feet: x east, y north of (761000, 2963000) in EPSG:2249. Heights are NAVD88 feet.
 """
@@ -11,7 +11,6 @@ from pathlib import Path
 
 import numpy as np
 import shapely
-from PIL import Image, ImageDraw
 from scipy import ndimage
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, MultiPolygon, Polygon, box
@@ -25,7 +24,7 @@ else:
 ROOT = Path(__file__).parent.parent
 OX, OY = 761000, 2963000
 WEST, SOUTH, EAST, NORTH = -9800, -13500, 16400, -1300
-STEP, PIXEL = 200, 8  # feet between ground heights, feet per pixel of the ground picture
+STEP = 200  # feet between ground heights
 BOSTON, BROOKLINE = 35, 46  # MassGIS town numbers
 # The City's river outline cuts around Newell Boathouse's dock and juts out under the Grand Junction
 # rail bridge. Walk draws both by hand, over water.
@@ -203,8 +202,7 @@ def main(folder):
                 tall += steps[-1][0] > 150
 
     # Trees: the highest leaf in each 26 ft square, near the river and in parks.
-    parks = [(f["attributes"]["TypeLong"], shape(f)) for f in load("open.json")]
-    green = unary_union([p for t, p in parks])
+    green = unary_union([shape(f) for f in load("open.json")])
     tx, ty, tz = (lidar["t5"][k] for k in "xyz")
     tz = tz - level(tx, ty)
     ok = (tz > 15) & (tz < 95) & (tx > WEST) & (tx < EAST) & (ty > SOUTH) & (ty < NORTH)
@@ -223,41 +221,6 @@ def main(folder):
         if shapely.contains_xy(zone, tx[n], ty[n]) and not len(walls.query(shapely.Point(tx[n], ty[n]), "dwithin", 12)):
             trees += [round(float(tx[n])), round(float(ty[n])), round(float(tz[n]))]
 
-    # The ground picture.
-    W, H, S = (EAST - WEST) // PIXEL, (NORTH - SOUTH) // PIXEL, 2
-    image = Image.new("RGB", (W * S, H * S), "#a19d94")
-    draw = ImageDraw.Draw(image)
-    def fill(g, color):
-        for p in polygons(g):
-            for ring, tone in [(p.exterior, color)]:
-                draw.polygon([((x - WEST) / PIXEL * S, (NORTH - y) / PIXEL * S) for x, y in ring.coords], fill=tone)
-    lawn = np.zeros((H, W), bool)
-    # Leafy blocks are greener than bare ones.
-    canopy = np.zeros((H // 6 + 1, W // 6 + 1))
-    np.add.at(canopy, (((NORTH - ty) / PIXEL / 6).astype(int), ((tx - WEST) / PIXEL / 6).astype(int)), 1)
-    canopy = np.clip(ndimage.gaussian_filter(canopy, 1.2) / 26, 0, 1)
-    shade = Image.fromarray((canopy * 200).astype("uint8")).resize(image.size, Image.BICUBIC)
-    image.paste(Image.new("RGB", image.size, "#7d8a63"), (0, 0), shade)
-    draw = ImageDraw.Draw(image)
-    for kind, p in parks:
-        fill(p, "#8d9280" if kind.startswith("Malls") else "#6f8b4b")
-    wide = {"1": 74, "2": 60, "3": 46, "4": 38, "5": 28}
-    for f in load("roads.json"):
-        a = f["attributes"]
-        if a["MUNI_L"] not in ("BOSTON", "BROOKLINE"):
-            continue
-        for path in f["geometry"]["paths"]:
-            line = [((x - OX - WEST) / PIXEL * S, (NORTH - y + OY) / PIXEL * S) for x, y in path]
-            draw.line(line, fill="#6f7173", width=max(3, round(wide.get(a["ROAD_CLASS"], 26) / PIXEL * S)), joint="curve")
-    # The Charles River Dam carries a road. The City's river outline leaves it out, so it is not open water.
-    dam = box(10600, -3900, 11330, -3250)
-    fill(water.difference(river).intersection(dam), "#6f7173")
-    for p in polygons(water.difference(river).difference(dam)):
-        if p.area > 1500:
-            fill(p, "#5b8599")
-    image = image.resize((W, H), Image.LANCZOS)
-    image.save(ROOT / "walk/boston-ground.webp", quality=62, method=6)
-
     data = {"about": "Boston side of the Charles, built by boston/build.py. Sources and limits: boston/README.md",
             "box": [WEST, SOUTH, EAST, NORTH], "points": [v for p in points for v in p], "tris": tris, "shore": shore,
             "grid": {"step": STEP, "cols": grid.shape[1], "values": [round(float(v) * 10) for v in grid.ravel()]},
@@ -266,7 +229,7 @@ def main(folder):
     raw = json.dumps(data, separators=(",", ":")).encode()
     (ROOT / "walk/boston.json.gz").write_bytes(gzip.compress(raw, 9, mtime=0))
     print(len(out), "buildings,", tall, "over 150 ft,", len(trees) // 3, "trees,", len(points), "ground points,", len(tris) // 3, "triangles")
-    print(len(raw) // 1024, "KB raw,", (ROOT / "walk/boston.json.gz").stat().st_size // 1024, "KB packed,", (ROOT / "walk/boston-ground.webp").stat().st_size // 1024, "KB picture")
+    print(len(raw) // 1024, "KB raw,", (ROOT / "walk/boston.json.gz").stat().st_size // 1024, "KB packed")
 
 
 if __name__ == "__main__":

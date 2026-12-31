@@ -13,7 +13,7 @@ Read `building-models/assessor-photos/batches.md` and follow its steps in order,
 4. Do a pilot of up to five varied buildings. **Show the person and wait for their answer.**
 5. Model the rest. If the person asked for a queue, a workflow or several agents, use `building-models/assessor-photos/workflows/model-queue.js` as `batches.md` explains. Otherwise, give agents `building-models/assessor-photos/agents/modeler.md` with the blanks filled in and about five rows each.
 6. Have each model reviewed by someone who didn't make it, with `agents/reviewer.md`. Don't pass on the modeler's opinion.
-7. Look at every overlay yourself. Run `test_records.py`. Report failures and doubts first.
+7. Look at every overlay yourself. Once all rows are saved, run `buildings/build.py` once, then `test_records.py`. Report failures and doubts first.
 8. After the person's final look, clean up the rows that are saved and reviewed: `.venv/bin/python building-models/assessor-photos/tools/clean.py <rows>` to see the list, then again with `--reviewed`. Leave rows with open questions, and any the person wants kept. Delete your own scratch files, by name.
 
 Commit, push or post only when asked.
