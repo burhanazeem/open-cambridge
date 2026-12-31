@@ -11,10 +11,19 @@ Use a Python 3.13 environment with `building-models/requirements.txt` (`PY` belo
 Look up the [footprint and existing drawings](https://burhanazeem.github.io/open-cambridge/buildings/) and check [current work](https://github.com/burhanazeem/open-cambridge/issues/173). Match the snapshot, row, building ID and parcel. If the row already has a spec, read it first and preserve its sources. Pick a part, such as a missing side porch, or compare an existing measurement with another view.
 
 ```sh
+PY building-models/assessor-photos/tools/find.py "<address>"   # gives the row, and says which photos it has
+PY building-models/assessor-photos/tools/prepare.py ROW
+```
+
+This downloads the photo and building sketch from the December 2026 archive of the City's assessor images, the main source for new models. It doesn't contact the City. See [Photos and sketches](assessor-photos/city-photos.md).
+
+If the archive lacks the photo and you have [saved assessor pages](README.md#source-files), start from those instead:
+
+```sh
 PY building-models/model.py start <link | address | row:N> --assessor-dir DIR_WITH_SAVED_PAGES
 ```
 
-Use [local assessor pages](README.md#source-files) when available. The City asks crawlers to avoid the property database. Direct retrieval is for an individually requested, authorized record only. Batch preparation requires saved pages. Match an exact address or building row in the repository and use `--property-id` to disambiguate multiple accounts on a lot.
+The City asks crawlers to avoid the property database. Direct retrieval is for an individually requested, authorized record only. Batch preparation requires saved pages. Match an exact address or building row in the repository and use `--property-id` to disambiguate multiple accounts on a lot.
 
 If the address matches several buildings, ask which one. This also drafts the walls and roof. If there is no photo, or trees or another house hide this one, say so and offer a roof and walls model with guessed windows.
 

@@ -68,11 +68,17 @@ class SavedModels(unittest.TestCase):
             identity.require_photo_source(photo("https://photos.example/one/5995.jpg", **checksum))
             identity.require_photo_source(photo("https://other.example/12-Main_St.JPEG", **checksum))
             self.assertEqual(identity.collection_path("https://other.example/7.png"), "two/7.png")
+            identity.require_photo_source(photo("https://photos.example/one/photos/01/IMG_1%5B1%5D%20%282%29.JPG", **checksum))
+            self.assertEqual(identity.collection_path("https://photos.example/one/photos/01/a%5B1%5D%20b.jpg"), "one/photos/01/a[1] b.jpg")
             for bad in [photo("https://photos.example/one/5995.jpg"),
                         photo("https://photos.example/one/5995.jpg", sha256="0a"),
                         photo("https://photos.example/three/5995.jpg", **checksum),
                         photo("https://photos.example/one/../5995.jpg", **checksum),
                         photo("https://photos.example/one/5995.jpg?size=2", **checksum),
+                        photo("https://photos.example/one/a/%2e%2e/%2e%2e/5995.jpg", **checksum),
+                        photo("https://photos.example/one//etc/5995.jpg", **checksum),
+                        photo("https://photos.example/one/a%2Fb.jpg", **checksum),
+                        photo("https://photos.example/one/a[1].jpg", **checksum),
                         photo("http://photos.example/one/5995.jpg", **checksum),
                         photo("https://elsewhere.example/one/5995.jpg", **checksum)]:
                 with self.subTest(bad=bad), self.assertRaises(ValueError):

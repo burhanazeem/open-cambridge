@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from common import CITY, HERE, KIT, REPO, accounts, buildings, lots, photos_for
+from common import ARCHIVE, CITY, HERE, KIT, REPO, SITE, accounts, buildings, files_2026, lots, photos_for
 
 DOCS = sorted(HERE.rglob("*.md"))
 
@@ -60,14 +60,73 @@ class Guide(unittest.TestCase):
             self.assertTrue(f"`{key}`" in text, f"{key} is not explained")
 
     def test_photo_index(self):
+        import identity
+        import prepare
+
         by_lot = accounts()
         rows = {r["property_id"]: r for group in by_lot.values() for r in group}
-        self.assertEqual(len(rows), 12903)
+        self.assertEqual(len(rows), 21598)
         for r in rows.values():
-            self.assertIn("1", (r["photo_2019"], r["photo_2021"]))
+            self.assertTrue(r["photos_2026"] or "1" in (r["photo_2019"], r["photo_2021"]))
+            for path in files_2026(r) + files_2026(r, "sketches"):
+                self.assertEqual(identity.collection_path(prepare.address_of(f"{ARCHIVE}/{path}")), f"{ARCHIVE}/{path}")
+        self.assertIn(f"{SITE}/{ARCHIVE}/", [c["url"] for c in identity.COLLECTIONS])
         self.assertFalse([k for k in rows["20625"] if re.search("owner|name|address|sale|value", k)])
         self.assertEqual([p["property_id"] for p in photos_for(18127, lots(), by_lot)], ["20625"])
         self.assertIn(18127, buildings())
+
+    def test_the_index_is_made_without_owner_fields(self):
+        import contextlib
+        import io
+        import sqlite3
+        from unittest.mock import patch
+
+        import make_index
+
+        def building(style, stories):
+            return json.dumps([{"exterior_style": style, "exterior_numstories": stories, "owner_name": "SECRET", "owner_address": "SECRET", "saleprice": "SECRET"}])
+
+        with tempfile.TemporaryDirectory() as t:
+            index, db = Path(t) / "index.csv", Path(t) / "index.sqlite"
+            index.write_text(",".join(make_index.COLUMNS[:-2]) + "\n" + "1,9-1,9-1,TWO-FAM-RES,OLD,,2,,,,,,1,,1\n" + "7,9-7,9-7,X,GONE,,1,,,,,,,1,1\n")
+            c = sqlite3.connect(db)
+            c.execute("create table properties (pid, gisid, map_lot, propertyclass, bldg_count, assessor_json)")
+            c.execute("create table media (remote_path, media_type, local_path, status)")
+            c.execute("create table property_media (pid, remote_path, media_type, ordinal)")
+            c.executemany("insert into properties values (?,?,?,?,?,?)", [
+                (1, "9-1", "9-1", "CONDO-BLDG", 1, building("", 0)), (2, "9-1", "9-1-2", "CONDOMINIUM", 1, building("", 0)),
+                (3, "9-1", "9-1-3", "CONDOMINIUM", 1, building("", 0)), (4, "9-4", "9-4", "HOUSE", 1, building("CAPE", 2.0))])
+            c.executemany("insert into media values (?,?,?,?)", [
+                ("a", "photo", "photos/a.jpg", "done"), ("b", "photo", "photos/b.jpg", "error"), ("c", "photo", "photos/c.jpg", "not_found"), ("s", "sketch", "sketches/s.jpeg", "done")])
+            c.executemany("insert into property_media values (?,?,?,?)", [
+                (1, "a", "photo", 0), (2, "a", "photo", 0), (3, "b", "photo", 0), (4, "b", "photo", 1), (4, "a", "photo", 0), (4, "c", "photo", 2), (4, "s", "sketch", 0)])
+            c.commit()
+            c.close()
+            with patch.object(make_index, "INDEX", index), contextlib.redirect_stdout(io.StringIO()):
+                make_index.main(db)
+            text = index.read_text()
+            rows = {r["property_id"]: r for r in make_index.table(index)}
+        self.assertNotIn("SECRET", text)
+        self.assertEqual(sorted(rows), ["1", "3", "4", "7"], "a unit that adds no photo is left out, and an old account stays")
+        self.assertEqual((rows["1"]["style"], rows["1"]["photo_2019"], rows["1"]["photos_2026"]), ("OLD", "1", "photos/a.jpg"))
+        self.assertEqual((rows["4"]["stories"], rows["4"]["photos_2026"], rows["4"]["sketches_2026"]), ("2", "photos/a.jpg;photos/b.jpg", "sketches/s.jpeg"))
+
+    def test_a_photo_missing_from_the_archive_is_passed_over(self):
+        import urllib.error
+        from unittest.mock import patch
+
+        import prepare
+
+        def download(name):
+            if "gone" in name or "down" in name:
+                raise urllib.error.HTTPError(name, 404 if "gone" in name else 503, "", None, None)
+            return Path(name)
+
+        with patch.object(prepare, "download", download):
+            self.assertEqual(list(prepare.from_archive(["photos/gone.jpg", "photos/a [1].jpg"])),
+                             [(Path(f"{ARCHIVE}/photos/a [1].jpg"), f"{SITE}/{ARCHIVE}/photos/a%20%5B1%5D.jpg")])
+            with self.assertRaises(urllib.error.HTTPError):
+                list(prepare.from_archive(["photos/down.jpg"]))
 
     def test_city_photo_is_checked_and_never_requested(self):
         import prepare

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find a building and see if it has a saved photo. No network.
+"""Find a building and see if it has a photo. No network.
 
   python find.py "55 Fayerweather St"     every building at an address
   python find.py 9544                     one building row
@@ -12,7 +12,7 @@ import os
 import re
 from pathlib import Path
 
-from common import CITY, COLLECTIONS, KIT, PHOTOS, REPO, accounts, buildings, lots, photos_for, table
+from common import ARCHIVE, CITY, COLLECTIONS, KIT, PHOTOS, REPO, accounts, buildings, files_2026, lots, photos_for, table
 
 LOCAL = "OPEN_CAMBRIDGE_PHOTOS"  # a folder of photos someone saved, with an index.csv. See city-photos.md
 
@@ -78,19 +78,21 @@ def main():
         if others:
             print(f"   {len(others)} other building(s) on this lot: {', '.join(map(str, others[:8]))}. The photo may show one of them")
         for p in found:
-            years = " and ".join(k[-4:] for k in ("photo_2019", "photo_2021") if p[k] == "1")
+            now, plans = files_2026(p), files_2026(p, "sketches")
+            older = " and ".join(k[-4:] for k in COLLECTIONS if p[k] == "1")
+            have = "; ".join(filter(None, (now and f"{len(now)} from 2026", older and f"older copy from {older}", plans and f"{len(plans)} sketch(es)")))
             facts = ", ".join(v for v in (p["style"], p["stories"] and p["stories"] + " stories", p["wall"], p["year_built"] and "built " + p["year_built"]) if v)
             away = "" if lot in (p["lot"], p["unit_lot"]) else f"   << from lot {p['lot'] or p['unit_lot']}, not this building's main lot, so it may show a neighbor"
-            print(f"   photo saved {years}, account {p['property_id']}: {facts or 'no description'}{away}")
+            print(f"   photos: {have}. Account {p['property_id']}: {facts or 'no description'}{away}")
         if not found:
-            print("   no saved photo")
+            print("   no photo")
         if a.target:
             same = {}
             for p in found:
-                for key, name in COLLECTIONS.items():
-                    f = PHOTOS / name / f"{p['property_id']}.jpg"
-                    if p[key] == "1" and f.exists():
-                        same.setdefault(hashlib.sha256(f.read_bytes()).hexdigest(), []).append(f"{name}/{f.name}")
+                for name in [f"{ARCHIVE}/{x}" for x in files_2026(p)] + [f"{c}/{p['property_id']}.jpg" for key, c in COLLECTIONS.items() if p[key] == "1"]:
+                    f = PHOTOS / name
+                    if f.exists() and name not in sum(same.values(), []):
+                        same.setdefault(hashlib.sha256(f.read_bytes()).hexdigest(), []).append(name)
             for f, r in local_photos(row, {p["property_id"] for p in found}):
                 print(f"   your own copy: {f}, filed under row {r['map_rows']}, account {r['city_account'] or 'unknown'}")
                 if f.exists():

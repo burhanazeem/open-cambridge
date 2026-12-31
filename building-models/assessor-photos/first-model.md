@@ -6,13 +6,13 @@ Start with the practice building, where the reading is already written. Then do 
 
 This is a white two-story house with black shutters. It already has a saved model, so **don't save this one.** You are only learning what the pieces look like.
 
-**1. Prepare it.** This takes about 10 seconds.
+**1. Prepare it.** This takes about 10 seconds. The practice reading was made from an older photo, so ask for those years. For your own buildings, leave `--years` out.
 
 ```bash
-.venv/bin/python building-models/assessor-photos/tools/prepare.py 18127
+.venv/bin/python building-models/assessor-photos/tools/prepare.py 18127 --years 2019,2021
 ```
 
-It should say `18127: READY 2 photo(s), account 20625` and tell you to compare the sheets. Everything is now in `building-models/work/18127/`.
+It should say `18127: READY 2 photo(s), 2 from 2019 or 2021, 1 sketch(es), account 20625` and tell you to compare the sheets. Everything is now in `building-models/work/18127/`.
 
 **2. Look at `read-photo-0.png` and `read-photo-1.png`** in that folder. There is one sheet for each photo. On the left is the photo with a pixel grid. On the right is a plan with the street at the bottom. The plan names the roof corners: `A.fl` is the front left corner of wing A.
 
@@ -71,7 +71,7 @@ You can also look up an address, such as `find.py "16 Aberdeen Ave"`. For a firs
 
 The commands below use row 8004. Put your own number in its place.
 
-**2. Prepare it** and open `building-models/work/8004/read.png`. If there are several photos, compare all of the `read-photo-` sheets. If `find.py` listed photos from both 2019 and 2021 but this says `1 photo(s)`, they were the same picture.
+**2. Prepare it** and open `building-models/work/8004/read.png`. If there are several photos, compare all of the `read-photo-` sheets. The photos are from 2026 unless the last line says `from 2019 or 2021`. Look at `sketch-0.png` too, the assessor's plan with lengths in feet. [How to read it](city-photos.md#sketches).
 
 ```bash
 .venv/bin/python building-models/assessor-photos/tools/prepare.py 8004
@@ -83,9 +83,10 @@ The commands below use row 8004. Put your own number in its place.
 - Do the stories fit the heights? A story is 9 to 12 ft, and the plan gives roof heights in feet.
 - Is the roof the same kind, such as a gable facing the street or a flat top?
 - Is there a house number? Does it match the address?
-- Has the building changed since the laser scan in spring 2021?
+- Does the sketch have the same shape as the plan?
+- Has the building changed since the laser scan in spring 2021? A photo from the 2026 archive can be newer than the scan. If the front or the roof is different, skip it
 
-If the photo shows another building, is mostly hidden by trees, or clearly shows a building that has changed, **stop.** See if there is [a better photo on the City's site](city-photos.md), or choose another building. Write down why.
+If the photo shows another building, is mostly hidden by trees, or clearly shows a building that has changed, **stop.** See if [an older photo or one a person saved](city-photos.md) is better, or choose another building. Write down why.
 
 **4. Write the reading.** Save it as `building-models/work/8004/reading.json`. [reading.md](reading.md) explains every key. Spend most of your care on the corner names. One wrong name spoils the whole model. For steps, railings, chimneys or a back door, copy from the examples in [parts.md](parts.md#examples).
 

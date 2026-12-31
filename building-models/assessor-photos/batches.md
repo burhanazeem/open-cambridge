@@ -11,7 +11,7 @@ Do two or three buildings yourself first. You need to know what a good one looks
 | 1. Choose rows | You | You have a list of rows |
 | 2. Check the laser, then prepare | Script | Rows with `NO ROOF` are skipped. The others say `READY` |
 | 3. Match photos | You or a matcher | Each row is `match`, `doubt` or `wrong`, with a reason |
-| | You | You have [checked local alternatives](city-photos.md) or skipped rows with no usable photo |
+| | You | You have [checked the other photos](city-photos.md) or skipped rows with no usable photo |
 | 4. Pilot | One modeler | Five varied buildings are finished and you like them |
 | 5. Model | Modelers, about five rows each | Each row is saved or skipped, with a reason |
 | 6. Review | A reviewer who didn't model it | Each row is `accept`, `fix` or `reject` |
@@ -39,7 +39,7 @@ Check that the 2021 laser scan has a roof at each one. It needs no photo and tak
 - `PARTLY` means much of today's outline had no roof in 2021. The building may be new, enlarged or a replacement, and both the photo and the laser may show an older one. What counts is the `open ground`, where the laser went down to the ground and so nothing stood. Little open ground means trees or wrong labels, and the row is worth modeling. If the photo matches and the main house was scanned, but a small rear part was added later, model it: take the main roof from the laser, draw the addition as a `guess`, and say so in `unresolved`. Skip it if the street front or about half the building is new.
 - `SLIVER` and `NO LOT` aren't worth preparing. The first is a leftover of the drawing, the second usually a building across the city line.
 - `CHANGED?` means the roof fits, but it also runs past the outline, or City records list a later year built or a permit. A demolished rear wing is harmless. A house built after the photo isn't.
-- **`year built` later than the photo means stop.** The photo, the scan and even today's outline can agree and all be out of date. One pilot model fitted all three closely, and then a newer City photo showed that the house had been torn down and replaced. Get a newer photo first ([city-photos.md](city-photos.md)). Treat a permit later than the photo the same way. In the same pilot, newer City photos showed that both houses with recent permits had changed: one had gained a story, the other a large dormer. Set the row aside until a newer photo is available.
+- **`year built` later than the photo means stop.** The photo, the scan and even today's outline can agree and all be out of date. One pilot model fitted all three closely, and then a newer City photo showed that the house had been torn down and replaced. Check the photo's date in `facts.json`, and that it came from the 2026 archive and not an older copy ([city-photos.md](city-photos.md)). Treat a permit later than the photo the same way. In the same pilot, newer City photos showed that both houses with recent permits had changed: one had gained a story, the other a large dormer. Set the row aside until a newer photo is available.
 
 `--map` draws `building-models/work/maps/<row>.png`: the laser roof under today's outlines, with row numbers. Streets and lot lines are in purple. Matchers use it, and it settles most doubts at a glance. `--low` draws `<row>-low.png`, the returns 1.5 to 14 ft up. Use it for row houses, where porches, steps and bays show which door belongs to which row. `--out` puts the maps in another folder. For a complex with several large buildings, add `--wide`.
 
@@ -47,7 +47,7 @@ High row numbers, from about 17900, are mostly recent changes to the City map: i
 
 `find.py` with a single row prints that building's own addresses and the housing permits on its lot. They tell apart several buildings on one lot, and a demolition from an alteration.
 
-Prepare the rest, four at a time:
+Prepare the rest, four at a time. Photos come from the December 2026 archive. A line that says `from 2019 or 2021` used an older copy, so check those rows with extra care for changes. If the line also says `not copied yet`, you can leave the row for later:
 
 ```bash
 .venv/bin/python building-models/assessor-photos/tools/prepare.py 8004 8067 8124

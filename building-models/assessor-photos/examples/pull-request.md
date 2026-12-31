@@ -8,7 +8,7 @@ Add COUNT building models on STREET
 
 Rows: ROW (ADDRESS), ROW (ADDRESS)
 
-**Sources.** Assessor photos from the saved copies on housing.crschmidt.net, the USGS laser scan of March and April 2021, and the City's building outlines.
+**Sources.** Assessor photos and sketches from the December 2026 archive on housing.crschmidt.net, the USGS laser scan of March and April 2021, and the City's building outlines.
 
 **How they were made.** Photos read by MODEL OR PERSON, following `building-models/assessor-photos`. Reviewed by WHO, who compared every model with its photo.
 

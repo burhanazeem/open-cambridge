@@ -9,7 +9,8 @@ REPO = KIT.parent
 WORK = KIT / "work"  # ignored by Git
 PHOTOS = WORK / "photos"
 SITE = "https://housing.crschmidt.net"
-COLLECTIONS = {"photo_2019": "prop-images", "photo_2021": "cambma-images-2021"}
+ARCHIVE = "cambma-images-dec2026"  # the main source: every photo and sketch the City had in December 2026
+COLLECTIONS = {"photo_2019": "prop-images", "photo_2021": "cambma-images-2021"}  # older copies, for when it has none
 CITY = "https://www.cambridgema.gov/propertydatabase"  # only for the links find.py prints for a person to open
 MOST = 6  # a lot with many condo accounts repeats one picture
 
@@ -36,7 +37,7 @@ def lots():
 
 
 def accounts():
-    """Assessor accounts that have a saved photo, by lot."""
+    """Assessor accounts that have a photo, by lot."""
     out = {}
     for r in table(HERE / "photo-index.csv"):
         for lot in {r["lot"], r["unit_lot"]} - {""}:
@@ -44,11 +45,16 @@ def accounts():
     return out
 
 
+def files_2026(account, kind="photos"):
+    """Paths in the 2026 archive, in the order of the City's page. A listed photo may not have been copied yet."""
+    return [p for p in account[f"{kind}_2026"].split(";") if p]
+
+
 def photos_for(row, lots_by_row, by_lot):
-    """Accounts with photos for one row: its main lot first."""
+    """Accounts with photos for one row: its main lot first, and on each lot 2026 photos and whole buildings before units."""
     out, seen = [], set()
     for lot in lots_by_row.get(row, []):
-        for r in by_lot.get(lot, []):
+        for r in sorted(by_lot.get(lot, []), key=lambda r: (not r["photos_2026"], r["class"] != "CONDO-BLDG")):
             if r["property_id"] not in seen:
                 seen.add(r["property_id"])
                 out.append(r)

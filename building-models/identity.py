@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import re
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,7 +12,9 @@ CITY_PHOTOS = "https://www.cambridgema.gov/Assess/PropertyDatabase/Photos/"
 CITY_PHOTO_FOLDERS = (CITY_PHOTOS, CITY_PHOTOS.replace("/Assess/", "/"))  # the City's pages have used both
 # Other photo collections the project has agreed to use. Adding one is a reviewed change to this file.
 COLLECTIONS = json.loads((Path(__file__).resolve().parent / "photo-sources.json").read_text())
-PHOTO_NAME = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*[.](jpg|jpeg|png)", re.I)
+# File names, with folders if any. No part starts with a dot, so a path can't leave the collection's folder.
+PART = r"[A-Za-z0-9_-][A-Za-z0-9_.()\[\] -]*"
+PHOTO_NAME = re.compile(rf"({PART}/)*{PART}[.](jpg|jpeg|jfif|png)", re.I)
 
 
 def source_rows(repo=ROOT):
@@ -32,10 +35,13 @@ def require_row(record, source):
 
 
 def collection_path(url):
-    """Local path, collection name then file name, of a photo in a listed collection. None for any other address."""
+    """Local path, collection name then file name, of a photo in a listed collection. None for any other address.
+    Spaces and brackets are percent-encoded in the address, as urllib.parse.quote does it, and plain in the local path."""
     for c in COLLECTIONS:
-        if url.startswith(c["url"]) and PHOTO_NAME.fullmatch(url[len(c["url"]):]):
-            return f"{c['name']}/{url[len(c['url']):]}"
+        if url.startswith(c["url"]):
+            path = urllib.parse.unquote(url[len(c["url"]):])
+            if PHOTO_NAME.fullmatch(path) and c["url"] + urllib.parse.quote(path) == url:
+                return f"{c['name']}/{path}"
     return None
 
 
