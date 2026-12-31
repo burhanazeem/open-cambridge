@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 3,062 are eligible and 2,966 emit a detail,
+December 23, 2026 snapshot, 3,054 are eligible and 2,958 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -29,7 +29,7 @@ The groups below overlap.
   At [Elmwood](#elmwood) the stable has a point of its own. The
   unaddressed garage shows vehicle bays and has no assigned entry.
   The pointers do not assign a door to a unit.
-- 2,072 buildings have roof color estimates from paired flights or
+- 2,066 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The
@@ -252,6 +252,24 @@ The two exceptions depend on the reviewed specs and parcel links.
 Models 6034 and 6630 use automatic openings because their measured trim comes
 within a foot of a neighbor. The models of 6050, 6527 and 6654 replace
 three rows in `overlap.json`.
+
+### Winter Street
+
+Eight saved houses replace eight automatic façades between
+[61 Winter](../../walk.html?light=day&view=first#F_769300_2961138~row-7001)
+and [107 Winter](../../walk.html?light=day&view=first#F_768952_2961210~row-7129).
+In street order the rows are 7001, 7071, 7028, 7038, 7092, 7099, 7088 and
+7129. The close drawings include 184 panes. The windows follow archived
+assessor photographs where visible. Side entrances, obscured steps and
+rear walls can be estimates. The saved records describe the limits of
+each reading.
+
+At [85 Winter](../../walk.html?light=day&view=first#F_769098_2961185~row-7092)
+the parcel label differs from the entry label. Look for the raised bay
+and the lower rear ridge. The drawing on 7113 stays in place between
+7092 and 7099, with roof gaps of 6.677 and 5.625 ft. The outbuilding
+on 893 clears 7038 by 38.298 ft. Run the neighbor check above to replay
+all three measurements.
 
 ### Rows 18000–18236
 
