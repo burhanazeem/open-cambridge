@@ -1,0 +1,3268 @@
+{
+ "address": "1 Union St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 15855,
+ "lot": "77-12",
+ "building_id": "495-25",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765318.9389440945,
+   2959585.7544766944
+  ],
+  "x_axis_deg": 158.13992234525992,
+  "z0_navd88_ft": 9.612841666666503
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/3300.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 11:54:07 GMT",
+    "sha256": "13d53af04e1c1bf64febceaf51b016491ee8c59ba300579d5abfdb8fcbe6fc6a"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/3300",
+    "exterior": [
+     [
+      "Style",
+      "OLD STYLE THREE FAM"
+     ],
+     [
+      "Occupancy",
+      "THREE-FM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2367"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9dcfd6f2f83a4132e375891a8c657fb586289dc7",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6",
+   "thinking": "unknown",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 759,
+   "covered": 1.0,
+   "median_ft": 0.06,
+   "bias_ft": 0.01,
+   "within_1ft": 0.931,
+   "over_3ft": 0.032,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 759,
+   "covered": 1.0,
+   "median_ft": 0.59,
+   "bias_ft": -0.57,
+   "within_1ft": 0.639,
+   "over_3ft": 0.057
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1039,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 159,
+   "guess": 93
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    -1.312687529025524,
+    2.3042000362539925,
+    -2.9344427249732905,
+    -42.08626905318955,
+    26.02025931038685,
+    4.5944632617015815,
+    1363.133147743464
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 8.169565616906276,
+   "renamed": {},
+   "eye_ft": 4.6
+  }
+ },
+ "spec": {
+  "title": "1 Union St",
+  "notes": [
+   "The near flat roof, taller hipped roof and gallery stack with return stairs match the three-family record and scan. Deck returns at 23.4 ft and steps at 4.4 ft give height controls. Fanlight doors are visible through the timber posts, including a lower leaf on the short return. The gallery has an open top deck and pale lattice below.",
+   "The photograph is undated."
+  ],
+  "unresolved": [
+   "Top and left ends are cropped. I estimate the unseen sides and upper deck openings, the height of the warm upper sash on the short return, the entrance sidelights, deck thickness, handrails and partly hidden sills. The green shingled upper band represents the steep skirt. The scan does not place the separate rear steps on this footprint. Back access remains unknown.",
+   "The upper balustrade and overexposure hide most of the upper openings. The estimated sashes follow the two lower tiers. The skirt lattice stops at the stair.",
+   "The skirt uses slightly coarser diagonal battens so the crossing pattern survives the detail grid."
+  ],
+  "corners": {
+   "A.fl": [
+    -7.5,
+    -4.1,
+    33.6
+   ],
+   "A.fr": [
+    -7.5,
+    -25.1,
+    31.9
+   ],
+   "A.bl": [
+    12.0,
+    -4.1,
+    33.6
+   ],
+   "A.br": [
+    12.0,
+    -25.1,
+    31.9
+   ],
+   "B.fl": [
+    -7.5,
+    21.1,
+    31.5
+   ],
+   "B.fr": [
+    -7.5,
+    -4.1,
+    31.5
+   ],
+   "B.bl": [
+    12.0,
+    21.1,
+    31.3
+   ],
+   "B.br": [
+    12.0,
+    -4.1,
+    31.3
+   ],
+   "B.r0": [
+    2.0,
+    0.3,
+    38.1
+   ],
+   "B.r1": [
+    2.0,
+    16.7,
+    38.1
+   ],
+   "C.fl": [
+    -7.5,
+    27.4,
+    31.2
+   ],
+   "C.fr": [
+    -7.5,
+    21.1,
+    31.5
+   ],
+   "C.bl": [
+    12.0,
+    27.4,
+    31.2
+   ],
+   "C.br": [
+    12.0,
+    21.1,
+    31.5
+   ],
+   "C.r0": [
+    -3.1,
+    22.4,
+    34.6
+   ],
+   "C.r1": [
+    7.6,
+    22.4,
+    34.6
+   ],
+   "D.fl": [
+    -13.5,
+    -6.1,
+    32.7
+   ],
+   "D.fr": [
+    -13.5,
+    -25.1,
+    32.0
+   ],
+   "D.bl": [
+    -7.5,
+    -6.1,
+    32.7
+   ],
+   "D.br": [
+    -7.5,
+    -25.1,
+    32.0
+   ],
+   "E.fl": [
+    -13.5,
+    12.9,
+    23.3
+   ],
+   "E.fr": [
+    -13.5,
+    -6.1,
+    23.3
+   ],
+   "E.bl": [
+    -7.5,
+    12.9,
+    23.3
+   ],
+   "E.br": [
+    -7.5,
+    -6.1,
+    23.3
+   ],
+   "d1.fl": [
+    -5.1,
+    -6.9,
+    37.1
+   ],
+   "d1.fr": [
+    -5.1,
+    -12.2,
+    37.1
+   ],
+   "d1.bl": [
+    2.6,
+    -6.9,
+    38.1
+   ],
+   "d1.br": [
+    2.6,
+    -12.2,
+    38.1
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1211,
+      91,
+      -13.5,
+      -6.6,
+      32.91
+     ],
+     [
+      1526,
+      240,
+      -13.5,
+      -25.1,
+      32.02
+     ],
+     [
+      677,
+      202,
+      -13.14,
+      12.8,
+      23.41
+     ],
+     [
+      1221,
+      342,
+      -13.14,
+      -6.6,
+      23.41
+     ],
+     [
+      668,
+      1159,
+      -13.14,
+      12.8,
+      -0.08
+     ],
+     [
+      1262,
+      914,
+      -13.14,
+      -6.6,
+      5.07
+     ],
+     [
+      658,
+      918,
+      -13.14,
+      12.8,
+      5.07
+     ],
+     [
+      587,
+      282,
+      -7.64,
+      12.8,
+      23.41
+     ]
+    ],
+    "edges": [
+     [
+      1218,
+      128,
+      1270,
+      985,
+      -12.87,
+      -6.98
+     ],
+     [
+      1527,
+      242,
+      1583,
+      921,
+      -12.87,
+      -24.47
+     ],
+     [
+      674,
+      204,
+      668,
+      1114,
+      -13.07,
+      12.63
+     ],
+     [
+      581,
+      272,
+      569,
+      869,
+      -7.41,
+      12.65
+     ],
+     [
+      985,
+      288,
+      1017,
+      1119,
+      -13.07,
+      3.31
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -12.87,
+     11.35,
+     -24.47,
+     -6.69
+    ],
+    "top": {
+     "planes": [
+      [
+       0.009,
+       0.049,
+       33.3
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.64,
+    "note": "gable roof, mean miss 0.62 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     -7.15,
+     11.35,
+     -7.17,
+     26.85
+    ],
+    "top": {
+     "planes": [
+      [
+       0.708,
+       0.002,
+       36.71
+      ],
+      [
+       -0.687,
+       -0.006,
+       39.726
+      ],
+      [
+       -0.012,
+       -0.694,
+       50.358
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.7,
+    "note": "hip roof, mean miss 0.24 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -5.1,
+     2.6,
+     -12.2,
+     -6.9
+    ],
+    "base": 32.0,
+    "top": {
+     "planes": [
+      [
+       0.239,
+       0.0,
+       38.29
+      ],
+      [
+       -0.239,
+       0.0,
+       38.75
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "steps",
+    "name": "gallery stairs",
+    "from": "photo",
+    "wall": "left",
+    "at": 12.74,
+    "span": [
+     -13.04,
+     -8.9
+    ],
+    "z": 5.18,
+    "count": 8,
+    "run": 0.94
+   },
+   {
+    "type": "rail",
+    "name": "stair rail 0",
+    "from": "photo",
+    "line": [
+     [
+      -12.9,
+      12.63,
+      5.18
+     ],
+     [
+      -12.9,
+      19.14,
+      0.69
+     ]
+    ],
+    "h": 2.92,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "stair rail 1",
+    "from": "photo",
+    "line": [
+     [
+      -9.08,
+      12.63,
+      5.18
+     ],
+     [
+      -9.08,
+      19.14,
+      0.69
+     ]
+    ],
+    "h": 2.92,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "stair newel 0",
+    "from": "photo",
+    "at": [
+     [
+      -12.9,
+      19.16
+     ]
+    ],
+    "z": [
+     0.42,
+     3.62
+    ],
+    "d": 0.24,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "stair newel 1",
+    "from": "photo",
+    "at": [
+     [
+      -9.08,
+      19.16
+     ]
+    ],
+    "z": [
+     0.42,
+     3.62
+    ],
+    "d": 0.24,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "skirt 0",
+    "from": "photo",
+    "at": [
+     [
+      -13.31,
+      -6.47
+     ]
+    ],
+    "z": [
+     0.24,
+     4.91
+    ],
+    "d": 0.26,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "skirt 1",
+    "from": "photo",
+    "at": [
+     [
+      -13.31,
+      -1.63
+     ]
+    ],
+    "z": [
+     0.24,
+     4.91
+    ],
+    "d": 0.26,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "skirt 2",
+    "from": "photo",
+    "at": [
+     [
+      -13.31,
+      3.25
+     ]
+    ],
+    "z": [
+     0.24,
+     4.91
+    ],
+    "d": 0.26,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "skirt 3",
+    "from": "photo",
+    "at": [
+     [
+      -13.31,
+      7.89
+     ]
+    ],
+    "z": [
+     0.24,
+     4.91
+    ],
+    "d": 0.26,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "skirt 4",
+    "from": "photo",
+    "at": [
+     [
+      -13.31,
+      12.51
+     ]
+    ],
+    "z": [
+     0.24,
+     4.91
+    ],
+    "d": 0.26,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "belt",
+    "from": "photo",
+    "area": [
+     -7.55,
+     -7.11,
+     12.67,
+     26.8
+    ],
+    "z": [
+     22.4,
+     23.04
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "sidelight 0",
+    "from": "photo",
+    "area": [
+     -7.43,
+     -7.08,
+     7.87,
+     8.25
+    ],
+    "z": [
+     8.23,
+     11.66
+    ],
+    "material": "glass"
+   },
+   {
+    "type": "block",
+    "name": "sidelight 1",
+    "from": "photo",
+    "area": [
+     -7.43,
+     -7.08,
+     11.73,
+     12.11
+    ],
+    "z": [
+     8.23,
+     11.66
+    ],
+    "material": "glass"
+   },
+   {
+    "type": "column",
+    "name": "top rail pickets",
+    "from": "photo",
+    "at": [
+     [
+      -12.89,
+      -6.34
+     ],
+     [
+      -12.89,
+      3.08
+     ],
+     [
+      -12.89,
+      12.39
+     ],
+     [
+      -7.5,
+      12.39
+     ]
+    ],
+    "z": [
+     23.22,
+     26.25
+    ],
+    "d": 0.22,
+    "material": "trim",
+    "square": true
+   },
+   {
+    "type": "windows",
+    "name": "rear mansard 0",
+    "from": "guess",
+    "wall": "back",
+    "at": 11.35,
+    "centers": [
+     -3.62,
+     6,
+     13,
+     21.74
+    ],
+    "width": 2.8,
+    "z": [
+     7.29,
+     11.83
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "rear mansard 1",
+    "from": "guess",
+    "wall": "back",
+    "at": 11.35,
+    "centers": [
+     -3.62,
+     6,
+     13,
+     21.74
+    ],
+    "width": 2.8,
+    "z": [
+     16.37,
+     20.91
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "rear mansard 2",
+    "from": "guess",
+    "wall": "back",
+    "at": 11.35,
+    "centers": [
+     -3.62,
+     6,
+     13,
+     21.74
+    ],
+    "width": 2.8,
+    "z": [
+     25.8,
+     30.34
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "roof sash",
+    "from": "guess",
+    "wall": "front",
+    "at": -7.15,
+    "centers": [
+     -2.72,
+     2.85,
+     9.76
+    ],
+    "width": 2.28,
+    "z": [
+     25.71,
+     30.26
+    ]
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 -4",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -6.48,
+     -5.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       10.4
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 -3",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -6.48,
+     -5.08
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       9.6
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 -2",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -6.48,
+     -4.28
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.8
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 -1",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -6.48,
+     -3.48
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.0
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 0",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -6.48,
+     -2.68
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.2
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 1",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -5.68,
+     -1.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       6.4
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 2",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -4.88,
+     -1.08
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.6
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 3",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -4.08,
+     -0.28
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.8
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 4",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -3.28,
+     0.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.0
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 5",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -2.48,
+     1.32
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.2
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 6",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -1.68,
+     2.12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       2.4
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 7",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -0.88,
+     2.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.6
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 8",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     -0.08,
+     3.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.8
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 9",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     0.72,
+     4.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.0
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 10",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     1.52,
+     5.32
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.8
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 11",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     2.32,
+     6.12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.6
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 12",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     3.12,
+     6.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.4
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 13",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     3.92,
+     7.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -3.2
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 14",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     4.72,
+     8.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -4.0
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 15",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     5.52,
+     9.32
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -4.8
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 16",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     6.32,
+     10.12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -5.6
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 17",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     7.12,
+     10.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -6.4
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 18",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     7.92,
+     11.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -7.2
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 19",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     8.72,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -8.0
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 20",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     9.52,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -8.8
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 21",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     10.32,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -9.6
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 22",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     11.12,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -10.4
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis 1 23",
+    "from": "photo",
+    "area": [
+     -13.351,
+     -13.16,
+     11.92,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -11.2
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 -4",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -6.48,
+     -5.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -5.16
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 -3",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -6.48,
+     -5.08
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -4.36
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 -2",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -6.48,
+     -4.28
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.56
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 -1",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -6.48,
+     -3.48
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -2.76
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 0",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -6.48,
+     -2.68
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.96
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 1",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -5.68,
+     -1.88
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.16
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 2",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -4.88,
+     -1.08
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.36
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 3",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -4.08,
+     -0.28
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.44
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 4",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -3.28,
+     0.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       1.24
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 5",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -2.48,
+     1.32
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.04
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 6",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -1.68,
+     2.12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.84
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 7",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -0.88,
+     2.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.64
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 8",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     -0.08,
+     3.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.44
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 9",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     0.72,
+     4.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.24
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 10",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     1.52,
+     5.32
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.04
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 11",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     2.32,
+     6.12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.84
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 12",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     3.12,
+     6.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       7.64
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 13",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     3.92,
+     7.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       8.44
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 14",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     4.72,
+     8.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       9.24
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 15",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     5.52,
+     9.32
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.04
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 16",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     6.32,
+     10.12
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.84
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 17",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     7.12,
+     10.92
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       11.64
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 18",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     7.92,
+     11.72
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       12.44
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 19",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     8.72,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       13.24
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 20",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     9.52,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       14.04
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 21",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     10.32,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       14.84
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 22",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     11.12,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       15.64
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "coping",
+    "name": "trellis -1 23",
+    "from": "photo",
+    "area": [
+     -13.38,
+     -13.16,
+     11.92,
+     12.52
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       16.44
+      ]
+     ]
+    },
+    "material": "frame",
+    "thick": 0.225
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 0 0",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      -6.34,
+      5.18
+     ],
+     [
+      -12.89,
+      -1.65,
+      5.18
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 0 1",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      -1.65,
+      5.18
+     ],
+     [
+      -12.89,
+      3.08,
+      5.18
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 0 2",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      3.08,
+      5.18
+     ],
+     [
+      -12.89,
+      7.77,
+      5.18
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 0 3",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      7.77,
+      5.18
+     ],
+     [
+      -12.89,
+      12.39,
+      5.18
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "middle 0 1",
+    "from": "photo",
+    "at": [
+     [
+      -12.89,
+      -1.65
+     ]
+    ],
+    "z": [
+     5.109999999999999,
+     8.1
+    ],
+    "d": 0.17,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "middle 0 3",
+    "from": "photo",
+    "at": [
+     [
+      -12.89,
+      7.77
+     ]
+    ],
+    "z": [
+     5.109999999999999,
+     8.1
+    ],
+    "d": 0.17,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 1 0",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      -6.34,
+      14.13
+     ],
+     [
+      -12.89,
+      -1.65,
+      14.13
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 1 1",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      -1.65,
+      14.13
+     ],
+     [
+      -12.89,
+      3.08,
+      14.13
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 1 2",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      3.08,
+      14.13
+     ],
+     [
+      -12.89,
+      7.77,
+      14.13
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 1 3",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      7.77,
+      14.13
+     ],
+     [
+      -12.89,
+      12.39,
+      14.13
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "middle 1 1",
+    "from": "photo",
+    "at": [
+     [
+      -12.89,
+      -1.65
+     ]
+    ],
+    "z": [
+     14.06,
+     17.05
+    ],
+    "d": 0.17,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "middle 1 3",
+    "from": "photo",
+    "at": [
+     [
+      -12.89,
+      7.77
+     ]
+    ],
+    "z": [
+     14.06,
+     17.05
+    ],
+    "d": 0.17,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "rail",
+    "name": "gallery side 1",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      12.39,
+      14.13
+     ],
+     [
+      -7.41,
+      12.39,
+      14.13
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 2 0",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      -6.34,
+      23.37
+     ],
+     [
+      -12.89,
+      -1.65,
+      23.37
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 2 1",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      -1.65,
+      23.37
+     ],
+     [
+      -12.89,
+      3.08,
+      23.37
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 2 2",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      3.08,
+      23.37
+     ],
+     [
+      -12.89,
+      7.77,
+      23.37
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "rail",
+    "name": "front balcony 2 3",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      7.77,
+      23.37
+     ],
+     [
+      -12.89,
+      12.39,
+      23.37
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "middle 2 1",
+    "from": "photo",
+    "at": [
+     [
+      -12.89,
+      -1.65
+     ]
+    ],
+    "z": [
+     23.3,
+     26.29
+    ],
+    "d": 0.17,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "middle 2 3",
+    "from": "photo",
+    "at": [
+     [
+      -12.89,
+      7.77
+     ]
+    ],
+    "z": [
+     23.3,
+     26.29
+    ],
+    "d": 0.17,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "rail",
+    "name": "gallery side 2",
+    "from": "photo",
+    "line": [
+     [
+      -12.89,
+      12.39,
+      23.37
+     ],
+     [
+      -7.41,
+      12.39,
+      23.37
+     ]
+    ],
+    "h": 2.84,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "wall picket",
+    "from": "photo",
+    "at": [
+     [
+      -7.49,
+      12.39
+     ]
+    ],
+    "z": [
+     13.94,
+     17.06
+    ],
+    "d": 0.18,
+    "material": "deck",
+    "square": true
+   }
+  ],
+  "colors": {
+   "wood": "#bcbba1",
+   "trim": "#d1c9ac",
+   "frame": "#fbf7ee",
+   "roof": "#55595c",
+   "door": "#f1efe0",
+   "brick": "#9d6250",
+   "metal": "#ab987e",
+   "deck": "#998061",
+   "lattice": "#e2e0d9"
+  },
+  "openings": [
+   {
+    "on": "front B",
+    "px": [
+     [
+      303,
+      10,
+      434,
+      197
+     ],
+     [
+      176,
+      304,
+      293,
+      475
+     ],
+     [
+      401,
+      338,
+      506,
+      507
+     ],
+     [
+      839,
+      421,
+      912,
+      582
+     ],
+     [
+      991,
+      441,
+      1045,
+      591
+     ],
+     [
+      127,
+      622,
+      262,
+      828
+     ],
+     [
+      374,
+      640,
+      487,
+      838
+     ],
+     [
+      844,
+      686,
+      916,
+      847
+     ],
+     [
+      991,
+      695,
+      1052,
+      849
+     ],
+     [
+      135,
+      960,
+      234,
+      1132
+     ]
+    ],
+    "door": [
+     [
+      635,
+      393,
+      726,
+      604
+     ],
+     [
+      625,
+      681,
+      716,
+      913
+     ]
+    ],
+    "snap": false
+   },
+   {
+    "on": "front A",
+    "px": [
+     [
+      1342,
+      202,
+      1404,
+      338
+     ],
+     [
+      1433,
+      236,
+      1487,
+      364
+     ],
+     [
+      1361,
+      457,
+      1428,
+      585
+     ],
+     [
+      1460,
+      469,
+      1524,
+      603
+     ],
+     [
+      1387,
+      690,
+      1462,
+      850
+     ],
+     [
+      1487,
+      705,
+      1552,
+      849
+     ]
+    ],
+    "door": [],
+    "snap": false
+   },
+   {
+    "on": "left A",
+    "px": [
+     [
+      1122,
+      460,
+      1179,
+      592
+     ]
+    ],
+    "door": [
+     [
+      1114,
+      713,
+      1179,
+      913
+     ]
+    ],
+    "snap": false
+   }
+  ],
+  "porches": {
+   "gallery": {
+    "area": [
+     -13.24,
+     -7.11,
+     -6.72,
+     12.74
+    ],
+    "top": 23.37,
+    "levels": [
+     5.18,
+     14.13
+    ],
+    "deck": false,
+    "open": [
+     "left"
+    ],
+    "post": 0.34,
+    "roof_material": "deck",
+    "floor": "deck",
+    "rail": false
+   }
+  },
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     5.1
+    ],
+    "color": "#aba08a"
+   },
+   {
+    "on": "A",
+    "z": [
+     5.11,
+     32.72
+    ],
+    "color": "#e3d9be"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     5.1
+    ],
+    "color": "#9b9280"
+   },
+   {
+    "on": "B",
+    "z": [
+     23.04,
+     31.86
+    ],
+    "color": "#575956"
+   }
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "front B window 1": [
+    17.51,
+    21.4,
+    24.96,
+    29.58
+   ],
+   "front B window 2": [
+    20.62,
+    23.73,
+    16.18,
+    20.19
+   ],
+   "front B window 3": [
+    15.02,
+    18.15,
+    16.2,
+    20.52
+   ],
+   "front B window 4": [
+    1.51,
+    4.19,
+    15.75,
+    20.77
+   ],
+   "front B window 5": [
+    -4.03,
+    -1.97,
+    16.12,
+    21.21
+   ],
+   "front B window 6": [
+    20.63,
+    24.02,
+    7.28,
+    11.97
+   ],
+   "front B window 7": [
+    15.12,
+    18.32,
+    7.21,
+    12.12
+   ],
+   "front B window 8": [
+    1.65,
+    4.16,
+    7.32,
+    12.12
+   ],
+   "front B window 9": [
+    -3.74,
+    -1.5,
+    7.39,
+    12.31
+   ],
+   "front B window 10": [
+    20.66,
+    23.08,
+    0.46,
+    4.27
+   ],
+   "front B door 1": [
+    8.23,
+    11.28,
+    14.24,
+    20.31
+   ],
+   "front B door 2": [
+    8.49,
+    11.39,
+    5.33,
+    11.65
+   ],
+   "front A window 1": [
+    -17.08,
+    -14.39,
+    26.14,
+    31.0
+   ],
+   "front A window 2": [
+    -22.07,
+    -19.69,
+    26.17,
+    31.04
+   ],
+   "front A window 3": [
+    -16.69,
+    -13.82,
+    16.59,
+    20.88
+   ],
+   "front A window 4": [
+    -22.3,
+    -19.45,
+    16.59,
+    21.39
+   ],
+   "front A window 5": [
+    -16.76,
+    -13.79,
+    7.35,
+    12.58
+   ],
+   "front A window 6": [
+    -21.9,
+    -19.21,
+    7.51,
+    12.49
+   ],
+   "left A window 1": [
+    -10.71,
+    -8.51,
+    15.61,
+    20.91
+   ],
+   "left A door 1": [
+    -9.65,
+    -7.3,
+    5.31,
+    12.08
+   ]
+  },
+  "footprint": [
+   [
+    [
+     -13.5,
+     -25.1
+    ],
+    [
+     -13.4,
+     -6.6
+    ],
+    [
+     -13.5,
+     12.8
+    ],
+    [
+     -8.8,
+     12.8
+    ],
+    [
+     -7.7,
+     12.8
+    ],
+    [
+     -7.7,
+     27.6
+    ],
+    [
+     12.1,
+     27.6
+    ],
+    [
+     12.1,
+     -14.8
+    ],
+    [
+     12.1,
+     -19.7
+    ],
+    [
+     12.1,
+     -25.1
+    ],
+    [
+     -13.5,
+     -25.1
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     14.8,
+     17.9
+    ],
+    [
+     15.0,
+     24.7
+    ],
+    [
+     17.6,
+     24.7
+    ],
+    [
+     21.4,
+     24.7
+    ],
+    [
+     24.3,
+     24.7
+    ],
+    [
+     24.3,
+     18.7
+    ],
+    [
+     36.4,
+     18.8
+    ],
+    [
+     36.5,
+     -10.5
+    ],
+    [
+     30.1,
+     -10.6
+    ],
+    [
+     24.6,
+     -10.6
+    ],
+    [
+     14.8,
+     -10.6
+    ],
+    [
+     14.8,
+     17.9
+    ]
+   ],
+   [
+    [
+     -94.0,
+     -72.3
+    ],
+    [
+     -93.9,
+     -63.0
+    ],
+    [
+     -90.8,
+     -63.0
+    ],
+    [
+     -87.7,
+     -63.0
+    ],
+    [
+     -84.3,
+     -63.1
+    ],
+    [
+     -79.5,
+     -63.1
+    ],
+    [
+     -79.4,
+     -59.5
+    ],
+    [
+     -83.3,
+     -59.4
+    ],
+    [
+     -83.3,
+     -55.1
+    ],
+    [
+     -79.5,
+     -55.2
+    ],
+    [
+     -79.5,
+     -54.0
+    ],
+    [
+     -71.3,
+     -54.1
+    ],
+    [
+     -71.2,
+     -44.3
+    ],
+    [
+     -51.0,
+     -44.5
+    ],
+    [
+     -51.2,
+     -73.3
+    ],
+    [
+     -79.6,
+     -72.7
+    ],
+    [
+     -91.2,
+     -72.3
+    ],
+    [
+     -94.0,
+     -72.3
+    ]
+   ],
+   [
+    [
+     38.1,
+     -18.8
+    ],
+    [
+     39.9,
+     -14.1
+    ],
+    [
+     49.9,
+     12.4
+    ],
+    [
+     50.6,
+     12.1
+    ],
+    [
+     60.5,
+     8.4
+    ],
+    [
+     61.8,
+     7.9
+    ],
+    [
+     63.3,
+     11.9
+    ],
+    [
+     64.0,
+     11.6
+    ],
+    [
+     71.5,
+     8.8
+    ],
+    [
+     70.1,
+     5.1
+    ],
+    [
+     67.1,
+     -2.9
+    ],
+    [
+     70.1,
+     -3.5
+    ],
+    [
+     73.1,
+     -4.1
+    ],
+    [
+     71.0,
+     -13.9
+    ],
+    [
+     67.6,
+     -13.2
+    ],
+    [
+     65.5,
+     -18.6
+    ],
+    [
+     69.6,
+     -20.2
+    ],
+    [
+     68.3,
+     -24.2
+    ],
+    [
+     67.9,
+     -25.6
+    ],
+    [
+     37.2,
+     -24.9
+    ],
+    [
+     39.3,
+     -19.3
+    ],
+    [
+     38.1,
+     -18.8
+    ]
+   ],
+   [
+    [
+     50.9,
+     -56.2
+    ],
+    [
+     29.0,
+     -56.2
+    ],
+    [
+     29.0,
+     -58.4
+    ],
+    [
+     -3.0,
+     -58.4
+    ],
+    [
+     -3.0,
+     -57.6
+    ],
+    [
+     -3.0,
+     -49.7
+    ],
+    [
+     -2.9,
+     -36.5
+    ],
+    [
+     26.5,
+     -36.5
+    ],
+    [
+     26.5,
+     -30.2
+    ],
+    [
+     50.8,
+     -30.2
+    ],
+    [
+     50.8,
+     -39.0
+    ],
+    [
+     56.5,
+     -39.0
+    ],
+    [
+     56.5,
+     -43.3
+    ],
+    [
+     56.5,
+     -52.0
+    ],
+    [
+     50.9,
+     -52.0
+    ],
+    [
+     50.9,
+     -56.2
+    ]
+   ],
+   [
+    [
+     -3.0,
+     -85.5
+    ],
+    [
+     -3.2,
+     -69.4
+    ],
+    [
+     26.3,
+     -69.1
+    ],
+    [
+     27.3,
+     -69.1
+    ],
+    [
+     27.4,
+     -77.2
+    ],
+    [
+     30.9,
+     -77.2
+    ],
+    [
+     43.7,
+     -77.0
+    ],
+    [
+     43.9,
+     -91.9
+    ],
+    [
+     27.0,
+     -92.4
+    ],
+    [
+     -3.0,
+     -93.1
+    ],
+    [
+     -3.0,
+     -90.3
+    ],
+    [
+     -3.0,
+     -85.5
+    ]
+   ],
+   [
+    [
+     -78.9,
+     65.5
+    ],
+    [
+     -50.7,
+     54.4
+    ],
+    [
+     -50.9,
+     2.1
+    ],
+    [
+     -84.7,
+     1.7
+    ],
+    [
+     -85.1,
+     43.1
+    ],
+    [
+     -86.9,
+     43.8
+    ],
+    [
+     -86.8,
+     50.3
+    ],
+    [
+     -85.2,
+     49.7
+    ],
+    [
+     -78.9,
+     65.5
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -20.74,
+    19.1,
+    27
+   ],
+   "y": [
+    -32.1,
+    34.6,
+    45
+   ],
+   "hundredths": [
+    "-41 -42 -42 -42 -41 -36 -30 -24 -22 -20 -19 -19 -21 -23 -25 -28 -34 -40 -44 -45 -47 -47 -46 -45 -46 -48 -50 -52 -52 -52 -51 -54 -58 -60 -59 -58 -56 -54 -55 -56 -54 -47 -36 -28 -24",
+    "-37 -38 -38 -37 -34 -28 -21 -17 -15 -15 -14 -14 -15 -17 -19 -21 -25 -30 -33 -35 -35 -35 -34 -33 -34 -35 -36 -38 -39 -40 -41 -43 -45 -47 -46 -46 -45 -44 -43 -43 -40 -34 -27 -20 -16",
+    "-28 -28 -27 -24 -19 -12 -6 -4 -4 -4 -4 -3 -3 -5 -7 -9 -12 -15 -17 -18 -18 -18 -17 -16 -16 -17 -18 -19 -21 -23 -25 -27 -29 -30 -30 -31 -31 -30 -28 -27 -24 -20 -15 -10 -7",
+    "-13 -12 -11 -8 -2 3 6 7 7 6 6 7 7 5 3 1 0 -2 -4 -5 -5 -5 -5 -4 -4 -4 -4 -6 -8 -10 -12 -15 -17 -19 -20 -21 -21 -20 -18 -15 -12 -10 -6 -1 2",
+    "3 4 5 8 12 15 16 15 14 14 13 14 13 12 10 9 9 8 6 3 2 2 3 3 3 3 3 1 -1 -3 -5 -8 -11 -14 -16 -18 -18 -16 -13 -8 -3 0 4 8 11",
+    "16 17 18 20 23 26 25 23 22 21 21 20 21 20 19 18 18 17 15 11 8 8 9 9 8 6 4 2 1 -1 -2 -6 -9 -12 -16 -18 -18 -15 -10 -3 4 8 13 17 20",
+    "27 27 28 30 33 35 34 32 31 30 29 30 31 31 29 27 27 26 24 19 16 16 17 16 13 10 6 3 1 -1 -3 -6 -10 -13 -16 -18 -19 -16 -10 -2 6 13 18 22 24",
+    "37 36 36 38 41 43 42 41 39 38 38 41 44 44 39 36 36 35 32 27 24 24 25 24 21 17 12 7 3 0 -3 -7 -10 -13 -16 -18 -18 -16 -11 -4 4 12 18 23 25",
+    "46 45 45 47 50 52 51 49 47 47 50 54 58 56 50 46 45 44 41 36 33 33 33 33 30 26 21 16 10 5 1 -4 -8 -12 -13 -14 -14 -13 -10 -5 2 10 16 21 24",
+    "55 53 53 56 60 61 59 57 56 58 63 69 72 70 62 56 54 53 50 45 41 41 42 42 40 36 31 25 20 14 9 3 -3 -7 -9 -8 -7 -6 -4 0 5 11 16 19 20",
+    "64 61 60 64 68 69 66 65 67 71 78 84 87 84 74 66 63 61 58 53 50 49 50 51 49 45 40 35 29 24 18 11 4 -2 -5 -6 -4 -1 2 6 10 14 16 16 16",
+    "73 70 68 72 76 76 74 75 80 86 93 99 102 97 86 76 72 70 67 62 59 58 59 59 58 55 50 45 39 34 28 20 12 5 -1 -4 -4 -1 4 8 11 13 14 13 12",
+    "80 78 77 80 83 83 84 88 94 101 108 114 117 111 99 87 81 79 75 71 67 66 67 67 66 64 60 55 49 43 37 29 20 12 5 0 -3 -3 0 5 9 11 11 10 9",
+    "88 86 85 87 90 93 97 103 109 116 123 129 131 125 112 99 91 88 84 79 76 75 75 75 75 73 69 64 59 53 46 37 28 19 12 6 0 -3 -3 0 5 8 7 7 7",
+    "96 95 93 94 99 105 111 118 124 131 138 144 146 139 125 111 101 97 93 88 85 83 83 84 83 82 79 74 69 62 55 45 35 27 20 13 7 1 -3 -3 0 3 4 5 6",
+    "106 104 101 102 107 117 126 133 140 147 153 159 161 153 139 123 112 106 101 97 93 91 92 92 92 91 88 84 78 72 63 53 43 35 28 21 14 6 0 -4 -4 -1 1 4 6",
+    "115 113 109 109 114 126 139 149 156 162 169 174 175 167 152 136 123 115 110 106 102 100 100 101 100 99 97 94 88 81 71 60 50 42 35 28 19 10 2 -4 -6 -4 -1 2 4",
+    "123 121 117 116 121 134 151 164 172 178 184 190 190 182 166 149 134 125 119 115 111 109 109 109 108 107 106 103 97 90 79 68 58 49 41 32 21 10 1 -5 -7 -6 -4 -1 1",
+    "129 127 123 122 128 144 163 179 190 195 200 205 205 196 180 162 146 135 128 123 120 118 117 118 117 116 115 112 107 98 87 75 64 54 43 31 18 7 -1 -7 -9 -9 -7 -5 -3",
+    "133 131 128 129 137 156 178 195 207 214 218 221 220 210 193 175 159 146 137 132 129 127 126 126 125 124 124 121 116 106 94 81 67 54 39 25 14 5 -2 -8 -11 -10 -9 -7 -6",
+    "140 138 135 136 146 167 192 212 225 233 237 238 235 225 208 190 171 156 146 141 138 136 135 135 134 132 131 129 123 114 100 82 64 46 32 20 11 4 -4 -9 -10 -8 -7 -6 -7",
+    "148 147 144 143 152 174 202 225 240 249 253 253 251 242 226 207 185 166 154 149 146 144 143 142 141 138 136 134 128 119 103 80 56 38 27 18 9 2 -5 -9 -8 -6 -6 -7 -8",
+    "156 154 152 151 158 177 204 231 247 256 260 262 262 257 246 225 199 176 162 155 151 148 146 146 145 140 136 132 127 119 103 78 52 35 25 15 6 -2 -7 -10 -11 -10 -11 -12 -13",
+    "163 162 159 158 164 180 204 230 247 255 259 263 266 266 258 238 211 186 170 160 153 148 145 145 143 137 130 125 120 114 101 80 56 38 25 12 1 -5 -9 -13 -16 -18 -20 -20 -19",
+    "171 169 166 165 170 184 205 228 244 251 256 262 267 269 261 242 216 192 174 161 150 143 140 140 139 132 123 117 113 107 98 82 61 42 27 12 2 -4 -8 -12 -16 -20 -24 -26 -25",
+    "178 175 172 171 175 188 206 227 242 250 256 263 268 269 259 238 213 190 172 158 146 138 134 134 133 126 116 110 106 101 94 82 64 47 31 16 5 0 -4 -7 -10 -16 -23 -27 -27",
+    "183 180 175 173 177 190 209 227 241 249 256 264 269 268 255 233 208 186 170 156 143 134 130 129 128 121 111 105 101 97 91 81 66 50 34 19 9 3 -1 -3 -5 -11 -19 -25 -28"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -13.74,
+   -25.11,
+   -2.1,
+   12.05,
+   27.55,
+   38.52
+  ],
+  "sqft": {
+   "deck": 1445.2,
+   "door": 120.1,
+   "frame": 682.6,
+   "glass": 943.8,
+   "metal": 282.6,
+   "roof": 2906.5,
+   "trim": 847.3,
+   "wood": 5615.9,
+   "wood on A 1": 1465.9,
+   "wood on A 2": 3213.1,
+   "wood on B 3": 2018.2,
+   "wood on B 4": 2182.7
+  }
+ }
+}
