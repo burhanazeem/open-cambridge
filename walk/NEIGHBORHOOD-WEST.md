@@ -29,6 +29,22 @@ Photographs checked on 2026-12-31. None is stored in the project.
 
 The south, west and wing windows, the porch doors and all side steps are estimated. The survey shows the lawn beside the house about 2.6 ft higher than Walk's ground, so the stone foot is drawn taller than it looks in life. The garden balustrade south of the house and the brick walk are left out. Movement and the Geometry view are unchanged.
 
+## Lovell Block
+
+The Lovell Block at 1853 Massachusetts Avenue (row 11834) is an 1882 brick
+commercial building. It keeps the City's 2010 walls and roof. The 2021 lidar
+adds what that model lacks: the raised middle parapet, 44.5 feet above the
+base, its two piers, and the billboard on the north side of the roof.
+
+Three photographs guide the drawing: Daderot, 2010 (public domain); Xiao23,
+2013 (CC BY-SA 3.0); and Beyond My Ken, 2017 (CC BY-SA 4.0). They show the
+avenue front and the south side. Shop names are the ones in the 2017 photograph,
+not a current directory. The billboard face is blank. Windows on the north and
+back walls are estimated.
+
+The avenue draws generic storefronts on commercial buildings it has no design
+for. `drawnElsewhere` in `viewer/avenue.mjs` exempts this row.
+
 ## St. John the Evangelist
 
 **13060**. The [Mass Ave elevation](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_R.C._Church_North_Cambridge_Massachusetts.jpg), [oblique view](https://commons.wikimedia.org/wiki/File:Cambridge_MA_St_Johns_Roman_Catholic_Church.jpg) and [tower detail](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_Church_tower,_Cambridge,_Massachusetts.jpg) in Wikimedia Commons show the five arches with three tall green entrances, pale patterned frieze, colored roundel and doubled belfry openings. The drawings simplify the ornament. Individual treads clear the inclined City mesh. **12987** uses the parish house front, paired arches and lawn board in its own City photograph. Lettering is abbreviated.
