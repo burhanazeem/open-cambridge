@@ -1292,3 +1292,14 @@ The City records the station below the landmark sign as two features. Row [3570]
 **What the drawing changes.** The City model stands the canopy on four piers 1.5 ft thick. The photographs show slim posts on two islands, so the near drawing removes the piers. The original shape still sets the footprint, movement and Geometry.
 
 **Estimated.** The size of the kiosk, pumps and posts. The garage doors on the southwest wall, which neither photograph shows directly. The corner sign's height. No prices are drawn, and a plain scallop stands for the company's mark. The name and mark belong to their owner.
+
+### George Close Building
+
+The George Close Building at 243 Broadway (row 14644) is a six-story brick
+candy factory from 1879, now apartments. Its walls and roofs stay on the City's
+2010 model. The 2021 lidar agrees with that model, and puts the big cornice
+below the top floor at 65 feet.
+
+Daderot's 2011 photograph (CC0) shows the Broadway and Windsor Street fronts.
+Floor heights and window spacing were scaled from it. The west side and the
+back are estimated, and the rooftop equipment is simplified from the lidar.
