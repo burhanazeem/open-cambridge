@@ -8,11 +8,11 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script type="module" src="walk/app.js?v=88e1b32e5c" fetchpriority="high"></script>
+    <script type="module" src="walk/app.js?v=75972ded43" fetchpriority="high"></script>
     <!-- Start the first view's scripts and models too. Geometry skips the illustration. -->
     <script>
       {
-        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=15cc19e53021","walk/packs/models.js?v=df7aa90c3b9d","walk/packs/drawings-models.js?v=97267474b0e5","walk/packs/drawings-models-riverside.js?v=f3532935b87c","walk/packs/drawings-models-sources.js?v=ab3ebfb6680e","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/photo-stairs.json?v=90c612982a8d","viewer/summer-roofs.json?v=0ef99e4da014","walk/house-details/index.json?v=ab1f05b2dbd2","walk/house-models/index.json?v=b9915d5ec7f5"],"illustrated":["walk/packs/drawings.js?v=8b7dd3f027c5","walk/packs/drawings-riverside.js?v=e02844a3cd01","walk/packs/drawings-place.js?v=8b0fefa687de","walk/packs/drawings-extras.js?v=61a5ecd72e0b","walk/packs/drawings-extras-riverside.js?v=c2e7cc2e376e","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=fb46144d0c86","viewer/homes/roofs.json?v=0b1e76d0fd33","viewer/homes/rows.json?v=e5863a5cfeed","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=df54b3b71517","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/memorial-paths.json?v=d7b840f078b3","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
+        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=70d93d857abf","walk/packs/models.js?v=9addfa43b1d6","walk/packs/drawings-models.js?v=d8ab0286bf18","walk/packs/drawings-models-riverside.js?v=fb33bc41d32b","walk/packs/drawings-models-sources.js?v=f65000ceff26","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/photo-stairs.json?v=90c612982a8d","viewer/summer-roofs.json?v=0ef99e4da014","walk/house-details/index.json?v=f5d6543d3971","walk/house-models/index.json?v=dc885162570a"],"illustrated":["walk/packs/drawings.js?v=fe7a0bcbe0f8","walk/packs/drawings-riverside.js?v=3f81a94718f0","walk/packs/drawings-place.js?v=adb214cb7403","walk/packs/drawings-extras.js?v=292d9838a79c","walk/packs/drawings-extras-riverside.js?v=20fd592e7de6","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=bad975a0394d","viewer/homes/roofs.json?v=b865cb5f0b76","viewer/homes/rows.json?v=d344a24d1232","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=df54b3b71517","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/memorial-paths.json?v=d7b840f078b3","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
         for (const href of plain ? files.geometry : [...files.geometry, ...files.illustrated]) {
           const code = /\.js\?/.test(href), link = document.createElement("link");
           link.rel = code ? "modulepreload" : "preload";
@@ -1889,6 +1889,7 @@
       }
       </style>
     <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
+    <link rel="stylesheet" href="viewer/subway.css?v=3ae12646ebbb" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1958,6 +1959,7 @@
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="#" id="commuteOpen">My commute <span>→</span></a>
+          <a href="#" id="subwayOpen" aria-haspopup="dialog">Ride the T <span>→</span></a>
           <a href="#" id="dailyOpen">Walk with a neighbor <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
@@ -2051,6 +2053,7 @@
                 <label title="Simulated bikes from City counts and Bluebikes trip records, in bike lanes where there are any. Not live."><input id="riders" type="checkbox"> Simulated bike traffic</label>
                 <button id="ridersClock" type="button" aria-controls="trafficPanel" aria-pressed="false" hidden>Bike clock</button>
               </div>
+              <button type="button" id="subwaySchedule" class="pine" aria-haspopup="dialog">Scheduled subway rides →</button>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
@@ -2398,6 +2401,57 @@
         </g>
       </svg>
     </div>
+    <dialog id="subwayDialog" aria-labelledby="subwayTitle">
+      <div class="subwayTop">
+        <h2 id="subwayTitle">Ride the T</h2>
+        <button id="subwayClose" type="button" aria-label="Close subway board">×</button>
+      </div>
+      <p id="subwayLoading" role="status">Opening the MBTA schedule…</p>
+      <div id="subwayForm" hidden>
+        <div class="subwayPair">
+          <label>From<select id="subwayFrom"></select></label>
+          <button id="subwaySwap" type="button" aria-label="Swap stations">⇄</button>
+          <label>To<select id="subwayTo"></select></label>
+        </div>
+        <div class="subwayTime">
+          <label>Cambridge time<input id="subwayWhen" type="datetime-local"></label>
+          <button id="subwayNow" type="button">Now</button>
+        </div>
+        <p id="subwayArchive" hidden>Today falls outside the published dates. Pick a time to replay.</p>
+        <div id="subwayOptions" role="radiogroup" aria-label="Scheduled departures"></div>
+        <p id="subwayStatus" role="status"></p>
+        <div class="subwayActions">
+          <button type="button" id="subwayBoard" class="pine">Board now</button>
+          <button type="button" id="subwayWait">Wait for train</button>
+        </div>
+        <p>Board now skips the wait. The ride runs at real speed, with estimated motion between stops.</p>
+        <p>MBTA schedule · Dec 21, 2026 – Apr 3, 2027<br>For live service, open Departures &amp; ride along.</p>
+      </div>
+    </dialog>
+    <section id="subwayRide" class="card" aria-label="Scheduled subway ride" hidden>
+      <div class="subwayTop">
+        <b id="subwayLine"></b>
+        <strong id="subwayHead"></strong>
+        <span id="subwayClock"></span>
+        <button id="subwayCancel" type="button" aria-label="Cancel ride and return to the start" title="Cancel ride and return to the start (Esc)">×</button>
+      </div>
+      <progress id="subwayProgress" value="0" max="1" aria-label="Scheduled journey progress"></progress>
+      <div class="subwayJourney">
+        <span id="subwayNext" role="status"></span>
+        <label>Speed
+          <select id="subwaySpeed" title="Playback speed · [ slower, ] faster">
+            <option value="1">1×</option><option value="2">2×</option><option value="5">5×</option>
+            <option value="10">10×</option><option value="30">30×</option>
+          </select>
+        </label>
+      </div>
+      <div class="subwayActions">
+        <button id="subwayFollow" type="button" aria-pressed="true" title="Follow the train (V)">Follow</button>
+        <button id="subwayWindow" type="button" aria-pressed="false" title="Passenger window (V)">Window</button>
+        <button id="subwaySkip" type="button" class="pine" hidden>Board now</button>
+        <button id="subwayGetOff" type="button">Off at next stop</button>
+      </div>
+    </section>
     <div id="carPrompt" class="card" hidden><button id="carEnter" type="button"><kbd>F</kbd> <span id="carPromptText">Drive this car</span></button></div>
     <div id="bikePrompt" class="card" hidden><button id="bikeEnter" type="button"><kbd>F</kbd> <span id="bikeAction">Ride this bike</span></button></div>
     <div id="quadPrompt" class="card" hidden><button id="quadBoard" type="button"><kbd>F</kbd> Take the free seat</button></div>
@@ -2590,6 +2644,7 @@
       <small data-saved>Saved in this browser only. Drag the scene to turn around.</small>
     </section>
     <div id="junction">
+      <button id="subwayPrompt" type="button" class="pine" aria-haspopup="dialog" hidden></button>
       <button id="jumpRail" class="pine" type="button" title="Jump over the railing (Space)" hidden>Jump rail</button>
       <div id="walkerCard" class="card" role="group" aria-label="Your character" hidden>
         <button id="walkerLook" type="button" aria-expanded="false" aria-controls="walkerPanel" title="Choose clothes, hair and accessories">

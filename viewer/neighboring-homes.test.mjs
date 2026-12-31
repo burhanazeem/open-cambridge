@@ -14,6 +14,12 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   const selected = new Set(rows);
   const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
   const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  // 60 Kirkland has a saved model. Its roof comes within 0.16 ft of
+  // 56–58 Kirkland, so keep both existing exteriors pending joint review.
+  for (const [n, id] of [[8642, "296-3"], [16773, "296-4"]]) {
+    assert.equal(byRow.get(n)[0], id);
+    assert.ok(selected.has(n) && !models[n] && !details[n], "Kirkland " + n);
+  }
   const parts = JSON.parse(readFileSync("building-models/walk-parts.json"));
   const digest = (n) =>
     createHash("sha256")

@@ -9,7 +9,7 @@ along Columbia Terrace, then inspect 55–59 Columbia from the street.
 ## What is covered
 
 `rows.json` lists eligible solids, not individual photo readings. On the
-December 23, 2026 snapshot, 2,956 are eligible and 2,862 emit a detail,
+December 23, 2026 snapshot, 2,842 are eligible and 2,750 emit a detail,
 illustrated connection or roof finish in the offline close-view check.
 The groups below overlap.
 
@@ -29,7 +29,7 @@ The groups below overlap.
   At [Elmwood](#elmwood) the stable has a point of its own. The
   unaddressed garage shows vehicle bays and has no assigned entry.
   The pointers do not assign a door to a unit.
-- 1,977 buildings have roof color estimates from paired flights or
+- 1,907 buildings have roof color estimates from paired flights or
   reviewed exceptions. The panel index covers 186 roofs. The 2018 survey provides
   outlines for 374 banks. On 19 roofs, 716 panel positions are
   estimated from major joints or rail spacing in newer images. The
@@ -252,6 +252,15 @@ The two exceptions depend on the reviewed specs and parcel links.
 Models 6034 and 6630 use automatic openings because their measured trim comes
 within a foot of a neighbor. The models of 6050, 6527 and 6654 replace
 three rows in `overlap.json`.
+
+### Kirkland Street and Lexington Avenue
+
+The saved roof at 60 Kirkland Street (8642, 296-3) comes within 0.16 ft
+of 56–58 Kirkland Street (16773, 296-4). The shared run measures 8.8 ft,
+short of the 10 ft required for a shared wall. Both addresses keep their
+existing Illustrated exteriors. Review the pair together before enabling
+the saved model. At 33 Lexington Avenue (8638) the individual illustration
+of the Lowell takes precedence over the saved model.
 
 ### Winter Street
 
