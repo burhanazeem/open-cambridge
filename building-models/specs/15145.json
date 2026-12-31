@@ -1,0 +1,3652 @@
+{
+ "address": "235 Columbia St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 15145,
+ "lot": "86-66",
+ "building_id": "475-26",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   765098.5756340396,
+   2959762.8659775946
+  ],
+  "x_axis_deg": 147.80411200577566,
+  "z0_navd88_ft": 11.482916666666666
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/4179.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:52:07 GMT",
+    "sha256": "53e727073dc821b79cded39d1833dbe376243f0402a12f379b81dbb3d5b69e68"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/4179.jpg",
+    "taken": "2020-07-27",
+    "server_date": "Wed, 24 Feb 2021 20:11:21 GMT",
+    "sha256": "9c0e259200df06e7af111c495e619ca3fcced1cbe1c90d4c846b4e5c397a3d08"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/4179",
+    "exterior": [
+     [
+      "Style",
+      "APARTMENTS"
+     ],
+     [
+      "Occupancy",
+      ">8-UNIT-APT"
+     ],
+     [
+      "Number of Stories",
+      "4"
+     ],
+     [
+      "Exterior Wall Type",
+      "ALUMNM-VINYL"
+     ],
+     [
+      "Roof Material",
+      "RUBBER-MEMBRAN"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "9256"
+     ],
+     [
+      "Year Built",
+      "1900"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "9dcfd6f2f83a4132e375891a8c657fb586289dc7",
+   "local_edits": false,
+   "fingerprint": "4cb0dbc29edd"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6",
+   "thinking": "unknown",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 1618,
+   "covered": 1.0,
+   "median_ft": 0.34,
+   "bias_ft": 0.05,
+   "within_1ft": 0.98,
+   "over_3ft": 0.003,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 1618,
+   "covered": 1.0,
+   "median_ft": 0.38,
+   "bias_ft": -0.08,
+   "within_1ft": 0.986,
+   "over_3ft": 0.009
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 2322,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 11,
+   "photo": 134,
+   "guess": 192
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.6440636718811577,
+    -1.548439382829123,
+    1.8890233812343853,
+    -86.32900040539887,
+    77.08303443550139,
+    5.171991723862786,
+    1912.7138362136404
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 2.315823041605532,
+   "renamed": {},
+   "eye_ft": 5.4
+  }
+ },
+ "spec": {
+  "title": "235 Columbia St",
+  "notes": [
+   "Both views show four aligned tiers on the clipped corner and projecting returns of this pale sided building. The longer elevation on the left has paired lights and singles. The red-brown door opposite the narrow end of the surveyed notch has a short iron-railed stair. The scan locates both roof stacks and the shallow raised edge.",
+   "The main photo is undated. The second view has a 2020-07-27 camera date and confirms the entry between the paired lights."
+  ],
+  "unresolved": [
+   "The wider angle shows more of the building. Leaves mask several upper sashes and the far left reach, where the estimated lights repeat the visible lower groups. The rear and narrow court are unphotographed. Back access is unknown. Side sash widths are foreshortened. The threshold, ironwork, plinth, low roof fall and inner parapet thickness are approximate. The door is read at its surveyed mean depth then turned to match the angled wall."
+  ],
+  "corners": {
+   "A.fl": [
+    -24.3,
+    17.1,
+    43.4
+   ],
+   "A.fr": [
+    -24.3,
+    -18.9,
+    43.4
+   ],
+   "A.bl": [
+    15.2,
+    17.1,
+    43.4
+   ],
+   "A.br": [
+    15.2,
+    -18.9,
+    43.4
+   ],
+   "B.fl": [
+    15.2,
+    13.6,
+    43.9
+   ],
+   "B.fr": [
+    15.2,
+    -7.9,
+    43.9
+   ],
+   "B.bl": [
+    32.2,
+    13.6,
+    43.9
+   ],
+   "B.br": [
+    32.2,
+    -7.9,
+    43.9
+   ],
+   "c1.fl": [
+    -15.0,
+    -2.1,
+    49.5
+   ],
+   "c1.fr": [
+    -15.0,
+    -7.4,
+    49.5
+   ],
+   "c1.bl": [
+    -12.3,
+    -2.1,
+    49.5
+   ],
+   "c1.br": [
+    -12.3,
+    -7.4,
+    49.5
+   ],
+   "c2.fl": [
+    1.3,
+    6.8,
+    49.4
+   ],
+   "c2.fr": [
+    1.3,
+    3.9,
+    49.4
+   ],
+   "c2.bl": [
+    5.1,
+    6.8,
+    49.4
+   ],
+   "c2.br": [
+    5.1,
+    3.9,
+    49.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      665,
+      110,
+      -24.5,
+      25,
+      44.25
+     ],
+     [
+      718,
+      76,
+      -28.7,
+      25.4,
+      44.34
+     ],
+     [
+      818,
+      75,
+      -31.8,
+      22.4,
+      44.32
+     ],
+     [
+      881,
+      111,
+      -31.1,
+      17.9,
+      44.48
+     ],
+     [
+      718,
+      1138,
+      -28.58,
+      25.11,
+      -0.58
+     ],
+     [
+      826,
+      1138,
+      -31.49,
+      22.31,
+      -0.55
+     ],
+     [
+      1294,
+      1079,
+      -22.59,
+      -26.08,
+      -0.29
+     ],
+     [
+      1249,
+      362,
+      -22.8,
+      -26.4,
+      44.36
+     ]
+    ],
+    "edges": [
+     [
+      719,
+      91,
+      718,
+      1135,
+      -28.58,
+      25.11
+     ],
+     [
+      815,
+      91,
+      827,
+      1136,
+      -31.49,
+      22.31
+     ],
+     [
+      874,
+      128,
+      890,
+      1108,
+      -30.81,
+      18.09
+     ],
+     [
+      665,
+      130,
+      658,
+      1082,
+      -24.73,
+      24.72
+     ],
+     [
+      1250,
+      373,
+      1294,
+      1077,
+      -22.59,
+      -26.08
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     [
+      -22.59,
+      -26.08
+     ],
+     [
+      -29.97,
+      17.86
+     ],
+     [
+      -30.81,
+      18.09
+     ],
+     [
+      -31.49,
+      22.31
+     ],
+     [
+      -28.58,
+      25.11
+     ],
+     [
+      -24.73,
+      24.72
+     ],
+     [
+      -24.56,
+      23.72
+     ],
+     [
+      32.32,
+      13.45
+     ],
+     [
+      32.63,
+      11.63
+     ],
+     [
+      31.67,
+      11.5
+     ],
+     [
+      36.04,
+      -15.15
+     ],
+     [
+      24.25,
+      -17.06
+     ],
+     [
+      22.67,
+      -7.19
+     ],
+     [
+      15.39,
+      -8.45
+     ],
+     [
+      16.96,
+      -18.17
+     ],
+     [
+      4.09,
+      -20.19
+     ],
+     [
+      0.54,
+      -23.06
+     ],
+     [
+      -3.48,
+      -21.92
+     ],
+     [
+      -20.79,
+      -24.74
+     ],
+     [
+      -20.69,
+      -25.77
+     ]
+    ],
+    "top": 43.65,
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.27,
+    "note": "flat roof, mean miss 0.43 ft",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 1",
+    "area": [
+     -15.0,
+     -12.3,
+     -7.4,
+     -2.1
+    ],
+    "z": [
+     40.4,
+     49.5
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney 2",
+    "area": [
+     1.3,
+     5.1,
+     3.9,
+     6.8
+    ],
+    "z": [
+     40.4,
+     49.4
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.4,
+     "out": 0.12
+    },
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     908,
+     265,
+     938,
+     386
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1015,
+     320,
+     1044,
+     418
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1049,
+     338,
+     1074,
+     433
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 4",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1191,
+     410,
+     1214,
+     495
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 5",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     913,
+     464,
+     943,
+     580
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 6",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     917,
+     674,
+     945,
+     795
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 7",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1033,
+     703,
+     1056,
+     805
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 8",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1061,
+     710,
+     1087,
+     818
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 9",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1209,
+     737,
+     1236,
+     832
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 10",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1249,
+     751,
+     1270,
+     832
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 11",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     917,
+     892,
+     949,
+     1017
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 12",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1035,
+     902,
+     1061,
+     1012
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 13",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1067,
+     902,
+     1093,
+     1010
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 14",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1216,
+     913,
+     1242,
+     1006
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 0 sash 15",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     1257,
+     914,
+     1279,
+     1004
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 2 sash 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -30.81,
+     18.09,
+     9.153809453844339
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     831,
+     204,
+     864,
+     326
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 2 sash 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -30.81,
+     18.09,
+     9.153809453844339
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     833,
+     418,
+     868,
+     556
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 2 sash 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -30.81,
+     18.09,
+     9.153809453844339
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     834,
+     649,
+     870,
+     779
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 2 sash 4",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -30.81,
+     18.09,
+     9.153809453844339
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     836,
+     886,
+     871,
+     1018
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 3 sash 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -31.49,
+     22.31,
+     -46.10363507118696
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     740,
+     192,
+     800,
+     310
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 3 sash 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -31.49,
+     22.31,
+     -46.10363507118696
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     740,
+     412,
+     800,
+     538
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 3 sash 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -31.49,
+     22.31,
+     -46.10363507118696
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     740,
+     645,
+     801,
+     772
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 3 sash 4",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -31.49,
+     22.31,
+     -46.10363507118696
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     742,
+     885,
+     801,
+     1015
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 4 sash 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -28.58,
+     25.11,
+     -95.78425699446004
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     681,
+     212,
+     710,
+     327
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 4 sash 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -28.58,
+     25.11,
+     -95.78425699446004
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     679,
+     428,
+     713,
+     550
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 4 sash 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -28.58,
+     25.11,
+     -95.78425699446004
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     681,
+     647,
+     711,
+     778
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 4 sash 4",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -28.58,
+     25.11,
+     -95.78425699446004
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     679,
+     887,
+     710,
+     1017
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 1",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     629,
+     271,
+     654,
+     389
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 2",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     510,
+     394,
+     529,
+     484
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 3",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     540,
+     383,
+     558,
+     478
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 4",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     628,
+     480,
+     654,
+     590
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 5",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     626,
+     683,
+     650,
+     790
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 6",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     506,
+     732,
+     524,
+     823
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 7",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     537,
+     727,
+     553,
+     815
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 8",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     271,
+     918,
+     284,
+     993
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 9",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     316,
+     928,
+     329,
+     1006
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 10",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     352,
+     921,
+     368,
+     1007
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 11",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     382,
+     913,
+     400,
+     1007
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 12",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     506,
+     910,
+     524,
+     1012
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 13",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     533,
+     908,
+     553,
+     1010
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "elevation 6 sash 14",
+    "from": "photo",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "measure_turn": true,
+    "px": [
+     "photo-0",
+     626,
+     895,
+     651,
+     1015
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 0 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     3.21,
+     5.71,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 0 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     3.21,
+     5.71,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 0 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     3.21,
+     5.71,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 0 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     3.21,
+     5.71,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 1 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     8.95,
+     11.45,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 1 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     8.95,
+     11.45,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 1 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     8.95,
+     11.45,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 1 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     8.95,
+     11.45,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 2 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     16.66,
+     19.16,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 2 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     16.66,
+     19.16,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 2 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     16.66,
+     19.16,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 2 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     16.66,
+     19.16,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 3 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     21.77,
+     24.27,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 3 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     21.77,
+     24.27,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 3 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     21.77,
+     24.27,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 9 sash 3 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     31.67,
+     11.5,
+     -170.6876572703888
+    ],
+    "box": [
+     21.77,
+     24.27,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 0 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     2.63,
+     5.13,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 0 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     2.63,
+     5.13,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 0 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     2.63,
+     5.13,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 0 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     2.63,
+     5.13,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 1 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     7.15,
+     9.65,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 1 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     7.15,
+     9.65,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 1 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     7.15,
+     9.65,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 10 sash 1 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     36.04,
+     -15.15,
+     99.20206787626478
+    ],
+    "box": [
+     7.15,
+     9.65,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 0 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     1.77,
+     4.27,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 0 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     1.77,
+     4.27,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 0 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     1.77,
+     4.27,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 0 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     1.77,
+     4.27,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 1 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     8.33,
+     10.83,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 1 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     8.33,
+     10.83,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 1 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     8.33,
+     10.83,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 14 sash 1 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     16.96,
+     -18.17,
+     98.9200386202137
+    ],
+    "box": [
+     8.33,
+     10.83,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 0 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     2.68,
+     5.18,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 0 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     2.68,
+     5.18,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 0 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     2.68,
+     5.18,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 0 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     2.68,
+     5.18,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 1 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     7.949999999999999,
+     10.45,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 1 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     7.949999999999999,
+     10.45,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 1 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     7.949999999999999,
+     10.45,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 1 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     7.949999999999999,
+     10.45,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 2 tier 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     13.35,
+     15.85,
+     4.24,
+     9.29
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 2 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     13.35,
+     15.85,
+     14.64,
+     19.69
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 2 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     13.35,
+     15.85,
+     24.78,
+     29.830000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "back 17 sash 2 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -3.48,
+     -21.92,
+     99.25286163000096
+    ],
+    "box": [
+     13.35,
+     15.85,
+     34.35,
+     39.4
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 0 sash 0 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "box": [
+     2.88,
+     5.319999999999999,
+     14.56,
+     19.61
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 0 sash 0 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "box": [
+     2.88,
+     5.319999999999999,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 0 sash 0 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "box": [
+     2.88,
+     5.319999999999999,
+     34.18,
+     39.23
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 0 sash 1 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "box": [
+     6.87,
+     9.31,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 0 sash 2 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "box": [
+     24.96,
+     27.4,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 0 sash 3 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -22.59,
+     -26.08,
+     9.53420086943371
+    ],
+    "box": [
+     28.05,
+     30.49,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 0 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     29.69,
+     32.13,
+     14.56,
+     19.61
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 0 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     29.69,
+     32.13,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 0 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     29.69,
+     32.13,
+     34.18,
+     39.23
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 1 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     33.9,
+     36.339999999999996,
+     14.56,
+     19.61
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 1 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     33.9,
+     36.339999999999996,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 1 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     33.9,
+     36.339999999999996,
+     34.18,
+     39.23
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 2 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     40.64,
+     43.08,
+     14.56,
+     19.61
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 2 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     40.64,
+     43.08,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 2 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     40.64,
+     43.08,
+     34.18,
+     39.23
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 3 tier 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     48.68,
+     51.12,
+     14.56,
+     19.61
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 3 tier 2",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     48.68,
+     51.12,
+     24.6,
+     29.650000000000002
+    ]
+   },
+   {
+    "type": "window",
+    "name": "tree 6 sash 3 tier 3",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     48.68,
+     51.12,
+     34.18,
+     39.23
+    ]
+   },
+   {
+    "type": "door",
+    "name": "entry",
+    "from": "photo",
+    "wall": "front",
+    "at": -25.23,
+    "px": [
+     "photo-0",
+     1153,
+     906,
+     1188,
+     1051
+    ],
+    "turn": [
+     -2.069465600481289,
+     4.035485999740544,
+     9.53420086943371
+    ],
+    "glass": false,
+    "snap": false
+   },
+   {
+    "type": "block",
+    "name": "stoop 0",
+    "from": "photo",
+    "area": [
+     [
+      -25.970358385698347,
+      -12.562641125617883
+     ],
+     [
+      -26.63952906933958,
+      -8.578446025455854
+     ],
+     [
+      -25.406795436863707,
+      -8.371400640665868
+     ],
+     [
+      -24.737624753222473,
+      -12.355595740827898
+     ]
+    ],
+    "z": [
+     "ground",
+     1.73
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "stoop 1",
+    "from": "photo",
+    "area": [
+     [
+      -26.818479124841748,
+      -12.705088350353392
+     ],
+     [
+      -27.48764980848298,
+      -8.720893250191363
+     ],
+     [
+      -25.406795436863707,
+      -8.371400640665868
+     ],
+     [
+      -24.737624753222473,
+      -12.355595740827898
+     ]
+    ],
+    "z": [
+     "ground",
+     1.04
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "stoop 2",
+    "from": "photo",
+    "area": [
+     [
+      -27.7356329474038,
+      -12.859130116637141
+     ],
+     [
+      -28.404803631045034,
+      -8.874935016475112
+     ],
+     [
+      -25.406795436863707,
+      -8.371400640665868
+     ],
+     [
+      -24.737624753222473,
+      -12.355595740827898
+     ]
+    ],
+    "z": [
+     "ground",
+     0.36
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "rail",
+    "name": "handrail 0",
+    "from": "photo",
+    "line": [
+     [
+      -25.24893820007434,
+      -12.329933335086015,
+      1.67
+     ],
+     [
+      -27.48758247665053,
+      -12.705927753864627,
+      0.36
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "post 0 0",
+    "from": "photo",
+    "at": [
+     [
+      -25.24893820007434,
+      -12.329933335086015
+     ]
+    ],
+    "z": [
+     1.51,
+     4.38
+    ],
+    "d": 0.14,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "post 0 1",
+    "from": "photo",
+    "at": [
+     [
+      -27.48758247665053,
+      -12.705927753864627
+     ]
+    ],
+    "z": [
+     0.19999999999999998,
+     3.07
+    ],
+    "d": 0.14,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "rail",
+    "name": "handrail 1",
+    "from": "photo",
+    "line": [
+     [
+      -25.881668895992537,
+      -8.56269935423974,
+      1.67
+     ],
+     [
+      -28.12031317256873,
+      -8.938693773018352,
+      0.36
+     ]
+    ],
+    "h": 2.7,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "post 1 0",
+    "from": "photo",
+    "at": [
+     [
+      -25.881668895992537,
+      -8.56269935423974
+     ]
+    ],
+    "z": [
+     1.51,
+     4.38
+    ],
+    "d": 0.14,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "column",
+    "name": "post 1 1",
+    "from": "photo",
+    "at": [
+     [
+      -28.12031317256873,
+      -8.938693773018352
+     ]
+    ],
+    "z": [
+     0.19999999999999998,
+     3.07
+    ],
+    "d": 0.14,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "rim 0",
+    "from": "laser",
+    "area": [
+     [
+      -30.81,
+      18.09
+     ],
+     [
+      -31.49,
+      22.31
+     ],
+     [
+      -28.58,
+      25.11
+     ],
+     [
+      -24.73,
+      24.72
+     ],
+     [
+      -24.56,
+      23.72
+     ],
+     [
+      0.0,
+      19.285555555555554
+     ],
+     [
+      0.0,
+      18.88924947820568
+     ],
+     [
+      -24.89861698864549,
+      23.38483310115556
+     ],
+     [
+      -25.0647202061172,
+      24.36191085098916
+     ],
+     [
+      -28.439686187558245,
+      24.703790521836435
+     ],
+     [
+      -31.072491658554,
+      22.170506907132616
+     ],
+     [
+      -30.464899840402236,
+      18.399863565073144
+     ],
+     [
+      -29.62666201662914,
+      18.1703460657067
+     ],
+     [
+      -22.26968427046697,
+      -25.6325810571071
+     ],
+     [
+      -21.113490172097034,
+      -25.4439388621099
+     ],
+     [
+      -21.213498663320756,
+      -24.41385140250554
+     ],
+     [
+      -3.457072425818818,
+      -21.52112338461095
+     ],
+     [
+      0.0,
+      -22.501487206858073
+     ],
+     [
+      0.0,
+      -22.90686567164179
+     ],
+     [
+      -3.48,
+      -21.92
+     ],
+     [
+      -20.79,
+      -24.74
+     ],
+     [
+      -20.69,
+      -25.77
+     ],
+     [
+      -22.59,
+      -26.08
+     ],
+     [
+      -29.97,
+      17.86
+     ]
+    ],
+    "z": [
+     43.04,
+     44.29
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "rim 1",
+    "from": "laser",
+    "area": [
+     [
+      32.32,
+      13.45
+     ],
+     [
+      32.63,
+      11.63
+     ],
+     [
+      31.67,
+      11.5
+     ],
+     [
+      36.04,
+      -15.15
+     ],
+     [
+      24.25,
+      -17.06
+     ],
+     [
+      22.67,
+      -7.19
+     ],
+     [
+      15.39,
+      -8.45
+     ],
+     [
+      16.96,
+      -18.17
+     ],
+     [
+      4.09,
+      -20.19
+     ],
+     [
+      0.54,
+      -23.06
+     ],
+     [
+      0.0,
+      -22.90686567164179
+     ],
+     [
+      0.0,
+      -22.501487206858073
+     ],
+     [
+      0.4519708824247676,
+      -22.629658054112856
+     ],
+     [
+      3.926170082992425,
+      -19.82093926379478
+     ],
+     [
+      16.512524512823923,
+      -17.845458615134362
+     ],
+     [
+      14.943497276165283,
+      -8.131481073528015
+     ],
+     [
+      22.99266576309967,
+      -6.73835575848168
+     ],
+     [
+      24.57333472965319,
+      -16.61253468245843
+     ],
+     [
+      35.59190987860602,
+      -14.827506816936811
+     ],
+     [
+      31.220243555754205,
+      11.832655083292215
+     ],
+     [
+      32.17777888831108,
+      11.962321326242627
+     ],
+     [
+      31.981474759250997,
+      13.114816535563138
+     ],
+     [
+      0.0,
+      18.88924947820568
+     ],
+     [
+      0.0,
+      19.285555555555554
+     ]
+    ],
+    "z": [
+     43.04,
+     44.29
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "window",
+    "name": "concealed left pair 0",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     11.91,
+     14.169999999999998,
+     23.98,
+     29.02
+    ]
+   },
+   {
+    "type": "window",
+    "name": "concealed left pair 1",
+    "from": "guess",
+    "wall": "front",
+    "at": 0,
+    "turn": [
+     -24.56,
+     23.72,
+     -100.23480276342322
+    ],
+    "box": [
+     15.130000000000003,
+     17.39,
+     23.98,
+     29.02
+    ]
+   }
+  ],
+  "colors": {
+   "wood": "#d0ded0",
+   "trim": "#efede3",
+   "frame": "#f8f7ee",
+   "roof": "#68635f",
+   "door": "#77392c",
+   "brick": "#9d6250",
+   "metal": "#393536",
+   "deck": "#895749"
+  },
+  "openings": [],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     1.85
+    ],
+    "color": "#9d9685"
+   },
+   {
+    "on": "A",
+    "z": [
+     42.77,
+     43.48
+    ],
+    "color": "#f0eee1"
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "front A",
+   "back A"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "elevation 0 sash 1": [
+    38.24,
+    40.67,
+    33.13,
+    38.44
+   ],
+   "elevation 0 sash 2": [
+    27.91,
+    30.63,
+    34.04,
+    38.6
+   ],
+   "elevation 0 sash 3": [
+    24.66,
+    27.06,
+    34.0,
+    38.63
+   ],
+   "elevation 0 sash 4": [
+    6.87,
+    9.59,
+    34.28,
+    38.96
+   ],
+   "elevation 0 sash 5": [
+    38.19,
+    40.58,
+    23.74,
+    28.79
+   ],
+   "elevation 0 sash 6": [
+    38.45,
+    40.6,
+    13.74,
+    19.01
+   ],
+   "elevation 0 sash 7": [
+    28.05,
+    30.04,
+    14.03,
+    18.91
+   ],
+   "elevation 0 sash 8": [
+    24.82,
+    27.18,
+    13.6,
+    18.88
+   ],
+   "elevation 0 sash 9": [
+    6.24,
+    9.38,
+    14.01,
+    19.3
+   ],
+   "elevation 0 sash 10": [
+    1.16,
+    3.68,
+    14.31,
+    19.02
+   ],
+   "elevation 0 sash 11": [
+    38.54,
+    40.95,
+    3.92,
+    9.3
+   ],
+   "elevation 0 sash 12": [
+    28.26,
+    30.47,
+    3.99,
+    9.19
+   ],
+   "elevation 0 sash 13": [
+    24.94,
+    27.26,
+    4.04,
+    9.29
+   ],
+   "elevation 0 sash 14": [
+    6.7,
+    9.63,
+    4.03,
+    9.23
+   ],
+   "elevation 0 sash 15": [
+    1.27,
+    3.82,
+    4.09,
+    9.32
+   ],
+   "elevation 2 sash 1": [
+    0.68,
+    3.09,
+    33.86,
+    38.78
+   ],
+   "elevation 2 sash 2": [
+    0.63,
+    3.12,
+    23.45,
+    29.04
+   ],
+   "elevation 2 sash 3": [
+    0.74,
+    3.24,
+    13.81,
+    19.02
+   ],
+   "elevation 2 sash 4": [
+    0.92,
+    3.29,
+    3.99,
+    9.26
+   ],
+   "elevation 3 sash 1": [
+    0.69,
+    3.24,
+    33.57,
+    39.0
+   ],
+   "elevation 3 sash 2": [
+    0.76,
+    3.26,
+    23.58,
+    29.09
+   ],
+   "elevation 3 sash 3": [
+    0.8,
+    3.27,
+    13.82,
+    19.09
+   ],
+   "elevation 3 sash 4": [
+    0.87,
+    3.2,
+    4.17,
+    9.29
+   ],
+   "elevation 4 sash 1": [
+    0.85,
+    3.06,
+    33.11,
+    39.13
+   ],
+   "elevation 4 sash 2": [
+    0.6,
+    3.13,
+    23.23,
+    29.14
+   ],
+   "elevation 4 sash 3": [
+    0.72,
+    2.9,
+    13.67,
+    19.43
+   ],
+   "elevation 4 sash 4": [
+    0.76,
+    2.96,
+    4.11,
+    9.35
+   ],
+   "elevation 6 sash 1": [
+    2.72,
+    5.2,
+    32.1,
+    38.61
+   ],
+   "elevation 6 sash 2": [
+    15.47,
+    17.97,
+    30.49,
+    35.94
+   ],
+   "elevation 6 sash 3": [
+    12.23,
+    14.45,
+    30.07,
+    35.59
+   ],
+   "elevation 6 sash 4": [
+    2.57,
+    5.08,
+    22.69,
+    28.33
+   ],
+   "elevation 6 sash 5": [
+    2.79,
+    5.06,
+    13.77,
+    18.82
+   ],
+   "elevation 6 sash 6": [
+    15.22,
+    17.5,
+    13.26,
+    18.01
+   ],
+   "elevation 6 sash 7": [
+    12.11,
+    14.01,
+    13.41,
+    17.86
+   ],
+   "elevation 6 sash 8": [
+    48.61,
+    51.69,
+    5.18,
+    9.9
+   ],
+   "elevation 6 sash 9": [
+    40.74,
+    43.45,
+    4.41,
+    9.02
+   ],
+   "elevation 6 sash 10": [
+    34.64,
+    37.59,
+    4.37,
+    9.25
+   ],
+   "elevation 6 sash 11": [
+    30.02,
+    33.06,
+    4.39,
+    9.55
+   ],
+   "elevation 6 sash 12": [
+    14.79,
+    17.03,
+    4.2,
+    9.11
+   ],
+   "elevation 6 sash 13": [
+    11.74,
+    14.05,
+    4.31,
+    9.1
+   ],
+   "elevation 6 sash 14": [
+    2.55,
+    4.85,
+    4.14,
+    9.31
+   ],
+   "entry": [
+    -11.68,
+    -9.06,
+    1.75,
+    9.4
+   ]
+  },
+  "footprint": [
+   [
+    [
+     22.4,
+     -7.6
+    ],
+    [
+     15.7,
+     -8.7
+    ],
+    [
+     17.3,
+     -18.4
+    ],
+    [
+     4.2,
+     -20.5
+    ],
+    [
+     0.6,
+     -23.4
+    ],
+    [
+     -3.5,
+     -22.2
+    ],
+    [
+     -20.5,
+     -25.0
+    ],
+    [
+     -20.4,
+     -26.0
+    ],
+    [
+     -22.8,
+     -26.4
+    ],
+    [
+     -30.3,
+     17.7
+    ],
+    [
+     -31.1,
+     17.9
+    ],
+    [
+     -31.8,
+     22.4
+    ],
+    [
+     -31.1,
+     23.0
+    ],
+    [
+     -28.7,
+     25.4
+    ],
+    [
+     -24.5,
+     25.0
+    ],
+    [
+     -24.3,
+     24.0
+    ],
+    [
+     32.7,
+     13.7
+    ],
+    [
+     33.0,
+     11.4
+    ],
+    [
+     32.0,
+     11.2
+    ],
+    [
+     36.4,
+     -15.4
+    ],
+    [
+     27.4,
+     -16.8
+    ],
+    [
+     24.0,
+     -17.4
+    ],
+    [
+     22.4,
+     -7.6
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     81.5,
+     -51.6
+    ],
+    [
+     79.8,
+     -1.8
+    ],
+    [
+     80.8,
+     -1.7
+    ],
+    [
+     84.0,
+     2.6
+    ],
+    [
+     89.8,
+     2.8
+    ],
+    [
+     94.0,
+     -0.9
+    ],
+    [
+     100.5,
+     -0.6
+    ],
+    [
+     102.4,
+     -0.6
+    ],
+    [
+     104.0,
+     -50.8
+    ],
+    [
+     95.8,
+     -51.1
+    ],
+    [
+     91.0,
+     -51.3
+    ],
+    [
+     81.5,
+     -51.6
+    ]
+   ],
+   [
+    [
+     -16.3,
+     -57.6
+    ],
+    [
+     -13.2,
+     -57.1
+    ],
+    [
+     -13.0,
+     -58.3
+    ],
+    [
+     16.5,
+     -53.5
+    ],
+    [
+     18.0,
+     -62.4
+    ],
+    [
+     39.8,
+     -58.9
+    ],
+    [
+     43.4,
+     -81.3
+    ],
+    [
+     40.5,
+     -81.8
+    ],
+    [
+     35.1,
+     -82.7
+    ],
+    [
+     21.9,
+     -84.8
+    ],
+    [
+     24.7,
+     -101.9
+    ],
+    [
+     38.4,
+     -99.7
+    ],
+    [
+     43.1,
+     -99.0
+    ],
+    [
+     46.7,
+     -98.4
+    ],
+    [
+     48.7,
+     -110.1
+    ],
+    [
+     -3.4,
+     -118.5
+    ],
+    [
+     -3.1,
+     -120.0
+    ],
+    [
+     -8.0,
+     -121.1
+    ],
+    [
+     -9.1,
+     -121.0
+    ],
+    [
+     -19.3,
+     -58.3
+    ],
+    [
+     -16.3,
+     -57.6
+    ]
+   ],
+   [
+    [
+     -13.2,
+     -57.1
+    ],
+    [
+     -16.3,
+     -57.6
+    ],
+    [
+     -16.8,
+     -54.5
+    ],
+    [
+     -17.7,
+     -48.9
+    ],
+    [
+     -20.7,
+     -46.4
+    ],
+    [
+     -21.6,
+     -41.3
+    ],
+    [
+     -20.0,
+     -38.7
+    ],
+    [
+     -19.3,
+     -37.6
+    ],
+    [
+     -19.7,
+     -35.2
+    ],
+    [
+     9.6,
+     -30.2
+    ],
+    [
+     8.5,
+     -23.4
+    ],
+    [
+     27.9,
+     -20.1
+    ],
+    [
+     32.2,
+     -45.2
+    ],
+    [
+     32.9,
+     -49.0
+    ],
+    [
+     -13.2,
+     -57.1
+    ]
+   ],
+   [
+    [
+     46.6,
+     3.2
+    ],
+    [
+     50.6,
+     7.7
+    ],
+    [
+     55.7,
+     8.5
+    ],
+    [
+     58.1,
+     6.7
+    ],
+    [
+     60.4,
+     5.1
+    ],
+    [
+     60.5,
+     -1.8
+    ],
+    [
+     64.2,
+     -1.3
+    ],
+    [
+     65.4,
+     -1.1
+    ],
+    [
+     72.3,
+     -43.6
+    ],
+    [
+     54.6,
+     -46.5
+    ],
+    [
+     46.6,
+     3.2
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -38.8,
+    43.4,
+    55
+   ],
+   "y": [
+    -33.4,
+    32.4,
+    44
+   ],
+   "hundredths": [
+    "-25 -25 -27 -28 -30 -32 -33 -36 -39 -40 -40 -41 -44 -46 -49 -52 -54 -55 -57 -60 -63 -64 -65 -66 -68 -69 -66 -63 -60 -57 -54 -51 -47 -43 -40 -37 -39 -44 -50 -58 -64 -68 -70 -69",
+    "-28 -29 -30 -32 -34 -36 -37 -41 -44 -45 -45 -46 -48 -51 -52 -54 -55 -56 -57 -59 -60 -60 -59 -57 -58 -58 -55 -50 -46 -43 -40 -39 -37 -35 -33 -33 -37 -44 -51 -59 -64 -68 -71 -71",
+    "-33 -34 -35 -37 -40 -42 -43 -46 -48 -49 -49 -50 -51 -52 -52 -52 -51 -51 -50 -49 -47 -45 -42 -40 -40 -40 -38 -35 -31 -29 -28 -27 -28 -29 -29 -30 -36 -44 -53 -60 -65 -68 -71 -73",
+    "-39 -40 -41 -43 -45 -46 -47 -48 -48 -47 -46 -45 -45 -43 -41 -40 -37 -35 -33 -30 -26 -24 -22 -22 -24 -26 -26 -25 -24 -23 -22 -22 -24 -26 -28 -31 -37 -46 -55 -61 -65 -67 -71 -74",
+    "-42 -43 -43 -44 -45 -44 -43 -40 -37 -34 -31 -29 -27 -26 -24 -22 -20 -18 -16 -13 -10 -9 -9 -11 -15 -19 -21 -21 -22 -21 -21 -21 -22 -25 -28 -33 -39 -47 -54 -60 -63 -66 -69 -72",
+    "-38 -37 -36 -34 -33 -31 -28 -23 -19 -15 -12 -11 -11 -11 -11 -10 -9 -7 -5 -3 -1 -1 -3 -6 -10 -15 -17 -19 -20 -20 -20 -19 -20 -22 -26 -32 -39 -45 -50 -56 -59 -62 -66 -71",
+    "-24 -23 -21 -18 -16 -14 -11 -8 -4 -2 -1 0 -1 -3 -4 -3 -2 0 1 3 4 4 2 -1 -6 -10 -13 -14 -16 -17 -18 -17 -16 -17 -21 -26 -33 -39 -43 -47 -51 -56 -63 -70",
+    "-10 -9 -7 -5 -3 -2 -1 1 3 4 4 4 3 2 1 1 3 4 5 6 7 7 5 3 -1 -5 -7 -10 -11 -13 -14 -14 -14 -13 -15 -19 -25 -31 -36 -40 -43 -48 -59 -71",
+    "0 1 1 2 4 5 6 7 8 8 8 7 6 5 4 5 7 8 8 8 8 8 7 5 3 0 -3 -5 -7 -9 -11 -12 -11 -11 -11 -14 -18 -24 -28 -33 -36 -42 -56 -70",
+    "6 7 7 7 9 10 11 12 12 12 11 10 8 8 9 10 11 11 10 9 8 8 7 7 5 2 0 -3 -4 -5 -7 -8 -9 -9 -8 -9 -12 -17 -22 -26 -30 -37 -51 -65",
+    "11 12 12 12 13 14 15 16 15 15 14 13 12 12 14 15 15 14 12 11 9 8 8 7 6 5 2 0 -2 -3 -4 -5 -6 -7 -6 -6 -8 -12 -16 -19 -23 -31 -45 -59",
+    "16 16 17 17 18 18 18 18 17 17 16 16 16 18 19 19 18 16 14 12 11 9 8 7 7 6 4 2 0 -2 -2 -2 -3 -4 -4 -4 -4 -7 -10 -13 -17 -26 -41 -55",
+    "21 22 24 25 23 21 20 20 20 19 19 20 21 23 23 22 20 18 16 14 13 11 9 8 7 7 6 4 1 0 -1 0 0 -1 -1 -2 -2 -3 -6 -8 -12 -22 -38 -51",
+    "27 30 33 33 30 25 22 22 22 22 24 25 27 27 25 23 21 20 18 16 14 13 11 9 8 7 6 5 3 1 0 0 1 2 2 1 0 -1 -3 -5 -8 -19 -35 -46",
+    "33 37 41 41 36 30 26 25 26 27 29 30 31 29 27 25 23 21 20 18 16 14 13 11 9 8 7 6 5 3 1 0 1 3 4 4 3 2 0 -1 -5 -16 -30 -40",
+    "37 42 47 47 43 35 30 29 30 33 34 35 33 31 29 27 25 23 21 20 18 16 15 13 11 9 8 7 6 5 3 1 1 2 4 6 5 4 3 2 -3 -13 -26 -34",
+    "41 46 52 53 49 42 35 34 36 38 39 37 35 32 30 28 27 25 23 21 20 18 16 15 13 11 10 8 7 6 4 3 1 2 4 6 7 7 6 3 -1 -11 -23 -31",
+    "47 52 57 59 56 49 43 41 42 43 41 39 36 34 32 30 28 27 25 23 22 20 18 16 15 13 11 10 8 7 5 4 3 2 3 5 8 9 8 5 -1 -11 -22 -30",
+    "55 59 62 63 62 57 50 47 47 45 43 40 37 35 34 32 30 28 27 25 23 22 20 18 16 15 13 11 10 8 7 5 4 3 2 4 6 9 9 6 -1 -13 -25 -34",
+    "63 65 67 68 68 63 56 52 49 47 44 41 39 37 35 34 32 30 29 27 25 23 22 20 18 17 15 13 11 10 8 7 5 4 3 3 5 8 10 7 0 -15 -30 -39",
+    "69 70 72 73 72 68 61 55 51 47 45 42 41 39 37 35 34 32 30 29 27 25 23 22 20 18 17 15 13 12 10 8 7 5 4 4 5 8 11 9 1 -14 -30 -38",
+    "76 76 76 77 76 73 65 56 51 48 46 44 42 40 39 37 35 34 32 30 29 27 25 24 22 20 18 17 15 13 12 10 8 7 5 4 6 9 11 9 0 -14 -26 -33",
+    "85 84 83 82 81 77 68 58 51 48 46 44 43 41 39 38 36 35 33 32 30 29 27 25 24 22 20 19 17 15 13 12 10 8 7 6 6 8 9 6 -2 -13 -23 -29",
+    "92 91 89 88 85 80 70 59 52 48 46 45 43 42 40 39 37 36 35 33 32 30 29 27 26 24 22 21 19 17 15 14 12 10 8 7 7 8 7 2 -6 -16 -24 -27",
+    "98 96 95 93 89 81 71 61 55 52 50 48 47 45 43 42 41 39 38 36 35 33 32 30 28 27 25 23 21 19 18 16 14 12 10 9 9 8 6 -1 -12 -23 -28 -30",
+    "100 99 99 97 92 82 71 63 59 57 55 54 52 50 49 47 46 44 42 41 39 37 36 34 32 30 28 26 24 22 19 17 15 13 11 10 10 9 6 -3 -16 -27 -31 -32",
+    "102 102 102 100 94 83 73 67 64 63 61 59 58 56 54 53 51 49 47 45 43 41 39 37 34 32 30 27 25 23 20 18 15 13 11 10 10 10 6 -4 -18 -28 -31 -33",
+    "106 105 104 102 96 86 77 72 70 68 66 64 62 60 58 56 54 52 49 47 45 42 40 38 35 33 30 28 25 23 20 18 15 13 10 9 10 10 6 -6 -21 -30 -32 -33",
+    "111 109 105 102 96 88 81 77 75 72 70 67 65 63 60 58 56 53 51 48 46 43 41 38 36 33 31 28 25 23 20 18 15 13 10 9 10 10 5 -8 -22 -29 -30 -30",
+    "115 111 106 101 96 90 86 83 80 76 73 70 68 65 63 60 58 56 53 51 48 46 44 41 38 36 33 31 28 25 23 20 17 14 12 10 10 10 5 -8 -21 -27 -28 -28",
+    "115 110 104 98 95 92 90 89 86 82 79 76 74 71 69 66 64 62 59 57 55 52 50 47 45 42 39 37 34 31 29 26 22 19 15 11 11 9 3 -10 -23 -28 -28 -27",
+    "112 106 100 95 94 93 93 94 93 91 88 86 84 81 79 76 73 71 68 66 63 61 58 56 53 50 48 45 42 39 36 32 28 23 17 13 12 9 0 -15 -27 -30 -29 -27",
+    "108 103 97 94 94 95 97 98 99 97 96 95 94 91 88 86 83 80 78 75 72 70 67 64 62 59 56 53 49 46 41 36 30 24 18 15 13 8 -3 -20 -29 -31 -28 -26",
+    "106 101 96 93 94 96 99 101 101 100 100 102 101 100 97 95 92 89 86 84 81 78 75 73 70 67 63 59 55 49 43 36 29 22 17 15 13 7 -6 -22 -30 -30 -27 -25",
+    "105 101 96 93 94 97 100 102 103 103 104 106 108 107 106 103 100 98 95 92 89 87 84 81 77 73 68 63 56 49 42 34 26 19 15 15 13 6 -8 -23 -29 -28 -25 -23",
+    "105 101 96 94 95 98 100 103 104 106 108 111 113 114 113 111 109 106 103 100 98 94 91 87 82 76 69 62 55 47 39 31 24 18 15 15 13 5 -9 -23 -28 -27 -24 -21",
+    "105 100 96 94 96 99 101 104 106 110 115 118 120 121 121 119 117 114 111 108 105 100 95 89 83 76 68 61 53 46 39 31 24 19 16 15 13 3 -12 -24 -27 -25 -22 -20",
+    "104 100 95 94 96 99 102 105 108 113 122 127 128 128 128 127 125 122 118 114 109 103 97 90 83 76 69 62 55 49 42 36 29 23 19 16 12 1 -15 -25 -25 -23 -21 -20",
+    "104 99 95 95 97 100 103 106 108 114 125 135 137 135 133 133 131 128 123 118 112 106 99 93 87 80 74 67 61 55 49 43 37 30 24 18 11 -2 -17 -25 -24 -21 -19 -19",
+    "103 98 94 95 98 101 104 106 108 112 122 132 136 135 134 133 133 130 126 120 114 108 103 97 91 85 79 73 67 62 56 50 44 35 26 18 9 -4 -18 -24 -23 -20 -18 -17",
+    "102 97 94 95 99 102 105 106 106 107 112 119 124 126 128 129 129 128 124 120 114 109 103 98 92 87 81 75 70 64 59 53 46 37 27 18 8 -6 -19 -23 -21 -19 -17 -16",
+    "101 97 94 96 100 103 105 106 106 105 105 108 113 118 121 122 122 122 120 117 112 107 102 96 91 85 80 74 69 63 57 51 44 35 26 18 8 -7 -18 -21 -19 -17 -16 -14",
+    "100 96 95 97 100 103 105 106 106 104 103 105 109 114 117 117 116 115 114 112 109 105 99 94 89 83 78 72 67 61 54 47 39 32 25 18 8 -7 -18 -20 -18 -16 -15 -13",
+    "99 96 95 98 101 104 106 107 106 103 102 103 107 111 114 114 111 108 107 106 105 101 97 92 86 81 75 70 63 56 49 41 34 28 23 16 5 -9 -18 -19 -17 -15 -13 -11",
+    "98 95 95 98 102 105 107 107 104 102 101 102 105 109 112 112 108 103 100 99 98 97 94 89 84 79 73 66 59 51 43 35 29 25 20 12 -1 -13 -18 -18 -15 -12 -10 -9",
+    "97 95 96 99 103 107 108 106 103 101 101 101 103 106 109 110 106 100 95 92 91 90 89 86 81 76 69 61 53 45 37 30 26 23 17 7 -5 -15 -17 -15 -12 -9 -8 -7",
+    "97 95 96 101 105 109 109 106 103 102 101 101 101 103 106 107 105 98 91 86 84 83 83 81 78 72 64 56 48 41 34 28 24 21 15 4 -8 -15 -16 -14 -11 -9 -7 -7",
+    "97 96 98 103 108 111 111 108 105 103 102 101 100 101 103 105 103 97 89 83 79 77 77 76 74 68 61 53 46 39 32 27 24 21 14 2 -10 -16 -16 -14 -12 -9 -7 -6",
+    "101 101 102 105 109 111 111 107 104 103 101 100 99 99 100 100 99 95 88 82 77 75 74 73 72 68 62 54 47 40 33 28 25 21 13 0 -12 -17 -16 -13 -11 -8 -5 -2",
+    "105 105 106 107 108 108 107 104 101 100 99 97 96 95 95 94 93 90 86 82 79 76 75 74 73 70 65 57 49 41 34 30 27 22 12 -1 -12 -16 -14 -11 -8 -5 -2 0",
+    "108 107 107 107 106 105 103 100 98 97 96 94 92 91 91 89 88 86 84 82 79 78 78 77 76 73 68 60 50 41 35 32 29 23 12 -1 -10 -13 -12 -9 -5 -2 0 3",
+    "108 107 106 106 104 101 99 98 96 95 94 92 90 89 88 88 86 84 83 81 79 79 80 80 79 76 71 63 53 44 38 35 32 25 13 0 -9 -12 -11 -7 -4 -1 2 4",
+    "107 106 104 104 103 100 97 96 95 95 94 93 91 89 89 88 86 85 83 81 80 81 82 83 81 78 74 67 58 49 42 38 34 26 13 0 -9 -12 -10 -6 -3 0 3 6",
+    "106 105 103 102 101 99 96 95 95 95 96 95 93 92 91 90 87 86 85 84 83 84 84 84 83 81 78 73 65 55 47 41 35 26 14 0 -9 -11 -7 -3 0 2 5 9",
+    "106 105 102 101 101 99 96 95 96 97 97 97 96 94 93 91 88 86 86 87 87 86 85 85 85 84 82 77 70 60 51 43 37 27 13 0 -9 -9 -5 -1 2 3 7 10"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -31.78,
+   -26.39,
+   -2.24,
+   36.35,
+   25.39,
+   49.5
+  ],
+  "sqft": {
+   "brick": 375.6,
+   "deck": 170.7,
+   "door": 44.6,
+   "frame": 1071.3,
+   "glass": 1800.3,
+   "metal": 21.3,
+   "roof": 4882.6,
+   "trim": 2324.0,
+   "wood": 14419.6,
+   "wood on A 1": 5574.6,
+   "wood on A 2": 4735.3
+  }
+ }
+}
