@@ -79,6 +79,16 @@ Row 9551 is the Edward Dodge House of 1878 at 70 Sparks Street. The drawing is i
 - The City model carries the main roof about 2.6 ft too low over the second-floor bay. The near drawing raises that edge to the eave in the photograph.
 - The small porch at the north corner is drawn as shaded arches on a solid wall. Its north side, the windows on the sides and back, and the shape of the front steps are estimated.
 
+## Thomas Wentworth Higginson House
+
+Row 9814 is the Thomas Wentworth Higginson House of 1880 at 29 Buckingham Street. The drawing is in [neighborhood-higginson.mjs](../viewer/neighborhood-higginson.mjs). It contains no photographs. Sources were checked on 2026-12-31.
+
+- The City model gives the walls, dormers, roofs, chimney and garage wing.
+- [Daderot, 31 January 2010](https://commons.wikimedia.org/wiki/File:Col._Thomas_Wentworth_Higginson_House_-_29_Buckingham_Street,_Cambridge,_MA_-_IMG_4040.JPG), public domain, gives the street front, the present colors and the house number.
+- The Historic American Buildings Survey photographs of the late 1960s, public domain, show [the porch corner and north side](https://commons.wikimedia.org/wiki/File:Thomas_Wentworth_Higginson_House_-_079925pv.jpg), [the entrance porch](https://commons.wikimedia.org/wiki/File:Thomas_Wentworth_Higginson_House_-_079926pv.jpg) and [an older view of the front](https://commons.wikimedia.org/wiki/File:Thomas_Wentworth_Higginson_House_-_079929pv.jpg). They give the lattice, the garden arch and the tall stair window.
+- The City model fills the corner porch. The drawing opens it to the street and to the garden.
+- The porch depth, the south side, the back, the dormer windows and the garage door are estimated.
+
 ## St. John the Evangelist
 
 **13060**. The [Mass Ave elevation](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_R.C._Church_North_Cambridge_Massachusetts.jpg), [oblique view](https://commons.wikimedia.org/wiki/File:Cambridge_MA_St_Johns_Roman_Catholic_Church.jpg) and [tower detail](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_Church_tower,_Cambridge,_Massachusetts.jpg) in Wikimedia Commons show the five arches with three tall green entrances, pale patterned frieze, colored roundel and doubled belfry openings. The drawings simplify the ornament. Individual treads clear the inclined City mesh. **12987** uses the parish house front, paired arches and lawn board in its own City photograph. Lettering is abbreviated.
