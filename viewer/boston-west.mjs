@@ -26,47 +26,53 @@ function elevation(h, [x,y], [u,v]) {
   return (a,b,lo,hi,color,t=.35) => h.strip(at(a,t),at(b,t),lo,hi,color);
 }
 
-// BU Housing gives 26 and 19 stories. TQNC9 resolves two offset slabs,
-// their projecting glazed ends and the raised core between them.
+// The paired roofs, projecting ends and offset core are sections of
+// TQNC9. The Rycroft river views show two different window rhythms
+// separated by a narrow, pale pier and a darker stack of corner glazing.
 function studentVillage(context) {
   const h = site(context,-1529,-9003,-.154);
   const { slab, trim, strip, surface, detailed } = h;
-  const silver = 0xb1c3cc, steel = 0x718694, blue = 0x66889e;
+  const silver = 0xb7c0bc, steel = 0x75818b, blue = 0x648094;
   const lobby = [[-45,-54],[-41,-88],[-31,-128],[-22,-150],[69,-150],
     [69,-53],[55,-53],[55,14],[4,14],[4,103],[-54,103],[-54,-20],[-7,-20],[-7,-54]];
   context.block(h.ring(lobby),20,58.4,0xc8b59e,{ style:front.stone, floor:16, bay:11 });
   slab(-59,41,10,118,20,54.8,steel,panes);
   slab(32,22,56,16,20,40.1,blue,panes);
   trim(32,22,58,18,39,40.2,chalk);
-  // Both towers have a narrow, dark return on either side of the end wall.
-  for (const north of [true,false]) {
-    const x = north ? -25 : 24, y = north ? 41.5 : -60.5;
-    const width = north ? 58 : 62, depth = north ? 123 : 149;
-    const end = north ? 103 : -135, edge = north ? 115 : -142;
-    const roof = north ? 323.2 : 246.5, rows = north ? 24 : 17;
-    const floor = (roof-58.4)/rows, sign = north ? 1 : -1;
-    const sides = north ? undefined : [front.brick,front.brick,front.fins,front.brick];
-    slab(x,y,width,depth,58.4,roof,0xa78979,{ ...brick, floor, bay:9.3, sides });
-    if (north) slab(x,(end+edge)/2,42,Math.abs(edge-end),20,58.4,steel,panes);
-    slab(x,(end+edge)/2,42,Math.abs(edge-end),58.4,roof,blue,
-      { ...ribbon, floor, sides:[front.ribbon,front.blue,front.ribbon,front.blue] });
-    trim(x,y,width+1.4,depth+1.4,roof-2,roof+.1,silver,tile);
-    for (let j=1; j<rows; j++) {
-      const z = 58.4+j*floor, v = edge+sign*.4;
-      strip([x+21*sign,v],[x-21*sign,v],z-1.4,z+1.4,silver);
+  for (const [x,y,width,depth,roof,edge,dir] of [
+    [-25,41.5,58,123,323.2,115,1], [24,-60.5,62,149,246.5,-142,-1],
+  ]) {
+    const rows = dir>0 ? 24 : 17, floor = (roof-58.4)/rows;
+    const end = y+dir*depth/2;
+    slab(x,y,width,depth,58.4,roof,0xa7a59a,{ ...brick, floor, bay:8.84 });
+    slab(x,(end+edge)/2,42,Math.abs(edge-end),dir>0 ? 20 : 58.4,roof,blue,
+      { ...ribbon, floor, bay:6.9 });
+    trim(x,y,width+1,depth+1,roof-1.35,roof+.1,silver,tile);
+    const bay = elevation(h,[x+dir*21,edge],[x-dir*21,edge]);
+    for (let i=1; i<rows; i++) {
+      const z = roof-i*floor;
+      bay(0,42,z-1.41,z+1.1,0x8e9eaa);
     }
+    for (let i=0; i<=6; i++) bay(Math.max(0,i*7-.31),Math.min(42,i*7+.31),58.4,roof,silver,.57);
+    // Broad cream returns with paired vertical lights. The narrow end
+    // strips sit over the exposed masonry on either side of the blue bay.
+    const span = (width-42)/2;
     for (const side of [-1,1]) {
       const u = x+side*width/2;
-      // The stair and living-room glass interrupts the long masonry walls.
-      const offset = north ? 36 : -86;
+      const wing = elevation(h,[x+width*dir/2,end],[x-width*dir/2,end]);
+      const a = side===dir ? 0 : width-span;
+      wing(a,a+span,58.4,roof,silver);
+      wing(a+span*.61,a+span*.94,61,roof-2,steel,.61);
       const wall = elevation(h,[u,y-side*depth/2],[u,y+side*depth/2]);
-      const center = depth/2+side*(offset-y);
-      wall(center-11,center+11,58.4,roof-2,0x586e7b);
-      wall(center-10,center-8,58.4,roof-2,silver,.7);
-      wall(center+8,center+10,58.4,roof-2,silver,.7);
-      for (let j=1; j<rows; j++) {
-        const z = 58.4+j*floor;
-        wall(center-11,center+11,z-1.2,z+1.2,silver,.65);
+      // The east side of the lower tower and west side of the taller
+      // tower return into the other building at different distances.
+      const start = dir>0 ? 36 : -86;
+      const d = depth/2+side*(start-y);
+      wall(d-9.5,d+9.5,58.4,roof-1.4,0x536d7a);
+      for (const t of [-8.9,-1.2,8.9]) wall(d+t-.74,d+t+.74,58.4,roof-1.4,silver,.67);
+      for (let i=1; i<rows; i++) {
+        const z=roof-i*floor;
+        wall(d-9.5,d+9.5,z-1.1,z+1.1,0x9fabb4,.58);
       }
     }
   }
@@ -96,26 +102,16 @@ function studentVillage(context) {
   }
 }
 
-// Twelve bays and twelve rows on the long elevations facing Nickerson
-// Field. Only the narrow stair window breaks the brick on each end.
+// West Campus. The City sections give the major wall planes, raised
+// penthouses and vent caps. The regular brick bays use the standard
+// Boston treatment until a close elevation can be checked.
 function westHall(context, x, y, angle, base, top, cap, peak) {
   const h = site(context,x,y,angle), { slab, trim } = h;
-  const floor = (top-base)/12;
-  slab(0,0,150,61,base,top,0xb7937b,{ style:front.stone, floor, bay:12.5 });
-  for (const s of [-1,1]) {
-    const end = elevation(h,[s*75,-s*30.5],[s*75,s*30.5]);
-    end(0,26,base,top,0xad7258);
-    end(35,61,base,top,0xad7258);
-    end(26,35,base,top,0x3b4247);
-    const wall = elevation(h,[s*75,s*30.5],[-s*75,s*30.5]);
-    for (let j=0; j<=12; j++) {
-      const z = base+j*floor;
-      if (j<12) end(26,35,z,z+1.4,chalk,.7);
-      wall(0,150,z-.65,z+.9,0xdbd1c2);
-      const u = j*12.5;
-      wall(Math.max(0,u-1),Math.min(150,u+1),base,top,0x97644d,.66);
-    }
-    wall(72,78,base,top,0x9c775f,.95);
+  slab(0,0,150,61,base,top,0xa68571,{ ...brick, floor:11.4, bay:11.8 });
+  for (const side of [-1,1]) {
+    const wall = elevation(h,[side*75,side*30.5],[-side*75,side*30.5]);
+    wall(0,150,base,base+1.6,0xc5b79f);
+    for (const t of [0,147]) wall(t,t+3,base+1.6,top,0x966552);
   }
   trim(0,0,151.4,62.4,top-1.1,top+.1,chalk,tile);
   slab(0,0,126,16.5,top,cap,0xd6d2c8,plain);
@@ -184,31 +180,30 @@ function babcock(context) {
   for (const x of [-18.5,23]) for (const y of [-7,23]) trim(x,y,15,5,251.7,257.2,zinc);
 }
 
-// 4YHYP. The span in Harvard Housing's view is open below the upper
-// corridor. The tower and the bridge are both skewed off the base grid.
+// One Western Avenue. Keep the continuous low return in the City's
+// 4YHYP mesh. The Weeks bridge and winter HBS views show a pale tower
+// with narrow, staggered lights. They do not establish the soffit.
 function oneWestern(context) {
   const h = site(context,-1792,-4742,.1138);
-  const base = [[-238,-255],[-51,-255],[-44,-207],[-190,-207],[-190,28],[-238,28]];
-  const east = [[-81,-28],[51,-28],[58,28],[-73,28]];
-  const bridge = [[-104.55,-207],[-55.66,-207],[-32,-28],[-80.52,-28]];
+  const ground = [[-104,-207],[-190,-207],[-190,28],[-238,28],[-238,-255],[-51,-255],
+    [-44,-207],[-56,-207],[-32,-28],[51,-28],[58,28],[-73,28]];
+  const upper = [[-111,-255],[-62,-255],[-32,-28],[-48,-28],[-40,28],[-73,28]];
   const tower = [[-48,-28],[39,-28],[47,28],[-40,28]];
-  const raised = [[-111,-255],[-62,-255],[-32,-28],[-48,-28],[-40,28],[-73,28]];
-  const sand = 0xe0ceae, clay = 0xaa6651;
-  for (const p of [base,east]) context.block(h.ring(p),0,69.4,clay,{ ...brick, bay:10.5, floor:12 });
-  context.block(h.ring(raised),69.4,104.2,0xc7ac8b,{ style:front.stone, floor:11.6, bay:13.5 });
-  h.surface(bridge.map(([u,v]) => [u,v,69.4]).reverse(),0xb5956d);
-  context.block(h.ring(tower),69.4,197.1,sand,{ style:front.brick, floor:11.6, bay:6.6 });
-  // Stagger the tall slots in the pale cladding. On each storey a few
-  // openings are paired and others are filled by a light-colored panel.
-  for (const [i,a] of tower.entries()) {
-    const b = tower[(i+1)%4], wall = elevation(h,a,b);
-    const width = Math.hypot(a[0]-b[0],a[1]-b[1]), bays = Math.round(width/6.6);
-    for (let j=0; j<11; j++) {
-      const z = 69.4+j*11.6;
-      for (let q=0; q<bays; q++) {
-        const x = width*(q+.5)/bays, shift = (q*7+j*4+i*3)%15;
-        if (shift===0) wall(x-2.8,x+2.8,z+.4,z+11.2,0xe8dac3);
-        else if (shift<3) wall(x-1.4,x+1.4,z+.8,z+10.9,0x4c5655);
+  context.block(h.ring(ground),0,69.4,0xad8c76,{ ...brick, bay:11, floor:12 });
+  context.block(h.ring(upper),69.4,104.2,0xcbb693,{ style:front.stone, floor:11.6, bay:11 });
+  context.block(h.ring(tower),69.4,197.1,0xd4c49d,{ style:front.stone, floor:11.6, bay:6.2 });
+  for (let i=0; i<tower.length; i++) {
+    const a=tower[i], b=tower[(i+1)%4];
+    const width=Math.hypot(a[0]-b[0],a[1]-b[1]), wall=elevation(h,a,b);
+    wall(0,width,195.5,197.1,0xc8b68d);
+    const count=Math.round(width/6.25);
+    for (let j=0; j<count; j++) {
+      const x=j*width/count;
+      wall(x,x+2.31,i===3?104.2:69.4,195.5,0xded0b1,.28);
+      for (let level=i===3?3:0; level<11; level++) {
+        const k=(level*5+j*3+i*7)%13;
+        const z=69.4+11.6*level;
+        if (k<2) wall(x+1.2,x+2.45,z+1,z+10.55,0x525d60,.52);
       }
     }
   }
@@ -294,14 +289,20 @@ function gable(h, a, b, depth, eave, peak, metal, brickwork) {
   }
   h.tops.push([h.ring([a,b,p(width,depth,0),p(0,depth,0)]),peak]);
   const face = elevation(h,a,b);
-  const radius = 11, spring = eave-2, sill = spring-17;
-  const glass = 0x385369, steel = 0x232d38;
-  face(0,width,sill-3,eave,brickwork);
-  face(mid-radius,mid+radius,sill,spring,glass,.65);
-  const curve = i => p(mid+radius*Math.cos(i*Math.PI/6),-.65,spring+radius*Math.sin(i*Math.PI/6));
-  for (let j=0; j<6; j+=2) h.surface([p(mid,-.65,spring),curve(j),curve(j+1),curve(j+2)],glass);
-  for (const d of [-5.5,0,5.5]) face(mid+d-.46,mid+d+.46,sill,spring+radius-Math.abs(d)*.4,steel,.9);
-  for (const z of [sill+6,sill+12,spring]) face(mid-radius,mid+radius,z,z+.8,steel,1);
+  // Tall, divided lights under a red arch, seen beyond Western Avenue
+  // Bridge. The survey supplies the width of each gable.
+  const r = width*.287, spring = eave-3.6, sill = spring-18;
+  const dark = 0x252d39;
+  face(0,width,sill-2.9,eave,brickwork);
+  face(mid-r,mid+r,sill,spring,0x475562,.55);
+  const pnt = i => p(mid+r*Math.cos(i*Math.PI/8),-.55,spring+r*Math.sin(i*Math.PI/8));
+  for (let j=0; j<8; j+=2) h.surface([p(mid,-.55,spring),pnt(j),pnt(j+1),pnt(j+2)],0x475562);
+  for (let j=-2; j<=2; j++) {
+    const u=j*r*.374;
+    face(mid+u-.41,mid+u+.41,sill,spring+Math.sqrt(r*r-u*u),dark,.92);
+  }
+  for (const z of [sill+.87,spring-5.2,spring+.21]) face(mid-r,mid+r,z,z+1.16,dark,1.01);
+  face(mid-r-1,mid+r+1,sill-1.07,sill,0xab9987,.8);
 }
 
 // 500 Soldiers Field Road, 113X5. The Riverside Boat Club photo separates
@@ -327,13 +328,13 @@ function soldiersField(context) {
     [68,-177],[68,-141],[-54,-141]];
   context.block(h.ring(cross),58.5,101.5,0x779ea3,glazing);
   slab(-2.5,50.5,37,337,58.5,101.6,clay,{ ...brick, floor:21, bay:17 });
-  gable(h,[16,219],[-21,219],337,101.6,121.8,metal,clay);
+  gable(h,[16,219],[-21,219],337,101.6,126,metal,clay);
   for (const y of [-2,103]) slab(-2.5,y,37,22,101.6,128.3,0x995745,plain);
   // Four smaller cross gables point toward the river and the yard.
   for (const [x,y] of [[50,-54],[50,50],[-55,-54],[-55,155]]) {
     const side = Math.sign(x), edge = x+10.5*side;
     slab(x,y,21,36,58.5,80.1,clay,plain);
-    gable(h,[edge,y-18*side],[edge,y+18*side],21,80.1,101.5,metal,clay);
+    gable(h,[edge,y-18*side],[edge,y+18*side],21,80.1,side>0?105:104.2,metal,clay);
   }
   for (const x of [-32.5,27.5]) slab(x,37,23,304,58.5,76.3,0x61818f,glazing);
   for (const s of [-1,1]) {
@@ -349,7 +350,7 @@ function soldiersField(context) {
   // Two tall stacks on each section of the addition.
   const stack = (x,y,base,top) => h.k.prism(h.k.round(...h.xy(x,y),3.4,detailed ? 6 : 4),base,top,0x414b52,plain);
   for (const y of [-32,28,73,132]) stack(4.5,y,105,128.1);
-  for (const x of [-134,-96]) stack(x,-241,94.6,116);
+  for (const x of [-134,-96]) stack(x,-241,94.6,117.7);
   for (const y of [-216,-189]) stack(7,y,101.5,126.7);
   for (const [a,b] of [[[68,-177],[68,-141]],[[-185,-253],[-171,-253]],
     [[-171,-272],[-134,-272]],[[-96,-272],[-59,-272]],[[-21,-245],[16,-245]]]) {

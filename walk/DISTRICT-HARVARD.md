@@ -51,6 +51,14 @@ The Society of Architectural Historians' [Harvard Yard essay and illustrated ent
 * **7701 · 318-16 · [University Hall](https://sah-archipedia.org/buildings/MA-01-HY6.2).** Gray granite, flanking stairs, shorter end windows, double-height central bays and a balustraded roofline.
 * **7695 · 318-17 · [Sever Hall](https://sah-archipedia.org/buildings/MA-01-HY13).** Concentric west archivolts, iron straps, a distinct east pediment, terra cotta bands, grouped windows and rounded stair towers.
 
+### John Harvard statue
+
+Daniel Chester French's seated bronze stands in front of University Hall. The drawing is in [john-harvard.mjs](../viewer/john-harvard.mjs). It has no record or collision shape, and Geometry leaves it out.
+
+* **Measured:** the USGS scan of spring 2021 has a cluster of returns 4–11 ft out from the middle of the west wall, up to 9.5 ft above the paving. The statue is centered 7.3 ft from the wall, and its head is drawn at 9.9 ft.
+* **Photographed:** the pose, book, armchair, gown, bright left shoe, tapered pink granite pedestal, carved band, lettering, oval seal and granite setts follow photographs by [S5A-0043, 2024-06-10](https://commons.wikimedia.org/wiki/File:%28USA-Massachusetts%29_John_Harvard_Statue_2024-06-10.jpg) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and [Rsmn, 2016-08-30](https://commons.wikimedia.org/wiki/File:John_Harvard_Statue.jpg) ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)). The photographs are not included here.
+* **Estimated:** every dimension except the position and overall height, the back of the figure and chair, and the extent of the setts. The figure is simplified. The seal is only suggested, and the one on the north side repeats the one on the south, which is the only side photographed.
+
 ### Residences and the Massachusetts Avenue edge
 
 The [2026 City aerial at Wadsworth](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=759222,2961156,759611,2961447&bboxSR=2249&imageSR=2249&size=778,582&format=jpg&f=image) shows two dissimilar buildings touching within row 7300. The [northern Yard aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=759132,2961801,759811,2962254&bboxSR=2249&imageSR=2249&size=900,600&format=jpg&f=image) helps locate the entrances off the paths.

@@ -46,13 +46,22 @@ These views were checked on 2026-12-31. The drawing contains no photographs.
 
 The date on the northwest gable was not legible in any view and is left blank. Tile spacing, iron anchors, glazing divisions, star ornaments and the pattern on the Bow Street side door, mostly hidden in the 2017 view, are estimates. The front steps fill the raised island in front of the tower and do not change where a visitor can walk. The survey, picking and Geometry view are unchanged.
 
-## Eliot Hall
+## Swartz Hall
 
-**9928 · 206-17 · 51 Shepard Street.** The 1907 Radcliffe dormitory is now part of Cabot House. The City's 2010 model supplies the walls, hipped roof, sixteen dormers and chimney, and they match the [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417). The model has a plain block for the raised terrace on the Quad side. The illustration redraws it in the same place with its granite base, brick parapet and steps.
+**9690 · 241-5 · Swartz Hall, Harvard Divinity School, 45 Francis Avenue.** Opened in 1911 as Andover Hall. The City gives the whole footprint one height, 79.2 ft, and Walk has no matched City model. Walk had drawn a flat-topped brick block. The new drawing replaces it only while the footprint, parcels, height and missing model all match this snapshot. Geometry keeps the City block.
 
-Daderot photographed that side on [14 February 2010](https://commons.wikimedia.org/wiki/File:Grace_Hopkinson_Eliot_Hall,_Radcliffe_Quadrangle,_51_Shepard_Street,_Cambridge,_MA_-_IMG_4449.JPG). The photograph is in the public domain, was checked on 2026-12-31 and is not stored in the project. Window rows, stonework, the arched ground floor, lanterns and the name over the doors were read from it, scaled to the City model.
+Eighteen roof solids follow first returns from the [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417). Heights are measured from the scan's median ground, 18.18 ft NAVD88, one foot over the seated base. The survey gives a 73 ft tower deck, 78 ft turrets, 58 ft ridges beside the tower and a 37 ft ridge on the north wing. Flat returns at 53 and 60 ft in front of the tower do not appear in any photograph. They look like scaffolding from the 2019–2021 renovation and are left out.
 
-The Shepard Street side follows Bertram Hall, its twin next door, which Daderot photographed on [the same day](https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg), also in the public domain. The lidar has a porch of the same size here, with its deck at 15 ft and its railing at 17.7 ft, and the State's 2023 aerial shows its white balcony. The two ends are estimated. Movement and the Geometry view are unchanged.
+Photographs checked on 2026-12-31. None is stored in the project.
+
+* Daderot, [27 May 2017](https://commons.wikimedia.org/wiki/File:Andover_Hall_-_Harvard_Divinity_School_-_Harvard_University_-_DSC05769.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), and [October 2008](https://commons.wikimedia.org/wiki/File:Andover_Hall,_Harvard_Divinity_School_-_general_view.JPG), public domain: the tower, oriel, door and steps.
+* Tim Sackton, [20 January 2016](https://commons.wikimedia.org/wiki/File:Collegiate_Gothic_(20-366)_(24484687996).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/): the whole west front, with the north wing's bay window.
+* John Phelan, [20 January 2012](https://commons.wikimedia.org/wiki/File:Andover_Hall,_Harvard_University,_Cambridge_MA.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): the spacing of windows from straight ahead.
+* ajay_suresh, [7 November 2025](https://commons.wikimedia.org/wiki/File:Harvard_Divinity_School_(54939978477).jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the front after renovation.
+* Z3lvs, [15 July 2023](https://commons.wikimedia.org/wiki/File:Swartz_Hall,_formerly_Andover_Hall,_across_the_lawn_of_Harvard_Divinity_School,_Harvard_University,_Cambridge,_Massachusetts.jpg), CC0: the view across the lawn.
+* Dariusz Jemielniak, [18 November 2016](https://commons.wikimedia.org/wiki/File:Andover_Hall.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): the stone and slate.
+
+The avenue side, the south wing and the ends are estimated from the lawn front. Tracery and carving are simplified. The front has one flight of steps, because the terrain here does not include the raised terrace and its lower flight. The newer link building between Swartz Hall and the library to its southwest is missing from the City footprint and is not drawn. The survey, picking and movement are unchanged.
 
 ## Bertram Hall
 
@@ -86,6 +95,18 @@ These views were checked on 2026-12-31. The drawing contains no photographs.
 * [The City’s 2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=759882,2962942,760372,2963442&bboxSR=2249&imageSR=2249&size=1470,1500&format=jpg&f=image) shows dark metal on the center and north roofs, green copper on the south roofs, and the copper vents.
 
 No photograph here shows the north, south, Divinity Avenue or other courtyard walls. They repeat the Oxford Street bays as an estimate. The Divinity Avenue door repeats the courtyard entrance without its name panel lettering. The 2026 aerial also shows construction along the south side, which is not drawn.
+
+## Adolphus Busch Hall
+
+Adolphus Busch Hall (row 8656, City ID 241-54) replaces an early pilot drawing. German Bestelmeyer of Munich designed it as the Germanic Museum. The [museum's plaque](https://commons.wikimedia.org/wiki/File:The_Germanic_Museum_of_Harvard_University_-_Adolphus_Busch_Hall_-_Harvard_University_-_DSC05655.jpg) gives a 1912 cornerstone and a 1917 opening.
+
+The 2010 City mesh supplies the footprint, walls, tiled roofs, dormers, copper domes and tower. It draws the slender spire as a broad cone, so the illustration lowers that one point by 4.6 feet and draws the spire above it. Footprint, picking, movement and Geometry keep the City shape.
+
+- [Daderot's 2009 view](https://commons.wikimedia.org/wiki/File:Augustus_Busch_Hall_-_stitched_view_1.jpg) (public domain) shows the east side: stucco fields between limestone piers, triple windows under broad arches, the copper-domed bay, the lion-head fountain, the pedimented door, the clocks and the iron sphere on the spire.
+- [Z3lvs's 2023 view](https://commons.wikimedia.org/wiki/File:Adolphus_Busch_Hall_tower_from_Kirkland_Street,_Harvard_University,_Cambridge,_Massachusetts.jpg) (CC0) confirms the tower.
+- The City's 2026 aerial guides the flat roofs, terrace, skylight and garden side.
+
+No openly licensed photograph found for this study shows the Kirkland Street front, the garden walls, or the west and north sides at eye level. Their windows and doors are estimates that repeat the photographed east side. The pediment relief, keystone figure and window garlands are simplified, and the stone eagles are left out. The clocks are fixed at ten past ten.
 
 ## The Science Center
 
@@ -233,6 +254,12 @@ The north–south alignment and setbacks come from three separate City meshes on
 * **7095 · 333-5 · Dana-Palmer House.** [Cambridge Historical Commission, 2017 photograph and 2006 detail, slide 4](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/slideshows/ss_synthetics.pdf#page=4) shows the balustrade, dark shutters, centered fanlight and the long porch on the Quincy side. The columns stand just outside the mapped solid veranda.
 * **7086 · 333-6 · Beck-Warren House.** [Harvard Folklore & Mythology’s architectural account](https://folkmyth.fas.harvard.edu/warren-house) describes the Doric porch across three of five bays, the half-round in the pediment, quoins and pilasters, fanlight, granite and slate. The small two-storey buff-brick loggia seen from Prescott uses green rails to suggest Grueby tile. The screens and capitals are schematic. The City model’s solid porch and irregular east returns are retained.
 
+## Old Cambridge Baptist Church
+
+Row 6490, City building 408-5 in tile E-3, retains its April 14, 2010 mesh and existing exterior record. Walk uses the measured walls and pitched roof. The survey classifies all eight steep faces of the spire as walls. The illustration finishes them as stone, follows the twelve dormers on the two long roofs, and fits the west window and belfry openings to the surveyed gables and tower. The City record gives a height of 161.3 feet. The top of the rendered mesh sits 160.65 feet above its base.
+
+The January 31, 2010 public-domain photographs by Daderot show the [side entrance](https://commons.wikimedia.org/wiki/File:Old_Cambridge_Baptist_Church_-_398_Harvard_Street,_Cambridge,_MA_-_IMG_4088.JPG), [tower](https://commons.wikimedia.org/wiki/File:Old_Cambridge_Baptist_Church_-_398_Harvard_Street,_Cambridge,_MA_-_IMG_4082.JPG), [transept window](https://commons.wikimedia.org/wiki/File:Old_Cambridge_Baptist_Church_-_398_Harvard_Street,_Cambridge,_MA_-_IMG_4089.JPG) and [dormers](https://commons.wikimedia.org/wiki/File:Old_Cambridge_Baptist_Church_-_398_Harvard_Street,_Cambridge,_MA_-_IMG_4091.JPG). Z3lvs photographed the [crosswalk view](https://commons.wikimedia.org/wiki/File:Old_Cambridge_Baptist_Church_from_the_Massachusetts_Avenue_crosswalk,_Cambridge,_Massachusetts.jpg), [front elevation](https://commons.wikimedia.org/wiki/File:Old_Cambridge_Baptist_Church_in_an_ultra-wide_view,_Cambridge,_Massachusetts.jpg) and [tower entry and west window](https://commons.wikimedia.org/wiki/File:Old_Cambridge_Baptist_Church_tower_and_west_gable_window,_Cambridge,_Massachusetts.jpg) on July 15, 2023 under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The photographs were consulted for shape and color. The stone courses, glass colors, tracery, less visible rear openings and small crosses are estimates. No photograph is included.
+
 ## Cambridge Street east of Prescott
 
 * **8129 · 299-11 · CGIS Knafel** and **7849 · 325-6 · CGIS South.** [Pei Cobb Freed’s project photographs](https://www.pcf-p.com/projects/center-for-government-international-studies-harvard-university/), [Harvard Gazette, November 2005](https://news.harvard.edu/gazette/story/2005/11/cgis-new-home-for-researchers/) and [NBK’s panel description](https://nbkterracotta.com/project/center-for-government-and-international-studies-harvard-university/) show rounded glass above low terracotta wings, a tall shaded entrance and horizontally profiled cladding. The north entrance also appears in [Assessing 11709](https://www.cambridgema.gov/propertydatabase/11709). The separate survey facets carry continuous mullion bands and one line of projecting trim at each floor. The illustrations count four main above-grade rows visible from the street. They compress the deep entrance recess onto the solid model and omit the below-grade spaces, glass walkway and skylights. The south site shares a parcel photo with a garage.
@@ -258,6 +285,12 @@ The north–south alignment and setbacks come from three separate City meshes on
 **Illustrated roof interpretation.** There is no City roof mesh on this row. The 59.1 ft fallback extends to the edges of even the single-level wing. I checked the [USGS 2021 Central Eastern Massachusetts survey](https://www.fisheries.noaa.gov/inport/item/69417), [public EPT tiles](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json), checked 2026-12-26, using the same units and classification approach as the [Memorial Drive checks](memorial-buildings.md#independent-roof-checks). The local ground estimate uses 2,393 class-2 returns outside and within 35 ft of the footprint (median 24.0 ft). Among 1,010 class-6 returns inside the ring inset by 2.5 ft the most frequent rounded height above that ground is 14 ft, and the 99th percentile is 37.7 ft. Cross-sections normal to the 10.64 ft west wall at bearing 279.2° show a central ridge near 38 ft and a lower chancel near 33 ft. Returns near the bell are largely class 5, which can include vegetation. Their cluster up to roughly 53 ft agrees with the bell silhouette and is only a guide.
 
 At this exact row, ID and source height, and only while no mesh is present, Illustrated uses a 14.2 ft wall, distinct pitched roofs and a 53 ft peak including the iron cross. The original footprint and its steps in plan are unchanged. A common datum simplifies the shed returns and ground slope. The estimate is for artwork only. Geometry and the source records retain the original fallback.
+
+## Memorial Hall
+
+Harvard’s Memorial Hall, Annenberg Hall and Sanders Theatre share row 8306, City building 266-20 in tile E-3. The April 14, 2010 mesh has eight steep wall triangles between the tower cornice and the small flat top. The roof drawing follows those triangles, including the slight change of center near the crest. The lower courses follow the pitches over the hall, transept, corner towers and polygonal theatre. The City building height field is 210.2 feet and the model’s peak field is 196.723 feet. The roof stands 192.8 feet above the rendered mesh base. The original mesh, height fields, picking and movement boundaries are unchanged.
+
+Daderot’s public-domain photographs from July 31, 2010 show [the theatre end](https://commons.wikimedia.org/wiki/File:Memorial_Hall_-_Harvard_University_-_IMG_0071.JPG) and [the view from Cambridge Street](https://commons.wikimedia.org/wiki/File:Memorial_Hall_-_Harvard_University_-_IMG_0072.JPG). Z3lvs’s [north entrance](https://commons.wikimedia.org/wiki/File:Memorial_Hall_and_its_tower_from_Kirkland_Street,_Harvard_University,_Cambridge,_Massachusetts.jpg), [Kirkland Street view](https://commons.wikimedia.org/wiki/File:Memorial_Hall_from_Kirkland_Street_in_a_wider_view,_Harvard_University,_Cambridge,_Massachusetts.jpg) and [tower detail](https://commons.wikimedia.org/wiki/File:Memorial_Hall_tower_above_the_north_transept_from_Kirkland_Street,_Harvard_University,_Cambridge,_Massachusetts.jpg) from July 15, 2023 are [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The illustrations simplify the colored slate pattern, tracery, iron cresting, corner pinnacles and stained glass. The southeast fire escape follows the 2010 theatre view. Its dimensions, the less visible west end and low service wings are estimates. No text or figures have been copied from the building. The photographs served only as visual references.
 
 ## Kirkland Street and Sumner Road
 
@@ -323,3 +356,161 @@ The [Lesley University Town Gown report, 2018, p. 38](https://www.cambridgema.go
 * **9157 · 268-1 · Holy Trinity Armenian Church.** [Church and parish hall](holy-trinity.md). The Brattle Street arch, conical roof, east arcade and Sparks Street portico follow the City model and seven authorized ground views.
 * **16767 · 305-28 · Friends Meeting House** and **8235 · 305-8 · Friends Center.** [Assessing 18530](https://www.cambridgema.gov/propertydatabase/18530) (2021-08-31), [Assessing 18531](https://www.cambridgema.gov/propertydatabase/18531) and the [Historical Commission, case 3772, exterior plate](https://www.cambridgema.gov/-/media/files/historicalcommission/pdf/chcmeetingfiles/case3772_app.pdf#page=2) show two brick buildings separated by a covered link. The taller sashes on the meeting room contrast with the center’s two floors. The [commission’s 2014-03-06 minutes](https://www.cambridgema.gov/~/media/files/historicalcommission/pdf/meetingminutes/chc/2014/minutes_chc_20140306.pdf#page=6) also discuss the Longfellow Park entrance. Openings obscured by trees are approximated.
 * **16766 · 999-4983 · Friends covered link.** The separate 41.5 ft extrusion rises through a passage already covered by 16767’s 2010 mesh. The same [USGS 2021 survey](https://www.fisheries.noaa.gov/inport/item/69417) and [EPT source](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json) checked on 2026-12-26 yielded 402 nearby class-2 ground returns outside and within 35 ft, median grade 14.0 ft. The 125 class-6 returns at least 2.5 ft inside the outline have median relative height 14.5 ft and 99th percentile 15.7 ft. In Illustrated, 9.85 ft places the duplicate inside the neighboring shell with eaves at 10.6 ft and ridge at 15.4 ft. Both footprints must match and the neighboring mesh record must still be registered. The glazed entrance is an interpretation. The drawing does not change source geometry, selection IDs or access.
+
+## Austin Hall
+
+**8658 · 266-15 · Austin Hall, 1525 Massachusetts Avenue.** H. H. Richardson’s law school building of 1884. Walk had drawn it from the original pilot study with plain brick walls and rows of house windows. The new drawing replaces that study only while the 2010 City model (peak 70.272 ft) and recorded height (62.3 ft) match this snapshot. If districts or terrain are off, the pilot drawing returns.
+
+The City model supplies the walls, roofs, stair turret, curved rear bays and three chimneys. The drawing opens the south wall behind the three arches, 42.6 ft wide and 15.7 ft high, and shows an 11.5 ft deep porch there. It gives the turret’s cone wider eaves and a copper finial. Geometry, picking and movement are unchanged.
+
+These views were checked on 2026-12-31. The drawing contains no photographs.
+
+* [Kenneth C. Zirkel, 31 August 2024](https://commons.wikimedia.org/wiki/File:Austin_Hall_at_Harvard_University.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shows the whole south front straight on. Window, arch, column and band positions follow it.
+* [NateBergin, 23 April 2025](https://commons.wikimedia.org/wiki/File:Austin_Hall,_Harvard_University_Exterior.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shows the west part of the front, a wing and a chimney.
+* [Daderot, 18 December 2022](https://commons.wikimedia.org/wiki/File:Austin_Hall_arches_-_Harvard_University.jpg), CC0, and [Another Believer, 9 November 2019](https://commons.wikimedia.org/wiki/File:Austin_Hall,_Cambridge,_Massachusetts_(2019)_-_037.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), show the arches, columns, steps and door.
+* [Ario Barzan, 9 September 2017](https://commons.wikimedia.org/wiki/File:Austin_Hall_exterior_side.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shows the end of one wing with its checkered stone and carved panel. [Another view that day](https://commons.wikimedia.org/wiki/File:Fenestration_along_Austin_Hall.jpg) shows grouped windows and a curved bay at the back.
+* [The City’s 2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=759040,2962590,759300,2962750&bboxSR=2249&imageSR=2249&size=1560,960&format=jpg&f=image) shows slate roofs with copper ridges and the cone.
+
+The front inscription is Exodus 18:20. Carved capitals and arch ornament are simplified. The rear hall’s window spacing, the curved bays’ windows and the second wing’s end panel are estimates. The glazed roof section behind the main ridge is not drawn.
+
+## William James Hall
+
+**8688 · 241-53 · William James Hall, 33 Kirkland Street.** Minoru Yamasaki’s concrete tower of the 1960s. Walk had drawn it from the original pilot study as a blue glass office tower. The new drawing replaces that study only while the 2010 City model (peak 216.868 ft) and recorded height (211.3 ft) match this snapshot. If districts or terrain are off, the pilot drawing returns.
+
+The City model is a solid block at the outline of the roof slab, 154.5 by 73 ft and 200.7 ft high, with a lift and stair tower on the north side. Near Walk views set the walls back 8 ft beneath the slab. The piers, floors and open top storey then sit inside the City outline. Geometry, distant Walk views, picking and movement keep the City block.
+
+These views were checked on 2026-12-31. The drawing contains no photographs.
+
+* [Daderot, 25 May 2008](https://commons.wikimedia.org/wiki/File:William_James_Hall,_Harvard_University.jpg), public domain, shows five flaring piers, four bays, 13 floors of windows, the open storey below the slab and a blank end wall.
+* [Another Believer, 9 November 2019](https://commons.wikimedia.org/wiki/File:William_James_Hall,_Harvard_University,_Cambridge,_Massachusetts_(2019)_-_114.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shows the patterned panels, ten windows to a bay and the glazed lobby.
+* [Pingswept, 27 February 2005](https://commons.wikimedia.org/wiki/File:Northwest_Science_Building_site_from_Hammond_050227.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), shows the windowless tower between two banks of windows on the north side.
+* [The City’s 2026 aerial](https://gisserver.cambridgema.gov/arcgis/rest/services/Images/Cambridge_2026/MapServer/export?bbox=760500,2962600,760720,2962790&bboxSR=2249&imageSR=2249&size=1320,1140&format=jpg&f=image) shows the slab, its ribbed gutter and the tower.
+
+The 8 ft setback and floor heights are estimates from the photographs. So are the north lobby, the service door and the tower’s joints. The 2026 aerial shows construction and white covers around the base. They are not drawn.
+
+## Langdell Hall
+
+**9168 · 266-6 · Langdell Hall, Harvard Law School.** The City gives this footprint one height, 77.3 ft, and Walk has no matched City model. Walk had drawn a flat-topped block from the original pilot study. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.
+
+The roofs follow first returns from the [USGS Central Eastern Massachusetts lidar, collected 2021-03-20 through 2021-04-24](https://www.fisheries.noaa.gov/inport/item/69417), read on 2026-12-31 from the [public point cloud](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json). Heights are above the seated base at 23.1 ft NAVD88.
+
+| Part | Top, ft | Edge, ft |
+| --- | --- | --- |
+| Library roof | 69.2 | 61 |
+| Two roof boxes | 76.6 | |
+| Portico gable on the east front | 67.2 | 58.2 |
+| Four corner pavilions, parapet | 65.6 | 63.4 |
+| North and south ends | 55.2 | 47.6 |
+| West wing | 57.7 | 50 |
+
+These views were checked on 2026-12-31. The drawing contains no photographs.
+
+* [Tony Webster, 7 December 2014](https://commons.wikimedia.org/wiki/File:Harvard_Law_School_-_Langdell_Hall.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), shows the middle of the east front straight on: column spacing, window levels, gable and steps. His [wider view](https://commons.wikimedia.org/wiki/File:Langdell_Hall_-_Harvard_15942079876.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and [view from the lawn](https://commons.wikimedia.org/wiki/File:Harvard_Yard_(23693124052).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), show the plain bays with four small windows.
+* [John Phelan, 25 September 2011](https://commons.wikimedia.org/wiki/File:Langdell_Hall,_Harvard_Law_School,_Cambridge_MA.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shows the portico, doors and railings.
+* [Daderot, 3 April 2010](https://commons.wikimedia.org/wiki/File:Langdell_Hall,_Harvard_Law_School,_Cambridge,_MA_-_IMG_5626.JPG), public domain, shows the southwest pavilion and entrance. [Z3lvs, 15 July 2023](https://commons.wikimedia.org/wiki/File:Langdell_Hall_entrance_and_steps,_Harvard_Law_School,_Harvard_University,_Cambridge,_Massachusetts.jpg), public domain, shows a door of the same design up close.
+* [Kenneth C. Zirkel, 31 August 2024](https://commons.wikimedia.org/wiki/File:Langdell_Hall,_Harvard_Law_School.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shows the northwest corner with its blank end wall.
+* The [state's 2025 aerial](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) shows the dark slopes, light roof edges and four corner stairs.
+
+**Estimated:** the pavilions and doors on the east repeat the photographed ones on the west. The south end repeats the blank north end. The west wing and its windows have no open photograph here. The frieze letters are only partly legible: the portico's motto is completed as “Non sub homine sed sub Deo et lege”, and the frieze northwest of the west wing is left blank. The accessible ramps and basement railings are left out.
+
+## Farkas Hall, the Hasty Pudding clubhouse
+
+**7055 · 389-9 · Farkas Hall, 12 Holyoke Street.** The building is matched to City mesh E-3, dated 2010-04-14. Walk had drawn it as a plain brick block with repeated windows. The theater, stage house and every roof stay on that mesh. Two parts of the clubhouse change for display only:
+
+* The City runs the front walls out to the roof edge. The photographs show an eave of about 2.6 feet, so the walls move back under it. The roof edge stays where the City has it.
+* The City shows the south porch as a solid block. The drawing opens it and closes the wall behind.
+
+Both changes need the exact matched mesh. An edited mesh is left alone. Footprint, picking, movement and Geometry keep the City shape.
+
+The eave and porch roofs were checked against first returns from the [USGS Central Eastern Massachusetts lidar, collected 2021-03-20 through 2021-04-24](https://www.fisheries.noaa.gov/inport/item/69417), read on 2026-12-31 from the [public point cloud](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021/ept.json). Heights are above the base at 19.2 ft NAVD88: front eave 38.2, south porch roof 16.0, stage house 52.3.
+
+These views were checked on 2026-12-31. The drawing contains no photographs.
+
+* [Daderot, 13 February 2010](https://commons.wikimedia.org/wiki/File:Hasty_Pudding_Club,_12_Holyoke_Street,_Cambridge,_MA_-_IMG_4333.JPG), public domain, shows the front straight on. It sets the arches, windows, marble disks and north porch. A [second view](https://commons.wikimedia.org/wiki/File:Hasty_Pudding_Club,_12_Holyoke_Street,_Cambridge,_MA_-_IMG_4331.JPG), public domain, shows the south porch, blank south wall and glass corner of the stage house.
+* [Tim Pierce, 26 April 2010](https://commons.wikimedia.org/wiki/File:Hasty_Pudding_Club.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), shows the brick arches and number board.
+* [Prayitno, 2012](https://www.flickr.com/photos/34128007@N04/8291562000), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), shows the later “Farkas Hall” banner and the carved ends of the window bars.
+* The [state's 2025 aerial](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) shows the pale roofs.
+
+The City maps a fence along this side of Holyoke Street. None of the photographs shows it in front of the clubhouse, so Walk leaves a gap there. The 2D map keeps the full line.
+
+The [Memorial Drive review](memorial-review.csv) lists this building as hidden from both the road and the bike path. This closer study now takes its place in Walk.
+
+**Estimated:** the spacing of the basement windows, the lobby glass behind the south porch, and the metal and glass on the stage house beyond the one visible corner. The north door stands three feet right of its photographed place, clear of a stray block of the neighboring shop's City mesh. The rear and side walls of the theater have no open photograph here and stay plain. The banner may have changed since 2012.
+
+## Westmorly Court and the Adams House halls
+
+**6530 · 401-10 · Westmorly Court, Adams House.** The City records three connected buildings as one row at 9 Bow Street: the brick court on Bow Street, the dining hall beside it and the common rooms on Plympton Street. The row is matched to City mesh E-3, dated 2010-04-14. Walk had drawn all of it as one plain brick wall pattern. Every wall and roof stays on that mesh. Only the surface drawing is new, along with the porch columns and the iron gate, which stand just outside it.
+
+These views were checked on 2026-12-31. The drawing contains no photographs.
+
+* [Daderot, 18 March 2012](https://commons.wikimedia.org/wiki/File:Westmorly_Court_-_Harvard_University_-_DSC05349.jpg), CC0, shows the Bow Street corner and the open court. It sets the floor levels, window groups, stone frames, bays, balconies and fire escape. [Magicpiano, 2012](https://commons.wikimedia.org/wiki/File:Harvard_Westmorly_Court.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shows the same corner from farther back.
+* Beyond My Ken, 14 August 2017, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), took the close views of the [dining hall front](https://commons.wikimedia.org/wiki/File:Westmorly_Court_entrance,_Adams_House,_Harvard_University,_13-21_Bow_Street,_Cambridge,_Massachusetts.jpg), the [Plympton Street front](https://commons.wikimedia.org/wiki/File:Westmorly_Court,_Plympton_Street_facade,_Adams_House,_Harvard_University,_Cambridge,_Massachusetts.jpg) and the [gate and white doorway](https://commons.wikimedia.org/wiki/File:Adams_House,_Plympton_Street_entrance,_Harvard_University,_Cambridge,_Massachusetts.jpg).
+* [giggel, 28 October 2015](https://commons.wikimedia.org/wiki/File:Cambridge_-_USA_-_Adams_House_-_panoramio.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), shows the gate from the side.
+* The [state's 2025 aerial](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) shows the pale flat roofs, and construction under way in the court.
+
+The [Memorial Drive review](memorial-review.csv) covered only the Bow Street front of this building. This closer study now takes its place in Walk.
+
+**Estimated:** window spacing on the lane, above the dining hall and on the garden side of the Plympton Street hall, none of which has an open photograph here. The gate's scrolls are simplified. The walls of the inner courtyard stay plain. The lanterns and ball-topped wall in front of the court are left out. The photographs predate the current house renewal, so finished work there may differ.
+
+## Harvard-Yenching Library
+
+**[8958](../walk.html#F_760533_2962893~row-8958) · 241-49 · Harvard-Yenching Library and Institute, 2 Divinity Avenue.** The City's address for the whole block is 2 Oxford Street. Walk had drawn the row as a yellow clapboard house with shutters. The drawing is in [neighborhood-harvard-yenching.mjs](../viewer/neighborhood-harvard-yenching.mjs). Row 17042, across the street, is a chemistry laboratory and not this library.
+
+**Measured.** The City model, E-3 of 2010-04-14, supplies every wall, roof and stair tower. The [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417) agrees with the five steps along the front and with the level parapet, 38 ft above the ground. The [state's 2025 aerial](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) places the porch and both lions.
+
+**What the photographs show.** Checked on 2026-12-31. The drawing contains no photographs.
+
+* [Shelley Zatsky, Harvard Library, 10 July 2018](https://commons.wikimedia.org/wiki/File:Harvard-Yenching_Library_exterior.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shows the center straight on. It sets the heights of the stone courses, windows, arches and door.
+* [ajay_suresh, 7 November 2025](https://commons.wikimedia.org/wiki/File:The_Harvard-Yenching_Library_(54939979297).jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shows the south half and the start of the end pavilion.
+* [Another Believer, 9 November 2019](https://commons.wikimedia.org/wiki/File:Cambridge,_Massachusetts_(2019)_-_111.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), shows the lions, porch and tablet from close by.
+* [Daderot, 25 May 2008](https://commons.wikimedia.org/wiki/File:Harvard-Yenching_Institute,_Harvard_University.jpg), public domain, shows the north half. Daderot's close views of the roundels, such as [this ram](https://commons.wikimedia.org/wiki/File:Harvard-Yenching_Institute_decoration_-_DSC05387.JPG), are CC0.
+
+**What the drawing changes.** The City model closes the roof balustrade into a solid wall. The near drawing lowers that wall by 3 ft and draws brick piers and open stone balusters to the same height.
+
+**Estimated.** The two short sides repeat the front's bays, because no open photograph here shows them. The rear windows are plain guesses. The second window in each end pavilion is a guess from the spacing of the roundels. The lions and roundels are simplified, and four roundel designs repeat. The tablet over the door has no lettering here. Window air conditioners are left out. The front walk is brick in the photographs but keeps Walk's concrete.
+
+## Harvard Museum of the Ancient Near East
+
+**9018 · 241-43 · Harvard Museum of the Ancient Near East, 6 Divinity Avenue.** Opened in 1903 as the Semitic Museum, the name still cut over its door. The [City's 2010 model](https://www.cambridgema.gov/gis/3d/3ddata) supplies the walls, the front gable, the hipped roofs and both chimneys, all unchanged. The new drawing replaces the original pilot study.
+
+The copper skylight on the ridge uses the City model's own corners. The [state's 2025 aerial](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) shows its glazing ribs and the length of the front steps.
+
+Photographs checked on 2026-12-31. Neither is stored in the project.
+
+* ajay_suresh, [7 November 2025](https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_the_Ancient_Near_East_(54939978547).jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the Divinity Avenue front, straight on. Window and course heights were read from it, scaled to the City model's eave and widths.
+* Daderot, [25 May 2008](https://commons.wikimedia.org/wiki/File:Semitic_Museum,_Harvard_University.jpg), public domain: the blind arches, brick quoins, cornice and steps from the northwest.
+
+The sides and back repeat the front's windows and are estimated. The north fire escape and a low rear addition are left out. The plaques beside the door are drawn without words. The survey, picking and movement are unchanged.
+
+## Conant Hall
+
+**9497 · 241-14 · 36 Oxford Street.** The City's 2010 model supplies the hipped roof, dormers and eleven of the twelve chimneys. It stands the walls at the edge of the eaves. The [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417) has them about 2 ft farther in, so the illustration sets them back under a full cornice. It also has the twelfth chimney, at the southwest corner. The eight bows follow the curves in the City outline.
+
+Photographs checked on 2026-12-31. None is stored in the project.
+
+- John Phelan, [15 June 2013](https://commons.wikimedia.org/wiki/File:Conant_Hall_at_Harvard,_Cambridge_MA.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the nearly straight view of the front. Heights and window spacing were read from it, scaled to the City model.
+- Daderot, [25 May 2008](https://commons.wikimedia.org/wiki/File:Conant_Hall,_Harvard_University.jpg), public domain: the front, downspouts and north end.
+- Mbpl19, [20 August 2017](https://commons.wikimedia.org/wiki/File:Conant_Hall,_Harvard_University,_Graduate_School_of_Arts_and_Sciences_(GSAS).jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): the south end, its fire escape, the back and the chimney pots.
+- Bostonian13, [the doors](https://commons.wikimedia.org/wiki/File:Conant_Hall_Door.jpg) and [the corner](https://commons.wikimedia.org/wiki/File:Conant_Hall.JPG), 14 June 2013, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+The back's window spacing, the north end's fire escape, the dormers at the back and the planting are partly estimated. The bicycle racks and front walk are left out. Movement and the Geometry view are unchanged.
+
+## Currier House entrance
+
+**17012 · 206-13 · 64 Linnaean Street.** This row is the two-story entrance and dining pavilion of Currier House, with the one-story link behind it. The City map gives 66.8 ft to every part of the complex and has no matched model of this one, so Walk showed a tower here. The [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417) has the roof 27.7 ft above the seated base and the link at 14.4 ft, with a skylight rising to about 31 ft. The illustration uses those heights. Its walls follow the City outline, except that the ground floor stands back under the upper floor at the front, as photographed. The steps fill the gap between the garden walls on the City map.
+
+Photographs checked on 2026-12-31. None is stored in the project.
+
+- Daderot, [19 March 2023](https://commons.wikimedia.org/wiki/File:Currier_House_-_Harvard_University.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/): the front, the glass slit beside the wing, white window frames, banner and planting. Window and post positions were read from it.
+- Daderot, [31 October 2009](https://commons.wikimedia.org/wiki/File:Currier_House,_Radcliffe_Quadrangle_-_IMG_1693.jpg), public domain: the oak entrance, sign, posts, benches and steps.
+- Bostonian13, [Daniels Hall](https://commons.wikimedia.org/wiki/File:Daniels_Hall.JPG), 20 June 2013, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/): a residential tower, checked for brick and concrete color.
+
+The sides, back, link windows and depth of the overhang are estimated. The residential towers keep their earlier drawing. Row 10162 beside this one also has no matched model, and the lidar has its roof lower than the City height. The sunken gardens beside the pavilion are not in Walk's ground. Movement and the Geometry view are unchanged.
+
+## Eliot Hall
+
+**9928 · 206-17 · 51 Shepard Street.** The 1907 Radcliffe dormitory is now part of Cabot House. The City's 2010 model supplies the walls, hipped roof, sixteen dormers and chimney, and they match the [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417). The model has a plain block for the raised terrace on the Quad side. The illustration redraws it in the same place with its granite base, brick parapet and steps.
+
+Daderot photographed that side on [14 February 2010](https://commons.wikimedia.org/wiki/File:Grace_Hopkinson_Eliot_Hall,_Radcliffe_Quadrangle,_51_Shepard_Street,_Cambridge,_MA_-_IMG_4449.JPG). The photograph is in the public domain, was checked on 2026-12-31 and is not stored in the project. Window rows, stonework, the arched ground floor, lanterns and the name over the doors were read from it, scaled to the City model.
+
+The Shepard Street side follows Bertram Hall, its twin next door, which Daderot photographed on [the same day](https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg), also in the public domain. The lidar has a porch of the same size here, with its deck at 15 ft and its railing at 17.7 ft, and the State's 2023 aerial shows its white balcony. The two ends are estimated. Movement and the Geometry view are unchanged.

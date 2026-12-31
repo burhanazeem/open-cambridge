@@ -11,7 +11,7 @@ import { ensureTiles, hasModel, shellInputs, raiseLink } from "./houses.js";
 import { landmarkFor } from "./campus/landmarks.mjs";
 import { atlasColor, squareBuilding } from "./harvard-square-data.mjs";
 import { isAvenueStudy, isNamedAvenueStudy } from "./avenue.mjs";
-import { selectPilot } from "./pilot.js";
+import { cityShapes, selectPilot } from "./pilot.js";
 import { westHeight } from "./circuit-west.mjs";
 import { createWalls } from "./roam.mjs";
 import { districtStop, districtStops, districtFocus } from "./district-stops.mjs";
@@ -59,10 +59,20 @@ test("skyline and block selection respect the same terrain requirement as fitted
   }
 });
 
-test("every study has a unique current wall and only the Longfellow meetinghouse supersedes a reviewed waterfront study", () => {
+test("every study has a unique current wall and only named studies supersede a reviewed waterfront study", () => {
   assert.equal(wanted.size, plans.length);
   assert.equal(byRow.size, plans.length);
-  const pilots = new Set(selectPilot(0, 0, 100000).map((site) => site.id));
+  // Walk omits unillustrated background outlines with a unique City mesh.
+  // Featured sites, drawn faces and repeated IDs still reserve their walls.
+  const byId = new Map();
+  for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
+  const meshed = cityShapes(byId);
+  assert.ok(meshed.has(byRow.get(8306)[0]), "Memorial Hall keeps the surveyed shell");
+  // Declare every pilot overlap, even if the current City mesh already
+  // takes precedence. The source overlap also matters when the mesh changes.
+  const pilots = new Set(selectPilot(0, 0, Infinity).map((site) => site.id));
+  const active = selectPilot(0, 0, Infinity, meshed);
+  assert.ok(!active.some(site => site.id === "266-20"));
   const reviewed = new Set(
     ["memorial-review", "memorial-buildings-studies"].flatMap((name) =>
       read("walk/" + name + ".csv")
@@ -89,7 +99,11 @@ test("every study has a unique current wall and only the Longfellow meetinghouse
         // A study may sit beside an exterior record only by naming it.
         (!b[9] || (study.recorded && study.recorded === b[9].name)) &&
         (!reviewed.has(row) || (row === 8273 && b[0] === "305-6" && b[1] === 94.2 &&
-          !b[6] && study.sourcePeak === null && study.peak === b[1] && study.fittedFallback?.(b))),
+          !b[6] && study.sourcePeak === null && study.peak === b[1] && study.fittedFallback?.(b)) ||
+          // The waterfront review could not see Farkas Hall from the road or the path.
+          (row === 7055 && b[0] === "389-9" && b[1] === 79.3 && b[6]?.[4] === study.sourcePeak) ||
+          // The waterfront review only had the south front of Westmorly Court.
+          (row === 6530 && b[0] === "401-10" && b[1] === 110.5 && b[6]?.[4] === study.sourcePeak)),
       "already claimed " + row,
     );
     assert.equal(hasModel(row), !!b[6], String(row));
@@ -152,6 +166,29 @@ test("the exact Longfellow Park outline reserves the earlier waterfront study be
   for (const other of [b.with(3, []), b.with(5, []), b.with(1, 40.26), b.with(6, ["2030", 100, "", "", 94.2])]) {
     assert.equal(districtStudy(other), undefined);
     assert.equal(study.fittedFallback(other), undefined);
+  }
+});
+
+test("the Farkas Hall study keeps the waterfront layer from drawing the same walls", () => {
+  const b = byRow.get(7055), study = districtStudy(b);
+  const bank = JSON.parse(read("walk/memorial-buildings.json")).find(([row]) => row === 7055);
+  assert.equal(bank?.[7] ?? "389-9", "389-9");
+  const records = new Map(bank ? [[7055, bank]] : []);
+  for (const terrain of [false, true]) {
+    const active = districtSites([b], b.box[0], b.box[1], true, hasModel, null, null, terrain);
+    assert.equal(active.get(7055), study);
+    assert.equal(illustrateBank(null, [b], byRow, records, new Set(), new Set(active.keys())).size, 0);
+  }
+});
+
+test("the Westmorly Court study keeps the waterfront layer from drawing the same walls", () => {
+  const b = byRow.get(6530), study = districtStudy(b);
+  const bank = JSON.parse(read("walk/memorial-buildings.json")).find(([row]) => row === 6530);
+  const records = new Map(bank ? [[6530, bank]] : []);
+  for (const terrain of [false, true]) {
+    const active = districtSites([b], b.box[0], b.box[1], true, hasModel, null, null, terrain);
+    assert.equal(active.get(6530), study);
+    assert.equal(illustrateBank(null, [b], byRow, records, new Set(), new Set(active.keys())).size, 0);
   }
 });
 

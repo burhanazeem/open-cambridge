@@ -2,7 +2,17 @@
 // Station Plaza design submissions linked from walk/DISTRICT-KENDALL.md.
 import { doors } from "./district-kendall-labs.mjs";
 
+// The City outlines two buildings without a height below the Green Line deck.
+// They are the station houses, drawn whole in lechmere-station.mjs. Each
+// outline becomes a floor slab here so no made-up house fills the station.
+const slab = (id, name, bearing, frontWidth) => ({
+  id, name, kind: "concrete", tone: 0xaeb1b2, floors: 1, use: "civic", bearing, frontWidth,
+  blank: true, entry: false, sourceHeight: null, height: 0.5, minH: 0.2, roof: 0xaeb1b2,
+});
+
 export const crossing = {
+  17463: slab("371-3", "Lechmere station · north entrance", 306.2, 22),
+  17464: slab("378-13", "Lechmere station · south entrance", 321.2, 18.9),
   6690: {
     landing: [161.39, 13.6, 2.41],
     id: "371-1",
@@ -370,7 +380,8 @@ function zinc(f, p) {
 }
 
 export function drawCrossing(f, p) {
-  if (f.row === 6690) factory(f, p);
+  if (f.row === 17463 || f.row === 17464) p.box(f.w / 2, 0.1, 0.06, f.w - 0.1, 0.3, 0.12, 0x9a9d9e);
+  else if (f.row === 6690) factory(f, p);
   else if (f.row === 7303) zinc(f, p);
   else if (f.row === 17200) morgan(f, p);
   else if (f.row === 17783) park(f, p);

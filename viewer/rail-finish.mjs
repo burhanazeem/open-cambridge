@@ -12,7 +12,7 @@ export function trackBuilder() {
     seen = new Set(),
     color = new T.Color();
   let pieces = 0;
-  function segment(a, b, c, d, low, high, lift, tram) {
+  function segment(a, b, c, d, low, high, lift, tram, guarded = true) {
     const length = Math.hypot(c - a, d - b);
     if (length < 0.01) return;
     // Several routes share a shape, sometimes with the opposite traversal.
@@ -58,7 +58,7 @@ export function trackBuilder() {
       run(x - 0.22, -0.26, x + 0.22, -0.26, 0x493830);
       run(x, -0.26, x, railHead, 0x584137);
       run(x - 0.114, railHead, x + 0.114, railHead, 0xb3bab8);
-      if (deck) {
+      if (deck && guarded) {
         run(6.92 * s, -0.43, 6.92 * s, 0.48, 0x554f46);
         run(6.92 * s, 0.48, 7.42 * s, 0.48, 0xbcb8a9);
         run(7.42 * s, 0.48, 7.42 * s, -2.84, 0x676b66);

@@ -46,7 +46,9 @@ const contains = (table) => {
   const set = new Set(table.map(([x, y]) => x + "/" + y));
   return ([x, y]) => set.has(x + "/" + y);
 };
-const planted = contains([...inventory.trees, ...walkExclusions]),
+// The City's 2024 canopy map took the Shell sign for a 62 ft crown.
+const signCrown = [-6183, -77123];
+const planted = contains([...inventory.trees, ...walkExclusions, signCrown]),
   lit = contains([...inventory.lamps, ...walkExclusions]);
 // The park draws chain link around the pool. Keep the City's original
 // runs in Geometry and when the waterfront is off, independently of the

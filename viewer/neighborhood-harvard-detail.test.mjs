@@ -1,3 +1,8 @@
+import { front as streetWall, left as northEnd, right as southEnd } from "./neighborhood-harvard-pudding.mjs";
+import { blocks, hips } from "./neighborhood-harvard-langdell.mjs";
+import { spire, stage, drum } from "./neighborhood-harvard-busch.mjs";
+import { slab, inset } from "./neighborhood-harvard-james.mjs";
+import { arches, tower } from "./neighborhood-harvard-austin.mjs";
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
@@ -82,6 +87,11 @@ test("Old Cambridge studies keep their City IDs and leave Square and Yard studie
     assert.equal(b[2], s.type ?? "BLDG");
     // A reviewed exterior record needs a study that names it, as in Walk.
     assert.equal(b[9]?.name, s.recorded, String(row));
+    if (row === 6490) {
+      assert.equal(b[9].name, "Old Cambridge Baptist Church");
+      assert.equal(s.recorded, b[9].name);
+      assert.equal(b[9].material, "stone");
+    }
     assert.ok(!Object.hasOwn(older, row), String(row));
     assert.equal(Boolean(b[6]), models.has(row), String(row));
     if (row === 8273) {
@@ -106,6 +116,15 @@ test("Old Cambridge studies keep their City IDs and leave Square and Yard studie
     } else if (row === 16929) {
       assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 86.5);
       assert.equal(s.height, 82.9);
+    } else if (row === 17012) {
+      assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 66.8);
+      assert.equal(s.height, 27.7);
+    } else if (row === 9690) {
+      assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 79.2);
+      assert.equal(s.height, 74.4);
+    } else if (row === 9168) {
+      assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 77.3);
+      assert.equal(s.height, 76.6);
     } else if (row === 8498) {
       assert.ok(!b[6] && s.sourceHeight === b[1] && s.sourceHeight === 135.9);
       assert.equal(s.height, 118);
@@ -243,6 +262,40 @@ test("The chapel’s bands follow the nine existing spire facets in both close a
         path.every(([x, y, z]) => x > 1.9 && x < 19.5 && y < 121 && z < -0.9 && z > -18),
       ),
     );
+  }
+});
+
+test("Memorial Hall leaves the mansard opaque and follows all four tower elevations", () => {
+  const [south, ...rest] = survey(8306);
+  assert.equal(studies[8306].blank, true);
+  assert.ok(Math.abs(south.bearing - 189.52) < 0.02 && Math.abs(south.w - 29.51) < 0.02);
+  const high = south.walls.filter(([t]) => t.some(q => q[2] > 190));
+  assert.equal(high.length, 8);
+  assert.ok(high.every(([t]) => t.every(q => q[2] > 142)));
+  const tower = rest.filter(f => f.base + f.h > 142 && f.w > 35);
+  assert.equal(tower.length, 4);
+  for (const [dist, mobile] of [[48, false], [408, true]]) {
+    const detail = record(south, dist, mobile);
+    assert.equal(detail.filter(([op,,h,,,rise]) => op === "box" && h > 192 && rise === 4.83).length, 4);
+    assert.equal(detail.filter(([op,,h,,,rise]) => op === "box" && h > 102 && h < 104 && rise === 4.78).length, 4);
+    assert.equal(detail.filter(([op,,h,,,rise]) => op === "box" && Math.abs(h - 89.77) < 0.1 && rise === 0.58).length, 7);
+    const corner = rest.filter(f => f.base === 0 && Math.abs(f.bearing - 134.83) < 0.1);
+    assert.equal(corner.length, 3);
+    const bay = corner.flatMap(f => record(f, dist, mobile));
+    assert.equal(bay.filter(([op]) => op === "glass").length, 2);
+    assert.equal(bay.filter(([op,,,,,rise,depth]) => op === "box" && rise === 0.46 && depth === 3.06).length, 4);
+    // A few teeth cross the diagonal seams. Splitting those triangles must
+    // preserve the front projection of fifteen whole teeth on each pitch.
+    const teeth = detail.filter(([op,,,color,plane]) => op === "form" && plane === "plan" && color === 0x4c5054);
+    const area = teeth.reduce((sum, [, path]) => sum + projectedArea(path, "wall"), 0);
+    assert.ok(Math.abs(area - 30 * 9.88 * 5.41 / 2) < 0.001);
+    for (const wall of tower) {
+      const ops = record(wall, dist, mobile);
+      assert.ok(!ops.some(([op]) => op === "glass"));
+      const piers = ops.filter(([op,,h,,,rise]) =>
+        op === "box" && Math.abs(h + wall.base - 116.96) < 0.001 && rise === 8.78);
+      assert.equal(piers.length, wall.w > 39 ? 6 : 5);
+    }
   }
 });
 
@@ -600,4 +653,210 @@ test("The University Museum’s ten roofs meet the 2021 survey and stay near the
   const frames = survey(16929), front = frames.find((f) => f.front);
   for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
   assert.ok(record(front, 500).length < record(front, 45).length / 4);
+});
+
+test("Austin Hall opens only its porch and keeps the City walls and turret", () => {
+  const row = 8658, b = stock.get(row), model = models.get(row), size = dimensions(model), study = studies[row];
+  assert.deepEqual(b[6].slice(0, 5), ["2010-04-14", 95.3, "id+overlap", "E-3", study.sourcePeak]);
+  assert.equal(b[1], study.sourceHeight);
+  assert.ok(!study.displayShape && study.replacesPilot);
+  const frames = survey(row), front = frames.find((f) => f.front);
+  assert.ok(Math.abs(front.bearing - 172.4) < 0.1 && Math.abs(front.w - 82.75) < 0.1);
+  for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
+  // Cut the surveyed wall and measure what is missing.
+  const f = { ...front, dist: 45, fine: true };
+  assert.ok(draw(f, { column() {}, box() {}, form() {}, glass() {}, sign() {} }, study));
+  const point = (x, h) => [f.X + f.u * x, f.Y + f.v * x, h], reg = { nx: f.v, ny: -f.u };
+  const across = (p) => (p[0] - f.X) * f.u + (p[1] - f.Y) * f.v;
+  const area = (points) => {
+    const q = points.map((p) => [across(p), p[2]]);
+    return Math.abs(q.reduce((sum, [x, y], i) => sum + x * q[(i + 1) % q.length][1] - q[(i + 1) % q.length][0] * y, 0)) / 2;
+  };
+  const faces = [[point(0, 0), point(f.w, 0), point(f.w, 47.7)], [point(0, 0), point(f.w, 47.7), point(0, 47.7)]].flatMap((t) => f.recess([t, null, reg]));
+  const total = faces.reduce((sum, [points]) => sum + area(points), 0);
+  assert.ok(Math.abs(f.w * 47.7 - total - 42.6 * 15.7) < 1, String(total));
+  for (const [points] of faces) for (const p of points)
+    assert.ok(Math.abs((p[0] - f.X) * f.v - (p[1] - f.Y) * f.u) < 0.001);
+  // Three arches fit the opening, and the turret follows the mesh corners.
+  for (const [a, r] of arches) assert.ok(a - r > -25.4 && a + r < 17.2);
+  const t = (7.6 * Math.PI) / 180, vertices = Array.from({ length: model.vertices.length / 3 }, (_, i) => {
+    const x = model.vertices[3 * i] + 1828, y = model.vertices[3 * i + 1] + 330;
+    return [x * Math.cos(t) + y * Math.sin(t), y * Math.cos(t) - x * Math.sin(t), model.vertices[3 * i + 2] - size.base];
+  });
+  for (const [a, n] of tower)
+    assert.ok(vertices.some(([A, M, H]) => Math.hypot(a - A, n - M) < 0.2 && Math.abs(H - 47.7) < 0.2), a + "," + n);
+  assert.ok(record(front, 500).length < record(front, 45).length / 4);
+});
+
+test("Old Cambridge Baptist keeps the eight stone facets above twelve surveyed dormers", () => {
+  const [gable,...frames] = survey(6490);
+  assert.equal(studies[6490].blank,true);
+  assert.ok(Math.abs(gable.bearing - 33.19)<.02 && Math.abs(gable.w - 38.33)<.02);
+  const spire = gable.walls.filter(([tri]) => tri.some(q => q[2]>159));
+  assert.equal(spire.length,8);
+  const dormers = frames.filter(f => f.base>31 && f.base<33 && f.w>6.8 && f.w<7.6);
+  assert.equal(dormers.length,12);
+  for (const [dist,mobile] of [[45,false],[421,true]]) {
+    const ops = record(gable,dist,mobile);
+    assert.equal(ops.filter(([op,ring]) => op==="form" && ring.every(q => q[1]>=77.25 && q[1]<79)).length,8);
+    assert.equal(ops.filter(([op,,,,,h]) => op==="box" && h===3.76).length,1);
+    for (const f of dormers) {
+      const lights=record(f,dist,mobile).filter(([op]) => op==="glass");
+      assert.equal(lights.length,1);
+      assert.ok(Math.abs(lights[0][1]-f.w/2)<.001);
+    }
+    // The bells have shuttered openings. All glass stays below the stone spire.
+    for (const frame of [gable,...frames]) {
+      for (const [op,,base,,,h] of record(frame,dist,mobile))
+        if (op==="glass") assert.ok(frame.base+base+h<77.2);
+    }
+  }
+});
+
+test("William James Hall sets its walls back beneath the surveyed roof slab", () => {
+  const row = 8688, b = stock.get(row), model = models.get(row), size = dimensions(model), study = studies[row];
+  assert.deepEqual(b[6].slice(0, 5), ["2010-04-14", 97.7, "id+overlap", "E-3", study.sourcePeak]);
+  assert.equal(b[1], study.sourceHeight);
+  const t = (16.1 * Math.PI) / 180, local = (v, i) => {
+    const x = v[3 * i] + 394, y = v[3 * i + 1] + 300;
+    return [x * Math.cos(t) + y * Math.sin(t), y * Math.cos(t) - x * Math.sin(t), v[3 * i + 2] - size.base];
+  };
+  const display = study.displayShape(model, size), count = model.vertices.length / 3;
+  assert.equal(display.index, model.index);
+  assert.equal(display.vertices.length, model.vertices.length);
+  const all = Array.from({ length: count }, (_, i) => [local(model.vertices, i), local(display.vertices, i)]);
+  const edge = (points, k, pick) => pick(...points.map((q) => q[k]));
+  const low = (k) => all.filter(([q]) => q[2] < slab.top + 0.5 && q[1] < slab.back + 1).map((pair) => pair[k]);
+  // The slab drawn above follows the City outline, eight feet beyond the walls.
+  for (const [k, pick, at] of [[0, Math.min, slab.left], [0, Math.max, slab.right], [1, Math.min, slab.front]]) {
+    assert.ok(Math.abs(edge(low(0), k, pick) - at) < 0.4);
+    assert.ok(Math.abs(Math.abs(edge(low(1), k, pick) - at) - inset) < 0.4);
+  }
+  // Heights, the stair tower and the penthouse do not move.
+  for (const [q, r] of all) {
+    assert.ok(Math.abs(q[2] - r[2]) < 0.001);
+    if (q[2] > slab.top + 0.5 || q[1] > slab.back + 1) assert.deepEqual(q, r);
+  }
+  const moved = { ...model, vertices: model.vertices.map((v, i) => (i % 3 === 0 ? v + 20 : v)) };
+  assert.equal(study.displayShape(moved, size), moved);
+  const frames = survey(row), front = frames.find((f) => f.front);
+  assert.ok(Math.abs(front.bearing - 163.9) < 0.1);
+  for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
+  assert.ok(record(front, 600).length < record(front, 45).length / 4);
+});
+
+test("Adolphus Busch Hall keeps its spire on the City dome and its trim on the surveyed walls", () => {
+  const s = studies[8656], shape = models.get(8656), size = dimensions(shape);
+  const shown = s.displayShape(shape, size);
+  assert.notEqual(shown, shape);
+  let moved = 0;
+  for (let i = 0; i < shape.vertices.length; i += 3) {
+    assert.equal(shown.vertices[i], shape.vertices[i]);
+    assert.equal(shown.vertices[i + 1], shape.vertices[i + 1]);
+    if (shown.vertices[i + 2] !== shape.vertices[i + 2]) moved++;
+  }
+  assert.ok(moved > 0 && moved < 10, String(moved));
+  // Clock stage and drum follow corners of the City mesh.
+  const turn = (16.1 * Math.PI) / 180, local = [];
+  for (let i = 0; i < shape.vertices.length; i += 3) {
+    const x = shape.vertices[i] + 620, y = shape.vertices[i + 1] + 370;
+    local.push([x * Math.cos(turn) + y * Math.sin(turn), y * Math.cos(turn) - x * Math.sin(turn), shape.vertices[i + 2] - size.base]);
+  }
+  for (const [ring, h] of [[stage, 82.1], [drum, 91.2], [[spire], 100.6]])
+    for (const [a, n] of ring) assert.ok(local.some(([b, m, k]) => Math.hypot(a - b, n - m) < 0.6 && Math.abs(k - h) < 1.6), `${a},${n}`);
+  const front = survey(8656).find((f) => f.front);
+  for (const dist of [44, 300, 500]) {
+    const ops = record(front, dist);
+    assert.ok(ops.length > 0 && ops.length < 12000);
+    assert.ok(ops.flat(9).filter((v) => typeof v === "number").every(Number.isFinite));
+  }
+});
+
+test("Langdell Hall's stepped roofs meet the 2021 survey and stay on the City outline", () => {
+  const b = stock.get(9168), study = studies[9168], shape = study.fittedFallback(b);
+  const t = (-74.2 * Math.PI) / 180, world = (a, n) => [-1741.8 + a * Math.cos(t) - n * Math.sin(t), -13.3 + a * Math.sin(t) + n * Math.cos(t)];
+  const roofAt = (a, n) => {
+    const [x, y] = world(a, n);
+    let top = 0;
+    for (let i = 0; i < shape.index.length; i += 3) {
+      const [p, q, r] = [0, 1, 2].map((k) => shape.vertices.slice(3 * shape.index[i + k], 3 * shape.index[i + k] + 3));
+      const area = (q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1]);
+      if (Math.abs(area) < 1e-6) continue;
+      const u = ((x - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (y - p[1])) / area;
+      const v = ((q[0] - p[0]) * (y - p[1]) - (x - p[0]) * (q[1] - p[1])) / area;
+      if (u >= 0 && v >= 0 && u + v <= 1) top = Math.max(top, p[2] + u * (q[2] - p[2]) + v * (r[2] - p[2]));
+    }
+    return top;
+  };
+  // 80th percentile first returns in 8 by 6 ft cells: main roof and its slopes, ends, link, west wing and roof boxes.
+  for (const [a, n, h] of [[-86, -11, 69], [58, -11, 69], [-86, -31, 64], [58, -31, 64], [58, 5, 66], [-86, 17, 61], [-150, 17, 61], [134, 23, 61],
+    [-118, -7, 76], [102, -7, 76], [-214, -13, 55], [-214, -31, 48], [-242, 5, 48], [194, -13, 55], [210, 5, 49], [18, -91, 50], [-6, -121, 57], [-30, -121, 51], [-2, -61, 58]])
+    assert.ok(Math.abs(roofAt(a, n) - h) < 1.6, a + "," + n + " " + roofAt(a, n) + " / " + h);
+  assert.equal(blocks.length, 15);
+  assert.equal(hips.length, 4);
+  for (const { at: [a, A, n, N] } of blocks) for (const [s, t] of [[a, n], [A, n], [A, N], [a, N]]) {
+    const p = world(s + (a + A > 2 * s ? 0.6 : -0.6), t + (n + N > 2 * t ? 0.6 : -0.6));
+    assert.ok(insidePolygon(b[3][0], 10 * p[0], 10 * p[1]), s + "," + t);
+  }
+  for (const [k, v] of [[1, 90], [3, []], [5, []], [6, ["2030-01-01", 90, "id", "E-2", 80]]]) assert.equal(study.fittedFallback(b.with(k, v)), undefined);
+  const frames = survey(9168), front = frames.find((f) => f.front);
+  assert.ok(Math.abs(front.w - 208.6) < 1);
+  for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
+  assert.ok(record(front, 500).length < record(front, 45).length / 4);
+});
+
+test("Farkas Hall sets its front back under the eaves and opens the south porch only on the matched mesh", () => {
+  const study = studies[7055], model = models.get(7055), size = dimensions(model);
+  assert.deepEqual(stock.get(7055)[6].slice(0, 5), ["2010-04-14", 94.5, "id+overlap", "E-3", study.sourcePeak]);
+  const local = (shape) => (i) => {
+    const x = shape.vertices[3 * i] + 1595, y = shape.vertices[3 * i + 1] + 2005;
+    return [0.91566 * x - 0.40195 * y, 0.91566 * y + 0.40195 * x, shape.vertices[3 * i + 2] - size.base];
+  };
+  const display = study.displayShape(model, size);
+  assert.notEqual(display, model);
+  assert.equal(display.vertices.length, model.vertices.length);
+  const old = local(model), now = local(display);
+  let moved = 0;
+  for (let i = 0; i < model.vertices.length / 3; i++) {
+    const [a, n, h] = old(i), [A, N, H] = now(i);
+    assert.equal(H, h);
+    if (Math.hypot(a - A, n - N) < 0.001) continue;
+    moved++;
+    // The theater behind the clubhouse stays exactly where the City put it.
+    assert.ok(a < -25);
+  }
+  assert.ok(moved >= 16, String(moved));
+  // The front wall now runs between the two photographed corners.
+  const wall = Array.from({ length: model.vertices.length / 3 }, (_, i) => now(i)).filter(([a]) => Math.abs(a - streetWall) < 0.02);
+  assert.ok(Math.abs(Math.max(...wall.map(([, n]) => n)) - northEnd) < 0.02 && Math.abs(Math.min(...wall.map(([, n]) => n)) - southEnd) < 0.02);
+  // Nothing solid is left inside the porch.
+  for (let i = 0; i < display.index.length; i += 3) {
+    const points = [0, 1, 2].map((k) => now(display.index[i + k]));
+    const [a, n, h] = [0, 1, 2].map((k) => (points[0][k] + points[1][k] + points[2][k]) / 3);
+    assert.ok(!(a < -28 && n < southEnd - 0.5 && h < 16), points.join(" | "));
+  }
+  const edited = { ...model, vertices: model.vertices.map((v, i) => (i % 3 === 0 ? v + 20 : v)) };
+  assert.equal(study.displayShape(edited, size), edited);
+  const frames = survey(7055), front = frames.find((f) => f.front);
+  assert.ok(Math.abs(front.w - 49.4) < 0.2);
+  for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
+  assert.ok(record(front, 410).length < record(front, 45).length / 3);
+});
+
+test("Westmorly Court keeps its City mesh and draws every street face from one wall", () => {
+  const study = studies[6530], model = models.get(6530), size = dimensions(model);
+  assert.deepEqual(stock.get(6530)[6].slice(0, 5), ["2010-04-14", 96.4, "id+overlap", "E-3", study.sourcePeak]);
+  assert.equal(study.displayShape, undefined);
+  const frames = survey(6530), front = frames.find((f) => f.front);
+  assert.ok(Math.abs(front.w - 26.5) < 0.8 && Math.abs(front.bearing - 198.1) < 0.5);
+  for (const f of frames) if (f !== front) assert.deepEqual(record(f), []);
+  for (const [dist, mobile] of [[20, false], [205, false], [44, true], [260, true], [600, false]]) {
+    const ops = record(front, dist, mobile);
+    assert.ok(ops.length > 0 && ops.length < 12000, dist + " " + ops.length);
+    for (const [kind, x, y, z] of ops) if (kind === "box") {
+      // Nothing strays from the block or rises above the chimneys.
+      assert.ok(Math.hypot(x, z) < 260 && y > -12 && y < 60, [x, y, z].join());
+    }
+  }
+  assert.ok(record(front, 600).length < record(front, 45).length / 3);
 });

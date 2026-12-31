@@ -154,8 +154,8 @@ export function createNavigator(paths, options = {}) {
   // signed degrees from heading (hx,hy) to (ox,oy); positive = right (clockwise)
   const angle = (hx, hy, ox, oy) => -Math.atan2(hx * oy - hy * ox, hx * ox + hy * oy) * DEG;
 
-  // all onward choices when arriving at end e of path i (never the way we came, never a U-turn)
-  function options_(i, e) {
+  // Onward branches at end e of path i, excluding the way we came.
+  function options_(i, e, includeSharpBranches = false) {
     const g = NODE[2 * i + e];
     if (g < 0) return [];
     const hx = -OUT[4 * i + 2 * e],
@@ -166,7 +166,7 @@ export function createNavigator(paths, options = {}) {
       const j = end >> 1,
         f = end & 1;
       const a = angle(hx, hy, OUT[2 * end], OUT[2 * end + 1]);
-      if (Math.abs(a) > uTurn) continue;
+      if (!includeSharpBranches && Math.abs(a) > uTurn) continue;
       res.push({ i: j, d: f ? LEN[j] : 0, dir: f ? -1 : 1, angle: a });
     }
     return res;
@@ -332,8 +332,8 @@ export function createNavigator(paths, options = {}) {
   }
 
   // Look past intermediate junctions along the same path that advance() would
-  // follow. Never treat a geometric crossing as a connected road.
-  function junctions(pos, { maxAhead = 5280, limit = 3 } = {}) {
+  // follow. Map labels can see sharp branches without taking them.
+  function junctions(pos, { maxAhead = 5280, limit = 3, includeSharpBranches = false } = {}) {
     let { i, d, dir } = norm(pos);
     const result = [], visited = new Set();
     if (!(LEN[i] > 0)) return result;
@@ -343,7 +343,7 @@ export function createNavigator(paths, options = {}) {
       const end = dir > 0 ? 1 : 0;
       if (distance > maxAhead || visited.has(2 * i + end)) break;
       visited.add(2 * i + end);
-      const choices = options_(i, end);
+      const choices = options_(i, end, includeSharpBranches);
       if (!choices.length) break;
       if (choices.length > 1) {
         result.push(choices.slice().sort((a, b) => a.angle - b.angle).map((o) => ({
@@ -354,7 +354,9 @@ export function createNavigator(paths, options = {}) {
           distance,
         })));
       }
-      ({ i, d, dir } = choices.length === 1 ? choices[0] : pick(i, end));
+      const next = choices.length === 1 && !includeSharpBranches ? choices[0] : pick(i, end);
+      if (!next) break;
+      ({ i, d, dir } = next);
     }
     return result;
   }

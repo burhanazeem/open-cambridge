@@ -102,9 +102,11 @@ export let serviceFinish, summerTurfSteps, summerBank, summerPlantingSteps, summ
   isAvenueStudy, isNamedAvenueStudy, addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps,
   squareTrees, twinGlobe, prepareStata, useCampusModel, inTowerRange, westWalkSteps, groves,
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
-  drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, downeySquare,
+  drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, johnHarvard, downeySquare, lechmereStation,
   longfellowLift, longfellowPark, nearLongfellowPark,
-  cambridgeCommon, nearCircle, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  cambridgeCommon, nearCircle, civilWarMonument, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  charlesSumner, islandLift, nearSumner,
+  johnstonGate, nearJohnston,
   sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps;
 export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
@@ -119,9 +121,11 @@ export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
   isAvenueStudy, isNamedAvenueStudy, addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps,
   squareTrees, twinGlobe, prepareStata, useCampusModel, inTowerRange, westWalkSteps, groves,
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
-  drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, downeySquare,
+  drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, johnHarvard, downeySquare, lechmereStation,
   longfellowLift, longfellowPark, nearLongfellowPark,
-  cambridgeCommon, nearCircle, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  cambridgeCommon, nearCircle, civilWarMonument, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  charlesSumner, islandLift, nearSumner,
+  johnstonGate, nearJohnston,
   sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps,
 } = m), manifest.drawings);

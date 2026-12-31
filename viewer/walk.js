@@ -81,6 +81,7 @@ import { massingModel } from "./massing-model.mjs";
 import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
+import { nearbyJunction } from "./walk-map-location.mjs";
 import { faster, followTurn, turnLabel, walkRate } from "./walking.mjs";
 import { alongPath, bearing, courtFoot, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
 import {
@@ -115,6 +116,7 @@ import { eliotUnderpass } from "./eliot-bridge.mjs";
 import { besideTracks, belowLongfellow, clearing as longfellowGround } from "./longfellow-bridge.mjs";
 import { bridgeBarriers } from "./bridge-barriers.mjs";
 import { riverCrossings, walkSurface } from "./walk-surface.mjs";
+import { esplanadeOpen } from "./esplanade.mjs";
 import { name as newell, near as nearNewell, clearing as newellGround, newellBoathouse } from "./newell-boathouse.mjs";
 import { riverDistance, lakeDistance, nearMemorial, memorialDistance, memorialRecords, courtBuildings } from "./memorial-bounds.mjs";
 import { streetViewURL, gridHeading } from "./streetlinks.mjs";
@@ -165,6 +167,8 @@ import { dailyLifeSteps, travelPath, localSeconds } from "./daily-life.mjs";
 import { walkBeside, addNeighbor } from "./neighbor-walk.mjs";
 import { createDailyPanel } from "./daily-panel.mjs";
 import { createCommutePanel } from "./commute-panel.mjs";
+import { bikeKeys, driveInput } from "./commute-guide.mjs";
+import { destinationPanel } from "./commute-now.mjs";
 import { busCard } from "./bus.js";
 import { carFreeData, nearSquare, version, viewName, visiblePlaza } from "./car-free.js";
 import { clearView, walkStorefronts } from "./walk-storefronts.js";
@@ -173,10 +177,10 @@ import { labelMaterials } from "./label-materials.mjs";
 import * as packs from "./walk-packs.mjs";
 import {
   longfellowLift, longfellowPark, nearLongfellowPark,
-  aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
+  aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField, charlesSumner, islandLift, nearSumner, johnstonGate, nearJohnston,
   addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
-  cambridgeCommon, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, CONSISTS,
+  cambridgeCommon, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, johnHarvard, CONSISTS, lechmereStation, civilWarMonument,
   courtPaving, courtPlantings, courtTree, createKaiju, dailyBus, distantHeight, districtLayer,
   districtSeats, districtSites, districtStudy, downeySquare, drawApproachSigns, drawnHere,
   drawTactile, eastWalkSteps, elmwoodTrees, ensureTiles, estimatedHeight, exteriorSource,
@@ -1306,7 +1310,9 @@ function steerCar(dt) {
   if (!ride?.wheel || !carsShown()) return;
   const has = (...keys) => keys.some((k) => held.has(k)), brake = has("s", "ArrowDown"), push = has(" ");
   const input = { gas: has("w", "ArrowUp"), brake, left: has("a", "ArrowLeft"), right: has("d", "ArrowRight"), boost: push, steer: held.turn };
-  if (thumbs.wants()) {
+  if (destinationInput) {
+    Object.assign(input, driveInput(destinationInput, cars.chosen.wheel.speed));
+  } else if (thumbs.wants()) {
     // Brake to a stop and the car waits there. Keep holding a moment longer to back up.
     const still = Math.abs(ride.pose?.mph ?? 0) < 1;
     if (brake && still) ride.waiting = true;
@@ -1632,6 +1638,36 @@ function getOff(message, dropOff) {
   if (message) notice(message, 4500);
   dirty = true;
 }
+// A current-position route steers the existing mode. It never replaces
+// the chosen car, changes the clock or moves the traveler to a graph node.
+let directions, destinationInput;
+function destinationMode() {
+  if (embedded || placeBusy || kaiju || fall || localView || meetup?.waiting || document.body.dataset.racing) return;
+  if (ride?.wheel && cars?.chosen?.wheel) return "drive";
+  if (ride?.drone && !ride.craft.failed) return "drone";
+  if (bikeActive()) return "bike";
+  if (onFoot()) return "walk";
+}
+function destinationActor() {
+  const mode = destinationMode();
+  if (!mode) return;
+  const me = mode === "drive" ? cars.chosen.wheel : mode === "drone" ? ride.craft :
+    { ...at(), heading: state.yaw, speed: mode === "bike" ? bike.speed : motion.drive };
+  return { mode, vehicle: ride, me };
+}
+function guideFrame(dt) {
+  if (!directions) return;
+  const mode = destinationMode();
+  for (const id of ["destinationOpen", "destinationRide"]) {
+    const button = $(id);
+    if (button.hidden === !!mode) button.hidden = !mode;
+  }
+  const manual = held.size || held.turn || bikeMouseYaw || state.auto || stepsAhead || pendingTurn || thumbs.paused;
+  destinationInput = directions.tick(dt, manual);
+  if (destinationInput?.dir && mode === "walk")
+    state.yaw = rideHeading(state.yaw, destinationInput.heading, dt);
+}
+
 // My commute: a trip along a route found in the browser. Like the quad it counts as a car for the
 // view and the exits, and `ride.trip` marks what differs. viewer/commute.mjs keeps its time.
 let commute = null, commuteTools = {}, planned = null, ownCar = null,
@@ -1693,12 +1729,15 @@ const TRIP_TOOLS = {
     return { router, follow: (route) => buildPath(route, { surfaces, inside: walls.inside }) };
   },
 };
-async function planTrip({ from, to, mode, stops }) {
+function routeTools(mode) {
   const kind = mode === "bike" ? "bike" : "street";
-  const { router, follow } = await (commuteTools[kind] ??= TRIP_TOOLS[kind]()).catch((err) => {
+  return (commuteTools[kind] ??= TRIP_TOOLS[kind]()).catch((err) => {
     commuteTools[kind] = null; // a later try can load it
     throw err;
   });
+}
+async function planTrip({ from, to, mode, stops }) {
+  const { router, follow } = await routeTools(mode);
   const route = router.route(from, to, mode, stops);
   if (!route.ok) return route;
   const path = follow(route), result = { ...route, seconds: path.duration };
@@ -1708,9 +1747,13 @@ async function planTrip({ from, to, mode, stops }) {
 function previewTrip(route) {
   planned = route;
   $("map").toggleAttribute("data-route", !!route);
-  if (route) return tripMap.draw();
+  if (route) return drawTripPreview();
   lastUI = 0;
   dirty = true;
+}
+function drawTripPreview() {
+  $("mapLocation").hidden = true;
+  return tripMap.draw();
 }
 const departure = packs.request(); // a trip that is still loading
 // Answers false if the visitor closed the form or chose another trip meanwhile.
@@ -2163,7 +2206,12 @@ function droneView() {
 }
 function advanceDrone(dt) {
   const gamepad = navigator.getGamepads?.().find?.((g) => g?.connected && g.axes.length >= 4) ?? null;
-  const stick = sticks(held, pads, gamepad), before = ride.craft;
+  let stick = sticks(held, pads, gamepad);
+  const before = ride.craft;
+  if (destinationInput?.stick) {
+    if (stick.turn || stick.ahead || stick.side || stick.climb) directions.cancel("You have control.", true);
+    else stick = destinationInput.stick;
+  }
   const typing = document.activeElement?.matches?.("input, select, textarea");
   roofs.update(solids, before.x, before.y);
   below.update(before.x, before.y).catch(console.error);
@@ -2202,6 +2250,7 @@ function advanceDrone(dt) {
   ride.craft = next;
   if (next.crashed) return landDrone("Drone crashed. Back at the launch point.", true);
   if (next.damage > (before.damage ?? 0)) {
+    if (directions?.active) directions.cancel();
     endFlyby();
     if (next.failed && ride.seat) droneView();
     notice(next.failed ? "Motors failed. The drone is falling." : "Impact · " + (100 - next.damage) + "% health left.");
@@ -2908,6 +2957,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     frontages.longfellowPark = nearLongfellowPark(x, y);
     frontages.alden = nearAlden(x, y);
     frontages.field = nearField(x, y);
+    frontages.sumner = nearSumner(x, y);
+    frontages.johnston = nearJohnston(x, y);
   }
   yield;
   const points = state.plain ? [] : blockTrees(x, y);
@@ -3088,13 +3139,18 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   yield* drapePropsSteps(g, terrain, surfaceCount);
   if (frontages) {
     concordHiker(g, x, y, terrain);
+    johnHarvard(g, x, y, terrain);
+    lechmereStation(g, x, y, terrain);
     longyWall(g, x, y, terrain);
     downeySquare(g, x, y, terrain);
     cambridgeCommon(g, x, y, terrain);
+    civilWarMonument(g, x, y, terrain);
     jfkPark(g, x, y, terrain);
     stage.longfellowPark = longfellowPark(g, x, y, terrain, nextMats.grass, streets.footpaths);
     aldenPark(g, x, y, terrain);
     sacramentoField(g, x, y, terrain);
+    charlesSumner(g, x, y, terrain, nextMats.grass);
+    johnstonGate(g, x, y, terrain);
   }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
@@ -3221,7 +3277,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     const shore = stage.river = new T.Group();
     shore.userData.boathouses = state.districts;
     const decks = terrain.enabled && terrain.raised ? terrain.decks : [];
-    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: (e, n, r) => newellGround(e, n, r) || longfellowGround(e, n, r), sails: false });
+    const park = yield* riverParkSteps(shore, true, decks, { boathouses: state.districts, clearing: (e, n, r) => newellGround(e, n, r) || longfellowGround(e, n, r) || esplanadeOpen(e, n, r), sails: false });
     shore.userData.updateGrove = parkFade(park, shore.getObjectByName("Riverbend canopy"), summerPreview);
     yield* drapeDetailsSteps(shore, terrain.land ?? terrain);
     streetShadows(shore);
@@ -3390,7 +3446,7 @@ function* mapPaths(group, x, y) {
   return { roads, shapes, lots };
 }
 function updateMap(s) {
-  if (planned && !ride?.trip) return tripMap.draw();
+  if (planned && !ride?.trip) return drawTripPreview();
   if (mini.width !== 344) {
     mini.width = mini.height = 344;
     mini.removeAttribute("title");
@@ -3437,20 +3493,58 @@ function updateMap(s) {
   ctx.font = "700 23px system-ui";
   ctx.textAlign = "center";
   ctx.fillText("N", 172, 36);
+  const street = onFoot() ? s.name : "";
+  // Only look for a junction that can fit on the neighborhood map.
+  const radius = 150;
+  const junction = street && nearbyJunction(nav, pos, street, radius / k);
+  let crossStreet = "";
+  let junctionMark;
+  if (junction) {
+    const dx = k * (junction.x - s.x), dy = -k * (junction.y - s.y);
+    const distance = Math.hypot(dx, dy);
+    if (distance <= radius) {
+      crossStreet = junction.name;
+      // The nearby street remains readable when its junction is under the
+      // position arrow or too close to the north label for a separate mark.
+      if (distance > 40 && Math.hypot(dx, center + dy - 29) > 27) {
+        junctionMark = [center + dx, center + dy];
+      }
+    }
+  }
+  const location = $("mapLocation");
+  location.hidden = !street;
+  if (street) {
+    const streetLabel = $("mapStreet"), junctionLabel = $("mapJunction");
+    const nearby = crossStreet ? "Near " + crossStreet : "";
+    if (streetLabel.textContent !== street) streetLabel.textContent = street;
+    if (junctionLabel.textContent !== nearby) junctionLabel.textContent = nearby;
+    junctionLabel.hidden = !nearby;
+  }
   for(const site of places){
     const x=center+k*(site.origin[0]-s.x),y=center-k*(site.origin[1]-s.y);
     if(Math.hypot(x-center,y-center)<28||Math.hypot(x-center,y-center)>152)continue;
+    if (junctionMark && Math.hypot(x - junctionMark[0], y - junctionMark[1]) <= 24) junctionMark = null;
     ctx.fillStyle="#176e7b";ctx.strokeStyle="white";ctx.lineWidth=4;
     ctx.beginPath();ctx.arc(x,y,12,0,2*Math.PI);ctx.fill();ctx.stroke();
   }
   if (sites) for (const { lot } of sites) {
     const x = center + k * (P[lot][3] - s.x), y = center - k * (P[lot][4] - s.y);
     if (Math.hypot(x - center, y - center) > 152) continue;
+    if (junctionMark && Math.hypot(x - junctionMark[0], y - junctionMark[1]) <= 24) junctionMark = null;
     ctx.fillStyle = "#176e7b";
     ctx.strokeStyle = "white";
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.arc(x, y, 11, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.stroke();
+  }
+  if (junctionMark) {
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#263752";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(...junctionMark, 8, 0, 2 * Math.PI);
     ctx.fill();
     ctx.stroke();
   }
@@ -4683,7 +4777,7 @@ function standingHeight(x, y) {
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
     : !state.plain && state.districts
       ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground),
-          longfellowLift(x, y, terrain, ground), fieldLift(x, y)) : 0);
+          longfellowLift(x, y, terrain, ground), fieldLift(x, y), islandLift(x, y)) : 0);
 }
 let onCampus, costumed = false;
 function syncCostume() {
@@ -5574,6 +5668,7 @@ function frame() {
     }
   }
   if(localView?.animate(dt))dirty=true;
+  guideFrame(dt);
   if ((fall || motion.skid?.delay) && (onFoot() || cycling())) {
     if (fall) held.clear();
   } else if (bikeActive() && !meetup?.waiting) {
@@ -5583,7 +5678,7 @@ function frame() {
       prevYaw = state.yaw,
       [east, north] = terrain.slopeAt(s.x, s.y),
       out = stepBike(bike, {
-        held,
+        held: destinationInput ? bikeKeys(destinationInput, bike.speed) : held,
         grade: east * Math.sin(state.yaw) + north * Math.cos(state.yaw),
         airborne: motion.feet !== null,
         dt,
@@ -5626,7 +5721,7 @@ function frame() {
       dirty = true;
     }
     const dir = bearing(held, state.yaw);
-    if (onFoot()) controlWalker(dir, dt);
+    if (onFoot()) controlWalker(destinationInput?.dir ?? dir, dt);
     else if (dir) roam(dir, dt * walkRate(state, 1));
     else if (state.auto) step(dt * walkRate(state, 0));
   }
@@ -6722,6 +6817,8 @@ function controls(locate) {
     doors = addressesByLot(addresses);
     showAddresses();
     if (document.activeElement === q && q.value) results();
+    if ($("destination").open && !$("destinationField").readOnly && $("destinationField").value)
+      $("destinationField").dispatchEvent(new Event("input"));
   }).catch((e) => console.warn("Address list unavailable", e));
   function results() {
     const query = norm(q.value);
@@ -6857,11 +6954,10 @@ function controls(locate) {
       },
       camera: tripView,
     });
-    $("commuteOpen").onclick = (e) => {
+    const planner = () => {
       departure.cancel();
       if (ride?.resident) getOut();
       dailyPanel?.close();
-      e.preventDefault();
       // Clear whatever else uses the left side, or hides the form.
       closeDetails();
       closeTurnMenu();
@@ -6872,6 +6968,49 @@ function controls(locate) {
       if (utilities.mode) setUnderground("");
       commute.open();
       $("views").open = false;
+    };
+    directions = destinationPanel($, {
+      planner, actor: destinationActor, load: routeTools, search: commutePlaces, survey,
+      blocked: (mode, x, y) => (mode === "drive" ? carBlocked(x, y) : walls.inside(x, y)) ||
+        recovery.open(x, y, mode !== "drive" && !state.plain && state.districts),
+      traffic: () => {
+        const fixed = parkedCars().filter(o => o.id !== cars.chosen?.curb?.id);
+        return fixed.length ? cars.streetCars.concat(fixed) : cars.streetCars;
+      },
+      focus: () => canvas.focus({ preventScroll: true }),
+      prepare() {
+        departure.cancel();
+        if (document.pointerLockElement) document.exitPointerLock();
+        if (ride?.preview) endFlyby();
+        if (ride?.wheel) ride.waiting = true;
+        setWalk(false);
+        clearTurn();
+        held.clear();
+        held.turn = bikeMouseYaw = 0;
+        commute.close();
+        dailyPanel?.close();
+        if (trips.visible) trips.close();
+        openWardrobe(false);
+        offerCars(false);
+        closeDetails();
+        trafficUI.close();
+        $("views").open = $("placeSettings").open = $("meet").open = false;
+        const query = list.firstChild ? q.value.trim() : "";
+        list.replaceChildren();
+        q.value = "";
+        return query;
+      },
+      release(message, manual) {
+        destinationInput = null;
+        if (ride?.wheel) ride.waiting = !manual;
+        if (message) notice(message, 3800);
+        dirty = true;
+      },
+    });
+    $("commuteOpen").onclick = e => {
+      e.preventDefault();
+      if (destinationMode()) directions.open();
+      else planner();
     };
   }
   function fitSearch() {
@@ -7160,7 +7299,13 @@ function controls(locate) {
   });
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
-    if ($("timeMachine").contains(e.target)) return;
+    if ($("destination").open || $("timeMachine").contains(e.target)) return;
+    if (e.key === "Escape" && directions?.active) {
+      e.preventDefault();
+      directions.cancel("Route canceled. You have control.");
+      return;
+    }
+    if (e.key === "Escape" && e.repeat) return;
     if (e.key === "Escape") {
       // Let the native dialog dismiss itself without also ending the ride.
       if ($("rideMenu").open) return;
@@ -7193,6 +7338,11 @@ function controls(locate) {
       e.altKey
     )
       return;
+    if (key(e) === "n" && !e.repeat && !e.isComposing && !e.defaultPrevented &&
+        !e.target.closest?.("input,textarea,select,[contenteditable],[role=textbox]") && destinationMode()) {
+      e.preventDefault();
+      return directions.open();
+    }
     if (e.key === "Escape") {
       // Whatever else Escape closes here, it also calls off anything still loading.
       summons.cancel();
@@ -7301,6 +7451,7 @@ function controls(locate) {
   });
   addEventListener("keyup", (e) => held.delete(key(e)));
   addEventListener("blur", () => {
+    if (directions?.active && !$("destination").open) directions.cancel();
     setWalk(false);
     clearBike();
     pointer = null;

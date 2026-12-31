@@ -24,7 +24,7 @@ The survey shows a fence across the front of the nature center. The photographs 
 ## What is estimated
 
 - **Heights.** The footbridge deck is drawn 17.5 feet above the park. Its girders, piers and railings, the shade sails, fences and gym equipment are judged by eye. This is not an engineering record.
-- **Shell sign.** The aerial photograph gives its place and direction. Its outline, ribs and letters are traced from the photograph. It is drawn about 32 feet wide with its top about 60 feet up, which is an estimate. The name and shell mark belong to their owner and are shown because the sign is a local landmark.
+- **Shell sign.** The aerial photograph gives its place and direction. Its outline, ribs and letters are traced from the photograph. It is drawn about 33 feet wide with its top about 62 feet up. The 2021 laser survey agrees within a foot, with returns across 34 feet and up to 62.4 feet. The City's 2024 canopy map took the sign for a tree, so Walk leaves that tree out here. The [gas station](NEIGHBORHOOD-EAST.md#shell-station-at-187-magazine-street) has its own notes. The name and shell mark belong to their owner and are shown because the sign is a local landmark.
 - **Trees.** All 71 placements are illustrative. The park renders 67, leaving room for the adjacent [boat club grove](DISTRICT-RIVERSIDE.md). Exact positions, species and sizes are not surveyed. The generator keeps them clear of paths, buildings, water and the bike route.
 - **Picnic tables.** The 11 outlines too wide for a bench are drawn as tables. The City layer does not name the type.
 - **Bench direction.** Each bench faces the pool or the river, whichever is nearer.
@@ -37,7 +37,6 @@ The survey shows a fence across the front of the nature center. The photographs 
 
 - The observation deck and dock at the downstream end of the park are not drawn.
 - The river side of the nature center and the pool side of the bathhouse need photographs.
-- The gas station beside the Shell sign keeps its generic brick canopy.
 
 A dated photograph would settle each one. See [how to share one](../evidence/README.md).
 

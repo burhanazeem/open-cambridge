@@ -9,12 +9,24 @@ import { verandas } from "./neighborhood-verandas.mjs";
 import { mews } from "./neighborhood-mews.mjs";
 import { russell, massGarden, officeSide } from "./neighborhood-russell.mjs";
 import { engine } from "./neighborhood-engine.mjs";
+import { rindgeTowers, studies as towers } from "./neighborhood-rindge-towers.mjs";
+import { auburnGate, studies as gateway } from "./neighborhood-auburn-gate.mjs";
+import { cooperFrostAustin, studies as firstPeriod } from "./neighborhood-cooper-frost-austin.mjs";
+import { elmwood, elmwoodHouse } from "./neighborhood-elmwood-house.mjs";
+import { hooperHouse, hooperLeeNichols } from "./neighborhood-hooper-lee-nichols.mjs";
+import { hastingsHouse, oliverHastings } from "./neighborhood-oliver-hastings.mjs";
 // North and West Cambridge. See walk/NEIGHBORHOOD-WEST.md.
 function site(id, name, kind, tone, floors, use, bearing, extra = {}) {
   return { id, name, kind, tone, floors, use, bearing, ...extra };
 }
 
 export const studies = {
+  ...towers,
+  ...gateway,
+  ...firstPeriod,
+  ...elmwood,
+  ...hooperLeeNichols,
+  ...oliverHastings,
   12333: site("82-13", "Station 4 · North Cambridge", "brick", 0x9a4b35, 2, "civic", 224, {
     blank: true,
     entry: false,
@@ -344,5 +356,11 @@ export function draw(f, p, study) {
   if (mews(f, p, study)) return true;
   if (russell(f, p, study)) return true;
   if (engine(f, p, study)) return true;
+  if (rindgeTowers(f, p)) return true;
+  if (auburnGate(f, p)) return true;
+  if (cooperFrostAustin(f, p)) return true;
+  if (elmwoodHouse(f, p)) return true;
+  if (hooperHouse(f, p)) return true;
+  if (hastingsHouse(f, p)) return true;
   return false;
 }

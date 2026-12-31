@@ -17,6 +17,10 @@ export const gates = [
   },
   { row: 8245, id: 17759, path: mason, segment: 2, from: 0.1799, to: 0.2925 },
   { row: 8245, id: 17759, path: mason, segment: 2, from: 0.6399, to: 0.7525 },
+  // Photographs of 2010 and 2012 show no fence across the front of Farkas Hall.
+  { row: 7055, id: 10175, path: holyoke, segment: 1, from: 0.2, to: 1 },
+  { row: 7055, id: 10175, path: holyoke, segment: 2, from: 0, to: 1 },
+  { row: 7055, id: 10175, path: holyoke, segment: 3, from: 0, to: 0.0664 },
   { row: 6783, id: 10175, path: holyoke, segment: 3, from: 0.6876, to: 0.9364 },
   { row: 6667, id: 10175, path: holyoke, segment: 5, from: 0.9356, to: 1 },
   { row: 6667, id: 10175, path: holyoke, segment: 6, from: 0, to: 0.1248 },

@@ -1277,3 +1277,18 @@ All three unmeshed records shared taller neighbors' height values. No duplicate 
 | 7163 | 44.2 | 5,562 at 12.3 | 653 | 15.7 / 17.9 / 31.1 | 15.7 main roof with 19.1 parapet ends. Isolated high returns near the neighboring edge are excluded. |
 | 16740 | 43.5 | 3,322 at 12.1 | 2,785 | 26.7 / 28.7 / 29.1 | 10.7 rear, front roof slopes from 29 to 26 with two trim peaks estimated at 31.1. The short intermediate step is simplified. |
 | 7029 | 62.0 | 1,085 at 11.0 | 1,376 | 28.7 / 32.2 / 33.0 | 28.7 main roof with small estimated 32.6 screens. |
+
+### Shell station at 187 Magazine Street
+
+The City records the station below the landmark sign as two features. Row [3570](../walk.html#F_760427_2955235~row-3570) is the open canopy. Row [3591](../walk.html#F_760473_2955304~row-3591) is the service building. The drawing is in [neighborhood-shell-station.mjs](../viewer/neighborhood-shell-station.mjs). The sign is described with [Magazine Beach](magazine-beach.md).
+
+**Measured.** Both roofs come from the City model, dated 2018-04-12 for the canopy and 2010-04-14 for the building. The [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417) agrees with the canopy at 16.2 ft along the edges and 18.1 ft at the ridge. It also shows the two low island roofs, 10 to 11 ft up, passing the canopy's edges. The [state's 2025 aerial](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) places the corner sign.
+
+**What the photographs show.** Checked on 2026-12-31. The drawing contains no photographs.
+
+- [Nadya Peek, 22 August 2008](https://commons.wikimedia.org/wiki/File:Shell_spectacular_sign_in_2008.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), shows the canopy, pumps, kiosk and corner sign from the south.
+- [4300streetcar, 26 December 2022](https://commons.wikimedia.org/wiki/File:Shell_gas_station_and_sign_in_Cambridge_December_2022.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shows the same canopy and kiosk from Magazine Street, with the white service building beside them.
+
+**What the drawing changes.** The City model stands the canopy on four piers 1.5 ft thick. The photographs show slim posts on two islands, so the near drawing removes the piers. The original shape still sets the footprint, movement and Geometry.
+
+**Estimated.** The size of the kiosk, pumps and posts. The garage doors on the southwest wall, which neither photograph shows directly. The corner sign's height. No prices are drawn, and a plain scallop stands for the company's mark. The name and mark belong to their owner.
