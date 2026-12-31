@@ -294,6 +294,25 @@ class Guide(unittest.TestCase):
         self.assertEqual([len(q) for q in flat_things(P, np.full(len(P), 20.0))], [9])
         self.assertEqual(list(flat_things(P, np.full(len(P), 23.5)))[:1], [])
 
+    def test_standing_keeps_laser_labels_for_the_review(self):
+        import pickle
+
+        import apply_row
+        import laser
+        import numpy as np
+
+        roof = np.array([[0, 0, 20], [10, 0, 20], [10, 10, 20], [0, 10, 20]], float)
+        faces = np.array([[0, 1, 2], [0, 2, 3]])
+        points = [[x, y, 24, 6 if x < 3 else 5, 1] for x in (1, 2, 3) for y in (1, 2, 3)]
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            (d / "facts.json").write_text(json.dumps({"footprint": [roof[:, :2].tolist()]}))
+            (d / "parts.pkl").write_bytes(pickle.dumps({"parts": [("A", "roof", roof, faces)]}))
+            np.save(d / "points.npy", np.array(points, float))
+            [(patch, covered)] = apply_row.standing(d)
+            self.assertEqual(covered, 0)
+            self.assertEqual(laser.labels(patch), "building 6, high veg 3")
+
     def test_attached_houses_are_compared(self):
         import neighbors
         import numpy as np

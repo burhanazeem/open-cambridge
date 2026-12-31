@@ -26,7 +26,7 @@ import json, pickle, struct, sys
 from itertools import chain
 from pathlib import Path
 import numpy as np
-import build, identity, made
+import build, identity, made, school_ground
 from build import COLORS, SIDE
 from walk import MASONRY, ORIGIN, ROOT
 
@@ -96,6 +96,7 @@ PLEASANT_DRIVE = (4520, "642-31", "3f9924f39d3c")
 WEBSTER_SCREENS = (5839, "459-8", "3696ae8c2917")
 GORE_LIGHTS = (6756, "393-28", "2c9caad651ac")
 FIFTH_FAN = (6804, "393-22", "aa8e13900d48")
+BALDWIN = (10380, "214-12", "63960cb3c368")
 WALLS = MASONRY | {"wood", "wall", "shingle"}
 
 
@@ -2647,7 +2648,8 @@ def pack(row, compact=False, fit_grid=False):
         mesh = edge.to_mesh()
         groups.setdefault(("paint", paint), []).append((turn(mesh.vert_properties, saved["frame"]), mesh.tri_verts))
     profiles = porch_profiles(*site)
-    for name, material, _, v, f in built["parts"]:
+    parts = school_ground.fit(built["parts"], saved["frame"]) if site == BALDWIN else built["parts"]
+    for name, material, _, v, f in parts:
         if omit_entry_part(site, name):
             continue
         v, f = paired_entry(site, name, v, f)
@@ -2776,6 +2778,8 @@ def pack(row, compact=False, fit_grid=False):
             paint = "#51525a"
         wall = material == "wood" if siding else material in WALLS and paint == look[2]
         kind = "roof" if material in ("roof", "slate") else "brick" if material == "brick" else "wall" if wall else "paint"
+        if site == BALDWIN and name.startswith("paving "):
+            kind = "ground"  # drawn without casting a shadow, like Walk's own pavement
         if site == HAMLIN_SCREEN and material == "wood":
             # Teal clapboards in both 2023 and 2024 City views. The
             # earlier photograph and distant model keep their older green.

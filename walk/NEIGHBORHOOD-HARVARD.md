@@ -63,6 +63,53 @@ Photographs checked on 2026-12-31. None is stored in the project.
 
 The avenue side, the south wing and the ends are estimated from the lawn front. Tracery and carving are simplified. The front has one flight of steps, because the terrain here does not include the raised terrace and its lower flight. The newer link building between Swartz Hall and the library to its southwest is missing from the City footprint and is not drawn. The survey, picking and movement are unchanged.
 
+## Bertram Hall
+
+**9823 · 206-18 · 53 Shepard Street.** The first Radcliffe dormitory, opened in 1901, stands beside its twin, Eliot Hall. The City's 2010 model supplies the walls, hipped roof, twelve dormers and six chimneys, and they match the [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417). The model has plain blocks for the terrace and the street porch. The illustration redraws both in the same places. The porch deck and balcony railing follow the lidar.
+
+Daderot photographed the Shepard Street side on [14 February 2010](https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg). The photograph is in the public domain, was checked on 2026-12-31 and is not stored in the project. The porch, balcony, arched window, dentils, round-headed dormer, stonework and window rows were read from it. It is a stitched panorama, so window spacing was scaled near the middle of the front.
+
+The Quad side follows Eliot Hall, with no name over the doors because none was seen. The two ends and the entrance steps are estimated. The hedges are left out. Movement and the Geometry view are unchanged.
+
+## Conductor's Building
+
+The Conductor's Building on Bennett Alley (row 16935)
+is a two-story brick building beside the Harvard busway. The City's 2010 model
+is a flat block. The 2021 lidar puts the real roof 28.4 feet above the ground
+beside it, the alley parapet at 29.3, the garage side at 30.1 and the low gable
+at each end at 31.4. The near display keeps the City outline and uses those
+heights. The footprint, picking, movement and Geometry keep the City model.
+
+Photographs by Daderot, 2018 (CC0), and Pi.1415926535, 2026 (CC BY-SA 4.0),
+show the Bennett Street end and much of the alley side. The restaurant sign
+follows the 2026 photograph, without its dragon. The Mount Auburn Street end
+mirrors the Bennett Street end. The alley doors, the garage side and the shapes
+of the rooftop equipment are estimated. The dumpsters and traffic barriers are
+left out.
+
+The [Memorial Drive review](memorial-buildings-supplement.csv) took this row
+for the parking deck beside it. This study now takes its place in Walk.
+
+## The Jarvis
+
+The Jarvis is the brick apartment house at 27 Everett Street (row 9634). Its walls,
+turret, dormers, gables and chimneys stay on the City's 2010 model, and the 2021 lidar
+agrees with its roofs. The near drawing adds the windows, tan brick trim, brownstone
+base, corbeled cornices, balcony rail, weathervane and arched entrance. The City outline
+still sets the footprint, movement and Geometry.
+
+Daderot's photographs from 2010 (public domain) and 2019 (CC0) guide the Everett Street
+front and the west side. The brownstone portal and its steps are scaled from them. The
+east side, the back and the courtyard windows are estimated.
+
+## Peabody Court
+
+Row 10886 is Peabody Court, brick apartments of 1922 at 41-43 Linnaean Street. The drawing is in [neighborhood-harvard-peabody-court.mjs](../viewer/neighborhood-harvard-peabody-court.mjs) and replaces a pilot kit.
+
+- The City model gives every wall, bay and chimney. It sits about a foot north-west of the City outline, and the drawing follows the model. The 2021 lidar shows the same flat roof and chimneys.
+- [Daderot, 14 February 2010](https://commons.wikimedia.org/wiki/File:Peabody_Court_Apartments,_41-43_Linnaean_Street,_Cambridge,_MA_-_IMG_4541.JPG), public domain, shows the west end on Linnaean Street and the driveway side. It gives the banded first floor, cream corner stones, cornice, triple windows and floor heights. The drawing contains no photographs. Checked on 2026-12-31.
+- The Avon Hill Street side, both courts and the back repeat the same details with evenly spaced windows. Those windows, all four doors and the basement windows away from the street are estimated.
+
 ## The University Museum
 
 **16929 · 241-17 · Harvard Museum of Natural History, Museum of Comparative Zoology and Peabody Museum.** One footprint covers all three museums. The City gives it one height, 86.5 ft, and Walk has no matched City model. Walk had drawn a flat-topped block from the original pilot study. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.
@@ -505,4 +552,4 @@ The sides, back, link windows and depth of the overhang are estimated. The resid
 
 Daderot photographed that side on [14 February 2010](https://commons.wikimedia.org/wiki/File:Grace_Hopkinson_Eliot_Hall,_Radcliffe_Quadrangle,_51_Shepard_Street,_Cambridge,_MA_-_IMG_4449.JPG). The photograph is in the public domain, was checked on 2026-12-31 and is not stored in the project. Window rows, stonework, the arched ground floor, lanterns and the name over the doors were read from it, scaled to the City model.
 
-The two ends and the Shepard Street side are estimated from the Quad side. The State's 2023 aerial shows the street steps, and their doorway is estimated. Movement and the Geometry view are unchanged.
+The Shepard Street side follows Bertram Hall, its twin next door, which Daderot photographed on [the same day](https://commons.wikimedia.org/wiki/File:Bertram_Hall,_Radcliffe_Quadrangle,_53_Shepard_Street,_Cambridge,_MA_-_pano.jpg), also in the public domain. The lidar has a porch of the same size here, with its deck at 15 ft and its railing at 17.7 ft, and the State's 2023 aerial shows its white balcony. The two ends are estimated. Movement and the Geometry view are unchanged.

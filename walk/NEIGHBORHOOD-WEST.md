@@ -29,6 +29,77 @@ Photographs checked on 2026-12-31. None is stored in the project.
 
 The south, west and wing windows, the porch doors and all side steps are estimated. The survey shows the lawn beside the house about 2.6 ft higher than Walk's ground, so the stone foot is drawn taller than it looks in life. The garden balustrade south of the house and the brick walk are left out. Movement and the Geometry view are unchanged.
 
+## Lovell Block
+
+The Lovell Block at 1853 Massachusetts Avenue (row 11834) is an 1882 brick
+commercial building. It keeps the City's 2010 walls and roof. The 2021 lidar
+adds what that model lacks: the raised middle parapet, 44.5 feet above the
+base, its two piers, and the billboard on the north side of the roof.
+
+Three photographs guide the drawing: Daderot, 2010 (public domain); Xiao23,
+2013 (CC BY-SA 3.0); and Beyond My Ken, 2017 (CC BY-SA 4.0). They show the
+avenue front and the south side. Shop names are the ones in the 2017 photograph,
+not a current directory. The billboard face is blank. Windows on the north and
+back walls are estimated.
+
+The avenue draws generic storefronts on commercial buildings it has no design
+for. `drawnElsewhere` in `viewer/avenue.mjs` exempts this row.
+
+## The Montrose
+
+The Montrose at 1648 Massachusetts Avenue (row 10007) is a six-story apartment
+house. The City model, which matches the 2021 lidar at the roof, carries the
+walls straight down from the edge of the cornice and squares off the two front
+bays. The near display keeps that roof and sets the buff-brick walls about two
+feet back beneath it, with canted bays. The footprint, picking, movement and
+Geometry still use the City model.
+
+Daderot's 2010 photograph (public domain) shows the avenue front and the south
+side. Heights of the floors, belts and doorway were scaled from it. The north
+side mirrors the south. The red-brick wing behind keeps the City's walls, and
+its windows are estimated. `drawnElsewhere` in `viewer/avenue.mjs` exempts this
+row from the avenue's generic storefronts.
+
+## The Lowell
+
+Row 8638 is the Lowell, wooden apartments of 1900 at 33 Lexington Avenue. The drawing is in [neighborhood-the-lowell.mjs](../viewer/neighborhood-the-lowell.mjs).
+
+- The City model gives the walls, bays and flat roof, 42 ft above the ground. The 2021 lidar shows the same outline and roof.
+- [Daderot, 13 February 2010](https://commons.wikimedia.org/wiki/File:The_Lowell,_33_Lexington_Avenue,_Cambridge,_MA_-_pano-1.jpg), public domain, shows the whole Lexington Avenue front. It gives the scrolled pediments, Ionic pilasters, cornice, entrance, oval windows and porches. Heights are read from it with equal floors of 11.2 ft, which end at the City roof. The drawing contains no photographs. Checked on 2026-12-31.
+- The City model fills the porches at both front corners. The drawing opens them 10 ft deep on all three floors. That depth, and the doors and windows inside, are estimated.
+- The windows on the sides and back are estimated. The wooden decks behind the building are left out.
+
+## Edward Dodge House
+
+Row 9551 is the Edward Dodge House of 1878 at 70 Sparks Street. The drawing is in [neighborhood-edward-dodge.mjs](../viewer/neighborhood-edward-dodge.mjs).
+
+- The City model gives the walls, turret, gables, chimney and roofs. The 2021 lidar shows the same outline and roof heights.
+- [Daderot, 31 January 2010](https://commons.wikimedia.org/wiki/File:Edward_Dodge_House_-_70_Sparks_Street,_Cambridge,_MA_-_IMG_4034.JPG), public domain, shows the whole Sparks Street front. It gives the brick first floor, the shingles above, the arched porch, the leaded windows, the half-timbered gable and the turret windows. The drawing contains no photographs. Checked on 2026-12-31.
+- The City model fills the porch. The drawing opens it between the floor and the eave.
+- The City model carries the main roof about 2.6 ft too low over the second-floor bay. The near drawing raises that edge to the eave in the photograph.
+- The small porch at the north corner is drawn as shaded arches on a solid wall. Its north side, the windows on the sides and back, and the shape of the front steps are estimated.
+
+## Thomas Wentworth Higginson House
+
+Row 9814 is the Thomas Wentworth Higginson House of 1880 at 29 Buckingham Street. The drawing is in [neighborhood-higginson.mjs](../viewer/neighborhood-higginson.mjs). It contains no photographs. Sources were checked on 2026-12-31.
+
+- The City model gives the walls, dormers, roofs, chimney and garage wing.
+- [Daderot, 31 January 2010](https://commons.wikimedia.org/wiki/File:Col._Thomas_Wentworth_Higginson_House_-_29_Buckingham_Street,_Cambridge,_MA_-_IMG_4040.JPG), public domain, gives the street front, the present colors and the house number.
+- The Historic American Buildings Survey photographs of the late 1960s, public domain, show [the porch corner and north side](https://commons.wikimedia.org/wiki/File:Thomas_Wentworth_Higginson_House_-_079925pv.jpg), [the entrance porch](https://commons.wikimedia.org/wiki/File:Thomas_Wentworth_Higginson_House_-_079926pv.jpg) and [an older view of the front](https://commons.wikimedia.org/wiki/File:Thomas_Wentworth_Higginson_House_-_079929pv.jpg). They give the lattice, the garden arch and the tall stair window.
+- The City model fills the corner porch. The drawing opens it to the street and to the garden.
+- The porch depth, the south side, the back, the dormer windows and the garage door are estimated.
+
+## Mary Fiske Stoughton House
+
+Row 8104 is the Mary Fiske Stoughton House, designed by H. H. Richardson, at 90 Brattle Street. The drawing is in [neighborhood-stoughton.mjs](../viewer/neighborhood-stoughton.mjs). It contains no photographs. Sources were checked on 2026-12-31, and all are public domain.
+
+- The City model gives the walls, turret, roofs, dormers and the wide west chimney.
+- Daderot, 31 October 2009, shows [the gable and turret](https://commons.wikimedia.org/wiki/File:Mary_Fisk_Stoughton_House_-_IMG_1721.jpg) and [the garage wing](https://commons.wikimedia.org/wiki/File:Mary_Fisk_Stoughton_House_-_IMG_1717.jpg). These give the present colors, the leaded windows and the garage door.
+- [George M. Cushing, October 1967](https://commons.wikimedia.org/wiki/File:Mary_Fiske_Stoughton_House,_90_Brattle_Street,_Cambridge_(Middlesex_County,_Massachusetts).jpg), for the Historic American Buildings Survey, and [a view from before 1900](https://commons.wikimedia.org/wiki/File:StoughtonHouse.jpg) show the turret finial, the porch and the broad windows with clipped corners.
+- The City model fills the porch between the turret and the garage wing. The drawing opens it.
+- The City model leaves out two brick chimneys. The drawing places them from the 2009 photograph and the aerial photograph. Their heights are estimated.
+- The porch depth, its door and window, the Ash Street side, the west side and the back are estimated. The vines, pergola and front gate are not drawn.
+
 ## St. John the Evangelist
 
 **13060**. The [Mass Ave elevation](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_R.C._Church_North_Cambridge_Massachusetts.jpg), [oblique view](https://commons.wikimedia.org/wiki/File:Cambridge_MA_St_Johns_Roman_Catholic_Church.jpg) and [tower detail](https://commons.wikimedia.org/wiki/File:St._John_the_Evangelist_Church_tower,_Cambridge,_Massachusetts.jpg) in Wikimedia Commons show the five arches with three tall green entrances, pale patterned frieze, colored roundel and doubled belfry openings. The drawings simplify the ornament. Individual treads clear the inclined City mesh. **12987** uses the parish house front, paired arches and lawn board in its own City photograph. Lettering is abbreviated.

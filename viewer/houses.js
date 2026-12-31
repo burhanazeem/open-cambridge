@@ -21,7 +21,7 @@ import { addEntry, planEntrySteps } from "./entry.js";
 import { pitchedHouse, residentialHeight } from "./residential.mjs";
 import { residentialRoofs, residentialRoofTint, residentialRoofUV } from "./residential-roofs.mjs";
 import { atticOpenings, gableBatch } from "./residential-gables.mjs";
-import { homePalette, cedarShingles, flatCover } from "./residential-finish.mjs";
+import { homePalette, cedarShingles, smoothBrick, flatCover } from "./residential-finish.mjs";
 import {
   dimensions, fallback, roofUV, wallPlanes, wallTone, wallTriangles,
   ROOF, BLANK, TRIANGLE_FLOATS,
@@ -199,7 +199,7 @@ class Batch {
 // Give each measured house its own frustum and keep the fine carving
 // independent of the block's changing wall and roof batches.
 const paintData = new WeakMap();
-function paintedHouse(group, list, row) {
+function paintedHouse(group, list, row, casts = true) {
   const { xyz, cols, uv } = list;
   if (!paintData.has(list)) paintData.set(list, {
     normals: flatNormals(xyz).array, rows: new Uint32Array(xyz.length / 9).fill(row),
@@ -214,7 +214,8 @@ function paintedHouse(group, list, row) {
   mesh.name = "Measured house trim";
   mesh.userData.rows = rows;
   mesh.userData.measuredRow = row;
-  mesh.castShadow = mesh.receiveShadow = true;
+  mesh.castShadow = casts;
+  mesh.receiveShadow = true;
   group.add(mesh);
 }
 const neutral = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide });
@@ -539,13 +540,17 @@ export function* housesSteps(group, near, skip, mats, plain, streets, x, y, stud
       // The pale masonry on Seventh has little contrast between bricks.
       if (finished.materials?.has("buffBrick"))
         surfaces.buffBrick = { batch: batch(yield* wallMaterialSteps("brick", 3, true)) };
+      if (finished.materials?.has("smoothBrick")) {
+        surfaces.smoothBrick = { batch: batch(smoothBrick()) };
+        surfaces.soldierBrick = { batch: batch(smoothBrick(true)) };
+      }
       const dark = paint("#374754").toArray();
       const tiles = row === 5748 && prospectTiles(b);
       if (tiles && typeof document !== "undefined") surfaces.tiles = { ...tiles, batch: batch(tiles.material()) };
       (group.userData.measuredHouses ??= new Set()).add(row);
       view.windows = yield* drawDetailSteps(finished, row, {
         surfaces, group, previous,
-        paintMesh: (list, row) => paintedHouse(group, list, row),
+        paintMesh: (list, row, casts) => paintedHouse(group, list, row, casts),
         linear: (hex) => paint(hex).toArray(),
         pane({ X, Y, u, v, low, width, height, exterior }) {
           // Seat the room behind the glass on the floor under the window.
