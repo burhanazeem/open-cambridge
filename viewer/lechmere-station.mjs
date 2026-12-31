@@ -2,12 +2,13 @@
 // that part around an island platform, a gull-wing canopy and a stair and
 // elevator house at each end. See walk/DISTRICT-KENDALL.md.
 import { batch, panel } from "./place-kit.mjs";
-import { edges, heading, level, place, width, TRACK } from "./lechmere-line.mjs";
+import { edges, heading, level, place, width, TRACK, platform } from "./lechmere-line.mjs";
 
 const concrete = 0xadb1b3, pale = 0xbfc3c4, pier = 0xa3a7a8, ballast = 0x7f7b76, teal = 0x4b8590, green = 0x55806d,
   steel = 0xc6cacb, roof = 0xe3e5e4, soffit = 0xc3d8f2, dark = 0x2c2f31, rail = 0x6b5a4d, yellow = 0xe0a92e, block = 0x9b968e, band = 0x77736d;
 const LAST = edges.length - 1, DECK = 23;
-export const platform = [21.6, 28.7], tail = [29.95, 32.8], canopy = [22.1, 28.4];
+export { platform };
+export const tail = [29.95, 32.8], canopy = [22.1, 28.4];
 // Piers stand clear of Water Street, North First Street and East Street.
 export const piers = [0.4, 2.7, 5, 7.3, 9.4, 10.8, 12.7, 14.9, 17.1, 19.2, 22.1, 25.1, 26.9, 28.8, 31, 33, 35, 37, 39, 40.4, 42, 44, 46, 48.6];
 const rowsBetween = (a, b, step = 1) => {
