@@ -1333,3 +1333,17 @@ Tim Pierce's 2010 photograph (CC BY-SA 3.0) shows the Columbia Street front and 
 south side of the taller tower. Openings and stonework were scaled from it. The
 shorter tower's windows are partly hidden by a tree and mirror the taller one. The
 other sides, their windows and the plain stone panels over the arch are estimated.
+
+### Margaret Fuller House
+
+The house at 71 Cherry Street (row 17482) dates from 1807. Its walls, hip roof and
+lean-to stay on the City's 2010 model, which agrees with the 2021 lidar. The model
+fills the front porch as a solid block, so the near drawing folds that block into the
+wall and draws an open porch with columns and steps. The City outline still sets the
+footprint, movement and Geometry.
+
+Daderot's 2007 photograph (CC BY-SA 3.0) shows the whole five-bay front and the Eaton
+Street side partway through repainting. Midnightdreary's from July 2008 (CC BY-SA 3.0)
+shows the finished yellow clapboards, white trim and red basement. Windows were scaled
+from both. The back, the north side and the steps' lower half are estimated. The low
+later wing to the north is left plain, because neither photograph shows it.

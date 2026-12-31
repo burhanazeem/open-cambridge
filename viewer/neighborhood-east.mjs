@@ -83,10 +83,12 @@ import { terrace, drawTerrace } from "./neighborhood-east-holworthy.mjs";
 import { closeFactory, drawClose } from "./neighborhood-east-close.mjs";
 import { chemical, drawChemical } from "./neighborhood-east-chemical.mjs";
 import { synagogue, drawSynagogue } from "./neighborhood-east-synagogue.mjs";
+import { fuller, drawFuller } from "./neighborhood-east-fuller.mjs";
 export const studies = {
   ...closeFactory,
   ...chemical,
   ...synagogue,
+  ...fuller,
   ...fuel,
   ...terrace,
   ...griswold,
@@ -168,6 +170,7 @@ export function draw(f, pen, study) {
   if (drawClose(f, pen)) return true;
   if (drawChemical(f, pen)) return true;
   if (drawSynagogue(f, pen)) return true;
+  if (drawFuller(f, pen)) return true;
   if (shellStation(f, pen)) return true;
   if (terrace[f.row]) return drawTerrace(f, pen);
   if (griswold[f.row]) return drawGriswold(f, pen);
