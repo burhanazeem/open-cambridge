@@ -80,7 +80,9 @@ import { elmPorch, drawElmPorch } from "./neighborhood-east-elm-porch.mjs";
 import { clifton, drawClifton } from "./neighborhood-east-clifton.mjs";
 import { griswold, drawGriswold } from "./neighborhood-east-griswold.mjs";
 import { terrace, drawTerrace } from "./neighborhood-east-holworthy.mjs";
+import { closeFactory, drawClose } from "./neighborhood-east-close.mjs";
 export const studies = {
+  ...closeFactory,
   ...fuel,
   ...terrace,
   ...griswold,
@@ -159,6 +161,7 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (drawClose(f, pen)) return true;
   if (shellStation(f, pen)) return true;
   if (terrace[f.row]) return drawTerrace(f, pen);
   if (griswold[f.row]) return drawGriswold(f, pen);
