@@ -5,6 +5,8 @@ import { readCity } from "./context.js";
 import { createWalls } from "./roam.mjs";
 import { createSurfaces } from "./commute-path.mjs";
 import { rideHeading } from "./ride-camera.js";
+import { subwayLanding } from "./subway-landing.mjs";
+import { RANGE, SHOULDER } from "./walker.mjs";
 import { stationExits } from "./subway-track.mjs";
 import { rates, subwayClock } from "./subway-time.mjs";
 import { departures, rideProgress } from "./subway-timetable.mjs";
@@ -57,7 +59,9 @@ function envFor(run) {
     rideHeading, dirty: false, needsBlock: () => false, anchor: null, pendingCenter: null,
     cam: { clearViewOffset: noop }, canvas: { focus: noop }, document: { body: { dataset: { subway: "", riding: "train" } } },
     held: new Set(), showMode: noop, updateBikeUI: noop, lastUI: 0, error: noop,
-    reducedMotion: { matches: false }, walls: { inside: () => false }, stepOut(door) { env.drop = door; },
+    reducedMotion: { matches: false }, walls: { inside: () => false, reach: () => 1 },
+    subwayLanding, travelSurfaces: { road: () => false },
+    stepOut(point, yaw) { env.drop = point; env.exitYaw = yaw; },
     async loadBlock() { loaded++; }, async showTrains() { restored++; },
     counters: () => ({ loaded, placed, released, restored }),
   };
@@ -282,8 +286,42 @@ test("Walk here uses the correct side of Central and Kendall and a clear door at
     ["cntsq", "knncl", "door-knncl-sbmain"], ["chmnl", "knncl", "door-knncl-nbhotel"],
   ]) {
     const [train] = departures(data, "place-" + origin, "place-" + station, run.departure);
-    const env = Object.assign(envFor(train), { walls });
+    const env = Object.assign(envFor(train), { walls, travelSurfaces: surfaces });
+    const entries = data.stations["place-" + station].entrances;
+    const gates = env.ride.subway.stage.track.stops.at(-1).exits;
+    const landing = subwayLanding(entries, gates, env.ride.yaw, walls, surfaces);
+    assert.equal(landing.door, entries[door]);
     handlers(env).leaveSubway(true);
-    assert.equal(env.drop, data.stations["place-" + station].entrances[door]);
+    assert.deepEqual(env.drop, landing.point);
+    assert.equal(env.exitYaw, landing.yaw);
+    const [x, y] = env.drop, [a, b] = entries[door];
+    assert.ok(Math.hypot(x - a, y - b) < 12 && !surfaces.road(x, y) && !walls.inside(x, y), door);
+  }
+});
+
+test("the walker and camera clear the Kendall portals and Russell Field wall", async t => {
+  t.mock.method(globalThis, "fetch", async url => new Response(read(url.split("?")[0])));
+  const { B, streets } = await readCity(), walls = createWalls(B), surfaces = createSurfaces(streets);
+  for (const id of ["70061", "70071", "70072"]) {
+    const entries = data.stations[data.platforms[id].station].entrances;
+    const gates = stationExits(data, id);
+    const { door, point: [x,y], yaw } = subwayLanding(entries, gates, .4, walls, surfaces);
+    assert.ok(Math.hypot(x - door[0], y - door[1]) > 4, id);
+    assert.ok(!walls.inside(x, y) && !surfaces.road(x, y), id);
+    const s = Math.sin(yaw), c = Math.cos(yaw);
+    for (const side of [-SHOULDER, 0, SHOULDER])
+      assert.equal(walls.reach(x, y, -s * RANGE + c * side, -c * RANGE - s * side), 1, id);
+    assert.equal(walls.reach(x, y, 24 * s, 24 * c), 1, id);
+    const [u, v] = walls.move(x, y, 12 * s, 12 * c);
+    assert.ok(Math.hypot(u - x, v - y) > 11.99, id);
+    // Never apply the old approach to a relocated or obstructed entrance.
+    const moved = [door[0] + 40, door[1]];
+    const name = Object.keys(entries).find(k => entries[k] === door);
+    const free = { inside: () => false, reach: () => 1 };
+    assert.equal(subwayLanding({ [name]: moved }, [moved], 0, free, { road: () => false }).point, moved);
+    assert.equal(subwayLanding(entries, [door], 0, free, { road: (u,v) => u === x && v === y }).point, door);
+    const blocked = { inside: () => false, reach: () => 0 };
+    assert.equal(subwayLanding(entries, [door], 0, blocked, surfaces).point, door);
+    assert.equal(subwayLanding(entries, [door], 0, free, { road: () => true }), undefined);
   }
 });

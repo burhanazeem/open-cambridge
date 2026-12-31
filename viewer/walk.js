@@ -154,6 +154,7 @@ import { samples as responseSamples } from "./response-rates.mjs";
 import { MPH, PLAID_NAME, PLAID_LIMIT, plaidSpot } from "./plaid.mjs";
 import { curbCar, carCandidate, inCar } from "./car-entry.mjs";
 import { vehicleKey, closestVehicle } from "./vehicle-key.mjs";
+import { subwayLanding } from "./subway-landing.mjs";
 import { rates, subwayClock } from "./subway-time.mjs";
 import { DAY_NAMES, readCars } from "./cars-link.mjs";
 import { trafficPanel, linkedTrafficTime } from "./traffic-panel.mjs";
@@ -2646,8 +2647,9 @@ function leaveSubway(arrived, message) {
   Object.assign(state, r.saved);
   if (arrived) {
     state.roof = false;
-    const door = r.stage.track.stops[r.end].exits.find(([x, y]) => !walls.inside(x, y));
-    stepOut(door ?? call.point, yaw, true, !!door);
+    const { entrances } = subwayData.data.stations[call.station];
+    const landing = subwayLanding(entrances, r.stage.track.stops[r.end].exits, yaw, walls, travelSurfaces);
+    stepOut(landing?.point ?? call.point, landing?.yaw ?? yaw, true, !!landing);
   }
   showMode();
   updateBikeUI();

@@ -45,7 +45,7 @@
 #subwaySpeed:disabled {opacity:.62;cursor:default}
 #subwayProgress {display:block;width:100%;height:5px;accent-color:var(--pine)}
 #subwayRide [aria-pressed=true] {color:white;background:var(--ink)}
-#subwayPrompt {position:fixed;left:50%;bottom:152px;transform:translateX(-50%);z-index:5;min-height:44px;max-width:94vw;white-space:normal}
+#junction #subwayPrompt {min-height:44px;max-width:100%;white-space:normal}
 body[data-subway] > :not(#scene,#sceneFilters,#subwayRide,#notice) {visibility:hidden!important}
 :is(#subwayDialog,#subwayRide) [hidden],#subwayRide[hidden],#subwayPrompt[hidden] {display:none!important}
 @media(max-width:460px) {
