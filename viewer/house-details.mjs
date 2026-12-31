@@ -1381,6 +1381,9 @@ const photoFinishes = new Map([
   // The three walls away from Fayerweather St have vertical fir
   // siding (Cambridge Historical Commission, L-103, p. 7).
   ["1653.bin?v=31414c9fc6ca", ["238-31", { "#796452": "fir" }]],
+  // White painted brick at 23 White, Porter Square. The masonry textures
+  // turn blotchy under a near-white tint, so keep a plain coat.
+  ["12009.bin?v=4cf9bf6c66a7", ["99-4", { "#e9eaeb": "paint" }]],
   // Cream brick around the two high round windows at 8 Tremont.
   ["5346.bin?v=460006c541cc", ["441-40", { "#c9b697": "buffBrick" }]],
   // Short horizontal stone courses below the white gable on Norfolk.
@@ -1514,7 +1517,7 @@ export function readDetail(data, entry, scale = index.scale) {
     let finish;
     if (kind === "paint") finish = stripStone ? "wall" : swatch;
     if (kind === "wall" && (swatch === "stucco" || swatch === "cedar" || swatch === "paint")) finish = swatch;
-    if (kind === "brick" && swatch === "buffBrick") finish = swatch;
+    if (kind === "brick" && (swatch === "buffBrick" || swatch === "paint")) finish = swatch;
     n += count * 3;
     return {
       kind, paint, indices,

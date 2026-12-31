@@ -1,6 +1,6 @@
 # Commercial roof details in illustrated Walk
 
-For snapshot `cambridge-2026-12-23`, 2,002 rooftop survey features passed the plan and height checks on 374 eligible commercial footprints. These include 1,526 fan records, 17 generator records, 369 other rooftop structures and 90 solar outlines across eight roofs. Counts describe the fitted source records before Walk applies distance limits, mesh availability and custom building exclusions. A record can represent a bank of equipment. Individual fan disks and solar module counts are illustrative.
+For snapshot `cambridge-2026-12-23`, 2,002 rooftop survey features passed the plan and height checks on 374 eligible commercial footprints. These include 1,526 fan records, 17 generator records, 369 other rooftop structures and 90 solar outlines across eight roofs. Counts describe the fitted source records before Walk applies distance limits, mesh availability and custom building exclusions. A record can represent a bank of equipment. Individual fan disks and solar module counts are illustrative. Row 12009 is now drawn from its saved model, which has its own rooftop equipment, so its three records are no longer in the table.
 
 ## Sources and limitations
 
