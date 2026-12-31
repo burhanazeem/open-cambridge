@@ -71,6 +71,25 @@ Daderot photographed the Shepard Street side on [14 February 2010](https://commo
 
 The Quad side follows Eliot Hall, with no name over the doors because none was seen. The two ends and the entrance steps are estimated. The hedges are left out. Movement and the Geometry view are unchanged.
 
+## Conductor's Building
+
+The Conductor's Building on Bennett Alley (row 16935)
+is a two-story brick building beside the Harvard busway. The City's 2010 model
+is a flat block. The 2021 lidar puts the real roof 28.4 feet above the ground
+beside it, the alley parapet at 29.3, the garage side at 30.1 and the low gable
+at each end at 31.4. The near display keeps the City outline and uses those
+heights. The footprint, picking, movement and Geometry keep the City model.
+
+Photographs by Daderot, 2018 (CC0), and Pi.1415926535, 2026 (CC BY-SA 4.0),
+show the Bennett Street end and much of the alley side. The restaurant sign
+follows the 2026 photograph, without its dragon. The Mount Auburn Street end
+mirrors the Bennett Street end. The alley doors, the garage side and the shapes
+of the rooftop equipment are estimated. The dumpsters and traffic barriers are
+left out.
+
+The [Memorial Drive review](memorial-buildings-supplement.csv) took this row
+for the parking deck beside it. This study now takes its place in Walk.
+
 ## The University Museum
 
 **16929 · 241-17 · Harvard Museum of Natural History, Museum of Comparative Zoology and Peabody Museum.** One footprint covers all three museums. The City gives it one height, 86.5 ft, and Walk has no matched City model. Walk had drawn a flat-topped block from the original pilot study. The new drawing replaces that study only while the footprint, parcels, height and missing model all match this snapshot. If districts or terrain are off, the pilot drawing returns. Geometry keeps the City block.
