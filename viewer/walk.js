@@ -184,7 +184,7 @@ import {
   fortLift, fortWashington, nearFort,
   addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
-  cambridgeCommon, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, johnHarvard, CONSISTS, lechmereStation, civilWarMonument,
+  cambridgeCommon, campCameron, campusCanopy, cityShapes, clearYardDoors, commuteCar, concordHiker, johnHarvard, CONSISTS, lechmereStation, civilWarMonument,
   courtPaving, courtPlantings, courtTree, createKaiju, dailyBus, distantHeight, districtLayer,
   districtSeats, districtSites, districtStudy, downeySquare, drawApproachSigns, stationApproaches, subwayEntrances, drawnHere,
   drawTactile, eastWalkSteps, elmwoodTrees, ensureTiles, estimatedHeight, exteriorSource,
@@ -3353,6 +3353,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     cambridgeCommon(g, x, y, terrain);
     civilWarMonument(g, x, y, terrain);
     jfkPark(g, x, y, terrain);
+    stage.campCameron = campCameron(g, x, y, terrain, streets.footpaths);
     stage.longfellowPark = longfellowPark(g, x, y, terrain, nextMats.grass, streets.footpaths);
     aldenPark(g, x, y, terrain);
     sacramentoField(g, x, y, terrain);
@@ -3583,7 +3584,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
-  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null, stage.longfellowPark);
+  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null, stage.longfellowPark, stage.campCameron);
   skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);

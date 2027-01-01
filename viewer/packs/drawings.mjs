@@ -48,6 +48,7 @@ export { cambridgeCommon, nearCircle } from "../cambridge-common.mjs";
 export { civilWarMonument } from "../civil-war-monument.mjs";
 export { longfellowLift, longfellowPark, nearLongfellowPark } from "../longfellow-park.mjs";
 export { jfkPark, nearPark } from "../jfk-park.mjs";
+export { campCameron } from "../camp-cameron.mjs";
 export { sheltersAt, railingRest, riverPath, matchingRailings } from "../river-path.mjs";
 export { selectPilot, buildPilot, mountPilot, cityShapes, walkPilot } from "../pilot.js";
 export { farCitySteps } from "../far-city.mjs";
