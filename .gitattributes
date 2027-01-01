@@ -29,6 +29,7 @@ walk/building-worker.js linguist-generated=true -diff
 walk/tiles/* linguist-generated=true
 walk/sites.dat binary
 walk/streets.json.gz binary
+walk/compact/* binary linguist-generated=true
 walk/permit-pictures/*.webp binary linguist-generated=true
 walk/sky-stars.json.gz binary linguist-generated=true
 streets.html linguist-generated=true

@@ -1,13 +1,14 @@
 // Shared scene preparation for a parcel walk and the intersection study.
 import { sharedSite, businessFor } from "./commercial.mjs";
 import { housingShare } from "./residential.mjs";
+import { unpackLines } from "./compact-lines.mjs";
 
 export async function dataFile(url, options) {
   const res = await fetch(url, options);
   if (!res.ok) throw Error("Missing " + url);
   const bytes = new Uint8Array(await res.arrayBuffer());
-  if (bytes[0] !== 31) return JSON.parse(new TextDecoder().decode(bytes));
-  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+  if (bytes[0] !== 31) return unpackLines(JSON.parse(new TextDecoder().decode(bytes)));
+  return unpackLines(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json());
 }
 function bounds(polys) {
   const b = [Infinity, Infinity, -Infinity, -Infinity];
@@ -25,10 +26,10 @@ function bounds(polys) {
 export async function readCity() {
   const [streets, { P, B, water }, porches, perimeters] = await Promise.all(
     [
-      "walk/streets.json.gz",
-      "walk/sites.dat?v=@@SITES@@",
-      "walk/porches.json.gz",
-      "walk/ancillaries.json.gz",
+      "walk/compact/streets.json.gz",
+      "walk/compact/sites.json.gz?v=@@SITES@@",
+      "walk/compact/porches.json.gz",
+      "walk/compact/ancillaries.json.gz",
     ].map(url => dataFile(url)),
   );
   for (const p of P) p.box = bounds(p[8]);

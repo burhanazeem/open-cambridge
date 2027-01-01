@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { buildRiverProfiles } from "./river-profiles-build.mjs";
 import { districtStudy } from "./districts.mjs";
+import { writeCompact } from "./compact-data.mjs";
 
 const home = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LARGE = 16 * 1024; // bytes of JSON worth a request of its own
@@ -200,6 +201,7 @@ export async function bundleWalk(root = home) {
 }
 
 export async function writeWalk(root = home) {
+  writeCompact(root);
   const { files, first } = await bundleWalk(root), dir = join(root, "walk/packs");
   mkdirSync(dir, { recursive: true });
   for (const old of readdirSync(dir)) if (!files.has("walk/packs/" + old)) rmSync(join(dir, old));

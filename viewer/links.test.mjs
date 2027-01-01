@@ -202,7 +202,7 @@ test("Walk preloads exactly the city files the bundle fetches, with the same cac
   const { readCity } = await import("./context.js");
   const { createHash } = await import("node:crypto");
   const bytes = name => readFileSync(new URL("../" + name, import.meta.url));
-  const version = createHash("sha256").update(bytes("walk/sites.dat")).digest("hex").slice(0, 12);
+  const version = createHash("sha256").update(bytes("walk/compact/sites.json.gz")).digest("hex").slice(0, 12);
   const requested = [];
   t.mock.method(globalThis, "fetch", async url => {
     requested.push(url.replace("@@SITES@@", version));
