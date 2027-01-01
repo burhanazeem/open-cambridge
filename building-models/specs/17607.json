@@ -1,0 +1,1393 @@
+{
+ "address": "55 Dana St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 17607,
+ "lot": "139-29",
+ "building_id": "335-42",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   761955.4150137786,
+   2961102.576241244
+  ],
+  "x_axis_deg": 152.95300046482313,
+  "z0_navd88_ft": 24.967141666666713
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/11105.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 13:10:54 GMT",
+    "sha256": "b5b2328771675bd6fbaa4bc7bdcedcb03f6eb517595d4ee038825b1df6ed1c0a"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/11104.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:57:01 GMT",
+    "sha256": "0e3dd3d52e2915a1914c9fdbdaf2c058d6a5b6ed9ed16ae4d34d69e26ceaa6ef"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11105",
+    "exterior": [
+     [
+      "Style",
+      "ROW"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "3"
+     ],
+     [
+      "Exterior Wall Type",
+      "Brick"
+     ],
+     [
+      "Roof Type",
+      "Mansard"
+     ],
+     [
+      "Roof Material",
+      "Slate Clay"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "1964"
+     ],
+     [
+      "Year Built",
+      "1884"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "ee42417843f314fb26f72eb2dcc540252667b491",
+   "local_edits": false,
+   "fingerprint": "f9daf39ff805"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "gemini-neon",
+   "thinking": "unknown",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 401,
+   "covered": 1.0,
+   "median_ft": 0.05,
+   "bias_ft": 0.03,
+   "within_1ft": 0.99,
+   "over_3ft": 0.01,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 401,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": 0.12,
+   "within_1ft": 0.973,
+   "over_3ft": 0.01
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 660,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 16,
+   "photo": 50,
+   "guess": 36
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.1396463321201669,
+    -0.6344896494326406,
+    0.9693777759926446,
+    -47.59255863769291,
+    -18.62573826329574,
+    5.4837647900963935,
+    1277.6384841233453,
+    0.02
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 1.5503794318339317,
+   "renamed": {},
+   "eye_ft": 5.8
+  }
+ },
+ "spec": {
+  "title": "55 Dana St",
+  "notes": [
+   "Photo-0 date unknown (no printed date stamp; server date May 2019, autumn pumpkins visible); photo-1 (framed on 57 Dana St) is stamped 05/08/2017.",
+   "Attached interior brick mansard rowhouse between 53 Dana St (left party wall at y=10.4) and 57 Dana St (right party wall at y=-10.4); both party walls are blank.",
+   "Photo-0 is used for camera calibration with align disabled so upper marks stay on the mansard coping and cornice; photo-1 (framed on 57 Dana St, where 55 Dana St has no exterior sky silhouette and fails the outline gate at 0.53) was used to verify the leftmost bay windows behind the street tree trunk (front A window 4, window 5, and left basement window) and the full mansard and step profile.",
+   "Two brick chimneys on the left party wall and two upper-roof features near the right party line (stairwell skylight and small rear roof curb) are modeled from the 2021 laser scan."
+  ],
+  "unresolved": [
+   "The rear wall is not shown in either photo; rear windows on floors 1 to 3 are guessed.",
+   "No rear door is modeled because the rear wall is unseen and the City map shows no rear deck or stairs; the way out to the backyard is unknown.",
+   "Unmapped rear class-6 returns in the 2021 laser scan (extending behind the back wall from x 16 to 28 ft with sparse hits to 32.8 ft, clustered around z 7.8 ft and z 16.6 ft) are omitted because they are unphotographed and absent from the City footprint.",
+   "Both basement windows (below front A window 3 and front A window 5) are modeled as simplified rectangular casements without their shallow brick arches; the center window sill is cropped in photo-0 and the left window is behind shrubs in photo-0 and placed from photo-1.",
+   "The stairwell skylight and small rear roof curb on the upper roof are unphotographed; their curb dimensions and sloped skylight top are fitted to the 2021 laser returns.",
+   "Front A window 4 and 5 (leftmost 2F and 1F bay) are behind the street tree trunk in photo-0 and were positioned from photo-1 and the visible right edge of window 5 in photo-0 aligned to the measured middle-bay window heights.",
+   "The front entry omits the shallow recessed brick alcove, segmental brick arch ring, and paneled double-door stile relief; the facade also omits the subtle projecting brick belt course between floors 1 and 2 and dark outer window casings around the white sashes."
+  ],
+  "corners": {
+   "A.fl": [
+    -15.6,
+    10.1,
+    36.0
+   ],
+   "A.fr": [
+    -15.6,
+    -9.9,
+    36.0
+   ],
+   "A.bl": [
+    15.4,
+    10.1,
+    36.0
+   ],
+   "A.br": [
+    15.4,
+    -9.9,
+    36.0
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1094,
+      12,
+      -15.75,
+      -10.4,
+      36.1
+     ],
+     [
+      560,
+      182,
+      -15.75,
+      10.4,
+      36.1
+     ],
+     [
+      1082,
+      224,
+      -17.35,
+      -10.4,
+      27.35
+     ],
+     [
+      502,
+      366,
+      -17.35,
+      10.4,
+      27.35
+     ],
+     [
+      1116,
+      1141,
+      -16.4,
+      -10.4,
+      3.6
+     ]
+    ],
+    "edges": [
+     [
+      1086,
+      250,
+      1116,
+      1141,
+      -16.4,
+      -10.4
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.4,
+     15.65,
+     -10.4,
+     10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       8.9,
+       0.0,
+       172.96
+      ],
+      [
+       0.041,
+       0.0,
+       36.51
+      ],
+      [
+       -0.041,
+       0.0,
+       36.52
+      ]
+     ]
+    },
+    "material": "brick",
+    "roof": null,
+    "overhang": 0,
+    "note": "gable roof, mean miss 0.15 ft",
+    "from": "laser"
+   },
+   {
+    "type": "mass",
+    "name": "mansard",
+    "area": [
+     -16.52,
+     -15.2,
+     -10.38,
+     10.38
+    ],
+    "base": 27.0,
+    "top": {
+     "planes": [
+      [
+       8.9,
+       0.0,
+       174.03
+      ],
+      [
+       0.041,
+       0.0,
+       36.51
+      ]
+     ]
+    },
+    "material": "slate",
+    "from": "photo"
+   },
+   {
+    "type": "coping",
+    "name": "upper roof",
+    "area": [
+     -15.52,
+     15.65,
+     -10.4,
+     10.4
+    ],
+    "top": {
+     "planes": [
+      [
+       0.041,
+       0.0,
+       36.63
+      ],
+      [
+       -0.041,
+       0.0,
+       36.64
+      ]
+     ]
+    },
+    "thick": 0.15,
+    "material": "roof",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stairwell skylight roof curb",
+    "area": [
+     -0.8,
+     5.0,
+     -9.8,
+     -5.2
+    ],
+    "z": [
+     35.8,
+     36.8
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "stairwell skylight roof",
+    "area": [
+     -0.6,
+     4.8,
+     -9.6,
+     -5.4
+    ],
+    "z": [
+     36.6,
+     37.95
+    ],
+    "top": {
+     "gable": "x",
+     "at": -6.8,
+     "z": 37.95,
+     "slope": [
+      0.55,
+      0.55
+     ]
+    },
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "rear roof curb",
+    "area": [
+     12.3,
+     13.6,
+     -9.2,
+     -7.2
+    ],
+    "z": [
+     35.8,
+     37.2
+    ],
+    "material": "metal",
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "main cornice",
+    "area": [
+     -17.35,
+     -16.3,
+     -10.4,
+     10.4
+    ],
+    "z": [
+     26.95,
+     27.42
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "brackets",
+    "name": "cornice dentils",
+    "wall": "front",
+    "at": -16.4,
+    "span": [
+     -10.1,
+     10.1
+    ],
+    "every": 0.7,
+    "out": 0.16,
+    "width": 0.35,
+    "z": [
+     26.58,
+     26.96
+    ],
+    "material": "brick",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "upper curb",
+    "area": [
+     -15.75,
+     -15.25,
+     -10.4,
+     10.4
+    ],
+    "z": [
+     35.45,
+     36.12
+    ],
+    "material": "trim",
+    "from": "photo"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer right",
+    "wall": "front",
+    "at": -16.2,
+    "center": -6.55,
+    "width": 4.55,
+    "depth": 2.5,
+    "z0": 27.1,
+    "eave": 33.75,
+    "peak": 34.45,
+    "head": "flat",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "trim",
+    "overhang": 0.45,
+    "from": "laser"
+   },
+   {
+    "type": "dormer",
+    "name": "dormer left",
+    "wall": "front",
+    "at": -16.2,
+    "center": 3.5,
+    "width": 5.65,
+    "depth": 2.5,
+    "z0": 27.1,
+    "eave": 33.75,
+    "peak": 34.45,
+    "head": "flat",
+    "material": "trim",
+    "cheeks": "slate",
+    "roof": "trim",
+    "overhang": 0.45,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "dormer right window",
+    "wall": "front",
+    "at": -16.2,
+    "px": [
+     "photo-0",
+     918,
+     137,
+     1012,
+     232
+    ],
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer left window right",
+    "wall": "front",
+    "at": -16.2,
+    "px": [
+     "photo-0",
+     706,
+     205,
+     749,
+     299
+    ],
+    "trim": "none",
+    "grid": [
+     0,
+     0
+    ],
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "dormer left window left",
+    "wall": "front",
+    "at": -16.2,
+    "px": [
+     "photo-0",
+     648,
+     224,
+     683,
+     317
+    ],
+    "trim": "none",
+    "grid": [
+     0,
+     0
+    ],
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 4",
+    "wall": "front",
+    "at": -16.4,
+    "box": [
+     5.45,
+     8.65,
+     17.92,
+     24.05
+    ],
+    "trim": "stone",
+    "lintel": 0.72,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A window 5",
+    "wall": "front",
+    "at": -16.4,
+    "box": [
+     5.45,
+     8.65,
+     6.9,
+     13.77
+    ],
+    "trim": "stone",
+    "lintel": 0.72,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A basement window",
+    "wall": "front",
+    "at": -16.4,
+    "box": [
+     -0.85,
+     1.42,
+     1.5,
+     3.85
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front A basement window left",
+    "wall": "front",
+    "at": -16.4,
+    "box": [
+     5.88,
+     8.15,
+     1.5,
+     3.85
+    ],
+    "style": "casement",
+    "trim": "none",
+    "grid": [
+     2,
+     1
+    ],
+    "from": "photo"
+   },
+   {
+    "type": "door",
+    "name": "front A door 1",
+    "wall": "front",
+    "at": -16.4,
+    "px": [
+     "photo-0",
+     870,
+     772,
+     1065,
+     1068
+    ],
+    "glass": false,
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "window",
+    "name": "front door transom",
+    "wall": "front",
+    "at": -16.4,
+    "px": [
+     "photo-0",
+     872,
+     718,
+     1060,
+     761
+    ],
+    "style": "casement",
+    "trim": "none",
+    "snap": false,
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door keystone",
+    "area": [
+     -16.52,
+     -16.35,
+     -7.15,
+     -5.85
+    ],
+    "z": [
+     14.12,
+     15.65
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door springer right",
+    "area": [
+     -16.5,
+     -16.35,
+     -10.15,
+     -9.38
+    ],
+    "z": [
+     13.0,
+     14.7
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door springer left",
+    "area": [
+     -16.5,
+     -16.35,
+     -3.85,
+     -3.05
+    ],
+    "z": [
+     13.0,
+     14.7
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "front landing",
+    "area": [
+     -18.2,
+     -16.3,
+     -10.4,
+     -3.75
+    ],
+    "z": [
+     "ground",
+     3.6
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door threshold",
+    "area": [
+     -16.6,
+     -16.3,
+     -9.5,
+     -3.95
+    ],
+    "z": [
+     3.6,
+     4.48
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door riser",
+    "area": [
+     -16.52,
+     -16.3,
+     -9.45,
+     -4.05
+    ],
+    "z": [
+     4.46,
+     4.9
+    ],
+    "material": "door",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "door sill",
+    "area": [
+     -16.55,
+     -16.3,
+     -9.45,
+     -4.05
+    ],
+    "z": [
+     4.88,
+     5.06
+    ],
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "wall": "front",
+    "at": -18.2,
+    "z": 3.6,
+    "to": 0.36,
+    "span": [
+     -10.4,
+     -3.75
+    ],
+    "count": 6,
+    "run": 0.98,
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "step cheek wall",
+    "area": [
+     -23.1,
+     -16.3,
+     -3.78,
+     -3.38
+    ],
+    "z": [
+     "ground",
+     4.35
+    ],
+    "top": {
+     "planes": [
+      [
+       0.55,
+       0.0,
+       14.3
+      ],
+      [
+       0.0,
+       0.0,
+       4.25
+      ]
+     ]
+    },
+    "material": "stone",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "step rail bottom post",
+    "at": [
+     [
+      -22.9,
+      -3.57
+     ]
+    ],
+    "d": 0.12,
+    "square": true,
+    "z": [
+     0.4,
+     2.95
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "column",
+    "name": "step rail top post",
+    "at": [
+     [
+      -16.46,
+      -3.57
+     ]
+    ],
+    "d": 0.12,
+    "square": true,
+    "z": [
+     3.6,
+     6.7
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "rail",
+    "name": "step rail slope",
+    "line": [
+     [
+      -22.9,
+      -3.57,
+      0.55
+     ],
+     [
+      -16.4,
+      -3.57,
+      4.3
+     ]
+    ],
+    "h": 2.33,
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "right downspout",
+    "area": [
+     -16.68,
+     -16.4,
+     -10.4,
+     -10.16
+    ],
+    "z": [
+     3.6,
+     27.0
+    ],
+    "material": "metal",
+    "from": "photo"
+   },
+   {
+    "type": "block",
+    "name": "chimney front",
+    "area": [
+     -10.35,
+     -5.95,
+     9.2,
+     10.31
+    ],
+    "z": [
+     33.0,
+     40.6
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.6,
+     "out": [
+      0.1,
+      0.1,
+      0,
+      0.1
+     ],
+     "material": "stone"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "block",
+    "name": "chimney back",
+    "area": [
+     6.55,
+     10.75,
+     9.0,
+     10.2
+    ],
+    "z": [
+     33.0,
+     40.75
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.6,
+     "out": [
+      0.1,
+      0.1,
+      0,
+      0.1
+     ],
+     "material": "stone"
+    },
+    "from": "laser"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 1",
+    "wall": "back",
+    "at": 15.65,
+    "centers": [
+     -6.0,
+     0.5,
+     6.5
+    ],
+    "width": 2.9,
+    "z": [
+     6.9,
+     13.77
+    ],
+    "trim": "stone",
+    "lintel": 0.72,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 2",
+    "wall": "back",
+    "at": 15.65,
+    "centers": [
+     -6.0,
+     0.5,
+     6.5
+    ],
+    "width": 2.9,
+    "z": [
+     17.92,
+     24.05
+    ],
+    "trim": "stone",
+    "lintel": 0.72,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   },
+   {
+    "type": "fill",
+    "name": "back windows floor 3",
+    "wall": "back",
+    "at": 15.65,
+    "centers": [
+     -6.0,
+     0.5,
+     6.5
+    ],
+    "width": 2.9,
+    "z": [
+     28.0,
+     33.4
+    ],
+    "trim": "stone",
+    "lintel": 0.72,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "from": "guess"
+   }
+  ],
+  "colors": {
+   "brick": "#b26049",
+   "slate": "#6c747a",
+   "roof": "#575e64",
+   "trim": "#33453a",
+   "trim on main cornice*": "#3b302b",
+   "frame": "#e2e2dc",
+   "frame on front door transom*": "#2c2422",
+   "frame on front A basement window": "#2c352e",
+   "frame on front A basement window left*": "#e2e2dc",
+   "door": "#9c3a30",
+   "door on door riser*": "#6b2620",
+   "stone": "#a69787",
+   "stone on door keystone*": "#bab3a6",
+   "stone on door springer*": "#bab3a6",
+   "stone on door threshold*": "#d6d4ce",
+   "stone on door sill*": "#d6d4ce",
+   "metal": "#262626",
+   "metal on right downspout*": "#3b302b",
+   "metal on stairwell skylight roof*": "#3b4852"
+  },
+  "openings": [
+   {
+    "on": "front A",
+    "trim": "stone",
+    "lintel": 0.72,
+    "grid": [
+     2,
+     1
+    ],
+    "both": true,
+    "snap": false,
+    "px": [
+     [
+      906,
+      382,
+      1012,
+      562
+     ],
+     [
+      702,
+      423,
+      777,
+      591
+     ],
+     [
+      674,
+      735,
+      758,
+      978
+     ]
+    ],
+    "door": []
+   }
+  ],
+  "blank": [
+   "left A",
+   "right A",
+   "back A"
+  ],
+  "stoop": false,
+  "fill": true
+ },
+ "build": {
+  "boxes": {
+   "dormer right window": [
+    -7.99,
+    -4.85,
+    28.51,
+    32.95
+   ],
+   "dormer left window right": [
+    1.09,
+    3.14,
+    28.44,
+    32.71
+   ],
+   "dormer left window left": [
+    3.68,
+    5.57,
+    28.38,
+    32.61
+   ],
+   "front A door 1": [
+    -9.29,
+    -4.01,
+    5.07,
+    12.31
+   ],
+   "front door transom": [
+    -9.29,
+    -4.02,
+    12.35,
+    13.81
+   ],
+   "front A window 1": [
+    -8.04,
+    -4.76,
+    17.89,
+    24.05
+   ],
+   "front A window 2": [
+    -0.76,
+    2.41,
+    17.9,
+    24.04
+   ],
+   "front A window 3": [
+    -0.9,
+    2.48,
+    6.85,
+    13.72
+   ]
+  },
+  "footprint": [
+   [
+    [
+     -15.6,
+     -10.4
+    ],
+    [
+     -15.6,
+     -3.5
+    ],
+    [
+     -15.5,
+     10.4
+    ],
+    [
+     -15.2,
+     10.4
+    ],
+    [
+     15.8,
+     10.2
+    ],
+    [
+     15.6,
+     -10.1
+    ],
+    [
+     -15.3,
+     -10.4
+    ],
+    [
+     -15.6,
+     -10.4
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     -15.6,
+     -10.4
+    ],
+    [
+     -15.3,
+     -10.4
+    ],
+    [
+     15.6,
+     -10.1
+    ],
+    [
+     34.1,
+     -10.2
+    ],
+    [
+     34.1,
+     -23.4
+    ],
+    [
+     15.5,
+     -23.3
+    ],
+    [
+     15.5,
+     -29.7
+    ],
+    [
+     -15.7,
+     -29.4
+    ],
+    [
+     -19.4,
+     -25.9
+    ],
+    [
+     -19.6,
+     -21.3
+    ],
+    [
+     -15.7,
+     -16.0
+    ],
+    [
+     -15.6,
+     -10.4
+    ]
+   ],
+   [
+    [
+     -15.4,
+     31.2
+    ],
+    [
+     -15.4,
+     35.6
+    ],
+    [
+     -15.4,
+     37.8
+    ],
+    [
+     -18.5,
+     41.4
+    ],
+    [
+     -18.4,
+     46.6
+    ],
+    [
+     -15.2,
+     49.9
+    ],
+    [
+     -9.2,
+     49.8
+    ],
+    [
+     -9.2,
+     50.8
+    ],
+    [
+     -4.7,
+     50.8
+    ],
+    [
+     -4.7,
+     49.9
+    ],
+    [
+     7.0,
+     49.9
+    ],
+    [
+     7.0,
+     50.9
+    ],
+    [
+     11.6,
+     50.9
+    ],
+    [
+     11.6,
+     49.3
+    ],
+    [
+     16.3,
+     49.2
+    ],
+    [
+     16.3,
+     45.6
+    ],
+    [
+     16.3,
+     42.4
+    ],
+    [
+     32.0,
+     42.4
+    ],
+    [
+     32.0,
+     30.8
+    ],
+    [
+     -15.0,
+     31.2
+    ],
+    [
+     -15.4,
+     31.2
+    ]
+   ],
+   [
+    [
+     15.8,
+     10.2
+    ],
+    [
+     -15.2,
+     10.4
+    ],
+    [
+     -15.5,
+     10.4
+    ],
+    [
+     -15.4,
+     23.5
+    ],
+    [
+     -15.4,
+     31.2
+    ],
+    [
+     -15.0,
+     31.2
+    ],
+    [
+     32.0,
+     30.8
+    ],
+    [
+     31.9,
+     17.3
+    ],
+    [
+     15.8,
+     17.3
+    ],
+    [
+     15.8,
+     10.2
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -30.1,
+    22.8,
+    18
+   ],
+   "y": [
+    -17.4,
+    17.4,
+    12
+   ],
+   "hundredths": [
+    "-2 0 10 28 41 45 46 55 59 67 75 84",
+    "8 9 16 28 39 50 64 73 79 87 94 101",
+    "13 22 29 33 42 57 68 77 86 95 104 112",
+    "20 25 30 35 44 55 65 75 85 96 106 115",
+    "20 21 26 31 39 48 59 69 79 89 100 109",
+    "21 17 21 26 33 42 52 62 72 82 93 102",
+    "22 15 17 22 27 35 45 55 65 75 86 95",
+    "24 16 13 17 21 31 38 48 58 68 79 88",
+    "26 18 10 12 17 25 31 41 51 61 72 81",
+    "28 19 11 8 13 19 25 34 44 54 65 78",
+    "30 21 12 5 8 13 18 27 37 47 58 71",
+    "31 23 14 5 4 8 13 20 30 41 53 63",
+    "33 25 15 6 0 2 9 14 23 34 46 55",
+    "32 25 17 8 -1 -2 4 8 16 27 38 46",
+    "32 25 16 9 0 -5 -2 1 9 20 30 38",
+    "32 26 18 10 1 -5 -6 -5 3 13 23 33",
+    "10 18 18 12 4 4 -1 -1 2 10 20 29",
+    "-19 -8 5 12 -5 -6 -2 -1 -4 3 17 26"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -23.1,
+   -10.4,
+   -1.69,
+   15.87,
+   10.4,
+   40.75
+  ],
+  "sqft": {
+   "brick": 5608.1,
+   "door": 82.0,
+   "door on door riser*": 7.3,
+   "frame": 293.1,
+   "frame on front A basement window": 7.5,
+   "frame on front A basement window left*": 7.5,
+   "frame on front door transom*": 10.0,
+   "glass": 670.3,
+   "metal": 37.8,
+   "metal on right downspout*": 24.5,
+   "metal on stairwell skylight roof*": 127.9,
+   "roof": 1313.4,
+   "slate": 550.4,
+   "stone": 565.5,
+   "stone on door keystone*": 4.9,
+   "stone on door sill*": 4.7,
+   "stone on door springer*": 6.8,
+   "stone on door threshold*": 13.6,
+   "trim": 413.9,
+   "trim on main cornice*": 64.2
+  }
+ }
+}
