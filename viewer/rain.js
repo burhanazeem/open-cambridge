@@ -108,16 +108,17 @@ export function paneLevel(x, y, z) {
   const seed = h - Math.floor(h);
   return seed < 0.48 ? 0 : 0.22 + (0.78 * (seed - 0.48)) / 0.52;
 }
-function windowMaterial(source) {
+function windowMaterial(source, lateNight) {
   const material = source.clone();
   material.customProgramCacheKey = () => "after-rain-windows";
   material.onBeforeCompile = (shader) => {
     shader.vertexShader =
-      "attribute float paneLevel; varying float vWarm;\n" +
+      "attribute float paneLevel; varying float vWarm; uniform bool lateNight;\n" +
       shader.vertexShader.replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nvWarm = paneLevel;",
+        "#include <begin_vertex>\nvWarm = lateNight && paneLevel < .70 ? 0. : paneLevel;",
       );
+    shader.uniforms.lateNight = lateNight;
     shader.fragmentShader =
       "varying float vWarm;\n" +
       shader.fragmentShader.replace(
@@ -191,7 +192,7 @@ function lampGlow(positions, height) {
   return new T.Points(geometry, material);
 }
 
-export function afterRain(city, renderer, ground, buildings, mats, dome, wet = true) {
+export function afterRain(city, renderer, ground, buildings, mats, dome, wet = true, lateNight = { value: false }) {
   const size = new T.Vector2(),
     target = wet ? new T.WebGLRenderTarget(1, 1) : null;
   const mirror = wet ? new T.PerspectiveCamera() : null,
@@ -217,7 +218,7 @@ export function afterRain(city, renderer, ground, buildings, mats, dome, wet = t
     // Panes with rooms behind them already light their own lamps.
     if (mesh.material.userData.reflective) continue;
     if (!mesh.geometry.attributes.paneLevel) addPaneLevels(mesh);
-    replace(mesh, windowMaterial);
+    replace(mesh, (m) => windowMaterial(m, lateNight));
   }
   const heads = ground.userData.lampHeads;
   const height = { value: 1 };

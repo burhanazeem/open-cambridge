@@ -49,7 +49,7 @@ function elevator({ place, face }, mobile) {
   face(5.67, 11.66, 0, 3.63, 3.63, "T", Math.PI / 2);
 }
 
-function stairs({ place, face, beam }, mobile) {
+export function brattleStair({ place, face, beam }, mobile) {
   // The U-shaped surround follows City wall 4972. Use shaded treads rather
   // than cutting the ground surface to suggest the descent to the busway.
   place(0, 0.102, 0, 9.92, 0.1, 22.96, 0x151d1e);
@@ -91,7 +91,7 @@ export function plaza(group, x, y, mobile = false) {
     faces = [];
   const build = (e, n, yaw) => frame(e, n, yaw + Math.PI / 2, solid, glass, faces);
   elevator(build(-2321.75, -1712.05, 0.23), mobile);
-  stairs(build(-2294.06, -1704.42, 0.218), mobile);
+  brattleStair(build(-2294.06, -1704.42, 0.218), mobile);
   mount(group, solid, false, "Brattle Square lift and busway stair");
   mount(group, glass, true, "Brattle Square elevator glazing");
   signs(group, faces, "Brattle Square wayfinding");

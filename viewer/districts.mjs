@@ -21,6 +21,7 @@ import { wallSections } from "./shopfronts/arcade.mjs";
 import * as harvard from "./district-harvard.mjs";
 import * as mit from "./district-mit.mjs";
 import * as kendall from "./district-kendall.mjs";
+import * as subway from "./district-subway.mjs";
 import * as squares from "./district-squares.mjs";
 import * as riverside from "./district-riverside.mjs";
 import * as magazine from "./district-magazine.mjs";
@@ -39,6 +40,10 @@ import { fences as parkFences, walls as parkWalls } from "./jfk-park.mjs";
 import { fences as longfellowFences, walls as longfellowWalls } from "./longfellow-park.mjs";
 import { fences as aldenFences, walls as aldenWalls } from "./alden-park.mjs";
 import { fences as fieldFences } from "./sacramento-field.mjs";
+import { fences as sumnerFences } from "./charles-sumner.mjs";
+import { fences as fortFences } from "./fort-washington-survey.mjs";
+import { walls as johnstonWalls } from "./johnston-gate.mjs";
+import { walls as washingtonWalls } from "./washington-gate.mjs";
 import { higherEd } from "./higher-ed/index.mjs";
 
 import * as harvardArea from "./neighborhood-harvard.mjs";
@@ -50,7 +55,7 @@ import * as shopfronts from "./shopfronts/index.mjs";
 import * as civic from "./civic/index.mjs";
 
 export const neighborhoods = [harvardArea, techArea, eastArea, midArea, westArea, shopfronts, civic];
-export const districts = [harvard, mit, kendall, squares, riverside, magazine, dewolfe,
+export const districts = [harvard, mit, kendall, subway, squares, riverside, magazine, dewolfe,
   taylorSquare, commander, epworth, longy, downey,
   weld, boatClub, saintJohn, skatingClub, longfellow, ...higherEd, ...neighborhoods];
 const drawings = new Map();
@@ -217,6 +222,14 @@ export function stationWork(sites, id, kind, path) {
     const wall = longfellowWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
   }
+  if (kind?.endsWith("WALL") && sites?.johnston && johnstonWalls.has(id)) {
+    const wall = johnstonWalls.get(id);
+    return path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
+  if (kind?.endsWith("WALL") && sites?.washingtonGate && washingtonWalls.has(id)) {
+    const wall = washingtonWalls.get(id);
+    return path.length === wall.length && wall.every((x, i) => path[i] === x);
+  }
   if (kind?.endsWith("WALL") && sites?.park && parkWalls.has(id)) {
     const wall = parkWalls.get(id);
     return path.length === wall.length && wall.every((x, i) => path[i] === x);
@@ -262,6 +275,8 @@ export function stationWork(sites, id, kind, path) {
   if (sites.longfellowPark && longfellowFences.has(id)) fence = longfellowFences.get(id);
   if (sites.park && parkFences.has(id)) fence = parkFences.get(id);
   if (sites.alden && aldenFences.has(id)) fence = aldenFences.get(id);
+  if (sites.sumner && sumnerFences.has(id)) fence = sumnerFences.get(id);
+  if (sites.fort && fortFences.has(id)) fence = fortFences.get(id);
   if (sites.field && fieldFences.has(id)) fence = fieldFences.get(id);
   if (churchFences.has(id) && sites.get(8513)?.railFence) fence = churchFences.get(id);
   if (id === 3995 && sites.get(3504)) fence = magazineFence;

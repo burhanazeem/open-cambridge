@@ -6,6 +6,12 @@ Try [Central Square at 3 pm in June](../walk.html?light=time&sky=2026-06-21T19:0
 
 Try [the Moon over Central Square](../walk.html?light=time&sky=2026-12-25T03:30:00Z&skyView=100,42#street=central) at 10:30 pm on December 24. The Moon button shows altitude, compass direction and the illuminated percentage. Its icon enlarges the phase, oriented relative to the local horizon. Select it to face the Moon, even during daylight. Both buttons are disabled for bodies below the horizon.
 
+## Late night
+
+Choose **Late night** just below Blue hour for a moonlit walk. Try [the Charles from Memorial Drive](../walk.html?light=lateNight#point=6100,-7550) or [the storefronts in Central Square](../walk.html?light=lateNight#street=central). A low, full moon lights the ripples from the southeast. Fewer rooms stay lit, and the streetlights cast warm pools on the pavement with bounced light enabled.
+
+This fixed illustration uses 11 pm for street life, wildlife and river conditions. The moon, star pattern and window lights are artistic choices. Use Time Machine for the sky at a specific instant, or Live Cambridge for current weather.
+
 ## May 9, 1994 at MIT
 
 For the [illustration gallery](DOME-HACKS.md), choose **Views → MIT Great Dome hacks**. Choose **Views → MIT dome hack · 1994** to open [the 3D cruiser at 7 am EDT](../walk.html?light=time&sky=1994-05-09T11:00:00Z#dome~roof). Drag to orbit and scroll to zoom. **Dome** shows [the roofline](../walk.html?light=time&sky=1994-05-09T11:00:00Z#dome~roof~wide) and **Court** frames [Building 10](../walk.html?light=time&sky=1994-05-09T11:00:00Z#dome~roof~court). Expand the clock and scrub past 10 am to see the car disappear. The Geometry view keeps the original City model.

@@ -78,13 +78,19 @@ export function leafSpray(g, cell) {
     stroke(list, width);
     points.push(...list.slice(list === main ? 3 : 2));
   }
-  const leaves = Array.from({ length: look.count }, (_, i) => {
+  // Shorter, more numerous leaves open small gaps at the edge of the
+  // spray while preserving its core. Fine leaves need a lighter touch
+  // so their strokes survive on the smaller phone sheet.
+  const fine = flat || kind === "leaflets";
+  const scale = fine ? 0.88 : 0.8;
+  const count = Math.round(look.count * (fine ? 1.45 : 2));
+  const leaves = Array.from({ length: count }, (_, i) => {
     const p = points[Math.floor(r() * points.length)], side = i % 2 ? 1 : -1;
     // Turn from the twig's side toward straight down, each by its own amount.
     const out = p.a + side * (0.55 + 0.7 * r()), turn = clamp(look.down + (r() - 0.5) * 0.55, 0, 1);
     const x = Math.cos(out) * (1 - turn), y = Math.sin(out) * (1 - turn) + turn;
     // Smaller toward the end of the twig, which also keeps the cell's edge clear.
-    const long = look.long * (0.72 + 0.5 * r()) * (p.x > 430 ? 0.8 : 1);
+    const long = look.long * scale * (0.72 + 0.5 * r()) * (p.x > 430 ? 0.8 : 1);
     return { x: p.x + (r() - 0.5) * 7, y: p.y + (r() - 0.5) * 7, angle: Math.atan2(y, x) + (r() - 0.5) * 0.3, long, wide: look.wide * (long / look.long) * (0.62 + 0.42 * r()), depth: (p.depth + r()) / 2 };
   }).sort((a, b) => a.depth - b.depth);
   for (const p of leaves) {

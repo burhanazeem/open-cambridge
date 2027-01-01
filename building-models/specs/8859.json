@@ -1,0 +1,1707 @@
+{
+ "address": "84 Kirkland St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 8859,
+ "lot": "141-78",
+ "building_id": "282-1",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   762002.519712314,
+   2962896.266454577
+  ],
+  "x_axis_deg": -100.8289128535563,
+  "z0_navd88_ft": 14.074774999999882
+ },
+ "checked": "2026-12-28",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/cambma-images-2021/11446.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "c68f43704d09b5c920bcb24751f41d2454347839dd6105f238ae7f01abd399a8"
+   },
+   {
+    "file": "photo-1.png",
+    "url": "https://housing.crschmidt.net/prop-images/11446.jpg",
+    "taken": "",
+    "server_date": null,
+    "sha256": "a0beebaba6ebb56c7389b6f58e97c8693e4cae45011b4db001b4c55b2e7700ea"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/11446",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2.25"
+     ],
+     [
+      "Exterior Wall Type",
+      "Wood Shingle"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "2544"
+     ],
+     [
+      "Year Built",
+      "1916"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "3ff611226ec35e1d963abb6a0f334ab9476f0532",
+   "local_edits": false,
+   "fingerprint": "1cc19587ec81"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "claude-opus-5-6",
+   "thinking": "low",
+   "date": "2026-12-28"
+  },
+  "edits": [
+   {
+    "by": "model",
+    "model": "claude-opus-5-6",
+    "thinking": "low",
+    "date": "2026-12-29"
+   }
+  ]
+ },
+ "check": {
+  "model": {
+   "returns": 900,
+   "covered": 1.0,
+   "median_ft": 0.25,
+   "bias_ft": -0.21,
+   "within_1ft": 0.95,
+   "over_3ft": 0.041,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 900,
+   "covered": 1.0,
+   "median_ft": 0.34,
+   "bias_ft": -0.12,
+   "within_1ft": 0.697,
+   "over_3ft": 0.008
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 1295,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 10,
+   "record": 87,
+   "guess": 62
+  }
+ },
+ "gate": {
+  "pass": false,
+  "why": [
+   "outline does not match the photo",
+   "almost no openings read"
+  ]
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    0.9148545555375731,
+    -1.1411226254973141,
+    1.4878850298243413,
+    -51.01825967278962,
+    9.250868931386591,
+    6.404860468350074,
+    608.0259255121189
+   ],
+   "size": [
+    1024,
+    768
+   ],
+   "median_px": 9.119010516041033,
+   "renamed": {}
+  }
+ },
+ "spec": {
+  "title": "84 Kirkland St",
+  "notes": [
+   "Permit drawings in the City record (461266, June 4, 2024): north and east elevations marked as existing. The front, the left side, the porch columns and railings come from them.",
+   "The sheet does not measure true to its own scale bar, so openings were set between the laser wall ends and ridge height.",
+   "An earlier version of this model had a two story bump at the front left. The laser shows a flat front there, so it is gone."
+  ],
+  "unresolved": [
+   "The right side and back are not drawn, so their windows are guesses. The deck roof on the right side comes from the laser alone."
+  ],
+  "corners": {
+   "A.fl": [
+    -25.7,
+    4.2,
+    28.0
+   ],
+   "A.fr": [
+    -25.7,
+    -10.8,
+    21.7
+   ],
+   "A.bl": [
+    6.1,
+    4.2,
+    28.0
+   ],
+   "A.br": [
+    6.1,
+    -10.8,
+    21.7
+   ],
+   "A.r0": [
+    -25.7,
+    1.6,
+    29.6
+   ],
+   "A.r1": [
+    6.1,
+    1.6,
+    29.6
+   ],
+   "B.fl": [
+    6.1,
+    4.2,
+    22.0
+   ],
+   "B.fr": [
+    6.1,
+    -10.8,
+    21.9
+   ],
+   "B.bl": [
+    37.8,
+    4.2,
+    22.0
+   ],
+   "B.br": [
+    37.8,
+    -10.8,
+    21.9
+   ],
+   "C.fl": [
+    -30.2,
+    13.2,
+    22.3
+   ],
+   "C.fr": [
+    -30.2,
+    4.2,
+    27.8
+   ],
+   "C.bl": [
+    8.3,
+    13.2,
+    22.3
+   ],
+   "C.br": [
+    8.3,
+    4.2,
+    27.8
+   ],
+   "C.r0": [
+    -30.2,
+    4.4,
+    27.8
+   ],
+   "C.r1": [
+    8.3,
+    4.4,
+    27.8
+   ],
+   "d1.fl": [
+    -8.3,
+    -2.0,
+    27.1
+   ],
+   "d1.fr": [
+    -8.3,
+    -9.1,
+    27.1
+   ],
+   "d1.bl": [
+    -0.2,
+    -2.0,
+    27.2
+   ],
+   "d1.br": [
+    -0.2,
+    -9.1,
+    27.2
+   ],
+   "d1.r0": [
+    -4.1,
+    -9.1,
+    29.2
+   ],
+   "d1.r1": [
+    -4.1,
+    -2.0,
+    29.2
+   ],
+   "d2.fl": [
+    5.8,
+    3.9,
+    28.2
+   ],
+   "d2.fr": [
+    5.8,
+    -8.1,
+    23.3
+   ],
+   "d2.bl": [
+    9.1,
+    3.9,
+    28.2
+   ],
+   "d2.br": [
+    9.1,
+    -8.1,
+    23.3
+   ],
+   "d2.r0": [
+    5.8,
+    1.5,
+    29.6
+   ],
+   "d2.r1": [
+    9.1,
+    1.5,
+    29.6
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      550,
+      47,
+      -27.2,
+      1.6,
+      30.5
+     ],
+     [
+      800,
+      232,
+      -27.2,
+      -12.3,
+      21.5
+     ],
+     [
+      256,
+      177,
+      -27.2,
+      15.3,
+      21.5
+     ],
+     [
+      239,
+      654,
+      -30.2,
+      13.2,
+      3.5
+     ],
+     [
+      902,
+      634,
+      -30.2,
+      -9.8,
+      3.5
+     ],
+     [
+      890,
+      390,
+      -31.0,
+      -10.8,
+      13.5
+     ]
+    ],
+    "edges": []
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "from": "laser",
+    "area": [
+     -27.3,
+     9.6,
+     -10.8,
+     13.9
+    ],
+    "top": {
+     "gable": "x",
+     "at": 1.55,
+     "z": 29.4,
+     "slope": 0.63
+    },
+    "overhang": 0.9,
+    "material": "wood",
+    "roof": "roof"
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "from": "laser",
+    "area": [
+     9.4,
+     37.0,
+     -10.0,
+     4.0
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.086,
+       22.79
+      ],
+      [
+       0,
+       -0.086,
+       22.36
+      ]
+     ]
+    },
+    "overhang": 0.8,
+    "material": "wood",
+    "roof": "roof"
+   },
+   {
+    "type": "mass",
+    "name": "dormer 1",
+    "area": [
+     -8.3,
+     -0.2,
+     -9.1,
+     -2.0
+    ],
+    "base": 22.0,
+    "top": {
+     "planes": [
+      [
+       0.547,
+       0.0,
+       31.69
+      ],
+      [
+       -0.547,
+       0.0,
+       27.14
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": 0.3,
+    "from": "laser"
+   },
+   {
+    "type": "window",
+    "name": "front window 1",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     0.25,
+     2.76,
+     22.18,
+     26.61
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 2",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     7.49,
+     10.37,
+     14.68,
+     19.11
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 3",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     0.25,
+     3.04,
+     14.68,
+     19.11
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 4",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     -7.09,
+     -4.3,
+     14.68,
+     19.11
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 5",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     7.49,
+     10.37,
+     5.65,
+     10.73
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "front window 6",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     0.44,
+     3.04,
+     5.65,
+     10.73
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "door",
+    "name": "front door",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     -6.9,
+     -4.3,
+     3.63,
+     10.48
+    ],
+    "glass_from": 0.6
+   },
+   {
+    "type": "window",
+    "name": "front window 7",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     -3.93,
+     -2.81,
+     3.79,
+     10.08
+    ],
+    "style": "casement",
+    "grid": [
+     1,
+     4
+    ],
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "front window 8",
+    "from": "record",
+    "wall": "front",
+    "at": -27.3,
+    "box": [
+     -8.48,
+     -7.36,
+     3.79,
+     10.08
+    ],
+    "style": "casement",
+    "grid": [
+     1,
+     4
+    ],
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "left window 9",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     3.78,
+     6.69,
+     14.03,
+     18.87
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 10",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -5.89,
+     -2.98,
+     14.03,
+     18.87
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 11",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -14.25,
+     -11.34,
+     14.03,
+     18.87
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 12",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -23.92,
+     -21.01,
+     14.03,
+     18.87
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 13",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     3.78,
+     6.69,
+     5.65,
+     10.4
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 14",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -5.89,
+     -2.98,
+     5.65,
+     10.4
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 15",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -14.25,
+     -11.34,
+     5.65,
+     10.4
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 16",
+    "from": "record",
+    "wall": "left",
+    "at": 13.9,
+    "box": [
+     -23.92,
+     -21.01,
+     5.65,
+     10.4
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 17",
+    "from": "record",
+    "wall": "left",
+    "at": 4.0,
+    "box": [
+     32.35,
+     34.64,
+     14.44,
+     19.03
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 18",
+    "from": "record",
+    "wall": "left",
+    "at": 4.0,
+    "box": [
+     26.92,
+     29.36,
+     14.44,
+     19.03
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 19",
+    "from": "record",
+    "wall": "left",
+    "at": 4.0,
+    "box": [
+     19.21,
+     21.57,
+     14.44,
+     19.03
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 20",
+    "from": "record",
+    "wall": "left",
+    "at": 4.0,
+    "box": [
+     13.85,
+     16.29,
+     14.44,
+     19.03
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 21",
+    "from": "record",
+    "wall": "left",
+    "at": 4.0,
+    "box": [
+     19.21,
+     21.57,
+     6.45,
+     10.48
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 22",
+    "from": "record",
+    "wall": "left",
+    "at": 4.0,
+    "box": [
+     13.85,
+     16.29,
+     6.45,
+     10.48
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "window",
+    "name": "left window 23",
+    "from": "record",
+    "wall": "left",
+    "at": 4.0,
+    "box": [
+     28.1,
+     33.77,
+     3.39,
+     10.4
+    ],
+    "style": "casement",
+    "grid": [
+     3,
+     5
+    ],
+    "panes": 2
+   },
+   {
+    "type": "steps",
+    "name": "back steps",
+    "from": "record",
+    "wall": "left",
+    "at": 5.4,
+    "z": 3.2,
+    "span": [
+     26.8,
+     35.4
+    ],
+    "count": 4,
+    "run": 1.0,
+    "back": 1.5
+   },
+   {
+    "type": "block",
+    "name": "porch floor",
+    "from": "record",
+    "area": [
+     -32.6,
+     -27.25,
+     -10.6,
+     13.7
+    ],
+    "z": [
+     2.5,
+     3.5
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch base",
+    "from": "record",
+    "area": [
+     -32.2,
+     -27.25,
+     -10.2,
+     13.3
+    ],
+    "z": [
+     "ground",
+     2.6
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "mass",
+    "name": "porch roof",
+    "from": "laser",
+    "area": [
+     -32.6,
+     -27.25,
+     -10.8,
+     13.9
+    ],
+    "top": {
+     "planes": [
+      [
+       0.28,
+       0,
+       22.1
+      ]
+     ]
+    },
+    "base": 11.9,
+    "overhang": 0.4,
+    "thick": 0.6,
+    "material": "wood",
+    "roof": "roof"
+   },
+   {
+    "type": "column",
+    "name": "porch column",
+    "from": "record",
+    "at": [
+     [
+      -32,
+      13.1
+     ],
+     [
+      -32,
+      5.6
+     ],
+     [
+      -32,
+      -2.0
+     ],
+     [
+      -32,
+      -10.0
+     ]
+    ],
+    "d": 0.75,
+    "z": [
+     3.4,
+     12.1
+    ],
+    "order": true
+   },
+   {
+    "type": "block",
+    "name": "porch rail end post",
+    "from": "record",
+    "area": [
+     -28.17,
+     -27.83,
+     12.93,
+     13.27
+    ],
+    "z": [
+     3.3,
+     6.62
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "porch rail end post 2",
+    "from": "record",
+    "area": [
+     -32.17,
+     -31.83,
+     12.93,
+     13.27
+    ],
+    "z": [
+     3.3,
+     6.62
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "porch rail end post 3",
+    "from": "record",
+    "area": [
+     -32.17,
+     -31.83,
+     -2.17,
+     -1.83
+    ],
+    "z": [
+     3.3,
+     6.62
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail",
+    "from": "record",
+    "line": [
+     [
+      -28,
+      13.1,
+      3.38
+     ],
+     [
+      -32,
+      13.1,
+      3.38
+     ]
+    ],
+    "h": 3.12
+   },
+   {
+    "type": "rail",
+    "name": "porch rail 2",
+    "from": "record",
+    "line": [
+     [
+      -32,
+      13.1,
+      3.38
+     ],
+     [
+      -32,
+      -2,
+      3.38
+     ]
+    ],
+    "h": 3.12
+   },
+   {
+    "type": "block",
+    "name": "porch rail end post 4",
+    "from": "record",
+    "area": [
+     -32.17,
+     -31.83,
+     -10.17,
+     -9.83
+    ],
+    "z": [
+     3.3,
+     6.62
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "porch rail end post 5",
+    "from": "record",
+    "area": [
+     -28.17,
+     -27.83,
+     -10.17,
+     -9.83
+    ],
+    "z": [
+     3.3,
+     6.62
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "porch rail 3",
+    "from": "record",
+    "line": [
+     [
+      -32,
+      -10,
+      3.38
+     ],
+     [
+      -28,
+      -10,
+      3.38
+     ]
+    ],
+    "h": 3.12
+   },
+   {
+    "type": "steps",
+    "name": "porch steps",
+    "from": "record",
+    "wall": "front",
+    "at": -32.5,
+    "z": 3.5,
+    "span": [
+     -9.6,
+     -2.4
+    ],
+    "count": 5,
+    "run": 0.95
+   },
+   {
+    "type": "block",
+    "name": "side deck roof",
+    "from": "laser",
+    "area": [
+     9.6,
+     26.5,
+     -13.6,
+     -9.9
+    ],
+    "z": [
+     12.3,
+     13.0
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "column",
+    "name": "side deck post",
+    "from": "guess",
+    "at": [
+     [
+      10.2,
+      -13.2
+     ],
+     [
+      18,
+      -13.2
+     ],
+     [
+      26,
+      -13.2
+     ]
+    ],
+    "d": 0.5,
+    "z": [
+     -0.5,
+     12.4
+    ],
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "side deck rail end post",
+    "from": "guess",
+    "area": [
+     9.83,
+     10.17,
+     -13.37,
+     -13.03
+    ],
+    "z": [
+     12.8,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side deck rail end post 2",
+    "from": "guess",
+    "area": [
+     26.029999999999998,
+     26.37,
+     -13.37,
+     -13.03
+    ],
+    "z": [
+     12.8,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "side deck rail end post 3",
+    "from": "guess",
+    "area": [
+     26.029999999999998,
+     26.37,
+     -10.37,
+     -10.03
+    ],
+    "z": [
+     12.8,
+     16.12
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "rail",
+    "name": "side deck rail",
+    "from": "guess",
+    "line": [
+     [
+      10,
+      -13.2,
+      12.88
+     ],
+     [
+      26.2,
+      -13.2,
+      12.88
+     ]
+    ],
+    "h": 3.12
+   },
+   {
+    "type": "rail",
+    "name": "side deck rail 2",
+    "from": "guess",
+    "line": [
+     [
+      26.2,
+      -13.2,
+      12.88
+     ],
+     [
+      26.2,
+      -10.2,
+      12.88
+     ]
+    ],
+    "h": 3.12
+   },
+   {
+    "type": "fill",
+    "name": "right pattern 0",
+    "from": "guess",
+    "wall": "right",
+    "at": -10.8,
+    "centers": [
+     -21,
+     -12.5,
+     -4,
+     4
+    ],
+    "width": 2.7,
+    "z": [
+     5.6,
+     10.2
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right ell pattern 0",
+    "from": "guess",
+    "wall": "right",
+    "at": -10.0,
+    "centers": [
+     14,
+     22,
+     30
+    ],
+    "width": 2.7,
+    "z": [
+     5.6,
+     10.2
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back pattern 0",
+    "from": "guess",
+    "wall": "back",
+    "at": 37.0,
+    "centers": [
+     -6.5,
+     0.5
+    ],
+    "width": 2.7,
+    "z": [
+     5.6,
+     10.2
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right pattern 1",
+    "from": "guess",
+    "wall": "right",
+    "at": -10.8,
+    "centers": [
+     -21,
+     -12.5,
+     -4,
+     4
+    ],
+    "width": 2.7,
+    "z": [
+     14.2,
+     18.7
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "right ell pattern 1",
+    "from": "guess",
+    "wall": "right",
+    "at": -10.0,
+    "centers": [
+     14,
+     22,
+     30
+    ],
+    "width": 2.7,
+    "z": [
+     14.2,
+     18.7
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   },
+   {
+    "type": "fill",
+    "name": "back pattern 1",
+    "from": "guess",
+    "wall": "back",
+    "at": 37.0,
+    "centers": [
+     -6.5,
+     0.5
+    ],
+    "width": 2.7,
+    "z": [
+     14.2,
+     18.7
+    ],
+    "grid": [
+     2,
+     2
+    ]
+   }
+  ],
+  "colors": {
+   "wood": "#6b8fc0",
+   "trim": "#d9d1c8",
+   "frame": "#d9d1c8",
+   "door": "#7a2a30",
+   "roof": "#787a78"
+  }
+ },
+ "build": {
+  "boxes": {},
+  "footprint": [
+   [
+    [
+     -30.2,
+     13.0
+    ],
+    [
+     -25.5,
+     13.0
+    ],
+    [
+     -25.5,
+     13.9
+    ],
+    [
+     8.1,
+     13.9
+    ],
+    [
+     8.1,
+     4.2
+    ],
+    [
+     23.5,
+     4.2
+    ],
+    [
+     34.4,
+     4.2
+    ],
+    [
+     36.9,
+     4.2
+    ],
+    [
+     37.8,
+     4.2
+    ],
+    [
+     37.8,
+     1.4
+    ],
+    [
+     37.8,
+     -3.8
+    ],
+    [
+     37.8,
+     -10.8
+    ],
+    [
+     33.3,
+     -10.8
+    ],
+    [
+     20.7,
+     -10.8
+    ],
+    [
+     7.2,
+     -10.8
+    ],
+    [
+     0.6,
+     -10.8
+    ],
+    [
+     -4.5,
+     -10.8
+    ],
+    [
+     -25.6,
+     -10.8
+    ],
+    [
+     -25.6,
+     -9.9
+    ],
+    [
+     -27.0,
+     -9.9
+    ],
+    [
+     -30.2,
+     -9.9
+    ],
+    [
+     -30.2,
+     13.0
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     76.6,
+     -45.7
+    ],
+    [
+     76.1,
+     -25.9
+    ],
+    [
+     80.2,
+     -25.8
+    ],
+    [
+     79.7,
+     -3.5
+    ],
+    [
+     79.5,
+     4.4
+    ],
+    [
+     81.3,
+     4.5
+    ],
+    [
+     81.3,
+     6.2
+    ],
+    [
+     83.5,
+     6.3
+    ],
+    [
+     86.0,
+     6.3
+    ],
+    [
+     85.8,
+     14.0
+    ],
+    [
+     86.8,
+     14.1
+    ],
+    [
+     87.0,
+     19.2
+    ],
+    [
+     92.8,
+     19.4
+    ],
+    [
+     95.4,
+     19.4
+    ],
+    [
+     107.0,
+     19.7
+    ],
+    [
+     107.2,
+     14.1
+    ],
+    [
+     108.2,
+     14.2
+    ],
+    [
+     108.2,
+     13.3
+    ],
+    [
+     108.9,
+     -16.7
+    ],
+    [
+     105.3,
+     -16.8
+    ],
+    [
+     100.2,
+     -16.9
+    ],
+    [
+     100.4,
+     -21.6
+    ],
+    [
+     100.6,
+     -27.6
+    ],
+    [
+     100.6,
+     -28.5
+    ],
+    [
+     100.7,
+     -29.7
+    ],
+    [
+     100.7,
+     -33.4
+    ],
+    [
+     102.3,
+     -33.3
+    ],
+    [
+     102.6,
+     -44.9
+    ],
+    [
+     100.5,
+     -44.9
+    ],
+    [
+     100.7,
+     -51.7
+    ],
+    [
+     99.9,
+     -51.7
+    ],
+    [
+     94.3,
+     -51.9
+    ],
+    [
+     78.1,
+     -52.3
+    ],
+    [
+     77.9,
+     -45.7
+    ],
+    [
+     76.6,
+     -45.7
+    ]
+   ],
+   [
+    [
+     -11.1,
+     -46.2
+    ],
+    [
+     -11.2,
+     -39.3
+    ],
+    [
+     -11.5,
+     -23.9
+    ],
+    [
+     42.7,
+     -22.9
+    ],
+    [
+     42.8,
+     -28.0
+    ],
+    [
+     48.1,
+     -27.9
+    ],
+    [
+     48.4,
+     -43.0
+    ],
+    [
+     42.8,
+     -43.1
+    ],
+    [
+     43.0,
+     -52.5
+    ],
+    [
+     6.0,
+     -53.2
+    ],
+    [
+     -10.9,
+     -53.5
+    ],
+    [
+     -11.1,
+     -46.2
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -43.3,
+    44.8,
+    30
+   ],
+   "y": [
+    -20.6,
+    20.9,
+    14
+   ],
+   "hundredths": [
+    "-52 -52 -35 -4 2 -1 -4 -10 -11 7 32 31 40 32",
+    "-33 -18 -5 7 9 5 5 10 17 24 38 40 47 40",
+    "3 12 12 15 16 21 27 29 37 37 47 55 58 49",
+    "20 22 25 32 38 44 48 49 51 53 60 64 67 53",
+    "28 34 55 57 64 68 69 68 69 73 74 71 71 64",
+    "67 61 78 89 94 99 98 89 84 87 88 83 78 75",
+    "121 90 100 118 125 117 112 105 98 94 94 94 87 78",
+    "134 108 124 141 141 135 128 121 114 108 102 100 99 83",
+    "146 123 144 155 157 151 144 137 131 124 117 111 110 92",
+    "161 139 162 173 172 166 159 152 145 138 131 125 115 94",
+    "175 155 171 180 185 180 172 163 155 147 140 133 122 103",
+    "199 174 181 188 200 193 185 178 170 162 155 147 133 110",
+    "205 190 194 208 228 219 205 192 179 169 161 153 136 114",
+    "199 196 224 259 254 240 226 212 198 185 172 158 142 122",
+    "206 201 231 257 247 236 223 210 196 182 168 155 142 122",
+    "208 201 214 244 234 223 214 202 190 176 162 152 132 120",
+    "211 206 222 234 226 211 200 189 181 169 156 142 127 118",
+    "216 206 229 227 219 210 198 181 168 163 153 132 120 119",
+    "216 199 220 217 209 201 192 183 173 158 148 134 122 117",
+    "222 197 212 208 200 193 186 180 174 168 154 136 121 114",
+    "228 197 211 210 204 197 191 186 175 165 155 139 122 110",
+    "224 195 208 214 209 201 189 175 161 151 151 133 120 107",
+    "224 197 210 220 209 196 182 167 150 133 137 125 111 102",
+    "225 200 217 230 219 202 184 167 148 125 116 109 104 99",
+    "231 200 211 225 219 203 185 166 147 121 106 102 100 94",
+    "239 198 203 209 207 200 184 166 144 122 113 103 98 89",
+    "245 199 195 196 191 186 179 165 143 130 121 109 101 93",
+    "245 206 190 183 172 172 170 161 138 125 118 110 106 105",
+    "239 212 195 183 173 165 157 144 129 116 106 101 104 105",
+    "243 221 204 189 176 164 155 144 128 114 103 98 101 94"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -36.3,
+   -13.6,
+   -2.02,
+   37.8,
+   14.8,
+   29.42
+  ],
+  "sqft": {
+   "deck": 676.7,
+   "door": 40.5,
+   "frame": 494.6,
+   "glass": 774.3,
+   "roof": 3981.4,
+   "trim": 1616.5,
+   "wood": 8584.6
+  }
+ }
+}

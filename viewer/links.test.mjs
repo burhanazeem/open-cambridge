@@ -160,7 +160,7 @@ test("returning to a plain Walk link resets the lighting, finishes, speed and cy
 
 test("Walk starts with street layers on and preserves explicit switches and simulation times", () => {
   const query = new URLSearchParams();
-  for (const name of ["stops", "cars", "riders", "art"]) {
+  for (const name of ["stops", "cars", "parked", "riders", "art"]) {
     assert.equal(layerValue(query, name), "1");
     setLayer(query, name, "1");
     assert.equal(query.has(name), false);

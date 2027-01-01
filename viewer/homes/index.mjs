@@ -1,3 +1,4 @@
+import { binSites, drawBins } from "./bins.mjs";
 import links from "./links.json" with { type:"json" };
 import { current, sameHouse } from "./identity.mjs";
 import { roofDetails } from "./roofs.mjs";
@@ -333,14 +334,23 @@ export function drawStudy(b, faces, style, spec, batch, streets, fine = true, ri
   return { ...made, windows:batch.panes.length - glass, boxes:batch.trim.length - trim };
 }
 
-export function residentialFronts(group, mats, streets, detail, lots, ground, x, y, riseAt, buildings) {
+export function residentialFronts(group, mats, streets, detail, lots, ground, x, y, riseAt, buildings, terrain) {
   const paving = paths(streets,lots,ground,mats.walk,x,y,Math.max(detail.windows,detail.entry),mats.grass);
   const batch = houseBatch(detail.facadeCell);
-  const shrubs=[];
+  const shrubs=[], bins=[];
   let nearby;
   return {
     shrubs,
     fitted: fittedSunroom,
+    bins(b, faces, site) {
+      if (!terrain || !buildings || studies[b[4]]) return;
+      const lot=lots[b[5][0]?.[0]];
+      const carts=binSites(b, faces, site, lot, streets, buildings, paving.nearby);
+      if (carts.length) {
+        (group.userData.illustratedBins ??= new Set()).add(b[4]);
+        bins.push(...carts);
+      }
+    },
     match: (b,adjusted,model) => match(b,lots,adjusted,model ?? null),
     upperRoof: (b,model) => eligible.has(b[4]) && seatedRoof(b,lots,model,riseAt),
     windowMask: (b,model,faces) => windowMask(b,lots,model,faces),
@@ -378,6 +388,6 @@ export function residentialFronts(group, mats, streets, detail, lots, ground, x,
       const more=elevations(b,faces,style,site,streets,batch,fine,spec,next,mask);
       return roof ? { ...more, roof } : more;
     },
-    flush() { return batch.flush(group,mats); },
+    flush() { drawBins(ground,bins,terrain); return batch.flush(group,mats); },
   };
 }

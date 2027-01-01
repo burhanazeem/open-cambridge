@@ -11,7 +11,7 @@ export function carCandidate({ x, y }, yaw, traffic, parked, clear) {
     const dx = point.x - x, dy = point.y - y;
     if (Math.abs(dx) > 25 || Math.abs(dy) > 25) return;
     const s = Math.sin(point.heading), c = Math.cos(point.heading);
-    const width = body.kind === "truck" ? 4.1 : body.car?.service === "ambulance" ? 3.75 : 3.1;
+    const width = body.kind === "plaid" ? 3.26 : body.kind === "truck" ? 4.1 : body.car?.service === "ambulance" ? 3.75 : 3.1;
     const end = Math.max(0, Math.abs(dx * s + dy * c) - body.size / 2);
     const side = Math.max(0, Math.abs(dx * c - dy * s) - width);
     const gap = Math.hypot(end, side);
@@ -32,12 +32,12 @@ export function carCandidate({ x, y }, yaw, traffic, parked, clear) {
   return found && { body: found, score: best };
 }
 
-// Mass Ave curbside models have no scheduled trip. Keep their own body,
+// Borrowable illustrations have no scheduled trip. Keep their own body,
 // color, bearing and exact parking position when handing them to Drive.
 export function curbCar(curb) {
   const { x, y, heading, kind, size, id } = curb;
   return {
-    id: "avenue-" + id, curb, kind, size, pose: { x, y, heading }, d: 0,
+    id: kind === "plaid" ? id : "avenue-" + id, curb, kind, size, pose: { x, y, heading }, d: 0,
     car: { service: null }, parked: true, speed: 0, away: 0, age: 1,
   };
 }

@@ -83,20 +83,87 @@ def grow(mask, feet):
     return out
 
 
-class City:
+class BlockFaces:
+    """Join the City centerlines into curb faces without measuring the pavement."""
+
+    def __init__(self, streets):
+        import numpy as np, shapely
+        self.np, self.shapely = np, shapely
+        self.streets = streets
+        self.segments, self.lengths = streets.segments, streets.lengths
+        self.lines = [shapely.linestrings(p) for _, p in self.segments]
+        self.faces = self.join_sides()
+
+    def face_id(self, n):
+        i, side, _ = self.faces[n][0]
+        return self.segments[i][0]["ID"] + "-" + "LR"[side]
+
+    def heading(self, i, end):
+        np, path = self.np, self.lines[i]
+        a = path.interpolate(path.length if end else 0)
+        b = path.interpolate(max(path.length - 25, 0) if end else min(25, path.length))
+        u = np.array([b.x - a.x, b.y - a.y])
+        return u / max(np.hypot(*u), 1e-6)
+
+    def join_sides(self):
+        """Join segment sides through nodes where no other street leaves on that side."""
+        np, link, angle = self.np, {}, lambda w: math.atan2(w[1], w[0])
+        for legs in self.streets.nodes.values():
+            for i, end in legs:
+                name, u = self.segments[i][0]["Street"], self.heading(i, end)
+                same = [(float(u @ self.heading(j, f)), j, f) for j, f in legs if j != i and self.segments[j][0]["Street"] == name]
+                if not same or min(same)[0] > -.6:
+                    continue
+                _, j, f = min(same)
+                v = self.heading(j, f)
+                if min((float(self.heading(q, g) @ v), q) for q, g in legs if q != j and self.segments[q][0]["Street"] == name)[1] != i:
+                    continue
+                turn = (angle(v) - angle(u)) % (2 * math.pi)
+                used = {(angle(self.heading(q, g)) - angle(u)) % (2 * math.pi) < turn for q, g in legs if q not in (i, j)}
+                for left in {True, False} - used:
+                    # Left of a heading away from the node is left of the line at its start and right at its end.
+                    link[i, int(left == bool(end)), end] = j, int(left != bool(f)), f
+        def follow(i, side, end):
+            out, seen = [], {(i, side)}
+            while (i, side, end) in link:
+                i, side, f = link[i, side, end]
+                if (i, side) in seen:
+                    break
+                seen.add((i, side))
+                out.append((i, side, f))
+                end = 1 - f
+            return out
+        done, faces = set(), []
+        for i in range(len(self.segments)):
+            for side in (0, 1):
+                if (i, side) in done:
+                    continue
+                before, after = follow(i, side, 0), follow(i, side, 1)
+                chain = [(j, k, f == 0) for j, k, f in before[::-1]] + [(i, side, False)] + [(j, k, f == 1) for j, k, f in after]
+                chain = [c for c in chain if c[:2] not in done]
+                done |= {c[:2] for c in chain}
+                faces.append(chain)
+        return faces
+
+
+class City(BlockFaces):
     """One station per foot of centerline, with flags for the curb on each side."""
     def __init__(self):
-        import numpy as np, shapely
         from streetnames import Streets
-        self.np, self.shapely = np, shapely
-        self.streets = Streets()
-        self.segments, self.lengths = self.streets.segments, self.streets.lengths
-        self.lines = [shapely.linestrings(p) for _, p in self.segments]
+        super().__init__(Streets())
         self.stations()
-        self.faces = self.join_sides()
+        self.index_faces()
         self.obstructions()
         self.stalls_and_meters()
         self.rules()
+
+    def index_faces(self):
+        np, faces = self.np, self.faces
+        self.face_of = {(i, side): n for n, chain in enumerate(faces) for i, side, _ in chain}
+        self.index = []
+        for chain in faces:
+            parts = [np.arange(self.first[i], self.first[i + 1])[::-1 if back else 1] for i, _, back in chain]
+            self.index.append((np.concatenate(parts), np.concatenate([np.full(len(p), c[1]) for p, c in zip(parts, chain)])))
 
     def layer(self, name):
         import shapefile
@@ -189,58 +256,6 @@ class City:
         # same point three feet in from each curb as in the study polygons.
         at = self.curb - self.out * 3
         self.in_city = shapely.contains_xy(outline, at[:, :, 0], at[:, :, 1])
-
-    def heading(self, i, end):
-        np, path = self.np, self.lines[i]
-        a = path.interpolate(path.length if end else 0)
-        b = path.interpolate(max(path.length - 25, 0) if end else min(25, path.length))
-        u = np.array([b.x - a.x, b.y - a.y])
-        return u / max(np.hypot(*u), 1e-6)
-
-    def join_sides(self):
-        """Join segment sides through nodes where no other street leaves on that side."""
-        np, link, angle = self.np, {}, lambda w: math.atan2(w[1], w[0])
-        for legs in self.streets.nodes.values():
-            for i, end in legs:
-                name, u = self.segments[i][0]["Street"], self.heading(i, end)
-                same = [(float(u @ self.heading(j, f)), j, f) for j, f in legs if j != i and self.segments[j][0]["Street"] == name]
-                if not same or min(same)[0] > -.6:
-                    continue
-                _, j, f = min(same)
-                v = self.heading(j, f)
-                if min((float(self.heading(q, g) @ v), q) for q, g in legs if q != j and self.segments[q][0]["Street"] == name)[1] != i:
-                    continue
-                turn = (angle(v) - angle(u)) % (2 * math.pi)
-                used = {(angle(self.heading(q, g)) - angle(u)) % (2 * math.pi) < turn for q, g in legs if q not in (i, j)}
-                for left in {True, False} - used:
-                    # Left of a heading away from the node is left of the line at its start and right at its end.
-                    link[i, int(left == bool(end)), end] = j, int(left != bool(f)), f
-        def follow(i, side, end):
-            out, seen = [], {(i, side)}
-            while (i, side, end) in link:
-                i, side, f = link[i, side, end]
-                if (i, side) in seen:
-                    break
-                seen.add((i, side))
-                out.append((i, side, f))
-                end = 1 - f
-            return out
-        done, faces = set(), []
-        for i in range(len(self.segments)):
-            for side in (0, 1):
-                if (i, side) in done:
-                    continue
-                before, after = follow(i, side, 0), follow(i, side, 1)
-                chain = [(j, k, f == 0) for j, k, f in before[::-1]] + [(i, side, False)] + [(j, k, f == 1) for j, k, f in after]
-                chain = [c for c in chain if c[:2] not in done]
-                done |= {c[:2] for c in chain}
-                faces.append(chain)
-        self.face_of = {(i, side): n for n, chain in enumerate(faces) for i, side, _ in chain}
-        self.index = []
-        for chain in faces:
-            parts = [np.arange(self.first[i], self.first[i + 1])[::-1 if back else 1] for i, _, back in chain]
-            self.index.append((np.concatenate(parts), np.concatenate([np.full(len(p), c[1]) for p, c in zip(parts, chain)])))
-        return faces
 
     def blank(self):
         return self.np.zeros((self.count, 2), bool)
@@ -545,7 +560,7 @@ def describe(city):
         # Retain even a short fragment if it carries a mapped stall.
         if curb.sum() < 10 and not any(marked[n] for _, marked in totals.values()):
             continue
-        i, side, _ = city.faces[n][0]
+        i = city.faces[n][0][0]
         left, feet = curb.copy(), {}
         _, corner, crosswalk, driveway, hydrant, bus = city.clear(n, s["corner"], s["crosswalk"])
         for name, flag in (("corner_ft", corner), ("crosswalk_ft", crosswalk), ("driveway_ft", driveway), ("hydrant_ft", hydrant),
@@ -584,7 +599,7 @@ def describe(city):
         basis = "schedule" if unmetered and listed else "tickets" if unmetered else ""
         basis = "+".join(filter(None, ("marked" if stalls else "", basis))) or "none counted"
         low, central, high = (int(totals[name][0][n] + totals[name][1][n]) for name in SCENARIOS)
-        name = city.segments[i][0]["ID"] + "-" + "LR"[side]
+        name = city.face_id(n)
         if name in fixes:
             low = central = high = int(fixes[name]["spaces"])
             flags, basis = ["corrected"], "correction"

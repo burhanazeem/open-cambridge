@@ -351,8 +351,10 @@ test("traffic finishing its startup, changing time or failing leaves the airborn
     cars: null, carsLoading: null, carsRequest: 0, carsURL: null, carsAsked: false, carsMoved: false, carsUI: 0,
     cambridgeClock: () => ({ day, minute }), dirty: false,
   }, "saveCars", "offerCars", "getOut");
-  const { showCars, setCarTime } = lift(["showCars", "setCarTime"], env);
+  const { loadTraffic, showCars, setCarTime } = lift(["loadTraffic", "showCars", "setCarTime"], env);
+  const parking = loadTraffic();
   const pending = showCars(true, {}, { quiet: true });
+  assert.equal(env.carsLoading, parking, "the traffic switch reuses the pending curbside load");
   const pilot = env.ride = { drone: true, craft: { z: 200 } };
   await extras.arrive();
   await pending;

@@ -80,12 +80,16 @@ test("Dry nights light windows and lamp heads without a reflection pass or extra
   buildings.add(pane);
   const original = pane.material;
   const renderer = { getDrawingBufferSize: size => size.set(800, 600) };
-  const effect = afterRain(city, renderer, ground, buildings, null, null, false);
+  const lateNight = { value: true };
+  const effect = afterRain(city, renderer, ground, buildings, null, null, false, lateNight);
   effect.beforeDraw(new T.PerspectiveCamera());
   assert.equal(city.children.length, 1);
   assert.ok(city.children[0].isPoints);
   assert.equal(city.children[0].material.uniforms.height.value, 600);
   assert.notEqual(pane.material, original);
+  const shader = { ...T.ShaderLib.lambert, uniforms: {} };
+  pane.material.onBeforeCompile(shader);
+  assert.equal(shader.uniforms.lateNight, lateNight, "dry lamps update even when the batch stays in place");
   effect.dispose();
   assert.equal(pane.material, original);
   assert.equal(city.children.length, 0);

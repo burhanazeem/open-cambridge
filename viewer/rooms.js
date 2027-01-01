@@ -17,6 +17,7 @@ vec4 ocDice(float seed){ return vec4(ocHash(seed),ocHash(seed+1.7),ocHash(seed+3
 export const roomGLSL = /* @__PURE__ */ (() => `
 ${diceGLSL}
 uniform float ocDay, ocGlow;
+uniform bool ocLateNight;
 float ocHash2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float ocBox(vec2 p, vec2 a, vec2 b, float s){
   vec2 q = smoothstep(a-s,a+s,p)*(1.-smoothstep(b-s,b+s,p));
@@ -44,7 +45,10 @@ vec3 ocRoom(vec2 p, vec3 d, vec4 room, vec4 pane, vec4 dice, vec3 sunIn, bool li
     : (a<.26 ? vec3(.62,.51,.35) : a<.46 ? vec3(.44,.43,.32) : a<.62 ? vec3(.28,.37,.45) : a<.8 ? vec3(.58,.33,.23) : vec3(.62,.56,.46));
   if (office) paint = mix(vec3(.50,.48,.43),vec3(.34,.41,.45),step(.5,a));
   vec3 col, glowing = vec3(0.);
-  float lit = step(shop ? .06 : office ? .60-.25*ocGlow : .72-.36*ocGlow, b);
+  // Keep a subset of the evening lamps on, with the same choice for both sashes.
+  float threshold = shop ? .06 : office ? .60-.25*ocGlow : .72-.36*ocGlow;
+  if (ocLateNight) threshold = shop ? .56 : office ? .86 : .78;
+  float lit = step(threshold, b);
   if (flat_) {
     if (d.y>0.) {
       col = vec3(.60,.56,.48);

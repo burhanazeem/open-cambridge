@@ -1,8 +1,8 @@
 // Planar contact in feet and seconds. Heading and angular velocity are
 // clockwise from north. Mass is relative to a sedan.
 const { abs, sin, cos, hypot, max, min, sign } = Math;
-const mass = { sedan: 1, wagon: 1.05, suv: 1.3, pickup: 1.6, van: 1.75, truck: 3.6 };
-const width = o => o.bike ? 1.2 : o.kind === "truck" ? 4.1 : o.service === "ambulance" ? 3.75 : 3.1;
+const mass = { plaid: 1.36, sedan: 1, wagon: 1.05, suv: 1.3, pickup: 1.6, van: 1.75, truck: 3.6 };
+const width = o => o.bike ? 1.2 : o.kind === "plaid" ? 3.26 : o.kind === "truck" ? 4.1 : o.service === "ambulance" ? 3.75 : 3.1;
 const inverseMass = o => o.fixed ? 0 : 1 / (mass[o.kind] ?? 1);
 const limit = (x, cap) => max(-cap, min(cap, x));
 

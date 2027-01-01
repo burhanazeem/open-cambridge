@@ -1277,3 +1277,73 @@ All three unmeshed records shared taller neighbors' height values. No duplicate 
 | 7163 | 44.2 | 5,562 at 12.3 | 653 | 15.7 / 17.9 / 31.1 | 15.7 main roof with 19.1 parapet ends. Isolated high returns near the neighboring edge are excluded. |
 | 16740 | 43.5 | 3,322 at 12.1 | 2,785 | 26.7 / 28.7 / 29.1 | 10.7 rear, front roof slopes from 29 to 26 with two trim peaks estimated at 31.1. The short intermediate step is simplified. |
 | 7029 | 62.0 | 1,085 at 11.0 | 1,376 | 28.7 / 32.2 / 33.0 | 28.7 main roof with small estimated 32.6 screens. |
+
+### Shell station at 187 Magazine Street
+
+The City records the station below the landmark sign as two features. Row [3570](../walk.html#F_760427_2955235~row-3570) is the open canopy. Row [3591](../walk.html#F_760473_2955304~row-3591) is the service building. The drawing is in [neighborhood-shell-station.mjs](../viewer/neighborhood-shell-station.mjs). The sign is described with [Magazine Beach](magazine-beach.md).
+
+**Measured.** Both roofs come from the City model, dated 2018-04-12 for the canopy and 2010-04-14 for the building. The [USGS lidar of spring 2021](https://www.fisheries.noaa.gov/inport/item/69417) agrees with the canopy at 16.2 ft along the edges and 18.1 ft at the ridge. It also shows the two low island roofs, 10 to 11 ft up, passing the canopy's edges. The [state's 2025 aerial](https://www.mass.gov/info-details/massgis-data-2025-aerial-imagery) places the corner sign.
+
+**What the photographs show.** Checked on 2026-12-31. The drawing contains no photographs.
+
+- [Nadya Peek, 22 August 2008](https://commons.wikimedia.org/wiki/File:Shell_spectacular_sign_in_2008.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), shows the canopy, pumps, kiosk and corner sign from the south.
+- [4300streetcar, 26 December 2022](https://commons.wikimedia.org/wiki/File:Shell_gas_station_and_sign_in_Cambridge_December_2022.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shows the same canopy and kiosk from Magazine Street, with the white service building beside them.
+
+**What the drawing changes.** The City model stands the canopy on four piers 1.5 ft thick. The photographs show slim posts on two islands, so the near drawing removes the piers. The original shape still sets the footprint, movement and Geometry.
+
+**Estimated.** The size of the kiosk, pumps and posts. The garage doors on the southwest wall, which neither photograph shows directly. The corner sign's height. No prices are drawn, and a plain scallop stands for the company's mark. The name and mark belong to their owner.
+
+### George Close Building
+
+The George Close Building at 243 Broadway (row 14644) is a six-story brick
+candy factory from 1879, now apartments. Its walls and roofs stay on the City's
+2010 model. The 2021 lidar agrees with that model, and puts the big cornice
+below the top floor at 65 feet.
+
+Daderot's 2011 photograph (CC0) shows the Broadway and Windsor Street fronts.
+Floor heights and window spacing were scaled from it. The west side and the
+back are estimated, and the rooftop equipment is simplified from the lidar.
+
+### B&B Chemical Company building
+
+The white brick building with the clock at 784 Memorial Drive is row 4021. Row
+3949 is the office block behind it and shares its address.
+
+The City's 2010 model fills the space below the round entrance canopy and stands
+about 3 to 7 ft taller than the 2021 lidar. The illustration keeps the City outline and
+moves the model's own corners: the canopy's edge becomes the curved lobby wall, and
+each roof drops to the height of its parapet in the lidar. Those are 42.8 ft for the
+wings, 52.3 ft for the setback floor, 54.3 ft at the back and 74 ft for the tower.
+The roofs inside the parapets really sit 1 to 3 ft lower.
+
+Three photographs by Daderot from 2009 (public domain) show the entrance, the clock
+tower and the north corner. One by Antony-22 from 2023 (CC BY-SA 4.0) shows the
+building across the river. Windows, glass block, the canopy and the clock were scaled
+from them. The south end, the back and its windows are estimated, and the
+rooftop equipment is simplified from the lidar.
+
+### Former Beth Israel Synagogue
+
+The brick synagogue at 238 Columbia Street (row 15860), now condominiums, dates
+from the early 1900s. Its walls, gable and two pointed towers stay on the City's 2010
+model, which agrees with the 2021 lidar. The drawing adds eaves around the towers and
+the front gable, which the model leaves out.
+
+Tim Pierce's 2010 photograph (CC BY-SA 3.0) shows the Columbia Street front and the
+south side of the taller tower. Openings and stonework were scaled from it. The
+shorter tower's windows are partly hidden by a tree and mirror the taller one. The
+other sides, their windows and the plain stone panels over the arch are estimated.
+
+### Margaret Fuller House
+
+The house at 71 Cherry Street (row 17482) dates from 1807. Its walls, hip roof and
+lean-to stay on the City's 2010 model, which agrees with the 2021 lidar. The model
+fills the front porch as a solid block, so the near drawing folds that block into the
+wall and draws an open porch with columns and steps. The City outline still sets the
+footprint, movement and Geometry.
+
+Daderot's 2007 photograph (CC BY-SA 3.0) shows the whole five-bay front and the Eaton
+Street side partway through repainting. Midnightdreary's from July 2008 (CC BY-SA 3.0)
+shows the finished yellow clapboards, white trim and red basement. Windows were scaled
+from both. The back, the north side and the steps' lower half are estimated. The low
+later wing to the north is left plain, because neither photograph shows it.

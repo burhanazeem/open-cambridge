@@ -69,7 +69,7 @@ varying vec3 ray;
 uniform vec3 towardSun, towardMoon, high, low, halo, horizon;
 uniform float cloudBias, nightFactor, mist, dusk, veil;
 uniform vec2 cloudShift;
-uniform bool lite;
+uniform bool lite, lateNight;
 ${streetSkyGLSL}
 void main(){
   vec3 dir = normalize(ray);
@@ -89,6 +89,14 @@ void main(){
   if (cloudBias > -.5) n = lite ? oc_noise(uv*1.1) : oc_cloudDensity(uv);
   float density = smoothstep(.40,.64,n + cloudBias);
   float cover = density * smoothstep(.015,.16,h);
+  if (lateNight) {
+    // A low band of city light dies out below the stars. Leave a clear
+    // opening in the thin cloud deck around the fixed moon.
+    sky = mix(high,low,exp(-5.4*h));
+    sky += vec3(.044,.018,.007) * smoothstep(.3,.95,g) * exp(-14.*h);
+    sky = mix(horizon,sky,smoothstep(0.,.085,h));
+    cover *= 1. - smoothstep(.94,.995,g);
+  }
   float rim = 4. * density * (1. - density);
   float sunset = sun * (1. - smoothstep(.05,.34,towardSun.y));
   vec3 shade = mix(high,low,.58)*.76;
@@ -124,6 +132,16 @@ void main(){
     float glow = .12/(1. + 850.*d*d) + .038/(1. + 60.*d*d);
     sky += vec3(.61,.76,1.) * glow * clearSky;
     vec3 pearl = mix(vec3(1.,.96,.81),vec3(.69,.78,.94),smoothstep(.004,.02,d));
+    if (lateNight) {
+      sky += halo * (.046/(1. + 32.*d*d) + .18/(1. + 2700.*d*d));
+      if (disc > 0. && !lite) {
+        // Soft lunar maria in a tangent plane. Only shade the small disc.
+        vec3 right = normalize(cross(towardMoon,vec3(0.,1.,0.)));
+        vec2 face = vec2(dot(dir,right),dot(dir,cross(right,towardMoon))) / .018;
+        float maria = .72*oc_noise(face*2.6 + 7.3) + .28*oc_noise(face*6.4);
+        pearl *= 1. - .26*smoothstep(.43,.73,maria);
+      }
+    }
     sky = mix(sky,pearl,disc*clearSky);
   }
   sky = mix(horizon,sky,smoothstep(0.,.09,h) * (1. - veil*(1. - smoothstep(0.,.48,h))));

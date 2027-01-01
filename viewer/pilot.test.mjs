@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { Group } from "three";
-import { addPilot, buildPilot, cityShapes, mountPilot, pilotTransfers, selectPilot, walkPilot } from "./pilot.js";
+import { addPilot, buildPilot, cityShapes, mountPilot, photographed, pilotTransfers, selectPilot, walkPilot } from "./pilot.js";
 import { dispose } from "./dispose.js";
 
 function transferPilot(selected) {
@@ -128,11 +128,13 @@ test("background sites yield to a registered City mesh, featured studies and amb
   const byId = new Map();
   for (const b of B) byId.set(b[0], byId.has(b[0]) ? null : b);
   const all = selectPilot(0, 0, Infinity), meshed = cityShapes(byId);
-  assert.equal(meshed.size, 77);
+  // 77 background sites, and the Baldwin School, which has its own model.
+  assert.deepEqual([...photographed], ["214-12"]);
+  assert.equal(meshed.size, 78);
   for (const site of all) {
-    const expected = !site.main && !!byId.get(site.id)?.[6];
+    const expected = (!site.main || photographed.has(site.id)) && !!byId.get(site.id)?.[6];
     assert.equal(meshed.has(site.id), expected, site.id);
-    if (expected) assert.equal(site.faces.length, 0, "an authored roof is never replaced");
+    if (expected && !site.main) assert.equal(site.faces.length, 0, "an authored roof is never replaced");
   }
   // 31 Mellen St has a pitched roof in the City model and none in the study.
   assert.ok(meshed.has("226-29"));

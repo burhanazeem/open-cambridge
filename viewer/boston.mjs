@@ -19,9 +19,12 @@ import { bostonBank } from "./boston-bank.mjs";
 import { riverWater } from "./memorial-water.mjs";
 import shores from "../walk/memorial-waterfront.json" with { type: "json" };
 import { campusClearings } from "./boston-campuses.mjs";
+import { esplanadeGap } from "./esplanade.mjs";
 import { underComputingCenter } from "./boston-cds.mjs";
 import { kit, landmarks, REPLACED } from "./boston-landmarks.mjs";
+import { footprint as hatchShell } from "./hatch-shell.mjs";
 import { clearing as newell } from "./newell-boathouse.mjs";
+import { clearing as union } from "./union-boathouse.mjs";
 import { riverCrossings } from "./walk-surface.mjs";
 
 const TILE = 2600;
@@ -31,10 +34,10 @@ const WATER_TOO = [[[-3617, -3074], [-3531, -3033], [-3623, -2839], [-3726, -288
 
 // Newell Boathouse and the river bridges are drawn by hand from photographs. Scenery stays off them,
 // and off any bridge added to riverCrossings later.
-export const handDrawn = (x, y, room = 0) => newell(x, y) || riverCrossings.some(([span]) => {
+export const handDrawn = (x, y, room = 0) => newell(x, y) || union(x, y, room / 4) || riverCrossings.some(([span]) => {
   const [s, o] = span.station(x, y), [right, left] = span.edges(s);
   return s > span.from && s < span.to && o > right - room && o < left + room;
-});
+}) || hatchShell(x, y, room / 4);
 export const BRICK = [0x9b6a59, 0x8c5e50, 0xa67663, 0x7f584c, 0x96685a, 0xa98570], WOOD = [0xcfc8b8, 0xb9bfc0, 0xc9b48f, 0xa9b19d, 0xd8d3c8, 0x9fb0ba];
 export const STONE = [0xb7aea0, 0xa59c90, 0xc3bcb0, 0x9c948b, 0xb39d86], GLASS = [0x5f7d8f, 0x6d8894, 0x4f6d7f, 0x7b939c, 0x58727a];
 const ROOF = [0x8d8c88, 0x7f8083, 0xa09d95, 0x74736f], PITCHED = [0x5f5e61, 0x6d655f, 0x55585d, 0x6b5a52];
@@ -523,7 +526,7 @@ export function* bostonSteps({ data, map = null, roads = null, river = null, com
   ground.name = "Boston ground";
   group.add(ground);
   yield;
-  yield* bostonBank(group, data.shore, handDrawn, hazy);
+  yield* bostonBank(group, data.shore, (x, y, room) => handDrawn(x, y, room) || esplanadeGap(x, y, room), hazy);
   yield;
 
   const { step, cols, values } = data.grid;
@@ -549,7 +552,7 @@ export function* bostonSteps({ data, map = null, roads = null, river = null, com
   const fields = fieldLights(tile,kit,groundAt);
   for (let i = 0; i < data.trees.length; i += 3) {
     const x = data.trees[i], y = data.trees[i+1];
-    if (planted.has(spot(x,y)) || underComputingCenter(x,y) || campusClearings.some(r => inside(r,x,y))) continue;
+    if (planted.has(spot(x,y)) || underComputingCenter(x,y) || esplanadeGap(x,y,4) || campusClearings.some(r => inside(r,x,y))) continue;
     if (!fields.replace(x,y,data.trees[i+2])) tile(x,y).trees.push(i);
   }
   const { walls, leaf } = yield* fill(group, { tiles, trees: data.trees, groundAt, compact, detailed });

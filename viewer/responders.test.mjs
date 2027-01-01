@@ -162,3 +162,27 @@ test("Responder previews pass parked cars, queue at crossings and keep the engin
     assert.ok(trip.d - start > 600, role + " made progress");
   }
 });
+
+test("yielding on DeWolfe leaves the fire engine's turn into Memorial clear", () => {
+  // Two trips reach adjacent corners together. The usual 22-foot stop on
+  // this short approach is still inside the sweep of the truck.
+  const city = read(data());
+  function car(id, nodes) {
+    const legs = nodes.slice(1).map((to, i) => {
+      const k = city.streets.findIndex(s => s.from === nodes[i] && s.to === to);
+      const start = i ? 1 + (i - 1) / 60 : 0, arrive = 1 + i / 60;
+      return { k, a: 0, b: 1, start, arrive, leave: arrive };
+    });
+    return { id, service: id === "fire" ? "fire" : null, shade: .0012, start: 0, end: legs.at(-1).arrive, trip: {}, legs };
+  }
+  const pair = [
+    car("fire", [1570, 1491, 1485, 1456]),
+    car("sedan", [1426, 1475, 1491, 1485, 1456]),
+  ];
+  const nearby = () => pair, crowd = drivers(city, c => c.service ? "truck" : "sedan");
+  for (let i = 0; i <= 110; i++) {
+    const [engine, sedan] = crowd.update(nearby, 1 + i / 600, -1390, -3200, 950, i ? .1 : 0);
+    assert.ok(!overlaps(engine, engine.pose, sedan, sedan.pose), "overlap at frame " + i);
+  }
+  assert.ok(crowd.cars.get("fire").leg >= 2 && crowd.cars.get("sedan").leg >= 2);
+});

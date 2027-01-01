@@ -451,7 +451,7 @@ def main():
             q = "weekend" if d != "weekday" else next(p for p, (_, hs) in trips.PERIODS.items() if h in hs)
             pace[d].append([list(trips.PERIODS).index(q), round(share(d, h) / float(hourly[q].sum()), 4)])
     print("trips", len(routes), "exits", len(gates), "streets without a trip", len(unused), [rows[k][0] for k in unused][:12], fit)
-    for row, beside, curb in zip(rows, lanes.measure(rows, WIDE), lanes.spaces(rows, ids, project)):
+    for row, beside, curb in zip(rows, lanes.measure(rows, WIDE), lanes.spaces(rows, ids, project, (OX, OY))):
         *beside, inner = beside
         row += [*beside, curb] + ([inner] if inner is not None else [])
     print("street directions with two lanes", sum(len(r) > 12 for r in rows))

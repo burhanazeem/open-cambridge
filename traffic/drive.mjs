@@ -260,12 +260,19 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
     if (ahead.line === leg.line) return;
     if (b.d < leg.enter && ahead.end - a.d <= 35 && (a.car.service || ahead.end - a.d >= 22) &&
         city.streets[ahead.k].to === city.streets[leg.k].from) {
-      const line = pose(a.path, ahead.end);
-      for (let d = b.d; d < leg.enter + b.size; d += 4) {
-        if (overlaps(b, pose(b.path, d), a, line)) {
-          a.stop = Math.min(a.stop, ahead.end - 22);
-          return;
-        }
+      const inTurn = at => {
+        const line = pose(a.path, at);
+        for (let d = b.d; d < leg.enter + b.size; d += 4)
+          if (overlaps(b, pose(b.path, d), a, line)) return true;
+        return false;
+      };
+      if (inTurn(ahead.end)) {
+        // On a short approach even the usual waiting point can lie on
+        // the responder's turn. Stop earlier while there is still room.
+        let stop = ahead.end - 22;
+        while (stop > a.d && inTurn(stop)) stop -= 4;
+        a.stop = Math.min(a.stop, stop);
+        return;
       }
     }
     // If a car waiting at an acute corner occupies the turn itself, it
@@ -345,7 +352,23 @@ export function drivers(city, kindOf = () => "sedan", blocked = () => false) {
           for (const b of inTheWay) brake(b, 6.5);
           for (const b of bikes) brake(b, 4.2);
         }
-        if (o.fresh) { o.d = clamp(goal, 0, o.path.length); o.speed = 0; return; }
+        if (o.fresh) {
+          // At the edge of view a trip can arrive on schedule in the middle
+          // of a delayed queue. Join the back if there isn't a gap to enter.
+          for (let j = i + 1; j < line.length; j++) {
+            const q = line[j];
+            if (q.fresh) continue;
+            const at = leg.end + leg.remaining - left(q), room = (q.size + o.size) / 2 + GAP;
+            if (goal >= at + room) break;
+            goal = Math.min(goal, at - room);
+          }
+          o.d = clamp(goal, 0, o.path.length);
+          o.speed = 0;
+          return;
+        }
+        // The arrival just moved behind us. The next admission pass will
+        // sort it there. Don't brake for its old position in the meantime.
+        if (ahead?.fresh && left(ahead) > left(o)) return;
         // Wait at the curb for a gap before pulling out.
         if (o.d < 1 && !o.leg && o.car.trip.startsParked && late < PATIENCE &&
             line.some((q) => q !== o && q.d > 1 && left(q) - left(o) < 45 && left(o) - left(q) < 22)) { o.speed = 0; return; }

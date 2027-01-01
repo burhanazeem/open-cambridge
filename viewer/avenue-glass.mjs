@@ -271,6 +271,7 @@ const fragmentShader = `
   varying vec3 point, outward;
   uniform vec3 high, low, towardSun;
   uniform float nightFactor, dusk, cloudBias;
+  uniform bool lateNight;
   float dark;
   ${streetSkyGLSL}
   ${projection}
@@ -325,9 +326,10 @@ const fragmentShader = `
     #else
     // Commercial displays are illuminated even in daylight. Upper rooms
     // stay quieter, with separate blinds and a stable night occupancy seed.
-    float lit = step(.64,fract(id*13.274+.517));
+    float lit = step(lateNight ? .81 : .64,fract(id*13.274+.517));
     float power = mix((.04+.12*office+.72*dark)*lit*(.54+.43*variation),
                       (.21+.13*variation+.15*dark)*(1.-.36*door)*(1.-.46*lobby),shop);
+    if (lateNight && shop>.5 && fract(id*7.31+.12)<.57) power *= .14;
     vec3 tint = mix(vec3(1.,.65,.37),vec3(.74,.85,1.),office*(.31+.64*variation)+.53*lobby);
     vec3 inside = vec3(.027,.032,.036)*(1.-dark*.9)+tint*.19*power;
     if(pixel<.19) {
@@ -395,6 +397,7 @@ export function avenueGlass(T, sky, field, mobile = false, clear = false, finish
       low: sky.low,
       towardSun: sky.towardSun,
       nightFactor: sky.nightFactor,
+      lateNight: sky.lateNight ?? { value: false },
       dusk: sky.dusk,
       cloudBias: sky.cloudBias,
       bwInterior: { value: atlas?.map ?? null },

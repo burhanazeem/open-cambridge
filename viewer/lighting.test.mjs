@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { createLighting, lightName } from "./lighting.js";
+import { art } from "./architecture.js";
+import { createAtmosphere } from "./atmosphere.mjs";
 
 function setup() {
   const sun = new T.DirectionalLight();
@@ -23,7 +25,7 @@ test("Unrecognized lighting links open in daylight", () => {
 test("Every sky draws at far depth after opaque buildings and before transparent weather", () => {
   const { dome, lighting } = setup();
   const live = { name: "rain", offset: [120, 90, 50], cloudBias: 0.3, nightFactor: 0.2 };
-  for (const name of ["day", "morning", "golden", "autumn", "springAfterRain", "blueHourEmber", "rain", "live", "day"]) {
+  for (const name of ["day", "morning", "golden", "autumn", "springAfterRain", "blueHourEmber", "lateNight", "rain", "live", "day"]) {
     lighting.set(name, false, false, live);
     const material = dome.material;
     assert.ok(dome.visible && dome.renderOrder > 0 && dome.renderOrder < 20);
@@ -57,7 +59,7 @@ test("The sky follows the sun when the scene moves between blocks", () => {
 test("Geometry ignores the light preset and restores the original neutral view", () => {
   const { sun, fill, dome, fog, lighting } = setup();
   const material = dome.material;
-  for (const name of ["morning", "golden", "rain", "day", "springAfterRain", "blueHourEmber"]) {
+  for (const name of ["morning", "golden", "rain", "day", "springAfterRain", "blueHourEmber", "lateNight"]) {
     lighting.set(name, false);
     assert.ok(dome.visible);
     assert.ok(sun.castShadow);
@@ -71,6 +73,54 @@ test("Geometry ignores the light preset and restores the original neutral view",
     assert.equal(fill.color.getHex(), 0xf6fbff);
     assert.equal(fill.groundColor.getHex(), 0xeadac8);
     assert.equal(fog.color.getHex(), 0xe7e8dc);
+  }
+});
+
+test("Late night keeps the moon, shadows and glass aligned even in the river corridor", () => {
+  const { sun, fill, dome, fog, background } = setup();
+  const lighting = createLighting(sun, fill, dome, fog, background, null, createAtmosphere());
+  const u = lighting.windowSky, tree = new T.Mesh(), trees = new T.Group().add(tree);
+  const live = { name: "blueHourEmber", offset: [-100, 30, 60], moon: [100, 20, -60],
+    cloudBias: .45, nightFactor: 1, foggy: true };
+  for (const compact of [false, true]) {
+    lighting.set("live", false, compact, live);
+    assert.ok(lighting.drift([3, 2], 1));
+    assert.equal(lighting.set("lateNight", false, compact), !compact);
+    lighting.setFog(false, false);
+    lighting.tintTrees(trees);
+    assert.equal(tree.material.color.getHex(), 0x525e85);
+    assert.equal(fog.density, .0011);
+    assert.equal(art.lateNight.value, true);
+    assert.equal(art.glow.value, 1);
+    assert.equal(u.nightFactor.value, 1);
+    assert.equal(u.dusk.value, 0);
+    assert.equal(u.lite.value, compact);
+    assert.equal(lighting.drift([3, 2], 1), false);
+    assert.deepEqual(u.cloudShift.value.toArray(), [0, 0]);
+    for (const corridor of [true, false]) {
+      lighting.corridor(corridor);
+      lighting.aim(corridor ? 5540 : 12, -3500);
+      const moon = dome.material.uniforms.towardMoon.value;
+      assert.ok(moon.distanceTo(sun.position.clone().sub(sun.target.position).normalize()) < 1e-6);
+      assert.ok(moon.distanceTo(u.towardSun.value) < 1e-6);
+      assert.ok(moon.x > 0 && moon.z > 0 && moon.y > .25 && moon.y < .35);
+      assert.ok(sun.color.b > sun.color.r && sun.intensity > 0 && sun.intensity < .5);
+      assert.equal(dome.material.uniforms.clearFraction.value, 0);
+      assert.equal(dome.material.uniforms.veil.value, 0);
+    }
+    lighting.set("live", false, compact, live);
+    assert.equal(u.lateNight.value, false);
+    assert.equal(art.lateNight.value, false);
+    assert.equal(dome.material.uniforms.veil.value, 1);
+    assert.equal(u.high.value.getHex(), 0x101634);
+    assert.ok(lighting.drift([3, 2], 1));
+    lighting.set("lateNight", false, compact);
+    lighting.set("blueHourEmber", false, compact);
+    assert.equal(u.nightFactor.value, 0);
+    assert.equal(u.lateNight.value, false);
+    assert.equal(art.lateNight.value, false);
+    assert.equal(u.low.value.getHex(), 0xc68c74);
+    assert.equal(background.getHex(), compact ? 0x4a5578 : 0xcfe6ee);
   }
 });
 

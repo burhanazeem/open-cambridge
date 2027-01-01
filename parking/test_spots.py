@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 import spots
 
 
@@ -78,6 +79,31 @@ class Placement(unittest.TestCase):
     def test_room_for_traffic(self):
         self.assertEqual(self.street().room(0, 10, 0, 1, "Main St", False), 34)
         self.assertEqual(self.street().room(0, 10, 0, 1, "Main St", True), 26)
+
+
+@unittest.skipUnless(find_spec("shapely") and find_spec("numpy"), "needs shapely and numpy")
+class JoinedFace(unittest.TestCase):
+    def test_distribute_once_along_two_segments(self):
+        from types import SimpleNamespace
+        from parking.build import BlockFaces
+        from traffic.lanes import face_spaces
+
+        # B is digitized backwards. C is a separate, closer centerline with
+        # the same street name. It is not part of the A-L parking face.
+        segments = [
+            ({"ID": "A", "Street": "Main St"}, [(1000, 2000), (1100, 2000)]),
+            ({"ID": "B", "Street": "Main St"}, [(1200, 2000), (1100, 2000)]),
+            ({"ID": "C", "Street": "Main St"}, [(1000, 2020), (1200, 2020)]),
+        ]
+        streets = SimpleNamespace(segments=segments, lengths=[100, 100, 200], nodes={1: [(0, 1), (1, 1)]})
+        feature = {
+            "properties": {"face_id": "A-L", "central": 4},
+            "geometry": {"type": "MultiLineString", "coordinates": [[[0, 15], [60, 15]], [[60, 15], [200, 15]]]},
+        }
+        faces = face_spaces([feature], BlockFaces(streets), lambda x, y: (x, y), (1000, 2000))
+        self.assertEqual(set(faces), {"A", "B"})
+        self.assertEqual([p.x for p in faces["A"]["A-L"]], [25, 75])
+        self.assertEqual([p.x for p in faces["B"]["A-L"]], [125, 175])
 
 
 if __name__ == "__main__":

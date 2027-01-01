@@ -185,7 +185,7 @@ const fragmentShader = `
   uniform vec2 mirrorPlane, mirrorScale;
   uniform sampler2D surfaceMap;
   uniform vec4 surfaceBox, shoreBox;
-  uniform bool cityWater;
+  uniform bool cityWater, moonlit;
   uniform vec3 breeze; // Downwind in x and z, then speed in meters a second.
   uniform float reflection, time, current, riverClear, rippleGain;
   varying vec3 waterPosition;
@@ -261,6 +261,8 @@ const fragmentShader = `
     vec3 skyRay = vec3(ray.x,max(.013,abs(ray.y)),ray.z);
     vec3 sky = mix(mix(vec3(.40,.63,.82),vec3(1.,.62,.35),.75*smoothstep(.35,.95,warm.r-warm.b)*(1.-smoothstep(.12,.49,sun.y))),vec3(.088,.274,.52),smoothstep(.02,.58,skyRay.y));
     vec3 light = sky * daylight;
+    // Match the navy sky on phones and at the edges of the cropped mirror.
+    if (moonlit) light = mix(vec3(.002,.005,.019),vec3(.061,.095,.212),exp(-5.4*skyRay.y));
     float mirrorWeight = 0.;
     if (reflection > 0.) {
       // Perturb the reflected ray in world space before projection. A
@@ -326,7 +328,14 @@ const fragmentShader = `
     pigment = mix(pigment,vec3(.72,.79,.8)*daylight*(.45+.55*lit),crest*.62);
     // Broad diffuse shimmer under the sun and broken pinprick reflections.
     float glint = max(0.,dot(ray,sun));
-    pigment += warm*lit*(.32*pow(glint,mix(150.,60.,min(1.,chop)))+3.8*pow(glint,1250.));
+    if (moonlit) {
+      // A silver path breaks into small highlights wherever a ripple
+      // tips toward the moon. Keep the reflected buildings underneath.
+      vec3 silver = vec3(.63,.81,1.);
+      pigment += silver * lit * (.055*pow(glint,88.) + .91*pow(glint,1500.));
+    } else {
+      pigment += warm*lit*(.32*pow(glint,mix(150.,60.,min(1.,chop)))+3.8*pow(glint,1250.));
+    }
     gl_FragColor = vec4(pigment,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -350,6 +359,7 @@ function riverSurface() {
     surfaceBox: { value: new T.Vector4(grid.west, -grid.north, grid.width * grid.cell, grid.height * grid.cell) },
     breeze: { value: new T.Vector3() },
     rippleGain: { value: 1 },
+    moonlit: { value: false },
     current: { value: 0 },
   };
   setSurface(s, lookConditions("day"));
@@ -375,6 +385,7 @@ export function setRiverConditions(conditions, light) {
   const { hour = 13 } = conditions;
   const midday = T.MathUtils.smoothstep(hour, 8, 12) * (1 - T.MathUtils.smoothstep(hour, 14, 17.5));
   surface.rippleGain.value = !light || light === "live" || light === "rain" ? 1 : .42 + .76 * midday;
+  surface.moonlit.value = light === "lateNight";
   setSurface(surface, conditions);
 }
 

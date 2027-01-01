@@ -8,7 +8,7 @@ const markup = readFileSync(new URL("walk.html", import.meta.url), "utf8");
 function page() {
   const classes = new Set(), events = new EventTarget();
   const doc = {
-    body: { classList: {
+    body: { dataset: {}, classList: {
       toggle(name, on) { if (on) classes.add(name); else classes.delete(name); },
       contains: name => classes.has(name),
     } },
@@ -71,6 +71,25 @@ test("H works over the street and leaves typing and system shortcuts alone", () 
   assert.equal(mode.active, true);
   press("h");
   assert.equal(mode.active, false);
+});
+
+test("H reaches the horn at the wheel while Display can still hide the controls", () => {
+  const { mode, doc, received, press, screenshotEnter } = page();
+  doc.body.dataset.riding = "car";
+  doc.body.dataset.driving = "";
+  assert.equal(press("h"), false);
+  assert.equal(press("H", { target: doc.body }), false);
+  assert.deepEqual(received, ["h", "H"]);
+  assert.equal(mode.active, false);
+  screenshotEnter.onclick();
+  assert.equal(mode.active, true);
+  assert.equal(press("h"), false);
+  assert.equal(mode.active, true);
+  assert.equal(press("Escape"), true);
+  assert.equal(mode.active, false);
+  delete doc.body.dataset.driving;
+  assert.equal(press("h"), true);
+  assert.equal(mode.active, true);
 });
 
 test("the exit is outside the hidden interface, alongside the scene and its film filter", () => {

@@ -207,7 +207,7 @@ export function createRouter(graph) {
   // Dijkstra's algorithm. Returns [way, from, to, stops passed by its end] pieces, with distances
   // measured along each way. A state is a way and how many stops are behind it, so a route passes
   // every stop in order. Cars go on from a stop. Others can turn back at the corner they reach there.
-  function search(start, end, mode, stops) {
+  function search(start, end, mode, stops, facing, avoid) {
     const { open, next, weight, turning, corner } = rules(mode), ways = edges.length * 2;
     const cost = new Float64Array(ways * (stops.length + 1)).fill(Infinity);
     const before = new Int32Array(cost.length).fill(-1);
@@ -235,14 +235,26 @@ export function createRouter(graph) {
       queue.push(total, state);
     };
     const enter = (so_far, from, way, done) => {
+      if (avoid?.has(way >> 1)) return;
       const { feet } = edges[way >> 1];
       if (endCorner === null && way >> 1 === end.edge) finish(so_far + along(way, end) * weight[end.edge], from, way, passed(done, way, 0, along(way, end)));
       relax(so_far + feet * weight[way >> 1], from, way, passed(done, way, 0, feet));
     };
-    if (startCorner !== null) for (const w of leaving.get(startCorner)) open[w] && enter(0, -1, w, 0);
+    // A car already on the road must leave in its current direction.
+    // A scheduled commute has no initial heading and can start either way.
+    function canEnter(w) {
+      if (!open[w] || avoid?.has(w >> 1)) return false;
+      if (mode !== "drive" || !Number.isFinite(facing)) return true;
+      const edge = w >> 1;
+      const a = startCorner === null ? Math.max(0, start.d - 12) : 0;
+      const b = Math.min(edges[edge].feet, start.d + 12);
+      const bearing = startCorner !== null ? outward[w] : heading(edge, a, b) + (w & 1 ? Math.PI : 0);
+      return Math.cos(bearing - facing) > -.22;
+    }
+    if (startCorner !== null) for (const w of leaving.get(startCorner)) canEnter(w) && enter(0, -1, w, 0);
     else
       for (const w of [2 * start.edge, 2 * start.edge + 1]) {
-        if (!open[w]) continue;
+        if (!canEnter(w)) continue;
         const from = along(w, start), to = along(w, end);
         const { feet } = edges[start.edge];
         if (endCorner === null && end.edge === start.edge && to > from) finish((to - from) * weight[start.edge], -1, w, passed(0, w, from, to));
@@ -255,7 +267,13 @@ export function createRouter(graph) {
         finish(total, before[state], w, done);
         break;
       }
-      for (const v of next[w]) enter(total + corner + turning(w, v), state, v, done);
+      for (const v of next[w]) {
+        // Entering a sharp hairpin at the wheel can require more than
+        // the street width. Prefer a wider turn around the block.
+        const tight = mode === "drive" && Number.isFinite(facing) && Math.abs(angle(w, v)) > 2.08;
+        if (tight && v === (w ^ 1)) continue;
+        enter(total + corner + turning(w, v) + (tight ? 120 : 0), state, v, done);
+      }
       const here = stops[done - 1], back = w ^ 1;
       if (here && mode !== "drive" && open[back] && (here.corner === null ? here.edge === w >> 1 : here.corner === head(w))) enter(total + turning(w, back), state, back, done);
     }
@@ -286,7 +304,7 @@ export function createRouter(graph) {
   }
 
   // stops are places the route must pass, in order. A stop near a corner is at the corner.
-  function route(from, to, mode, stops = []) {
+  function route(from, to, mode, stops = [], avoid) {
     const start = locate(from, mode, "start");
     if (!start) return { ok: false, reason: "start" };
     const end = locate(to, mode, "end");
@@ -295,7 +313,7 @@ export function createRouter(graph) {
     const passing = stops.map((s) => locate(s, mode, "stop"));
     if (passing.includes(null)) return { ok: false, reason: "none" };
     for (const s of passing) s.corner = cornerAt(s, LOOK);
-    const pieces = search(start, end, mode, passing);
+    const pieces = search(start, end, mode, passing, from.heading, avoid);
     if (!pieces) return { ok: false, reason: "none" };
     const legs = pieces.map(([w, a, b]) => {
       const e = edges[w >> 1], reversed = Boolean(w & 1);

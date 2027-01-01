@@ -3,6 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { lightName } from "./lighting.js";
 import { createSkyMenu } from "./sky-menu.mjs";
+import { skyURL } from "./sky-clock.mjs";
+import { walkSettings } from "./links.mjs";
 
 const markup = readFileSync(new URL("walk.html", import.meta.url), "utf8");
 const looks = Array.from(
@@ -93,9 +95,9 @@ function setup(value = "springAfterRain") {
 const state = (s) => [s.menu.isOpen, s.list.hidden, s.button.getAttribute("aria-expanded")];
 const OPEN = [true, false, "true"], SHUT = [false, true, "false"];
 
-test("the Walk menu lists the nine looks, each one a known light", () => {
+test("the Walk menu lists the ten looks, each one a known light", () => {
   assert.deepEqual(looks.map((l) => l.label),
-    ["Morning", "Spring mist", "Daylight", "Autumn sun", "Golden hour", "Blue hour", "After rain", "Time Machine", "Live Cambridge"]);
+    ["Morning", "Spring mist", "Daylight", "Autumn sun", "Golden hour", "Blue hour", "Late night", "After rain", "Time Machine", "Live Cambridge"]);
   for (const { value } of looks) assert.equal(lightName(value), value);
   assert.match(markup, /id="light" aria-haspopup="listbox" aria-expanded="false" aria-controls="lightMenu"/);
   assert.match(markup, /id="lightMenu" class="card" role="listbox" aria-label="[^"]+" hidden/);
@@ -154,6 +156,26 @@ test("arrow keys, Home and End open and move without wrapping or choosing", () =
   s.doc.activeElement.press("b");
   assert.equal(s.focused(), "blueHourEmber");
   assert.deepEqual(s.changes, []);
+});
+
+test("Late night is keyboard selectable and reopens at the same street without a running clock", () => {
+  const s = setup("blueHourEmber");
+  s.button.press("Enter");
+  s.doc.activeElement.press("ArrowDown");
+  assert.equal(s.focused(), "lateNight");
+  s.doc.activeElement.press("Enter");
+  assert.deepEqual(s.changes, ["lateNight"]);
+  assert.equal(s.label.textContent, "Late night");
+  const base = "https://example.com/walk.html?bike=1&light=time&sky=2026-12-25T03:30:00Z&skyView=100,42#street=central";
+  const link = skyURL(base, s.root.dataset.value);
+  assert.equal(link.search, "?bike=1&light=lateNight");
+  assert.equal(link.hash, "#street=central");
+  assert.equal(walkSettings(link.searchParams).light, "lateNight");
+  s.button.press("Enter");
+  s.doc.activeElement.press("l");
+  assert.equal(s.focused(), "live");
+  s.doc.activeElement.press("l");
+  assert.equal(s.focused(), "lateNight");
 });
 
 test("Enter and Space choose the focused look and return to the button", () => {

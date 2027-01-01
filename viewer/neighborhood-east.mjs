@@ -68,6 +68,7 @@ import { lancaster, drawLancaster } from "./neighborhood-east-lancaster.mjs";
 import { jeffersonFive, drawJeffersonFive } from "./neighborhood-east-jefferson.mjs";
 import { thingvalla, drawThingvalla } from "./neighborhood-east-thingvalla.mjs";
 import { hubbard, drawHubbard } from "./neighborhood-east-hubbard.mjs";
+import { shellStation, studies as fuel } from "./neighborhood-shell-station.mjs";
 import { riceGable, drawRiceGable } from "./neighborhood-east-rice-gable.mjs";
 import { elmGable, drawElmGable } from "./neighborhood-east-elm-gable.mjs";
 import { broadwayCourt, drawBroadwayCourt } from "./neighborhood-east-broadway-court.mjs";
@@ -79,7 +80,16 @@ import { elmPorch, drawElmPorch } from "./neighborhood-east-elm-porch.mjs";
 import { clifton, drawClifton } from "./neighborhood-east-clifton.mjs";
 import { griswold, drawGriswold } from "./neighborhood-east-griswold.mjs";
 import { terrace, drawTerrace } from "./neighborhood-east-holworthy.mjs";
+import { closeFactory, drawClose } from "./neighborhood-east-close.mjs";
+import { chemical, drawChemical } from "./neighborhood-east-chemical.mjs";
+import { synagogue, drawSynagogue } from "./neighborhood-east-synagogue.mjs";
+import { fuller, drawFuller } from "./neighborhood-east-fuller.mjs";
 export const studies = {
+  ...closeFactory,
+  ...chemical,
+  ...synagogue,
+  ...fuller,
+  ...fuel,
   ...terrace,
   ...griswold,
   ...clifton,
@@ -157,6 +167,11 @@ export const studies = {
 };
 
 export function draw(f, pen, study) {
+  if (drawClose(f, pen)) return true;
+  if (drawChemical(f, pen)) return true;
+  if (drawSynagogue(f, pen)) return true;
+  if (drawFuller(f, pen)) return true;
+  if (shellStation(f, pen)) return true;
   if (terrace[f.row]) return drawTerrace(f, pen);
   if (griswold[f.row]) return drawGriswold(f, pen);
   if (clifton[f.row]) return drawClifton(f, pen);

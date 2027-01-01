@@ -8,11 +8,11 @@
     <script defer src="audio/music.js"></script>
     <!-- In the story page, report a failure before the first frame (no WebGL, a script error) so the page can show the article without the view. -->
     <script>if (/[?&]embed=1/.test(location.search) && parent !== window) addEventListener("error", (e) => parent.postMessage({ gj: "error", message: String(e.message || "") }, location.origin));</script>
-    <script type="module" src="walk/app.js?v=4f1bbf5247" fetchpriority="high"></script>
+    <script type="module" src="walk/app.js?v=a91a0d0ca3" fetchpriority="high"></script>
     <!-- Start the first view's scripts and models too. Geometry skips the illustration. -->
     <script>
       {
-        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=1a6109ec26c5","walk/packs/models.js?v=e545db199c15","walk/packs/drawings-models.js?v=9821f84f083f","walk/packs/drawings-models-riverside.js?v=16c47e5b9393","walk/packs/drawings-models-sources.js?v=0a57863f72d7","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/photo-stairs.json?v=90c612982a8d","viewer/summer-roofs.json?v=01086d576abb","walk/house-details/index.json?v=ab1f05b2dbd2","walk/house-models/index.json?v=b9915d5ec7f5"],"illustrated":["walk/packs/drawings.js?v=0d57056e3996","walk/packs/drawings-riverside.js?v=0316dec0b3dd","walk/packs/drawings-place.js?v=aca3ac0c3de9","walk/packs/drawings-extras.js?v=24b8b3553e4f","walk/packs/drawings-extras-riverside.js?v=0edd864cb60f","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=fb46144d0c86","viewer/homes/roofs.json?v=0b1e76d0fd33","viewer/homes/rows.json?v=e5863a5cfeed","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=df54b3b71517","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/memorial-paths.json?v=d7b840f078b3","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
+        const files = {"geometry":["walk/packs/core-drawings.js?v=003576d86cef","walk/packs/core.js?v=f8a44d149d48","walk/packs/models.js?v=b29eb83fb2b9","walk/packs/drawings-models.js?v=ee8c65c13d7e","walk/packs/drawings-models-riverside.js?v=37867890da81","walk/packs/drawings-models-sources.js?v=d703ba0b535d","walk/packs/drawings-extras-models-place-riverside-sources-underground.js?v=df2821137de9","viewer/commercial-roofs.json?v=ab0892c397cb","viewer/photo-stairs.json?v=90c612982a8d","viewer/summer-roofs.json?v=0ef99e4da014","walk/house-details/index.json?v=f5d6543d3971","walk/house-models/index.json?v=dc885162570a"],"illustrated":["walk/packs/drawings.js?v=278151ea774b","walk/packs/drawings-riverside.js?v=9bb8d50b518c","walk/packs/drawings-place.js?v=27916c1f140c","walk/packs/drawings-extras.js?v=1b635126ae6f","walk/packs/drawings-extras-riverside.js?v=e25bc399bf34","data/central-transit.json?v=9d99cb633d56","viewer/campus/stata-shell.json?v=70113672b8d0","viewer/campus/west-roofs.json?v=d4583957f0b7","viewer/civic/auburn-roof.json?v=9671ef8cce0b","viewer/coachwork.json?v=65da8b217dc0","viewer/homes/colors.json?v=bad975a0394d","viewer/homes/roofs.json?v=b865cb5f0b76","viewer/homes/rows.json?v=d344a24d1232","viewer/neighborhoods/decks.json?v=8a5230d77eea","viewer/outbuildings/drawings.json?v=6e811f4f9a4f","viewer/pavement-311.json?v=1ba07794156a","viewer/shopfronts/snapshot.json?v=df54b3b71517","walk/aerial-roofs/colors.json?v=5153ca3246bd","walk/avenue-life.json?v=b298b5af1596","walk/avenue-paint.json?v=7757a8a236f2","walk/memorial-paths.json?v=d7b840f078b3","walk/roof-levels/profiles.json?v=4e10425556c6","walk/tactile.json?v=ddc12325ffb8"]}, plain = location.hash.split("~").includes("geometry");
         for (const href of plain ? files.geometry : [...files.geometry, ...files.illustrated]) {
           const code = /\.js\?/.test(href), link = document.createElement("link");
           link.rel = code ? "modulepreload" : "preload";
@@ -100,6 +100,7 @@
       body.screenshot > :not(#scene,#sceneFilters,#screenshotExit),
       body.screenshot > :not(#scene,#sceneFilters,#screenshotExit) * {visibility:hidden !important}
       #screenshotEnter {background:#dfe9db;color:var(--pine);min-height:44px;gap:9px}
+      body[data-driving] #screenshotEnter kbd {display:none}
       #screenshotEnter:hover {background:#cfe2d8}
       #screenshotEnter kbd {margin-left:auto;padding:1px 6px;border:1px solid #176e7b59;border-radius:5px;font:inherit;font-size:12px}
       #screenshotExit {position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));
@@ -199,6 +200,43 @@
         max-height: 52vh;
         overflow: auto;
       }
+      #searchbox #destinationOpen,#rideName #destinationRide {
+        display:flex;align-items:center;justify-content:center;flex:none;min-width:42px;min-height:38px;
+        padding:0 10px;border-radius:11px;background:var(--pine);color:white;font-size:14px;font-weight:700}
+      #rideName #destinationRide {border-radius:19px;background:var(--ride-blue);height:40px}
+      #searchbox #destinationOpen[hidden],#rideName #destinationRide[hidden] {display:none}
+      body[data-guided] #searchbox :is(#atlas,#search,#results),body[data-guided] #rideStreet {display:none}
+      body[data-guided] :is(#searchbox #destinationOpen,#rideName #destinationRide) {background:#8b3528}
+      :is(#destinationStatus,#destinationMobile) {flex:1;min-width:0;padding-inline:6px;line-height:1.2;font-size:13px}
+      :is(#destinationStatus,#destinationMobile) :is(b,small) {display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+      :is(#destinationStatus,#destinationMobile) small {font-size:12px;color:var(--pine)}
+      #destination {padding:16px 18px;width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);
+        overflow:auto;border:0;border-radius:19px;box-shadow:var(--shade);color:var(--ink);background:var(--paper)}
+      #destination::backdrop {background:#11263877;backdrop-filter:blur(2px)}
+      #destination .destinationHead,#destination .destinationActions {display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #destinationTitle {font-size:21px;line-height:1.2;margin:0}
+      #destination button {min-height:44px;font-size:14px;white-space:normal;padding:8px 12px}
+      #destination #destinationClose {width:44px;background:none;font-size:24px;padding:0}
+      #destination #destinationField {display:block;margin-top:8px;padding:10px 12px;width:100%;font:600 16px system-ui;
+        color:var(--ink);background:#fffefa;border:1px solid #66746687;border-radius:9px;min-height:46px}
+      #destinationResults {padding:4px;margin:6px 0;list-style:none;background:#fffefa;border-radius:10px;overflow:auto;
+        overscroll-behavior:contain;max-height:clamp(105px,34dvh,262px)}
+      #destinationResults li {display:flex;align-items:center;min-height:44px;padding:8px 10px;overflow-wrap:anywhere;
+        border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.3}
+      #destinationResults li:is(:hover,[aria-selected=true]) {background:#d9e9df}
+      #destinationMessage {font-size:13px;line-height:1.4;margin:12px 0;color:#364959}
+      #destinationPlanner {background:#e3ece3;color:var(--pine)}
+      #destination #destinationGo {background:var(--pine);color:white;flex:1}
+      #destinationGo:disabled {opacity:.55}
+      #destination :focus-visible,#searchbox #destinationOpen:focus-visible {outline:3px solid #126d82;outline-offset:2px}
+      @media(max-width:790px) {
+        #destination {margin:max(12px,env(safe-area-inset-top)) auto auto;padding:10px 12px}
+        #searchbox #destinationOpen {min-height:38px;padding-inline:8px}
+      }
+      @media(max-width:365px) {
+        body[data-guided] #rideMph {display:none}
+        #searchbox #destinationOpen,#rideName #destinationRide {font-size:13px}
+      }
       #results:empty {
         display: none;
       }
@@ -291,6 +329,14 @@
         border-radius: 50%;
         background: linear-gradient(var(--high) 20%, var(--low) 85%);
         box-shadow: inset 0 0 0 1px #26375233;
+      }
+      #lightMenu [data-value="lateNight"] i {
+        background: radial-gradient(circle at 62% 36%, #fff6dc 0 1.5px, transparent 2px),
+          linear-gradient(var(--high) 20%, var(--low) 85%);
+      }
+      #lightPicker[data-value="lateNight"] .sunIcon,
+      #lightPicker:not([data-value="lateNight"]) .moonIcon {
+        display: none;
       }
       #lightMenu [data-value="live"] i {
         background: radial-gradient(circle, var(--pine) 0 2.5px, transparent 3px);
@@ -466,7 +512,7 @@
         width: 155px;
         height: 155px;
         cursor: crosshair;
-        overflow: hidden;
+        overflow: visible;
         z-index: 3;
       }
       #mini {
@@ -475,6 +521,23 @@
         border-radius: 50%;
         display: block;
       }
+      #mapLocation {
+        position: absolute;
+        anchor-name: --map-location;
+        display: block;
+        bottom: calc(100% + 6px);
+        left: 0;
+        width: max-content;
+        max-width: min(180px, calc(100vw - 24px));
+        border-radius: 9px;
+        padding: 5px 8px;
+        font-size: 12px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+        pointer-events: none;
+      }
+      #mapStreet, #mapJunction { display: block; }
+      #mapStreet { font-weight: 700; }
       #nav {
         position: fixed;
         left: 50%;
@@ -1286,6 +1349,10 @@
         #map,#junction {bottom:83px}
         #nav {bottom:14px}
         #notice {bottom:200px}
+        body:has(#mapLocation:not([hidden])) #notice {
+          bottom:258px;
+          bottom:max(200px, calc(anchor(--map-location top, 250px) + 8px));
+        }
         #squareBar {bottom:auto;top:164px}
         #detail {max-height:calc(100dvh - 202px)}
         #estimateNote {top:111px;left:10px;right:10px;padding:6px 9px;font-size:12px}
@@ -1542,6 +1609,10 @@
       #ridePad > #rideGo {width:92px;font-size:17px;background:var(--ride-blue);color:#fff}
       #ridePad > #rideGo.held {background:#002d7a}
       #ridePad > #rideBrake.held {background:#dfe8fa}
+      #ridePad > #rideHorn {position:absolute;right:4px;bottom:calc(100% + 10px);width:84px;height:46px;
+        display:flex;align-items:center;justify-content:center;gap:5px;color:var(--ride-ink)}
+      #ridePad > #rideHorn:active {background:#dfe8fa}
+      body:not([data-ride-ui=car]) #ridePad > #rideHorn {display:none}
       #rideSteer {position:relative;flex:1;max-width:230px;min-width:0;margin-right:auto;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:var(--ride-soft)}
       #rideSteer i {position:absolute;left:calc(50% - 30px);top:6px;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--ride-blue);color:#fff}
       #rideSteer:not(.held) i {transition:transform .16s ease-out}
@@ -1561,6 +1632,7 @@
       body[data-ride-ui=bike]:has(#trafficPanel:not([hidden]) #trafficBody:not([hidden])) #map {display:none}
       body[data-ride-ui] #map {display:block;left:auto;right:14px;top:calc(max(14px,env(safe-area-inset-top)) + 60px);bottom:auto;width:84px;height:84px}
       body[data-ride-ui] #notice {top:auto;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 92px)}
+      body[data-ride-ui=car] #notice {bottom:calc(max(20px,env(safe-area-inset-bottom)) + 146px)}
       body[data-ride-panel] :is(#map,#ridePad) {display:none}
       body[data-ride-panel=views] #destinations, body[data-ride-panel=display] #placeOptions, body[data-ride-panel=light] #lightMenu, body[data-ride-panel=meet] #meet > :not(summary) {visibility:visible}
       @media(prefers-reduced-motion:reduce){#rideSteer:not(.held) i {transition:none}}
@@ -1817,6 +1889,7 @@
       }
       </style>
     <link rel="stylesheet" href="viewer/trips.css?v=20261226-transit" />
+    <link rel="stylesheet" href="viewer/subway.css?v=3ae12646ebbb" />
   </head>
   <body>
     <!-- A display-only filter. Leave the map, interface and linear reflections alone. -->
@@ -1862,6 +1935,9 @@
           autocomplete="off"
         />
         <div id="results"></div>
+        <span id="destinationStatus" hidden><b></b><small></small></span>
+        <button id="destinationOpen" type="button" aria-label="Go to an address" aria-haspopup="dialog"
+          aria-keyshortcuts="N" title="Go to an address (N)" hidden>Go to</button>
       </div>
       <details id="views">
         <summary><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Views</summary>
@@ -1883,6 +1959,7 @@
           <a href="#riverbend" id="riverBend">Riverbend Park <span>→</span></a>
           <a href="memorial.html" id="riverRace">Ride Memorial Drive <span>→</span></a>
           <a href="#" id="commuteOpen">My commute <span>→</span></a>
+          <a href="#" id="subwayOpen" aria-haspopup="dialog">Ride the T <span>→</span></a>
           <a href="#" id="dailyOpen">Walk with a neighbor <span>→</span></a>
           <a href="streets.html" id="trafficGame">Hampshire Street traffic game <span>→</span></a>
           <a href="https://walk-cambridge.vijetaandburhan-canc.chatgpt.site/#compare" id="amendments">Zoning amendments <span>↗</span></a>
@@ -1899,8 +1976,14 @@
           <button type="button" id="light" aria-haspopup="listbox" aria-expanded="false" aria-controls="lightMenu"
             aria-label="Illustrative sunlight: Spring mist" title="Illustrated light only. Shadows are approximate.">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="5" fill="#f6d691"/>
-              <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
+              <g class="sunIcon">
+                <circle cx="12" cy="12" r="5" fill="#f6d691"/>
+                <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/>
+              </g>
+              <g class="moonIcon">
+                <path d="M10 2.7A9.4 9.4 0 1 0 21.3 14 8 8 0 0 1 10 2.7Z" fill="#b9cbea"/>
+                <path d="M17 3v6m-3-3h6"/>
+              </g>
             </svg>
             <span data-sky-label>Spring mist</span>
           </button>
@@ -1911,6 +1994,7 @@
             <button type="button" role="option" tabindex="-1" data-value="autumn" aria-selected="false"><i aria-hidden="true" style="--high:#1365a3;--low:#c6d9e6"></i>Autumn sun</button>
             <button type="button" role="option" tabindex="-1" data-value="golden" aria-selected="false"><i aria-hidden="true" style="--high:#506ba7;--low:#ffc3a4"></i>Golden hour</button>
             <button type="button" role="option" tabindex="-1" data-value="blueHourEmber" aria-selected="false"><i aria-hidden="true" style="--high:#1e3465;--low:#c68c74"></i>Blue hour</button>
+            <button type="button" role="option" tabindex="-1" data-value="lateNight" aria-selected="false"><i aria-hidden="true" style="--high:#070e25;--low:#46577f"></i>Late night</button>
             <button type="button" role="option" tabindex="-1" data-value="rain" aria-selected="false"><i aria-hidden="true" style="--high:#10254c;--low:#8f87a0"></i>After rain</button>
             <hr role="presentation" />
             <button type="button" role="option" tabindex="-1" data-value="time" aria-selected="false"><i aria-hidden="true" style="--high:#273455;--low:#ef996a"></i>Time Machine</button>
@@ -1928,7 +2012,7 @@
               Screenshot mode <kbd aria-hidden="true">H</kbd>
             </button>
             <div id="style" role="group" aria-label="Building style">
-              <button type="button" id="art" class="on" aria-pressed="true">Illustrated</button>
+              <button type="button" id="art" class="on" aria-pressed="true" title="Wall weathering and patches of dry grass are illustrations.">Illustrated</button>
               <button type="button" id="raw" aria-pressed="false" title="Plain geometry without fog, trees or decorative building details">Geometry</button>
             </div>
             <label>Graphics <select id="walkGraphics">
@@ -1960,6 +2044,7 @@
               </div>
               <label title="Bare ground from USGS 3DEP lidar flown in spring 2021, in feet above NAVD88. Source checked 2026-12-25. Turn off for a level street."><input id="terrain" type="checkbox" checked> Terrain elevation</label>
               <label title="Illustrative air traffic based on Boston Logan activity by hour. Use Drone to watch a sample flight."><input id="airTraffic" type="checkbox" checked> Simulated flights</label>
+              <label title="Illustration using estimated curb spaces. Parked vehicles and colors are guesses."><input id="parked" type="checkbox" autocomplete="off"> Parked cars (illustrated)</label>
               <div class="simulated">
                 <label title="Simulated cars from City traffic counts, on streets across Cambridge. Not live."><input id="cars" type="checkbox"> Simulated traffic</label>
                 <button id="carsClock" type="button" aria-controls="trafficPanel" aria-pressed="false" hidden>Traffic clock</button>
@@ -1968,6 +2053,7 @@
                 <label title="Simulated bikes from City counts and Bluebikes trip records, in bike lanes where there are any. Not live."><input id="riders" type="checkbox"> Simulated bike traffic</label>
                 <button id="ridersClock" type="button" aria-controls="trafficPanel" aria-pressed="false" hidden>Bike clock</button>
               </div>
+              <button type="button" id="subwaySchedule" class="pine" aria-haspopup="dialog">Scheduled subway rides →</button>
               <button id="departures" type="button" class="pine" aria-controls="tripPanel">Departures &amp; ride along →</button>
               <label title="Live MBTA trains, updated every 15 seconds."><input id="trains" type="checkbox"> Live trains</label>
               <label title="See the Red Line under the street."><input id="xray" type="checkbox"> Underground (X-ray)</label>
@@ -2219,6 +2305,23 @@
       </div>
       <small>Invented people and trips. Weekday estimates from the 2024 Census ACS. Bus times are fictional.</small>
     </section>
+    <dialog id="destination" aria-labelledby="destinationTitle">
+      <form id="destinationForm" method="dialog">
+        <div class="destinationHead">
+          <h2 id="destinationTitle">Go to an address</h2>
+          <button type="button" id="destinationClose" aria-label="Cancel and return to manual control">×</button>
+        </div>
+        <input id="destinationField" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list"
+          aria-label="Destination address" aria-controls="destinationResults" aria-describedby="destinationMessage"
+          placeholder="Cambridge address or place" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+        <ul id="destinationResults" role="listbox" aria-label="Matching addresses" hidden></ul>
+        <p id="destinationMessage" role="status"></p>
+        <div class="destinationActions">
+          <button id="destinationPlanner" type="button">Plan a commute</button>
+          <button id="destinationGo" type="submit">Go there</button>
+        </div>
+      </form>
+    </dialog>
     <section id="commute" class="card" aria-label="My commute" data-view="setup" tabindex="-1" hidden>
       <div id="commuteSetup">
         <div class="walkerHead"><strong>My commute</strong><button type="button" id="commuteOff" aria-label="Close My commute">✕</button></div>
@@ -2274,6 +2377,10 @@
     </aside>
     <div id="map" class="card" title="Click the map to move to a nearby street">
       <canvas id="mini" width="344" height="344" aria-label="Neighborhood map"></canvas>
+      <div id="mapLocation" class="card" role="group" aria-label="Nearby streets" hidden>
+        <span id="mapStreet"></span>
+        <span id="mapJunction" hidden></span>
+      </div>
     </div>
     <div id="carRig" aria-hidden="true" hidden>
       <svg viewBox="0 0 1200 260" fill="none" preserveAspectRatio="xMidYMin slice">
@@ -2284,7 +2391,7 @@
         <text x="300" y="117" text-anchor="middle" fill="#b4d3c8" font-size="15">mph</text>
         <rect x="560" y="104" width="190" height="104" rx="12" fill="#1c252e" stroke="#42525f" stroke-width="3" />
         <path id="carVents" d="M578 128 H732 M578 156 H732 M578 184 H732" stroke="#42525f" stroke-width="6" stroke-linecap="round" />
-        <g id="carMeter"><text x="572" y="133" fill="#b4d3c8" font-size="17">Boost</text><rect x="572" y="144" width="166" height="13" rx="6" fill="#42525f" /><rect id="carBoost" x="572" y="144" width="124" height="13" rx="6" fill="#ffd257" /></g>
+        <g id="carMeter"><text id="carMeterLabel" x="572" y="133" fill="#b4d3c8" font-size="17">Boost</text><rect x="572" y="144" width="166" height="13" rx="6" fill="#42525f" /><rect id="carBoost" x="572" y="144" width="124" height="13" rx="6" fill="#ffd257" /></g>
         <rect x="900" y="126" width="210" height="62" rx="12" stroke="#42525f" stroke-width="3" />
         <g id="carWheel">
           <circle cx="300" cy="176" r="126" stroke="#11181f" stroke-width="27" />
@@ -2294,7 +2401,58 @@
         </g>
       </svg>
     </div>
-    <div id="carPrompt" class="card" hidden><button id="carEnter" type="button"><kbd>F</kbd> Drive this car</button></div>
+    <dialog id="subwayDialog" aria-labelledby="subwayTitle">
+      <div class="subwayTop">
+        <h2 id="subwayTitle">Ride the T</h2>
+        <button id="subwayClose" type="button" aria-label="Close subway board">×</button>
+      </div>
+      <p id="subwayLoading" role="status">Opening the MBTA schedule…</p>
+      <div id="subwayForm" hidden>
+        <div class="subwayPair">
+          <label>From<select id="subwayFrom"></select></label>
+          <button id="subwaySwap" type="button" aria-label="Swap stations">⇄</button>
+          <label>To<select id="subwayTo"></select></label>
+        </div>
+        <div class="subwayTime">
+          <label>Cambridge time<input id="subwayWhen" type="datetime-local"></label>
+          <button id="subwayNow" type="button">Now</button>
+        </div>
+        <p id="subwayArchive" hidden>Today falls outside the published dates. Pick a time to replay.</p>
+        <div id="subwayOptions" role="radiogroup" aria-label="Scheduled departures"></div>
+        <p id="subwayStatus" role="status"></p>
+        <div class="subwayActions">
+          <button type="button" id="subwayBoard" class="pine">Board now</button>
+          <button type="button" id="subwayWait">Wait for train</button>
+        </div>
+        <p>Board now skips the wait. The ride runs at real speed, with estimated motion between stops.</p>
+        <p>MBTA schedule · Dec 21, 2026 – Apr 3, 2027<br>For live service, open Departures &amp; ride along.</p>
+      </div>
+    </dialog>
+    <section id="subwayRide" class="card" aria-label="Scheduled subway ride" hidden>
+      <div class="subwayTop">
+        <b id="subwayLine"></b>
+        <strong id="subwayHead"></strong>
+        <span id="subwayClock"></span>
+        <button id="subwayCancel" type="button" aria-label="Cancel ride and return to the start" title="Cancel ride and return to the start (Esc)">×</button>
+      </div>
+      <progress id="subwayProgress" value="0" max="1" aria-label="Scheduled journey progress"></progress>
+      <div class="subwayJourney">
+        <span id="subwayNext" role="status"></span>
+        <label>Speed
+          <select id="subwaySpeed" title="Playback speed · [ slower, ] faster">
+            <option value="1">1×</option><option value="2">2×</option><option value="5">5×</option>
+            <option value="10">10×</option><option value="30">30×</option>
+          </select>
+        </label>
+      </div>
+      <div class="subwayActions">
+        <button id="subwayFollow" type="button" aria-pressed="true" title="Follow the train (V)">Follow</button>
+        <button id="subwayWindow" type="button" aria-pressed="false" title="Passenger window (V)">Window</button>
+        <button id="subwaySkip" type="button" class="pine" hidden>Board now</button>
+        <button id="subwayGetOff" type="button">Off at next stop</button>
+      </div>
+    </section>
+    <div id="carPrompt" class="card" hidden><button id="carEnter" type="button"><kbd>F</kbd> <span id="carPromptText">Drive this car</span></button></div>
     <div id="bikePrompt" class="card" hidden><button id="bikeEnter" type="button"><kbd>F</kbd> <span id="bikeAction">Ride this bike</span></button></div>
     <div id="quadPrompt" class="card" hidden><button id="quadBoard" type="button"><kbd>F</kbd> Take the free seat</button></div>
     <section id="quadPanel" class="card" aria-label="Your quad" hidden>
@@ -2307,13 +2465,21 @@
     </div>
     <div id="rideUI" hidden>
       <button type="button" id="rideOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
-      <div id="rideName"><strong id="rideStreet"></strong><span id="rideMph">0 mph</span></div>
+      <div id="rideName">
+        <strong id="rideStreet"></strong><span id="destinationMobile" hidden><b></b><small></small></span>
+        <span id="rideMph">0 mph</span>
+        <button id="destinationRide" type="button" aria-label="Go to an address" aria-haspopup="dialog"
+          aria-keyshortcuts="N" title="Go to an address (N)" hidden>Go to</button>
+      </div>
       <button type="button" id="rideMore" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
       <div id="ridePad" role="group" aria-label="Ride">
         <div id="rideSteer" role="slider" tabindex="0" aria-label="Steer" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l6 6-6 6" /></svg>
           <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4" /></svg></i>
         </div>
+        <button type="button" id="rideHorn" aria-label="Honk horn" aria-keyshortcuts="H" title="Honk (H)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l7-5v14l-7-5H3zM17 9q3 3 0 6M20 6q5 6 0 12"/></svg>Horn
+        </button>
         <button type="button" id="rideBrake">Brake</button><button type="button" id="rideGo">Pedal</button>
       </div>
     </div>
@@ -2330,7 +2496,7 @@
       <button type="button" data-act="atlas">Back to the atlas</button>
     </dialog>
     <div id="carPad" role="group" aria-label="Drive the car">
-      <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
+      <button type="button" data-key="a" aria-label="Steer left">◀</button><button type="button" data-key="d" aria-label="Steer right">▶</button><button id="carPower" type="button" data-key=" ">Boost</button><button type="button" data-key="s">Brake</button><button type="button" data-key="w">Go</button>
     </div>
     <section id="droneBar" class="card" aria-label="Drone" hidden>
       <dl><div><dt>Height</dt><dd><b id="droneHeight">0</b> ft</dd></div><div><dt>Away</dt><dd><b id="droneFar">0</b> ft</dd></div><div><dt>Speed</dt><dd><b id="droneSpeed">0</b> mph</dd></div><div><dt>Facing</dt><dd><b id="droneFacing">N</b></dd></div><div><dt>Health</dt><dd><b id="droneHealth">100</b>%</dd></div></dl>
@@ -2478,6 +2644,7 @@
       <small data-saved>Saved in this browser only. Drag the scene to turn around.</small>
     </section>
     <div id="junction">
+      <button id="subwayPrompt" type="button" class="pine" aria-haspopup="dialog" hidden></button>
       <button id="jumpRail" class="pine" type="button" title="Jump over the railing (Space)" hidden>Jump rail</button>
       <div id="walkerCard" class="card" role="group" aria-label="Your character" hidden>
         <button id="walkerLook" type="button" aria-expanded="false" aria-controls="walkerPanel" title="Choose clothes, hair and accessories">

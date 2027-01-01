@@ -727,8 +727,10 @@ test("the library grilles follow the selected sky even if the viewer stands stil
   }
   art.look({light:"golden"});
   assert.ok(lamp.emissiveIntensity>0 && lamp.emissiveIntensity<.2);
-  art.look({light:"rain"});
-  assert.equal(lamp.emissiveIntensity,1);
+  for (const light of ["rain","lateNight"]) {
+    art.look({light});
+    assert.equal(lamp.emissiveIntensity,1);
+  }
   for(const light of ["live","time"]) for(const night of [0,.24,.63,1]) {
     art.look({light,night});
     assert.equal(lamp.emissiveIntensity,night);

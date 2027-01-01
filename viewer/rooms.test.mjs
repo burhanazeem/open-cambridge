@@ -30,6 +30,7 @@ test("room and architecture shaders hook into the pinned Three.js programs", () 
     assert.ok(!/undefined|\[object/.test(vertexShader + fragmentShader));
   }
   assert.ok(programs[0].fragmentShader.includes("ocRoom(vAt") && programs[2].fragmentShader.includes("ocRoom("));
+  for (const i of [0, 2]) assert.equal(programs[i].uniforms.ocLateNight, art.lateNight);
   assert.ok(!programs[1].fragmentShader.includes("ocRoom("), "plain walls skip the room code");
   for (const {vertexShader, fragmentShader} of programs.slice(1, 3)) {
     assert.match(vertexShader, /vHeight = ocAt.y - wallBase/);

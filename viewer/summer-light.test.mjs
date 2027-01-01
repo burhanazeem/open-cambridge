@@ -90,6 +90,7 @@ test("Dawn, low sun, dusk and midnight follow the running clock", () => {
   assert.equal(phase(0,-1,1).w,0);
   assert.equal(phase(0,-1,1).y,1);
   assert.ok(lightPhase("blueHourEmber").y>.5);
+  assert.deepEqual(lightPhase("lateNight").toArray(), [0,1,0,0], "lamp bounce alone");
 });
 
 test("Changing family on the same block never applies a stale light volume", async t => {
@@ -108,7 +109,10 @@ test("Changing family on the same block never applies a stale light volume", asy
     await ready;
     assert.ok(field.update(camera,true,key));
     assert.equal(field.uniforms.twilight.value,Number(key==="morning"));
-    if (key==="morning") assert.ok(field.update(camera,true,"golden"));
+    if (key==="morning") {
+      assert.ok(field.update(camera,true,"golden"));
+      assert.ok(field.update(camera,true,"lateNight"), "reuse the existing light volume");
+    }
   }
   assert.deepEqual(seen,["walk/summer/4-3.bin","walk/twilight/4-3.bin"]);
 });

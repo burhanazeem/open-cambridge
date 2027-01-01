@@ -4,7 +4,8 @@ import { longfellowFront } from "./longfellow.js";
 import * as T from "three";
 import { finishNow } from "./slices.mjs";
 import { summerPreview } from "./summer-preview.mjs";
-import { projectedTrim } from "./window-mask.mjs";
+import { fadeTrim, flatWindowDistance, projectedTrim } from "./window-mask.mjs";
+import { seasonalUnits, windowUnit } from "./window-units.mjs";
 import { trimCells, trimShapes } from "./trim-cells.mjs";
 import { detailBay, belt } from "./details.js";
 import { storefront } from "./shop.js";
@@ -246,7 +247,7 @@ export function relief(group, mats, opts = {}) {
   const reveals = trimCells(opts.trimCell, () => ({ count: 0 }));
   const projected = opts.windowBlend && new Set();
   const cells = trimCells(opts.trimCell),
-    glass = [],
+    glass = [], cooling = [],
     footings = opts.footings ?? [],
     profiles = new Map();
   // Profiled frames have many more faces than a plain box. Give only
@@ -271,10 +272,12 @@ export function relief(group, mats, opts = {}) {
     for (const item of panes) glass.push(item);
   }
   function* flushSteps() {
+    opts.weather?.(glass, footings);
     const shape = trimShapes();
     for (const [items, material, isGlass, profile] of [
       ...Array.from(cells.lists(), items => [items, mats.solid.mat, false]),
       [glass, mats.glass.mat, true],
+      [cooling, mats.solid.mat, false],
       [footings, mats.brick.mat, false],
       ...[...profiles].flatMap(profileBatches),
     ]) {
@@ -315,7 +318,11 @@ export function relief(group, mats, opts = {}) {
         rows[i] = row;
       }
       mesh.instanceColor = new T.InstancedBufferAttribute(rgb, 3);
-      if (projected && items !== footings) projectedTrim(group, mesh, rows, projected);
+      if (items === cooling) {
+        // Keep the window-distance fade, with visibility owned by the season.
+        if (projected) fadeTrim(mesh, new Uint8Array(rows.length).fill(1), flatWindowDistance);
+        group.userData.windowUnits = seasonalUnits(mesh, rows);
+      } else if (projected && items !== footings) projectedTrim(group, mesh, rows, projected);
       if (isGlass) {
         // Every pane knows which room it looks into. Both sashes of a window share one.
         const { room, pane } = instanceRooms(items.map((q) => q[10]), items.map((q) => q[11]));
@@ -328,11 +335,11 @@ export function relief(group, mats, opts = {}) {
       // Walk seats the instances on terrain and computes final bounds
       // before publication. Avoid a second scan of every matrix here.
       if (!opts.trimCell) mesh.computeBoundingSphere();
-      mesh.name = isGlass ? "Glazing" : "Architectural trim";
+      mesh.name = isGlass ? "Glazing" : items === cooling ? "Illustrated window air conditioners" : "Architectural trim";
       group.add(mesh);
     }
   }
-  function building(b, faces, levels, site, style, dist, streets, adjoining, mask) {
+  function building(b, faces, levels, site, style, dist, streets, adjoining, mask, cool = false) {
     if (projected) projected.add(b[4]);
     const row = b[4],
       cx = (b.box[0] + b.box[2]) / 2,
@@ -603,6 +610,7 @@ export function relief(group, mats, opts = {}) {
             // Keep the projected sill, cap and their mouldings at the same
             // depth throughout the high-detail part of the wall.
             const enhanced = p.quality && dist < Math.max(lim.bayFt + (opts.overlap ?? 0), opts.finish ?? 0);
+            const firstPane = glass.length;
             if (wide) {
               const [ex, ey] = opts.eye || [cx, cy];
               const close = near && Math.hypot(r.nx*d+r.ny*mid-ex, r.ny*d-r.nx*mid-ey, bottom) <
@@ -636,6 +644,9 @@ export function relief(group, mats, opts = {}) {
               if (adjoining && parts.some(([target,part])=>target===glass && adjoining.covered(part))) continue;
               for (const [target,part] of parts) target.push(part);
             }
+            if (cool && level === 1 && front && !commercial && site?.reg === r &&
+                Math.abs(mid - site.center) > site.radius + 2 &&
+                windowUnit(cooling, glass, firstPane, adjoining)) cool = false;
             placed++;
           }
         }

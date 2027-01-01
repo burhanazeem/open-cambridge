@@ -502,6 +502,15 @@ Three photographs on Wikimedia Commons show the changes along the walk.
 
 The older solid closes off the waiting area and carries a rear extension over the separate shed at row 3177. In Illustrated the canopy retains its plan corners and opens below the beam. The rear roof stops at the office wall, leaving a gap before the shed. The City record, footprint for movement and shed remain unchanged. The furniture is drawn with this exterior and adds no inventory records. The link looks toward the bench from the avenue. All 133 vegetation returns over the eastern part of the roof stand at least 17.72 ft above the office base. The adjacent yard estimate 13766 keeps its position and height, with the lower crown raised from 9 to 17 ft to keep leaves out of the shelter.
 
+## North Cambridge carhouse main building
+
+[13555 · 25-14](../walk.html#F_756426_2969964~row-13555) is the bus garage behind the office. Its walls, skylights and roof equipment stay on the City's 2010 model, which agrees with the 2021 lidar.
+
+- [Pi.1415926535, April 30, 2017](https://commons.wikimedia.org/wiki/File:North_Cambridge_Carhouse_from_Mass_Ave,_April_2017.JPG) (CC BY-SA 3.0) shows the whole front. The five bus doors, the tall office window and the staff doors are placed from it. Another photo by the same author that day, from the [Somerville Community Path](https://commons.wikimedia.org/wiki/File:North_Cambridge_Carhouse_from_Somerville_Community_Path,_April_2017.jpg) (CC BY-SA 3.0), shows that the back also has bus doors and a red band.
+- [4300streetcar, December 13, 2026](https://commons.wikimedia.org/wiki/File:North_Cambridge_Carhouse_December_2026.jpg) (CC BY 4.0) shows the front after the electric bus work. Shorter doors sit below tan panels, and the staff door is gray. The drawing follows this one.
+
+The back copies the front's spacing. Both ends, the second staff door's color and the closed doors are estimated. The new charging frames and block wall in the yard are not in the City's building records and are not drawn.
+
 ## Cambridge Cemetery maintenance garage
 
 [5186 · 999-3452](../walk.html#F_753679_2959300~row-5186) falls entirely on the [cemetery parcel, 243-1](https://www.cambridgema.gov/propertydatabase/20313). The [City yard plan, Appendix D](https://www.cambridgema.gov/-/media/files/publicworksdepartment/stormwatermanagement/annualreports/annualreportsept2020/_finalswpppcemeterygarageandstagingareawappendices.pdf#page=100) locates this garage beside Oak Avenue. The direct view starts on the paved apron inside the yard. Checked December 29, 2026.

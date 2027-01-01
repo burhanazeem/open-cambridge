@@ -979,7 +979,7 @@ export async function walkPublicArt(T, scene, options) {
     },
     get libraryGarden() { return !!lanterns; },
     look({ geometry = false, rain = null, light, night = 0 }) {
-      intensity = light === "blueHourEmber" || light === "rain" ? 1 : light === "golden" ? .12
+      intensity = light === "blueHourEmber" || light === "lateNight" || light === "rain" ? 1 : light === "golden" ? .12
         : light === "live" || light === "time" ? Math.min(1, Math.max(0, night)) : 0;
       if (lanterns) lanterns.emissiveIntensity = intensity;
       if (rain !== mirror) {

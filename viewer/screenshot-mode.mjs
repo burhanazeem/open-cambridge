@@ -21,6 +21,9 @@ export function screenshotMode($) {
       if (!exiting) return;
     } else {
       if (e.key.toLowerCase() !== "h" || e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      // While driving, H belongs to the horn. Display and Escape still
+      // enter and leave screenshot mode without interrupting the drive.
+      if (doc.body.dataset.driving !== undefined) return;
       if (e.target !== canvas && e.target !== doc.body || doc.body.classList.contains("embed")) return;
     }
     e.preventDefault();

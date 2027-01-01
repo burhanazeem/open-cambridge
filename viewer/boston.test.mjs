@@ -44,8 +44,11 @@ test("landmarks stand where they should, at about their real heights", () => {
     ["Babcock Tower", -2525, -9207, 269, 271],
     ["DoubleTree", -1676, -6459, 208, 210],
     ["500 Soldiers Field", -1730, -5587, 128, 130],
+    ["500 Soldiers Field ridge", -1728, -5606, 125, 127],
+    ["500 Soldiers Field east gable", -1686, -5532, 104, 106],
+    ["500 Soldiers Field west gable", -1802, -5439, 103, 105],
     ["One Western tower", -1792, -4742, 197, 199],
-    ["One Western bridge", -1846, -4890, 104, 105],
+    ["One Western return", -1846, -4890, 104, 105],
     ["Winthrop Center", 15188, -8290, 690, 715],
   ]) {
     const h = top(x, y);

@@ -15,7 +15,7 @@ const boxes = new WeakMap(),
 const TAU = 2 * Math.PI;
 const white = new T.Color(0xffffff);
 
-function nearby(items, kind, x, y, radius, draw) {
+export function nearby(items, kind, x, y, radius, draw) {
   if (!items || !items.length) return;
   let b = boxes.get(items);
   if (!b) {

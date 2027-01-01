@@ -34,6 +34,7 @@ export function lightPhase(key, sky, into=new T.Vector4()) {
   if (key==="morning") return into.set(1,0,0,1);
   if (key==="golden") return into.set(0,0,0,1);
   if (key==="blueHourEmber") return into.set(0,.62,1,.26);
+  if (key==="lateNight") return into.set(0,1,0,0);
   if (key!=="time" && key!=="live") return null;
   if (!sky?.offset) return null;
   const [east,up,south]=sky.offset;

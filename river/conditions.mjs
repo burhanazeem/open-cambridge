@@ -23,7 +23,7 @@ export function typical(month, hour) {
 }
 
 // The scene shows fall trees, so its fixed lights use a typical October hour.
-export const LOOK_HOURS = { morning: 8, day: 13, autumn: 14, rain: 11, springAfterRain: 15, golden: 17, blueHourEmber: 18.5 };
+export const LOOK_HOURS = { morning: 8, day: 13, autumn: 14, rain: 11, springAfterRain: 15, golden: 17, blueHourEmber: 18.5, lateNight: 23 };
 export const lookConditions = (light) => typical(10, LOOK_HOURS[light] ?? 13);
 
 // Downwind as [east, north], from the bearing the wind comes from.

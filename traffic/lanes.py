@@ -100,7 +100,43 @@ def measure(rows, wide={}):
     return out
 
 
-def spaces(rows, ids, project):
+def face_spaces(features, blocks, project, origin):
+    """Sample each whole curb once, then assign each point to its own segment.
+
+    A face ID names only its first centerline. Use the parking study's full chain
+    to avoid moving estimates to a nearby parallel road or across an intersection.
+    """
+    from shapely.geometry import LineString, Point
+    chains = {blocks.face_id(n): chain for n, chain in enumerate(blocks.faces)}
+    faces = collections.defaultdict(dict)
+    for f in features:
+        count = round(f["properties"].get("central") or 0)
+        if not count:
+            continue
+        face = f["properties"]["face_id"]
+        chain = [i for i, _, _ in chains[face]]
+        # Keep track of both sides when checking room beside a bike lane.
+        for i in chain:
+            faces[blocks.segments[i][0]["ID"]][face] = []
+        shape = f["geometry"]
+        paths = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
+        parts = [LineString([project(*p[:2]) for p in part]) for part in paths if len(part) > 1]
+        total = sum(p.length for p in parts)
+        for n in range(count):
+            left = (n + 0.5) * total / count
+            for part in parts:
+                if left <= part.length:
+                    break
+                left -= part.length
+            point = part.interpolate(left)
+            # The parking centerlines use full state-plane coordinates.
+            city = Point(point.x + origin[0], point.y + origin[1])
+            segment = min(chain, key=lambda i: blocks.lines[i].distance(city))
+            faces[blocks.segments[segment][0]["ID"]][face].append(point)
+    return faces
+
+
+def spaces(rows, ids, project, origin):
     """Curb spaces for each street row, as [feet along, feet right of the center line, ...].
 
     Counts and curbs come from the parking study. Each count is spaced evenly along its face, then
@@ -110,16 +146,13 @@ def spaces(rows, ids, project):
     """
     import sys
     sys.path.insert(0, str(ROOT))
+    from parking.build import BlockFaces
     from parking.spots import Curbs, meters
+    from parking.streetnames import Streets
     from shapely.geometry import LineString, Point
     from shapely.strtree import STRtree
-    faces = collections.defaultdict(list)
-    for f in json.loads((ROOT / "parking/block-faces.geojson").read_text())["features"]:
-        count = round(f["properties"].get("central") or 0)
-        if count:
-            shape = f["geometry"]
-            parts = [shape["coordinates"]] if shape["type"] == "LineString" else shape["coordinates"]
-            faces[f["properties"]["face_id"].rsplit("-", 1)[0]].append((count, [LineString([project(*p[:2]) for p in part]) for part in parts if len(part) > 1]))
+    features = json.loads((ROOT / "parking/block-faces.geojson").read_text())["features"]
+    faces = face_spaces(features, BlockFaces(Streets()), project, origin)
     curbs, metered = Curbs(), meters()
     tree, taken, tally, out = STRtree([Point(p) for p in metered]), set(), collections.Counter(), []
     for row, name in zip(rows, ids):
@@ -139,15 +172,9 @@ def spaces(rows, ids, project):
             d, off, *_ = beside(p)
             return not 1 < d < line.length - 1 or off * side < 1
 
-        for count, parts in faces[name]:
-            total = sum(p.length for p in parts)
-            for n in range(count):
-                left = (n + 0.5) * total / count
-                for part in parts:
-                    if left <= part.length:
-                        break
-                    left -= part.length
-                d, side, u, v = beside(part.interpolate(left))
+        for slots in faces[name].values():
+            for point in slots:
+                d, side, u, v = beside(point)
                 if not (6 < abs(side) < 50 and (side > 0 or row[6]) and 12 < d < line.length - 12):
                     continue
                 way = -1 if side > 0 else 1  # toward the middle of the street

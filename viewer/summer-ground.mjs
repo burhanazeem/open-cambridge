@@ -3,7 +3,7 @@
 import * as T from "three";
 import { aerialAsphalt } from "./aerial-surface.mjs";
 import { Batch } from "./ground.js";
-import { aerialTurf, lawnShader } from "./memorial-lawn.mjs";
+import { aerialTurf, dryLawn, lawnShader } from "./memorial-lawn.mjs";
 import { riverWater } from "./memorial-water.mjs";
 import { basins, mirrorTiles } from "./shoreline.mjs";
 import { visibleWater, cropMirror } from "./summer-mirror.mjs";
@@ -122,6 +122,8 @@ const lawn = `
   vec4 blades = texture2D(turfTile, summerFt/6.25);
   vec3 green = mix(tips,clover,lush) * (.41+.69*blades.r+.44*growth.r+.068*nap);
   green += vec3(.15,.107,.035)*blades.a*(1.-lush);
+  ${dryLawn("summerFt")}
+  green = mix(green,vec3(.337,.246,.107)*(.7+.62*growth.r),.49*straw);
 
   // Recover the slope of a height field in survey feet from the same
   // mip-filtered samples. The dominant texture moves from strands to

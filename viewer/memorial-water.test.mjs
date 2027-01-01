@@ -9,6 +9,7 @@ import { localStreets } from "./memorial-layer.mjs";
 import { grassFinish, lawnShader } from "./memorial-lawn.mjs";
 import { lookConditions, typical } from "../river/conditions.mjs";
 import { isCharles, riverWater, setRiverConditions } from "./memorial-water.mjs";
+import { animalClock } from "./wildlife.mjs";
 
 const { water } = JSON.parse(gunzipSync(readFileSync(new URL("../walk/sites.dat", import.meta.url))));
 
@@ -105,6 +106,26 @@ test("Both wind patch channels are distinct and cross the texture seam smoothly"
     for (let x = 0; x < width; x++) assert.ok(Math.abs(cell(x, 0) - cell(x, height - 1)) < 16);
     for (let y = 0; y < height; y++) assert.ok(Math.abs(cell(0, y) - cell(width - 1, y)) < 16);
   }
+});
+
+test("The fixed moon shines on the 11 pm river and a live evening restores its own light", () => {
+  const { moonlit, breeze, rippleGain } = riverWater().uniforms;
+  const conditions = lookConditions("lateNight");
+  assert.deepEqual(conditions, typical(10, 23));
+  assert.equal(animalClock("lateNight").hour, 23);
+  setRiverConditions(conditions, "lateNight");
+  assert.equal(moonlit.value, true);
+  assert.equal(rippleGain.value, .42);
+  assert.equal(breeze.value.z, conditions.wind);
+  setRiverConditions(conditions, "live");
+  assert.equal(moonlit.value, false);
+  assert.equal(rippleGain.value, 1);
+  for (const light of ["day", "golden", "morning"]) {
+    setRiverConditions(lookConditions(light), light);
+    assert.equal(moonlit.value, false);
+    assert.ok(light === "day" ? rippleGain.value > 1 : rippleGain.value < .5);
+  }
+  setRiverConditions(lookConditions("day"));
 });
 
 test("The reflection camera owns its render target and clock while texture fields are reused", () => {

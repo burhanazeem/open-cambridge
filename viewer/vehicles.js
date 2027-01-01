@@ -41,6 +41,7 @@ function rng(seed) {
     return (n >>> 0) / 4294967296;
   };
 }
+export { rng as vehicleRandom };
 const choose = (random, list) => list[Math.floor(random() * list.length)];
 
 // One indexed vertex-colored mesh per actor. Moving parts are ranges in the

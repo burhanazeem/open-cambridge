@@ -20,6 +20,7 @@ export const art = {
   lite: { value: false },
   day: { value: 1 },
   glow: { value: 0 },
+  lateNight: { value: false },
   depth: { value: 1 },
 };
 
@@ -31,6 +32,7 @@ const moods = {
   day: { cool: [0.76, 0.88, 1.08], warm: [1.05, 1.01, 0.92], day: 1, glow: 0.15 },
   golden: { cool: [0.66, 0.77, 1.0], warm: [1.12, 1.0, 0.82], day: 0.62, glow: 0.62 },
   blueHourEmber: { cool: [0.86, 0.92, 1.1], warm: [1.08, 1.0, 0.9], day: 0.16, glow: 0.95 },
+  lateNight: { cool: [.92, .98, 1.05], warm: [.87, .98, 1.1], day: .05, glow: 1 },
   rain: { cool: [0.88, 0.95, 1.1], warm: [1.05, 1, 0.92], day: 0.05, glow: 1 },
 };
 // sky holds the dome's own uniforms, so live weather and night reach the walls and rooms too.
@@ -43,6 +45,7 @@ export function setMood(name, sky, compact, night = 0) {
   art.glow.value = m.glow + (1 - m.glow) * night;
   // Contact shade eases off at night, when there is little light left to take away.
   art.depth.value = 1 - 0.5 * night;
+  art.lateNight.value = name === "lateNight";
   art.lite.value = compact;
   art.sun.value.copy(sky.towardSun.value);
   art.high.value.copy(sky.high.value);
@@ -96,7 +99,7 @@ export function shadeArchitecture(material, kind = "wall", surface = "") {
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, { ocOn: art.on, ocDepth: art.depth, ocSun: art.sun, ocCool: art.cool, ocWarm: art.warm });
     if (facade) Object.assign(shader.uniforms,
-      { ocHigh: art.high, ocLow: art.low, ocLite: art.lite, ocDay: art.day, ocGlow: art.glow });
+      { ocHigh: art.high, ocLow: art.low, ocLite: art.lite, ocDay: art.day, ocGlow: art.glow, ocLateNight: art.lateNight });
     // wallInfo holds the eave height and a seed. Meshes without it read zero, meaning no eave.
     shader.vertexShader = `
       attribute vec2 wallInfo;

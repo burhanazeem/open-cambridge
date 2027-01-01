@@ -3,7 +3,7 @@
 // coordinate and a triangle on the measured lawn. No camera update jobs.
 import * as T from "three";
 import { stride } from "./walk-visibility.mjs";
-import { lawnShader } from "./memorial-lawn.mjs";
+import { dryLawn, lawnShader } from "./memorial-lawn.mjs";
 import { summerTime } from "./summer-canopy.mjs";
 
 const name = "Summer lawn blades";
@@ -207,6 +207,8 @@ function finish(geometry, field) {
           float phase = dot(foot.xz,vec2(.57,.31));
           float breeze = sin(phase+turfClock*1.36)*.074;
           float height = .80+.44*lush+.14*sin(phase*4.1)+.08*turfRoot.z;
+          ${dryLawn("foot.xz")}
+          height *= 1.-.24*straw;
           // The same mipmapped patches that colour the ground determine
           // where each species thrives. The stable root breaks up borders.
           float patchTone = growth.b + .082*turfRoot.w;
@@ -217,7 +219,7 @@ function finish(geometry, field) {
           transformed.xz = spin * blade.xz + vec2(.059+breeze,.027)*max(blade.y,0.);
           // Keep the bases buried even on short, recently cut patches.
           transformed.y = blade.y < 0. ? blade.y : blade.y * height;
-          vColor.rgb *= hue;
+          vColor.rgb *= hue*mix(vec3(1.),vec3(1.28,.87,1.08),straw);
           transformed = foot - modelMatrix[3].xyz + transformed*scale;
           vColor.rgb *= mix(vec3(.195,.255,.059),vec3(.062,.169,.032),lush)
             * (.85+.27*growth.r+.076*cos(phase));

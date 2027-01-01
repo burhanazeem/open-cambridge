@@ -135,7 +135,7 @@ export function rideControls({ $, held, act }) {
       if (!mode) return;
       put($("rideStreet"), now.name);
       put($("rideMph"), Math.abs(Math.round(now.mph)) + " mph");
-      put($("rideGo"), mode === "bike" ? "Pedal" : now.waiting ? "Go" : "Boost");
+      put($("rideGo"), mode === "bike" ? "Pedal" : now.waiting || now.plaid ? "Go" : "Boost");
     },
   };
 }

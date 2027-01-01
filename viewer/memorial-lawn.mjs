@@ -92,6 +92,13 @@ export const aerialTurf = `
   }
 `;
 
+// Walk's ground and individual blades share this field, including the
+// fixed-seed growth texture above. A long wave breaks the 47 ft repetition.
+export const dryLawn = point => `
+  float drift = .056*sin(dot(${point},vec2(.043,.067)) + 2.4*growth.b);
+  float straw = (1.-smoothstep(.30,.463,.74*growth.g+.26*growth.b+drift))*(.66+.34*growth.r);
+`;
+
 export function lawnShader(shader) {
   shader.uniforms.turfTile = { value: (tile ??= field()) };
   return `

@@ -86,7 +86,7 @@ test("Every measured house is complete and sits on its packed shape", () => {
     assert.equal(entry.id, houses.rows[row]?.[0], row);
     const { groups, panes } = readDetail(bytes(row), entry), [a, b, c, d] = entry.bbox;
     for (const { kind, paint, faces } of groups) {
-      assert.ok(["wall", "roof", "brick", "paint"].includes(kind));
+      assert.ok(["wall", "roof", "brick", "paint"].includes(kind) || (kind === "ground" && row === "10380"), row + " " + kind);
       assert.match(paint, /^#[0-9a-f]{6}$/i);
       for (const p of faces.flat()) assert.ok(p.every(Number.isFinite) && p[0] > a - .1 && p[0] < c + .1 && p[1] > b - .1 && p[1] < d + .1, row);
     }
@@ -97,6 +97,20 @@ test("Every measured house is complete and sits on its packed shape", () => {
     }
   }
   assert.throws(() => readDetail(sample.data.slice(4), sample.entry), /Incomplete/);
+});
+
+test("The Baldwin School's paving receives shadows but casts none", () => {
+  const surface = () => ({ batch: { mat: { uuid: "test", color: { r: 1, g: 1, b: 1 } }, extend() {} }, tint: [1, 1, 1] });
+  const surfaces = Object.fromEntries(["wall", "roof", "brick", "paint"].map(k => [k, surface()]));
+  const detail = readDetail(bytes("10380"), index.rows["10380"]), drawn = [];
+  drawDetail(detail, 10380, { surfaces, linear: () => [1, 1, 1], pane() {}, paintMesh: (list, row, casts = true) => drawn.push([list, casts]) });
+  const paving = drawn.filter(([, casts]) => !casts);
+  assert.equal(paving.length, 1);
+  assert.ok(paving[0][0].xyz instanceof Float32Array);
+  const faces = detail.groups.filter(g => g.kind === "ground").reduce((n, g) => n + g.faces.length, 0);
+  assert.ok(faces > 1000);
+  assert.equal(paving[0][0].xyz.length, 9 * faces);
+  assert.equal(drawn.length, 2);
 });
 
 test("The stair mouths meet Walk's grade at both ends of the bottom tread", () => {

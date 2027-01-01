@@ -2,6 +2,7 @@
 // circuit-race.mjs decides speed, braking, boost and how fast the wheel turns. The race follows
 // a fixed course, so this file adds what open streets need: heading, reverse, terrain and collisions.
 // Positions are local feet, headings clockwise from north in radians.
+import { MPH, PLAID_LIMIT } from "./plaid.mjs";
 import { advance, newRace } from "./circuit-race.mjs";
 import { startHeight, rollHeight } from "./street-physics.mjs";
 import { railContact } from "./rail-contact.mjs";
@@ -82,6 +83,23 @@ export function takeWheel({ x, y, heading }, speed, size, kind, service) {
 
 const slow = (v, by) => sign(v) * max(0, abs(v) - by);
 
+// A standing start with no rollout on level pavement. Hold traction-limited
+// acceleration through 60, then taper power against drag. Integrating the
+// high-speed portion in v² keeps even the transition step frame-independent.
+const LAUNCH = 60 * MPH / 1.99, KNEE = 65 * MPH, FREE = (223 * MPH) ** 2;
+const DRAG = 2 * LAUNCH * KNEE / (FREE - KNEE ** 2);
+function plaidSpeed(v, input, dt, grip) {
+  if (input.brake || !(input.gas || input.boost))
+    return max(0, v - dt * ((input.brake ? 65 : 6.5) + .00072 * v * v));
+  let t = dt * grip;
+  if (v < KNEE) {
+    const launch = min(t, (KNEE - v) / LAUNCH);
+    v += LAUNCH * launch;
+    t -= launch;
+  }
+  return t ? Math.sqrt(FREE - (FREE - v * v) * Math.exp(-DRAG * t)) : v;
+}
+
 function accelerate(car, input, dt, road, paved, blocked) {
   const me = car.race.player;
   // Road data only affects grip. A missed outline, turn across a median,
@@ -94,7 +112,10 @@ function accelerate(car, input, dt, road, paved, blocked) {
   advance(car.race, { ...input, gas: input.gas && !car.back }, dt);
   // Bleed off overspeed smoothly when leaving pavement or releasing boost.
   const grip = (car.offroad ? .67 : 1) * (1 - .28 * (car.suspension ?? 0));
-  const { pace } = input, top = min((car.race.boost ? FAST : CRUISE) * grip, pace ?? Infinity);
+  const plaid = car.kind === "plaid", { pace } = input;
+  if (plaid) me.speed = car.back ? 0 : plaidSpeed(previous, input, dt, grip);
+  const limit = plaid ? PLAID_LIMIT : car.race.boost ? FAST : CRUISE;
+  const top = min(limit * grip, pace ?? Infinity);
   me.speed = min(me.speed, max(top, previous - (pace ? 14 : 35) * dt), pace ? previous + 17 * dt : Infinity);
   me.offset = me.side = 0;
   const v = me.speed - car.back, slip = slow(car.vx * cos(car.heading) - car.vy * sin(car.heading), 24 * grip * dt);
@@ -126,7 +147,11 @@ function coast(o, dt, blocked) {
 export function drive(car, input, seconds, road, others = [], paved = null, blocked = null, height = null, rails = null) {
   car.bumped = false;
   if (!Number.isFinite(seconds) || seconds <= 0) return car;
-  const steps = Math.ceil(seconds * 60), dt = seconds / steps;
+  // A 60 Hz move at 200 mph can skip a thin facade. Bound travel between
+  // contact samples for this car and keep the original step for the fleet.
+  const plaid = car.kind === "plaid";
+  const rate = plaid ? max(60, min(PLAID_LIMIT, hypot(car.vx, car.vy) + LAUNCH * seconds) / .4) : 60;
+  const steps = Math.ceil(seconds * rate), dt = seconds / steps;
   const bodies = [car, ...others];
   if (height) for (const o of bodies) startHeight(o, height(o.x, o.y, o));
   for (const o of others) if (!o.loose) {
@@ -156,6 +181,12 @@ export function drive(car, input, seconds, road, others = [], paved = null, bloc
         const b = bodies[j];
         if (j !== i && (j > i || !b.loose)) collide(a, b, blocked);
       }
+    }
+    if (plaid) {
+      // Gravity on a descent can add speed after the throttle limiter.
+      const scale = min(1, PLAID_LIMIT / (hypot(car.vx, car.vy) || 1));
+      car.vx *= scale;
+      car.vy *= scale;
     }
     if (car.railPressure) car.railPressure = max(0, car.railPressure - dt);
     if (before) railContact(before, car, rails, n / steps, (n + 1) / steps, dt, blocked, height);

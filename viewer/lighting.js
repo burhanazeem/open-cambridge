@@ -39,6 +39,23 @@ const looks = {
     mist: 0.55,
     mobile: { background: 0x4a5578, strength: 0.36, fill: 1.48 },
   },
+  // A low, full moon looking southeast across the Charles toward Back Bay.
+  // The key light, glass and ripples all use the same direction as the disc.
+  lateNight: {
+    offset: [202, 100, 234],
+    sun: 0xbad7ff,
+    strength: .34,
+    sky: 0x627fb5,
+    ground: 0x595368,
+    fill: 1.08,
+    haze: 0x303e5d,
+    density: .0011,
+    foliage: 0x525e85,
+    high: 0x070e25,
+    low: 0x46577f,
+    halo: 0xbad7ff,
+    mobile: { background: 0x192747, strength: .24, fill: 1.18 },
+  },
   rain: {
     offset: [-248, 70, 130],
     sun: 0x879dcc,
@@ -120,6 +137,7 @@ function skyMaterial(texture) {
       cloudBias: { value: 0 },
       cloudShift: { value: new T.Vector2() },
       nightFactor: { value: 0 },
+      lateNight: { value: false },
       towardSun: { value: new T.Vector3() },
       dusk: { value: 0 },
       lite: { value: false },
@@ -254,7 +272,7 @@ export function createLighting(sun, fill, dome, fog, background, summerDome, atm
     },
     drift(wind, dt) {
       // Project wind in metres per second onto an illustrated 800 m cloud deck.
-      if (dome.material !== liveDome || u.cloudBias.value === -0.5 || !(wind[0] || wind[1])) return false;
+      if (dome.material !== liveDome || u.lateNight.value || u.cloudBias.value === -0.5 || !(wind[0] || wind[1])) return false;
       u.cloudShift.value.x += wind[0] * dt / 800;
       u.cloudShift.value.y += wind[1] * dt / 800;
       return true;
@@ -278,12 +296,16 @@ export function createLighting(sun, fill, dome, fog, background, summerDome, atm
       fill.intensity = mobile?.fill ?? look.fill;
       fog.color.setHex(look.haze);
       dome.visible = !plain;
-      selected = current ? current.dome ?? liveDome : look === looks.day ? daylight : tinted;
+      const moonlit = u.lateNight.value = look === looks.lateNight;
+      selected = current || moonlit ? current?.dome ?? liveDome : look === looks.day ? daylight : tinted;
       lightKey = preset;
       u.autumn.value = look === looks.autumn;
-      u.cloudBias.value = current?.cloudBias ?? 0;
-      u.nightFactor.value = current?.nightFactor ?? 0;
-      if (selected === liveDome) {
+      u.cloudBias.value = moonlit ? -.26 : current?.cloudBias ?? 0;
+      u.nightFactor.value = moonlit ? 1 : current?.nightFactor ?? 0;
+      if (moonlit) {
+        towardMoon.fromArray(look.offset).normalize();
+        veil.value = 0;
+      } else if (selected === liveDome) {
         if (current.moon) towardMoon.fromArray(current.moon).normalize();
         veil.value = current.foggy ? 1 : .6 * T.MathUtils.smoothstep(current.cloudBias, .15, .48);
       }
@@ -297,7 +319,7 @@ export function createLighting(sun, fill, dome, fog, background, summerDome, atm
         sun.intensity *= 1 - .78 * T.MathUtils.smoothstep(u.cloudBias.value, .08, .47);
       }
       const night = u.nightFactor.value;
-      if (night) {
+      if (current && night) {
         u.high.value.lerp(midnight.setHex(0x101634), night);
         u.low.value.lerp(midnight.setHex(0x49557b), night);
         fog.color.lerp(midnight.setHex(0x394365), night);
@@ -321,7 +343,7 @@ export function createLighting(sun, fill, dome, fog, background, summerDome, atm
         mesh.material.color.setHex(look.foliage);
         const autumn = mesh.material.userData?.autumn;
         if (autumn) autumn.value = look === looks.autumn;
-        if (u.nightFactor.value) mesh.material.color.lerp(midnight.setHex(0x414576), u.nightFactor.value);
+        if (!u.lateNight.value && u.nightFactor.value) mesh.material.color.lerp(midnight.setHex(0x414576), u.nightFactor.value);
         mesh.material.userData?.crownSun?.fromArray(look.offset).normalize();
         const dim = mesh.material.userData?.crownDim;
         if (dim) dim.value = Math.max(u.nightFactor.value, 0.6 * u.dusk.value);

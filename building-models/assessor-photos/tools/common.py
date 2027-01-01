@@ -94,8 +94,9 @@ def photos_for(row, lots_by_row, by_lot):
 
 
 def flat_things(P, roof, least=8, low=1.2, high=9):
-    """Groups of laser points with a flat top that stand clear of the roof below, such as a chimney or a hatch. P is x, y, z.
-    Labels don't matter: the scan often files chimneys and vents as plants. Leaves have no flat top, so they drop out."""
+    """Groups of laser points with a flat top that stand clear of the roof below, such as a chimney or a hatch. P starts with x, y, z.
+    Extra columns such as laser labels stay with each return. Labels do not affect grouping because
+    the scan often files chimneys and vents as plants. Leaves have no flat top, so they drop out."""
     import numpy as np
 
     P = P[np.isfinite(roof) & (P[:, 2] > roof + low) & (P[:, 2] < roof + high)]

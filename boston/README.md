@@ -30,7 +30,7 @@ A separate [aerial layer](DISTANCE.md) fills the view beyond this footprint with
 
 Newell Boathouse, the river bridges and the Museum of Science have their own models. Nothing here is drawn on top of them, and `../viewer/hand-drawn.test.mjs` checks that. A bridge added to `riverCrossings` is protected the same way.
 
-WHOOP's headquarters, the Citgo sign, BU's Center for Computing & Data Sciences, the Prudential Tower, the old John Hancock building and its beacon, the State House, the Custom House roof, Harvard Stadium, Baker Library, [BU Law, Student Village I and six Business School buildings](river-exteriors.md#bu-and-harvard-business-school-river-buildings), the BU West Campus towers, One Western Avenue, DoubleTree Suites and the former Genzyme plant, the Zakim Bridge and the Hatch Shell. Their details are simplified. Signs are redrawn from scratch and show where things are; they suggest no sponsorship.
+WHOOP's headquarters, the Citgo sign, BU's Center for Computing & Data Sciences, the Prudential Tower, the old John Hancock building and its beacon, the State House, the Custom House roof, Harvard Stadium, Baker Library, [BU Law, Student Village I and six Business School buildings](river-exteriors.md#bu-and-harvard-business-school-river-buildings), the BU West Campus towers, One Western Avenue, DoubleTree Suites and the former Genzyme plant, the Zakim Bridge, the Hatch Shell and [the Esplanade's bridges and docks](esplanade.md). Their details are simplified. Signs are redrawn from scratch and show where things are; they suggest no sponsorship.
 
 Several buildings changed after the laser scan.
 
@@ -38,6 +38,8 @@ Several buildings changed after the laser scan.
 - **The CITGO sign** has two 60-foot-square faces. Its position above 660 Beacon Street follows the former sign in Boston’s 2011 model and the [reported 2026 move](river-exteriors.md#kenmore-square) of about 120 feet east and 30 feet up.
 - **BU's Center for Computing & Data Sciences**: The stepped envelope follows the City's 2019 project model. Its west and south screens follow photographs of the completed building.
 - **Winthrop Center**, **South Station Tower** and **Raffles Boston**: plain glass blocks at their published heights.
+
+The [Union Boat Club](union-boathouse.md) boathouse follows the laser scan and two photographs.
 
 The Zakim Bridge follows its mapped road. Its tower and cable sizes are approximate and have not been checked against drawings.
 
@@ -49,6 +51,7 @@ The Zakim Bridge follows its mapped road. Its tower and cable sizes are approxim
 | Roads | [MassGIS-MassDOT Roads](https://www.mass.gov/info-details/massgis-data-massgis-massdot-roads) | Public record |
 | Parks, water and shoreline | [Analyze Boston](https://data.boston.gov/) Open Space, Hydrography and 2020 census tracts | Open Data Commons PDDL |
 | Heights, ground and trees | USGS 3DEP lidar, Central Eastern Massachusetts 2021 | Public domain |
+| Hatch Shell | [Laser scan fit, aerial and photographs](hatch-shell.md) | Listed there |
 | Citgo sign's move | [City of Boston](https://www.boston.gov/news/familiar-glow-returns-kenmore-square) and local reporting, November 2026 | Facts only |
 | Newer building heights | BU, WHOOP, Boston Planning Department and Skyscraper Center descriptions | Facts only |
 

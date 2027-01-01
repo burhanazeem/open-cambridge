@@ -15,7 +15,7 @@ export function reflectSky(material, sky) {
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, {
       ocSun: sky.towardSun, ocHigh: sky.high, ocLow: sky.low, ocLite: sky.lite,
-      ocDay: art.day, ocGlow: art.glow, ocOn: art.on
+      ocDay: art.day, ocGlow: art.glow, ocLateNight: art.lateNight, ocOn: art.on
     });
     shader.vertexShader = `
       attribute vec4 room, pane;
