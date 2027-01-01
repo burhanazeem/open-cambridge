@@ -2,8 +2,9 @@
 
 A car normally parks at the curb. Where the City's pavement markings or a raised curb show a bike lane
 at the curb, it parks outside the lane instead: in the painted bay if there is one, or 4 feet from the edge of
-the lane and its buffer. Beside a lane that runs outside the parked cars, it keeps within the line. Used by walk/avenue-life.py and traffic/lanes.py. Coordinates are feet
-from (761000, 2963000) in EPSG:2249.
+the lane and its buffer. Beside a lane that runs outside the parked cars, it keeps within the line. The
+City's list of separated lanes helps where a lane's edge is mapped as parking, or its paint has a gap.
+Used by walk/avenue-life.py and traffic/lanes.py. Coordinates are feet from (761000, 2963000) in EPSG:2249.
 """
 import collections, csv, gzip, json, math, pathlib, sys
 
@@ -12,6 +13,7 @@ HALF = 4  # feet from the curb, or the edge of a bike lane, to the middle of a p
 CURBSIDE = 6.5  # a bike symbol nearer the curb than this is in a curbside lane. Most others are 8 feet out or more
 REACH = 28  # feet from the curb to look for paint
 NEAR = 150  # feet along the street to look for a bike symbol
+GAP = 250  # feet along the curb to look for a bike lane past a gap in its paint
 BUFFER = 4.5  # feet. Lines closer together than this are a buffer, not a parking bay
 HALF_WIDE, HALF_LONG = 3.4, 8  # feet from the middle of a car to its side and its end
 BAY = 6, 10.5  # feet across a painted bay
@@ -54,8 +56,10 @@ class Curbs:
         self.metered = [p for p in map(Point, meters()) if self.edges[self.edge_tree.nearest(p)].distance(p) > 8.5]
         self.meter_tree = STRtree(self.metered)
         with open(ROOT / "parking/inputs/bike-lanes.csv", encoding="utf-8") as f:
-            rows = [(r["street"], [float(v) for v in r["line"].split()]) for r in csv.DictReader(f) if r["status"] == "existing"]
-        self.separated = STRtree([LineString([(x - 761000, y - 2963000) for x, y in zip(v[::2], v[1::2])]) for _, v in rows])
+            rows = [(r["street"], [float(v) for v in r["line"].split()], r["type"]) for r in csv.DictReader(f) if r["status"] == "existing"]
+        self.separated = STRtree([LineString([(x - 761000, y - 2963000) for x, y in zip(v[::2], v[1::2])]) for _, v, _ in rows])
+        # The street of each one at road level. A grade-separated lane is up at the sidewalk.
+        self.road_level = [None if kind.startswith("Grade") else name for name, _, kind in rows]
         symbols, bike = paint()
         # A symbol with no lane line beside it is for a road that bikes and cars share.
         lane_lines = STRtree(bike)
@@ -111,7 +115,26 @@ class Curbs:
                 ends.append(((ax + bx) / 2, (ay + by) / 2))
         return sorted(lines), sorted(ends)
 
-    def lane(self, x, y, u, v, street, lines):
+    def beyond_gap(self, x, y, u, v, street):
+        """The edge of the curbside bike lane on both sides of a gap in its paint at x, y, or None."""
+        found = []
+        for way in (1, -1):
+            for along in range(10, GAP + 1, 10):
+                # Start 10 feet out, since the curb may bend. Skip a corner, where it curves into a side street.
+                px, py = x + 10 * u - way * along * v, y + 10 * v + way * along * u
+                back, ahead = (next(iter(self.across(px - t * v, py + t * u, -u, -v, 20)), None) for t in (0, 4 * way))
+                if back is None or ahead is None or abs(ahead - back) > 0.6:
+                    continue
+                px, py = px - back * u, py - back * v
+                lines = self.paint(px, py, u, v)[0]
+                edge = self.lane(px, py, u, v, street, lines, False)
+                if edge is not None:
+                    found.append((along, edge))
+                if edge is not None or any(kind == "bike" and o < 16 for o, kind in lines):
+                    break  # a bike lane, at the curb or not
+        return min(found)[1] if len(found) == 2 else None
+
+    def lane(self, x, y, u, v, street, lines, gaps=True):
         """Feet from the curb to the outside of a curbside bike lane and its buffer, or None."""
         from shapely import Point
         p, seen = Point(x, y), []
@@ -131,14 +154,23 @@ class Curbs:
             middle = max(out for out in near if out < min(near) + 6)
             edge = next((o for o, _ in lines if middle + 1 < o < middle + 6), middle + 2.5)
         else:
-            most = 8 if len(self.separated.query(p, predicate="dwithin", distance=45)) else CURBSIDE
+            listed = self.separated.query(p, predicate="dwithin", distance=45)
+            most = 8 if len(listed) else CURBSIDE
+            separated = any(self.road_level[i] == street for i in listed)
             edge = next((o for o, kind in lines if kind == "bike" and 3.5 < o < most), None)
+            if edge is None and separated:
+                # The edge of the lane may be mapped as parking, like the bays outside it.
+                parking = [o for o, kind in lines if kind == "parking"]
+                bays = [a for a in parking for b in parking if BAY[0] <= b - a <= BAY[1]]
+                edge = next((o for o in parking if 3.5 < o < CURBSIDE and any(o + 1 < a < o + BUFFER for a in bays)), None)
             if edge is None and not beside:
                 # With no paint, metered spaces mapped well out from the curb show there is a lane inside them.
                 near = [(abs((m.y - y) * u - (m.x - x) * v), (m.x - x) * u + (m.y - y) * v) for m in (self.metered[i] for i in self.meter_tree.query(p, predicate="dwithin", distance=70))]
                 out = min(((along, out) for along, out in near if 0 < out < 18), default=(0, 0))[1]
                 if out > 8.5:
                     return out - HALF
+            if edge is None and separated and gaps and not any(o < 16 for o in beside):
+                return self.beyond_gap(x, y, u, v, street)
         if edge is not None:
             for o, _ in lines:
                 if edge < o < edge + BUFFER:
