@@ -49,6 +49,42 @@ test("the corridor sky follows the selected sun and gives back live, wet and pla
   assert.equal(dome.material, plain);
 });
 
+test("warming the opening view links for the target its first frame draws into", async () => {
+  let active = null, compiled = [];
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(61, 1, 1, 100);
+  const renderer = {
+    getDrawingBufferSize: (v) => v.set(800, 600),
+    getPixelRatio: () => 1,
+    getRenderTarget: () => active,
+    setRenderTarget: (next) => (active = next),
+    compileAsync: async (object, camera, lit) => {
+      const found = [];
+      object.traverse((o) => found.push(o));
+      object.traverseVisible((o) => assert.notEqual(lit, scene, "the lights would count twice"));
+      compiled.push([found, active]);
+    },
+    render: (object) => object === scene && drawn.push(active),
+  }, drawn = [];
+  const shown = new T.Mesh(), hidden = new T.Mesh();
+  hidden.visible = false;
+  scene.add(shown, hidden);
+  const pass = streetContact(renderer);
+  await pass.warm(scene, cam);
+  assert.equal(active, null);
+  assert.equal(compiled.length, 2);
+  const [[city, target], [quad, screen]] = compiled;
+  assert.deepEqual(city, [scene, shown]);
+  assert.ok(target.isWebGLRenderTarget);
+  assert.ok(quad.length === 1 && quad[0].isMesh);
+  assert.equal(screen, null);
+  pass.draw(scene, cam);
+  assert.deepEqual(drawn, [target]);
+  // Without the contact pass, the frame goes to the screen.
+  compiled = [];
+  await pass.warm(scene, cam, false);
+  assert.deepEqual(compiled, [[[scene, shown], null]]);
+});
+
 test("street contacts respect the active render target, quality cap, stencil and resize", () => {
   assert.equal(contactSamples(1280, 760, 1), 4);
   assert.equal(contactSamples(1920, 1080, 1), 2);
