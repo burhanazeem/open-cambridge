@@ -6,9 +6,10 @@ import { pointIndex } from "./point-index.mjs";
 const runs = new WeakMap();
 const BODY = 0.85, REACH = 5, STEP = 0.4;
 
-export function addBarrier(group, line, width, height, level) {
+// `solid` marks something to walk around rather than a rail to jump.
+export function addBarrier(group, line, width, height, level, solid = false) {
   if (!runs.has(group)) runs.set(group, []);
-  runs.get(group).push({ line, width, height, level });
+  runs.get(group).push({ line, width, height, level, solid });
 }
 
 // Rebuild alongside the block, using only bridges present in this view.
@@ -19,7 +20,7 @@ export function bridgeBarriers(terrain, ...roots) {
     const rails = runs.get(group);
     if (!rails) return;
     const u = Math.cos(group.rotation.y), v = Math.sin(group.rotation.y);
-    for (const { line, width, height, level } of rails) {
+    for (const { line, width, height, level, solid } of rails) {
       const radius = BODY + width / 2, pad = radius + REACH;
       const point = (s, o) => {
         const x = group.position.x + u * s - v * o;
@@ -36,7 +37,7 @@ export function bridgeBarriers(terrain, ...roots) {
           const dx = q.x - p.x, dy = q.y - p.y;
           grid.add(Math.min(p.x, q.x) - pad, Math.min(p.y, q.y) - pad,
             Math.max(p.x, q.x) + pad, Math.max(p.y, q.y) + pad,
-            { p, dx, dy, dz: q.z - p.z, length2: dx * dx + dy * dy, radius, height });
+            { p, dx, dy, dz: q.z - p.z, length2: dx * dx + dy * dy, radius, height, solid });
           p = q;
         }
       }
@@ -46,7 +47,7 @@ export function bridgeBarriers(terrain, ...roots) {
 
   function nearest(x, y, feet, reach) {
     let hit = null;
-    for (const { p, dx, dy, dz, length2, radius, height } of grid.at(x, y)) {
+    for (const { p, dx, dy, dz, length2, radius, height, solid } of grid.at(x, y)) {
       const t = Math.max(0, Math.min(1, ((x - p.x) * dx + (y - p.y) * dy) / length2));
       const base = p.z + dz * t;
       if (feet >= base + height || feet + 6 < base) continue;
@@ -54,7 +55,7 @@ export function bridgeBarriers(terrain, ...roots) {
       const d = Math.hypot(a, b);
       if (d - radius >= reach || d < 1e-8) continue;
       reach = d - radius;
-      hit = { x: a / d, y: b / d, gap: reach, radius };
+      hit = { x: a / d, y: b / d, gap: reach, radius, solid };
     }
     return hit;
   }
@@ -82,7 +83,7 @@ export function bridgeBarriers(terrain, ...roots) {
   // visitor to face the rail, so running parallel still gives a normal jump.
   function vault(x, y, feet, [dx, dy]) {
     const hit = nearest(x, y, feet, REACH);
-    if (!hit || hit.x * dx + hit.y * dy > -0.65) return null;
+    if (!hit || hit.solid || hit.x * dx + hit.y * dy > -0.65) return null;
     return { dir: [-hit.x, -hit.y], distance: hit.gap + 2 * hit.radius + 0.25 };
   }
   return { move, vault };
