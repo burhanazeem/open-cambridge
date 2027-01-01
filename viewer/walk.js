@@ -82,6 +82,7 @@ import * as T from "three";
 import earcut from "earcut";
 import { createNavigator } from "./navigation.mjs";
 import { nearbyJunction } from "./walk-map-location.mjs";
+import { COMPASS_MARKS, accumulateWheelStep, createWalkMap, miniToWorld } from "./walk-map.mjs";
 import { faster, followTurn, turnLabel, walkRate } from "./walking.mjs";
 import { alongPath, bearing, courtFoot, createWalls, look, rejoin, pressMovement } from "./roam.mjs";
 import {
@@ -1992,6 +1993,62 @@ const tripMap = createTripMap(mini, {
   streets: () => streets.paths, route: () => (ride?.trip ? null : planned),
   stops: () => commute.stops, change: (stops) => commute.reroute(stops),
 });
+function teleportToStreet(x, y, label) {
+  trips.close();
+  clearTurn();
+  clearBike();
+  getOut();
+  releasePlace();
+  foot = null;
+  pos = nav.nearest(x, y, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
+  setWalk(false);
+  turnToPath();
+  closeDetails();
+  if (label) notice("Moved to " + label, 2200);
+  loadBlock(true).catch(error);
+}
+const walkMap = createWalkMap({
+  dialog: $("cityMap"),
+  canvas: $("cityMapCanvas"),
+  statusEl: $("cityMapStatus"),
+  zoomInBtn: $("cityMapIn"),
+  zoomOutBtn: $("cityMapOut"),
+  recenterBtn: $("cityMapCenter"),
+  fitBtn: $("cityMapFit"),
+  closeBtn: $("cityMapClose"),
+  miniZoomInBtn: $("mapZoomIn"),
+  miniZoomOutBtn: $("mapZoomOut"),
+  expandBtn: $("mapExpand"),
+  getStreets: () => streets?.paths,
+  getWater: () => water,
+  getPlaces: () => places,
+  getSubwayDoors: () => subwayDoors,
+  getPosition: () => shownMap ? {
+    x: shownMap.x,
+    y: shownMap.y,
+    yaw: ride?.pose ? ride.yaw + ride.orbit : state.yaw,
+  } : null,
+  getRoute: () => ride?.route ?? null,
+  nearestStreet: (x, y) => (nav ? nav.sample(nav.nearest(x, y)) : null),
+  onTeleport: (x, y, label) => {
+    if (!nav) return;
+    teleportToStreet(x, y, label || nav.sample(nav.nearest(x, y)).name);
+  },
+  onPlace: (site) => {
+    trips.close();
+    clearTurn();
+    clearBike();
+    goPlace(site).catch(error);
+  },
+  onOpen: () => {
+    $("placeSettings").open = $("views").open = false;
+    if (document.pointerLockElement) document.exitPointerLock();
+    held.clear();
+  },
+  onMiniRedraw: () => {
+    if (shownMap) updateMap(shownMap);
+  },
+});
 // Boston across the river (viewer/boston.mjs). It loads the first time the visitor comes near the
 // Charles or takes off, and stays out of the way everywhere else.
 const CLEAR_AIR = new Set(["day", "morning", "golden", "springAfterRain", "autumn", "blueHourEmber", "lateNight", "live"]);
@@ -3661,51 +3718,11 @@ function updateMap(s) {
     mini.width = mini.height = 344;
     mini.removeAttribute("title");
   }
-  const size = 344,
-    center = 172,
-    k = 0.49;
-  ctx.clearRect(0, 0, size, size);
-  ctx.fillStyle = "#f9f7ee";
-  ctx.fillRect(0, 0, size, size);
-  ctx.save();
-  ctx.translate(center - k * s.x, center + k * s.y);
-  ctx.scale(k / 10, -k / 10);
-  ctx.strokeStyle = "#bccbbd";
-  ctx.lineWidth = 10;
-  for (const [p, path] of mapLots) {
-    ctx.fillStyle = P[selected] === p ? "#ffcf86" : "#dfe5d7";
-    ctx.fill(path, "evenodd");
-    ctx.stroke(path);
-  }
-  ctx.fillStyle = "#9faeac";
-  ctx.fill(mapShapes, "evenodd");
-  ctx.strokeStyle = "#fffef7";
-  ctx.lineWidth = 152;
-  ctx.stroke(mapRoads);
-  if (ride?.route) drawRoute(ctx, ride.route.legs, 110);
-  ctx.restore();
-  ctx.save();
-  ctx.translate(center, center);
-  ctx.rotate(ride?.pose ? ride.yaw + ride.orbit : state.yaw);
-  ctx.fillStyle = "#e35527";
-  ctx.strokeStyle = "#ffffff";
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.moveTo(0, -22);
-  ctx.lineTo(15, 15);
-  ctx.lineTo(0, 9);
-  ctx.lineTo(-15, 15);
-  ctx.closePath();
-  ctx.stroke();
-  ctx.fill();
-  ctx.restore();
-  ctx.fillStyle = "#263752";
-  ctx.font = "700 23px system-ui";
-  ctx.textAlign = "center";
-  ctx.fillText("N", 172, 36);
+  const center = 172,
+    k = walkMap.miniScale();
   const street = onFoot() ? s.name : "";
   // Only look for a junction that can fit on the neighborhood map.
-  const radius = 150;
+  const radius = 144;
   const junction = street && nearbyJunction(nav, pos, street, radius / k);
   let crossStreet = "";
   let junctionMark;
@@ -3715,9 +3732,10 @@ function updateMap(s) {
     if (distance <= radius) {
       crossStreet = junction.name;
       // The nearby street remains readable when its junction is under the
-      // position arrow or too close to the north label for a separate mark.
-      if (distance > 40 && Math.hypot(dx, center + dy - 29) > 27) {
-        junctionMark = [center + dx, center + dy];
+      // position arrow or too close to any compass mark for a separate dot.
+      const mx = center + dx, my = center + dy;
+      if (distance > 40 && COMPASS_MARKS.every((m) => Math.hypot(mx - m.x, my - (m.y - 6)) > 26)) {
+        junctionMark = [mx, my];
       }
     }
   }
@@ -3730,35 +3748,21 @@ function updateMap(s) {
     if (junctionLabel.textContent !== nearby) junctionLabel.textContent = nearby;
     junctionLabel.hidden = !nearby;
   }
-  for(const site of places){
-    const x=center+k*(site.origin[0]-s.x),y=center-k*(site.origin[1]-s.y);
-    if(Math.hypot(x-center,y-center)<28||Math.hypot(x-center,y-center)>152)continue;
-    if (junctionMark && Math.hypot(x - junctionMark[0], y - junctionMark[1]) <= 24) junctionMark = null;
-    ctx.fillStyle="#176e7b";ctx.strokeStyle="white";ctx.lineWidth=4;
-    ctx.beginPath();ctx.arc(x,y,12,0,2*Math.PI);ctx.fill();ctx.stroke();
-  }
-  if (sites) for (const { lot } of sites) {
-    const x = center + k * (P[lot][3] - s.x), y = center - k * (P[lot][4] - s.y);
-    if (Math.hypot(x - center, y - center) > 152) continue;
-    if (junctionMark && Math.hypot(x - junctionMark[0], y - junctionMark[1]) <= 24) junctionMark = null;
-    ctx.fillStyle = "#176e7b";
-    ctx.strokeStyle = "white";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(x, y, 11, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.stroke();
-  }
-  if (junctionMark) {
-    ctx.fillStyle = "#ffffff";
-    ctx.strokeStyle = "#263752";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(...junctionMark, 8, 0, 2 * Math.PI);
-    ctx.fill();
-    ctx.stroke();
-  }
+  walkMap.drawMini(ctx, s, {
+    mapLots,
+    mapShapes,
+    mapRoads,
+    selectedParcel: P[selected],
+    yaw: ride?.pose ? ride.yaw + ride.orbit : state.yaw,
+    route: ride?.route ?? null,
+    drawRoute,
+    places,
+    sites: sites ? sites.map(({ lot }) => ({ x: P[lot][3], y: P[lot][4] })) : null,
+    junctionMark,
+    displayWidth: mini.getBoundingClientRect?.().width || 155,
+  });
   shownMap = s;
+  if (walkMap.isOpen()) walkMap.redrawFull();
 }
 function updateHUD(s) {
   $("jumpRail").hidden = !onFoot() || !!kaiju || !!fall || motion.feet !== null || !railAhead(s);
@@ -7541,7 +7545,14 @@ function controls(locate) {
   });
   const key = (e) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   addEventListener("keydown", (e) => {
-    if ($("destination").open || $("subwayDialog").open || $("timeMachine").contains(e.target)) return;
+    if ($("cityMap").open) {
+      if (key(e) === "m" && !e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        walkMap.close();
+      }
+      return;
+    }
+    if ($("destination").open || $("subwayDialog").open || $("rideMenu").open || $("timeMachine").contains(e.target)) return;
     if (e.key === "Escape" && directions?.active) {
       e.preventDefault();
       directions.cancel("Route canceled. You have control.");
@@ -7596,6 +7607,11 @@ function controls(locate) {
         !e.target.closest?.("input,textarea,select,[contenteditable],[role=textbox]") && destinationMode()) {
       e.preventDefault();
       return directions.open();
+    }
+    if (key(e) === "m" && !embedded && !e.repeat && !e.isComposing && !e.defaultPrevented &&
+        !e.target.closest?.("input,textarea,select,[contenteditable],[role=textbox]") && streets && nav) {
+      e.preventDefault();
+      return walkMap.toggle();
     }
     if (e.key === "Escape") {
       // Whatever else Escape closes here, it also calls off anything still loading.
@@ -8299,27 +8315,33 @@ function controls(locate) {
     closeDetails();
     loadBlock(true).catch(error);
   };
+  let miniWheelAcc = 0, miniWheelAt = 0;
+  mini.addEventListener("wheel", (e) => {
+    if (!shownMap || (planned && !ride?.trip)) return;
+    if (!e.deltaY) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now - miniWheelAt > 220) miniWheelAcc = 0;
+    miniWheelAt = now;
+    const { acc, step } = accumulateWheelStep(miniWheelAcc, e.deltaY);
+    miniWheelAcc = acc;
+    if (step) walkMap.setMiniZoom(step);
+  }, { passive: false });
   mini.onclick = (e) => {
     if (!shownMap || (planned && !ride?.trip)) return;
-    trips.close();
-    clearTurn();
-    clearBike();
-    const b = mini.getBoundingClientRect(),
-      x = shownMap.x + (((e.clientX - b.left) / b.width - 0.5) * 344) / 0.49,
-      y = shownMap.y - (((e.clientY - b.top) / b.height - 0.5) * 344) / 0.49;
-    for(const site of places){
-      if(Math.hypot(site.origin[0]-x,site.origin[1]-y)<37){
-        goPlace(site).catch(error);return;
+    const k = walkMap.miniScale();
+    const { x, y } = miniToWorld(e.clientX, e.clientY, mini.getBoundingClientRect(), shownMap.x, shownMap.y, k);
+    const placeReach = Math.min(140, Math.max(30, 37 * (0.49 / k)));
+    for (const site of places) {
+      if (Math.hypot(site.origin[0] - x, site.origin[1] - y) < placeReach) {
+        trips.close();
+        clearTurn();
+        clearBike();
+        goPlace(site).catch(error);
+        return;
       }
     }
-    getOut();
-    releasePlace();
-    foot = null;
-    pos = nav.nearest(x, y, { dx: Math.sin(state.yaw), dy: Math.cos(state.yaw) });
-    setWalk(false);
-    turnToPath();
-    closeDetails();
-    loadBlock(true).catch(error);
+    teleportToStreet(x, y);
   };
 }
 function error(e) {

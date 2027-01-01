@@ -538,6 +538,214 @@
       }
       #mapStreet, #mapJunction { display: block; }
       #mapStreet { font-weight: 700; }
+      #mapTools {
+        position: absolute;
+        left: calc(100% + 7px);
+        bottom: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        z-index: 4;
+      }
+      #mapTools button {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink);
+        font: 700 15px/1 system-ui;
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shade);
+        cursor: pointer;
+      }
+      #mapTools button:hover:not(:disabled) {
+        background: #eef4ef;
+        color: var(--pine);
+        border-color: #b7ccc0;
+      }
+      #mapTools button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      #mapTools button:focus-visible,
+      #cityMap button:focus-visible {
+        outline: 3px solid var(--pine);
+        outline-offset: 1px;
+      }
+      #map[data-route] #mapTools,
+      body[data-ride-ui] #mapTools {
+        display: none;
+      }
+      #cityMap, #cityMap * {
+        box-sizing: border-box;
+      }
+      #cityMap {
+        width: min(940px, calc(100vw - 24px));
+        height: min(680px, calc(100dvh - 28px));
+        padding: 0;
+        border: 1px solid var(--edge);
+        border-radius: 18px;
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 0 18px 64px #06183055;
+        overflow: hidden;
+      }
+      #cityMap[open] {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+      #cityMap::backdrop {
+        background: #13293a88;
+        backdrop-filter: blur(2px);
+      }
+      .cityMapHead {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--edge);
+        background: var(--paper);
+      }
+      .cityMapHead h2 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+      }
+      .cityMapLegend {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-right: auto;
+        font-size: 12px;
+        color: #526f67;
+      }
+      .cityMapLegend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .cityMapDot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        display: inline-block;
+        border: 1.5px solid #fff;
+        box-shadow: 0 0 0 1px #26375222;
+      }
+      .cityMapDot.red { background: #c8322b; }
+      .cityMapDot.green { background: #087651; }
+      .cityMapDot.place { background: var(--pine); }
+      .cityMapDot.me { background: #e35527; }
+      .cityMapActions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .cityMapActions button {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 10px;
+        border: 1px solid var(--edge);
+        border-radius: 9px;
+        background: #fffdf8;
+        color: var(--ink);
+        font: 600 13px/1 system-ui;
+        cursor: pointer;
+      }
+      .cityMapActions button:hover {
+        background: #e9f1ea;
+        color: var(--pine);
+      }
+      #cityMapClose {
+        font-size: 21px;
+        padding: 0;
+        width: 34px;
+      }
+      .cityMapStage {
+        position: relative;
+        min-height: 0;
+        background: #f4f1e4;
+      }
+      #cityMapCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: grab;
+        outline: none;
+      }
+      .cityMapFoot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 8px 14px;
+        border-top: 1px solid var(--edge);
+        background: var(--paper);
+      }
+      #cityMapStatus {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 550;
+        color: var(--ink);
+      }
+      .cityMapHint {
+        font-size: 11px;
+        color: #526f67;
+        white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        #cityMap {
+          width: calc(100vw - 12px);
+          height: calc(100dvh - 16px);
+          border-radius: 14px;
+        }
+        .cityMapHead {
+          flex-wrap: nowrap;
+          padding: 8px 10px;
+          gap: 6px;
+        }
+        .cityMapHead h2 {
+          font-size: 17px;
+          white-space: nowrap;
+        }
+        .cityMapLegend {
+          display: none;
+        }
+        .cityMapActions {
+          margin-left: auto;
+        }
+        .cityMapActions button {
+          min-width: 34px;
+          height: 34px;
+          padding: 0 8px;
+          font-size: 13px;
+        }
+        #mapTools button {
+          width: 34px;
+          height: 34px;
+          font-size: 16px;
+        }
+        .cityMapHint {
+          display: none;
+        }
+        .cityMapFoot {
+          padding: 7px 10px;
+        }
+        #cityMapStatus {
+          font-size: 12px;
+        }
+      }
+      @media (max-width: 350px) {
+        #mapZoomIn, #mapZoomOut {
+          display: none;
+        }
+      }
       #nav {
         position: fixed;
         left: 50%;
@@ -2381,6 +2589,11 @@
         <span id="mapStreet"></span>
         <span id="mapJunction" hidden></span>
       </div>
+      <div id="mapTools" role="group" aria-label="Mini-map controls">
+        <button id="mapExpand" type="button" title="Open full Cambridge map (M)" aria-label="Open full Cambridge map">⤢</button>
+        <button id="mapZoomIn" type="button" title="Zoom in mini-map" aria-label="Zoom in mini-map">+</button>
+        <button id="mapZoomOut" type="button" title="Zoom out mini-map" aria-label="Zoom out mini-map">−</button>
+      </div>
     </div>
     <div id="carRig" aria-hidden="true" hidden>
       <svg viewBox="0 0 1200 260" fill="none" preserveAspectRatio="xMidYMin slice">
@@ -2401,6 +2614,31 @@
         </g>
       </svg>
     </div>
+    <dialog id="cityMap" aria-labelledby="cityMapTitle">
+      <div class="cityMapHead">
+        <h2 id="cityMapTitle">Cambridge Map</h2>
+        <div class="cityMapLegend" aria-hidden="true">
+          <span><i class="cityMapDot me"></i>You</span>
+          <span><i class="cityMapDot red"></i>Red</span>
+          <span><i class="cityMapDot green"></i>Green</span>
+          <span><i class="cityMapDot place"></i>Places</span>
+        </div>
+        <div class="cityMapActions">
+          <button id="cityMapCenter" type="button" title="Center on your position">Me</button>
+          <button id="cityMapFit" type="button" title="Show all of Cambridge">All</button>
+          <button id="cityMapOut" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+          <button id="cityMapIn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          <button id="cityMapClose" type="button" title="Close map (Esc)" aria-label="Close map">×</button>
+        </div>
+      </div>
+      <div class="cityMapStage">
+        <canvas id="cityMapCanvas" tabindex="-1" aria-label="Interactive Cambridge street map"></canvas>
+      </div>
+      <div class="cityMapFoot">
+        <p id="cityMapStatus" role="status">Click any street, square, or T station to move there</p>
+        <span class="cityMapHint">M to toggle · Esc to close</span>
+      </div>
+    </dialog>
     <dialog id="subwayDialog" aria-labelledby="subwayTitle">
       <div class="subwayTop">
         <h2 id="subwayTitle">Ride the T</h2>
