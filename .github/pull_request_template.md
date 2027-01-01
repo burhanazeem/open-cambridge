@@ -2,6 +2,8 @@
 
 Link the related issue or work note and one place, file or example to try. Mention any overlapping work.
 
+<!-- Building work? In the description, include a list link from https://burhanazeem.github.io/open-cambridge/buildings/ or give the snapshot and repeat “row” before each number. Name the part you’re drawing. Keep the list current while the PR is in draft. -->
+
 ## How can someone check it?
 
 Give the commands or steps and results. For a visual change, compare the same place and camera before and after.

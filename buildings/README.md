@@ -4,6 +4,16 @@
 
 Use **Plan a check** or select up to five rows. A list link includes the snapshot, row numbers and part. It leaves out your draft. You can review the note on GitHub before posting it. **Check GitHub mentions** reads up to 100 open issues and pull requests and 100 comments on [the work board](https://github.com/burhanazeem/open-cambridge/issues/173). It sends neither the search nor the draft. A mention can be a suggestion. Check the discussion for recent work or a handoff.
 
+## Share work in progress
+
+Before drawing, select **Check GitHub mentions** and read the linked work notes for that footprint. For whole-building models, also check the [revised list on #243](https://github.com/burhanazeem/open-cambridge/issues/243#issuecomment-8151688592) and the replies below it. A missing mention can mean the work is listed only in a comment or by a range of rows.
+
+When you open a draft PR, paste the list link from **Plan a check** into the description. For a longer list, include the snapshot once and write `row` before **each** number. Give the building ID, map-lot and part you’re drawing for each one. This keeps buildings at one address distinct. The finder reads open PR descriptions, so keep the list there as the scope changes. If the work moves to another PR, link to it and move the active rows there.
+
+Use one line per building, for example
+
+> `<snapshot>` · row `<number>` · building `<ID>` · lot `<map-lot>` · checking the porch steps on the north wall
+
 ## Rebuild and test
 
 From the repository root, with Python and Node available, run
