@@ -2017,12 +2017,17 @@ async function townTexture(url) {
   }
   return map;
 }
+// Link distant scenery in the background, as a block does, before a frame draws it.
+async function linkScenery(made) {
+  await contact.compileAsync(made.group, cam, city);
+  return made;
+}
 function loadBoston() {
   return bostonLoading ??= Promise.all([
     dataFile("walk/boston.json.gz?v=@@BOSTON@@"),
     townTexture("walk/boston-ground.webp?v=@@BOSTON_GROUND@@"),
     packs.riverside.load(), // the far bank's shoreline
-  ]).then(([data, map]) => runSlices(bostonSteps({ data, map, river: riverShape, compact: innerWidth < 700 }), () => true)).then((made) => {
+  ]).then(([data, map]) => runSlices(bostonSteps({ data, map, river: riverShape, compact: innerWidth < 700 }), () => true)).then(linkScenery).then((made) => {
     boston = made;
     dirty = true;
   }).catch((e) => console.warn("Boston is unavailable", e));
@@ -2059,7 +2064,7 @@ function acrossTheRiver(cx, cy, roof) {
 const neighbors = neighborhood(OC_NEIGHBORS, (town, air) => Promise.all([
   dataFile(town.data),
   townTexture(town.picture),
-]).then(([data, map]) => runSlices(neighborSteps({ data, map, terrain, air, compact: innerWidth < 700 }), () => true)).finally(() => { dirty = true; }));
+]).then(([data, map]) => runSlices(neighborSteps({ data, map, terrain, air, compact: innerWidth < 700 }), () => true)).then(linkScenery).finally(() => { dirty = true; }));
 // Drone: the visitor becomes a small camera drone over the same streets (viewer/drone.mjs).
 let flights, airTime = 0, airWait = 0, flightIndex = 0;
 function endFlyby() {
@@ -4580,6 +4585,23 @@ function refreshHUD(s) {
   pendingHUD = null;
 }
 let drawnAt;
+// Link the opening view's shaders before its first frame. draw() sets the scene up
+// as usual, then hands it to the compiler in place of the renderer. The browser can
+// link many programs at once, but only while nothing is waiting to draw with them.
+let warming = null;
+async function warmOpening() {
+  warming = {};
+  let ready;
+  try {
+    draw();
+    ready = warming.ready;
+  } finally {
+    warming = null;
+    dirty = true;
+  }
+  // A block replaced in the meantime can leave its programs unfinished. Draw anyway.
+  if (ready) await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 15000))]);
+}
 function draw() {
   const orbit = domeOrbit() && !localView;
   if (!state.roof || state.plain || focusB !== domeStop.focus) exhibit = null;
@@ -4969,7 +4991,7 @@ function draw() {
   }
   // Reuse the cropped water mirror, including in rain and Light mode
   // during low flight. A high or distant drone needs no additional pass.
-  if (summerPreview || drone) {
+  if ((summerPreview || drone) && !warming) {
     const flying = ride?.drone && !ride.preview;
     const low = flying && ride.craft.z - y0 < 80;
     if (!summerPreview) flightPonds(ground, flying);
@@ -4983,8 +5005,15 @@ function draw() {
   else if(utilities.mode)utilities.render(renderer,cam,s,state,ground,solids,trees,skybox);
   // Keep the same render target while the light tile loads. Switching
   // destinations recompiles the visible scene on the first lit phone frame.
-  else contact.draw(city, cam, !roof && state.grade && !state.plain &&
-    !wet && (summerPreview ? summerPass : (!pocket.matches && state.light !== "live" && !timedLook)));
+  else {
+    const shaded = !roof && state.grade && !state.plain &&
+      !wet && (summerPreview ? summerPass : (!pocket.matches && state.light !== "live" && !timedLook));
+    if (warming) {
+      warming.ready = contact.warm(city, cam, shaded);
+      return;
+    }
+    contact.draw(city, cam, shaded);
+  }
   if (ride?.drone) showFlightLandmark();
   if (ride?.subway) ride.subway.stage.drawSeat(renderer, ride, cam.aspect);
   poolMotion = moving && (!!pool?.active || !!ground.userData.pondMotion);
@@ -8564,7 +8593,11 @@ async function start() {
   await locate();
   controls(locate);
   updateBikeUI();
-  if(!localView)renderer.compile(city, cam);
+  // Rooftops and Geometry draw straight to the screen, which compile() already targets.
+  if (!localView) {
+    if (state.roof || state.plain) renderer.compile(city, cam);
+    else await warmOpening();
+  }
   clock.start();
   frame();
   if (new URLSearchParams(location.search).get("embed") === "1") embedMode();

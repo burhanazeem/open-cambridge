@@ -122,16 +122,23 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
     target = null;
     uniforms.frame.value = uniforms.depth.value = null;
   }
-  function draw(scene, cam, on = true) {
+  // Hold the target that this frame needs. False means it goes straight to the screen.
+  function fit(cam, on) {
     const { x: w, y: h } = renderer.getDrawingBufferSize(size);
     if (!on || !w || !h || w * h > 8500000 || !cam.isPerspectiveCamera) {
       if (target) release();
-      renderer.render(scene, cam);
-      return;
+      return false;
     }
     const samples = contactSamples(w, h, renderer.getPixelRatio(), highDensityLimit);
     if (target && (target.width !== w || target.height !== h || target.samples !== samples)) release();
     if (!target) allocate(w, h, samples);
+    return true;
+  }
+  function draw(scene, cam, on = true) {
+    if (!fit(cam, on)) {
+      renderer.render(scene, cam);
+      return;
+    }
     const p = cam.projectionMatrix.elements;
     uniforms.scale.value.set(2 / p[0], 2 / p[5]);
     uniforms.planes.value.set(cam.near, 1 - cam.near / cam.far);
@@ -157,8 +164,18 @@ export function streetContact(renderer, { stencil = false, film = false, highDen
       renderer.setRenderTarget(previous);
     }
   }
+  // Before the first frame there is no target yet. Make it, then link every
+  // program that frame will use, without holding up the page.
+  function warm(scene, cam, on = true) {
+    const shaded = fit(cam, on);
+    // Three also compiles hidden objects, such as the trees in a rooftop view. The
+    // lights come from the scene itself, so this stand-in must not add them again.
+    const visible = { traverse: (visit) => scene.traverseVisible(visit), traverseVisible() {} };
+    return Promise.all([compileAsync(visible, cam, scene), shaded && renderer.compileAsync(quad, view)]);
+  }
   return {
     draw,
+    warm,
     compileAsync,
     dispose() {
       release();
