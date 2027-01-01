@@ -8390,9 +8390,9 @@ async function start() {
   });
   let cityData, yards;
   [cityData, sidewalkData, inventory, paintData, shapeData, yards] = await Promise.all([
-    readCity(), supplement("walk/sidewalks.json.gz?v=@@SIDEWALKS@@"),
+    readCity(), supplement("walk/compact/sidewalks.json.gz?v=@@SIDEWALKS@@"),
     supplement("walk/tree-inventory.json.gz?v=@@TREE_INVENTORY@@"),
-    supplement("walk/neighborhood-paint.json.gz?v=@@PAINT@@"),
+    supplement("walk/compact/neighborhood-paint.json.gz?v=@@PAINT@@"),
     supplement("walk/tree-shapes.json.gz?v=@@TREE_SHAPES@@"),
     supplement("walk/yard-trees.json.gz?v=@@YARD_TREES@@"),
   ]);

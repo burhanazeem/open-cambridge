@@ -74,7 +74,8 @@ def main():
     sites_version = hashlib.sha256((output/'sites.dat').read_bytes()).hexdigest()[:12]
     subprocess.run([bundler(),'traffic.js','--minify','--bundle','--platform=browser','--outfile=../walk/traffic.js'],cwd=viewer,check=True)
     bundle=output/'traffic.js'
-    bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode()))
+    map_version = hashlib.sha256((output/'compact/sites.json.gz').read_bytes()).hexdigest()[:12]
+    bundle.write_bytes(bundle.read_bytes().replace(b'@@SITES@@',sites_version.encode()).replace(b'@@SITES_MAP@@',map_version.encode()))
     v=hashlib.sha256((output/'traffic.js').read_bytes()).hexdigest()[:10]
     for page in ('streets.html', 'central-traffic.html'):
         text = (viewer/page).read_text(encoding='utf-8').replace('@@TRAFFIC@@','walk/traffic.js?v='+v)
