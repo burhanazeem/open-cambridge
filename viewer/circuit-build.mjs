@@ -21,6 +21,7 @@ const bundle = await build({
   },
 });
 const js = bundle.outputFiles[0].text
+  .replaceAll("@@SITES_MAP@@", digest(readFileSync(resolve(root, "walk/compact/sites.json.gz"))))
   .replaceAll("@@SITES@@", digest(readFileSync(resolve(root, "walk/sites.dat"))))
   .replaceAll("@@MEMORIAL@@", digest(readFileSync(resolve(root, "walk/memorial-buildings.json"))));
 writeFileSync(resolve(root, "walk/circuit.js"), js);

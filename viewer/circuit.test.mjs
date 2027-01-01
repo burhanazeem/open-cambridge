@@ -157,7 +157,7 @@ test("Walk keeps the separate Memorial ride and circuit links, with one shared b
   }
   const walkScripts = ["app.js", "packs/core.js"].map((f) => read("walk/" + f).toString()).join("\n");
   const bundle = read("walk/circuit.js").toString();
-  for (const path of ["walk/sites.dat", "walk/memorial-buildings.json"]) {
+  for (const path of ["walk/compact/sites.json.gz", "walk/memorial-buildings.json"]) {
     const resource = path + "?v=" + version(path);
     assert.ok(bundle.includes(resource));
     assert.ok(walkScripts.includes(resource));

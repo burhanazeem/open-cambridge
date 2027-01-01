@@ -27,7 +27,7 @@ export async function readCity() {
   const [streets, { P, B, water }, porches, perimeters] = await Promise.all(
     [
       "walk/compact/streets.json.gz",
-      "walk/compact/sites.json.gz?v=@@SITES@@",
+      "walk/compact/sites.json.gz?v=@@SITES_MAP@@",
       "walk/compact/porches.json.gz",
       "walk/compact/ancillaries.json.gz",
     ].map(url => dataFile(url)),
