@@ -196,3 +196,28 @@ test("each view has a rotating playlist with local music available", () => {
     assert.ok(mp3.length > 0);
   }
 });
+
+test("preparing early opens the sound device without playing or downloading", async () => {
+  const urls = [], music = player(async url => { urls.push(url.href); return track; });
+  music.prepare();
+  await settle();
+  const { score } = music;
+  assert.equal(score.ctx.state, "suspended");
+  assert.equal(music.started, undefined);
+  assert.deepEqual(urls, []);
+  music.offset = 42;
+  music.begin();
+  await settle();
+  assert.equal(music.score, score);
+  assert.equal(score.ctx.state, "running");
+  assert.equal(score.current.id, music.list[0]);
+  assert.equal(score.current.source.offset, 42);
+  assert.equal(urls.length, 1);
+});
+
+test("a visitor who turned music off never opens the sound device early", () => {
+  const music = player();
+  music.muted = true;
+  music.prepare();
+  assert.equal(music.score, undefined);
+});

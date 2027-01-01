@@ -250,6 +250,7 @@
         window.addEventListener("pointerup", gesture);
         window.addEventListener("keydown", gesture);
       }
+      if (this.hasAttribute("early")) setTimeout(() => this.prepare());
       window.addEventListener("storage", event => {
         if (event.key !== settingsKey) return;
         this.preferences();
@@ -321,6 +322,17 @@
       master.gain.cancelScheduledValues(now);
       master.gain.setTargetAtTime(this.level / 180, now, 0.02);
       master.gain.setTargetAtTime(this.level / 100, now + 0.38, 0.19);
+    }
+    // Opening the sound device can hold the page for a fifth of a second.
+    // A page with a loading screen does it there instead of on the first step.
+    // It stays silent, and downloads nothing, until begin().
+    prepare() {
+      if (this.score || this.muted) return;
+      try {
+        this.score = new Score(() => this.render());
+        this.score.pause(true);
+        this.pendingMix = true;
+      } catch {} // begin() tries again and reports it
     }
     begin() {
       this.started = true;
