@@ -1,0 +1,10372 @@
+{
+ "address": "23 Harding St",
+ "snapshot": "cambridge-2026-12-23",
+ "row": 7217,
+ "lot": "36-191",
+ "building_id": "361-18",
+ "units": "US survey feet",
+ "frame": {
+  "epsg": 2249,
+  "origin": [
+   766784.1445854965,
+   2961297.0047154864
+  ],
+  "x_axis_deg": 168.72739449300326,
+  "z0_navd88_ft": 9.547224999999896
+ },
+ "checked": "2026-12-30",
+ "sources": {
+  "laser": "USGS 2021 Central Eastern Massachusetts lidar, Mar 20 - Apr 24, 2021",
+  "photos": [
+   {
+    "file": "photo-0.png",
+    "url": "https://housing.crschmidt.net/prop-images/2171.jpg",
+    "taken": "",
+    "server_date": "Sat, 25 May 2019 12:09:12 GMT",
+    "sha256": "407e366ec05833d892f0789cda249ae69b99d661cd80121176527962e286bfde"
+   }
+  ],
+  "sketches": [],
+  "assessor": [
+   {
+    "url": "https://www.cambridgema.gov/propertydatabase/2171",
+    "exterior": [
+     [
+      "Style",
+      "CONVENTIONAL"
+     ],
+     [
+      "Occupancy",
+      "SNGL-FAM-RES"
+     ],
+     [
+      "Number of Stories",
+      "2"
+     ],
+     [
+      "Exterior Wall Type",
+      "Aluminum-Vinyl"
+     ],
+     [
+      "Roof Type",
+      "Gable"
+     ],
+     [
+      "Roof Material",
+      "Aspahlt Shingl"
+     ],
+     [
+      "Living Area (sq. ft.)",
+      "850"
+     ],
+     [
+      "Year Built",
+      "1873"
+     ]
+    ],
+    "areas": []
+   }
+  ]
+ },
+ "made_with": {
+  "kit": {
+   "commit": "4a3db9a23bf054a013590bc43626f5148c26678e",
+   "local_edits": false,
+   "fingerprint": "f9daf39ff805"
+  },
+  "built": "2026-12-31",
+  "reading": {
+   "by": "model",
+   "model": "gpt-6",
+   "thinking": "unknown",
+   "date": "2026-12-31"
+  }
+ },
+ "check": {
+  "model": {
+   "returns": 666,
+   "covered": 1.0,
+   "median_ft": 0.08,
+   "bias_ft": 0.02,
+   "within_1ft": 0.937,
+   "over_3ft": 0.062,
+   "inset_ft": 2.5
+  },
+  "walk_today": {
+   "returns": 666,
+   "covered": 1.0,
+   "median_ft": 0.18,
+   "bias_ft": -0.03,
+   "within_1ft": 0.92,
+   "over_3ft": 0.063
+  },
+  "walk_is_box": false,
+  "first_floor": {
+   "model_sqft": 559,
+   "assessor_sqft": null,
+   "slice_ft": 11
+  },
+  "parts_by_source": {
+   "laser": 12,
+   "photo": 515,
+   "guess": 40
+  }
+ },
+ "gate": {
+  "pass": true,
+  "why": []
+ },
+ "cameras": {
+  "photo-0": {
+   "cam": [
+    1.3128560412141794,
+    -0.5133318415233632,
+    0.6154734674932891,
+    -35.367886420970464,
+    -27.408310673979962,
+    4.844034368310872,
+    1219.823598647792
+   ],
+   "size": [
+    1600,
+    1200
+   ],
+   "median_px": 6.05551976889648,
+   "renamed": {},
+   "eye_ft": 5.7
+  }
+ },
+ "spec": {
+  "title": "23 Harding St",
+  "notes": [
+   "I matched the gable facing Harding, the enclosed front projection and its side entrance, shuttered paired sashes, chimney and lower rear gable. The steel links cross the bottom of the leaf but the brown edge, dark threshold and stairs are visible through them. A small group of high returns matches the brick stack.",
+   "The photograph is undated."
+  ],
+  "unresolved": [
+   "The front ridge and left corner are under a tree. I followed the measured planes. The upper left wall and lower rear windows are inferred. The rear exit is unknown. The two low short cellar lights and the unusually narrow door are visible in the image. The door foot, step edges and right cellar sill are less certain behind the fence.",
+   "I simplified the louvres, small diamond light, air unit, gate and curved awning. Chain spacing, gate breaks and the near curb are estimates from the visible posts and low returns. I omitted the detached panel at the far side of the drive, street wires, pole and trees. Windows on the unseen end and left wall are inferred.",
+   "A few entry roof returns are low or mixed with tree cover. The local inclined strip of points runs from about 9.5 feet to 13 feet on that gable, with 23 hits within 1.5 feet and a 0.15 foot median difference. The small custom diamond pane belongs on the outside of the door facing the side yard.",
+   "The dark foundation paint line is estimated just above the cellar lights. The fence crosses the lower trim."
+  ],
+  "corners": {
+   "A.fl": [
+    -18.2,
+    8.8,
+    19.0
+   ],
+   "A.fr": [
+    -18.2,
+    -6.7,
+    21.3
+   ],
+   "A.bl": [
+    8.4,
+    8.8,
+    19.0
+   ],
+   "A.br": [
+    8.4,
+    -6.7,
+    21.3
+   ],
+   "A.r0": [
+    -18.2,
+    -0.3,
+    26.0
+   ],
+   "A.r1": [
+    8.4,
+    -0.3,
+    26.0
+   ],
+   "B.fl": [
+    8.4,
+    8.8,
+    11.0
+   ],
+   "B.fr": [
+    8.4,
+    -6.7,
+    10.9
+   ],
+   "B.bl": [
+    19.8,
+    8.8,
+    11.0
+   ],
+   "B.br": [
+    19.8,
+    -6.7,
+    10.9
+   ],
+   "B.r0": [
+    8.4,
+    1.2,
+    13.4
+   ],
+   "B.r1": [
+    19.8,
+    1.2,
+    13.4
+   ],
+   "C.fl": [
+    -18.2,
+    -6.7,
+    21.5
+   ],
+   "C.fr": [
+    -18.2,
+    -9.7,
+    18.8
+   ],
+   "C.bl": [
+    8.3,
+    -6.7,
+    21.5
+   ],
+   "C.br": [
+    8.3,
+    -9.7,
+    18.8
+   ],
+   "C.r0": [
+    -18.2,
+    -6.8,
+    21.4
+   ],
+   "C.r1": [
+    8.3,
+    -6.8,
+    21.4
+   ]
+  },
+  "photos": {
+   "photo-0": {
+    "marks": [
+     [
+      1376,
+      442,
+      8.76,
+      -10.131,
+      18.56
+     ],
+     [
+      862,
+      977,
+      -16.941,
+      -8.826,
+      1.791
+     ],
+     [
+      1359,
+      926,
+      7.572,
+      -8.826,
+      1.792
+     ],
+     [
+      1327,
+      465,
+      7.572,
+      -8.826,
+      17.912
+     ],
+     [
+      1440,
+      700,
+      19.65,
+      -7.665,
+      10.563
+     ],
+     [
+      331,
+      644,
+      -22.11,
+      8.119,
+      9.881
+     ],
+     [
+      428,
+      645,
+      -22.076,
+      0.106,
+      9.473
+     ],
+     [
+      603,
+      656,
+      -17.13,
+      0.1,
+      9.473
+     ],
+     [
+      378,
+      535,
+      -22.027,
+      4.387,
+      12.948
+     ],
+     [
+      534,
+      558,
+      -17.122,
+      4.474,
+      12.948
+     ],
+     [
+      436,
+      969,
+      -21.518,
+      0.591,
+      1.773
+     ],
+     [
+      338,
+      949,
+      -21.518,
+      7.395,
+      1.766
+     ],
+     [
+      596,
+      674,
+      -17.812,
+      -0.61,
+      8.901
+     ],
+     [
+      974,
+      199,
+      -4.094,
+      -2.443,
+      26.828
+     ],
+     [
+      479,
+      670,
+      -20.306,
+      -0.068,
+      8.926
+     ]
+    ],
+    "edges": [
+     [
+      852,
+      247,
+      863,
+      976,
+      -16.941,
+      -8.826
+     ],
+     [
+      1322,
+      466,
+      1364,
+      894,
+      7.572,
+      -8.826
+     ],
+     [
+      431,
+      661,
+      437,
+      967,
+      -21.518,
+      0.591
+     ],
+     [
+      332,
+      640,
+      337,
+      950,
+      -21.518,
+      7.395
+     ],
+     [
+      560,
+      699,
+      555,
+      898,
+      -18.309,
+      0.591
+     ],
+     [
+      474,
+      692,
+      465,
+      928,
+      -20.87,
+      0.591
+     ],
+     [
+      1050,
+      364,
+      1052,
+      503,
+      -9.481,
+      -8.826
+     ],
+     [
+      1247,
+      446,
+      1255,
+      559,
+      2.092,
+      -8.826
+     ],
+     [
+      662,
+      369,
+      657,
+      506,
+      -16.941,
+      -2.109
+     ]
+    ],
+    "align": false
+   }
+  },
+  "parts": [
+   {
+    "type": "mass",
+    "name": "A",
+    "area": [
+     -16.941,
+     7.572,
+     -8.826,
+     7.95
+    ],
+    "top": {
+     "planes": [
+      [
+       0.012,
+       -0.793,
+       25.935
+      ],
+      [
+       -0.015,
+       0.769,
+       26.504
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     1.004,
+     1.213,
+     1.469,
+     1.374
+    ],
+    "note": "gable roof, mean miss 0.49 ft",
+    "from": "laser",
+    "thick": 0.238
+   },
+   {
+    "type": "mass",
+    "name": "B",
+    "area": [
+     7.095,
+     18.617,
+     -5.716,
+     8.098
+    ],
+    "top": {
+     "planes": [
+      [
+       0.029,
+       -0.367,
+       13.659
+      ],
+      [
+       -0.008,
+       0.342,
+       13.288
+      ]
+     ]
+    },
+    "material": "wood",
+    "roof": "roof",
+    "overhang": [
+     0.127,
+     1.194,
+     1.381,
+     1.913
+    ],
+    "note": "gable roof, mean miss 0.29 ft",
+    "from": "laser",
+    "thick": 0.238
+   },
+   {
+    "type": "mass",
+    "name": "entry projection",
+    "from": "laser",
+    "area": [
+     -21.518,
+     -16.8,
+     0.591,
+     7.395
+    ],
+    "top": {
+     "planes": [
+      [
+       0.026,
+       0.836,
+       9.928
+      ],
+      [
+       0.018,
+       -0.831,
+       17.137
+      ]
+     ]
+    },
+    "overhang": [
+     0.576,
+     0.052,
+     0.728,
+     0.489
+    ],
+    "thick": 0.238,
+    "roof": "roof",
+    "material": "wood"
+   },
+   {
+    "type": "block",
+    "name": "chimney",
+    "from": "laser",
+    "area": [
+     -4.912,
+     -3.058,
+     -2.909,
+     -1.509
+    ],
+    "z": [
+     23.186,
+     26.716
+    ],
+    "material": "brick",
+    "cap": {
+     "h": 0.163,
+     "out": 0.068
+    }
+   },
+   {
+    "type": "block",
+    "name": "chimney pot",
+    "from": "photo",
+    "area": [
+     -4.311,
+     -3.757,
+     -2.433,
+     -1.894
+    ],
+    "z": [
+     26.581,
+     27.827
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "main eave",
+    "from": "photo",
+    "area": [
+     -17.906,
+     8.745000000000001,
+     -10.167,
+     -8.716000000000001
+    ],
+    "z": [
+     18.231,
+     18.698
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near gutter",
+    "from": "photo",
+    "area": [
+     -17.954,
+     8.815,
+     -10.3,
+     -9.9
+    ],
+    "z": [
+     18.438,
+     18.782
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "crown",
+    "from": "photo",
+    "area": [
+     -17.121,
+     7.635,
+     -9.072000000000001,
+     -8.633000000000001
+    ],
+    "z": [
+     17.863,
+     18.276
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "other eave",
+    "from": "guess",
+    "area": [
+     -17.814999999999998,
+     8.624,
+     7.889,
+     9.289
+    ],
+    "z": [
+     18.078,
+     18.551
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "wing eave",
+    "from": "photo",
+    "area": [
+     7.503,
+     19.771,
+     -7.57,
+     -5.69
+    ],
+    "z": [
+     10.102,
+     10.472
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "wing lip",
+    "from": "photo",
+    "area": [
+     7.5040000000000004,
+     19.844,
+     -7.7,
+     -7.23
+    ],
+    "z": [
+     10.371,
+     10.802
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "entry eave",
+    "from": "photo",
+    "area": [
+     -22.061,
+     -16.897,
+     0.12399999999999994,
+     0.6749999999999999
+    ],
+    "z": [
+     9.119,
+     9.486
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "entry gutter",
+    "from": "photo",
+    "area": [
+     -22.125,
+     -16.918,
+     -0.02200000000000002,
+     0.305
+    ],
+    "z": [
+     9.288,
+     9.584
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "opposite entry eave",
+    "from": "photo",
+    "area": [
+     -22.082,
+     -16.910999999999998,
+     7.223999999999999,
+     8.074
+    ],
+    "z": [
+     9.604,
+     9.914
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "entry rake 0",
+    "from": "photo",
+    "area": [
+     -22.174,
+     -21.886000000000003,
+     0.092,
+     4.3660000000000005
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.8287189113092444,
+       9.643223962353977
+      ]
+     ]
+    },
+    "thick": 0.4428768313245641,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "entry rake 1",
+    "from": "photo",
+    "area": [
+     -22.174,
+     -21.886000000000003,
+     4.354,
+     8.136000000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8153846153846153,
+       16.81007161827924
+      ]
+     ]
+    },
+    "thick": 0.4399893904046313,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "rake 0",
+    "from": "photo",
+    "area": [
+     -17.956,
+     -17.709999999999997,
+     -10.21,
+     -0.65
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.7628822790113111,
+       26.975665065106618
+      ]
+     ]
+    },
+    "thick": 0.5144285801503966,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "rake 1",
+    "from": "photo",
+    "area": [
+     -17.956,
+     -17.709999999999997,
+     -0.662,
+     9.425
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.7844168734491312,
+       25.963331478486644
+      ]
+     ]
+    },
+    "thick": 0.51981789493855,
+    "material": "deck"
+   },
+   {
+    "type": "column",
+    "name": "downpipe 0",
+    "from": "photo",
+    "at": [
+     [
+      -16.058,
+      -8.958
+     ]
+    ],
+    "z": [
+     0.613,
+     17.436
+    ],
+    "d": 0.214,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "coping",
+    "name": "drain bend 0",
+    "from": "photo",
+    "area": [
+     -16.168,
+     -15.948,
+     -10.103000000000002,
+     -8.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0403863037752423,
+       8.173474162131825
+      ]
+     ]
+    },
+    "thick": 0.2785093427008954,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "spout 0",
+    "from": "photo",
+    "area": [
+     -16.196,
+     -15.9,
+     -9.493,
+     -8.786000000000001
+    ],
+    "z": [
+     0.561,
+     0.856
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "downpipe strap 0 0",
+    "from": "photo",
+    "area": [
+     -16.237,
+     -15.879999999999999,
+     -9.108,
+     -8.786000000000001
+    ],
+    "z": [
+     1.927,
+     2.031
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "downpipe strap 0 1",
+    "from": "photo",
+    "area": [
+     -16.237,
+     -15.879999999999999,
+     -9.108,
+     -8.786000000000001
+    ],
+    "z": [
+     8.616999999999999,
+     8.721
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "downpipe strap 0 2",
+    "from": "photo",
+    "area": [
+     -16.237,
+     -15.879999999999999,
+     -9.108,
+     -8.786000000000001
+    ],
+    "z": [
+     14.819999999999999,
+     14.924
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "column",
+    "name": "downpipe 1",
+    "from": "photo",
+    "at": [
+     [
+      7.476,
+      -8.958
+     ]
+    ],
+    "z": [
+     0.613,
+     17.436
+    ],
+    "d": 0.214,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "coping",
+    "name": "drain bend 1",
+    "from": "photo",
+    "area": [
+     7.366,
+     7.586,
+     -10.103000000000002,
+     -8.952
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1.0403863037752423,
+       8.173474162131825
+      ]
+     ]
+    },
+    "thick": 0.2785093427008954,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "spout 1",
+    "from": "photo",
+    "area": [
+     7.338,
+     7.634,
+     -9.493,
+     -8.786000000000001
+    ],
+    "z": [
+     0.561,
+     0.856
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "downpipe strap 1 0",
+    "from": "photo",
+    "area": [
+     7.297,
+     7.654,
+     -9.108,
+     -8.786000000000001
+    ],
+    "z": [
+     1.927,
+     2.031
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "downpipe strap 1 1",
+    "from": "photo",
+    "area": [
+     7.297,
+     7.654,
+     -9.108,
+     -8.786000000000001
+    ],
+    "z": [
+     8.616999999999999,
+     8.721
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "downpipe strap 1 2",
+    "from": "photo",
+    "area": [
+     7.297,
+     7.654,
+     -9.108,
+     -8.786000000000001
+    ],
+    "z": [
+     14.819999999999999,
+     14.924
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "column",
+    "name": "entry pipe",
+    "from": "photo",
+    "at": [
+     [
+      -21.164,
+      0.485
+     ]
+    ],
+    "z": [
+     0.629,
+     8.872
+    ],
+    "d": 0.189,
+    "material": "deck",
+    "square": true
+   },
+   {
+    "type": "coping",
+    "name": "entry bend",
+    "from": "photo",
+    "area": [
+     -21.172,
+     -20.719,
+     0.384,
+     0.594
+    ],
+    "top": {
+     "planes": [
+      [
+       1.1700680272108872,
+       0,
+       33.689715501471014
+      ]
+     ]
+    },
+    "thick": 0.2401112750507511,
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "corner board",
+    "from": "photo",
+    "area": [
+     -17.034,
+     -16.622,
+     -8.923,
+     -8.543000000000001
+    ],
+    "z": [
+     1.806,
+     18.28
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "entry board",
+    "from": "photo",
+    "area": [
+     -21.61,
+     -21.347,
+     0.514,
+     0.9039999999999999
+    ],
+    "z": [
+     1.797,
+     9.226
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "meter box",
+    "from": "photo",
+    "area": [
+     -17.218,
+     -16.898999999999997,
+     -5.585,
+     -4.607
+    ],
+    "z": [
+     4.016,
+     5.428
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "meter dial",
+    "from": "photo",
+    "area": [
+     -17.465999999999998,
+     -17.163999999999998,
+     -5.333,
+     -4.754
+    ],
+    "z": [
+     4.537,
+     5.208
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "meter lens",
+    "from": "photo",
+    "area": [
+     -17.566,
+     -17.41,
+     -5.296,
+     -4.819
+    ],
+    "z": [
+     4.611,
+     5.053
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "column",
+    "name": "wire",
+    "from": "photo",
+    "at": [
+     [
+      -17.034,
+      -5.22
+     ]
+    ],
+    "z": [
+     0.347,
+     19.866
+    ],
+    "d": 0.092,
+    "material": "slate",
+    "square": true
+   },
+   {
+    "type": "window",
+    "name": "front upper",
+    "from": "photo",
+    "wall": "front",
+    "at": -16.941,
+    "px": [
+     "photo-0",
+     610,
+     373,
+     663,
+     510
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "front low",
+    "from": "photo",
+    "wall": "front",
+    "at": -16.941,
+    "px": [
+     "photo-0",
+     607,
+     678,
+     666,
+     798
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "entry sash",
+    "from": "photo",
+    "wall": "front",
+    "at": -21.518,
+    "px": [
+     "photo-0",
+     359,
+     711,
+     399,
+     832
+    ],
+    "snap": false
+   },
+   {
+    "type": "door",
+    "name": "main",
+    "from": "photo",
+    "wall": "right",
+    "at": 0.591,
+    "px": [
+     "photo-0",
+     474,
+     690,
+     555,
+     943
+    ],
+    "snap": false,
+    "glass": false,
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "side 0",
+    "from": "photo",
+    "wall": "right",
+    "at": -8.826,
+    "px": [
+     "photo-0",
+     982,
+     337,
+     1046,
+     503
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "side 1",
+    "from": "photo",
+    "wall": "right",
+    "at": -8.826,
+    "px": [
+     "photo-0",
+     1246,
+     442,
+     1291,
+     569
+    ],
+    "snap": false
+   },
+   {
+    "type": "window",
+    "name": "side 2",
+    "from": "photo",
+    "wall": "right",
+    "at": -8.826,
+    "px": [
+     "photo-0",
+     958,
+     646,
+     1108,
+     800
+    ],
+    "snap": false,
+    "panes": 2,
+    "post": 0.265
+   },
+   {
+    "type": "window",
+    "name": "side 3",
+    "from": "photo",
+    "wall": "right",
+    "at": -8.826,
+    "px": [
+     "photo-0",
+     1234,
+     689,
+     1338,
+     807
+    ],
+    "snap": false,
+    "panes": 2,
+    "post": 0.265
+   },
+   {
+    "type": "window",
+    "name": "side 4",
+    "from": "photo",
+    "wall": "right",
+    "at": -8.826,
+    "px": [
+     "photo-0",
+     988,
+     960,
+     1061,
+     1020
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none"
+   },
+   {
+    "type": "window",
+    "name": "side 5",
+    "from": "photo",
+    "wall": "right",
+    "at": -8.826,
+    "px": [
+     "photo-0",
+     1257,
+     940,
+     1302,
+     978
+    ],
+    "snap": false,
+    "style": "casement",
+    "trim": "none"
+   },
+   {
+    "type": "windows",
+    "name": "hidden left sashes 0",
+    "from": "guess",
+    "wall": "left",
+    "at": 7.95,
+    "centers": [
+     -11.57,
+     -3.874,
+     3.432
+    ],
+    "width": 2.682,
+    "z": [
+     5.71,
+     9.087
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "hidden left sashes 1",
+    "from": "guess",
+    "wall": "left",
+    "at": 7.95,
+    "centers": [
+     -11.57,
+     -3.874,
+     3.432
+    ],
+    "width": 2.682,
+    "z": [
+     13.481,
+     17.534
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "upstairs back sashes 0",
+    "from": "guess",
+    "wall": "back",
+    "at": 7.572,
+    "centers": [
+     -4.653,
+     2.94
+    ],
+    "width": 2.541,
+    "z": [
+     13.33,
+     17.351
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "wing left sashes 0",
+    "from": "guess",
+    "wall": "left",
+    "at": 8.098,
+    "centers": [
+     10.644,
+     16.013
+    ],
+    "width": 2.666,
+    "z": [
+     5.812,
+     9.153
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "wing right sashes 0",
+    "from": "guess",
+    "wall": "right",
+    "at": -5.716,
+    "centers": [
+     13.543
+    ],
+    "width": 2.548,
+    "z": [
+     5.767,
+     9.12
+    ]
+   },
+   {
+    "type": "windows",
+    "name": "wing back sashes 0",
+    "from": "guess",
+    "wall": "back",
+    "at": 18.617,
+    "centers": [
+     -3.079,
+     4.403
+    ],
+    "width": 2.76,
+    "z": [
+     5.824,
+     9.196
+    ]
+   },
+   {
+    "type": "steps",
+    "name": "front steps",
+    "from": "photo",
+    "wall": "right",
+    "at": 0.44399999999999995,
+    "z": 2.094,
+    "to": 0.327,
+    "span": [
+     -21.463,
+     -17.752
+    ],
+    "count": 3,
+    "run": 0.898,
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "stone sill",
+    "from": "photo",
+    "area": [
+     -21.361,
+     -17.792,
+     0.25599999999999995,
+     0.737
+    ],
+    "z": [
+     1.848,
+     2.088
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "entry head",
+    "from": "photo",
+    "area": [
+     -20.946,
+     -18.042,
+     0.486,
+     0.659
+    ],
+    "z": [
+     8.32,
+     8.563
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "left entry casing",
+    "from": "photo",
+    "area": [
+     -20.954,
+     -20.769,
+     0.5,
+     0.659
+    ],
+    "z": [
+     2.031,
+     8.49
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "right entry casing",
+    "from": "photo",
+    "area": [
+     -18.259,
+     -18.024,
+     0.508,
+     0.638
+    ],
+    "z": [
+     2.054,
+     8.464
+    ],
+    "material": "trim"
+   },
+   {
+    "type": "block",
+    "name": "door sweep",
+    "from": "photo",
+    "area": [
+     -20.789,
+     -18.222,
+     0.642,
+     0.832
+    ],
+    "z": [
+     2.069,
+     2.232
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "storm frame",
+    "from": "photo",
+    "area": [
+     -20.784,
+     -18.218,
+     0.647,
+     0.843
+    ],
+    "z": [
+     5.016,
+     5.189
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "storm sill",
+    "from": "photo",
+    "area": [
+     -20.772,
+     -18.258,
+     0.638,
+     0.838
+    ],
+    "z": [
+     2.213,
+     2.381
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "lower panel",
+    "from": "photo",
+    "area": [
+     -20.577,
+     -18.449,
+     0.6819999999999999,
+     0.823
+    ],
+    "z": [
+     2.424,
+     4.975
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "lower inset",
+    "from": "photo",
+    "area": [
+     -20.496,
+     -18.541,
+     0.648,
+     0.712
+    ],
+    "z": [
+     2.501,
+     4.886
+    ],
+    "material": "brick"
+   },
+   {
+    "type": "block",
+    "name": "mail trim",
+    "from": "photo",
+    "area": [
+     -19.964,
+     -19.028,
+     0.6,
+     0.6799999999999999
+    ],
+    "z": [
+     4.714,
+     4.979
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "mail cover",
+    "from": "photo",
+    "area": [
+     -19.834,
+     -19.12,
+     0.5229999999999999,
+     0.625
+    ],
+    "z": [
+     4.808,
+     4.904
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "brass knob",
+    "from": "photo",
+    "area": [
+     -18.52,
+     -18.38,
+     0.565,
+     0.7979999999999999
+    ],
+    "z": [
+     5.234,
+     5.408
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "main glass",
+    "from": "photo",
+    "area": [
+     -19.957,
+     -19.156,
+     0.6769999999999999,
+     0.82
+    ],
+    "z": [
+     6.2589999999999995,
+     7.2
+    ],
+    "material": "glass"
+   },
+   {
+    "type": "block",
+    "name": "storm stile 0",
+    "from": "photo",
+    "area": [
+     -20.799999999999997,
+     -20.604999999999997,
+     0.61,
+     0.819
+    ],
+    "z": [
+     2.11,
+     8.407
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "storm stile 1",
+    "from": "photo",
+    "area": [
+     -18.383,
+     -18.188,
+     0.61,
+     0.819
+    ],
+    "z": [
+     2.11,
+     8.407
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "bead 0 0",
+    "from": "photo",
+    "area": [
+     -20.02,
+     -19.552,
+     0.594,
+     0.7359999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.1469298245614041,
+       0,
+       -16.13876637831948
+      ]
+     ]
+    },
+    "thick": 0.15977426090492391,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "corner 0 0",
+    "from": "photo",
+    "area": [
+     -20.008,
+     -19.552,
+     0.6059999999999999,
+     0.694
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.0675675675675682,
+       0,
+       -14.665003794202761
+      ]
+     ]
+    },
+    "thick": 0.6889653845674785,
+    "material": "door"
+   },
+   {
+    "type": "coping",
+    "name": "bead 1 0",
+    "from": "photo",
+    "area": [
+     -20.02,
+     -19.552,
+     0.594,
+     0.7359999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       1.1469298245614041,
+       0,
+       29.7705406392244
+      ]
+     ]
+    },
+    "thick": 0.15977426090492391,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "corner 1 0",
+    "from": "photo",
+    "area": [
+     -20.008,
+     -19.552,
+     0.6059999999999999,
+     0.694
+    ],
+    "top": {
+     "planes": [
+      [
+       1.0675675675675682,
+       0,
+       28.825969178770237
+      ]
+     ]
+    },
+    "thick": 0.6889653845674785,
+    "material": "door"
+   },
+   {
+    "type": "coping",
+    "name": "bead 0 1",
+    "from": "photo",
+    "area": [
+     -19.564,
+     -19.096,
+     0.594,
+     0.7359999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       1.1469298245614041,
+       0,
+       28.7245406392244
+      ]
+     ]
+    },
+    "thick": 0.15977426090492391,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "corner 0 1",
+    "from": "photo",
+    "area": [
+     -19.564,
+     -19.108,
+     0.6059999999999999,
+     0.694
+    ],
+    "top": {
+     "planes": [
+      [
+       1.0675675675675682,
+       0,
+       27.093969178770237
+      ]
+     ]
+    },
+    "thick": 0.6889653845674785,
+    "material": "door"
+   },
+   {
+    "type": "coping",
+    "name": "bead 1 1",
+    "from": "photo",
+    "area": [
+     -19.564,
+     -19.096,
+     0.594,
+     0.7359999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.1469298245614041,
+       0,
+       -15.09276637831948
+      ]
+     ]
+    },
+    "thick": 0.15977426090492391,
+    "material": "deck"
+   },
+   {
+    "type": "coping",
+    "name": "corner 1 1",
+    "from": "photo",
+    "area": [
+     -19.564,
+     -19.108,
+     0.6059999999999999,
+     0.694
+    ],
+    "top": {
+     "planes": [
+      [
+       -1.0675675675675682,
+       0,
+       -12.933003794202762
+      ]
+     ]
+    },
+    "thick": 0.6889653845674785,
+    "material": "door"
+   },
+   {
+    "type": "coping",
+    "name": "awning 0",
+    "from": "photo",
+    "area": [
+     -21.168,
+     -17.810000000000002,
+     -0.02543137835991382,
+     0.639
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.026400514908379955,
+       8.929801888729298
+      ]
+     ]
+    },
+    "thick": 0.07702682933260499,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "awning rib 0",
+    "from": "photo",
+    "area": [
+     -21.191,
+     -17.81,
+     -0.07143137835991381,
+     0.02756862164008618
+    ],
+    "z": [
+     8.866775475668915,
+     8.983775475668914
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "coping",
+    "name": "awning 1",
+    "from": "photo",
+    "area": [
+     -21.168,
+     -17.810000000000002,
+     -0.6451471230926804,
+     -0.01343137835991382
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.08198898261308793,
+       8.930997820093046
+      ]
+     ]
+    },
+    "thick": 0.07725837096326463,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "awning rib 1",
+    "from": "photo",
+    "area": [
+     -21.191,
+     -17.81,
+     -0.6911471230926804,
+     -0.5921471230926804
+    ],
+    "z": [
+     8.815965612248963,
+     8.932965612248962
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "coping",
+    "name": "awning 2",
+    "from": "photo",
+    "area": [
+     -21.168,
+     -17.810000000000002,
+     -1.2010720990498065,
+     -0.6331471230926804
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.1472273909847459,
+       8.972980599852594
+      ]
+     ]
+    },
+    "thick": 0.07783004843058022,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "awning rib 2",
+    "from": "photo",
+    "area": [
+     -21.191,
+     -17.81,
+     -1.2470720990498065,
+     -1.1480720990498066
+    ],
+    "z": [
+     8.734118228455538,
+     8.851118228455537
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "coping",
+    "name": "awning 3",
+    "from": "photo",
+    "area": [
+     -21.168,
+     -17.810000000000002,
+     -1.6653299065962635,
+     -1.1890720990498065
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.2343110504774881,
+       9.077679563729026
+      ]
+     ]
+    },
+    "thick": 0.07908547269758523,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "awning rib 3",
+    "from": "photo",
+    "area": [
+     -21.191,
+     -17.81,
+     -1.7113299065962635,
+     -1.6123299065962635
+    ],
+    "z": [
+     8.625337493876952,
+     8.742337493876951
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "coping",
+    "name": "awning 4",
+    "from": "photo",
+    "area": [
+     -21.168,
+     -17.810000000000002,
+     -2.0146407206898926,
+     -1.6533299065962634
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.3729039006169284,
+       9.309197840357331
+      ]
+     ]
+    },
+    "thick": 0.08217950380062021,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "awning rib 4",
+    "from": "photo",
+    "area": [
+     -21.191,
+     -17.81,
+     -2.060640720689893,
+     -1.961640720689893
+    ],
+    "z": [
+     8.495078128773763,
+     8.612078128773762
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "coping",
+    "name": "awning 5",
+    "from": "photo",
+    "area": [
+     -21.168,
+     -17.810000000000002,
+     -2.2314886385171064,
+     -2.002640720689893
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       0.669622510562797,
+       9.910443633975799
+      ]
+     ]
+    },
+    "thick": 0.09266892599001143,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "awning rib 5",
+    "from": "photo",
+    "area": [
+     -21.191,
+     -17.81,
+     -2.2774886385171067,
+     -2.1784886385171065
+    ],
+    "z": [
+     8.349871881627989,
+     8.466871881627988
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "coping",
+    "name": "canopy brace 0",
+    "from": "photo",
+    "area": [
+     -21.0725,
+     -20.9635,
+     -2.2119999999999997,
+     0.492
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8376671619613673,
+       6.60093796329827
+      ]
+     ]
+    },
+    "thick": 0.10566344517008998,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "brace foot 0",
+    "from": "photo",
+    "area": [
+     -21.111,
+     -20.917,
+     0.44899999999999995,
+     0.6759999999999999
+    ],
+    "z": [
+     6.053,
+     6.299
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "coping",
+    "name": "canopy brace 1",
+    "from": "photo",
+    "area": [
+     -17.9835,
+     -17.874499999999998,
+     -2.2119999999999997,
+     0.492
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -0.8376671619613673,
+       6.60093796329827
+      ]
+     ]
+    },
+    "thick": 0.10566344517008998,
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "brace foot 1",
+    "from": "photo",
+    "area": [
+     -18.022,
+     -17.828,
+     0.44899999999999995,
+     0.6759999999999999
+    ],
+    "z": [
+     6.053,
+     6.299
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "unit sleeve",
+    "from": "photo",
+    "area": [
+     -17.817,
+     -16.758,
+     -1.606,
+     0.263
+    ],
+    "z": [
+     13.498,
+     14.691
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit vents",
+    "from": "photo",
+    "area": [
+     -17.935,
+     -17.727,
+     -1.543,
+     0.176
+    ],
+    "z": [
+     13.603,
+     14.627
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 0",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -1.479,
+     -1.413
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 1",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -1.284,
+     -1.218
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 2",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -1.089,
+     -1.023
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 3",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -0.8940000000000001,
+     -0.8280000000000001
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 4",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -0.6990000000000001,
+     -0.633
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 5",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -0.504,
+     -0.43799999999999994
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 6",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -0.30900000000000016,
+     -0.24300000000000013
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "unit fin 7",
+    "from": "photo",
+    "area": [
+     -17.974999999999998,
+     -17.872,
+     -0.11400000000000007,
+     -0.04800000000000007
+    ],
+    "z": [
+     13.672,
+     14.588
+    ],
+    "material": "slate"
+   },
+   {
+    "type": "block",
+    "name": "cellar frame 0",
+    "from": "photo",
+    "area": [
+     -12.624,
+     -9.626000000000001,
+     -8.982000000000001,
+     -8.8
+    ],
+    "z": [
+     0.253,
+     0.516
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "cellar frame 1",
+    "from": "photo",
+    "area": [
+     0.010000000000000009,
+     2.965,
+     -8.982000000000001,
+     -8.8
+    ],
+    "z": [
+     0.263,
+     0.526
+    ],
+    "material": "frame"
+   },
+   {
+    "type": "block",
+    "name": "sill entry",
+    "from": "photo",
+    "area": [
+     -21.761,
+     -21.486,
+     2.757,
+     5.921
+    ],
+    "z": [
+     4.836,
+     5.058
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair board 0",
+    "from": "photo",
+    "area": [
+     -17.102,
+     -16.872999999999998,
+     -3.2490000000000006,
+     -2.016
+    ],
+    "z": [
+     13.261,
+     17.835
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair edge 0 0",
+    "from": "photo",
+    "area": [
+     -17.154,
+     -17.026,
+     -3.2430000000000003,
+     -3.1170000000000004
+    ],
+    "z": [
+     13.264,
+     17.831
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair edge 1 0",
+    "from": "photo",
+    "area": [
+     -17.154,
+     -17.026,
+     -2.152,
+     -2.0260000000000002
+    ],
+    "z": [
+     13.264,
+     17.831
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair strap 0 0",
+    "from": "photo",
+    "area": [
+     -17.15,
+     -17.023,
+     -3.1850000000000005,
+     -2.084
+    ],
+    "z": [
+     13.29,
+     13.424
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair strap 1 0",
+    "from": "photo",
+    "area": [
+     -17.15,
+     -17.023,
+     -3.1850000000000005,
+     -2.084
+    ],
+    "z": [
+     15.485,
+     15.619
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair strap 2 0",
+    "from": "photo",
+    "area": [
+     -17.15,
+     -17.023,
+     -3.1850000000000005,
+     -2.084
+    ],
+    "z": [
+     17.664,
+     17.798000000000002
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 0 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     13.488999999999999,
+     13.548999999999998
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 1 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     13.687,
+     13.746999999999998
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 2 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     13.885,
+     13.944999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 3 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     14.083,
+     14.142999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 4 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     14.281,
+     14.341
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 5 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     14.479000000000001,
+     14.539
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 6 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     14.677000000000001,
+     14.737
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 7 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     14.875000000000002,
+     14.935
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 8 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     15.073000000000002,
+     15.133000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 9 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     15.271000000000003,
+     15.331000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 11 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     15.667000000000003,
+     15.727000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 12 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     15.865000000000004,
+     15.925000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 13 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     16.063000000000002,
+     16.123000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 14 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     16.261000000000003,
+     16.321000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 15 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     16.459000000000003,
+     16.519000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 16 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     16.657000000000004,
+     16.717000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 17 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     16.855000000000004,
+     16.915000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 18 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     17.053000000000004,
+     17.113000000000007
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 19 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     17.251000000000005,
+     17.311000000000007
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 20 0",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     -3.1020000000000008,
+     -2.163
+    ],
+    "z": [
+     17.449000000000005,
+     17.509000000000007
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair board 1",
+    "from": "photo",
+    "area": [
+     -17.102,
+     -16.872999999999998,
+     0.7869999999999999,
+     2.02
+    ],
+    "z": [
+     13.261,
+     17.835
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair edge 0 1",
+    "from": "photo",
+    "area": [
+     -17.154,
+     -17.026,
+     0.7929999999999999,
+     0.9189999999999998
+    ],
+    "z": [
+     13.264,
+     17.831
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair edge 1 1",
+    "from": "photo",
+    "area": [
+     -17.154,
+     -17.026,
+     1.8840000000000001,
+     2.0100000000000002
+    ],
+    "z": [
+     13.264,
+     17.831
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair strap 0 1",
+    "from": "photo",
+    "area": [
+     -17.15,
+     -17.023,
+     0.851,
+     1.952
+    ],
+    "z": [
+     13.29,
+     13.424
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair strap 1 1",
+    "from": "photo",
+    "area": [
+     -17.15,
+     -17.023,
+     0.851,
+     1.952
+    ],
+    "z": [
+     15.485,
+     15.619
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair strap 2 1",
+    "from": "photo",
+    "area": [
+     -17.15,
+     -17.023,
+     0.851,
+     1.952
+    ],
+    "z": [
+     17.664,
+     17.798000000000002
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 0 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     13.488999999999999,
+     13.548999999999998
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 1 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     13.687,
+     13.746999999999998
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 2 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     13.885,
+     13.944999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 3 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     14.083,
+     14.142999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 4 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     14.281,
+     14.341
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 5 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     14.479000000000001,
+     14.539
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 6 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     14.677000000000001,
+     14.737
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 7 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     14.875000000000002,
+     14.935
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 8 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     15.073000000000002,
+     15.133000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 9 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     15.271000000000003,
+     15.331000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 11 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     15.667000000000003,
+     15.727000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 12 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     15.865000000000004,
+     15.925000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 13 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     16.063000000000002,
+     16.123000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 14 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     16.261000000000003,
+     16.321000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 15 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     16.459000000000003,
+     16.519000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 16 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     16.657000000000004,
+     16.717000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 17 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     16.855000000000004,
+     16.915000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 18 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     17.053000000000004,
+     17.113000000000007
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 19 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     17.251000000000005,
+     17.311000000000007
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "front pair louvre 20 1",
+    "from": "photo",
+    "area": [
+     -17.134999999999998,
+     -17.047,
+     0.9339999999999999,
+     1.873
+    ],
+    "z": [
+     17.449000000000005,
+     17.509000000000007
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair board 0",
+    "from": "photo",
+    "area": [
+     -21.679000000000002,
+     -21.45,
+     1.4940000000000002,
+     2.789
+    ],
+    "z": [
+     4.891,
+     8.247
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair edge 0 0",
+    "from": "photo",
+    "area": [
+     -21.731,
+     -21.603,
+     1.5000000000000002,
+     1.6260000000000001
+    ],
+    "z": [
+     4.894,
+     8.243
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair edge 1 0",
+    "from": "photo",
+    "area": [
+     -21.731,
+     -21.603,
+     2.653,
+     2.779
+    ],
+    "z": [
+     4.894,
+     8.243
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair strap 0 0",
+    "from": "photo",
+    "area": [
+     -21.727,
+     -21.6,
+     1.5580000000000003,
+     2.721
+    ],
+    "z": [
+     4.92,
+     5.053999999999999
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair strap 1 0",
+    "from": "photo",
+    "area": [
+     -21.727,
+     -21.6,
+     1.5580000000000003,
+     2.721
+    ],
+    "z": [
+     6.506,
+     6.64
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair strap 2 0",
+    "from": "photo",
+    "area": [
+     -21.727,
+     -21.6,
+     1.5580000000000003,
+     2.721
+    ],
+    "z": [
+     8.075999999999999,
+     8.209999999999999
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 0 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     5.119,
+     5.179
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 1 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     5.317,
+     5.377000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 2 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     5.515000000000001,
+     5.575000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 3 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     5.713000000000001,
+     5.7730000000000015
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 4 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     5.911000000000001,
+     5.971000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 5 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     6.109000000000002,
+     6.169000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 6 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     6.307000000000002,
+     6.367000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 8 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     6.703000000000003,
+     6.7630000000000035
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 9 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     6.901000000000003,
+     6.961000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 10 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     7.099000000000004,
+     7.159000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 11 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     7.297000000000004,
+     7.357000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 12 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     7.4950000000000045,
+     7.555000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 13 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     7.693000000000005,
+     7.753000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 14 0",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     1.6410000000000002,
+     2.6420000000000003
+    ],
+    "z": [
+     7.891000000000005,
+     7.951000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair board 1",
+    "from": "photo",
+    "area": [
+     -21.679000000000002,
+     -21.45,
+     5.8709999999999996,
+     7.1659999999999995
+    ],
+    "z": [
+     4.891,
+     8.247
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair edge 0 1",
+    "from": "photo",
+    "area": [
+     -21.731,
+     -21.603,
+     5.876999999999999,
+     6.002999999999999
+    ],
+    "z": [
+     4.894,
+     8.243
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair edge 1 1",
+    "from": "photo",
+    "area": [
+     -21.731,
+     -21.603,
+     7.029999999999999,
+     7.156
+    ],
+    "z": [
+     4.894,
+     8.243
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair strap 0 1",
+    "from": "photo",
+    "area": [
+     -21.727,
+     -21.6,
+     5.935,
+     7.098
+    ],
+    "z": [
+     4.92,
+     5.053999999999999
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair strap 1 1",
+    "from": "photo",
+    "area": [
+     -21.727,
+     -21.6,
+     5.935,
+     7.098
+    ],
+    "z": [
+     6.506,
+     6.64
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair strap 2 1",
+    "from": "photo",
+    "area": [
+     -21.727,
+     -21.6,
+     5.935,
+     7.098
+    ],
+    "z": [
+     8.075999999999999,
+     8.209999999999999
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 0 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     5.119,
+     5.179
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 1 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     5.317,
+     5.377000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 2 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     5.515000000000001,
+     5.575000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 3 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     5.713000000000001,
+     5.7730000000000015
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 4 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     5.911000000000001,
+     5.971000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 5 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     6.109000000000002,
+     6.169000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 6 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     6.307000000000002,
+     6.367000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 8 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     6.703000000000003,
+     6.7630000000000035
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 9 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     6.901000000000003,
+     6.961000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 10 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     7.099000000000004,
+     7.159000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 11 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     7.297000000000004,
+     7.357000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 12 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     7.4950000000000045,
+     7.555000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 13 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     7.693000000000005,
+     7.753000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "porch pair louvre 14 1",
+    "from": "photo",
+    "area": [
+     -21.712,
+     -21.624000000000002,
+     6.018,
+     7.018999999999999
+    ],
+    "z": [
+     7.891000000000005,
+     7.951000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair board 0",
+    "from": "photo",
+    "area": [
+     -13.190999999999997,
+     -11.982999999999999,
+     -8.987,
+     -8.758000000000001
+    ],
+    "z": [
+     13.362,
+     17.362
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair edge 0 0",
+    "from": "photo",
+    "area": [
+     -13.184999999999997,
+     -13.058999999999997,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     13.365,
+     17.357999999999997
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair edge 1 0",
+    "from": "photo",
+    "area": [
+     -12.118999999999998,
+     -11.992999999999999,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     13.365,
+     17.357999999999997
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair strap 0 0",
+    "from": "photo",
+    "area": [
+     -13.126999999999997,
+     -12.050999999999998,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     13.391,
+     13.525
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair strap 1 0",
+    "from": "photo",
+    "area": [
+     -13.126999999999997,
+     -12.050999999999998,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     15.298999999999998,
+     15.432999999999998
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair strap 2 0",
+    "from": "photo",
+    "area": [
+     -13.126999999999997,
+     -12.050999999999998,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     17.191,
+     17.325
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 0 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     13.59,
+     13.649999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 1 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     13.788,
+     13.847999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 2 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     13.986,
+     14.046
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 3 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.184000000000001,
+     14.244
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 4 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.382000000000001,
+     14.442
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 5 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.580000000000002,
+     14.64
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 6 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.778000000000002,
+     14.838000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 7 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.976000000000003,
+     15.036000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 8 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.174000000000003,
+     15.234000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 10 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.570000000000004,
+     15.630000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 11 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.768000000000004,
+     15.828000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 12 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.966000000000005,
+     16.026000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 13 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.164,
+     16.224000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 14 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.362000000000002,
+     16.422000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 15 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.560000000000002,
+     16.620000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 16 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.758000000000003,
+     16.818000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 17 0",
+    "from": "photo",
+    "area": [
+     -13.043999999999997,
+     -12.129999999999999,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.956000000000003,
+     17.016000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair board 1",
+    "from": "photo",
+    "area": [
+     -9.427,
+     -8.219000000000001,
+     -8.987,
+     -8.758000000000001
+    ],
+    "z": [
+     13.362,
+     17.362
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair edge 0 1",
+    "from": "photo",
+    "area": [
+     -9.421,
+     -9.295,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     13.365,
+     17.357999999999997
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair edge 1 1",
+    "from": "photo",
+    "area": [
+     -8.355,
+     -8.229000000000001,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     13.365,
+     17.357999999999997
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair strap 0 1",
+    "from": "photo",
+    "area": [
+     -9.363,
+     -8.287,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     13.391,
+     13.525
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair strap 1 1",
+    "from": "photo",
+    "area": [
+     -9.363,
+     -8.287,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     15.298999999999998,
+     15.432999999999998
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair strap 2 1",
+    "from": "photo",
+    "area": [
+     -9.363,
+     -8.287,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     17.191,
+     17.325
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 0 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     13.59,
+     13.649999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 1 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     13.788,
+     13.847999999999999
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 2 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     13.986,
+     14.046
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 3 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.184000000000001,
+     14.244
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 4 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.382000000000001,
+     14.442
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 5 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.580000000000002,
+     14.64
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 6 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.778000000000002,
+     14.838000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 7 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     14.976000000000003,
+     15.036000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 8 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.174000000000003,
+     15.234000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 10 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.570000000000004,
+     15.630000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 11 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.768000000000004,
+     15.828000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 12 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     15.966000000000005,
+     16.026000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 13 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.164,
+     16.224000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 14 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.362000000000002,
+     16.422000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 15 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.560000000000002,
+     16.620000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 16 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.758000000000003,
+     16.818000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "high pair louvre 17 1",
+    "from": "photo",
+    "area": [
+     -9.28,
+     -8.366000000000001,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     16.956000000000003,
+     17.016000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair board 0",
+    "from": "photo",
+    "area": [
+     -14.609000000000002,
+     -13.314,
+     -8.987,
+     -8.758000000000001
+    ],
+    "z": [
+     5.612,
+     9.223
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair edge 0 0",
+    "from": "photo",
+    "area": [
+     -14.603000000000002,
+     -14.477000000000002,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.615,
+     9.219000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair edge 1 0",
+    "from": "photo",
+    "area": [
+     -13.45,
+     -13.324,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.615,
+     9.219000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair strap 0 0",
+    "from": "photo",
+    "area": [
+     -14.545000000000002,
+     -13.382,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     5.641,
+     5.7749999999999995
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair strap 1 0",
+    "from": "photo",
+    "area": [
+     -14.545000000000002,
+     -13.382,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     7.354500000000001,
+     7.4885
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair strap 2 0",
+    "from": "photo",
+    "area": [
+     -14.545000000000002,
+     -13.382,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     9.052,
+     9.186
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 0 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     5.84,
+     5.9
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 1 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.038,
+     6.098000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 2 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.236000000000001,
+     6.296000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 3 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.434000000000001,
+     6.4940000000000015
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 4 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.6320000000000014,
+     6.692000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 5 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.830000000000002,
+     6.890000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 6 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.028000000000002,
+     7.088000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 7 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.226000000000003,
+     7.286000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 9 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.622000000000003,
+     7.682000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 10 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.820000000000004,
+     7.880000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 11 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.018000000000006,
+     8.078000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 12 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.216000000000006,
+     8.276000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 13 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.414000000000007,
+     8.474000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 14 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.612000000000007,
+     8.672000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 15 0",
+    "from": "photo",
+    "area": [
+     -14.462000000000002,
+     -13.461,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.810000000000008,
+     8.870000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair board 1",
+    "from": "photo",
+    "area": [
+     -7.232,
+     -5.937,
+     -8.987,
+     -8.758000000000001
+    ],
+    "z": [
+     5.612,
+     9.223
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair edge 0 1",
+    "from": "photo",
+    "area": [
+     -7.226000000000001,
+     -7.1000000000000005,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.615,
+     9.219000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair edge 1 1",
+    "from": "photo",
+    "area": [
+     -6.073,
+     -5.947,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.615,
+     9.219000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair strap 0 1",
+    "from": "photo",
+    "area": [
+     -7.168,
+     -6.005,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     5.641,
+     5.7749999999999995
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair strap 1 1",
+    "from": "photo",
+    "area": [
+     -7.168,
+     -6.005,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     7.354500000000001,
+     7.4885
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair strap 2 1",
+    "from": "photo",
+    "area": [
+     -7.168,
+     -6.005,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     9.052,
+     9.186
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 0 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     5.84,
+     5.9
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 1 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.038,
+     6.098000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 2 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.236000000000001,
+     6.296000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 3 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.434000000000001,
+     6.4940000000000015
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 4 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.6320000000000014,
+     6.692000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 5 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.830000000000002,
+     6.890000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 6 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.028000000000002,
+     7.088000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 7 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.226000000000003,
+     7.286000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 9 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.622000000000003,
+     7.682000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 10 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.820000000000004,
+     7.880000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 11 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.018000000000006,
+     8.078000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 12 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.216000000000006,
+     8.276000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 13 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.414000000000007,
+     8.474000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 14 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.612000000000007,
+     8.672000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "near pair louvre 15 1",
+    "from": "photo",
+    "area": [
+     -7.085,
+     -6.0840000000000005,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.810000000000008,
+     8.870000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair board 0",
+    "from": "photo",
+    "area": [
+     -1.157,
+     -0.22199999999999998,
+     -8.987,
+     -8.758000000000001
+    ],
+    "z": [
+     5.639,
+     9.204
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair edge 0 0",
+    "from": "photo",
+    "area": [
+     -1.151,
+     -1.0250000000000001,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.642,
+     9.200000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair edge 1 0",
+    "from": "photo",
+    "area": [
+     -0.358,
+     -0.23199999999999998,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.642,
+     9.200000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair strap 0 0",
+    "from": "photo",
+    "area": [
+     -1.093,
+     -0.29,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     5.668,
+     5.802
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair strap 1 0",
+    "from": "photo",
+    "area": [
+     -1.093,
+     -0.29,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     7.3585,
+     7.4925
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair strap 2 0",
+    "from": "photo",
+    "area": [
+     -1.093,
+     -0.29,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     9.033,
+     9.167
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 0 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     5.867,
+     5.9270000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 1 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.065,
+     6.125000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 2 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.263000000000001,
+     6.323000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 3 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.461000000000001,
+     6.521000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 4 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.659000000000002,
+     6.719000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 5 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.857000000000002,
+     6.9170000000000025
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 6 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.055000000000002,
+     7.115000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 9 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.649000000000004,
+     7.709000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 10 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.847000000000004,
+     7.9070000000000045
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 11 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.045000000000005,
+     8.105000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 12 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.243000000000006,
+     8.303000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 13 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.441000000000006,
+     8.501000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 14 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.639000000000006,
+     8.699000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 15 0",
+    "from": "photo",
+    "area": [
+     -1.01,
+     -0.369,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.837000000000007,
+     8.897000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair board 1",
+    "from": "photo",
+    "area": [
+     6.4319999999999995,
+     7.367,
+     -8.987,
+     -8.758000000000001
+    ],
+    "z": [
+     5.639,
+     9.204
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair edge 0 1",
+    "from": "photo",
+    "area": [
+     6.437999999999999,
+     6.563999999999999,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.642,
+     9.200000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair edge 1 1",
+    "from": "photo",
+    "area": [
+     7.231,
+     7.357,
+     -9.039,
+     -8.911000000000001
+    ],
+    "z": [
+     5.642,
+     9.200000000000001
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair strap 0 1",
+    "from": "photo",
+    "area": [
+     6.4959999999999996,
+     7.299,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     5.668,
+     5.802
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair strap 1 1",
+    "from": "photo",
+    "area": [
+     6.4959999999999996,
+     7.299,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     7.3585,
+     7.4925
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair strap 2 1",
+    "from": "photo",
+    "area": [
+     6.4959999999999996,
+     7.299,
+     -9.035,
+     -8.908000000000001
+    ],
+    "z": [
+     9.033,
+     9.167
+    ],
+    "material": "deck"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 0 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     5.867,
+     5.9270000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 1 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.065,
+     6.125000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 2 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.263000000000001,
+     6.323000000000001
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 3 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.461000000000001,
+     6.521000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 4 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.659000000000002,
+     6.719000000000002
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 5 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     6.857000000000002,
+     6.9170000000000025
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 6 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.055000000000002,
+     7.115000000000003
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 9 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.649000000000004,
+     7.709000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 10 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     7.847000000000004,
+     7.9070000000000045
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 11 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.045000000000005,
+     8.105000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 12 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.243000000000006,
+     8.303000000000004
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 13 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.441000000000006,
+     8.501000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 14 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.639000000000006,
+     8.699000000000005
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "block",
+    "name": "far pair louvre 15 1",
+    "from": "photo",
+    "area": [
+     6.579,
+     7.22,
+     -9.020000000000001,
+     -8.932
+    ],
+    "z": [
+     8.837000000000007,
+     8.897000000000006
+    ],
+    "material": "panel"
+   },
+   {
+    "type": "column",
+    "name": "walk panel posts",
+    "from": "photo",
+    "at": [
+     [
+      -22.321,
+      -11.611
+     ],
+     [
+      -22.321,
+      -6.513
+     ]
+    ],
+    "z": [
+     -1.13,
+     4.297
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "walk panel top",
+    "from": "photo",
+    "area": [
+     -22.391000000000002,
+     -22.251,
+     -11.611,
+     -6.513
+    ],
+    "z": [
+     4.066999999999999,
+     4.183
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "walk panel foot",
+    "from": "photo",
+    "area": [
+     -22.385,
+     -22.257,
+     -11.611,
+     -6.513
+    ],
+    "z": [
+     0.5930000000000001,
+     0.7210000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 0",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -11.431900000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -10.7369
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 1",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -11.033900000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -10.3389
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 2",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -10.635900000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -9.940900000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 3",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -10.237900000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -9.542900000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 4",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -9.8399
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -9.144900000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 5",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -9.4419
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -8.7469
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 6",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -9.0439
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -8.3489
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 7",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -8.645900000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -7.9509
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 8",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.569000000000003,
+     -8.247900000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -7.552899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 9",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -11.321900000000001,
+     -7.8499
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -7.154899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 10",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -10.9239,
+     -7.4519
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -6.756899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 11",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -10.5259,
+     -7.0539000000000005
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -6.358899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 12",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -10.1279,
+     -6.655899999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -5.960899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 13",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -9.7299,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -5.562899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 14",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -9.331900000000001,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -5.1648999999999985
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 15",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -8.9339,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -4.766899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 16",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -8.5359,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -4.368899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 17",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -8.1379,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.970899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 18",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -7.739899999999999,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.572899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 19",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -7.341899999999999,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.174899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh -1 20",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.943899999999999,
+     -6.5550000000000015
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -2.7768999999999977
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 0",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.692100000000001,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.3871
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 1",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -7.090100000000001,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.785100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 2",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -7.488100000000001,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.1831
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 3",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -7.886100000000001,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.5811
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 4",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -8.284100000000002,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.9791
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 5",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -8.682100000000002,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       9.3771
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 6",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -9.080100000000002,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       9.7751
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 7",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -9.478100000000001,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       10.1731
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 8",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -9.876100000000001,
+     -6.555
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       10.5711
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 9",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -10.274100000000002,
+     -6.802100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       10.969100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 10",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -10.672100000000002,
+     -7.200100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       11.3671
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 11",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.070100000000002,
+     -7.598100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       11.7651
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 12",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.468100000000003,
+     -7.996100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       12.163100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 13",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -8.394100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       12.561100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 14",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -8.792100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       12.959100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 15",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -9.190100000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       13.3571
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 16",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -9.588100000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       13.7551
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 17",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -9.986100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       14.153100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 18",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -10.384100000000004
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       14.551100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 19",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -10.782100000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       14.949100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk panel mesh 1 20",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -11.569,
+     -11.180100000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       15.347100000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "walk gate posts",
+    "from": "photo",
+    "at": [
+     [
+      -22.321,
+      -6.291
+     ],
+     [
+      -22.321,
+      -2.411
+     ]
+    ],
+    "z": [
+     -1.13,
+     4.297
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "walk gate top",
+    "from": "photo",
+    "area": [
+     -22.391000000000002,
+     -22.251,
+     -6.291,
+     -2.411
+    ],
+    "z": [
+     4.066999999999999,
+     4.183
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "walk gate foot",
+    "from": "photo",
+    "area": [
+     -22.385,
+     -22.257,
+     -6.291,
+     -2.411
+    ],
+    "z": [
+     0.5930000000000001,
+     0.7210000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 0",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -6.1119
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -5.4169
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 1",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -5.7139
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -5.0188999999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 2",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -5.315899999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -4.6209
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 3",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -4.9178999999999995
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -4.2229
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 4",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -4.5199
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.8248999999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 5",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -4.121899999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.4268999999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 6",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -3.7238999999999987
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -3.0288999999999993
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 7",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -3.325899999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -2.630899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 8",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.2490000000000006,
+     -2.9278999999999993
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -2.232899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 9",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -6.001899999999998,
+     -2.5298999999999987
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.834899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 10",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -5.603899999999998,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.436899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 11",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -5.205899999999998,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.0388999999999988
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 12",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -4.807899999999998,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.6408999999999986
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 13",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -4.409899999999998,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.24289999999999848
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 14",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -4.011899999999997,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.15510000000000165
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 15",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -3.6138999999999974,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.5531000000000018
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 16",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -3.2158999999999978,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.9511000000000019
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh -1 17",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.817899999999997,
+     -2.4529999999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       1.349100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 0",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.5901,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.2851000000000004
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 1",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.9881,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.6831000000000005
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 2",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -3.3861000000000003,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.0811
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 3",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -3.7841000000000005,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.479100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 4",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -4.1821,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.877100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 5",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -4.580100000000001,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.275100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 6",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -4.978100000000001,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.673100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 7",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -5.376100000000001,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       6.071100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 8",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -5.774100000000001,
+     -2.453
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       6.469100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 9",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.172100000000001,
+     -2.7001000000000017
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       6.8671000000000015
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 10",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -3.098100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.265100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 11",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -3.496100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       7.663100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 12",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -3.894100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.061100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 13",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -4.292100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.459100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 14",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -4.690100000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       8.8571
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 15",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -5.0881000000000025
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       9.2551
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 16",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -5.486100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       9.653100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "walk gate mesh 1 17",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -6.2490000000000006,
+     -5.884100000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       10.051100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "porch panel posts",
+    "from": "photo",
+    "at": [
+     [
+      -22.321,
+      -2.243
+     ],
+     [
+      -22.321,
+      3.339
+     ]
+    ],
+    "z": [
+     -1.13,
+     4.297
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "porch panel top",
+    "from": "photo",
+    "area": [
+     -22.391000000000002,
+     -22.251,
+     -2.243,
+     3.339
+    ],
+    "z": [
+     4.066999999999999,
+     4.183
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "porch panel foot",
+    "from": "photo",
+    "area": [
+     -22.385,
+     -22.257,
+     -2.243,
+     3.339
+    ],
+    "z": [
+     0.5930000000000001,
+     0.7210000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 0",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     -2.0639
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -1.3688999999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 1",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     -1.6659000000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.9709
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 2",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     -1.2679000000000005
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.5729000000000003
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 3",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     -0.8699000000000008
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       -0.17490000000000064
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 4",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     -0.4719000000000011
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.22309999999999905
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 5",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     -0.07390000000000141
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       0.6210999999999988
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 6",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     0.3240999999999983
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       1.0190999999999983
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 7",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     0.722099999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       1.417099999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 8",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -2.201,
+     1.1200999999999977
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       1.8150999999999977
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 9",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -1.9539000000000022,
+     1.5180999999999973
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.2130999999999976
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 10",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -1.5559000000000025,
+     1.916099999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       2.6110999999999973
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 11",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -1.1579000000000028,
+     2.3140999999999967
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.009099999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 12",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -0.7599000000000031,
+     2.7120999999999964
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.4070999999999967
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 13",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     -0.36190000000000344,
+     3.110099999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       3.8050999999999964
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 14",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     0.036099999999996246,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.2030999999999965
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 15",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     0.43409999999999593,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.601099999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 16",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     0.8320999999999956,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.999099999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 17",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     1.2300999999999953,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.397099999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 18",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     1.628099999999995,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.795099999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 19",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     2.0260999999999947,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.193099999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 20",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     2.4240999999999944,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.591099999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh -1 21",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     2.822099999999994,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.989099999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 0",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.1599,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.4648999999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 1",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     2.7619000000000002,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.0669
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 2",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     2.3639000000000006,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.6689000000000005
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 3",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     1.9659000000000009,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.2709000000000008
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 4",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     1.5679000000000012,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.872900000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 5",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     1.1699000000000015,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.4749000000000013
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 6",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     0.7719000000000018,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.07690000000000166
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 7",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     0.3739000000000021,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.32109999999999805
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 8",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -0.024099999999997568,
+     3.297
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.7190999999999977
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 9",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -0.42209999999999726,
+     3.0499000000000023
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.1170999999999973
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 10",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -0.8200999999999969,
+     2.6519000000000026
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.515099999999997
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 11",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -1.2180999999999966,
+     2.253900000000003
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       1.9130999999999967
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 12",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -1.6160999999999963,
+     1.8559000000000032
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       2.3110999999999966
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 13",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.014099999999996,
+     1.4579000000000035
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       2.7090999999999963
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 14",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     1.0599000000000038
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.107099999999996
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 15",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     0.6619000000000042
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.5050999999999957
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 16",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     0.26390000000000446
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       3.9030999999999954
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 17",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     -0.13409999999999522
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.3010999999999955
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 18",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     -0.5320999999999949
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       4.699099999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 19",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     -0.9300999999999946
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.097099999999995
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 20",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     -1.3280999999999943
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.4950999999999945
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "porch panel mesh 1 21",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     -2.201,
+     -1.726099999999994
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       5.893099999999994
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "column",
+    "name": "entry panel posts",
+    "from": "photo",
+    "at": [
+     [
+      -22.321,
+      3.34
+     ],
+     [
+      -22.321,
+      8.027
+     ]
+    ],
+    "z": [
+     -1.13,
+     4.297
+    ],
+    "d": 0.137,
+    "material": "metal",
+    "square": true
+   },
+   {
+    "type": "block",
+    "name": "entry panel top",
+    "from": "photo",
+    "area": [
+     -22.391000000000002,
+     -22.251,
+     3.34,
+     8.027
+    ],
+    "z": [
+     4.066999999999999,
+     4.183
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "entry panel foot",
+    "from": "photo",
+    "area": [
+     -22.385,
+     -22.257,
+     3.34,
+     8.027
+    ],
+    "z": [
+     0.5930000000000001,
+     0.7210000000000001
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 0",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     3.5191
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.2141
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 1",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     3.9170999999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       4.612100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 2",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     4.3151
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.0101
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 3",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     4.713100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.4081
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 4",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     5.1111
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       5.806100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 5",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     5.5091
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.204100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 6",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     5.907100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       6.602100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 7",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     6.305100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       7.000100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 8",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.3819999999999997,
+     6.703100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       7.398100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 9",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     3.629100000000001,
+     7.101100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       7.796100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 10",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     4.027100000000002,
+     7.499100000000001
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       8.1941
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 11",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     4.425100000000002,
+     7.897100000000002
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       8.5921
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 12",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     4.823100000000002,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       8.9901
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 13",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     5.221100000000002,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       9.388100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 14",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     5.619100000000002,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       9.786100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 15",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     6.017100000000003,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.1841
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 16",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     6.4151000000000025,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.582100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 17",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     6.813100000000002,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       10.980100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 18",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     7.211100000000003,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       11.378100000000002
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh -1 19",
+    "from": "photo",
+    "area": [
+     -22.3575,
+     -22.3185,
+     7.609100000000003,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       -1,
+       11.776100000000001
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 0",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     7.847899999999999,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -7.152899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 1",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     7.4498999999999995,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -6.754899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 2",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     7.051899999999999,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -6.356899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 3",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     6.653899999999998,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -5.958899999999999
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 4",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     6.255899999999999,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -5.560899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 5",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     5.857899999999999,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -5.162899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 6",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     5.459899999999998,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -4.764899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 7",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     5.061899999999998,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -4.3668999999999984
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 8",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     4.663899999999998,
+     7.984999999999999
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -3.968899999999998
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 9",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     4.2658999999999985,
+     7.737899999999998
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -3.5708999999999977
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 10",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.867899999999998,
+     7.339899999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -3.1728999999999976
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 11",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.4698999999999978,
+     6.941899999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.7748999999999975
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 12",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     6.543899999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -2.3768999999999973
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 13",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     6.1458999999999975
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.9788999999999974
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 14",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     5.747899999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.5808999999999973
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 15",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     5.349899999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -1.1828999999999972
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 16",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     4.951899999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.7848999999999969
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 17",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     4.553899999999997
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       -0.3868999999999968
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 18",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     4.155899999999996
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.011100000000003305
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "coping",
+    "name": "entry panel mesh 1 19",
+    "from": "photo",
+    "area": [
+     -22.323500000000003,
+     -22.2845,
+     3.3819999999999997,
+     3.7578999999999962
+    ],
+    "top": {
+     "planes": [
+      [
+       0,
+       1,
+       0.40910000000000346
+      ]
+     ]
+    },
+    "thick": 0.056,
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "curb",
+    "from": "photo",
+    "area": [
+     -22.754,
+     -21.927,
+     -11.778,
+     -6.583
+    ],
+    "z": [
+     "ground",
+     0.795
+    ],
+    "material": "concrete"
+   },
+   {
+    "type": "block",
+    "name": "gate clasp",
+    "from": "photo",
+    "area": [
+     -22.472,
+     -22.143,
+     -6.658,
+     -6.255
+    ],
+    "z": [
+     2.688,
+     2.929
+    ],
+    "material": "metal"
+   },
+   {
+    "type": "block",
+    "name": "gate hinge",
+    "from": "photo",
+    "area": [
+     -22.422,
+     -22.229,
+     -2.539,
+     -2.176
+    ],
+    "z": [
+     3.125,
+     3.373
+    ],
+    "material": "metal"
+   }
+  ],
+  "colors": {
+   "wood": "#e1ded2",
+   "trim": "#efece2",
+   "frame": "#efeee9",
+   "roof": "#534d49",
+   "door": "#7c4836",
+   "brick": "#9c5b42",
+   "metal": "#5a6061",
+   "deck": "#432b27",
+   "slate": "#888a87",
+   "panel": "#61453e",
+   "glass": "#445263",
+   "concrete": "#a19a90",
+   "panel on * louvre*": "#52382f",
+   "panel on chimney pot": "#bc7053",
+   "metal on * panel*": "#bdc1bf",
+   "metal on walk *": "#bac2bf",
+   "deck on bead*": "#503730",
+   "door on corner *": "#7c4836",
+   "metal on mail*": "#644831",
+   "deck on storm *": "#402728",
+   "metal on * vents": "#51494a",
+   "metal on brass*": "#8b684e"
+  },
+  "openings": [],
+  "windows": {
+   "*": {
+    "grid": [
+     0,
+     0
+    ]
+   },
+   "side 4": {
+    "grid": [
+     2,
+     1
+    ]
+   },
+   "side 5": {
+    "grid": [
+     2,
+     1
+    ]
+   }
+  },
+  "paint": [
+   {
+    "on": "A",
+    "z": [
+     -5,
+     2.015
+    ],
+    "color": "#48372f"
+   },
+   {
+    "on": "B",
+    "z": [
+     -5,
+     1.824
+    ],
+    "color": "#48372f"
+   },
+   {
+    "on": "entry projection",
+    "z": [
+     -5,
+     1.824
+    ],
+    "color": "#48372f"
+   }
+  ],
+  "stoop": false,
+  "fill": false
+ },
+ "build": {
+  "boxes": {
+   "front upper": [
+    -1.98,
+    0.73,
+    13.23,
+    17.84
+   ],
+   "front low": [
+    -2.33,
+    0.46,
+    5.71,
+    9.0
+   ],
+   "entry sash": [
+    2.85,
+    5.83,
+    4.9,
+    8.21
+   ],
+   "main": [
+    -20.8,
+    -18.21,
+    2.1,
+    8.39
+   ],
+   "side 0": [
+    -11.95,
+    -9.49,
+    13.39,
+    17.35
+   ],
+   "side 1": [
+    1.8,
+    4.31,
+    13.6,
+    17.55
+   ],
+   "side 2": [
+    -13.24,
+    -7.3,
+    5.67,
+    9.19
+   ],
+   "side 3": [
+    -0.17,
+    6.37,
+    5.65,
+    9.16
+   ],
+   "side 4": [
+    -12.48,
+    -9.77,
+    0.36,
+    1.95
+   ],
+   "side 5": [
+    0.15,
+    2.83,
+    0.36,
+    1.66
+   ]
+  },
+  "footprint": [
+   [
+    [
+     5.0,
+     -9.7
+    ],
+    [
+     -18.0,
+     -9.7
+    ],
+    [
+     -18.2,
+     0.2
+    ],
+    [
+     -18.2,
+     7.7
+    ],
+    [
+     -18.2,
+     8.9
+    ],
+    [
+     19.6,
+     8.8
+    ],
+    [
+     19.6,
+     -6.5
+    ],
+    [
+     8.5,
+     -6.5
+    ],
+    [
+     8.5,
+     -9.7
+    ],
+    [
+     7.0,
+     -9.7
+    ],
+    [
+     5.0,
+     -9.7
+    ]
+   ]
+  ],
+  "neighbors": [
+   [
+    [
+     7.0,
+     48.1
+    ],
+    [
+     6.8,
+     69.4
+    ],
+    [
+     10.2,
+     69.5
+    ],
+    [
+     28.2,
+     69.7
+    ],
+    [
+     28.5,
+     48.4
+    ],
+    [
+     7.0,
+     48.1
+    ]
+   ],
+   [
+    [
+     30.8,
+     47.8
+    ],
+    [
+     29.3,
+     69.9
+    ],
+    [
+     50.1,
+     71.1
+    ],
+    [
+     50.2,
+     68.9
+    ],
+    [
+     51.4,
+     48.9
+    ],
+    [
+     30.8,
+     47.8
+    ]
+   ],
+   [
+    [
+     7.0,
+     -21.6
+    ],
+    [
+     7.0,
+     -11.6
+    ],
+    [
+     27.2,
+     -11.6
+    ],
+    [
+     27.2,
+     -21.6
+    ],
+    [
+     7.0,
+     -21.6
+    ]
+   ],
+   [
+    [
+     12.0,
+     -27.5
+    ],
+    [
+     12.0,
+     -26.4
+    ],
+    [
+     23.9,
+     -26.4
+    ],
+    [
+     23.9,
+     -30.0
+    ],
+    [
+     12.0,
+     -30.0
+    ],
+    [
+     12.0,
+     -27.5
+    ]
+   ],
+   [
+    [
+     -4.9,
+     -37.9
+    ],
+    [
+     -5.1,
+     -27.9
+    ],
+    [
+     9.0,
+     -27.6
+    ],
+    [
+     9.0,
+     -30.0
+    ],
+    [
+     9.1,
+     -37.7
+    ],
+    [
+     -0.4,
+     -37.8
+    ],
+    [
+     -4.9,
+     -37.9
+    ]
+   ],
+   [
+    [
+     25.6,
+     -30.0
+    ],
+    [
+     25.5,
+     -26.8
+    ],
+    [
+     41.7,
+     -26.3
+    ],
+    [
+     41.9,
+     -32.3
+    ],
+    [
+     25.6,
+     -32.8
+    ],
+    [
+     25.6,
+     -30.0
+    ]
+   ],
+   [
+    [
+     -20.3,
+     9.4
+    ],
+    [
+     -21.3,
+     34.3
+    ],
+    [
+     -12.0,
+     34.6
+    ],
+    [
+     -12.2,
+     39.3
+    ],
+    [
+     -8.0,
+     39.5
+    ],
+    [
+     -1.8,
+     39.7
+    ],
+    [
+     2.2,
+     39.9
+    ],
+    [
+     2.4,
+     35.4
+    ],
+    [
+     13.4,
+     35.9
+    ],
+    [
+     13.5,
+     33.3
+    ],
+    [
+     18.3,
+     33.5
+    ],
+    [
+     18.6,
+     24.7
+    ],
+    [
+     13.7,
+     24.5
+    ],
+    [
+     14.2,
+     13.2
+    ],
+    [
+     14.3,
+     10.8
+    ],
+    [
+     -20.3,
+     9.4
+    ]
+   ],
+   [
+    [
+     49.8,
+     21.5
+    ],
+    [
+     49.4,
+     32.2
+    ],
+    [
+     49.3,
+     33.7
+    ],
+    [
+     61.3,
+     34.1
+    ],
+    [
+     61.0,
+     42.0
+    ],
+    [
+     61.0,
+     42.9
+    ],
+    [
+     72.0,
+     43.0
+    ],
+    [
+     72.0,
+     40.9
+    ],
+    [
+     72.0,
+     36.3
+    ],
+    [
+     72.0,
+     35.0
+    ],
+    [
+     84.3,
+     35.5
+    ],
+    [
+     85.2,
+     14.6
+    ],
+    [
+     50.2,
+     13.1
+    ],
+    [
+     49.8,
+     21.5
+    ]
+   ],
+   [
+    [
+     33.0,
+     -24.0
+    ],
+    [
+     32.3,
+     -5.0
+    ],
+    [
+     38.6,
+     -4.8
+    ],
+    [
+     38.4,
+     0.7
+    ],
+    [
+     39.4,
+     0.7
+    ],
+    [
+     43.8,
+     0.9
+    ],
+    [
+     81.8,
+     2.4
+    ],
+    [
+     85.0,
+     -0.3
+    ],
+    [
+     85.6,
+     -0.9
+    ],
+    [
+     85.9,
+     -8.2
+    ],
+    [
+     85.4,
+     -8.8
+    ],
+    [
+     83.0,
+     -11.5
+    ],
+    [
+     83.1,
+     -14.4
+    ],
+    [
+     83.4,
+     -21.1
+    ],
+    [
+     83.4,
+     -22.6
+    ],
+    [
+     39.8,
+     -24.1
+    ],
+    [
+     33.0,
+     -24.0
+    ]
+   ],
+   [
+    [
+     25.6,
+     -57.4
+    ],
+    [
+     25.2,
+     -41.4
+    ],
+    [
+     38.5,
+     -41.0
+    ],
+    [
+     42.7,
+     -40.3
+    ],
+    [
+     42.7,
+     -42.1
+    ],
+    [
+     43.0,
+     -45.2
+    ],
+    [
+     46.6,
+     -45.2
+    ],
+    [
+     54.0,
+     -44.9
+    ],
+    [
+     53.9,
+     -41.3
+    ],
+    [
+     58.0,
+     -41.3
+    ],
+    [
+     57.9,
+     -33.7
+    ],
+    [
+     86.0,
+     -33.3
+    ],
+    [
+     86.3,
+     -61.4
+    ],
+    [
+     58.4,
+     -61.6
+    ],
+    [
+     25.7,
+     -61.9
+    ],
+    [
+     25.6,
+     -57.4
+    ]
+   ]
+  ],
+  "ground": {
+   "x": [
+    -29.754,
+    26.844,
+    19
+   ],
+   "y": [
+    -18.778,
+    16.425,
+    12
+   ],
+   "hundredths": [
+    "-77 -70 -74 -73 -63 -47 -28 -40 -38 -41 -56 -45",
+    "-38 -41 -43 -34 -23 -13 -11 -22 -23 -23 -25 -23",
+    "-25 -28 -31 -9 2 9 16 16 3 1 -2 -2",
+    "-9 -4 -4 23 24 40 63 49 29 19 22 22",
+    "8 8 11 25 39 57 72 59 39 20 28 31",
+    "21 20 20 26 38 46 46 43 38 28 34 37",
+    "24 22 27 28 35 35 33 30 30 37 41 41",
+    "29 27 30 32 32 31 29 27 27 36 45 44",
+    "29 28 34 37 36 35 35 34 34 37 49 50",
+    "32 32 36 45 41 38 37 36 35 35 47 55",
+    "32 35 41 54 52 44 38 33 30 32 47 51",
+    "34 33 40 57 57 54 51 48 44 37 55 60",
+    "43 42 48 60 60 58 55 53 49 40 55 68",
+    "48 43 47 50 57 57 57 58 56 44 56 74",
+    "44 38 34 49 65 69 73 74 70 51 63 72",
+    "41 35 33 52 76 83 84 87 78 62 59 61",
+    "45 45 48 61 90 93 92 100 95 96 73 63",
+    "50 51 54 75 100 102 104 104 100 96 80 72",
+    "48 48 50 68 102 104 104 99 98 90 79 99"
+   ]
+  }
+ },
+ "built": {
+  "box": [
+   -22.75,
+   -11.78,
+   -2.27,
+   19.84,
+   9.48,
+   27.83
+  ],
+  "sqft": {
+   "brick": 44.2,
+   "concrete": 108.4,
+   "deck": 539.4,
+   "deck on bead*": 1.6,
+   "deck on storm *": 14.2,
+   "door": 36.5,
+   "door on corner *": 3.5,
+   "frame": 268.4,
+   "glass": 321.5,
+   "metal": 2.6,
+   "metal on * panel*": 62.2,
+   "metal on * vents": 4.7,
+   "metal on brass*": 0.2,
+   "metal on mail*": 0.7,
+   "metal on walk *": 55.9,
+   "panel": 12.2,
+   "panel on * louvre*": 44.5,
+   "panel on chimney pot": 3.3,
+   "roof": 1951.6,
+   "slate": 25.3,
+   "trim": 417.6,
+   "wood": 3671.1,
+   "wood on A 1": 1181.8,
+   "wood on B 2": 525.6,
+   "wood on entry projection 3": 158.5
+  }
+ }
+}

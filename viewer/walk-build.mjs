@@ -49,6 +49,9 @@ export function tables(root = home) {
   return {
     OC_BANK_PEAKS: bank.filter((b) => missing.get(b[0]) === b[7]).map((b) => [b[0], top(b[5])]),
     OC_NEIGHBORS: neighbors(root),
+    // Near a subway entrance, offer boarding without loading the schedule.
+    OC_SUBWAY_DOORS: Object.entries(JSON.parse(readFileSync(join(root, "data/subway-timetable.json"))).stations)
+      .map(([id, s]) => [id, s.name, Object.values(s.entrances)]),
     OC_BANK_ROWS: bank.map((b) => b[0]),
     // A string define stays in the drawings pack. An object define would
     // load the illustrated profiles on every visit, even in Geometry.

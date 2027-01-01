@@ -15,6 +15,7 @@ import { sixthCourt, sixthVersion } from "./homes/sixth.mjs";
 import { amoryDrive, amoryYard, galleryCourt, latticeCourt } from "./homes/amory.mjs";
 import { pathHeight } from "./homes/grade.mjs";
 import { FACADE_SIZE } from "./facades.js";
+import { SMOOTH_BRICK } from "./residential-finish.mjs";
 
 const loaded = new Map(), waiting = new Map();
 // The building ID must still match, as for the plain shapes.
@@ -121,7 +122,11 @@ const maple = [775, "0076f2f32ad5", [[2030.740, -2206.700, .59], [2033.785, -220
 // 4 Meadow Way. Match the grade across both leaves, leaving a
 // short lip to the .41 ft stone sills at each side of the drive.
 const meadowWay = [1295, "dc96e3bade85", [[-8527.890, -338.294, .31], [-8544.328, -336.966, .31]], pathHeight, true];
+// Baldwin School. The paving is fitted to this height in
+// building-models/school_ground.py, at a point before the Oxford doors.
+const baldwin = [10380, "b63f3e96fcdb", [[-1189, 1587, .855]]];
 const stairGrades = [
+  baldwin,
   // 10 Soden. The canopy slab meets the lower approach. Keep both
   // ends above the path, without raising the distant shell.
   [4851, "a864b3314be8", [[1017.961, -4514.945, 0.235], [1019.289, -4526.267, 0.235]], pathHeight, true],
@@ -1317,6 +1322,9 @@ const lobbyGlass = new Map([
 // Match a swatch only where the photo shows what is under the paint,
 // and only on the exact set of faces checked against that photo.
 const photoFinishes = new Map([
+  // Baldwin School. Smooth orange units, eight by four inches, with
+  // redder pilasters and bands. The square blue tiles are two courses high.
+  ["10380.bin?v=b63f3e96fcdb", ["214-12", { "#b68667": "smoothBrick", "#92695b": "smoothBrick" }]],
   // Weathered shakes around the blue screens and the octagonal light.
   ["4956.bin?v=1a52b950200d", ["572-22", { "#776c61": "cedar" }]],
   ["6003.bin?v=ced1dc24d962", ["418-24", { "#6d4a47": "cedar", "#84605a": "brick" }]],
@@ -1514,7 +1522,7 @@ export function readDetail(data, entry, scale = index.scale) {
     let finish;
     if (kind === "paint") finish = stripStone ? "wall" : swatch;
     if (kind === "wall" && (swatch === "stucco" || swatch === "cedar" || swatch === "paint")) finish = swatch;
-    if (kind === "brick" && swatch === "buffBrick") finish = swatch;
+    if (kind === "brick" && (swatch === "buffBrick" || swatch === "smoothBrick")) finish = swatch;
     n += count * 3;
     return {
       kind, paint, indices,
@@ -1623,6 +1631,10 @@ const prepared = new WeakMap();
 // On this version the only brick is the curved path. Reuse its triangles
 // to mask the lawn, and only in blocks that actually draw this detail.
 export function courtPaving(group) {
+  if (index.rows[baldwin[0]]?.file === baldwin[0] + ".bin?v=" + baldwin[1]) {
+    const paving = prepared.get(group)?.get(loaded.get(baldwin[0]))?.paving;
+    if (paving) return paving;
+  }
   if (!courtCurrent()) return;
   return prepared.get(group)?.get(loaded.get(court[0]))?.lists.get("brick")?.xyz;
 }
@@ -1664,6 +1676,12 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
     const { finish, paint, indices } = group;
     const kind = finish && surfaces[finish] ? finish : group.kind;
     const color = linear(paint);
+    if (kind === "ground") {
+      // Paving has its own list, because it receives shadows but casts none.
+      for (const tri of group.faces)
+        put(kind, tri, tri.map(([, , z]) => color.map(v => v * wallTone(z))), flatUV(tri));
+      continue;
+    }
     const tint = kind === group.kind ? surfaces[kind].tint : paintOver(paint, surfaces[kind].batch.mat).toArray();
     const hamilton = detail.hamilton && kind === "wall" && paint === "#d2aa50" &&
       surfaces.cedar && surfaces.scallop;
@@ -1716,6 +1734,18 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
         put(surface, tri, tri.map(p => faceTint.map(v => v * wallTone(p[2]))), uv);
       } else if (kind === "brick") {
         put("brick", tri, [tint, tint, tint], level < .5 ? wallUV(tri, n) : flatUV(tri));
+      } else if (kind === "smoothBrick") {
+        // The courses pass behind the tiles at a joint. A band one unit
+        // high is a row of soldiers. On a level cap, lay the units flat.
+        const low = Math.min(tri[0][2], tri[1][2], tri[2][2]);
+        const soldier = level < .5 && Math.max(tri[0][2], tri[1][2], tri[2][2]) - low < .75 && paint === "#92695b";
+        const uv = level >= .5 ? tri.map(([x, y]) => [x / SMOOTH_BRICK, y / SMOOTH_BRICK])
+          : wallUV(tri, n, SMOOTH_BRICK, SMOOTH_BRICK).map(([u, v]) => [u, v + (.52 - (soldier ? low : .05)) / SMOOTH_BRICK]);
+        // Against the cream panels the brick on Oxford Street is lighter than
+        // the usual wall shade draws it. Match the City's 2019 photograph.
+        // The pilasters are a redder brown up close than the saved color.
+        const lit = (paint === "#92695b" ? paintOver("#926451", surfaces[kind].batch.mat).toArray() : tint).map(v => v / .68);
+        put(soldier ? "soldierBrick" : kind, tri, [lit, lit, lit], uv);
       } else if (kind === "buffBrick" && (!group.westReturn || onWestReturn(tri, n, X, Y))) {
         const uv = level < .5 ? wallUV(tri, n, FACADE_SIZE.feetWide, FACADE_SIZE.feetHigh) : flatUV(tri);
         put(kind, tri, [tint, tint, tint], uv);
@@ -1724,6 +1754,8 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       }
     }
   }
+  const ground = lists.get("ground");
+  if (ground) for (const name in ground) ground[name] = new Float32Array(ground[name]);
   if (count) lists.set("paint", {
     xyz: xyz.subarray(0, 3 * count), cols: cols.subarray(0, 3 * count), uv: uv.subarray(0, 2 * count),
   });
@@ -1744,7 +1776,10 @@ function* prepare(detail, { surfaces, linear, group = detail, previous }) {
       }
     }
   }
-  here.set(detail, { key, lists });
+  // The bed under the school's paving covers all of it in one shape.
+  const bed = detail === loaded.get(baldwin[0]) && detail.groups.find(g => g.kind === "ground" && g.paint === "#7d5449");
+  const paving = bed && bed.faces.flatMap(tri => tri.flatMap(([x, y, z]) => [x, z, -y]));
+  here.set(detail, { key, lists, paving });
   return lists;
 }
 
@@ -1758,7 +1793,10 @@ export function* drawDetailSteps(detail, row, options) {
   const lists = yield* prepare(detail, options);
   for (const [kind, list] of lists) {
     if (kind === "paint" && paintMesh) paintMesh(list, row);
-    else surfaces[kind].batch.extend(list, row);
+    else if (kind === "ground") {
+      if (paintMesh) paintMesh(list, row, false);
+      else surfaces.paint.batch.extend(list, row);
+    } else surfaces[kind].batch.extend(list, row);
   }
   for (const glass of detail.panes) pane(glass);
   return detail.panes.length;

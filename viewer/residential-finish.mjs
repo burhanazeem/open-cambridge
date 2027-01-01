@@ -65,6 +65,44 @@ export function cedarShingles() {
   return cedar;
 }
 
+// Smooth modern brick, one course every four inches and one unit every
+// eight. Sixteen courses of running bond repeat every 5 ft 4 in. Joints
+// are thin and close to the color of the units, with a few flecked or
+// slightly darker units. A soldier course stands the same units on end.
+export const SMOOTH_BRICK=16/3;
+const smooth=[];
+export function smoothBrick(soldier=false) {
+  if (smooth[+soldier]) return smooth[+soldier];
+  const n=512, long=64, short=32, data=new Uint8Array(n*n*4);
+  let seed=1916;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const tones=Array.from({length:128},()=>random()<.05 ? 205+random()*10 : 224+random()*13);
+  const [wide,high]=soldier ? [short,long] : [long,short];
+  for (let y=0;y<n;y++) for (let x=0;x<n;x++) {
+    const course=Math.floor(y/high), shift=!soldier && course%2 ? wide/2 : 0;
+    const across=(x+shift)%n, dx=across%wide, dy=y%high;
+    const joint=dx<3 || dy<3, edge=dx===3 || dy===3 || dx===wide-1;
+    const tone=tones[(course*(n/wide)+Math.floor(across/wide))%128];
+    const fleck=random()<.012 ? .8 : 1;
+    const v=joint ? 176+random()*10 : tone*(edge ? .95 : 1)*fleck+random()*8-4;
+    const i=4*(y*n+x);
+    data[i]=data[i+1]=data[i+2]=Math.max(0,Math.min(255,Math.round(v)));
+    data[i+3]=255;
+  }
+  const map=new T.DataTexture(data,n,n);
+  map.colorSpace=T.SRGBColorSpace;
+  map.wrapS=map.wrapT=T.RepeatWrapping;
+  map.generateMipmaps=true;
+  map.anisotropy=8;
+  map.minFilter=T.LinearMipmapLinearFilter;
+  map.magFilter=T.LinearFilter;
+  map.needsUpdate=true;
+  const mat=shadeArchitecture(new T.MeshLambertMaterial({map,side:T.DoubleSide,vertexColors:true}));
+  mat.name=soldier ? "Smooth brick, soldier course" : "Smooth brick";
+  mat.userData.shared=true;
+  return smooth[+soldier]=mat;
+}
+
 // Factory seams belong on membranes and rolled roofs. Gravel has a finer,
 // isotropic grain. Avoid showing courses of asphalt shingles on either.
 const flatMaps=new Map();

@@ -252,9 +252,13 @@ function fitWalls(b, faces, lines, neighbors, named, wrap) {
   return parts;
 }
 
+// Landmarks with their own drawing in a neighborhood module: row → BldgID.
+const drawnElsewhere = { 11834: "112-1", 10007: "220-1" };
+
 // Away from the individual studies, only
 // draw anonymous fronts for a commercial use facing the mapped avenue.
 function genericStudy(b) {
+  if (drawnElsewhere[b[4]] === b[0]) return;
   if (!/ Massachusetts Ave\b/i.test(b.address || "") || b[9] || b.residential || b[2] !== "BLDG") return;
   if (!/Commercial|Office/.test(b.use || "")) return;
   const family = b[7]?.[0];

@@ -14,6 +14,12 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
   const selected = new Set(rows);
   const models = JSON.parse(readFileSync("walk/house-models/index.json")).rows;
   const details = JSON.parse(readFileSync("walk/house-details/index.json")).rows;
+  // 60 Kirkland has a saved model. Its roof comes within 0.16 ft of
+  // 56–58 Kirkland, so keep both existing exteriors pending joint review.
+  for (const [n, id] of [[8642, "296-3"], [16773, "296-4"]]) {
+    assert.equal(byRow.get(n)[0], id);
+    assert.ok(selected.has(n) && !models[n] && !details[n], "Kirkland " + n);
+  }
   const parts = JSON.parse(readFileSync("building-models/walk-parts.json"));
   const digest = (n) =>
     createHash("sha256")
@@ -136,7 +142,7 @@ test("Independent roof and frontage checks apply only to the reviewed pair", asy
     assert.ok(!selected.has(rear) && details[rear]);
     assert.deepEqual(reviewed[wing].slice(1).map(([n]) => n), [rear]);
   }
-  for (const n of [3778, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8527, 8925, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
+  for (const n of [3778, 4917, 5584, 5634, 6155, 6248, 6279, 6744, 6888, 7009, 8297, 9490, 11193, 11258, 14313, 14495, 14571, 15726, 16624]) {
     const finish = match(byRow.get(n), P);
     assert.ok(finish?.wing && !finish.spec, "Doorless wing " + n);
   }

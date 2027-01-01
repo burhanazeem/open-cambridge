@@ -102,11 +102,13 @@ export let serviceFinish, summerTurfSteps, summerBank, summerPlantingSteps, summ
   isAvenueStudy, isNamedAvenueStudy, addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps,
   squareTrees, twinGlobe, prepareStata, useCampusModel, inTowerRange, westWalkSteps, groves,
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
-  drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, johnHarvard, downeySquare, lechmereStation,
+  drawTactile, drawApproachSigns, stationApproaches, subwayEntrances, streetscapeSteps, longyWall, concordHiker, nearHiker, johnHarvard, downeySquare, lechmereStation,
   longfellowLift, longfellowPark, nearLongfellowPark,
   cambridgeCommon, nearCircle, civilWarMonument, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
   charlesSumner, islandLift, nearSumner,
-  johnstonGate, nearJohnston,
+  johnstonGate, nearJohnston, nearBurying, oldBuryingGround,
+  nearWashingtonGate, washingtonGate,
+  fortLift, fortWashington, nearFort,
   sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps;
 export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
@@ -121,11 +123,13 @@ export const drawings = lazy(() => import("./packs/drawings.mjs"), (m) => ({
   isAvenueStudy, isNamedAvenueStudy, addHarvardSquare, drawnHere, oldPlaza, paveSquare, squareLamps,
   squareTrees, twinGlobe, prepareStata, useCampusModel, inTowerRange, westWalkSteps, groves,
   eastWalkSteps, streetMaterials, blendPaving, blockFinish, neighborhoodMaterials, rampGradeSteps,
-  drawTactile, drawApproachSigns, streetscapeSteps, longyWall, concordHiker, nearHiker, johnHarvard, downeySquare, lechmereStation,
+  drawTactile, drawApproachSigns, stationApproaches, subwayEntrances, streetscapeSteps, longyWall, concordHiker, nearHiker, johnHarvard, downeySquare, lechmereStation,
   longfellowLift, longfellowPark, nearLongfellowPark,
   cambridgeCommon, nearCircle, civilWarMonument, jfkPark, nearPark, aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField,
   charlesSumner, islandLift, nearSumner,
-  johnstonGate, nearJohnston,
+  johnstonGate, nearJohnston, nearBurying, oldBuryingGround,
+  nearWashingtonGate, washingtonGate,
+  fortLift, fortWashington, nearFort,
   sheltersAt, railingRest, riverPath, matchingRailings,
   selectPilot, cityShapes, walkPilot, farCitySteps, aerialRoof, roofLevels, bostonSteps, neighborSteps,
 } = m), manifest.drawings);
@@ -140,10 +144,10 @@ export const riverside = lazy(() => import("./packs/riverside.mjs"), (m) => {
 export let placeView;
 export const place = lazy(() => import("./packs/place.mjs"), (m) => ({ placeView } = m), manifest.place);
 
-export let commuteCar, walkTraffic, walkTrains, CONSISTS, walkBuses, stopStatus, walkGrandJunction,
+export let commuteCar, walkTraffic, walkTrains, CONSISTS, subwayPanel, subwayScene, frameSubway, walkBuses, stopStatus, walkGrandJunction,
   dailyBus, furnishPlaza, pavePlaza, createKaiju, lumber, playBlast, playStep;
 export const extras = lazy(() => import("./packs/extras.mjs"), (m) => ({
-  commuteCar, walkTraffic, walkTrains, CONSISTS, walkBuses, stopStatus, walkGrandJunction,
+  commuteCar, walkTraffic, walkTrains, CONSISTS, subwayPanel, subwayScene, frameSubway, walkBuses, stopStatus, walkGrandJunction,
   dailyBus, furnishPlaza, pavePlaza, createKaiju, lumber, playBlast, playStep,
 } = m), manifest.extras);
 
