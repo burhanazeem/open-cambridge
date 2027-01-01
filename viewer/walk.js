@@ -180,7 +180,7 @@ import * as packs from "./walk-packs.mjs";
 import {
   longfellowLift, longfellowPark, nearLongfellowPark,
   aldenLift, aldenPark, nearAlden, fieldLift, nearField, sacramentoField, charlesSumner, islandLift, nearSumner, johnstonGate, nearJohnston, nearBurying, oldBuryingGround,
-  nearWashingtonGate, washingtonGate,
+  nearWashingtonGate, washingtonGate, linearPark, linearPath, pathLift, replacedPathFence,
   fortLift, fortWashington, nearFort,
   addDecks, addHarvardSquare, addLandmarks, aerialRoof, auburnTree, avenueDistance,
   avenueLayerSteps, blendPaving, blockFinish, bostonSteps, bridgeBackdrop, buildPilot,
@@ -3262,7 +3262,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   const openings = stationGate ? (...run) => stationGate(...run) ?? streetGates?.(...run) : streetGates;
   const railing = basin && matchingRailings(local.perimeters);
   if (!state.plain) yield* streetscapeSteps(g, local, x, y, fixtures,
-    (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || (modeledFence(...run) && closeModel(10350)) || stationWork(frontages, ...run),
+    (...run) => (foundry && oldFence(...run)) || (west && replacedFence(...run)) || oldPlaza(...run) || (modeledFence(...run) && closeModel(10350)) || (frontages && replacedPathFence(...run)) || stationWork(frontages, ...run),
     railing ? (...run) => railingRest(...run) ?? openings?.(...run) : openings, stride);
   if (foundry) h.add(createFoundryFront());
   const finishGlass = detail ? mat => reflectSky(mat, lighting.windowSky) : null;
@@ -3361,6 +3361,8 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
     oldBuryingGround(g, x, y, terrain);
     washingtonGate(g, x, y, terrain);
     fortWashington(g, x, y, terrain, nextMats.grass);
+    stage.linearPark = linearPark(g, x, y, terrain);
+    stage.linearPath = linearPath(g, x, y, terrain, nextMats.grass);
   }
   if (deck) riverWall(g, x, y, terrain, basin);
   if (basin) {
@@ -3583,7 +3585,7 @@ function* assembleBlockSteps(seq, x, y, force, bank, station, missing, records, 
   lighting.corridor(!state.plain);
   bankRows = nextBankRows;
   avenue = street;
-  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null, stage.longfellowPark);
+  barriers = bridgeBarriers(terrain, avenue?.bridge, bank ? river : null, stage.longfellowPark, stage.linearPark, stage.linearPath);
   skyline = nextSkyline;
   transparentStreet(ground,null);
   xrayGround(false,ground);
@@ -5003,7 +5005,7 @@ function standingHeight(x, y) {
   return ground + (((riverDesign && !state.plain) || onRiverWalk()) ? walkingHeight(x, y)
     : !state.plain && state.districts
       ? Math.max(terraceLift(district?.terraces ?? [], x, y, ground), aldenLift(x, y, terrain, ground),
-          longfellowLift(x, y, terrain, ground), fieldLift(x, y), islandLift(x, y), fortLift(x, y)) : 0);
+          longfellowLift(x, y, terrain, ground), fieldLift(x, y), islandLift(x, y), fortLift(x, y), pathLift(x, y)) : 0);
 }
 let onCampus, costumed = false;
 function syncCostume() {

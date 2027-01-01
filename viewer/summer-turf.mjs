@@ -18,6 +18,8 @@ const exclude = new Set([
   "Illustrated house walks", "Illustrated entrance paving", "Illustrated gravel",
   "Edward Alden Park paving", "Edward Alden Park brick",
   "Sacramento Field ground", "Sacramento Field pavers",
+  "Linear Park terrace, brick", "Linear Park terrace, edge course", "Linear Park path, asphalt", "Linear Park bare ground",
+  "Linear Park planting beds", "Linear Park dark mulch", "Linear Park crushed stone", "Linear Park concrete", "Linear Park cobbles", "Linear Park pebbles", "Linear Park brick walk",
 ]);
 const empty = -10000, margin = .35;
 const modulo = (i, n) => ((i % n) + n) % n;

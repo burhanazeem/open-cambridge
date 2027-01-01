@@ -58,6 +58,8 @@ export { neighborSteps } from "../neighbors.mjs";
 export { aldenLift, aldenPark, nearAlden } from "../alden-park.mjs";
 export { fieldLift, nearField, sacramentoField } from "../sacramento-field.mjs";
 export { charlesSumner, islandLift, nearSumner } from "../charles-sumner.mjs";
+export { linearPark } from "../linear-park.mjs";
+export { linearPath, pathLift, replacedPathFence } from "../linear-path.mjs";
 export { johnstonGate, nearJohnston } from "../johnston-gate.mjs";
 export { nearBurying, oldBuryingGround } from "../old-burying-ground.mjs";
 export { nearWashingtonGate, washingtonGate } from "../washington-gate.mjs";
