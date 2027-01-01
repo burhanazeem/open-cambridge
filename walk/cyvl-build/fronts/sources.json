@@ -1,0 +1,2969 @@
+{
+ "credit": "OpenStreet3D, built by Cyvl and contributors",
+ "license": "CC BY-NC 4.0",
+ "where": "https://openstreet3d.org/cities/ma/cambridge/",
+ "note": "The photo behind each stretch of each wall. `feet` runs from the left end of the wall in the photo.",
+ "fronts": {
+  "14166-b.json": {
+   "wall": "w14166-0-3",
+   "name": "New City Microcreamery, mural side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2634"
+    },
+    {
+     "feet": [
+      12.3,
+      24.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2634"
+    },
+    {
+     "feet": [
+      24.7,
+      37.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2634"
+    },
+    {
+     "feet": [
+      37.1,
+      49.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2634"
+    }
+   ],
+   "pages": []
+  },
+  "14166.json": {
+   "wall": "w14166-0-2",
+   "name": "New City Microcreamery, side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2319"
+    },
+    {
+     "feet": [
+      11.3,
+      22.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2319"
+    }
+   ],
+   "pages": []
+  },
+  "14175-b.json": {
+   "wall": "w14175-0-20",
+   "name": "The Kennedy pavilion",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2102"
+    },
+    {
+     "feet": [
+      11.1,
+      22.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20617"
+    },
+    {
+     "feet": [
+      22.2,
+      33.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20616"
+    },
+    {
+     "feet": [
+      33.3,
+      44.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20615"
+    }
+   ],
+   "pages": []
+  },
+  "14175-c.json": {
+   "wall": "w14175-0-22",
+   "name": "The Kennedy, end shops",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20614"
+    },
+    {
+     "feet": [
+      10.2,
+      20.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20614"
+    }
+   ],
+   "pages": []
+  },
+  "14175.json": {
+   "wall": "w14175-0-18",
+   "name": "Mariposa, cleaners and MoreFun",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      13.2
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3715"
+    },
+    {
+     "feet": [
+      13.2,
+      26.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20620"
+    },
+    {
+     "feet": [
+      26.4,
+      39.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20617"
+    },
+    {
+     "feet": [
+      39.6,
+      52.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20618"
+    }
+   ],
+   "pages": []
+  },
+  "14191-b.json": {
+   "wall": "w14191-0-6",
+   "name": "Clover corner building, side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31861"
+    },
+    {
+     "feet": [
+      11.7,
+      23.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31861"
+    },
+    {
+     "feet": [
+      23.3,
+      35.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31861"
+    },
+    {
+     "feet": [
+      35.0,
+      46.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31861"
+    },
+    {
+     "feet": [
+      46.7,
+      58.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31861"
+    },
+    {
+     "feet": [
+      58.3,
+      70.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31861"
+    },
+    {
+     "feet": [
+      70.0,
+      81.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31861"
+    },
+    {
+     "feet": [
+      81.7,
+      93.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2078"
+    }
+   ],
+   "pages": []
+  },
+  "14191.json": {
+   "wall": "w14191-0-7",
+   "name": "Clover corner building",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.4
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2082"
+    },
+    {
+     "feet": [
+      11.4,
+      22.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20601"
+    },
+    {
+     "feet": [
+      22.9,
+      34.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20599"
+    },
+    {
+     "feet": [
+      34.3,
+      45.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20599"
+    }
+   ],
+   "pages": []
+  },
+  "14198-b.json": {
+   "wall": "w14198-0-7",
+   "name": "Viale, end bay",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      17.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20596"
+    }
+   ],
+   "pages": []
+  },
+  "14198.json": {
+   "wall": "w14198-0-3",
+   "name": "Viale",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      17.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3839"
+    }
+   ],
+   "pages": []
+  },
+  "14200-b.json": {
+   "wall": "w14200-0-0",
+   "name": "McDonald's, side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31941"
+    },
+    {
+     "feet": [
+      11.5,
+      22.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31941"
+    },
+    {
+     "feet": [
+      22.9,
+      34.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31938"
+    },
+    {
+     "feet": [
+      34.4,
+      45.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31937"
+    },
+    {
+     "feet": [
+      45.9,
+      57.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31936"
+    },
+    {
+     "feet": [
+      57.3,
+      68.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31933"
+    }
+   ],
+   "pages": []
+  },
+  "14200.json": {
+   "wall": "w14200-0-1",
+   "name": "McDonald's",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      13.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3822"
+    },
+    {
+     "feet": [
+      13.5,
+      26.9
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3820"
+    },
+    {
+     "feet": [
+      26.9,
+      40.4
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3821"
+    }
+   ],
+   "pages": []
+  },
+  "14236.json": {
+   "wall": "w14236-0-4",
+   "name": "Goodwill",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20590"
+    },
+    {
+     "feet": [
+      10.5,
+      21.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20592"
+    }
+   ],
+   "pages": [
+    "https://www.goodwillmass.org/"
+   ]
+  },
+  "14264-b.json": {
+   "wall": "w14264-0-2",
+   "name": "Street Theory and C\u00e0 Ph\u00ea Collective",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      13.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3429"
+    },
+    {
+     "feet": [
+      13.1,
+      26.2
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3421"
+    },
+    {
+     "feet": [
+      26.2,
+      39.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3421"
+    },
+    {
+     "feet": [
+      39.3,
+      52.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3420"
+    }
+   ],
+   "pages": [
+    "https://bostonrestaurants.blogspot.com/2026/04/caphe-collective-opens-in-cambridges.html"
+   ]
+  },
+  "14264-c.json": {
+   "wall": "w14264-0-6",
+   "name": "Mural wall beside Street Theory",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.9
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3385"
+    },
+    {
+     "feet": [
+      11.9,
+      23.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3344"
+    },
+    {
+     "feet": [
+      23.8,
+      35.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3347"
+    },
+    {
+     "feet": [
+      35.7,
+      47.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3344"
+    },
+    {
+     "feet": [
+      47.7,
+      59.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3344"
+    },
+    {
+     "feet": [
+      59.5,
+      71.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3344"
+    },
+    {
+     "feet": [
+      71.5,
+      83.4
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3385"
+    },
+    {
+     "feet": [
+      83.4,
+      95.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3344"
+    }
+   ],
+   "pages": []
+  },
+  "14264.json": {
+   "wall": "w14264-0-0",
+   "name": "Boomerangs and 565 Massachusetts Avenue",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3437"
+    },
+    {
+     "feet": [
+      11.3,
+      22.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3434"
+    },
+    {
+     "feet": [
+      22.7,
+      34.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3436"
+    },
+    {
+     "feet": [
+      34.1,
+      45.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3865"
+    },
+    {
+     "feet": [
+      45.5,
+      56.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3427"
+    },
+    {
+     "feet": [
+      56.8,
+      68.2
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3427"
+    }
+   ],
+   "pages": [
+    "https://shop.mtwyouth.org/pages/boomerangs"
+   ]
+  },
+  "14291.json": {
+   "wall": "w14291-0-0",
+   "name": "Supreme Liquors and Chipotle block",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20534"
+    },
+    {
+     "feet": [
+      11.8,
+      23.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20534"
+    },
+    {
+     "feet": [
+      23.7,
+      35.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20533"
+    },
+    {
+     "feet": [
+      35.5,
+      47.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20532"
+    },
+    {
+     "feet": [
+      47.3,
+      59.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20532"
+    },
+    {
+     "feet": [
+      59.2,
+      71.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20530"
+    },
+    {
+     "feet": [
+      71.1,
+      82.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20530"
+    },
+    {
+     "feet": [
+      82.9,
+      94.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30368"
+    },
+    {
+     "feet": [
+      94.7,
+      106.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30368"
+    }
+   ],
+   "pages": [
+    "https://redfoxescapes.com/getting-here-parking/"
+   ]
+  },
+  "14344.json": {
+   "wall": "w14344-0-1",
+   "name": "H Mart building",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3913"
+    },
+    {
+     "feet": [
+      11.5,
+      22.9
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3515"
+    },
+    {
+     "feet": [
+      22.9,
+      34.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3912"
+    },
+    {
+     "feet": [
+      34.5,
+      45.9
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3911"
+    },
+    {
+     "feet": [
+      45.9,
+      57.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3908"
+    }
+   ],
+   "pages": []
+  },
+  "14399.json": {
+   "wall": "w14399-0-6",
+   "name": "625 Massachusetts Avenue",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3540"
+    },
+    {
+     "feet": [
+      12.7,
+      25.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4024"
+    },
+    {
+     "feet": [
+      25.5,
+      38.3
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4024"
+    },
+    {
+     "feet": [
+      38.3,
+      51.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3538"
+    },
+    {
+     "feet": [
+      51.1,
+      63.8
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4021"
+    },
+    {
+     "feet": [
+      63.8,
+      76.6
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4022"
+    }
+   ],
+   "pages": []
+  },
+  "14433-b.json": {
+   "wall": "w14433-0-1",
+   "name": "678 Massachusetts Avenue, Western Avenue side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19172"
+    },
+    {
+     "feet": [
+      11.3,
+      22.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19172"
+    },
+    {
+     "feet": [
+      22.6,
+      33.9
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5253"
+    },
+    {
+     "feet": [
+      33.9,
+      45.2
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5251"
+    },
+    {
+     "feet": [
+      45.2,
+      56.5
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5252"
+    },
+    {
+     "feet": [
+      56.5,
+      67.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19160"
+    },
+    {
+     "feet": [
+      67.8,
+      79.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19163"
+    }
+   ],
+   "pages": []
+  },
+  "14433-c.json": {
+   "wall": "w14433-0-0",
+   "name": "678 Massachusetts Avenue, rear",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.5
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5258"
+    },
+    {
+     "feet": [
+      12.5,
+      25.1
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5258"
+    },
+    {
+     "feet": [
+      25.1,
+      37.6
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5258"
+    },
+    {
+     "feet": [
+      37.6,
+      50.1
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5258"
+    }
+   ],
+   "pages": []
+  },
+  "14433.json": {
+   "wall": "w14433-0-2",
+   "name": "678 Massachusetts Avenue, Block Advisors",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19146"
+    },
+    {
+     "feet": [
+      12.6,
+      25.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19114"
+    },
+    {
+     "feet": [
+      25.3,
+      37.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19110"
+    },
+    {
+     "feet": [
+      37.9,
+      50.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19112"
+    }
+   ],
+   "pages": []
+  },
+  "14508-b.json": {
+   "wall": "w14508-0-2",
+   "name": "Leader Bank, side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.6
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5240"
+    },
+    {
+     "feet": [
+      12.6,
+      25.2
+     ],
+     "file": "ma/cambridge/2026-10/3/360-1560"
+    },
+    {
+     "feet": [
+      25.2,
+      37.8
+     ],
+     "file": "ma/cambridge/2026-10/3/360-1560"
+    },
+    {
+     "feet": [
+      37.8,
+      50.5
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5236"
+    },
+    {
+     "feet": [
+      50.5,
+      63.1
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5236"
+    },
+    {
+     "feet": [
+      63.1,
+      75.7
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5234"
+    },
+    {
+     "feet": [
+      75.7,
+      88.3
+     ],
+     "file": "ma/cambridge/2026-11/1/360-5231"
+    }
+   ],
+   "pages": []
+  },
+  "14508.json": {
+   "wall": "w14508-0-1",
+   "name": "Jersey Mike\u2019s and Leader Bank",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.4
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3667"
+    },
+    {
+     "feet": [
+      12.4,
+      24.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20498"
+    },
+    {
+     "feet": [
+      24.9,
+      37.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3663"
+    },
+    {
+     "feet": [
+      37.3,
+      49.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3663"
+    },
+    {
+     "feet": [
+      49.7,
+      62.1
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4062"
+    },
+    {
+     "feet": [
+      62.1,
+      74.6
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4061"
+    },
+    {
+     "feet": [
+      74.6,
+      87.1
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4061"
+    }
+   ],
+   "pages": []
+  },
+  "14517-b.json": {
+   "wall": "w14517-0-3",
+   "name": "Convenience Plus",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      17.9
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3729"
+    }
+   ],
+   "pages": []
+  },
+  "14517.json": {
+   "wall": "w14517-0-6",
+   "name": "Pill Hardware, Asmara and Seven Stars",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18741"
+    },
+    {
+     "feet": [
+      11.5,
+      23.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18740"
+    },
+    {
+     "feet": [
+      23.0,
+      34.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3727"
+    },
+    {
+     "feet": [
+      34.5,
+      46.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18738"
+    },
+    {
+     "feet": [
+      46.1,
+      57.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18740"
+    },
+    {
+     "feet": [
+      57.6,
+      69.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19066"
+    },
+    {
+     "feet": [
+      69.1,
+      80.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19069"
+    },
+    {
+     "feet": [
+      80.7,
+      92.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19068"
+    }
+   ],
+   "pages": [
+    "https://www.acehardware.com/store-details/12010"
+   ]
+  },
+  "14536-b.json": {
+   "wall": "w14536-0-22",
+   "name": "1369 Coffeehouse",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3730"
+    },
+    {
+     "feet": [
+      12.5,
+      25.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22042"
+    }
+   ],
+   "pages": [
+    "https://www.1369coffeehouse.com/"
+   ]
+  },
+  "14536-c.json": {
+   "wall": "w14536-0-18",
+   "name": "Entrance between Life Alive and 1369 Coffeehouse",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18728"
+    }
+   ],
+   "pages": []
+  },
+  "14536.json": {
+   "wall": "w14536-0-14",
+   "name": "Life Alive",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18723"
+    },
+    {
+     "feet": [
+      12.6,
+      25.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20359"
+    }
+   ],
+   "pages": [
+    "https://www.lifealive.com/"
+   ]
+  },
+  "15266-b.json": {
+   "wall": "w15266-0-2",
+   "name": "Central station headhouse",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      9.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30366"
+    }
+   ],
+   "pages": []
+  },
+  "15266-c.json": {
+   "wall": "w15266-0-3",
+   "name": "Central station headhouse",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      9.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20525"
+    }
+   ],
+   "pages": []
+  },
+  "15266-d.json": {
+   "wall": "none",
+   "name": "Central station headhouse",
+   "photos": [],
+   "pages": []
+  },
+  "15266.json": {
+   "wall": "w15266-0-0",
+   "name": "Central station headhouse",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      9.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30363"
+    }
+   ],
+   "pages": []
+  },
+  "15272-b.json": {
+   "wall": "w15272-0-1",
+   "name": "Central station elevator",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      9.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4023"
+    }
+   ],
+   "pages": []
+  },
+  "15272-c.json": {
+   "wall": "w15272-0-2",
+   "name": "Central station elevator",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.2
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4021"
+    }
+   ],
+   "pages": []
+  },
+  "15272-d.json": {
+   "wall": "none",
+   "name": "Central station elevator",
+   "photos": [],
+   "pages": []
+  },
+  "15272.json": {
+   "wall": "w15272-0-0",
+   "name": "Central station elevator",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.2
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4025"
+    }
+   ],
+   "pages": []
+  },
+  "15494.json": {
+   "wall": "w15494-0-1",
+   "name": "425 Massachusetts Avenue",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3735"
+    },
+    {
+     "feet": [
+      11.5,
+      23.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3729"
+    },
+    {
+     "feet": [
+      23.0,
+      34.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3729"
+    },
+    {
+     "feet": [
+      34.5,
+      46.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3726"
+    },
+    {
+     "feet": [
+      46.0,
+      57.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3724"
+    },
+    {
+     "feet": [
+      57.5,
+      69.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3722"
+    },
+    {
+     "feet": [
+      69.0,
+      80.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3723"
+    },
+    {
+     "feet": [
+      80.5,
+      92.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3720"
+    },
+    {
+     "feet": [
+      92.0,
+      103.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3718"
+    }
+   ],
+   "pages": []
+  },
+  "16856.json": {
+   "wall": "w16856-0-0",
+   "name": "Central Convenience, Middle East and ZuZu",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2090"
+    },
+    {
+     "feet": [
+      11.3,
+      22.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31917"
+    },
+    {
+     "feet": [
+      22.7,
+      34.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31917"
+    },
+    {
+     "feet": [
+      34.1,
+      45.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31917"
+    },
+    {
+     "feet": [
+      45.5,
+      56.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31884"
+    },
+    {
+     "feet": [
+      56.9,
+      68.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31879"
+    }
+   ],
+   "pages": []
+  },
+  "16863.json": {
+   "wall": "w16863-0-6",
+   "name": "515 Massachusetts Avenue",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3416"
+    },
+    {
+     "feet": [
+      11.7,
+      23.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3416"
+    },
+    {
+     "feet": [
+      23.3,
+      35.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3848"
+    },
+    {
+     "feet": [
+      35.0,
+      46.7
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3849"
+    },
+    {
+     "feet": [
+      46.7,
+      58.4
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3848"
+    },
+    {
+     "feet": [
+      58.4,
+      70.1
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3845"
+    },
+    {
+     "feet": [
+      70.1,
+      81.7
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3845"
+    },
+    {
+     "feet": [
+      81.7,
+      93.4
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3845"
+    },
+    {
+     "feet": [
+      93.4,
+      105.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20595"
+    }
+   ],
+   "pages": []
+  },
+  "16864-b.json": {
+   "wall": "w16864-0-1",
+   "name": "M&T Bank, side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31933"
+    },
+    {
+     "feet": [
+      11.7,
+      23.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31935"
+    },
+    {
+     "feet": [
+      23.5,
+      35.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31937"
+    },
+    {
+     "feet": [
+      35.2,
+      46.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31939"
+    },
+    {
+     "feet": [
+      46.9,
+      58.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31941"
+    },
+    {
+     "feet": [
+      58.7,
+      70.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31941"
+    },
+    {
+     "feet": [
+      70.4,
+      82.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31941"
+    },
+    {
+     "feet": [
+      82.1,
+      93.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31941"
+    }
+   ],
+   "pages": []
+  },
+  "16864.json": {
+   "wall": "w16864-0-0",
+   "name": "M&T Bank and Happy Lamb Hot Pot",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.7
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3830"
+    },
+    {
+     "feet": [
+      11.7,
+      23.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20601"
+    },
+    {
+     "feet": [
+      23.3,
+      35.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20601"
+    },
+    {
+     "feet": [
+      35.0,
+      46.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-31881"
+    },
+    {
+     "feet": [
+      46.7,
+      58.3
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3829"
+    },
+    {
+     "feet": [
+      58.3,
+      70.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3829"
+    },
+    {
+     "feet": [
+      70.0,
+      81.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2087"
+    }
+   ],
+   "pages": []
+  },
+  "16868-b.json": {
+   "wall": "w16868-0-1",
+   "name": "Holmes Building, corner on the plaza",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30351"
+    },
+    {
+     "feet": [
+      11.9,
+      23.9
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7368"
+    },
+    {
+     "feet": [
+      23.9,
+      35.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30352"
+    }
+   ],
+   "pages": [
+    "https://www.cambridgesavings.com/locations/cambridge-central-square"
+   ]
+  },
+  "16868-c.json": {
+   "wall": "w16868-0-3",
+   "name": "Holmes Building, low link",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.2
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7258"
+    },
+    {
+     "feet": [
+      12.2,
+      24.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7261"
+    },
+    {
+     "feet": [
+      24.5,
+      36.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30190"
+    },
+    {
+     "feet": [
+      36.7,
+      48.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30190"
+    }
+   ],
+   "pages": []
+  },
+  "16868-d.json": {
+   "wall": "w16868-0-5",
+   "name": "Holmes Building, Amazon pickup shop",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.9
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7260"
+    },
+    {
+     "feet": [
+      11.9,
+      23.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30188"
+    },
+    {
+     "feet": [
+      23.9,
+      35.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7263"
+    }
+   ],
+   "pages": [
+    "https://www.cambridgeday.com/2018/06/18/amazon-with-a-capital-a-gets-the-go-ahead-to-open-its-pickup-location-in-central-square/"
+   ]
+  },
+  "16868.json": {
+   "wall": "w16868-0-0",
+   "name": "Holmes Building, CVS and Cambridge Savings Bank",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30363"
+    },
+    {
+     "feet": [
+      11.9,
+      23.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30362"
+    },
+    {
+     "feet": [
+      23.7,
+      35.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30360"
+    },
+    {
+     "feet": [
+      35.6,
+      47.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30360"
+    },
+    {
+     "feet": [
+      47.5,
+      59.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30358"
+    },
+    {
+     "feet": [
+      59.3,
+      71.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30357"
+    },
+    {
+     "feet": [
+      71.2,
+      83.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30357"
+    },
+    {
+     "feet": [
+      83.1,
+      94.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20520"
+    },
+    {
+     "feet": [
+      94.9,
+      106.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30354"
+    }
+   ],
+   "pages": [
+    "https://www.cambridgesavings.com/locations/cambridge-central-square"
+   ]
+  },
+  "16874.json": {
+   "wall": "w16874-0-2",
+   "name": "Vacant shopfront, for lease by Tucker",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3445"
+    },
+    {
+     "feet": [
+      11.1,
+      22.2
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3446"
+    },
+    {
+     "feet": [
+      22.2,
+      33.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3439"
+    },
+    {
+     "feet": [
+      33.3,
+      44.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3904"
+    }
+   ],
+   "pages": []
+  },
+  "16875-b.json": {
+   "wall": "w16875-0-1",
+   "name": "Mizu Matcha, side street",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.2
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7471"
+    },
+    {
+     "feet": [
+      11.2,
+      22.4
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7471"
+    },
+    {
+     "feet": [
+      22.4,
+      33.6
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7460"
+    },
+    {
+     "feet": [
+      33.6,
+      44.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-7460"
+    }
+   ],
+   "pages": []
+  },
+  "16875.json": {
+   "wall": "w16875-0-2",
+   "name": "Mizu Matcha, Massachusetts Avenue side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.2
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3526"
+    },
+    {
+     "feet": [
+      10.2,
+      20.4
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3921"
+    }
+   ],
+   "pages": []
+  },
+  "16876.json": {
+   "wall": "w16876-0-0",
+   "name": "Western Front",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3438"
+    },
+    {
+     "feet": [
+      10.3,
+      20.6
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3435"
+    }
+   ],
+   "pages": []
+  },
+  "16877-b.json": {
+   "wall": "w16877-0-9",
+   "name": "Dunkin\u2019, side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.7
+     ],
+     "file": "ma/cambridge/2026-10/3/360-1563"
+    },
+    {
+     "feet": [
+      12.7,
+      25.5
+     ],
+     "file": "ma/cambridge/2026-10/3/360-1560"
+    },
+    {
+     "feet": [
+      25.5,
+      38.3
+     ],
+     "file": "ma/cambridge/2026-10/3/360-1558"
+    },
+    {
+     "feet": [
+      38.3,
+      51.1
+     ],
+     "file": "ma/cambridge/2026-10/3/360-1558"
+    }
+   ],
+   "pages": []
+  },
+  "16877.json": {
+   "wall": "w16877-0-11",
+   "name": "Dunkin\u2019, Central Square Florist, 649 and Eastern Bank",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.4
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4056"
+    },
+    {
+     "feet": [
+      11.4,
+      22.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3651"
+    },
+    {
+     "feet": [
+      22.8,
+      34.3
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4053"
+    },
+    {
+     "feet": [
+      34.3,
+      45.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3646"
+    },
+    {
+     "feet": [
+      45.7,
+      57.1
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4051"
+    },
+    {
+     "feet": [
+      57.1,
+      68.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4051"
+    },
+    {
+     "feet": [
+      68.5,
+      80.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4031"
+    }
+   ],
+   "pages": []
+  },
+  "16878.json": {
+   "wall": "w16878-0-4",
+   "name": "Blick Art Materials and TD Bank",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3534"
+    },
+    {
+     "feet": [
+      12.8,
+      25.6
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3533"
+    },
+    {
+     "feet": [
+      25.6,
+      38.4
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4019"
+    },
+    {
+     "feet": [
+      38.4,
+      51.2
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4015"
+    },
+    {
+     "feet": [
+      51.2,
+      64.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4015"
+    },
+    {
+     "feet": [
+      64.0,
+      76.8
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4014"
+    },
+    {
+     "feet": [
+      76.8,
+      89.6
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4014"
+    }
+   ],
+   "pages": []
+  },
+  "16880-b.json": {
+   "wall": "w16880-0-1",
+   "name": "7-Eleven and the Pleasant Street wall",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22048"
+    },
+    {
+     "feet": [
+      11.9,
+      23.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22050"
+    },
+    {
+     "feet": [
+      23.9,
+      35.9
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3742"
+    },
+    {
+     "feet": [
+      35.9,
+      47.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3742"
+    },
+    {
+     "feet": [
+      47.8,
+      59.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22051"
+    },
+    {
+     "feet": [
+      59.7,
+      71.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22051"
+    },
+    {
+     "feet": [
+      71.7,
+      83.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22051"
+    },
+    {
+     "feet": [
+      83.7,
+      95.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22051"
+    },
+    {
+     "feet": [
+      95.6,
+      107.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-22051"
+    }
+   ],
+   "pages": []
+  },
+  "16880.json": {
+   "wall": "w16880-0-0",
+   "name": "bb.q Chicken, Cantab Lounge, New York Pizza, Coolidge Cleaners and 7-Eleven",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18738"
+    },
+    {
+     "feet": [
+      12.5,
+      25.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18739"
+    },
+    {
+     "feet": [
+      25.1,
+      37.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18740"
+    },
+    {
+     "feet": [
+      37.7,
+      50.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20370"
+    },
+    {
+     "feet": [
+      50.2,
+      62.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20368"
+    },
+    {
+     "feet": [
+      62.7,
+      75.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20368"
+    },
+    {
+     "feet": [
+      75.3,
+      87.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18735"
+    },
+    {
+     "feet": [
+      87.9,
+      100.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3734"
+    }
+   ],
+   "pages": [
+    "https://reviews.birdeye.com/coolidge-looking-good-148329449087117"
+   ]
+  },
+  "16881-b.json": {
+   "wall": "w16881-0-7",
+   "name": "730 Tavern, gabled part",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19071"
+    }
+   ],
+   "pages": []
+  },
+  "16881.json": {
+   "wall": "w16881-0-1",
+   "name": "730 Tavern",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      13.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19071"
+    },
+    {
+     "feet": [
+      13.1,
+      26.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18743"
+    }
+   ],
+   "pages": []
+  },
+  "16882.json": {
+   "wall": "w16882-0-7",
+   "name": "Chilacates, Dr. Dental and 730 Tavern",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20380"
+    },
+    {
+     "feet": [
+      12.5,
+      25.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19074"
+    },
+    {
+     "feet": [
+      25.1,
+      37.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19076"
+    },
+    {
+     "feet": [
+      37.7,
+      50.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19073"
+    },
+    {
+     "feet": [
+      50.3,
+      62.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19074"
+    }
+   ],
+   "pages": []
+  },
+  "16883.json": {
+   "wall": "w16883-0-5",
+   "name": "Citizens, 700 Massachusetts Avenue",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19086"
+    },
+    {
+     "feet": [
+      12.3,
+      24.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19086"
+    },
+    {
+     "feet": [
+      24.7,
+      37.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19084"
+    },
+    {
+     "feet": [
+      37.0,
+      49.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20379"
+    }
+   ],
+   "pages": []
+  },
+  "16884.json": {
+   "wall": "w16884-0-0",
+   "name": "Metro by T-Mobile and Lucky's Tattoo & Piercing",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19088"
+    },
+    {
+     "feet": [
+      11.3,
+      22.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19089"
+    },
+    {
+     "feet": [
+      22.6,
+      33.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20382"
+    },
+    {
+     "feet": [
+      33.9,
+      45.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20383"
+    }
+   ],
+   "pages": []
+  },
+  "16885.json": {
+   "wall": "w16885-0-0",
+   "name": "Daily Table",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19102"
+    },
+    {
+     "feet": [
+      12.2,
+      24.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19096"
+    },
+    {
+     "feet": [
+      24.4,
+      36.6
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19102"
+    },
+    {
+     "feet": [
+      36.6,
+      48.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19096"
+    }
+   ],
+   "pages": []
+  },
+  "16894-b.json": {
+   "wall": "w16894-0-0",
+   "name": "Cambridge Gas-Light Company building, Temple Street",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18781"
+    },
+    {
+     "feet": [
+      11.4,
+      22.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18782"
+    },
+    {
+     "feet": [
+      22.9,
+      34.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18784"
+    },
+    {
+     "feet": [
+      34.3,
+      45.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18785"
+    },
+    {
+     "feet": [
+      45.8,
+      57.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18786"
+    }
+   ],
+   "pages": []
+  },
+  "16894.json": {
+   "wall": "w16894-0-14",
+   "name": "Cambridge Gas-Light Company building",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19072"
+    },
+    {
+     "feet": [
+      12.1,
+      24.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3685"
+    },
+    {
+     "feet": [
+      24.3,
+      36.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19072"
+    },
+    {
+     "feet": [
+      36.5,
+      48.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3683"
+    },
+    {
+     "feet": [
+      48.7,
+      60.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-19074"
+    },
+    {
+     "feet": [
+      60.9,
+      73.1
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4076"
+    },
+    {
+     "feet": [
+      73.1,
+      85.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3683"
+    },
+    {
+     "feet": [
+      85.3,
+      97.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3683"
+    },
+    {
+     "feet": [
+      97.5,
+      109.7
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-4075"
+    },
+    {
+     "feet": [
+      109.7,
+      121.9
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3681"
+    }
+   ],
+   "pages": []
+  },
+  "17025.json": {
+   "wall": "w17025-0-3",
+   "name": "Darling",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      14.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2092"
+    },
+    {
+     "feet": [
+      14.7,
+      29.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2092"
+    }
+   ],
+   "pages": []
+  },
+  "17026.json": {
+   "wall": "w17026-0-6",
+   "name": "Central Square Theater building",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2096"
+    },
+    {
+     "feet": [
+      12.3,
+      24.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2090"
+    },
+    {
+     "feet": [
+      24.5,
+      36.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2092"
+    },
+    {
+     "feet": [
+      36.8,
+      49.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-2093"
+    }
+   ],
+   "pages": [
+    "https://cambridgeusa.org/listing/la-fabrica-central"
+   ]
+  },
+  "17028-b.json": {
+   "wall": "w17028-0-6",
+   "name": "Target, side wall",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30407"
+    },
+    {
+     "feet": [
+      11.5,
+      23.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30407"
+    },
+    {
+     "feet": [
+      23.1,
+      34.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      34.7,
+      46.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      46.3,
+      57.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      57.8,
+      69.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      69.4,
+      80.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      80.9,
+      92.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      92.5,
+      104.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      104.1,
+      115.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    },
+    {
+     "feet": [
+      115.7,
+      127.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30408"
+    }
+   ],
+   "pages": [
+    "https://www.target.com/"
+   ]
+  },
+  "17028.json": {
+   "wall": "w17028-0-0",
+   "name": "Target, 564 Massachusetts Avenue",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20578"
+    },
+    {
+     "feet": [
+      11.1,
+      22.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20577"
+    },
+    {
+     "feet": [
+      22.1,
+      33.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20575"
+    },
+    {
+     "feet": [
+      33.2,
+      44.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20574"
+    },
+    {
+     "feet": [
+      44.3,
+      55.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20573"
+    },
+    {
+     "feet": [
+      55.3,
+      66.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20570"
+    }
+   ],
+   "pages": [
+    "https://www.target.com/"
+   ]
+  },
+  "17029.json": {
+   "wall": "w17029-0-1",
+   "name": "5 Spices House and Teddy Shoes",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20579"
+    },
+    {
+     "feet": [
+      10.8,
+      21.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20580"
+    },
+    {
+     "feet": [
+      21.7,
+      32.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20579"
+    },
+    {
+     "feet": [
+      32.5,
+      43.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20577"
+    }
+   ],
+   "pages": [
+    "https://www.teddyshoes.com/"
+   ]
+  },
+  "17030.json": {
+   "wall": "w17030-0-0",
+   "name": "Dance Complex and Cheapo Records",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      13.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20589"
+    },
+    {
+     "feet": [
+      13.0,
+      26.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20585"
+    },
+    {
+     "feet": [
+      26.1,
+      39.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20584"
+    },
+    {
+     "feet": [
+      39.1,
+      52.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20582"
+    }
+   ],
+   "pages": [
+    "https://www.dancecomplex.org/",
+    "http://www.cheaporecords.com/"
+   ]
+  },
+  "17031.json": {
+   "wall": "w17031-0-3",
+   "name": "The Mad Monkfish",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20593"
+    },
+    {
+     "feet": [
+      12.4,
+      24.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20591"
+    },
+    {
+     "feet": [
+      24.9,
+      37.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20586"
+    },
+    {
+     "feet": [
+      37.3,
+      49.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20587"
+    }
+   ],
+   "pages": []
+  },
+  "17033.json": {
+   "wall": "w17033-0-0",
+   "name": "Barron Building",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30368"
+    },
+    {
+     "feet": [
+      12.1,
+      24.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30366"
+    },
+    {
+     "feet": [
+      24.1,
+      36.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20527"
+    },
+    {
+     "feet": [
+      36.2,
+      48.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20524"
+    }
+   ],
+   "pages": []
+  },
+  "17034-b.json": {
+   "wall": "w17034-0-3",
+   "name": "Savings Bank Building, corner",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      14.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3675"
+    }
+   ],
+   "pages": []
+  },
+  "17034-c.json": {
+   "wall": "w17034-0-2",
+   "name": "Savings Bank Building, side",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.1
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18786"
+    },
+    {
+     "feet": [
+      12.1,
+      24.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18786"
+    },
+    {
+     "feet": [
+      24.2,
+      36.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18786"
+    },
+    {
+     "feet": [
+      36.3,
+      48.4
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18785"
+    },
+    {
+     "feet": [
+      48.4,
+      60.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18784"
+    },
+    {
+     "feet": [
+      60.5,
+      72.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18783"
+    },
+    {
+     "feet": [
+      72.7,
+      84.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-18782"
+    }
+   ],
+   "pages": []
+  },
+  "17034.json": {
+   "wall": "w17034-0-5",
+   "name": "Savings Bank Building",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.1
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3675"
+    },
+    {
+     "feet": [
+      12.1,
+      24.3
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3676"
+    },
+    {
+     "feet": [
+      24.3,
+      36.5
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3672"
+    },
+    {
+     "feet": [
+      36.5,
+      48.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3673"
+    },
+    {
+     "feet": [
+      48.7,
+      60.8
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3669"
+    },
+    {
+     "feet": [
+      60.8,
+      73.0
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3668"
+    },
+    {
+     "feet": [
+      73.0,
+      85.2
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3669"
+    }
+   ],
+   "pages": []
+  },
+  "17162.json": {
+   "wall": "w17162-0-3",
+   "name": "580 Massachusetts Avenue",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      11.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30401"
+    },
+    {
+     "feet": [
+      11.8,
+      23.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30401"
+    },
+    {
+     "feet": [
+      23.7,
+      35.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20565"
+    },
+    {
+     "feet": [
+      35.5,
+      47.3
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20540"
+    },
+    {
+     "feet": [
+      47.3,
+      59.2
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20539"
+    },
+    {
+     "feet": [
+      59.2,
+      71.0
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20537"
+    },
+    {
+     "feet": [
+      71.0,
+      82.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-30392"
+    },
+    {
+     "feet": [
+      82.9,
+      94.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20535"
+    }
+   ],
+   "pages": [
+    "https://whatnow.com/boston/restaurants/kyo-matcha-brewing-up-two-more-greater-boston-locations/"
+   ]
+  },
+  "17164.json": {
+   "wall": "w17164-0-2",
+   "name": "The Phoenix Landing",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      12.8
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20598"
+    },
+    {
+     "feet": [
+      12.8,
+      25.7
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20589"
+    }
+   ],
+   "pages": []
+  },
+  "17481.json": {
+   "wall": "w17481-0-3",
+   "name": "East Coast Optometry",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      13.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20599"
+    },
+    {
+     "feet": [
+      13.5,
+      26.9
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20599"
+    },
+    {
+     "feet": [
+      26.9,
+      40.5
+     ],
+     "file": "ma/cambridge/2026-10-4/3/360-20599"
+    }
+   ],
+   "pages": []
+  },
+  "17800.json": {
+   "wall": "w17800-0-1",
+   "name": "Caff\u00e8 Nero",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      10.9
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3918"
+    },
+    {
+     "feet": [
+      10.9,
+      21.8
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3915"
+    },
+    {
+     "feet": [
+      21.8,
+      32.7
+     ],
+     "file": "ma/cambridge/2026-10-3/4/360-3518"
+    }
+   ],
+   "pages": [
+    "https://caffenero.com/us/en/stores/central-square/"
+   ]
+  },
+  "17801.json": {
+   "wall": "w17801-0-3",
+   "name": "Santander, Asa P. Morse Building",
+   "photos": [
+    {
+     "feet": [
+      0.0,
+      13.5
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3919"
+    },
+    {
+     "feet": [
+      13.5,
+      27.0
+     ],
+     "file": "ma/cambridge/2026-10-5/1/360-3921"
+    }
+   ],
+   "pages": []
+  }
+ }
+}

@@ -69,10 +69,10 @@ test("only unmatched buildings use a drawn height, and the roof stays on the wal
     }
     assert.deepEqual(b, snapshot);
   }
-  assert.equal(count, 20);
+  assert.equal(count, 22);
   assert.equal(rows.get(17034)[1], 193.6);
   assert.equal(modeled, 43);
-  assert.equal(illustrationHeight(rows.get(17034)), 42.65);
+  assert.equal(illustrationHeight(rows.get(17034)), 57.7);
 });
 
 test("the corridor bends with the municipal centerlines and ends at real endpoints", () => {
@@ -271,8 +271,8 @@ test("a side street keeps the Avenue height and owner without loading street fur
     group, all: [bank], near: [bank], streets, mobile: true, x: 2311, y: -3893, facadesOnly: true,
   });
   assert.equal(layer.life, undefined);
-  assert.equal(layer.height(bank), 42.65);
-  assert.equal(layer.affected.get(17034).estimate, 42.65);
+  assert.equal(layer.height(bank), 57.7);
+  assert.equal(layer.affected.get(17034).estimate, 57.7);
   assert.equal(bank[1], 193.6);
   assert.equal(layer.height(Object.assign(bank.slice(), { 0: "other" })), 193.6);
   assert.equal(group.children.length, 0);

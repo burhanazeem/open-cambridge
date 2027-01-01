@@ -119,10 +119,25 @@ const granite = wallCoords + `
   float coarse = 1. - smoothstep(.07, .47, pixelFt);
   diffuseColor.rgb *= 1. + (.23 * face - .37 * joint) * coarse + .16 * rough * fade;
 `;
-const masonry = wallCoords + `
+const masonry = `
+  // 1 is measured brick, 2 is measured stone. See measured-fronts.mjs.
+  float laid = floor(diffuseColor.r*.5);
+  diffuseColor.r -= laid*2.;
+` + wallCoords + `
   // Stagger stretchers on brick faces only. The other finishes keep the
   // underlying palette and get a finer aggregate with muted runoff.
-  if(diffuseColor.r>diffuseColor.g*1.78 && diffuseColor.r>.17 && diffuseColor.r<.61 && diffuseColor.b>.018) {
+  if(laid>1.5) {
+    // Rough quarried stone: broad uneven faces, with no mortar pattern.
+    float face = aveGrain(floor(coords*vec2(1.3,1.9)))-.5, chip = aveGrain(floor(coords*vec2(5.,7.)))-.5;
+    diffuseColor.rgb *= 1.+(.09*face+.16*chip)*fade;
+  } else if(laid>.5) {
+    vec2 coursing = coords*vec2(1.5,4.52);
+    coursing.x += .5*floor(coursing.y);
+    vec2 edge = .5-abs(fract(coursing)-.5);
+    float joint = 1.-smoothstep(.003,.03+pixelFt*.69,min(edge.x*.67,edge.y*.22));
+    float fired = aveGrain(floor(coursing));
+    diffuseColor.rgb *= mix(1.,(.86+.26*fired)*(1.-.34*joint),fade);
+  } else if(diffuseColor.r>diffuseColor.g*1.78 && diffuseColor.r>.17 && diffuseColor.r<.61 && diffuseColor.b>.018) {
     vec2 coursing = coords * vec2(1.08,4.52);
     coursing.x += .5*floor(coursing.y);
     float brick = aveGrain(floor(coursing));
@@ -136,7 +151,7 @@ const masonry = wallCoords + `
   }
 `;
 export function shaded(material, field, mobile, finish = "facade") {
-  material.customProgramCacheKey = () => "oc-avenue-5-" + +mobile + "-" + finish;
+  material.customProgramCacheKey = () => "oc-avenue-6-" + +mobile + "-" + finish;
   material.onBeforeCompile = (s) => {
     s.uniforms.bsRoof = { value: field.texture };
     s.uniforms.bsPlan = { value: new T.Vector3(field.center.x, field.center.y, 1 / field.span) };

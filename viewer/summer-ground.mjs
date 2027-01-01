@@ -1,5 +1,6 @@
 // Optional illustrated Walk pass. World coordinates and wave elevations use
 // survey feet. Keep municipal material classes and all collision meshes intact.
+import { centralArea } from "./avenue-asphalt.mjs";
 import * as T from "three";
 import { aerialAsphalt } from "./aerial-surface.mjs";
 import { Batch } from "./ground.js";
@@ -55,6 +56,9 @@ function asphalt(shader, maps) {
     float summerPatch = smoothstep(.21,.79,texture2D(pvBed, summerFt*.0057).b);
     float bitumen = mix(texture2D(asphaltScan, summerUV).g, texture2D(asphaltScan, otherUV).g, summerPatch);
     float amount = summerNear * asphaltStrength;
+    // The scan's cracks aren't Central Square's, where the real ones are drawn.
+    float ownCracks = ${centralArea("summerFt")};
+    bitumen = max(bitumen, .315*ownCracks);
     float crack = 1.-smoothstep(.13,.28,bitumen);
     float chip = clamp((bitumen-.352)*3.1, -.55, .79);
     diffuseColor.rgb *= 1. + amount * (chip - .2*crack - .14);
@@ -68,7 +72,7 @@ function asphalt(shader, maps) {
       vec2 s0 = texture2D(asphaltSlope, summerUV).rg-.5;
       vec2 s1 = texture2D(asphaltSlope, otherUV).gr-.5;
       vec2 tilt = mix(s0, vec2(s1.x,-s1.y), summerPatch);
-      normal = normalize(normal + mat3(viewMatrix) * vec3(tilt.x,0.,tilt.y) * amount * 1.37);
+      normal = normalize(normal + mat3(viewMatrix) * vec3(tilt.x,0.,tilt.y) * amount * (1.37 - .95*ownCracks));
     ` : ""}
   `;
   shader.fragmentShader = "uniform float asphaltStrength; uniform sampler2D asphaltScan;\n" +

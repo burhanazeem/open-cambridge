@@ -174,7 +174,10 @@ test("Every circuit leg and both Walk corridors batch the detail into the existi
   for (const [x, y, ...flags] of locations) {
     const group = block(x, y, true, ...flags);
     assert.ok(group.userData.paved);
-    assert.ok(group.children.length <= 5);
+    // Central Square's measured street has its own paint shader, so it adds one mesh.
+    const measured = group.children.filter((m) => m.name.startsWith("Central Square · measured"));
+    assert.ok(measured.length <= (flags[0] ? 1 : 0));
+    assert.ok(group.children.length - measured.length <= 5);
     const solid = group.getObjectByName("Curbs, paint and water");
     assert.ok(solid);
     for (const { geometry: g } of group.children) {

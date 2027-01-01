@@ -1,0 +1,48 @@
+{
+ "row": 15266,
+ "wall": "none",
+ "name": "Central station headhouse",
+ "left": [
+  2343.7,
+  -4682.2
+ ],
+ "right": [
+  2351.0,
+  -4688.1
+ ],
+ "base": 13,
+ "finish": "#77736e",
+ "parts": [
+  {
+   "type": "wall",
+   "at": [
+    0,
+    9.4,
+    0,
+    13
+   ],
+   "c": "#77736e",
+   "z": 0.3,
+   "h": [
+    2.6,
+    7,
+    11.4
+   ]
+  },
+  {
+   "type": "cornice",
+   "at": [
+    -0.2,
+    9.6,
+    12.2,
+    13.05
+   ],
+   "c": "#4a4743",
+   "out": 0.7
+  }
+ ],
+ "uncertain": [
+  "No photo shows this side, so it's plain."
+ ],
+ "signs": []
+}
